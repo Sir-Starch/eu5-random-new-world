@@ -23,16 +23,19 @@ Only the lines of the objects named are touched; every other byte of a file stay
 from __future__ import annotations
 
 import re
+from collections import Counter
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Final
 
 from rnw.content_decisions import Decision
+from rnw.epoch import CURRENT, FORMABLE_REBINDING
 from rnw.eu5_canvas import NEW_WORLD
 from rnw.eu5_remap import script_files
 from rnw.pdx import Block, Edits, Entry, PdxSyntaxError, line_span, parse
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping, Sequence
+    from collections.abc import Set as AbstractSet
     from pathlib import Path
 
     from rnw.content_check import Checked
@@ -85,10 +88,24 @@ OWNS_SEAT: Final[re.Pattern[str]] = re.compile(r"(\bowns\s*=\s*location:)([A-Za-
 POP_LINE: Final[re.Pattern[str]] = re.compile(
     r"size\s*=\s*([0-9.]+)\s+culture\s*=\s*([A-Za-z0-9_]+)\s+religion\s*=\s*([A-Za-z0-9_]+)"
 )
-# A culture must hold at least a third of the vanilla territory's size, and three places.
+# A culture must hold at least a third of small vanilla territories, capped at one zone's
+# core (matching content.RESTORATION_PLACES), and never fewer than three places.
 MIN_SHARE: Final[int] = 3
 MIN_PLACES: Final[int] = 3
+ZONE_MIN_PLACES: Final[int] = 6
 LIST_WIDTH: Final[int] = 8
+DECISIONS: Final[str] = "common/decisions"
+SCALED_CATEGORIES: Final[frozenset[str]] = frozenset({DECISIONS, FORMABLES})
+AREA_ITERATORS: Final[frozenset[str]] = frozenset(
+    {"any_location_in_area", "any_ownable_location_in_area"}
+)
+REGION_ITERATORS: Final[frozenset[str]] = frozenset(
+    {"any_location_in_region", "any_ownable_location_in_region"}
+)
+OWNED_ITERATORS: Final[frozenset[str]] = frozenset(
+    {"any_owned_location", "any_owned_rural_location"}
+)
+COUNT_ITERATORS: Final[frozenset[str]] = AREA_ITERATORS | REGION_ITERATORS | OWNED_ITERATORS
 
 
 class ContentError(ValueError):
@@ -218,6 +235,15 @@ def guard_scripts(scripts: Scripts, targets: Sequence[Target]) -> dict[str, int]
 
 
 @dataclass(frozen=True, slots=True)
+class _Clause:
+    """Boolean combination of culture, language, culture-group and religion predicates."""
+
+    op: str
+    value: str = ""
+    children: tuple[_Clause, ...] = ()
+
+
+@dataclass(frozen=True, slots=True)
 class Selector:
     """What a formable's ``potential`` asks of a country's culture or religion."""
 
@@ -225,19 +251,55 @@ class Selector:
     languages: frozenset[str]
     groups: frozenset[str]
     religions: frozenset[str]
+    clause: _Clause | None = None
 
     def empty(self) -> bool:
         """Whether the formable asks for no culture at all."""
         return not (self.cultures or self.languages or self.groups)
 
 
+def _clause_of(block: Block, *, op: str = "all") -> _Clause | None:
+    """Build the boolean predicate tree from a parsed ``potential`` block."""
+    children: list[_Clause] = []
+    for entry in block.entries:
+        if isinstance(entry.value, Block):
+            if entry.key == "OR":
+                child = _clause_of(entry.value, op="any")
+            elif entry.key in {"AND", "culture", "hidden_trigger", "potential"}:
+                child = _clause_of(entry.value, op="all")
+            else:
+                child = None
+            if child is not None:
+                children.append(child)
+            continue
+        if entry.key == "culture" and entry.value.startswith("culture:"):
+            children.append(_Clause("culture", entry.value.removeprefix("culture:")))
+        elif entry.key == "culture.language" and entry.value.startswith("language:"):
+            children.append(_Clause("language", entry.value.removeprefix("language:")))
+        elif entry.key == "has_culture_group" and entry.value.startswith("culture_group:"):
+            children.append(_Clause("group", entry.value.removeprefix("culture_group:")))
+        elif entry.key == "religion" and entry.value.startswith("religion:"):
+            children.append(_Clause("religion", entry.value.removeprefix("religion:")))
+    if not children:
+        return None
+    return children[0] if len(children) == 1 else _Clause(op, children=tuple(children))
+
+
 def selector_of(potential: str) -> Selector:
     """The cultures, languages, culture groups and religions a ``potential`` names."""
+    try:
+        root = parse(potential)
+    except PdxSyntaxError:
+        clause = None
+    else:
+        inner = root.block("potential") if len(root.entries) == 1 else None
+        clause = _clause_of(inner if inner is not None else root)
     return Selector(
         frozenset(CULTURE.findall(potential)),
         frozenset(LANGUAGE.findall(potential)),
         frozenset(GROUP.findall(potential)),
         frozenset(RELIGION.findall(potential)),
+        clause,
     )
 
 
@@ -300,18 +362,62 @@ def culture_traits(game_dir: Path) -> dict[str, tuple[str, frozenset[str]]]:
     return traits
 
 
+def _eval_clause(clause: _Clause, place: Place, language: str, groups: frozenset[str]) -> bool:
+    """Evaluate a parsed ``potential`` predicate tree against ``place``."""
+    if clause.op == "all":
+        return all(_eval_clause(child, place, language, groups) for child in clause.children)
+    if clause.op == "any":
+        return any(_eval_clause(child, place, language, groups) for child in clause.children)
+    if clause.op == "culture":
+        return place.culture == clause.value
+    if clause.op == "language":
+        return language == clause.value
+    if clause.op == "group":
+        return clause.value in groups
+    return place.religion == clause.value
+
+
 def matches(
-    selector: Selector, place: Place, traits: Mapping[str, tuple[str, frozenset[str]]]
+    selector: Selector,
+    place: Place,
+    traits: Mapping[str, tuple[str, frozenset[str]]],
+    *,
+    legacy: bool = False,
 ) -> bool:
-    """Whether the culture (or, where none is asked, the religion) of ``place`` is the one."""
+    """Whether the culture and/or religion of ``place`` satisfy ``selector``."""
+    if legacy:
+        if selector.empty():
+            return place.religion in selector.religions
+        language, groups = traits.get(place.culture, ("", frozenset()))
+        return (
+            place.culture in selector.cultures
+            or language in selector.languages
+            or bool(groups & selector.groups)
+        )
+    language, groups = traits.get(place.culture, ("", frozenset()))
+    if selector.clause is not None:
+        return _eval_clause(selector.clause, place, language, groups)
     if selector.empty():
         return place.religion in selector.religions
-    language, groups = traits.get(place.culture, ("", frozenset()))
-    return (
+    culture_ok = (
         place.culture in selector.cultures
         or language in selector.languages
         or bool(groups & selector.groups)
     )
+    if selector.religions:
+        return culture_ok and place.religion in selector.religions
+    return culture_ok
+
+
+def min_formable_places(vanilla_size: int) -> int:
+    """Minimum inhabited locations needed to keep a rebound formable enabled.
+
+    Small vanilla territories keep ``vanilla_size // MIN_SHARE`` down to ``MIN_PLACES``.
+    Larger territories cap the floor at ``ZONE_MIN_PLACES`` (matching ``content.RESTORATION_PLACES``
+    and two average starting states), because generated continents split cultures into ~10-location
+    zones rather than 40-100+ location vanilla blocs.
+    """
+    return max(MIN_PLACES, min(vanilla_size // MIN_SHARE, ZONE_MIN_PLACES))
 
 
 def _territory_keys(block: Block, hierarchy: Mapping[str, Location]) -> set[str]:
@@ -352,6 +458,7 @@ class Basis:
     traits: Mapping[str, tuple[str, frozenset[str]]]
     hierarchy: Mapping[str, Location]
     continents: Mapping[str, str] = field(default_factory=dict[str, str])
+    algorithm: int = CURRENT
 
 
 @dataclass(frozen=True, slots=True)
@@ -365,7 +472,11 @@ class Rebinding:
 
 
 def rebind_formable(
-    text: str, entry: Entry, vanilla: Block, basis: Basis, edits: Edits
+    text: str,
+    entry: Entry,
+    vanilla: Block,
+    basis: Basis,
+    edits: Edits,
 ) -> Rebinding | None:
     """Edits that give ``entry`` the places of its culture; ``None`` if the culture is too thin."""
     block = entry.value
@@ -382,18 +493,20 @@ def rebind_formable(
     if size == 0:
         message = f"{entry.key}: the vanilla territory names no known location"
         raise ContentError(message)
+    legacy = basis.algorithm < FORMABLE_REBINDING
     continents = {basis.hierarchy[key].continent for key in original}
     ranked = sorted(
         (
             place
             for place in basis.candidates
             if (not basis.continents or basis.continents.get(place.key) in continents)
-            and matches(selector, place, basis.traits)
+            and matches(selector, place, basis.traits, legacy=legacy)
         ),
         key=lambda place: (-place.population, place.key),
     )
     chosen = ranked[:size]
-    if len(chosen) < max(MIN_PLACES, size // MIN_SHARE):
+    minimum = max(MIN_PLACES, size // MIN_SHARE) if legacy else min_formable_places(size)
+    if len(chosen) < minimum:
         return None
     territory = [entry_ for entry_ in block.entries if entry_.key in TERRITORY_KEYS]
     for old in territory:
@@ -410,7 +523,9 @@ def rebind_formable(
 
 
 def rebind_formables(
-    scripts: Scripts, basis: Basis, rebound: Mapping[str, Sequence[str]]
+    scripts: Scripts,
+    basis: Basis,
+    rebound: Mapping[str, Sequence[str]],
 ) -> tuple[dict[str, Rebinding], list[Target]]:
     """Rebind the formables named in ``rebound`` (file -> formable keys).
 
@@ -571,6 +686,132 @@ def _bind_nahuatl_start(
     return rebind_game_start(scripts, file, old_seat=remap[TENOCHTITLAN], seat=seat)
 
 
+def geography_sizes(locations: Iterable[Location]) -> dict[tuple[str, str], int]:
+    """Location counts by ``("area", name)`` and ``("region", name)``."""
+    counts: Counter[tuple[str, str]] = Counter()
+    for location in locations:
+        counts[("area", location.area)] += 1
+        counts[("region", location.region)] += 1
+    return dict(counts)
+
+
+def _inline_scope(block: Block) -> tuple[str, str] | None:
+    for entry in block.entries:
+        if (
+            entry.key in {"area", "region"}
+            and entry.op == "="
+            and isinstance(entry.value, str)
+            and entry.value.startswith(f"{entry.key}:")
+        ):
+            return entry.key, entry.value.split(":", 1)[1]
+    return None
+
+
+def _iterator_scope(
+    key: str, block: Block, enclosing: tuple[str, str] | None
+) -> tuple[str, str] | None:
+    if key in AREA_ITERATORS:
+        return enclosing if enclosing is not None and enclosing[0] == "area" else None
+    if key in REGION_ITERATORS:
+        return enclosing if enclosing is not None and enclosing[0] == "region" else None
+    if key in OWNED_ITERATORS:
+        return _inline_scope(block)
+    return None
+
+
+def _scaled_threshold(op: str, current: int, vanilla_size: int, generated_size: int) -> int:
+    required = current + 1 if op == ">" else current
+    scaled_required = max(
+        1, min(generated_size, (required * generated_size + vanilla_size // 2) // vanilla_size)
+    )
+    return scaled_required - 1 if op == ">" else scaled_required
+
+
+def _scale_block(
+    block: Block,
+    enclosing: tuple[str, str] | None,
+    vanilla_sizes: Mapping[tuple[str, str], int],
+    generated_sizes: Mapping[tuple[str, str], int],
+    edits: Edits,
+) -> int:
+    changed = 0
+    for entry in block.entries:
+        if not isinstance(entry.value, Block) or entry.key is None:
+            continue
+        if entry.key.startswith(("area:", "region:")):
+            kind, _, name = entry.key.partition(":")
+            changed += _scale_block(
+                entry.value, (kind, name), vanilla_sizes, generated_sizes, edits
+            )
+            continue
+        target = _iterator_scope(entry.key, entry.value, enclosing)
+        if target is not None:
+            vanilla_size = vanilla_sizes.get(target, 0)
+            generated_size = generated_sizes.get(target, 0)
+            if vanilla_size > 0 and generated_size > 0 and generated_size != vanilla_size:
+                for child in entry.value.entries:
+                    if (
+                        child.key == "count"
+                        and child.op in {">", ">="}
+                        and isinstance(child.value, str)
+                        and child.value.isdigit()
+                    ):
+                        current = int(child.value)
+                        if current <= 0:
+                            continue
+                        updated = _scaled_threshold(child.op, current, vanilla_size, generated_size)
+                        if updated != current:
+                            start = child.end - len(child.value)
+                            edits.deletions.append((start, child.end))
+                            edits.insert(start, str(updated))
+                            changed += 1
+        changed += _scale_block(entry.value, enclosing, vanilla_sizes, generated_sizes, edits)
+    return changed
+
+
+def scale_decision_counts(
+    text: str,
+    idents: AbstractSet[str],
+    vanilla_sizes: Mapping[tuple[str, str], int],
+    generated_sizes: Mapping[tuple[str, str], int],
+) -> tuple[str, int]:
+    """Scale fixed ``count > N`` / ``count >= N`` area/region thresholds to generated sizes."""
+    edits = Edits()
+    changed = 0
+    for entry in parse(text).entries:
+        if entry.key in idents and isinstance(entry.value, Block):
+            changed += _scale_block(entry.value, None, vanilla_sizes, generated_sizes, edits)
+    return (edits.apply(text) if changed else text), changed
+
+
+def _scale_decisions(
+    store: Scripts,
+    checked: Checked,
+    hierarchy: Mapping[str, Location],
+    generated_geography: Mapping[tuple[str, str], int],
+) -> int:
+    """Scale fixed area/region count comparisons in reused decisions and formables."""
+    vanilla_sizes = geography_sizes(hierarchy.values())
+    by_file: dict[str, set[str]] = {}
+    for key, consumer in checked.consumers.items():
+        if (
+            consumer.category in SCALED_CATEGORIES
+            and checked.verdicts[key].decision in {Decision.KEEP, Decision.REBIND}
+            and not consumer.retired
+        ):
+            for file in consumer.files:
+                by_file.setdefault(file, set()).add(consumer.ident)
+    scaled_counts = 0
+    for file, idents in sorted(by_file.items()):
+        rewritten, count = scale_decision_counts(
+            store.read(file), idents, vanilla_sizes, generated_geography
+        )
+        if count:
+            store.write(file, rewritten)
+            scaled_counts += count
+    return scaled_counts
+
+
 def carry_out(  # noqa: PLR0913, PLR0917 - the decisions need the scripts, the world and the remap.
     game_dir: Path,
     scripts: dict[str, bytes],
@@ -583,6 +824,8 @@ def carry_out(  # noqa: PLR0913, PLR0917 - the decisions need the scripts, the w
     american_geography: bool = True,
     american_societies: bool | None = None,
     continents: Mapping[str, str] | None = None,
+    generated_geography: Mapping[tuple[str, str], int] | None = None,
+    algorithm: int = CURRENT,
 ) -> dict[str, object]:
     """Write every decision of the table that edits scripts into ``scripts``; return the counts.
 
@@ -590,7 +833,7 @@ def carry_out(  # noqa: PLR0913, PLR0917 - the decisions need the scripts, the w
     The result names what each rebound formable was bound to, so the report shows it.
     """
     store = Scripts(script_files(game_dir), scripts)
-    basis = Basis(candidates, culture_traits(game_dir), hierarchy, continents or {})
+    basis = Basis(candidates, culture_traits(game_dir), hierarchy, continents or {}, algorithm)
     american_start = american_geography if american_societies is None else american_societies
     rebound: dict[str, list[str]] = {}
     seat_file = ""
@@ -623,6 +866,11 @@ def carry_out(  # noqa: PLR0913, PLR0917 - the decisions need the scripts, the w
         if stray:
             message = f"{rebinding.formable} is bound to places that are not generated: {stray[:5]}"
             raise ContentError(message)
+    scaled_counts = (
+        _scale_decisions(store, checked, hierarchy, generated_geography)
+        if algorithm >= FORMABLE_REBINDING and generated_geography is not None
+        else 0
+    )
     guarded = guard_scripts(store, [*guard_targets(checked.consumers, checked.verdicts), *thin])
     start_bound = american_start and _bind_nahuatl_start(store, seat_file, basis.candidates, remap)
     changed = store.changed()
@@ -646,4 +894,5 @@ def carry_out(  # noqa: PLR0913, PLR0917 - the decisions need the scripts, the w
         "formables_too_thin": sorted(target.ident for target in thin),
         "frontier_capitals_replaced": frontier,
         "game_start_bound": start_bound,
+        "decision_counts_scaled": scaled_counts,
     }

@@ -152,6 +152,9 @@ COMPACT_SEAS: Final[int] = (
 )
 OCEANIAN_ISLANDS: Final[int] = 64  # 1.3.0: retained Oceania stays on the Pacific side of America.
 REGIONAL_LOCATION_DEFAULTS: Final[int] = 64  # 1.3.0: normal land uses regional location sizes.
+FORMABLE_REBINDING: Final[int] = (
+    65  # 1.3.1: formable rebinding checks religion, caps thinness floor and scales area counts.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -172,6 +175,7 @@ SWITCHES: Final[dict[str, int]] = {
     "COMPACT_SEAS": COMPACT_SEAS,
     "OCEANIAN_ISLANDS": OCEANIAN_ISLANDS,
     "REGIONAL_LOCATION_DEFAULTS": REGIONAL_LOCATION_DEFAULTS,
+    "FORMABLE_REBINDING": FORMABLE_REBINDING,
 }
 
 

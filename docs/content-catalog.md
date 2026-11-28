@@ -314,7 +314,12 @@ Generic vanilla systems remain the source of colonization, diseases, Columbian
 exchange, colonial revolution, religion, government and technology. RNW retires
 or closes historical American chains whose actors no longer exist, reuses
 suitable payloads in its original stories and can rebind selected historical
-formables to their actual culture. This catalogue counts RNW's original
+formables to the generated places where their `potential` culture and religion
+conditions hold (from epoch 65, honoring conjunctions of culture and religion,
+neutralizing a formable explicitly only below `max(3, min(vanilla_size // 3, 6))`
+inhabited places, and scaling area/region location-count thresholds in reused
+decisions such as `maghreb_masters_of_the_sahara` to the generated area's
+size). This catalogue counts RNW's original
 families, not every retained or remapped vanilla event. The authoritative
 object-by-object policy and implementation status are in the
 [content plan](content-plan.md#one-decision-for-every-vanilla-consumer),

@@ -149,7 +149,14 @@ from rnw.eu5_canvas import (
     place_islands,
     remainder_boxes,
 )
-from rnw.eu5_content import TENOCHTITLAN, ContentError, carry_out, cohort_places, culture_traits
+from rnw.eu5_content import (
+    TENOCHTITLAN,
+    ContentError,
+    carry_out,
+    cohort_places,
+    culture_traits,
+    geography_sizes,
+)
 from rnw.eu5_development import (
     VILLAGE,
     Development,
@@ -5518,6 +5525,12 @@ def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the f
             {key: key for key in natives.holy_sites if key not in remap and key in hierarchy}
         )
     scripts.update(holy_site_outputs(game_dir, sites, natives.holy_sites))
+    definitions = texts[_mod_path(DEFINITIONS)].decode("utf-8-sig")
+    written_hierarchy = (
+        parse_locations(definitions)
+        if composed or settings.algorithm >= epoch.FORMABLE_REBINDING
+        else ()
+    )
     try:
         text_stats["content"] = carry_out(
             game_dir,
@@ -5536,11 +5549,16 @@ def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the f
             american_geography=american_geography,
             american_societies=settings.continents.america,
             continents={cell.key: cell.continent for cell in plan.cells} if composed else None,
+            generated_geography=(
+                geography_sizes(written_hierarchy)
+                if settings.algorithm >= epoch.FORMABLE_REBINDING
+                else None
+            ),
+            algorithm=settings.algorithm,
         )
     except ContentError as error:
         raise NewWorldExportError(str(error)) from error
     try:
-        definitions = texts[_mod_path(DEFINITIONS)].decode("utf-8-sig")
         if american_geography:
             text_stats["treaty_longitudes"] = adapt_treaty(
                 game_dir,
@@ -5556,7 +5574,6 @@ def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the f
             )
         present: Mapping[str, frozenset[str]] = _present_keys(plan)
         if composed:
-            written_hierarchy = parse_locations(definitions)
             present = world_footprint(
                 written_hierarchy,
                 continents={location.continent for location in written_hierarchy},

@@ -530,6 +530,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
                     if cell.kind is CellClass.SEA and cell.continent == NEW_WORLD
                 }
             ),
+            algorithm=settings.algorithm,
         )
         text_stats["script_outcomes"] = check_outcomes(
             game_dir, scripts, checked, _present_keys(hierarchy)
