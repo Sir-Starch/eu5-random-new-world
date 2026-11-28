@@ -78,6 +78,7 @@ current instructions or turn uncertainty into a publication prohibition.
 |---|---|
 | [Interoperability register](research/interoperability.md) | Closed formats and written binaries, with source/compatibility rationale |
 | [1.4.9 compatibility check](research/compatibility-1-4-9.md) | Installed build, changed inputs and reference exports |
+| [Preserved African tags study](research/africa-preserved-tags-design.md) | Issue 17: census of tag-specific content of the African tags, mechanisms for keeping Mali, Ethiopia and Kilwa, player options, verification plan and owner decisions; offline design study, no engine observation |
 | [1.4.7 compatibility check](research/compatibility-1-4-7.md) | Installed build, full input delta, map contract and offline checks |
 | [1.2.0 history calibration](research/history-120-calibration.md) | Development calibration, R6 held-out results, control sweeps, reference/portability and remaining acceptance scope |
 | [History contracts](research/history-contracts.md) | Installed history contracts, baseline measurements and seed matrices |
