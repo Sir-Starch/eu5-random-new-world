@@ -23,6 +23,8 @@ from rnw.continent_domains import (
     _released_coasts,  # pyright: ignore[reportPrivateUsage]
     _sighted,  # pyright: ignore[reportPrivateUsage]
     _without_islets,  # pyright: ignore[reportPrivateUsage]
+    contact_sizes,
+    location_pixels,
     plan_domains,
 )
 from rnw.eu5_biomes import EQUATOR_ROW, block_features, climate_grid, land_features, latitude_tenths
@@ -958,3 +960,33 @@ def test_an_allowed_iberian_link_is_drawn_per_seed_and_rules_out_the_strait() ->
     kept = next(domain for domain in drawn if not domain.join_iberia)
     seed = drawn.index(kept)
     assert np.array_equal(kept.mask, _africa(game, seed=seed, mode="off").mask)
+
+
+def test_the_retained_land_beside_a_domain_carries_the_size_of_its_location() -> None:
+    """The pixels of the whole retained passable location on each pixel of the retained land that
+    the domain meets; nothing for water, for impassable land or for a domain with none."""
+    game = _map()
+    counts = location_pixels(game)
+    assert counts.tolist() == np.bincount(game.labels.ravel(), minlength=6).tolist()
+    africa = next(d for d in plan_domains(game, _settings(("africa",))))
+    retained = africa.contact_land
+    assert retained is not None
+    sizes = contact_sizes(game, africa)
+    assert sizes is not None
+    assert sizes.shape == africa.mask.shape
+    assert sizes.dtype == np.int32
+    assert np.array_equal(_in_world(africa, retained, game.labels.shape), game.labels == 3)
+    assert np.all(sizes[retained] == counts[3])
+    assert not np.any(sizes[~retained])
+    # Retained land that is not passable has no size to follow.
+    classes = list(game.classes)
+    classes[3] = CellClass.WASTELAND
+    impassable = cast(
+        "Eu5Map", cast("object", SimpleNamespace(**{**vars(game), "classes": tuple(classes)}))
+    )
+    kept = contact_sizes(impassable, africa)
+    assert kept is not None
+    assert not kept.any()
+    america = next(d for d in plan_domains(game, _settings(("america",))))
+    assert america.contact_land is None
+    assert contact_sizes(game, america) is None

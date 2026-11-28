@@ -559,6 +559,38 @@ From epoch 64 each is changed at its cause, each behind its own switch of `rnw.e
   to 0.6 ‰ on the six worlds, vanilla 0.6–1.0; a handful of locations per world). What remains:
   the coastal flatland is planned 0.10 of an octave smaller than the inland, but the first cells
   and the blocks dilute that to 0.02–0.03 (vanilla 0.10–0.17).
+
+  **Retained neighbours set the size at the border** (2026-11-28, `CONTACT_SIZES`, epoch 65). A
+  Discord report found a generated African desert location many times the size of the Levant's
+  beside it. Measured on that world (Africa and Oceania, seed 12282523449148204349) and three
+  others (seeds 42, 7 and 31337, Africa alone or with Oceania), the neighbours of passable land
+  locations of the two kinds (whole written worlds, `[V-EXEC 2026-11-28]`) differed by more than
+  an octave in 856 ‰ of 97 pairs (more than two in 608 ‰, three in 299 ‰; mean 2.30 octaves), the
+  generated one larger in 83 of them and smaller in none; the generated pairs differ by more than
+  an octave in 107 ‰ and the retained pairs in 92 ‰. The cause is the domain: the retained land is
+  outside the drainage domain, so the plan sized every border cell from its own class and ground and
+  never saw the locations beside it. From epoch 65 each block of retained passable land carries the
+  size of its smallest whole location (`continent_domains.contact_sizes`, `watersheds.contact_anchors`)
+  and the final plan is held to `min(plan, graded from the anchors)` by `grade_spacing` at 0.2
+  pixel per pixel (`ANCHOR_GRADATION`, `anchored_grid`; 0.58 octave between neighbours at most): a
+  plan below the limit, a class's big desert beyond the zone's reach, is untouched, and the
+  candidate lattice stays that of the plan (`grid_floor`), so the seeds of the rest of the land
+  start where they were. Epoch 64 of the reporter's world is byte-identical to what the unchanged
+  code makes (its nine `map_data` files, by sha256). Four worlds (the same, epoch 64 against 65): contact pairs over an octave
+  856 → 110 ‰ (16 of 146), over two 608 → 21 ‰ (3), over three 299 → 0, mean 0.47 octave; the
+  generated cell is larger by over an octave in 7 and smaller in 9. Generated neighbours over one,
+  two and three octaves 107.5, 4.6 and 0.1 ‰ before, 106.8, 4.6 and 0.1 after; the retained pairs
+  are unchanged to the pair (145,025). Within 300 pixels of retained land the generated pairs
+  differ by more than an octave in 108 ‰ against 99 ‰ elsewhere (five regional land stages; 0.25
+  gave 155 ‰ over the same five, 0.3 156 ‰ in the reporter's world alone). Africa gains 53
+  locations per world (+1.4 to +3.4 %, pooled 10,105 → 10,318), its medians move by under 4 % (the
+  reporter's world 3,239 → 3,199 px), its p90/p10 ratio from 4.8–6.0 to 4.9–6.1, and no African
+  location is newly over 15,000 px. The land cells of America and Oceania are those of epoch 64
+  (America's regional stage compared label by label), but after the export 96 of 5,106 locations
+  keyed to America differ in the reporter's world, mostly wasteland and land cells [INFERRED: the
+  wasteland planning ranks a world's cells together, so Africa's extra cells reach it]. A
+  fixture whose retained locations (200 px) have a fifth of the plan's spacing still leaves one
+  wide cell on its interface; 600 px locations do not.
 * **Open climate** (`OPEN_CLIMATE`, `eu5_biomes.py`). The vote learns from the vanilla Americas as
   well, leaves farmland out instead of reading it as grassland, and is smoothed over the location
   graph once, its weights matched through that smoothing (below). A plurality of 32 neighbours

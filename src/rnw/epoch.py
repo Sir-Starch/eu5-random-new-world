@@ -161,6 +161,7 @@ HABITABLE_AFRICAN_HOLDINGS: Final[int] = (
 DISPERSED_STATES: Final[int] = (
     65  # 1.3.1: a continent's hearths and state land follow its planned share; Africa plans less.
 )
+CONTACT_SIZES: Final[int] = 65  # 1.3.1: cells beside retained land grade from its locations' sizes.
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -184,6 +185,7 @@ SWITCHES: Final[dict[str, int]] = {
     "FORMABLE_REBINDING": FORMABLE_REBINDING,
     "HABITABLE_AFRICAN_HOLDINGS": HABITABLE_AFRICAN_HOLDINGS,
     "DISPERSED_STATES": DISPERSED_STATES,
+    "CONTACT_SIZES": CONTACT_SIZES,
 }
 
 

@@ -131,6 +131,25 @@ def test_regional_cache_distinguishes_latitude_and_retained_land() -> None:
     )
 
 
+def test_the_sizes_of_retained_locations_are_part_of_the_identity_of_a_land_that_has_them() -> None:
+    domain = np.ones((160, 192), dtype=np.bool_)
+    coast = np.zeros_like(domain)
+    coast[80, 191] = True
+    plain = landcache.cache_key(domain, 42, SMALL, None, outside_land=coast)
+    sizes = np.where(coast, 600, 0).astype(np.int32)
+    # A world without them keeps the key it had; one with them is keyed by every size.
+    assert (
+        landcache.cache_key(domain, 42, SMALL, None, outside_land=coast, outside_sizes=None)
+        == plain
+    )
+    sized = landcache.cache_key(domain, 42, SMALL, None, outside_land=coast, outside_sizes=sizes)
+    assert sized != plain
+    sizes[80, 191] = 601
+    assert sized != landcache.cache_key(
+        domain, 42, SMALL, None, outside_land=coast, outside_sizes=sizes
+    )
+
+
 def test_the_americas_template_is_part_of_the_identity_only_of_a_world_that_reads_it() -> None:
     domain = np.ones((160, 192), dtype=np.bool_)
     template = np.zeros_like(domain)

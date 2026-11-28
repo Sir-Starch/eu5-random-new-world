@@ -249,6 +249,40 @@ def iberian_link_land(game_map: Eu5Map) -> NDArray[np.bool_]:
     return mainland & on_strait
 
 
+def location_pixels(game_map: Eu5Map) -> NDArray[np.int64]:
+    """The pixels of every location of the installed map, counted a strip of rows at a time."""
+    total = np.zeros(len(game_map.keys), dtype=np.int64)
+    for first in range(0, int(game_map.labels.shape[0]), BAND_ROWS):
+        checkpoint()
+        total += np.bincount(
+            game_map.labels[first : first + BAND_ROWS].ravel(), minlength=total.size
+        )[: total.size]
+    return total
+
+
+def contact_sizes(game_map: Eu5Map, domain: Domain) -> NDArray[np.int32] | None:
+    """The size, in pixels, of the retained passable location that every pixel of the domain's
+    ``contact_land`` belongs to; 0 on every other pixel. None where the domain has no retained
+    land beside it.
+
+    These are the sizes the generated cells that touch retained land are graded from
+    (``watersheds.contact_anchors``, epoch 65, ``epoch.CONTACT_SIZES``): the game's own locations
+    at the edge of the generated land, whole as the map has them, not cut at the window. Retained
+    land that is not passable (the wastelands, the impassable mountains) has no size to follow.
+    """
+    if domain.contact_land is None:
+        return None
+    pixels = location_pixels(game_map)
+    passable = np.fromiter((kind is CellClass.LAND for kind in game_map.classes), dtype=bool)
+    sizes = np.zeros(domain.contact_land.shape, dtype=np.int32)
+    local = _read(game_map.labels[domain.rows], domain.first_column, int(sizes.shape[1]))
+    for first in range(0, int(sizes.shape[0]), BAND_ROWS):
+        rows = slice(first, first + BAND_ROWS)
+        held = domain.contact_land[rows] & passable[local[rows]]
+        sizes[rows] = np.where(held, pixels[local[rows]], 0)
+    return sizes
+
+
 def _coastal_claim(
     claim: NDArray[np.bool_], footprint: NDArray[np.bool_], marine: NDArray[np.bool_]
 ) -> NDArray[np.bool_]:

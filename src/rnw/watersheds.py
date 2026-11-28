@@ -279,6 +279,16 @@ FIRST_GRADATION: Final[int] = 300
 # them (28 pooled), ten times as often as elsewhere; widening at half the rate, and never narrowed
 # by the settlement noise (``_graded_grid``), in 5 [V-EXEC 2026-11-16].
 APPROACH_SLOWER: Final[int] = 2
+# The cells that touch retained land (epoch 65, ``epoch.CONTACT_SIZES``) grow no faster than this
+# (thousandths of a pixel per pixel) from the size of the retained locations they border
+# (``contact_anchors``): the plan outside the drainage domain knew nothing of them, and a desert's
+# cells, many times as large as the Levant's locations, lay against them. Two neighbours whose
+# spacings differ by the most the slope allows differ in area by ((2 + s) / (2 - s)) squared, s the
+# slope: 1.47 octaves at ``GRADATION``'s 0.5, 0.87 at 0.3, 0.58 at 0.2. Over the generated land of
+# five worlds (seeds 42, 7, 31337, 99 and 2026) the neighbours within 300 pixels of retained land
+# differ by more than an octave in 108 ‰ of their pairs at 0.2 and in 155 ‰ at 0.25, against the
+# 99 ‰ of the pairs elsewhere [V-EXEC 2026-11-28].
+ANCHOR_GRADATION: Final[int] = 200
 # Settlement that the land's class does not explain: vanilla's locations lie off the size their
 # class gives them by 0.74 and 0.87 of an octave (standard deviations, Old World and Americas),
 # and that remainder is shared by neighbours (correlation 0.51 and 0.58) and fades over 300 to
@@ -652,6 +662,72 @@ def _graded_grid(  # noqa: PLR0913 - the sizes, land, bands, spacing, density an
     return graded(best[1])
 
 
+def contact_anchors(sizes: NDArray[np.int32], *, spacing: int, narrowest: int) -> NDArray[np.int64]:
+    """The seed spacing of every ``DENSITY_STEP`` block that holds retained land (epoch 65,
+    ``epoch.CONTACT_SIZES``), in permille of the uniform ``spacing``, 0 for a block without any.
+
+    ``sizes`` holds the pixels of the retained location each pixel of the domain's retained land
+    belongs to (``continent_domains.contact_sizes``), 0 elsewhere. A location of that many pixels
+    is what a cell of the spacing of its square root grows to (``cell_plans``), so each pixel
+    carries that root, and a block the smallest of its pixels': a generated cell is graded from the
+    smallest location it can touch. No spacing is below ``narrowest`` pixels (the root of the least
+    area a cell keeps, ``NewWorldSettings.min_cell_px``), since a smaller cell would be merged
+    away. Read a strip of rows at a time; integers."""
+    step = DENSITY_STEP
+    rows, columns = (int(size) for size in sizes.shape)
+    wide = -(-columns // step) * step
+    held = np.zeros((-(-rows // step), wide // step), dtype=np.int64)
+    strip = step * 32
+    for first in range(0, rows, strip):
+        checkpoint()
+        part = sizes[first : first + strip].astype(np.int64)
+        root = np.floor(np.sqrt(part.astype(np.float64) * PERMILLE * PERMILLE)).astype(np.int64)
+        root -= root * root > part * PERMILLE * PERMILLE
+        root += (root + 1) * (root + 1) <= part * PERMILLE * PERMILLE
+        permille = np.where(part > 0, np.maximum(root, narrowest * PERMILLE) // spacing, 1 << 30)
+        high = -(-part.shape[0] // step) * step
+        padded = np.full((high, wide), 1 << 30, dtype=np.int64)
+        padded[: part.shape[0], :columns] = permille
+        blocks = padded.reshape(high // step, step, wide // step, step).min(axis=(1, 3))
+        held[first // step : first // step + blocks.shape[0]] = blocks
+    held[held >= 1 << 30] = 0
+    return held[:, : -(-columns // step)]
+
+
+def anchored_grid(
+    grid: NDArray[np.int64],
+    anchors: NDArray[np.int64],
+    *,
+    land: NDArray[np.bool_],
+    polar_rows: int | tuple[int, int],
+    spacing: int,
+) -> NDArray[np.int64]:
+    """``grid`` (``cell_spacing_grid``) with the spacing of the blocks of ``land`` beside retained
+    land (``contact_anchors``) held to what ``ANCHOR_GRADATION`` allows from the nearest anchor, a
+    block's spacing exceeding a neighbour's by at most that slope (``grade_spacing``, the anchors
+    taking part as fixed blocks of land). The plan is made as without the anchors, the scale
+    included: the retained locations are a boundary condition of the grading, and the land beyond
+    their reach, where the limit is above the plan, keeps it. The polar blocks keep their
+    spacing."""
+    held = anchors > 0
+    free = (_land_share(land) > 0) & ~_polar((int(grid.shape[0]), int(grid.shape[1])), polar_rows)
+    # A block of the land has no limit of its own: a spacing no anchor can reach.
+    unbound = np.int64(1) << 30
+    limit = grade_spacing(
+        np.where(held, anchors, unbound),
+        free | held,
+        ANCHOR_GRADATION * DENSITY_STEP // max(1, spacing),
+    )
+    return np.where(free, np.minimum(grid, limit), grid)
+
+
+def grid_floor(land: NDArray[np.bool_], grid: NDArray[np.int64]) -> int:
+    """The narrowest spacing of ``grid`` (permille of the uniform spacing) on the blocks that
+    hold a pixel of ``land``: what ``spaced_sites`` sets its candidates' lattice by."""
+    blocks = block_mean(land.astype(np.int64) * DENSITY_STEP * DENSITY_STEP, DENSITY_STEP) > 0
+    return int(grid[: blocks.shape[0], : blocks.shape[1]][blocks].min())
+
+
 def _density(key: int, shape: tuple[int, int], land: NDArray[np.bool_]) -> NDArray[np.int64]:
     """The settlement noise (``DENSITY_PERIOD``, ``DENSITY_SPREAD``) of every block, in
     thousandths of an octave of area: centred and scaled to its spread over the ``land`` blocks."""
@@ -669,10 +745,13 @@ def _density(key: int, shape: tuple[int, int], land: NDArray[np.bool_]) -> NDArr
 
 
 def spaced_sites(
-    key: int, mask: NDArray[np.bool_], spacing: int, grid: NDArray[np.int64]
+    key: int, mask: NDArray[np.bool_], spacing: int, grid: NDArray[np.int64], floor: int = 0
 ) -> NDArray[np.int32]:
     """Seeds inside ``mask`` whose spacing follows ``grid`` (``spacing_grid``), none nearer to
-    another than ``SEED_GAP`` of the mean of their spacings.
+    another than ``SEED_GAP`` of the mean of their spacings. The lattice the candidates lie on
+    is a third of the narrowest spacing of the grid, or of ``floor`` (permille of ``spacing``)
+    if that is wider: a grid narrowed beside retained land (``anchored_grid``) leaves the
+    candidates of the rest of the land where they were (``grid_floor`` of the plan it narrows).
 
     Candidates (``_seed_candidates``) are taken in an order hashed from ``key``, each kept unless
     a kept one lies too near (dart throwing, ``_throw_seeds``). Seeds drawn from a jittered grid
@@ -685,7 +764,7 @@ def spaced_sites(
         return np.full(mask.shape, -1, dtype=np.int32)
     blocks = block_mean(mask.astype(np.int64) * DENSITY_STEP * DENSITY_STEP, DENSITY_STEP) > 0
     present = grid[: blocks.shape[0], : blocks.shape[1]][blocks]
-    smallest = max(1, spacing * int(present.min()) // PERMILLE)
+    smallest = max(1, spacing * max(int(present.min()), floor) // PERMILLE)
     widest = max(1, spacing * int(present.max()) // PERMILLE)
     xs, ys, radius, order = _seed_candidates(key, mask, spacing, grid, smallest)
     flat = _throw_seeds(
@@ -772,8 +851,10 @@ def river_cells(  # noqa: PLR0913 - the land, its walls, the seeds' spacing and 
     coast: Callable[[NDArray[np.int32], int], NDArray[np.int64]] | None = None,
     limit: int | None = None,
     edges: tuple[bool, bool] = (False, False),
+    floor: int = 0,
 ) -> NDArray[np.int32]:
-    """Land cells grown from ``spaced_sites`` that do not cross ``walls`` (the border rivers),
+    """Land cells grown from ``spaced_sites`` (with its ``floor``) that do not cross ``walls``
+    (the border rivers),
     whose pixels then join the cell beside them; cells under ``smallest`` pixels are merged.
     With a ``limit`` (``MAX_LAND_PX``) a cell the last growth leaves above it is given a second
     seed and the cells are grown again, at most ``SPLIT_ROUNDS`` times (``_divided_seeds``); the
@@ -792,7 +873,7 @@ def river_cells(  # noqa: PLR0913 - the land, its walls, the seeds' spacing and 
     round it, moved by that offset, and an inland cell grown more than ``SIZE_BAND`` off its plan
     at that density back to the band's edge (``_density_gains``).
     """
-    sites = spaced_sites(key, land, spacing, grid)
+    sites = spaced_sites(key, land, spacing, grid, floor)
     passable = land & ~walls
     columns = int(land.shape[1])
     placed = np.flatnonzero(sites.ravel() >= 0)

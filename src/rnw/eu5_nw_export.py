@@ -58,6 +58,7 @@ from rnw.content_check import check_decisions, check_outcomes
 from rnw.content_inventory import world_footprint
 from rnw.continent_domains import (
     SHARED_OCEAN_DIVISOR,
+    contact_sizes,
     iberian_link_land,
     plan_domains,
     retired_atlantic_islands,
@@ -5076,6 +5077,9 @@ def _regional_worlds(  # noqa: PLR0913 - settings and the inputs shared by each 
             contact_terrain=terrain,
             island_sites=domain.island_sites,
             reserve_north=domain.north_water_rows,
+            outside_sizes=(
+                contact_sizes(game_map, domain) if algorithm >= epoch.CONTACT_SIZES else None
+            ),
         )
         if terrain is None or world_box is None or domain.contact_land is None:
             return WorldRegion(domain, world)

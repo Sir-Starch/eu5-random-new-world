@@ -10,6 +10,12 @@
 
 - **Africa's states are better spread** (algorithm epoch 65). A continent's hearths now follow its planned state share and each hearth's domain carries its own part of the state land, so Africa's states no longer cluster around one or two hearths: the largest cluster of landed locations falls from about a half to a third and the largest overlord bloc is about a fifth smaller on average. Africa's default **Land in states** is 250 ‰ (443 before) and the slider keeps working above it. Epoch 64 and earlier codes still make the same worlds.
 
+- Make location sizes change gradually where generated Africa meets the Old World. A generated
+  desert location no longer lies beside a Levantine or Arabian one many times smaller: the
+  locations along the border start from the size of the retained ones they touch and grow toward
+  the planned size over a few hundred pixels, while the land beyond keeps its locations. This is
+  part of algorithm epoch **65**; earlier epochs make the same worlds as before.
+
 ## 1.3.0 — 2026-11-26
 
 - **Generate Africa and Oceania alongside or instead of America**, in one world and one mod. Each continent has its own world type, quick questions, Advanced settings, whole-map sketches and drawable sheet in the land editor; **Keep the real Americas** can run alongside generated Africa and Oceania.

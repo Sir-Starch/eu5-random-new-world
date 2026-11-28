@@ -1029,3 +1029,157 @@ def test_octaves_in_64ths_undo_the_spacing_power() -> None:
     back = reference * watersheds.spacing_permille(exponent) // PERMILLE
     assert (back <= value).all()
     assert (back * 100 >= value * 98).all()
+
+
+def test_retained_locations_are_the_anchors_of_the_blocks_they_cover() -> None:
+    """A block takes the spacing of the smallest retained location on it, as permille of the
+    uniform spacing: the root of its pixels, exact, and no narrower than the least cell."""
+    step = watersheds.DENSITY_STEP
+    sizes = np.zeros((2 * step + 5, 3 * step), dtype=np.int32)
+    sizes[:step, :step] = 900  # a location of 30 px of spacing
+    sizes[5, 7] = 400  # a small one on the same block: 20 px
+    sizes[:step, step : 2 * step] = 1  # smaller than the narrowest cell
+    sizes[step + 3 :, 2 * step :] = 10_000
+    anchors = watersheds.contact_anchors(sizes, spacing=40, narrowest=15)
+    assert anchors.shape == (3, 3)
+    assert anchors[0, 0] == 20_000 // 40  # the smaller location, 500 permille
+    assert anchors[0, 1] == 15_000 // 40  # held up to the narrowest cell, 375 permille
+    assert anchors[1, 2] == anchors[2, 2] == 100_000 // 40
+    assert anchors[1, 0] == anchors[0, 2] == anchors[2, 0] == 0  # no retained land, no anchor
+    # The root is exact for any size, not a float's rounding.
+    for pixels in (2, 3, 99_999, 999_999, 4_000_001):
+        wide = np.full((step, step), pixels, dtype=np.int32)
+        assert watersheds.contact_anchors(wide, spacing=1, narrowest=1)[0, 0] == math.isqrt(
+            pixels * PERMILLE * PERMILLE
+        )
+
+
+def test_the_plan_grows_from_the_anchors_and_is_the_same_beyond_their_reach() -> None:
+    step = watersheds.DENSITY_STEP
+    shape = (12, 40)
+    land = np.ones((shape[0] * step, shape[1] * step), dtype=bool)
+    plain = np.full(shape, 1500, dtype=np.int64)  # a land of large cells
+    anchors = np.zeros(shape, dtype=np.int64)
+    anchors[:, :2] = 350  # retained locations a third as wide as the uniform spacing
+    graded = watersheds.anchored_grid(plain, anchors, land=land, polar_rows=0, spacing=32)
+    slope = watersheds.ANCHOR_GRADATION * step // 32
+    assert np.all(graded <= plain)
+    assert np.all(graded[:, :2] <= 350)
+    # Each block widens by at most the slope from the one before it, up to the plan.
+    assert np.all(np.diff(graded, axis=1) <= slope)
+    assert np.array_equal(graded[:, 2:5], 350 + slope * np.arange(1, 4) + np.zeros((12, 3), int))
+    # Far from the anchors the plan is the plan: the retained land does not rescale the rest.
+    reach = int(np.argmax(graded[0] == plain[0]))
+    assert 2 < reach < 30
+    assert np.array_equal(graded[:, reach:], plain[:, reach:])
+    # No anchors, no change; the polar blocks and the blocks without land keep their spacing.
+    nothing = np.zeros(shape, dtype=np.int64)
+    assert np.array_equal(
+        watersheds.anchored_grid(plain, nothing, land=land, polar_rows=0, spacing=32), plain
+    )
+    polar = watersheds.anchored_grid(plain, anchors, land=land, polar_rows=(step, 0), spacing=32)
+    assert np.array_equal(polar[0], plain[0])
+    assert np.array_equal(polar[1:], graded[1:])
+    land[:, 8 * step : 12 * step] = False
+    sea = watersheds.anchored_grid(plain, anchors, land=land, polar_rows=0, spacing=32)
+    assert np.array_equal(sea[:, 8:12], plain[:, 8:12])
+    assert np.array_equal(sea[:, :8], graded[:, :8])
+
+
+def _beside_retained_land(algorithm: int, retained: int | None) -> NewWorld:
+    """A land whose east shore meets a retained patch of locations of ``retained`` pixels each
+    along a land interface, made as the epoch ``algorithm`` makes it."""
+    domain = np.zeros((400, 1100), dtype=bool)
+    domain[18:382, 16:760] = True
+    patch = np.zeros_like(domain)
+    patch[120:280, 760:900] = True
+    interface = np.zeros_like(domain)
+    interface[175:225, 759] = True
+    sizes = None if retained is None else np.where(patch, retained, 0).astype(np.int32)
+    settings = replace(
+        SMALL,
+        location_px=40,
+        min_cell_px=30,
+        wasteland_permille=0,
+        feature_px=300,
+        land_permille=420,
+    )
+    return generate_new_world(
+        domain,
+        seed=4,
+        settings=settings,
+        sizes=SIZES,
+        outside_land=patch,
+        outside_sizes=sizes,
+        algorithm=algorithm,
+        land_interface=interface,
+    )
+
+
+def _px_of_cells_touching(world: NewWorld, rows: slice, column: int) -> list[int]:
+    cells = np.unique(world.labels[rows, column])
+    return sorted(
+        int(world.pixels[cell])
+        for cell in cells.tolist()
+        if cell >= 0 and world.classes[cell] is CellClass.LAND
+    )
+
+
+def test_cells_beside_retained_land_grow_from_its_locations_from_epoch_65_only() -> None:
+    assert epoch.SWITCHES["CONTACT_SIZES"] == epoch.CONTACT_SIZES
+    retained = 600
+    ignored = _beside_retained_land(epoch.CONTACT_SIZES - 1, None)
+    # Before the epoch the retained locations are no input of the plan, and without their sizes
+    # no epoch has any, as in a land beside a retained neighbour that has none.
+    older = _beside_retained_land(epoch.CONTACT_SIZES - 1, retained)
+    assert np.array_equal(older.labels, ignored.labels)
+    assert np.array_equal(_beside_retained_land(epoch.CONTACT_SIZES, None).labels, ignored.labels)
+    # Locations much larger than the plan's cells do not bind it.
+    huge = _beside_retained_land(epoch.CONTACT_SIZES, 10**7)
+    assert np.array_equal(huge.labels, ignored.labels)
+    graded = _beside_retained_land(epoch.CONTACT_SIZES, retained)
+    # The cell that met the patch was ten times the size of its locations, and now they are
+    # cells within a few times it, as the neighbours of vanilla's locations are.
+    before = _px_of_cells_touching(ignored, slice(120, 280), 759)
+    after = _px_of_cells_touching(graded, slice(120, 280), 759)
+    assert before
+    assert min(before) >= 10 * retained
+    assert after[len(after) // 2] <= 3 * retained
+    assert len(after) > len(before)
+    # The land has a few cells more, the smaller ones beside the patch.
+    assert sum(kind is CellClass.LAND for kind in graded.classes) > sum(
+        kind is CellClass.LAND for kind in ignored.classes
+    )
+
+
+def test_the_land_beyond_the_reach_of_retained_land_keeps_its_cells() -> None:
+    ignored = _beside_retained_land(epoch.CONTACT_SIZES, None)
+    graded = _beside_retained_land(epoch.CONTACT_SIZES, 600)
+    # The plan narrows within some two hundred pixels of the patch, and the cells beyond four
+    # hundred of it are the cells the land had: not the pixels, which the growth competes for
+    # (a cell sped up or slowed by a neighbour), but as near as makes no difference.
+    kept = 0
+    for cell, kind in enumerate(ignored.classes):
+        mask = ignored.labels == cell
+        if kind is not CellClass.LAND or not mask.any() or int(np.nonzero(mask)[1].max()) > 360:
+            continue
+        found = graded.labels[mask]
+        best = np.bincount(found[found >= 0]).argmax()
+        shared = int(np.count_nonzero(found == best))
+        union = int(mask.sum()) + int(np.count_nonzero(graded.labels == best)) - shared
+        assert shared * 10 >= union * 9
+        kept += 1
+    assert kept >= 5
+
+
+def test_the_sizes_of_retained_locations_must_cover_the_retained_land() -> None:
+    domain = np.ones((60, 80), dtype=bool)
+    with pytest.raises(ValueError, match="retained"):
+        _ = generate_new_world(
+            domain,
+            seed=4,
+            settings=SMALL,
+            sizes=SIZES,
+            outside_sizes=np.zeros((60, 80), dtype=np.int32),
+            algorithm=epoch.CONTACT_SIZES,
+        )

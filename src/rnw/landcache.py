@@ -140,6 +140,7 @@ def cache_key(  # noqa: C901, PLR0912, PLR0913, PLR0917 - hash each independent 
     contact_terrain: ContactTerrain | None = None,
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
+    outside_sizes: NDArray[np.int32] | None = None,
 ) -> str:
     # The first number is the layout of the construction (11: the drainage plan the rivers are
     # drawn along; 10: the game's location sizes the cells are spaced by; 9: the epoch the world
@@ -192,6 +193,7 @@ def cache_key(  # noqa: C901, PLR0912, PLR0913, PLR0917 - hash each independent 
         (b"arabian_interface", None if arabian is None else arabian.interface),
         (b"iberia_interface", iberia_interface),
         (b"strait", strait),
+        (b"outside_sizes", outside_sizes),
     ):
         if neighbor is None:
             continue
@@ -545,6 +547,7 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
     contact_terrain: ContactTerrain | None = None,
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
+    outside_sizes: NDArray[np.int32] | None = None,
 ) -> NewWorld:
     """The cells and relief of the continent, read from the cache when it was made before.
 
@@ -579,6 +582,7 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
             contact_terrain=contact_terrain,
             island_sites=island_sites,
             reserve_north=reserve_north,
+            outside_sizes=outside_sizes,
         )
     )
     target = None if cache is None or key is None else cache / key
@@ -619,6 +623,7 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
         contact_terrain=contact_terrain,
         island_sites=island_sites,
         reserve_north=reserve_north,
+        outside_sizes=outside_sizes,
     )
     if not regional:
         world = seal_pockets(world)

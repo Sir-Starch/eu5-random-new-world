@@ -13,6 +13,7 @@ outputs.
 
 from __future__ import annotations
 
+import math
 from dataclasses import dataclass, field, replace
 from functools import partial
 from typing import TYPE_CHECKING, Final
@@ -59,11 +60,14 @@ from rnw.watersheds import (
     DENSITY_STEP,
     MAX_LAND_PX,
     DrainagePlan,
+    anchored_grid,
     border_rivers,
     cell_plans,
     cell_spacing_grid,
+    contact_anchors,
     domain_climate,
     domain_rivers,
+    grid_floor,
     plan_drainage,
     river_cells,
     spacing_grid,
@@ -1613,6 +1617,7 @@ def _river_cells(  # noqa: PLR0913 - the land, lakes and relief, the seed, setti
     algorithm: int = epoch.CURRENT,
     outside_land: NDArray[np.bool_] | None = None,
     contact: ContactBlend | None = None,
+    outside_sizes: NDArray[np.int32] | None = None,
 ) -> tuple[NDArray[np.int32], NDArray[np.bool_], DrainagePlan, NDArray[np.int64]]:
     """Land cells grown after the rivers (epoch 64, ``epoch.RIVERS_FIRST``), the river pixels
     that are their borders, the drainage plan the rivers run down and the seed spacing of every
@@ -1623,7 +1628,9 @@ def _river_cells(  # noqa: PLR0913 - the land, lakes and relief, the seed, setti
     relief runs down the plan; the seeds are spaced by the vanilla sizes of the land's classes
     (``sizes``), the polar bands keep three times the spacing, and the larger rivers are walls
     the cells grow up to. The seeds are spaced on the height the decals will show
-    (``epoch.ROUGH_HILLS``)."""
+    (``epoch.ROUGH_HILLS``). From ``epoch.CONTACT_SIZES`` the spacing beside retained land grows
+    from the size of the retained locations there (``outside_sizes``, ``watersheds.contact_anchors``
+    and ``anchored_grid``) instead of ignoring them."""
     if sizes is None:
         message = (
             "Cells of this epoch are spaced by the game's locations; the size model is missing"
@@ -1689,6 +1696,23 @@ def _river_cells(  # noqa: PLR0913 - the land, lakes and relief, the seed, setti
         spacing=spacing,
     )
     del first
+    floor = 0
+    if algorithm >= epoch.CONTACT_SIZES and outside_sizes is not None:
+        if outside_land is None or outside_sizes.shape != land.shape:
+            message = "The retained locations' sizes must cover the window of the retained land"
+            raise ValueError(message)
+        # Beside retained land the plan grows from the retained locations' own sizes; the seeds
+        # of the rest of the land stay where the plan alone put them.
+        floor = grid_floor(land, sized)
+        sized = anchored_grid(
+            sized,
+            contact_anchors(
+                outside_sizes, spacing=spacing, narrowest=math.isqrt(settings.min_cell_px)
+            ),
+            land=land,
+            polar_rows=polar,
+            spacing=spacing,
+        )
     # The final cells beside the sea grow as large as their plan at the density of the inland
     # cells round them, moved by vanilla's offset of their ground on the coast, read on the cells
     # as they grow; the inland ones within a band of theirs (``watersheds._density_gains``).
@@ -1702,6 +1726,7 @@ def _river_cells(  # noqa: PLR0913 - the land, lakes and relief, the seed, setti
         coast=partial(coastal_offsets, sizes, height=surface, grid=climate, sea=sea, ground=ground),
         limit=MAX_LAND_PX if algorithm >= epoch.BOUNDED_CELLS else None,
         edges=(row0 == 0, row0 + land.shape[0] == map_height),
+        floor=floor,
     )
     del climate, surface, sea, ground
     return cells, walls, plan, sized
@@ -1975,6 +2000,7 @@ def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
     on_placed: Callable[[tuple[tuple[int, int], ...]], None] | None = None,
+    outside_sizes: NDArray[np.int32] | None = None,
 ) -> NewWorld:
     """Fill ``domain`` with generated land, sea and lake cells.
 
@@ -1998,7 +2024,10 @@ def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
     ``map_rows`` is the first global row and the height of the global raster when
     the domain is vertically cropped. Latitude and the polar bands use the map's rows.
     ``outside_land`` marks retained land against which an ordinary coastline may become
-    an inland contact. The routing and river mouths treat it as a closed boundary.
+    an inland contact. The routing and river mouths treat it as a closed boundary. From
+    ``epoch.CONTACT_SIZES`` ``outside_sizes`` (``continent_domains.contact_sizes``: the pixels
+    of the retained passable location on each pixel of ``outside_land``) sizes the cells that
+    touch it.
 
     The land cells, the sea cells and the relief depend only on the masks, so they are
     built beside each other when the machine has the cores and the memory for it.
@@ -2122,6 +2151,7 @@ def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
                     algorithm=algorithm,
                     outside_land=outside_land,
                     contact=contact,
+                    outside_sizes=outside_sizes,
                 ),
             ).result()
             del spread
