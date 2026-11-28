@@ -3385,6 +3385,14 @@ text = '''Conserver les Mamelouks'''
 source = "063f2a9ba88d6b2d"
 text = '''Sultanat de Damas indépendant'''
 
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''Royaumes africains'''
+
+["continent.realms.about"]
+source = "09b07d58fd7c1b1e"
+text = '''Un royaume choisi garde, sur des terres générées, son vrai nom, son dirigeant, son peuple et ses événements.'''
+
 ["phase.map"]
 source = "becea031a6e8a36b"
 text = '''Lecture de la carte du jeu'''

@@ -3385,6 +3385,14 @@ text = '''保留马穆鲁克'''
 source = "063f2a9ba88d6b2d"
 text = '''独立的大马士革苏丹国'''
 
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''非洲国家'''
+
+["continent.realms.about"]
+source = "09b07d58fd7c1b1e"
+text = '''所选国家会在生成的土地上保留其真实名称、统治者、人民和事件。'''
+
 ["phase.map"]
 source = "becea031a6e8a36b"
 text = '''正在读取游戏地图'''

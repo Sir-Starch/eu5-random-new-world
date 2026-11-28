@@ -39,6 +39,10 @@ STRINGS: Final[dict[str, str]] = {
     "continent.mamluks": "Mamluk holdings in Asia",
     "continent.mamluks.restore": "Keep Mamluks",
     "continent.mamluks.damascus": "Independent Sultanate of Damascus",
+    "continent.realms": "African realms",
+    "continent.realms.about": (
+        "A kept realm keeps its real name, ruler, people and events on generated land."
+    ),
     "continent.africa.asia_connection": "Require a land connection to Asia",
     "continent.africa.asia_connection.info": (
         "Africa can meet Asia anywhere along the Arabian shore or at the original land border. "

@@ -67,6 +67,7 @@ from PySide6.QtWidgets import (
 
 from rnw import __version__, parallel, worldfile, worldname
 from rnw import atlas as atlas_module
+from rnw.african_realms import REALMS
 from rnw.app import controls, diagnostics, discovery, random_types
 from rnw.app import quick as quick_settings
 from rnw.app.library import Placement
@@ -960,6 +961,7 @@ class MainWindow(QMainWindow):
             layout.addRow(switch, preset)
             self.regional_presets[name] = preset
         self._add_african_policies(layout)
+        self._add_african_realms(layout)
         self._add_asian_options(layout)
         self.iberia_connection: QCheckBox = QCheckBox(text("continent.africa.iberia_connection"))
         self.iberia_connection.setToolTip(text("continent.africa.iberia_connection.info"))
@@ -1032,6 +1034,28 @@ class MainWindow(QMainWindow):
             _ = combo.currentIndexChanged.connect(picked)
             layout.addRow(label, combo)
             self.african_policies[name] = label, combo
+
+    def _add_african_realms(self, layout: QFormLayout) -> None:
+        """The African realms the world can keep: a line of explanation and a box for each."""
+        self.realms_title: QLabel = QLabel(text("continent.realms"))
+        self.realms_about: QLabel = QLabel(text("continent.realms.about"))
+        self.realms_about.setWordWrap(True)
+        layout.addRow(self.realms_title)
+        layout.addRow(self.realms_about)
+        self.realm_boxes: dict[str, QCheckBox] = {}
+        names = self.controller.african_realm_names()
+
+        def realm_toggled(_checked: bool) -> None:  # noqa: FBT001 - Qt emits a positional bool.
+            self.controller.set_african_realms(
+                [tag for tag, box in self.realm_boxes.items() if box.isChecked()]
+            )
+
+        for row in REALMS:
+            box = QCheckBox(names[row.tag])
+            box.setStyleSheet("margin-left: 18px")
+            _ = box.toggled.connect(realm_toggled)
+            layout.addRow(box)
+            self.realm_boxes[row.tag] = box
 
     def _advanced_tab(self) -> QScrollArea:
         advanced, advanced_layout = self._scroll_page()
@@ -2058,6 +2082,23 @@ class MainWindow(QMainWindow):
             box.setEnabled(not busy)
         self.vanilla_asia_connection.setVisible(enabled and settings.require_asia_connection)
         self.iberia_required.setVisible(enabled and settings.iberia_connection != "off")
+        self._refresh_african_realms(settings, enabled=enabled, busy=busy)
+
+    def _refresh_african_realms(
+        self, settings: RegionalSettings, *, enabled: bool, busy: bool
+    ) -> None:
+        options = self.controller.african_realm_options()
+        names = self.controller.african_realm_names()
+        shown = enabled and bool(options)
+        self.realms_title.setVisible(shown)
+        self.realms_about.setVisible(shown)
+        for tag, box in self.realm_boxes.items():
+            _ = box.blockSignals(True)  # noqa: FBT003 - Qt synchronization
+            box.setText(names[tag])
+            box.setChecked(tag in settings.keep)
+            _ = box.blockSignals(False)  # noqa: FBT003 - Qt synchronization
+            box.setVisible(shown and tag in options)
+            box.setEnabled(not busy)
 
     def _refresh_regions(self, *, busy: bool) -> None:
         selection = self.controller.continent_selection()

@@ -226,6 +226,19 @@
                   </select>
                 </label>
               {/if}
+              {#if region.realm_options.length}
+                <div class="field realms">
+                  <span class="key">{t("continent.realms")}</span>
+                  <p class="hint">{t("continent.realms.about")}</p>
+                  {#each region.realm_options as tag (tag)}
+                    <Check checked={region.keep.includes(tag)} disabled={locked}
+                      label={region.realm_names[tag] ?? tag}
+                      onchange={(kept) => app.call("set_african_realms", {
+                        tags: kept ? [...region.keep, tag] : region.keep.filter((other) => other !== tag),
+                      })} />
+                  {/each}
+                </div>
+              {/if}
               {#if key === "africa"}
                 <Check checked={region.require_asia_connection} disabled={locked}
                   label={t("continent.africa.asia_connection")}
@@ -466,6 +479,9 @@
 <style>
   .sub {
     margin-left: 22px;
+  }
+  .realms {
+    margin-bottom: 6px;
   }
   .body {
     flex: 1;

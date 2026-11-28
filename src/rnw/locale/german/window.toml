@@ -3385,6 +3385,14 @@ text = '''Mamluken behalten'''
 source = "063f2a9ba88d6b2d"
 text = '''Unabhängiges Sultanat von Damaskus'''
 
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''Afrikanische Reiche'''
+
+["continent.realms.about"]
+source = "09b07d58fd7c1b1e"
+text = '''Ein gewähltes Reich behält auf generiertem Land seinen echten Namen, seinen Herrscher, sein Volk und seine Ereignisse.'''
+
 ["phase.map"]
 source = "becea031a6e8a36b"
 text = '''Lese die Karte des Spiels'''

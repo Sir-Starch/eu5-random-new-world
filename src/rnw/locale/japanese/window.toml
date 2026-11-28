@@ -3385,6 +3385,14 @@ text = '''マムルーク朝を維持'''
 source = "063f2a9ba88d6b2d"
 text = '''独立したダマスカス・スルタン国'''
 
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''アフリカの国家'''
+
+["continent.realms.about"]
+source = "09b07d58fd7c1b1e"
+text = '''選んだ国家は、生成された土地でも実在の国名、統治者、住民、イベントを保ちます。'''
+
 ["phase.map"]
 source = "becea031a6e8a36b"
 text = '''ゲームの地図を読み込み中'''

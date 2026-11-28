@@ -20,7 +20,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Final, Protocol, cast
 
 from rnw import __version__, atlas, epoch, history_presenter, landmask, worldfile, worldname
-from rnw.african_realms import REALM_TAGS
+from rnw.african_realms import REALM_TAGS, REALMS
 from rnw.app import (
     candidates,
     controls,
@@ -550,6 +550,22 @@ class Controller:
     def _african_realms_chosen(self) -> bool:
         africa = self._continent_document().get("africa")
         return isinstance(africa, dict) and bool(cast("dict[str, object]", africa).get("keep"))
+
+    def african_realm_options(self) -> list[str]:
+        """The realm tags the new world can keep: none when the chosen algorithm epoch has no
+        African realms."""
+        if self.algorithm < epoch.HABITABLE_AFRICAN_HOLDINGS:
+            return []
+        return [row.tag for row in REALMS]
+
+    def african_realm_names(self) -> dict[str, str]:
+        """The game's own name of each realm in the window's language (the installed game's
+        country texts, as the window shows culture and religion names); the realm's English name
+        where the game is not found or has no plain text for it."""
+        names = {row.tag: row.name for row in REALMS}
+        if self.game is not None:
+            names.update(gamenames.shown_names(self.game.directory, language(), frozenset(names)))
+        return names
 
     def set_african_realms(self, tags: Collection[str]) -> None:
         """The African realms kept on generated land (``rnw.african_realms``); none is the default.

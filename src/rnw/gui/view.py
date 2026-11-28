@@ -25,7 +25,6 @@ from PIL import Image
 
 from rnw import __version__, history_presenter, parallel, worldname
 from rnw import atlas as atlas_module
-from rnw.african_realms import REALMS
 from rnw.app import controls, library, quick, random_types, surroundings
 from rnw.app.gamenames import game_names
 from rnw.app.library import Placement
@@ -418,7 +417,8 @@ def _regions(
             "require_vanilla_asia_connection": settings.require_vanilla_asia_connection,
             "iberia_connection": settings.iberia_connection,
             "keep": list(settings.keep),
-            "realm_options": [row.tag for row in REALMS] if name == "africa" else [],
+            "realm_options": c.african_realm_options() if name == "africa" else [],
+            "realm_names": c.african_realm_names() if name == "africa" else {},
             "controls": [
                 {
                     **_control_info(control, controls.region_value(control, defaults)),

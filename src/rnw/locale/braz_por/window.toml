@@ -3385,6 +3385,14 @@ text = '''Manter os mamelucos'''
 source = "063f2a9ba88d6b2d"
 text = '''Sultanato de Damasco independente'''
 
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''Reinos africanos'''
+
+["continent.realms.about"]
+source = "09b07d58fd7c1b1e"
+text = '''Um reino escolhido conserva, em terras geradas, o nome, o governante, o povo e os eventos reais.'''
+
 ["phase.map"]
 source = "becea031a6e8a36b"
 text = '''Lendo o mapa do jogo'''
