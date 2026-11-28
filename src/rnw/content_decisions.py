@@ -1076,7 +1076,10 @@ def _retired_mamluks(table: _Table) -> None:
         "events",
         KEEP,
         "country_exists",
-        "battle_for_the_strait_events.55 flavor_geo.4 flavor_geo.6",
+        """
+        battle_for_the_strait_events.55 flavor_geo.4 flavor_geo.6
+        flavor_eth.20 flavor_eth.81 flavor_eth.82 flavor_eth.83 flavor_eth.84
+        """,
     )
 
 
