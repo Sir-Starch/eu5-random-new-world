@@ -63,6 +63,10 @@ def _words(value: str | Block) -> Iterable[str]:
         yield from _words(entry.value)
 
 
+ORGANIZATIONS: Final[str] = "15_"
+SEAT_PREFIX: Final[str] = "location:"
+
+
 def mentions(entry: Entry, names: set[str]) -> bool:
     """Whether an entry's key or any nested word is in ``names``."""
     if entry.key in names:
@@ -514,7 +518,46 @@ def prune_regional_setup(  # noqa: PLR0913 - bound geography, surviving seats an
             edits.deletions.append((offset, field.end))
             edits.insert(offset, target)
         prepared[name] = edits.apply(text)
-    return prune_setup(prepared, removed, pops_added, regional=True)
+    result = prune_setup(prepared, removed, pops_added, regional=True)
+    for name, text in result.texts.items():
+        if name.startswith(ORGANIZATIONS):
+            result.texts[name] = _rebind_seats(
+                name, text, removed, location_replacements, final_locations
+            )
+    return result
+
+
+def _rebind_seats(
+    name: str,
+    text: str,
+    removed: set[str],
+    location_replacements: Mapping[str, str],
+    final_locations: set[str],
+) -> str:
+    """Point the ``location:`` seats of the organisations that survive at the new places.
+
+    An organisation of a country the world keeps (the Ethiopian patriarchate, seated in
+    Alexandria) names a removed location by prefixed key, which the removal of records cannot
+    see. It follows the same replacement as every other removed place; none is an error.
+    """
+    edits = Edits()
+
+    def visit(block: Block) -> None:
+        for entry in block.entries:
+            if isinstance(entry.value, Block):
+                visit(entry.value)
+            elif entry.value.startswith(SEAT_PREFIX) and entry.value[len(SEAT_PREFIX) :] in removed:
+                old = entry.value[len(SEAT_PREFIX) :]
+                target = location_replacements.get(old)
+                if target is None or target in removed or target not in final_locations:
+                    message = f"{name}: {entry.key} needs a replacement for {old}"
+                    raise ValueError(message)
+                offset = entry.end - len(old)
+                edits.deletions.append((offset, entry.end))
+                edits.insert(offset, target)
+
+    visit(parse(text))
+    return edits.apply(text)
 
 
 def _gone_kin(record: Entry, ids: set[str]) -> list[Entry]:

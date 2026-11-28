@@ -340,6 +340,55 @@ def test_the_new_holdings_replace_the_old_ones_in_the_realms_own_record() -> Non
     assert "ruler = eth_ruler" in text
 
 
+ORGANIZATIONS = """international_organization_manager = {
+    add_international_organization = {
+        type = autocephalous_patriarchate
+        members = { ETH }
+        variables = { religion = religion:miaphysite seat = location:alexandria }
+    }
+    add_international_organization = {
+        type = autocephalous_patriarchate
+        members = { IFA }
+        variables = { seat = location:alexandria }
+    }
+}
+"""
+
+
+def _prune_with_organizations(replacements: dict[str, str]) -> str:
+    land, ground = _grid(10, 10, {(r, c): HIGH for r in range(10) for c in range(10)})
+    donors = realm_donors(SETUP, _row(5))
+    origin = _origin(_row(5), donors, (0, 0)) | dict.fromkeys(donors.keys, (0, 0))
+    start = reserve_realm(land, _row(5), origin, donors, reserved=(), ground=ground)
+    removed = {"ankober", "lalibela", "gonder", "axum", "harar", "zeila", "zula", "cairo"}
+    removed |= {"alexandria"}
+    final = set(land.points) | {"toledo"}
+    result = prune_regional_setup(
+        {
+            COUNTRIES_FILE: prepare_realm_start(start, SETUP, removed, final),
+            "15_orgs.txt": ORGANIZATIONS,
+        },
+        removed,
+        {},
+        location_replacements=replacements,
+        replacement_capitals={"ETH": start.capital},
+        final_locations=final,
+    )
+    return result.texts["15_orgs.txt"]
+
+
+def test_the_seat_of_a_kept_realms_organization_follows_the_replacement_of_its_place() -> None:
+    text = _prune_with_organizations({"alexandria": "loc_00_03"})
+    assert "seat = location:loc_00_03" in text
+    assert "alexandria" not in text
+    # The organization of a retired country went with its only member.
+    assert "IFA" not in text
+    with pytest.raises(ValueError, match="needs a replacement for alexandria"):
+        _ = _prune_with_organizations({})
+    with pytest.raises(ValueError, match="needs a replacement for alexandria"):
+        _ = _prune_with_organizations({"alexandria": "cairo"})
+
+
 def test_a_realm_cannot_take_a_removed_or_missing_holding() -> None:
     land, ground = _grid(6, 6, {(r, c): HIGH for r in range(6) for c in range(6)})
     donors = realm_donors(SETUP, _row(5))
