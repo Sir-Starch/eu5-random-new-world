@@ -8,9 +8,11 @@ from rnw.eu5_held_society import (
     EMPTY,
     HeldSocietyError,
     building_lines,
+    capacity_report,
     carry_society,
     institution_lines,
     pair_holdings,
+    parse_capacity_rules,
     read_donors,
 )
 from rnw.pdx import parse
@@ -156,3 +158,93 @@ def test_a_coastal_town_goes_to_the_shore_before_the_best_ground() -> None:
     assert shore == {"a": "cairo", "c": "alexandria", "b": "siwa"}
     # With no shore to give, the town still has a place.
     assert pair_holdings(donors, "cairo", holdings, "a", potential, {"a"}) == inland
+
+
+CAPACITY_TEXTS = {
+    "vegetation_text": """
+desert = { location_modifier = { local_population_capacity = 10 } }
+grasslands = { location_modifier = { local_population_capacity = 50 } }
+""",
+    "topography_text": """
+flatland = { movement_cost = 1.0 }
+mountains = { location_modifier = { local_population_capacity_modifier = -0.50 } }
+""",
+    "climate_text": """
+arid = { winter = none }
+mediterranean = { location_modifier = { local_population_capacity_modifier = 1.50 } }
+arctic = { location_modifier = { local_population_capacity_modifier = -0.33 } }
+""",
+    "ranks_text": """
+megalopolis = {
+    rank_modifier = { local_population_capacity = 400 local_population_capacity_modifier = 0.5 }
+}
+city = {
+    rank_modifier = { local_population_capacity = 100 local_population_capacity_modifier = 0.25 }
+}
+rural_settlement = { rank_modifier = { local_population_capacity_modifier = 0 } }
+""",
+}
+
+
+def test_capacity_report_computes_terrain_and_rank_capacity_against_donor_pops() -> None:
+    rules = parse_capacity_rules(**CAPACITY_TEXTS)
+    assert rules.capacity(vegetation="desert", climate="arid", topography="flatland") == 10_000
+    assert rules.capacity(vegetation="desert", climate="arid", topography="mountains") == 5_000
+    assert (
+        rules.capacity(vegetation="grasslands", climate="mediterranean", topography="flatland")
+        == 125_000
+    )
+    assert (
+        rules.capacity(
+            vegetation="grasslands", climate="mediterranean", topography="flatland", rank="city"
+        )
+        == 412_500
+    )
+    assert rules.capacity(vegetation="desert", climate="arctic", topography="mountains") == 1_700
+
+    donors = read_donors(TEXTS, {"cairo", "alexandria", "siwa"}, "MAM")
+    # cairo: 120_010 (megalopolis), alexandria: 41_750 (city), siwa: 2_000 (rural)
+    pairs = {"a": "cairo", "b": "alexandria", "c": "siwa"}
+    terrain = {
+        "a": ("grasslands", "arid", "flatland"),  # (50 + 400) * 1.5 = 675_000 >= 120_010
+        "b": ("desert", "arid", "mountains"),  # (10 + 100) * (1 - 0.5 + 0.25) = 82_500 >= 41_750
+        "c": ("desert", "arctic", "mountains"),  # 10 * 0.17 = 1_700 < 2_000 -> 300 over
+    }
+    report = capacity_report(rules, donors, pairs, terrain)
+    assert report.over_capacity == 1
+    assert report.excess_population == 300
+    assert report.total_population == 120_010 + 41_750 + 2_000
+    assert report.total_capacity == 675_000 + 82_500 + 1_700
+
+    # Verify exact single-holding over-capacity and excess count.
+    barren = capacity_report(
+        rules,
+        donors,
+        {"a": "siwa"},
+        {"a": ("desert", "arctic", "mountains")},
+    )
+    assert barren.over_capacity == 1
+    assert barren.excess_population == 300
+
+
+def test_capacity_report_rejects_unknown_terrain_or_missing_donor() -> None:
+    rules = parse_capacity_rules(**CAPACITY_TEXTS)
+    donors = read_donors(TEXTS, {"siwa"}, "MAM")
+    with pytest.raises(HeldSocietyError, match="Unknown vegetation"):
+        _ = rules.capacity(vegetation="tundra", climate="arid", topography="flatland")
+    with pytest.raises(HeldSocietyError, match="Missing donor"):
+        _ = capacity_report(rules, donors, {"a": "missing"}, {"a": ("desert", "arid", "flatland")})
+    with pytest.raises(HeldSocietyError, match="Missing terrain"):
+        _ = capacity_report(rules, donors, {"a": "siwa"}, {})
+
+
+def test_pairing_can_rank_population_capacity_ahead_of_farming_potential() -> None:
+    donors = read_donors(TEXTS, {"cairo", "alexandria", "siwa"}, "MAM")
+    holdings = ["a", "b", "c"]
+    # Desert river tile `c` has higher farming potential than non-river `b`, yet tiny capacity.
+    potential = {"a": 100, "b": 400, "c": 800}
+    capacity = {"a": 675_000, "b": 125_000, "c": 10_000}
+    by_potential = pair_holdings(donors, "cairo", holdings, "a", potential)
+    assert by_potential == {"a": "cairo", "c": "alexandria", "b": "siwa"}
+    by_capacity = pair_holdings(donors, "cairo", holdings, "a", potential, capacity=capacity)
+    assert by_capacity == {"a": "cairo", "b": "alexandria", "c": "siwa"}

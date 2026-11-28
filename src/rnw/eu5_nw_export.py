@@ -11,6 +11,7 @@ Old World is kept.
 
 from __future__ import annotations
 
+import math
 import re
 import zlib
 from collections import Counter, deque
@@ -71,6 +72,7 @@ from rnw.continent_world import (
 )
 from rnw.eu5_africa_start import (
     CAIRO,
+    IBERIAN_HOLDINGS,
     MAMLUKS,
     MOROCCO,
     african_land,
@@ -191,6 +193,7 @@ from rnw.eu5_held_society import (
     HeldSociety,
     carry_society,
     pair_holdings,
+    read_capacity_rules,
     read_donors,
 )
 from rnw.eu5_held_society import (
@@ -256,6 +259,7 @@ from rnw.eu5_natives import (
     country_names,
     country_records,
     holy_site_outputs,
+    land_graph,
     market_lines,
     new_tags,
     pop_lines,
@@ -471,7 +475,7 @@ if TYPE_CHECKING:
     from rnw.continent_world import ComposedWorld
     from rnw.eu5_africa_start import MamlukStart, MoroccoStart
     from rnw.eu5_islands import Moved
-    from rnw.eu5_natives import RegionalSocieties
+    from rnw.eu5_natives import RegionalPopulation, RegionalSocieties
     from rnw.eu5_remap import GeographicRemap
     from rnw.eu5_rewrite import SetupResult
     from rnw.eu5_start import Country, FinalStartPlan, PopCohort
@@ -802,6 +806,118 @@ def _land_character(  # noqa: PLR0913 - the plan reads the map, the world, the v
     return replace(world, classes=(*biomes.kinds, *world.classes[count:])), biomes, stats
 
 
+_AFRICA_SHORE_INNER: Final[int] = 200
+_AFRICA_SHORE_OUTER: Final[int] = 440
+_AFRICA_SHORE_WEIGHT: Final[int] = 900
+_IBERIA_SHORE_SOURCES: Final[tuple[str, ...]] = ("marbella", "algeciras", "gibraltar")
+_EGYPT_SHORE_SOURCES: Final[tuple[str, ...]] = ("alexandria", "rashid", "cairo")
+_SINAI_GATE_KEYS: Final[tuple[str, ...]] = ("el_arish", "qatya", "nekhel", "suez", "gaza", "cairo")
+_EGYPT_WEST_SHIFT: Final[int] = 120
+_DRY_CLIMATES: Final[frozenset[str]] = frozenset(
+    {"arid", "cold_arid", "hot_semi_arid", "cold_semi_arid"}
+)
+
+
+def _wrap_distance_sq(first: tuple[int, int], second: tuple[int, int], width: int) -> int:
+    across = abs(first[1] - second[1]) % width
+    return (first[0] - second[0]) ** 2 + min(across, width - across) ** 2
+
+
+def _shore_vote_weight(distance_px: int) -> int:
+    if distance_px >= _AFRICA_SHORE_OUTER:
+        return 0
+    if distance_px <= _AFRICA_SHORE_INNER:
+        return _AFRICA_SHORE_WEIGHT
+    span = _AFRICA_SHORE_OUTER - _AFRICA_SHORE_INNER
+    return _AFRICA_SHORE_WEIGHT * (_AFRICA_SHORE_OUTER - distance_px) // span
+
+
+def _apply_african_shore_votes(  # noqa: PLR0913 - keys, geometry arrays, attributes and vote table.
+    keys: Sequence[str],
+    *,
+    width: int,
+    col_offset: int,
+    classes: Sequence[CellClass],
+    centroids: NDArray[np.int64],
+    africa_cells: Sequence[int],
+    donor_points: NDArray[np.int64],
+    attributes: Mapping[str, Mapping[str, str]],
+    votes: dict[int, tuple[int, int]],
+) -> None:
+    """Anchor African contact shores toward habitable Mediterranean neighbours before voting."""
+    land_cells = [cell for cell in africa_cells if classes[cell] is CellClass.LAND]
+    if not land_cells:
+        return
+    points = {
+        cell: (int(centroids[cell, 0]), (int(centroids[cell, 1]) + col_offset) % width)
+        for cell in land_cells
+    }
+    by_key = {key: index for index, key in enumerate(keys)}
+
+    def donor_point(key: str) -> tuple[int, int]:
+        index = by_key[key]
+        return int(donor_points[index, 0]), int(donor_points[index, 1])
+
+    mor_donor = next((by_key[key] for key in _IBERIA_SHORE_SOURCES if key in by_key), None)
+    iberian_pts = [donor_point(key) for key in IBERIAN_HOLDINGS if key in by_key]
+    if mor_donor is not None and iberian_pts:
+        mor_gate = min(
+            land_cells,
+            key=lambda c: (min(_wrap_distance_sq(points[c], p, width) for p in iberian_pts), c),
+        )
+        origin = points[mor_gate]
+        for cell in land_cells:
+            weight = _shore_vote_weight(math.isqrt(_wrap_distance_sq(points[cell], origin, width)))
+            if weight > votes.get(cell, (0, 0))[1]:
+                votes[cell] = (mor_donor, weight)
+
+    egypt_donor = next((by_key[key] for key in _EGYPT_SHORE_SOURCES if key in by_key), None)
+    sinai_pts = [donor_point(key) for key in _SINAI_GATE_KEYS if key in by_key]
+    if egypt_donor is not None and sinai_pts:
+        mam_gate = min(
+            land_cells,
+            key=lambda c: (min(_wrap_distance_sq(points[c], p, width) for p in sinai_pts), c),
+        )
+        centre = (points[mam_gate][0], (points[mam_gate][1] - _EGYPT_WEST_SHIFT) % width)
+        for cell in land_cells:
+            weight = _shore_vote_weight(math.isqrt(_wrap_distance_sq(points[cell], centre, width)))
+            if weight <= 0:
+                continue
+            existing = votes.get(cell)
+            if (
+                existing is None
+                or attributes[keys[existing[0]]].get("climate", "") in _DRY_CLIMATES
+                or weight > existing[1]
+            ):
+                votes[cell] = (egypt_donor, weight)
+
+
+def _african_shore_votes(  # noqa: PLR0913 - shared coordinates, vanilla locations and votes.
+    game_map: Eu5Map,
+    shared: ComposedWorld,
+    africa: WorldRegion,
+    *,
+    vanilla: VanillaClimate,
+    attributes: Mapping[str, Mapping[str, str]],
+    votes: dict[int, tuple[int, int]],
+) -> None:
+    """Anchor Africa's Iberian and Sinai contact shores before regional biome smoothing."""
+    canvas, world = shared.canvas, shared.world
+    land = _land_count(africa.world)
+    africa_cells = [int(cell) for cell in shared.cell_ids["africa"][:land].tolist()]
+    _apply_african_shore_votes(
+        game_map.keys,
+        width=int(canvas.shape[1]),
+        col_offset=canvas.col0 - canvas.roll,
+        classes=world.classes,
+        centroids=world.centroids,
+        africa_cells=africa_cells,
+        donor_points=vanilla.locations.points,
+        attributes=attributes,
+        votes=votes,
+    )
+
+
 def composed_land_character(  # noqa: PLR0913 - common map, calibration and independent land plans.
     game_map: Eu5Map,
     shared: ComposedWorld,
@@ -815,6 +931,7 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
     seed: int,
     material_seed: int,
     sizes: SizeModel,
+    algorithm: int = 0,
 ) -> tuple[ComposedWorld, CellBiomes, dict[str, object]]:
     """Vote on all terrain once, with each continent's own wasteland and resource settings."""
     canvas, world = shared.canvas, shared.world
@@ -825,12 +942,15 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
     resource_regions: dict[str, MaterialRegion] = {}
     wasteland_regions: dict[str, WastelandRegion] = {}
     boundary_votes: dict[int, tuple[int, int]] = {}
+    africa_region: WorldRegion | None = None
     polar = np.zeros(count, dtype=bool)
     touches = np.unique(world.labels[[0, -1], :])
     polar[touches[(touches >= 0) & (touches < count)]] = True
     for region in islands:
         local = region.world
         name = region.domain.continent.key
+        if name == "africa":
+            africa_region = region
         land = _land_count(local)
         first = int(shared.cell_ids[name][0])
         cells = range(first, first + land)
@@ -867,6 +987,15 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
                 land_connection=frozenset(local.land_link.tolist()),
             ),
             derive_seed(seed, "continent", name),
+        )
+    if algorithm >= epoch.HABITABLE_AFRICAN_HOLDINGS and africa_region is not None:
+        _african_shore_votes(
+            game_map,
+            shared,
+            africa_region,
+            vanilla=vanilla,
+            attributes=attributes,
+            votes=boundary_votes,
         )
     biomes, stats = assign_biomes(
         game_map=game_map,
@@ -5083,6 +5212,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             seed=seed,
             material_seed=resources_seed,
             sizes=sizes,
+            algorithm=settings.algorithm,
         ),
     )
     vanilla_ports = read_ports(_read(game_dir, PORTS))
@@ -5228,6 +5358,56 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     )
 
 
+def _african_habitability(  # noqa: PLR0913 - game capacity rules, completed world and African profile.
+    game_dir: Path,
+    world: NewWorld,
+    plan: Plan,
+    biomes: CellBiomes,
+    river_pixels: NDArray[np.int64],
+    *,
+    profile: RegionalPopulation | None,
+    africa: RegionalSettings | None,
+    algorithm: int,
+) -> tuple[dict[str, int] | None, dict[str, int] | None]:
+    """Terrain-derived population capacity and farming potential for reserved African land."""
+    if (
+        algorithm < epoch.HABITABLE_AFRICAN_HOLDINGS
+        or africa is None
+        or profile is None
+        or (
+            africa.morocco is not MoroccoPolicy.RESTORE
+            and africa.mamluks is not MamlukPolicy.RESTORE
+        )
+    ):
+        return None, None
+    rules = read_capacity_rules(game_dir)
+    selection = {
+        index
+        for index, cell in enumerate(plan.cells)
+        if cell.kind is CellClass.LAND and cell.continent == "africa"
+    }
+    graph, cells = land_graph(
+        world,
+        biomes,
+        river_pixels,
+        profile,
+        selection=selection,
+        continent="africa",
+    )
+    capacity = {
+        plan.cells[index].key: rules.capacity(
+            vegetation=biomes.vegetation[index],
+            climate=biomes.climate[index],
+            topography=biomes.topography[index],
+        )
+        for index in selection
+    }
+    potential = {
+        plan.cells[cell].key: int(graph.potential[node]) for node, cell in enumerate(cells.cells)
+    }
+    return capacity, potential
+
+
 def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generated geography.
     game_dir: Path,
     plan: Plan,
@@ -5237,6 +5417,9 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     hierarchy: Mapping[str, Location],
     settings: RegionalSettings | None,
     remap: GeographicRemap,
+    *,
+    capacity: Mapping[str, int] | None = None,
+    potential: Mapping[str, int] | None = None,
 ) -> tuple[MoroccoStart | None, MamlukStart | None, GeographicRemap]:
     """Reserve the starting territory of both countries before regional history."""
     if settings is None or settings.morocco is None or settings.mamluks is None:
@@ -5245,7 +5428,15 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
         encoding="utf-8-sig"
     )
     land = african_land(plan, water, game_map.keys)
-    morocco = reserve_morocco(plan, land, original, settings.morocco, morocco_donors(country_text))
+    morocco = reserve_morocco(
+        plan,
+        land,
+        original,
+        settings.morocco,
+        morocco_donors(country_text),
+        capacity=capacity,
+        potential=potential,
+    )
     mamluks = reserve_mamluks(
         land,
         original,
@@ -5253,6 +5444,8 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
         {key for key, place in hierarchy.items() if place.continent == "africa"},
         reserved=morocco.africa,
         policy=settings.mamluks,
+        capacity=capacity,
+        potential=potential,
     )
     capitals = {"fez": morocco.capital} if morocco.capital else {}
     if mamluks.policy is MamlukPolicy.RESTORE:
@@ -5260,12 +5453,14 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     return morocco, mamluks, remap.with_locations(capitals)
 
 
-def _held_society(
+def _held_society(  # noqa: PLR0913 - installed data, finished land and optional capacities.
     game_dir: Path,
     plan: Plan,
     boot: RegionalSocieties,
     morocco: MoroccoStart | None,
     mamluks: MamlukStart | None,
+    *,
+    capacity: Mapping[str, int] | None = None,
 ) -> HeldSociety | None:
     """The 1337 society of the African holdings Morocco and the Mamluks keep, on generated land."""
     sides: list[tuple[str, str, tuple[str, ...], str, tuple[str, ...]]] = []
@@ -5297,7 +5492,15 @@ def _held_society(
     society = NO_HELD_SOCIETY
     for tag, donor_capital, holdings, capital, keys in sides:
         donors = read_donors(texts, keys, tag)
-        pairs = pair_holdings(donors, donor_capital, holdings, capital, potential, shore)
+        pairs = pair_holdings(
+            donors,
+            donor_capital,
+            holdings,
+            capital,
+            potential,
+            shore,
+            capacity=capacity,
+        )
         society = society.merge(carry_society(donors, pairs, tag))
     return society
 
@@ -5333,8 +5536,27 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
         )
     }
     africa = next((region for region in regions if region.key == "africa"), None)
+    africa_capacity, africa_potential = _african_habitability(
+        game_dir,
+        world,
+        plan,
+        biomes,
+        river_pixels,
+        profile=profiles.get("africa"),
+        africa=africa,
+        algorithm=settings.algorithm,
+    )
     morocco, mamluks, remap = reserve_african_countries(
-        game_dir, plan, prepared.shape, map_, original, hierarchy, africa, remap
+        game_dir,
+        plan,
+        prepared.shape,
+        map_,
+        original,
+        hierarchy,
+        africa,
+        remap,
+        capacity=africa_capacity,
+        potential=africa_potential,
     )
     held = (() if morocco is None else morocco.africa) + (() if mamluks is None else mamluks.africa)
     rules = installed_rules(base)
@@ -5411,7 +5633,9 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
             sacred=sacred.values(),
         )
         society = (
-            _held_society(game_dir, plan, boot, morocco, mamluks) if name == "africa" else None
+            _held_society(game_dir, plan, boot, morocco, mamluks, capacity=africa_capacity)
+            if name == "africa"
+            else None
         )
         if society is not None:
             held_society = held_society.merge(society)

@@ -79,8 +79,11 @@ applied to the retained heights before they are carried into the generated side,
 so both sides of the seam agree, and the target, its weight and the cap reach
 the decals by interpolation (two samples a location pixel), not as repeated
 whole pixels, so no pixel grid shows where the height slopes.
-Retained climate and vegetation supply a joint vote that weakens inland. Both
-sides of a dry junction blend into the same smooth height surface at decal
+Retained climate and vegetation supply a joint vote that weakens inland (from
+epoch 65, `HABITABLE_AFRICAN_HOLDINGS`, Africa's Iberian-strait and
+Sinai–Delta contact shores anchor their inland vote on Mediterranean grassland
+donors before regional smoothing so restored starts do not land solely on
+desert). Both sides of a dry junction blend into the same smooth height surface at decal
 resolution and fade back into their terrain within 64 location pixels. Close
 to the junction, ordinary ground variations replace the former beach and the
 line of biome-border materials. The location raster and retained location
@@ -265,7 +268,10 @@ Their 68 original African holdings are replaced by a connected territory of
 68 passable generated locations. For both countries the reservation prefers a
 direct border with retained holdings, then a validated strait. It grows along
 land borders and uses short navigable water routes when the component needs
-them to reach its full size. Wrapped distance ranks the eligible locations.
+them to reach its full size. Wrapped distance ranks the eligible locations in
+epochs 61–64; from epoch 65 (`HABITABLE_AFRICAN_HOLDINGS`), anchor choice and
+frontier expansion combine distance with terrain-derived population capacity
+(`eu5_held_society.capacity_report`), farming `potential` and neighbour cohesion.
 Morocco's reservation takes priority if both claims reach the same location.
 The 54 holdings nearest the original Cairo become cores, including the new
 capital, and the other 14 start integrated. Both reservations are made before
@@ -301,12 +307,15 @@ pops (types, sizes, cultures, religions), its rank and town setup, its market, i
 institutions and the buildings the country itself owned there (the Mamluk
 barracks, the royal court; unique monuments stay with their places, and other
 countries' trade offices are theirs) are written under the holding's own key. The
-capital takes the capital's (Cairo or Fez), a donor whose town is coastal goes to a
-holding with a sea if one is left, and the others pair by size to the best ground
-of the generated land (`societies` potential). Complexity, and so the development
-term, follows the donor's settled share. Town setups that copy another
-(`cairo_city`, `fez_city`) are resolved with their base, and a megalopolis develops
-with the cities. The other cells of the region keep the generated history.
+capital takes the capital's (Cairo or Fez, placed on habitable ground meeting
+the country's target capacity when available), a donor whose town is coastal goes
+to a holding with a sea if one is left, and the others pair by size to the best
+ground of the generated land (terrain-derived population capacity ahead of
+`societies` potential from epoch 65; `potential` alone in epochs 61–64).
+Complexity, and so the development term, follows the donor's settled share. Town
+setups that copy another (`cairo_city`, `fez_city`) are resolved with their base,
+and a megalopolis develops with the cities. The other cells of the region keep
+the generated history.
 
 [V-EXEC] The owner's combined world exported again has, for Morocco, 86 holdings
 with 1,812.2 thousand pops, 9 towns, one market and 5 buildings, and for the
@@ -314,6 +323,12 @@ Mamluks 68 holdings with 4,807.1 thousand pops, 6 towns (Cairo a megalopolis), o
 market and 7 buildings: the donors' totals exactly, where it had 2,927 and 634
 thousand pops of tribesmen only. The land, the other countries and America-only
 worlds are unchanged; the 884-file epoch-64 reference reproduces byte for byte.
+Across six exported epoch-65 seeds (Africa-only and combined worlds with EU5
+1.4.9 build 26655995 data), `HABITABLE_AFRICAN_HOLDINGS` reduced Morocco's
+terrain-over-capacity holdings from 6–40/86 (28.6k–264.5k excess pops) to 0/86
+(0.0k excess, matching vanilla's 0/86), and the Mamluks from 33–47/68
+(1,333.9k–2,249.2k excess) to 9/68 (202.1k static-capacity floor without
+farmland, below vanilla's 22/68 and 689.4k excess).
 
 ## One generation pipeline
 

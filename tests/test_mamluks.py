@@ -135,3 +135,58 @@ def test_independent_damascus_takes_the_asian_holdings_only() -> None:
     assert parse(final).block(*COUNTRIES_BLOCK, "MAM") is None
     assert parse(final).block(*COUNTRIES_BLOCK, "MEC") is not None
     assert "first = MAM" not in result.texts["12_diplomacy.txt"]
+
+
+def test_habitable_mamluk_reservation_avoids_barren_ground_while_legacy_stays_unchanged() -> None:
+    mamluks = parse(SETUP).block(*COUNTRIES_BLOCK, "MAM")
+    assert mamluks is not None
+    points = {
+        "moroccan": (5, 95),
+        "border_hub": (5, 93),
+        "desert_near": (5, 91),
+        "desert_far": (5, 90),
+        "fertile_west": (5, 78),
+        "fertile_nile": (5, 75),
+    }
+    routes = (
+        Route("border_hub", "desert_near"),
+        Route("desert_near", "desert_far"),
+        Route("border_hub", "fertile_west"),
+        Route("fertile_west", "fertile_nile"),
+    )
+    land = AfricanLand(points, 200, routes, borders=(("border_hub", "damascus", 0),))
+    capacity = {
+        "border_hub": 50_000,
+        "desert_near": 10_000,
+        "desert_far": 10_000,
+        "fertile_west": 125_000,
+        "fertile_nile": 125_000,
+    }
+    potential = {
+        "border_hub": 400,
+        "desert_near": 100,
+        "desert_far": 100,
+        "fertile_west": 850,
+        "fertile_nile": 900,
+    }
+
+    legacy = plan_mamluks(land, ORIGINAL, mamluks, OLD_AFRICA, reserved={"moroccan"})
+    assert set(legacy.africa) == {"border_hub", "desert_near", "desert_far"}
+    assert legacy.capital == "desert_far"
+
+    habitable = plan_mamluks(
+        land,
+        ORIGINAL,
+        mamluks,
+        OLD_AFRICA,
+        reserved={"moroccan"},
+        capacity=capacity,
+        potential=potential,
+    )
+    assert set(habitable.africa) == {"border_hub", "fertile_west", "fertile_nile"}
+    assert habitable.capital == "fertile_west"
+    assert habitable.capital in habitable.core
+    assert capacity[habitable.capital] == 125_000
+    assert len(habitable.core) == 2
+    assert len(habitable.integrated) == 1
+    assert "moroccan" not in habitable.africa

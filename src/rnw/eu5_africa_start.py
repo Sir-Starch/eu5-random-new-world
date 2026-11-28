@@ -6,6 +6,7 @@
 from __future__ import annotations
 
 import heapq
+import math
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Final
 
@@ -42,6 +43,12 @@ CASTILE: Final[str] = "CAS"
 GRANADA: Final[str] = "GRA"
 IBERIAN_HOLDINGS: Final[tuple[str, ...]] = ("ronda", "algeciras", "gibraltar", "marbella")
 AFRICAN_HOLDINGS: Final[int] = 86
+MOROCCO_TARGET_CAPACITY: Final[int] = 50_000
+MAMLUK_TARGET_CAPACITY: Final[int] = 100_000
+_DESERT_CAPACITY_K: Final[int] = 25
+_ANCHOR_WINDOW_PX: Final[int] = 200
+_CAP_CAP_K: Final[int] = 125
+_COHESION_WEIGHT: Final[int] = 120
 COUNTRIES_FILE: Final[str] = "10_countries.txt"
 COUNTRIES_BLOCK: Final[tuple[str, ...]] = ("countries", "countries")
 type Point = tuple[int, int]
@@ -83,6 +90,26 @@ def _distance(first: Point, second: Point, width: int) -> int:
     return (first[0] - second[0]) ** 2 + min(across, width - across) ** 2
 
 
+def _habitability_penalty(
+    key: str,
+    capacity: Mapping[str, int] | None,
+    potential: Mapping[str, int] | None,
+    target_capacity: int,
+) -> int:
+    """Penalty combining population-capacity deficit (dominant) and low farming potential."""
+    deficit = 0
+    if capacity is not None:
+        cap_k = capacity.get(key, 0) // PERMILLE
+        target_k = target_capacity // PERMILLE
+        deficit = (
+            max(0, _DESERT_CAPACITY_K - cap_k) * 60
+            + max(0, target_k - cap_k) * 40
+            - min(cap_k, _CAP_CAP_K)
+        )
+    pot_penalty = (PERMILLE - potential.get(key, 0)) // 2 if potential is not None else 0
+    return deficit + pot_penalty
+
+
 @dataclass(frozen=True, slots=True)
 class AfricanLand:
     """Passable African locations, their routes and contacts with retained territory."""
@@ -92,12 +119,15 @@ class AfricanLand:
     routes: Sequence[Route]
     borders: Collection[tuple[str, str, int]] = ()
 
-    def holdings(
+    def holdings(  # noqa: PLR0913 - origins, quota, reservations and optional habitability maps.
         self,
         origins: Mapping[str, Point],
         count: int,
         *,
         reserved: Collection[str] = (),
+        capacity: Mapping[str, int] | None = None,
+        potential: Mapping[str, int] | None = None,
+        target_capacity: int = MOROCCO_TARGET_CAPACITY,
     ) -> tuple[str, ...]:
         """Grow one connected holding, starting at an owned border where possible."""
         available = self.points.keys() - reserved
@@ -116,34 +146,106 @@ class AfricanLand:
         for local, old, steps in self.borders:
             if local in available and old in origins:
                 anchors[local] = min(steps, anchors.get(local, steps))
-        anchor, limit = _holding_anchor(neighbours, distance, anchors, reaches, count)
-
-        frontier = [(0, distance[anchor], 0, anchor)]
-        added: dict[str, None] = {}
-        while frontier and len(added) < count:
-            _, _, _, key = heapq.heappop(frontier)
-            if key in added:
-                continue
-            added[key] = None
-            for steps, cost, other in neighbours[key]:
-                if steps <= limit and other not in added:
-                    heapq.heappush(frontier, (steps, distance[other], cost, other))
+        if capacity is None and potential is None:
+            anchor, limit = _holding_anchor(neighbours, distance, anchors, reaches, count)
+            frontier = [(0, distance[anchor], 0, anchor)]
+            added: dict[str, None] = {}
+            while frontier and len(added) < count:
+                _, _, _, key = heapq.heappop(frontier)
+                if key in added:
+                    continue
+                added[key] = None
+                for steps, cost, other in neighbours[key]:
+                    if steps <= limit and other not in added:
+                        heapq.heappush(frontier, (steps, distance[other], cost, other))
+        else:
+            anchor, limit = _holding_anchor(
+                neighbours,
+                distance,
+                anchors,
+                reaches,
+                count,
+                capacity=capacity,
+                potential=potential,
+                target_capacity=target_capacity,
+            )
+            added = _habitable_holdings(
+                self.points,
+                self.width,
+                neighbours,
+                distance,
+                anchor=anchor,
+                limit=limit,
+                count=count,
+                capacity=capacity,
+                potential=potential,
+                target_capacity=target_capacity,
+            )
         if len(added) != count:
             message = f"The African holdings have only {len(added)} connected locations of {count}"
             raise AfricanStartError(message)
         return tuple(added)
 
 
-def _holding_anchor(
+def _habitable_holdings(  # noqa: PLR0913 - graph, habitability inputs and expansion budget.
+    points: Mapping[str, Point],
+    width: int,
+    neighbours: Mapping[str, Sequence[tuple[int, int, str]]],
+    distance: Mapping[str, int],
+    *,
+    anchor: str,
+    limit: int,
+    count: int,
+    capacity: Mapping[str, int] | None,
+    potential: Mapping[str, int] | None,
+    target_capacity: int,
+) -> dict[str, None]:
+    """Expand one cohesive connected holding from ``anchor``, favouring habitable ground."""
+    anchor_px = math.isqrt(distance[anchor])
+    base_cache: dict[str, int] = {}
+
+    def node_base(key: str) -> int:
+        cached = base_cache.get(key)
+        if cached is not None:
+            return cached
+        radial = max(0, math.isqrt(distance[key]) - anchor_px)
+        spread = math.isqrt(_distance(points[key], points[anchor], width)) // 2
+        value = _habitability_penalty(key, capacity, potential, target_capacity) + radial + spread
+        base_cache[key] = value
+        return value
+
+    frontier = [(0, node_base(anchor), 0, anchor)]
+    added: dict[str, None] = {}
+    in_degree: dict[str, int] = {}
+    while frontier and len(added) < count:
+        _, _, _, key = heapq.heappop(frontier)
+        if key in added:
+            continue
+        added[key] = None
+        for steps, cost, other in neighbours[key]:
+            if steps <= limit and other not in added:
+                degree = in_degree.get(other, 0) + 1
+                in_degree[other] = degree
+                score = node_base(other) - degree * _COHESION_WEIGHT
+                heapq.heappush(frontier, (steps, score, cost, other))
+    return added
+
+
+def _holding_anchor(  # noqa: PLR0913 - graph, reachability and optional habitability inputs.
     neighbours: Mapping[str, Sequence[tuple[int, int, str]]],
     distance: Mapping[str, int],
     anchors: Mapping[str, int],
     reaches: Collection[int],
     count: int,
+    *,
+    capacity: Mapping[str, int] | None = None,
+    potential: Mapping[str, int] | None = None,
+    target_capacity: int = MOROCCO_TARGET_CAPACITY,
 ) -> tuple[str, int]:
     """Choose an anchor in a component that can supply the full quota of land."""
-    choices: list[tuple[int, int, int, str]] = []
+    choices: list[tuple[int, int, int, int, str]] = []
     unconnected = max(anchors.values(), default=0) + 1
+    habitable = capacity is not None or potential is not None
     for limit in sorted(reaches):
         unseen = set(neighbours)
         while unseen:
@@ -153,15 +255,45 @@ def _holding_anchor(
                     if steps <= limit and other in unseen:
                         unseen.remove(other)
                         component.append(other)
-            if len(component) >= count:
+            if len(component) < count:
+                continue
+            if not habitable:
                 anchor = min(
                     component, key=lambda key: (anchors.get(key, unconnected), distance[key], key)
                 )
-                choices.append((anchors.get(anchor, unconnected), limit, distance[anchor], anchor))
+                choices.append(
+                    (anchors.get(anchor, unconnected), limit, 0, distance[anchor], anchor)
+                )
+                continue
+            tier = min(anchors.get(key, unconnected) for key in component)
+            if tier < unconnected:
+                candidates = [key for key in component if anchors.get(key, unconnected) == tier]
+                base_px = min(math.isqrt(distance[key]) for key in candidates)
+            else:
+                base_px = min(math.isqrt(distance[key]) for key in component)
+                candidates = [
+                    key
+                    for key in component
+                    if math.isqrt(distance[key]) <= base_px + _ANCHOR_WINDOW_PX
+                ]
+            best = min(
+                candidates,
+                key=lambda key: (
+                    _habitability_penalty(key, capacity, potential, target_capacity)
+                    + max(0, math.isqrt(distance[key]) - base_px) * 2,
+                    distance[key],
+                    key,
+                ),
+            )
+            best_score = (
+                _habitability_penalty(best, capacity, potential, target_capacity)
+                + max(0, math.isqrt(distance[best]) - base_px) * 2
+            )
+            choices.append((tier, limit, best_score, distance[best], best))
     if not choices:
         message = f"Africa has no connected territory of {count} passable locations"
         raise AfricanStartError(message)
-    _, limit, _, anchor = min(choices)
+    _, limit, _, _, anchor = min(choices)
     return anchor, limit
 
 
@@ -202,10 +334,36 @@ def african_land(
     return AfricanLand(points, int(world.labels.shape[1]), routes, borders)
 
 
+def _pick_capital(
+    africa: AfricanLand,
+    target: Point,
+    owned: Sequence[str],
+    *,
+    capacity: Mapping[str, int] | None,
+    target_capacity: int,
+) -> str:
+    """Pick the nearest holding to ``target``, preferring one that meets ``target_capacity``."""
+    if capacity is None:
+        return min(
+            owned, key=lambda key: (_distance(africa.points[key], target, africa.width), key)
+        )
+    return min(
+        owned,
+        key=lambda key: (
+            max(0, target_capacity - capacity.get(key, 0)),
+            _distance(africa.points[key], target, africa.width),
+            key,
+        ),
+    )
+
+
 def plan_morocco(
     africa: AfricanLand,
     original: Mapping[str, Point],
     policy: MoroccoPolicy = DEFAULT_MOROCCO_POLICY,
+    *,
+    capacity: Mapping[str, int] | None = None,
+    potential: Mapping[str, int] | None = None,
 ) -> MoroccoStart:
     """Reserve connected land by the Iberian holdings and put the capital near Fez."""
     if policy is not MoroccoPolicy.RESTORE:
@@ -217,9 +375,19 @@ def plan_morocco(
     if africa.width <= 0 or len(africa.points) < AFRICAN_HOLDINGS:
         message = f"Morocco requires {AFRICAN_HOLDINGS} passable locations in generated Africa"
         raise AfricanStartError(message)
-    owned = africa.holdings({key: original[key] for key in IBERIAN_HOLDINGS}, AFRICAN_HOLDINGS)
-    capital = min(
-        owned, key=lambda key: (_distance(africa.points[key], original["fez"], africa.width), key)
+    owned = africa.holdings(
+        {key: original[key] for key in IBERIAN_HOLDINGS},
+        AFRICAN_HOLDINGS,
+        capacity=capacity,
+        potential=potential,
+        target_capacity=MOROCCO_TARGET_CAPACITY,
+    )
+    capital = _pick_capital(
+        africa,
+        original["fez"],
+        owned,
+        capacity=capacity,
+        target_capacity=MOROCCO_TARGET_CAPACITY,
     )
     return MoroccoStart(policy, owned, capital)
 
@@ -237,15 +405,24 @@ def morocco_donors(text: str) -> tuple[str, ...]:
     return donors
 
 
-def reserve_morocco(
+def reserve_morocco(  # noqa: PLR0913 - finished geography, policy and optional habitability inputs.
     plan: Plan,
     africa: AfricanLand,
     original: Mapping[str, Point],
     policy: MoroccoPolicy,
     donors: tuple[str, ...] = (),
+    *,
+    capacity: Mapping[str, int] | None = None,
+    potential: Mapping[str, int] | None = None,
 ) -> MoroccoStart:
     """Reserve 1337 ownership against the finished passable African locations."""
-    start = plan_morocco(africa, original, policy)
+    start = plan_morocco(
+        africa,
+        original,
+        policy,
+        capacity=capacity,
+        potential=potential,
+    )
     if start.capital:
         province = next(cell.province for cell in plan.cells if cell.key == start.capital)
         return replace(start, capital_province=province, donors=donors)
@@ -260,6 +437,8 @@ def plan_mamluks(  # noqa: PLR0913 - original ownership and both maps.
     *,
     reserved: Collection[str] = (),
     policy: MamlukPolicy = MamlukPolicy.RESTORE,
+    capacity: Mapping[str, int] | None = None,
+    potential: Mapping[str, int] | None = None,
 ) -> MamlukStart:
     """Reserve the same amount of land as in the installed 1337 start."""
     owned = owned_locations(territory)
@@ -292,17 +471,36 @@ def plan_mamluks(  # noqa: PLR0913 - original ownership and both maps.
         message = f"The Mamluks require {len(replaced)} unreserved passable locations in Africa"
         raise AfricanStartError(message)
     holdings = africa.holdings(
-        {key: original[key] for key in asia}, len(replaced), reserved=reserved
+        {key: original[key] for key in asia},
+        len(replaced),
+        reserved=reserved,
+        capacity=capacity,
+        potential=potential,
+        target_capacity=MAMLUK_TARGET_CAPACITY,
     )
     ranked = sorted(
         holdings,
         key=lambda key: (_distance(africa.points[key], original[CAIRO], africa.width), key),
     )
+    chosen_capital = _pick_capital(
+        africa,
+        original[CAIRO],
+        holdings,
+        capacity=capacity,
+        target_capacity=MAMLUK_TARGET_CAPACITY,
+    )
+    if chosen_capital == ranked[0]:
+        core_keys = tuple(ranked[:core_count])
+        integrated_keys = tuple(ranked[core_count:])
+    else:
+        others = [key for key in ranked if key != chosen_capital]
+        core_keys = (chosen_capital, *others[: core_count - 1])
+        integrated_keys = tuple(others[core_count - 1 :])
     return MamlukStart(
         frozenset(asia),
-        tuple(ranked[:core_count]),
-        tuple(ranked[core_count:]),
-        ranked[0],
+        core_keys,
+        integrated_keys,
+        chosen_capital,
         policy,
         tuple(sorted(replaced)),
     )
@@ -316,6 +514,8 @@ def reserve_mamluks(  # noqa: PLR0913 - the installed setup and finished map.
     *,
     reserved: Collection[str],
     policy: MamlukPolicy,
+    capacity: Mapping[str, int] | None = None,
+    potential: Mapping[str, int] | None = None,
 ) -> MamlukStart:
     mamluks = _countries(text).block(MAMLUKS)
     if mamluks is None:
@@ -328,6 +528,8 @@ def reserve_mamluks(  # noqa: PLR0913 - the installed setup and finished map.
         original_africa,
         reserved=reserved,
         policy=policy,
+        capacity=capacity,
+        potential=potential,
     )
 
 

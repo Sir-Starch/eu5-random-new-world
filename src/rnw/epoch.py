@@ -155,6 +155,9 @@ REGIONAL_LOCATION_DEFAULTS: Final[int] = 64  # 1.3.0: normal land uses regional 
 FORMABLE_REBINDING: Final[int] = (
     65  # 1.3.1: formable rebinding checks religion, caps thinness floor and scales area counts.
 )
+HABITABLE_AFRICAN_HOLDINGS: Final[int] = (
+    65  # 1.3.1: African contact shores and country reservations prefer habitable land.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -176,6 +179,7 @@ SWITCHES: Final[dict[str, int]] = {
     "OCEANIAN_ISLANDS": OCEANIAN_ISLANDS,
     "REGIONAL_LOCATION_DEFAULTS": REGIONAL_LOCATION_DEFAULTS,
     "FORMABLE_REBINDING": FORMABLE_REBINDING,
+    "HABITABLE_AFRICAN_HOLDINGS": HABITABLE_AFRICAN_HOLDINGS,
 }
 
 

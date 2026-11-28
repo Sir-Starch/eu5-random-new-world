@@ -18,6 +18,7 @@ from rnw.pdx import Block, parse
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Mapping, Sequence
+    from pathlib import Path
 
 PERMILLE: Final[int] = 1000
 # Pop types that farm or trade; a location of tribesmen alone is not settled.
@@ -30,6 +31,11 @@ POPS_FILE: Final[str] = "06_pops.txt"
 TOWNS_FILE: Final[str] = "07_cities_and_buildings.txt"
 MARKETS_FILE: Final[str] = "03_markets.txt"
 INSTITUTIONS_FILE: Final[str] = "08_institutions.txt"
+VEGETATION_FILE: Final[str] = "game/in_game/common/vegetation/00_default.txt"
+TOPOGRAPHY_FILE: Final[str] = "game/in_game/common/topography/00_default.txt"
+CLIMATE_FILE: Final[str] = "game/in_game/common/climates/00_default.txt"
+RANKS_FILE: Final[str] = "game/in_game/common/location_ranks/00_default.txt"
+DEFAULT_RANK: Final[str] = "rural_settlement"
 
 
 class HeldSocietyError(ValueError):
@@ -96,8 +102,174 @@ EMPTY: Final[HeldSociety] = HeldSociety({}, {}, (), {}, {}, ())
 
 
 def _milli(value: str) -> int:
-    whole, _, fraction = value.partition(".")
-    return int(whole or "0") * PERMILLE + int((fraction + "000")[:3])
+    sign = -1 if value.startswith("-") else 1
+    whole, _, fraction = value.lstrip("+-").partition(".")
+    return sign * (int(whole or "0") * PERMILLE + int((fraction + "000")[:3]))
+
+
+@dataclass(frozen=True, slots=True)
+class CapacityTerm:
+    """Flat ``local_population_capacity`` (milli-pops) and modifier (permille)."""
+
+    flat: int = 0
+    modifier: int = 0
+
+
+def _term(table: Mapping[str, CapacityTerm], key: str, kind: str) -> CapacityTerm:
+    term = table.get(key)
+    if term is None:
+        message = f"Unknown {kind} for population capacity: {key}"
+        raise HeldSocietyError(message)
+    return term
+
+
+@dataclass(frozen=True, slots=True)
+class CapacityRules:
+    """Terrain and rank rules for EU5's ``local_population_capacity``."""
+
+    vegetation: Mapping[str, CapacityTerm]
+    topography: Mapping[str, CapacityTerm]
+    climate: Mapping[str, CapacityTerm]
+    ranks: Mapping[str, CapacityTerm]
+
+    def capacity(
+        self,
+        *,
+        vegetation: str,
+        climate: str,
+        topography: str,
+        rank: str = DEFAULT_RANK,
+    ) -> int:
+        """Terrain- and rank-derived population capacity in milli-pops."""
+        terms = (
+            _term(self.vegetation, vegetation, "vegetation"),
+            _term(self.climate, climate, "climate"),
+            _term(self.topography, topography, "topography"),
+            _term(self.ranks, rank or DEFAULT_RANK, "location rank"),
+        )
+        flat = sum(term.flat for term in terms)
+        modifier = PERMILLE + sum(term.modifier for term in terms)
+        return flat * max(0, modifier) // PERMILLE
+
+
+@dataclass(frozen=True, slots=True)
+class HoldingCapacity:
+    """Donor population against terrain-derived population capacity for one holding."""
+
+    key: str
+    donor: str
+    population: int
+    capacity: int
+
+    @property
+    def excess(self) -> int:
+        return max(0, self.population - self.capacity)
+
+
+@dataclass(frozen=True, slots=True)
+class CapacityReport:
+    """How many paired holdings and pops exceed their terrain-derived capacity."""
+
+    holdings: tuple[HoldingCapacity, ...]
+    over_capacity: int
+    excess_population: int
+    total_population: int
+    total_capacity: int
+
+
+def _read_capacity_terms(text: str, block_name: str) -> dict[str, CapacityTerm]:
+    terms: dict[str, CapacityTerm] = {}
+    for entry in parse(text).entries:
+        if entry.key is None or not isinstance(entry.value, Block):
+            continue
+        modifier = entry.value.block(block_name)
+        flat = 0
+        scale = 0
+        if modifier is not None:
+            if (capacity := modifier.first("local_population_capacity")) is not None and isinstance(
+                capacity.value, str
+            ):
+                flat = _milli(capacity.value)
+            if (
+                factor := modifier.first("local_population_capacity_modifier")
+            ) is not None and isinstance(factor.value, str):
+                scale = _milli(factor.value)
+        terms[entry.key] = CapacityTerm(flat=flat, modifier=scale)
+    return terms
+
+
+def parse_capacity_rules(
+    *,
+    vegetation_text: str,
+    topography_text: str,
+    climate_text: str,
+    ranks_text: str,
+) -> CapacityRules:
+    """Parse terrain and rank ``local_population_capacity`` definitions."""
+    rules = CapacityRules(
+        vegetation=_read_capacity_terms(vegetation_text, "location_modifier"),
+        topography=_read_capacity_terms(topography_text, "location_modifier"),
+        climate=_read_capacity_terms(climate_text, "location_modifier"),
+        ranks=_read_capacity_terms(ranks_text, "rank_modifier"),
+    )
+    if not all((rules.vegetation, rules.topography, rules.climate, rules.ranks)):
+        message = "Missing population capacity definitions in game rules"
+        raise HeldSocietyError(message)
+    return rules
+
+
+def read_capacity_rules(game_dir: Path) -> CapacityRules:
+    """Read terrain and rank ``local_population_capacity`` definitions from an installation."""
+    return parse_capacity_rules(
+        vegetation_text=(game_dir / VEGETATION_FILE).read_text(encoding="utf-8-sig"),
+        topography_text=(game_dir / TOPOGRAPHY_FILE).read_text(encoding="utf-8-sig"),
+        climate_text=(game_dir / CLIMATE_FILE).read_text(encoding="utf-8-sig"),
+        ranks_text=(game_dir / RANKS_FILE).read_text(encoding="utf-8-sig"),
+    )
+
+
+def capacity_report(
+    rules: CapacityRules,
+    donors: Mapping[str, Donor],
+    pairs: Mapping[str, str],
+    terrain: Mapping[str, tuple[str, str, str]],
+) -> CapacityReport:
+    """Compare each paired holding's donor population against its terrain-derived capacity.
+
+    ``terrain`` maps each holding key to ``(vegetation, climate, topography)``.
+    """
+    rows: list[HoldingCapacity] = []
+    for holding, donor_key in sorted(pairs.items()):
+        if donor_key not in donors:
+            message = f"Missing donor {donor_key} for holding {holding}"
+            raise HeldSocietyError(message)
+        if holding not in terrain:
+            message = f"Missing terrain attributes for holding {holding}"
+            raise HeldSocietyError(message)
+        donor = donors[donor_key]
+        vegetation, climate, topography = terrain[holding]
+        rank = donor.rank[0] if donor.rank is not None else DEFAULT_RANK
+        capacity = rules.capacity(
+            vegetation=vegetation,
+            climate=climate,
+            topography=topography,
+            rank=rank,
+        )
+        rows.append(
+            HoldingCapacity(
+                key=holding,
+                donor=donor_key,
+                population=donor.population,
+                capacity=capacity,
+            )
+        )
+    return CapacityReport(
+        holdings=tuple(rows),
+        over_capacity=sum(1 for row in rows if row.population > row.capacity),
+        excess_population=sum(row.excess for row in rows),
+        total_population=sum(row.population for row in rows),
+        total_capacity=sum(row.capacity for row in rows),
+    )
 
 
 def _pops_of(texts: Mapping[str, str], keys: Collection[str]) -> dict[str, tuple[PopCohort, ...]]:
@@ -218,10 +390,14 @@ def pair_holdings(  # noqa: PLR0913, PLR0917 - the donors, the holdings and the 
     capital: str,
     potential: Mapping[str, int],
     coastal: Collection[str] = (),
+    *,
+    capacity: Mapping[str, int] | None = None,
 ) -> dict[str, str]:
     """Holding -> donor: capital to capital, coastal towns to the shore, then size to ground.
 
     Within each step the largest donors take the holdings with the best ground.
+    When ``capacity`` is given, terrain capacity outranks raw farming potential before potential
+    breaks ties.
     """
     if len(donors) != len(holdings) or capital not in holdings or donor_capital not in donors:
         message = "Holdings and donors do not pair one to one around their capitals"
@@ -233,7 +409,11 @@ def pair_holdings(  # noqa: PLR0913, PLR0917 - the donors, the holdings and the 
     )
     places = sorted(
         (key for key in holdings if key != capital),
-        key=lambda key: (-potential.get(key, 0), key),
+        key=(
+            (lambda key: (-potential.get(key, 0), key))
+            if capacity is None
+            else (lambda key: (-capacity.get(key, 0), -potential.get(key, 0), key))
+        ),
     )
     shore = [key for key in places if key in coastal]
     for donor in [key for key in others if donors[key].coastal][: len(shore)]:

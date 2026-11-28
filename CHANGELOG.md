@@ -4,6 +4,8 @@
 
 - **Historical formables and regional decisions (epoch 65):** respect required religions alongside cultural gates when rebinding formables (explicitly disabling tags whose culture-and-religion combination does not appear), stop disabling large-territory formables on generated continents when their people hold at least a six-location zone core, and scale area location-count thresholds in reused decisions such as `maghreb_masters_of_the_sahara` to the generated area's size.
 
+- **Morocco and Mamluk habitability (epoch 65):** anchor Africa's Iberian-strait and Sinai–Delta shores toward habitable Mediterranean grassland and select, pair and place capital holdings for Morocco and the Mamluks by terrain population capacity and farming potential, keeping starting populations within local capacity instead of stranding them on desert.
+
 ## 1.3.0 — 2026-11-26
 
 - **Generate Africa and Oceania alongside or instead of America**, in one world and one mod. Each continent has its own world type, quick questions, Advanced settings, whole-map sketches and drawable sheet in the land editor; **Keep the real Americas** can run alongside generated Africa and Oceania.
