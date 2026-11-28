@@ -130,7 +130,9 @@ Ronda, Algeciras, Gibraltar and Marbella.
   Sunni Levantine monarchy with Damascus as its capital.
 
 **African realms** (off by default) lets a generated Africa keep Ethiopia, Kilwa or Mali, the
-three African countries with the most content of their own after Morocco and the Mamluks. A kept
+three African countries with the most content of their own after Morocco and the Mamluks. The
+group sits under the Morocco and Mamluk choices of Africa, with a check box for each realm under
+the name the game gives it in your language; it shows only while Africa is on. A kept
 realm keeps its real name, ruler, dynasty, characters and events. Its real people, towns, markets
 and buildings move onto connected generated holdings (45 for Ethiopia, 21 for Kilwa and 21 for
 Mali, the land each owned in 1337), which the generator picks where the ground suits the realm:

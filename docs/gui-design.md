@@ -216,7 +216,7 @@ the basics as lists (land, native peoples, native states, extraordinary peoples,
 turbulence, gold and silver), asked of every continent in its own block and answered from that
 continent's own type (`quick.py`, `set_quick` for America, `set_region_quick` for the others; the Qt
 window has a group of them for each continent that is on); America's real Americas and oceans;
-Africa's Morocco, Mamluks and connection to Asia; and each continent's reveal at the start; then The whole world: the sea route around it
+Africa's Morocco, Mamluks, kept realms (a check box for each, named as the game names it, in both windows) and connection to Asia; and each continent's reveal at the start; then The whole world: the sea route around it
 and the lobby cover, shown while any land is generated; then seed and code), Advanced (a switch
 between the continents that are on, each with its count of changed values; the exact values of
 the chosen continent by group; Reset all gives back every continent's exact values and keeps the
