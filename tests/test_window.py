@@ -550,6 +550,56 @@ def test_the_iberian_options_fit_the_smallest_supported_window_in_every_language
 
 
 @pytest.mark.usefixtures("application")
+@pytest.mark.parametrize("language", sorted(LANGUAGE_NAMES))
+def test_the_african_realms_are_chosen_in_the_window_and_fit_in_every_language(
+    tmp_path: Path, fake_export: Exporter, language: str
+) -> None:
+    set_language(language)
+    try:
+        window = _window(tmp_path, fake_export)
+        window.resize(1080, 760)
+        window.show()
+        QApplication.processEvents()
+        boxes = window.realm_boxes
+        assert list(boxes) == ["ETH", "ZAN", "MAL"]
+        # Africa is off: nothing of the group shows.
+        assert not window.realms_title.isVisibleTo(window)
+        assert not any(box.isVisibleTo(window) for box in boxes.values())
+        window.controller.set_continent("africa", enabled=True)
+        QApplication.processEvents()
+        assert window.realms_title.isVisibleTo(window)
+        assert window.realms_about.isVisibleTo(window)
+        assert all(box.isVisibleTo(window) for box in boxes.values())
+        assert not any(box.isChecked() for box in boxes.values())  # none by default
+        plain = window.controller.code
+        boxes["MAL"].setChecked(True)
+        boxes["ETH"].setChecked(True)
+        QApplication.processEvents()
+        assert window.controller.region_settings("africa").keep == ("ETH", "MAL")
+        chosen = window.controller.code
+        boxes["MAL"].setChecked(False)
+        QApplication.processEvents()
+        assert window.controller.region_settings("africa").keep == ("ETH",)
+        # A pasted code ticks the boxes it names, and one without realms clears them.
+        assert window.controller.use_code(chosen) is None
+        QApplication.processEvents()
+        assert [box.isChecked() for box in boxes.values()] == [True, False, True]
+        assert window.controller.use_code(plain) is None
+        QApplication.processEvents()
+        assert not any(box.isChecked() for box in boxes.values())
+        assert (window.width(), window.height()) == (1080, 760)
+        for box in boxes.values():
+            assert box.width() >= box.minimumSizeHint().width(), box.text()
+        assert window.realms_about.height() >= window.realms_about.minimumSizeHint().height()
+        window.controller.set_continent("africa", enabled=False)
+        QApplication.processEvents()
+        assert not window.realms_title.isVisibleTo(window)
+        _ = window.close()
+    finally:
+        set_language("english")
+
+
+@pytest.mark.usefixtures("application")
 def test_the_library_panel_leaves_its_width_to_the_splitter(
     tmp_path: Path, fake_export: Exporter
 ) -> None:

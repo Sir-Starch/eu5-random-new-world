@@ -7,6 +7,8 @@ from typing import TYPE_CHECKING
 import pytest
 
 from rnw.app import controls
+from rnw.app.discovery import GameInstall
+from rnw.gui import text as window
 from rnw.gui.controller import Controller
 from rnw.layers import land_key
 from rnw.settings import MamlukPolicy, MoroccoPolicy, SettingsError, build_settings
@@ -281,3 +283,53 @@ def test_african_realms_leave_with_an_epoch_that_does_not_have_them(tmp_path: Pa
     assert controller.set_algorithm(65) is None
     controller.set_african_realms(["ZAN"])
     assert controller.region_settings("africa").keep == ("ZAN",)
+
+
+def test_a_code_made_before_the_realms_opens_with_none_kept(tmp_path: Path) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_continent("africa", enabled=True)
+    before = controller.code
+    controller.set_african_realms(["ZAN"])
+    assert controller.code != before
+    assert controller.use_code(before) is None
+    assert controller.region_settings("africa").keep == ()
+    assert controller.code == before
+    assert controller.african_realm_options() == ["ETH", "ZAN", "MAL"]
+
+
+def test_the_realms_are_offered_only_by_the_epochs_that_have_them(tmp_path: Path) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_experimental(on=True)
+    assert controller.african_realm_options() == ["ETH", "ZAN", "MAL"]
+    assert controller.set_algorithm(64) is None
+    assert controller.african_realm_options() == []
+    assert controller.set_algorithm(65) is None
+    assert controller.african_realm_options() == ["ETH", "ZAN", "MAL"]
+
+
+def test_the_realms_are_named_as_the_game_names_them_in_the_windows_language(
+    tmp_path: Path,
+) -> None:
+    controller = Controller(data=tmp_path)
+    assert controller.african_realm_names() == {"ETH": "Ethiopia", "ZAN": "Kilwa", "MAL": "Mali"}
+    folder = tmp_path / "game" / "game" / "main_menu" / "localization" / "german"
+    folder.mkdir(parents=True)
+    lines = ("l_german:", ' ETH: "Äthiopien"', ' MAL: "Mali"', ' MOR: "Marokko"')
+    _ = (folder / "countries_l_german.yml").write_text("\n".join(lines), encoding="utf-8-sig")
+    controller.game = GameInstall(tmp_path / "game", None, "")
+    try:
+        window.set_language("german")
+        # Kilwa has no plain text in this installation: the realm's own name stands in.
+        assert controller.african_realm_names() == {
+            "ETH": "Äthiopien",
+            "ZAN": "Kilwa",
+            "MAL": "Mali",
+        }
+        window.set_language("english")
+        assert controller.african_realm_names() == {
+            "ETH": "Ethiopia",
+            "ZAN": "Kilwa",
+            "MAL": "Mali",
+        }
+    finally:
+        window.set_language("english")
