@@ -153,15 +153,15 @@ COMPACT_SEAS: Final[int] = (
 OCEANIAN_ISLANDS: Final[int] = 64  # 1.3.0: retained Oceania stays on the Pacific side of America.
 REGIONAL_LOCATION_DEFAULTS: Final[int] = 64  # 1.3.0: normal land uses regional location sizes.
 FORMABLE_REBINDING: Final[int] = (
-    65  # 1.3.1: formable rebinding checks religion, caps thinness floor and scales area counts.
+    65  # 1.4.0: formable rebinding checks religion, caps thinness floor and scales area counts.
 )
 HABITABLE_AFRICAN_HOLDINGS: Final[int] = (
-    65  # 1.3.1: African contact shores and country reservations prefer habitable land.
+    65  # 1.4.0: African contact shores and country reservations prefer habitable land.
 )
 DISPERSED_STATES: Final[int] = (
-    65  # 1.3.1: a continent's hearths and state land follow its planned share; Africa plans less.
+    65  # 1.4.0: a continent's hearths and state land follow its planned share; Africa plans less.
 )
-CONTACT_SIZES: Final[int] = 65  # 1.3.1: cells beside retained land grade from its locations' sizes.
+CONTACT_SIZES: Final[int] = 65  # 1.4.0: cells beside retained land grade from its locations' sizes.
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
