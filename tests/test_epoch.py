@@ -77,6 +77,7 @@ PRESET_DIGESTS = {
     62: "ff6684d5cfa720d8a12cc828e9020ce482ea2d0f4e6649363c31e058ccbecc92",
     63: "ff6684d5cfa720d8a12cc828e9020ce482ea2d0f4e6649363c31e058ccbecc92",
     64: "bccf8c318f9b2de2f6dcdd72a61e3d37b7cfcef211beef6e09745eb9476f8ec2",
+    65: "bccf8c318f9b2de2f6dcdd72a61e3d37b7cfcef211beef6e09745eb9476f8ec2",
 }
 
 

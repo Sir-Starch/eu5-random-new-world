@@ -109,6 +109,7 @@ ALGORITHM_SINCE: Final[tuple[Release, ...]] = (
         3,
         0,
     ),  # Africa and Oceania, natural wastelands, river-first geography, compact seas, city bounds.
+    (1, 3, 1),  # Africa: pending 1.3.1 cycle.
 )
 
 
