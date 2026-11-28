@@ -63,6 +63,9 @@ TRIBE: Final[str] = "tribe"
 EMPIRE_SHARE: Final[tuple[int, int]] = (8, 16)
 EMPIRE_FLOOR: Final[int] = 12
 BOOTSTRAP_MIN: Final[int] = 400
+# The state share the default of six hearths per 10,000 locations was calibrated at: America's 11 %
+# of land in states (C117). A continent that plans more state land than that is dispersed (below).
+REFERENCE_STATE_SHARE: Final[int] = 110
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -440,6 +443,7 @@ def _state_land(  # noqa: PLR0913 - the core, the share and how the outliers are
     pocket: int = 1,
     rng: SplitMix64 | None = None,
     floor: StateFloor = MINIMUM_STATE_SUPPORT,
+    domains: NDArray[np.int64] | None = None,
 ) -> tuple[NDArray[np.bool_], NDArray[np.int64]]:
     """State land: ``share`` permille of the inhabited land, mostly the most complex.
 
@@ -453,7 +457,10 @@ def _state_land(  # noqa: PLR0913 - the core, the share and how the outliers are
     candidates = np.flatnonzero(inhabited & (complexity >= minimum))
     wanted = int(np.count_nonzero(inhabited)) * share // PERMILLE
     outlying = wanted * spread // PERMILLE if moves is not None and rng is not None else 0
-    order = candidates[np.argsort(-complexity[candidates], kind="stable")][: wanted - outlying]
+    if domains is None:
+        order = candidates[np.argsort(-complexity[candidates], kind="stable")][: wanted - outlying]
+    else:
+        order = _domain_core(complexity, candidates, inhabited, domains, wanted - outlying)
     land = np.zeros(len(complexity), dtype=bool)
     land[order] = True
     if outlying == 0 or moves is None or rng is None or potential is None:
@@ -480,6 +487,29 @@ def _state_land(  # noqa: PLR0913 - the core, the share and how the outliers are
         complexity[members] = np.maximum(complexity[members], local[members])
         placed += int(members.size)
     return land, complexity
+
+
+def _domain_core(
+    complexity: NDArray[np.int64],
+    candidates: NDArray[np.int64],
+    inhabited: NDArray[np.bool_],
+    domains: NDArray[np.int64],
+    budget: int,
+) -> NDArray[np.int64]:
+    """The most complex candidates of every hearth's domain, in proportion to its inhabited land.
+
+    The state share is a density of the whole land, so each domain carries its own part of the
+    budget; taking the best candidates anywhere would give it all to the strongest hearths.
+    """
+    total = max(1, int(np.count_nonzero(inhabited)))
+    chosen: list[NDArray[np.int64]] = []
+    for domain in np.unique(domains[inhabited]).tolist():
+        if domain < 0:
+            continue
+        quota = budget * int(np.count_nonzero(inhabited & (domains == domain))) // total
+        pool = candidates[domains[candidates] == domain]
+        chosen.append(pool[np.argsort(-complexity[pool], kind="stable")][:quota])
+    return np.concatenate(chosen) if chosen else candidates[:0]
 
 
 def _states(  # noqa: PLR0913 - capitals need population, eligibility and target size.
@@ -772,6 +802,7 @@ def bootstrap_societies(  # noqa: PLR0913 - calibrated inputs plus the history p
     state_floor: StateFloor,
     size_permille: int = PERMILLE,
     reserved: NDArray[np.bool_] | None = None,
+    dispersed: bool = False,
 ) -> Societies:
     """1037's ordinary polities, without any extraordinary outcome assigned in advance.
 
@@ -791,6 +822,7 @@ def bootstrap_societies(  # noqa: PLR0913 - calibrated inputs plus the history p
         state_locations=max(1, settings.state_locations * size_permille // PERMILLE),
         empire_chance=0,
         reserved=reserved,
+        dispersed=dispersed,
     )
 
 
@@ -804,12 +836,21 @@ def _generate_societies(  # noqa: PLR0913 - shared calibration, with independent
     state_locations: int,
     empire_chance: int,
     reserved: NDArray[np.bool_] | None = None,
+    dispersed: bool = False,
 ) -> Societies:
     count = len(graph.capacity)
     moves = _Graph(graph)
     rng = SplitMix64(derive_seed(seed, "natives"))
     reach = settings.hearth_reach_steps * STEP_COST
     expected = count * settings.hearths_per_10k
+    # Dispersed state land (1.3.1). Hearths are counted per location at America's calibrated
+    # share of state land; a continent planning more has proportionally more of them, as one
+    # hearth's reach carries only so much (in a 2,800-location Africa six per 10,000 gave one or
+    # two, so the share asked for was never placed and its state land stood around them). Each
+    # hearth's domain then carries its own part of the share, not the strongest hearths all of it.
+    dispersed = dispersed and settings.state_share_permille > REFERENCE_STATE_SHARE
+    if dispersed:
+        expected = expected * settings.state_share_permille // REFERENCE_STATE_SHARE
     wanted = expected // 10_000 + (1 if rng.below(10_000) < expected % 10_000 else 0)
     food = _food(moves, graph.potential, reach // 2)
     hearths = _hearths(moves, food, wanted=wanted, reach=reach, rng=rng)
@@ -826,6 +867,7 @@ def _generate_societies(  # noqa: PLR0913 - shared calibration, with independent
         pocket=settings.state_locations,
         rng=SplitMix64(derive_seed(seed, "state-land")),
         floor=state_floor,
+        domains=hearth_domains(graph, hearths) if dispersed else None,
     )
     population = _population(
         graph.capacity,

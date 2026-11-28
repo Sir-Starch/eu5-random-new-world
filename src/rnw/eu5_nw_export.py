@@ -5620,6 +5620,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
             seed=derive_seed(seed, "peoples", name),
             reserved=reserved,
             routes=routes,
+            dispersed=settings.algorithm >= epoch.DISPERSED_STATES,
         )
         historical = simulate_region(
             plan,

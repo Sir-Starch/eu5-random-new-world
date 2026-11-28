@@ -58,7 +58,7 @@ Choices marked [INFERRED design]: the farming table, the topography density fact
 | `population_permille` | 1000 | 1000 | Total relative to the vanilla population per land location |
 | `hearths_per_10k` | 6 | 8 | Expected hearths per 10,000 land locations |
 | `hearth_reach_steps` | 16 | 16 | Reach of a hearth in ordinary steps |
-| `state_share_permille` | 110 | 110 | Target share of inhabited land for states (vanilla 11%; the window allows 3–60%) |
+| `state_share_permille` | 110 | 110 | Target share of inhabited land for states (vanilla 11%; the window allows 3–60%). A continent other than America has its own default: Africa 250 (443 before epoch 65), Oceania 24 |
 | `state_locations` | 3 | 3 | Mean locations per state |
 | `culture_locations` | 10 | 10 | Mean locations per culture zone |
 | `religion_locations` | 80 | 60 | Mean locations per religion zone |
@@ -67,6 +67,52 @@ Choices marked [INFERRED design]: the farming table, the topography density fact
 | `peasant_peak_permille` | 600 | 600 | Maximum peasant share at full complexity (window range 30–80%); applies to all inhabited land |
 | `state_spread_permille` | 150 | 150 | Share of the state land in small pockets of states away from the hearths' core (0.9.14) |
 | `empire_permille` | 250 | 250 | Chance, per cultural hearth, that a great empire rises around it (0.9.15); 0: none |
+
+### Dispersed states (issue #15, 1.3.1 / epoch 65)
+
+[V-EXEC] **Finding.** In a generated Africa (about 2,600 land locations) six hearths per 10,000
+locations draw only one to four hearths. Every hearth's complexity reaches a bounded distance,
+so the 443‰ state share Africa planned was never placed: the realized owned share was 17–31%
+of the land by how many hearths a seed drew, up to 93% of the landed locations stood in one
+cluster, and the share slider stopped acting between 250‰ and 443‰ (identical worlds at 443 and
+600). A few hearths then gave a few large overlord blocs.
+
+**Rule (`epoch.DISPERSED_STATES` = 65; epochs 61–64 keep the old path byte for byte).**
+
+- Hearths are counted at America's calibrated share. For a continent whose `state_share_permille`
+  is above `societies.REFERENCE_STATE_SHARE` (110), `_generate_societies` multiplies the expected
+  hearths by `share / 110` (at or below 110, including Oceania's 24, nothing changes).
+- `_state_land` fills the core budget per hearth domain (`_domain_core`, domains from
+  `hearth_domains`): each domain takes its part of the core in proportion to its inhabited land,
+  its most complex candidates first, instead of the strongest hearths taking all of it. Outlying
+  pockets (`state_spread_permille`) are placed as before.
+- Africa's default share is 250 (`settings.DISPERSED_STATE_SHARE`; `regional_state_share(key,
+  algorithm)` gives 443 below epoch 65). A chosen value always wins. America is untouched:
+  only `regional_societies(dispersed=...)` passes the flag, from `_build_composed_start`.
+
+[V-EXEC] **Measurement.** The history stage of seven Africa worlds was captured (four seeds the
+rule was tuned on, three it was not) and replayed with the old and the new rule, each seed
+five times with derived seeds (medians; 1337 political map). The epoch-64 societies and
+histories of all seven captures are digest-identical in the old and the new code.
+
+| Median | old (epoch 64) | new (epoch 65) | vanilla Africa |
+|---|---|---|---|
+| States, tuning / hold-out | 144 / 168 | 133 / 129 | 131 (129 without Morocco, Mamluks) |
+| Largest state | 39 / 48 | 40 / 46 | 86 (46) |
+| Largest bloc (state + subjects), p90 | 68 (100) / 64 (109) | 55 (84) / 61 (86) | 168 |
+| Share of owned land in blocs over 30 | 0.33 / 0.33 | 0.25 / 0.25 | 0.71 (0.61) |
+| Largest cluster of landed locations | 0.54 / 0.55 | 0.34 / 0.37 | |
+| Top three regions' share of owned land | 0.61 / 0.54 | 0.48 / 0.56 | 0.61 |
+| Hearths | 2 / 2 | 4 / 4 | |
+| Owned share of land | 26 % / 30 % | 22 % / 22 % | 34 % (31 %) |
+
+States now match vanilla Africa's count and the largest cluster falls from a half to a third.
+Limits: the largest state does not shrink (about 40 locations, bound by capacity and ambition,
+and already below vanilla's Morocco and Mamluks); the hold-out seeds' top-three-regions share does
+not improve (0.54 to 0.56); and the owned share falls to 22 %, because the planned share is now
+what Africa gets (a default of 300 gives about 26 %, with larger blocs). The sliders (share, spread,
+empire, hearths, state locations, turbulence) stay monotone, and the share slider keeps working above
+443 (median states 118, 204 and 274 at 250, 443 and 600; the old path gave 137, 165 and 165).
 
 ### Peasant and tribesmen balance
 

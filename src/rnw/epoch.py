@@ -158,6 +158,9 @@ FORMABLE_REBINDING: Final[int] = (
 HABITABLE_AFRICAN_HOLDINGS: Final[int] = (
     65  # 1.3.1: African contact shores and country reservations prefer habitable land.
 )
+DISPERSED_STATES: Final[int] = (
+    65  # 1.3.1: a continent's hearths and state land follow its planned share; Africa plans less.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -180,6 +183,7 @@ SWITCHES: Final[dict[str, int]] = {
     "REGIONAL_LOCATION_DEFAULTS": REGIONAL_LOCATION_DEFAULTS,
     "FORMABLE_REBINDING": FORMABLE_REBINDING,
     "HABITABLE_AFRICAN_HOLDINGS": HABITABLE_AFRICAN_HOLDINGS,
+    "DISPERSED_STATES": DISPERSED_STATES,
 }
 
 

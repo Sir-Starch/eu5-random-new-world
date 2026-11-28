@@ -6,6 +6,7 @@ from itertools import combinations
 
 import pytest
 
+from rnw import epoch
 from rnw.app.worldcode import decode, encode, new_code
 from rnw.settings import MoroccoPolicy, SettingsError, build_settings
 
@@ -25,6 +26,30 @@ def test_each_selection_round_trips(enabled: tuple[str, ...]) -> None:
     assert decode(encode(new_code("continents", 17, changes))).settings() == settings
 
 
+def test_a_continents_state_share_default_follows_the_epoch() -> None:
+    """Africa plans 443 before dispersed states and 250 from them; Oceania's 24 never moves."""
+    assert epoch.SWITCHES["DISPERSED_STATES"] == epoch.DISPERSED_STATES == 65
+    selection: dict[str, object] = {"continents": dict.fromkeys(CONTINENTS, True)}
+    for algorithm, africa_share in (
+        (epoch.DISPERSED_STATES - 1, 443),
+        (epoch.DISPERSED_STATES, 250),
+    ):
+        settings = build_settings("continents", selection, algorithm=algorithm)
+        africa, oceania = settings.continents.regions
+        assert africa.natives.state_share_permille == africa_share
+        assert oceania.natives.state_share_permille == 24
+
+
+def test_a_chosen_state_share_wins_at_every_epoch() -> None:
+    """The slider is a value of the world code: only the default depends on the epoch."""
+    chosen: dict[str, object] = {
+        "continents": {"africa": {"natives": {"state_share_permille": 321}}},
+    }
+    for algorithm in (epoch.DISPERSED_STATES - 1, epoch.DISPERSED_STATES):
+        [africa] = build_settings("continents", chosen, algorithm=algorithm).continents.regions
+        assert africa.natives.state_share_permille == 321
+
+
 def test_independent_preset_and_resource_settings_keep_their_own_defaults() -> None:
     changes: dict[str, object] = {
         "continents": {
@@ -42,7 +67,7 @@ def test_independent_preset_and_resource_settings_keep_their_own_defaults() -> N
     assert africa.morocco is MoroccoPolicy.GRANADA
     assert africa.resources == (("coffee", 0),)
     assert africa.new_world.ocean_band_px == 820
-    assert africa.natives.state_share_permille == 443
+    assert africa.natives.state_share_permille == 250
     assert oceania.new_world.ocean_band_px == 560
     assert oceania.new_world.land_permille == 300
     assert oceania.natives.population_permille == 444

@@ -112,7 +112,7 @@ def _held(region: RegionalSettings, setting: quick.Quick) -> dict[str, int]:
 
 
 def test_every_continent_starts_on_an_answer_of_each_question() -> None:
-    """A continent's own defaults (Oceania's state share is 24, Africa's 443) are a level: the
+    """A continent's own defaults (Oceania's state share is 24, Africa's 250) are a level: the
     questions are not America's numbers, and a default continent never reads as custom. The
     questions that scale a value start on "normal"; the fixed ones (empires, turbulence) on
     whichever level holds the type's own value."""
@@ -150,7 +150,7 @@ def test_every_answer_of_every_continent_is_distinct_and_playable() -> None:
 
 
 def test_a_continents_states_start_from_its_own_share() -> None:
-    """Oceania keeps 24 for "normal" (not America's 30 floor), Africa's levels grow from 443."""
+    """Oceania keeps 24 for "normal" (not America's 30 floor), Africa's levels grow from 250."""
     oceania = _region("oceania", "archipelago")
     states = quick.BY_NAME["states"]
     shares = {
@@ -163,7 +163,7 @@ def test_a_continents_states_start_from_its_own_share() -> None:
         level.name: level.values("supercontinent", africa)["natives.state_share_permille"]
         for level in states.levels
     }
-    assert shares["few"] < 443 == shares["normal"] < shares["many"]
+    assert shares["few"] < 250 == shares["normal"] < shares["many"]
     assert shares["many"] == controls.REGION_BY_KEY["natives.state_share_permille"].high
 
 

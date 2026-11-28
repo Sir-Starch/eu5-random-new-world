@@ -8,6 +8,8 @@
 
 - **The preview map now shows Morocco and the Mamluks** when they keep their holdings in a generated Africa: their land is coloured by country on the Countries layer, and they appear in the hover panel, the legend, the search and the country counts of both windows, under the names the game gives them in each language.
 
+- **Africa's states are better spread** (algorithm epoch 65). A continent's hearths now follow its planned state share and each hearth's domain carries its own part of the state land, so Africa's states no longer cluster around one or two hearths: the largest cluster of landed locations falls from about a half to a third and the largest overlord bloc is about a fifth smaller on average. Africa's default **Land in states** is 250 ‰ (443 before) and the slider keeps working above it. Epoch 64 and earlier codes still make the same worlds.
+
 ## 1.3.0 — 2026-11-26
 
 - **Generate Africa and Oceania alongside or instead of America**, in one world and one mod. Each continent has its own world type, quick questions, Advanced settings, whole-map sketches and drawable sheet in the land editor; **Keep the real Americas** can run alongside generated Africa and Oceania.

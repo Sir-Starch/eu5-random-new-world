@@ -14,7 +14,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, Final, cast
 
 from rnw.epoch import CURRENT as ALGORITHM
-from rnw.epoch import REGIONAL_LOCATION_DEFAULTS
+from rnw.epoch import DISPERSED_STATES, REGIONAL_LOCATION_DEFAULTS
 from rnw.rng import RNG_VERSION, check_seed
 
 if TYPE_CHECKING:
@@ -252,7 +252,16 @@ NATIVES: Final[NativeSettings] = NativeSettings(
     # its fantasy setting.
     empire_permille=250,
 )
+# The state share of each continent that is not America, by the epoch's rule: the share the
+# 1.3.0 epoch planned (calibrated to vanilla Africa's owned share, but placed only as far as one or
+# two hearths' reach carried it) and the share dispersed states plan (``DISPERSED_STATES``).
 REGIONAL_STATE_SHARE: Final[dict[str, int]] = {"africa": 443, "oceania": 24}
+DISPERSED_STATE_SHARE: Final[dict[str, int]] = {"africa": 250, "oceania": 24}
+
+
+def regional_state_share(key: str, algorithm: int) -> int:
+    """The default share of inhabited land in states of a continent other than America."""
+    return (DISPERSED_STATE_SHARE if algorithm >= DISPERSED_STATES else REGIONAL_STATE_SHARE)[key]
 
 
 # Africa's land connection to Iberia, in place of the strait (Gibraltar): off keeps the strait, a
@@ -804,7 +813,7 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
         preset,
         land,
         _merge(
-            replace(base.natives, state_share_permille=REGIONAL_STATE_SHARE[key]),
+            replace(base.natives, state_share_permille=regional_state_share(key, algorithm)),
             f"{key} societies",
             fields_.get("natives", {}),
         ),

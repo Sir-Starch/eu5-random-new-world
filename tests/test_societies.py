@@ -19,6 +19,7 @@ from rnw.societies import (
     CITY,
     EMPIRE_FLOOR,
     MIN_POPULATION,
+    REFERENCE_STATE_SHARE,
     STATE,
     STEP_COST,
     TOWN,
@@ -744,6 +745,81 @@ def test_history_bootstrap_assigns_no_empire_and_preserves_the_ordinary_baseline
         )
         assert _digest(actual) == _digest(expected)
         assert not any(polity.great or polity.landed for polity in actual.polities)
+
+
+# What the bootstrap of SETTINGS at a state share of 443 on the 30x40 grid made before dispersed
+# states: two hearths, whatever share was asked for (taken from the code of epoch 64).
+UNDISPERSED_443 = "a876b4bb25f0f43bc73668709a4e107c1dc4c736c9c7900804dad29e4db3d4ea"
+UNDISPERSED_110 = "22b204ec6dd338e6309c438e36b76f5977c97379d9531d50f6b5604be3e94578"
+
+
+def _dispersal(share: int, *, dispersed: bool, reach: int = 5) -> tuple[Societies, int, float]:
+    """A bootstrap at a share; its state locations and the largest hearth domain's part of them."""
+    graph = _grid()
+    settings = replace(SETTINGS, state_share_permille=share, hearth_reach_steps=reach)
+    societies = bootstrap_societies(
+        graph,
+        settings,
+        seed=42,
+        target=4_000_000,
+        state_floor=StateFloor(peasants=338, share=122),
+        dispersed=dispersed,
+    )
+    domains = hearth_domains(graph, societies.hearths)
+    members = [node for p in societies.polities if p.kind == STATE for node in p.members]
+    held = np.bincount(domains[members][domains[members] >= 0], minlength=len(societies.hearths))
+    return societies, len(members), float(held.max()) / max(1, len(members))
+
+
+@pytest.mark.parametrize(("share", "digest"), [(443, UNDISPERSED_443), (110, UNDISPERSED_110)])
+def test_land_that_is_not_dispersed_is_exactly_what_it_was(share: int, digest: str) -> None:
+    """The default (every epoch before 65) keeps the hearths of one density and one global core."""
+    graph = _grid()
+    floor = StateFloor(peasants=338, share=122)
+    settings = replace(SETTINGS, state_share_permille=share)
+    plain = bootstrap_societies(graph, settings, seed=42, target=4_000_000, state_floor=floor)
+    explicit = bootstrap_societies(
+        graph, settings, seed=42, target=4_000_000, state_floor=floor, dispersed=False
+    )
+    assert _digest(plain) == _digest(explicit) == digest
+
+
+def test_dispersed_land_at_the_reference_share_or_below_is_the_same_land() -> None:
+    """Hearths are counted at America's calibrated share: at or under it nothing changes."""
+    graph = _grid()
+    floor = StateFloor(peasants=338, share=122)
+    for share in (1, 30, REFERENCE_STATE_SHARE):
+        settings = replace(SETTINGS, state_share_permille=share)
+        plain = bootstrap_societies(graph, settings, seed=42, target=4_000_000, state_floor=floor)
+        dispersed = bootstrap_societies(
+            graph, settings, seed=42, target=4_000_000, state_floor=floor, dispersed=True
+        )
+        assert _digest(dispersed) == _digest(plain)
+
+
+def test_dispersed_land_has_hearths_in_proportion_to_the_share_and_spreads_its_state_land() -> None:
+    """A share above the reference has proportionally more hearths, each domain with its part."""
+    plain, plain_land, plain_largest = _dispersal(443, dispersed=False)
+    spread, spread_land, spread_largest = _dispersal(443, dispersed=True)
+    assert len(plain.hearths) == 2
+    assert len(spread.hearths) >= 3 * len(plain.hearths)
+    assert spread_land > plain_land  # the share is placed, not left unreached
+    assert plain_largest > 0.5  # the strongest hearth held more than half of the state land
+    assert spread_largest < 0.3  # and no hearth holds a third of it now
+    assert _digest(spread) != _digest(plain)
+
+
+def test_dispersed_state_land_still_follows_the_share_monotonically() -> None:
+    """The slider keeps working: more share never means less state land, from the floor up."""
+    lands = [_dispersal(share, dispersed=True)[1] for share in (1, 30, 110, 250, 443, 600, 1000)]
+    assert lands == sorted(lands)
+    assert lands[0] < lands[2] < lands[-1]
+
+
+def test_dispersed_land_is_deterministic() -> None:
+    first = _dispersal(443, dispersed=True)[0]
+    again = _dispersal(443, dispersed=True)[0]
+    assert _digest(first) == _digest(again)
 
 
 def test_regional_bootstrap_settles_reserved_land_even_without_food() -> None:

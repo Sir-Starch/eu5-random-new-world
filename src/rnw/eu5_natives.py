@@ -1540,6 +1540,7 @@ def regional_societies(  # noqa: PLR0913 - physical cells, local calibration and
     seed: int,
     reserved: Collection[str] = (),
     routes: Sequence[Route] | None = None,
+    dispersed: bool = False,
 ) -> RegionalSocieties:
     """Use local cultural and religious profiles on a slice of the shared world."""
     if vanilla.state_floor is None:
@@ -1566,6 +1567,7 @@ def regional_societies(  # noqa: PLR0913 - physical cells, local calibration and
         target=vanilla.population_per_location * len(keys),
         state_floor=vanilla.state_floor,
         reserved=held,
+        dispersed=dispersed,
     )
     religions, cultures, _ = _identities(societies, cells, vanilla, seed, settled=held)
     return RegionalSocieties(
