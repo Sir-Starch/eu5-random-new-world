@@ -283,7 +283,7 @@ def plan_towns(
     adjusted = 0
     for location, (rank, template) in ranks.items():
         name = template
-        if rank not in {"town", "city", "megalopolis"} or name not in templates:
+        if rank not in {"town", "city", "megalopolis", "rural_settlement"} or name not in templates:
             message = f"Unknown native urban setup {rank}/{name}"
             raise TownError(message)
         limit = capacity.guaranteed(rank, development[location], population[location])

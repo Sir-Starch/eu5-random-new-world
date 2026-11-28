@@ -240,7 +240,8 @@ def build_atlas(  # noqa: PLR0913 - the atlas gathers what the export holds
     climates, climate_of = _vocabulary(list(biomes.climate))
     vegetations, vegetation_of = _vocabulary(list(biomes.vegetation))
     topographies, topography_of = _vocabulary(list(biomes.topography))
-    ranks = {key: rank[0] for key, rank in natives.ranks.items()}
+    # A rural settlement (a donor of a kept realm with a town setup) is no town on the map.
+    ranks = {key: rank[0] for key, rank in natives.ranks.items() if rank[0] != "rural_settlement"}
     settlements, settlement_of = _vocabulary(list(ranks.values()))
 
     def column(values: list[str], table: dict[str, int]) -> NDArray[np.int32]:

@@ -128,3 +128,16 @@ def test_a_setup_cannot_copy_itself_or_a_setup_that_does_not_exist(tmp_path: Pat
         name = text.split("=")[0].removeprefix("{")
         with pytest.raises(TownError, match="copies"):
             _ = plan_towns(game, {"x": ("town", name)}, {"x": 8000}, {"x": 2000})
+
+
+def test_a_rural_settlement_keeps_its_setup_within_the_native_capacity(tmp_path: Path) -> None:
+    """A donor of a kept realm (Kilwa's merchant villages) is a rural settlement with a setup of
+    its own: it gets the capacity of the land and no rank bonus."""
+    game = _game(tmp_path)
+    ranks = {"village": ("rural_settlement", "highland_town"), "other": ("hamlet", "highland_town")}
+    planned = plan_towns(game, {"village": ranks["village"]}, {"village": 8000}, {"village": 2000})
+    assert planned.ranks["village"][0] == "rural_settlement"
+    (levels,) = planned.definitions.values()
+    assert levels == {"temple": 1, "granary": 1, "cloth": 1, "market": 1}
+    with pytest.raises(TownError, match="Unknown native urban setup"):
+        _ = plan_towns(game, {"other": ranks["other"]}, {"other": 0}, {"other": 0})
