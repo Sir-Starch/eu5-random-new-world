@@ -26,7 +26,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, Final
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping
+    from collections.abc import Callable, Iterable, Mapping
 
     from rnw.content_inventory import Consumer
 
@@ -70,6 +70,11 @@ REASONS: Final[Mapping[str, str]] = {
         "No generated country starts with any of those tags."
     ),
     "country_exists": "The event chain can start only while the named country exists.",
+    "successor": (
+        "Founds or tests a successor state of a kept realm by its tag: the game defines the tag "
+        "and creates the country from the realm's cores, so the event works with or without "
+        "a start that holds it."
+    ),
     "retired": (
         "Retired by the exporter with its country: the events of retired tags, the "
         "modifiers only they applied, the historical base values of removed locations."
@@ -1170,6 +1175,82 @@ def _retired_morocco(table: _Table) -> None:
         flavor_cas_rio_salado.5 flavor_mor.37 ibn_battuta_events.7
         """,
     )
+
+
+def _realm_mali(table: _Table) -> None:
+    """Events of Mali and of its decline. Its vassals do not travel: events that need a vassal
+    by tag wait for the country, and the places of Timbuktu, Gao, Djenne and Diawara follow the
+    position rule like every replaced place."""
+    add = table.add
+    add(
+        "events",
+        KEEP,
+        "positional",
+        """
+        decline_of_mali.12 decline_of_mali.20
+        flavor_mal.13 flavor_mal.18 flavor_mal.19 flavor_mal.20 flavor_mal.21 flavor_mal.22
+        flavor_mal.29 flavor_mal.31 flavor_mal.32 flavor_mal.33
+        """,
+    )
+    add("events", KEEP, "successor", "decline_of_mali.14 decline_of_mali.15 decline_of_mali.16")
+    add("events", KEEP, "country_exists", "flavor_mal.14 flavor_mal.16 flavor_mal.17")
+
+
+def _realm_ethiopia(table: _Table) -> None:
+    """Events of Ethiopia: its own Lalibela, Axum, Debre Berhan and Gonder, and Alexandria and
+    Cairo beyond it, follow the position rule."""
+    table.add(
+        "events",
+        KEEP,
+        "positional",
+        """
+        flavor_eth.110 flavor_eth.120 flavor_eth.130 flavor_eth.153 flavor_eth.156
+        flavor_eth.200 flavor_eth.21 flavor_eth.220 flavor_eth.230 flavor_eth.240
+        flavor_eth.50 flavor_eth.70 flavor_eth.80
+        """,
+    )
+
+
+def _realm_kilwa(table: _Table) -> None:
+    """Events of Kilwa: the Swahili coast and its one event of Sofala and Zimbabwe."""
+    table.add("events", KEEP, "positional", "flavor_zan.10 flavor_zan.6 flavor_zan.7")
+
+
+_REALM_ROWS: Final[Mapping[str, Callable[[_Table], None]]] = {
+    "ETH": _realm_ethiopia,
+    "MAL": _realm_mali,
+    "ZAN": _realm_kilwa,
+}
+
+
+def realm_table(kept: Iterable[str]) -> Mapping[str, Verdict]:
+    """``REGIONAL_TABLE`` with the rows of the African realms a world keeps.
+
+    The events of a kept realm are not retired with the rest of Africa, so the scripts they
+    name need decisions; a world that keeps none uses ``REGIONAL_TABLE`` itself.
+    """
+    tags = sorted(set(kept))
+    unknown = [tag for tag in tags if tag not in _REALM_ROWS]
+    if unknown:
+        message = f"No decisions for the African realm {unknown[0]}"
+        raise ValueError(message)
+    if not tags:
+        return REGIONAL_TABLE
+    table = _Table()
+    for tag in tags:
+        _REALM_ROWS[tag](table)
+    clash = REGIONAL_TABLE.keys() & table.rows.keys()
+    if clash:
+        message = f"A realm decides {min(clash)} twice"
+        raise ValueError(message)
+    return {**REGIONAL_TABLE, **table.rows}
+
+
+def realm_keys(tag: str) -> frozenset[str]:
+    """The decision keys that belong to one African realm."""
+    table = _Table()
+    _REALM_ROWS[tag](table)
+    return frozenset(table.rows)
 
 
 REGIONAL_TABLE: Final[Mapping[str, Verdict]] = dict(TABLE) | _regional_table()

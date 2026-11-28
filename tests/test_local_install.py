@@ -17,11 +17,16 @@ import numpy as np
 import pytest
 
 from rnw import atlas, colonial_names, content_report, epoch, splnet
+from rnw.african_realms import REALMS
 from rnw.app.discovery import find_games
 from rnw.app.gamenames import name_patterns, shown_names
 from rnw.app.worldcode import decode, encode, rolled
 from rnw.content import CONFEDERATION_COUNCIL, FAMILIES, GREAT_LAW, NATION_FOUNDING
+from rnw.content_check import check_decisions
+from rnw.content_decisions import realm_keys, realm_table
+from rnw.content_inventory import Footprint, read_footprint
 from rnw.contract import CONTRACT_FILES, aggregate_digest, fingerprint
+from rnw.eu5_africa_start import realm_donors
 from rnw.eu5_archetypes import american_includes
 from rnw.eu5_atlas import held_countries_from_setup
 from rnw.eu5_biomes import PRECIOUS, template_attributes
@@ -49,6 +54,7 @@ from rnw.eu5_natives import DEFAULT_CITY, DEFAULT_TOWN, DEFINITION_FILE, vanilla
 from rnw.eu5_newworld import vanilla_geometry
 from rnw.eu5_nw_export import binding_problems, calibrate_development, export_new_world
 from rnw.eu5_places import SPECS
+from rnw.eu5_remap import GeographicRemap, remap_scripts
 from rnw.eu5_rewrite import owned_locations
 from rnw.eu5_slots import CLIMATE_GROUPS, COAST_SLOTS, TOPOGRAPHY_GROUPS, SlotTables, synthesize
 from rnw.eu5_splines import GAME_FILE as SPLINE_GAME_FILE
@@ -464,6 +470,52 @@ def test_local_content_consumers_all_have_a_decision() -> None:
     positional = content_report.report(inventory)["positional"]
     assert isinstance(positional, dict)
     assert positional["keys"]["region"] == 14
+
+
+@pytest.mark.parametrize("kept", [("ETH",), ("MAL",), ("ZAN",), ("ETH", "MAL", "ZAN")])
+def test_local_african_realms_have_their_decisions(kept: tuple[str, ...]) -> None:
+    """The scripts of the realms a world keeps match their decision rows, both ways.
+
+    A realm keeps its events; each script it makes name a replaced place or a removed country
+    needs a decision (``realm_table``). Fails after a patch that adds or drops such a script,
+    until the rows are updated. The rows of the realms are checked against the installed 1337
+    start too: the holdings and the capital of each (``african_realms``).
+    """
+    root_value = os.environ.get("EU5_GAME_DIR")
+    if root_value is None:
+        pytest.skip("EU5_GAME_DIR is not set")
+    root = Path(root_value)
+    setup = (root / "game/main_menu/setup/1337/10_countries.txt").read_text("utf-8-sig")
+    for row in REALMS:
+        assert len(realm_donors(setup, row).keys) == row.holdings
+    footprint = read_footprint(
+        root, continents={"africa"}, replacement_capitals={"MOR": "ronda", "MAM": "damascus"}
+    )
+    removed = set(footprint.tags - set(kept))
+    africa = [
+        place
+        for place in read_locations(root / "game/in_game/map_data/definitions.txt")
+        if place.continent == "africa"
+    ]
+    remap = GeographicRemap(
+        {place.key: "generated_place" for place in africa},
+        {place.province: "generated_province" for place in africa},
+        {place.area: "generated_area" for place in africa},
+    )
+    rewrite = remap_scripts(root, remap, removed)
+    table = realm_table(kept)
+    checked = check_decisions(
+        root,
+        events=[event for found in rewrite.retired.values() for event in found],
+        modifiers=list(rewrite.modifiers),
+        removed_tags=removed,
+        footprint=Footprint(footprint.keys, frozenset(removed)),
+        table=table,
+    )
+    own = frozenset(key for tag in kept for key in realm_keys(tag))
+    assert own <= checked.consumers.keys()  # no row of a kept realm is out of date
+    retired = {event for found in rewrite.retired.values() for event in found}
+    assert not retired & {key.removeprefix("events:") for key in own}
 
 
 def test_local_languages_are_the_installations_own() -> None:

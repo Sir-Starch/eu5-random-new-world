@@ -37,6 +37,7 @@ from rnw import (
     worldname,
 )
 from rnw import calibration as input_calibration
+from rnw.african_realms import REALMS
 from rnw.app.gamenames import game_names
 from rnw.app.worldcode import WorldCodeError, decode
 from rnw.artifacts import (
@@ -55,6 +56,7 @@ from rnw.circuit import CircuitError, cheapest_opening, has_route
 from rnw.content import OCEANS as OPEN_OCEANS
 from rnw.content import plan_content
 from rnw.content_check import check_decisions, check_outcomes
+from rnw.content_decisions import realm_table
 from rnw.content_inventory import world_footprint
 from rnw.continent_domains import (
     SHARED_OCEAN_DIVISOR,
@@ -76,15 +78,20 @@ from rnw.eu5_africa_start import (
     IBERIAN_HOLDINGS,
     MAMLUKS,
     MOROCCO,
+    AfricanGround,
     african_land,
     algeciras,
     apply_morocco_start,
     damascus_sultanate,
     morocco_donors,
     prepare_mamluk_start,
+    prepare_realm_start,
+    realm_donors,
     reserve_mamluks,
     reserve_morocco,
+    reserve_realm,
     verify_mamluk_start,
+    verify_realm_start,
 )
 from rnw.eu5_ai import (
     PERSONALITIES,
@@ -474,7 +481,7 @@ if TYPE_CHECKING:
     from rnw.barrens import WastelandSettings
     from rnw.continent_domains import Domain
     from rnw.continent_world import ComposedWorld
-    from rnw.eu5_africa_start import MamlukStart, MoroccoStart
+    from rnw.eu5_africa_start import MamlukStart, MoroccoStart, RealmStart
     from rnw.eu5_islands import Moved
     from rnw.eu5_natives import RegionalPopulation, RegionalSocieties
     from rnw.eu5_remap import GeographicRemap
@@ -2307,12 +2314,13 @@ class ComposedStart:
     mamluks: MamlukStart | None = None
     damascus: Country | None = None
     held: HeldSociety = NO_HELD_SOCIETY
+    realms: tuple[RealmStart, ...] = ()
 
     @property
     def african_holdings(self) -> tuple[str, ...]:
         morocco = () if self.morocco is None else self.morocco.africa
         mamluks = () if self.mamluks is None else self.mamluks.africa
-        return morocco + mamluks
+        return morocco + mamluks + tuple(key for realm in self.realms for key in realm.africa)
 
 
 def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its bound identities.
@@ -2354,9 +2362,17 @@ def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its boun
         )
         if damascus is not None:
             gone = gone | {MAMLUKS}
-    preferred = {MAMLUKS: mamluks.capital} if mamluks is not None and damascus is None else None
+    for realm in start.realms:
+        texts[COUNTRIES_FILE] = prepare_realm_start(realm, texts[COUNTRIES_FILE], gone, final)
+    preferred = ({MAMLUKS: mamluks.capital} if mamluks is not None and damascus is None else {}) | {
+        realm.tag: realm.capital for realm in start.realms
+    }
     replacements = retained_capitals(
-        texts[COUNTRIES_FILE], gone, original, game_map.labels.shape[1], preferred=preferred
+        texts[COUNTRIES_FILE],
+        gone,
+        original,
+        game_map.labels.shape[1],
+        preferred=preferred or None,
     )
     if start.morocco is None:
         result = prune_regional_setup(
@@ -2384,6 +2400,8 @@ def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its boun
         verify_mamluk_start(
             mamluks, result.texts[COUNTRIES_FILE], damascus.tag if damascus else MAMLUKS
         )
+    for realm in start.realms:
+        verify_realm_start(realm, result.texts[COUNTRIES_FILE])
     return result
 
 
@@ -2682,6 +2700,16 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
             spec.modifier: plan.cells[index].key for index, spec in sorted(places.items())
         },
     }
+    if composed is not None and composed.realms:
+        stats["african_realms"] = {
+            realm.tag: {
+                "holdings": len(realm.africa),
+                "capital": realm.capital,
+                "ground_permille": realm.ground_permille,
+                "shore_permille": realm.shore_permille,
+            }
+            for realm in composed.realms
+        }
     return outputs, stats
 
 
@@ -5372,8 +5400,10 @@ def _african_habitability(  # noqa: PLR0913 - game capacity rules, completed wor
     profile: RegionalPopulation | None,
     africa: RegionalSettings | None,
     algorithm: int,
-) -> tuple[dict[str, int] | None, dict[str, int] | None]:
-    """Terrain-derived population capacity and farming potential for reserved African land."""
+) -> AfricanGround | None:
+    """Terrain-derived population capacity, farming potential, terrain and shore of the generated
+    African land, for the countries it keeps (Morocco, the Mamluks and the realms the player
+    chose)."""
     if (
         algorithm < epoch.HABITABLE_AFRICAN_HOLDINGS
         or africa is None
@@ -5381,9 +5411,10 @@ def _african_habitability(  # noqa: PLR0913 - game capacity rules, completed wor
         or (
             africa.morocco is not MoroccoPolicy.RESTORE
             and africa.mamluks is not MamlukPolicy.RESTORE
+            and not africa.keep
         )
     ):
-        return None, None
+        return None
     rules = read_capacity_rules(game_dir)
     selection = {
         index
@@ -5409,7 +5440,14 @@ def _african_habitability(  # noqa: PLR0913 - game capacity rules, completed wor
     potential = {
         plan.cells[cell].key: int(graph.potential[node]) for node, cell in enumerate(cells.cells)
     }
-    return capacity, potential
+    terrain = {
+        plan.cells[cell].key: (cells.vegetation[node], cells.climate[node], cells.topography[node])
+        for node, cell in enumerate(cells.cells)
+    }
+    shore = frozenset(
+        plan.cells[cell].key for node, cell in enumerate(cells.cells) if cells.seas[node]
+    )
+    return AfricanGround(capacity, potential, terrain, shore)
 
 
 def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generated geography.
@@ -5422,16 +5460,18 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     settings: RegionalSettings | None,
     remap: GeographicRemap,
     *,
-    capacity: Mapping[str, int] | None = None,
-    potential: Mapping[str, int] | None = None,
-) -> tuple[MoroccoStart | None, MamlukStart | None, GeographicRemap]:
-    """Reserve the starting territory of both countries before regional history."""
+    ground: AfricanGround | None = None,
+) -> tuple[MoroccoStart | None, MamlukStart | None, tuple[RealmStart, ...], GeographicRemap]:
+    """Reserve the starting territory of the kept countries before regional history: Morocco and
+    the Mamluks, then the African realms the player chose, each against what was taken before."""
     if settings is None or settings.morocco is None or settings.mamluks is None:
-        return None, None, remap
+        return None, None, (), remap
     country_text = _setup_paths(game_dir, regional=True)[COUNTRIES_FILE].read_text(
         encoding="utf-8-sig"
     )
     land = african_land(plan, water, game_map.keys)
+    capacity = None if ground is None else ground.capacity
+    potential = None if ground is None else ground.potential
     morocco = reserve_morocco(
         plan,
         land,
@@ -5454,7 +5494,26 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     capitals = {"fez": morocco.capital} if morocco.capital else {}
     if mamluks.policy is MamlukPolicy.RESTORE:
         capitals[CAIRO] = mamluks.capital
-    return morocco, mamluks, remap.with_locations(capitals)
+    realms: list[RealmStart] = []
+    taken = morocco.africa + mamluks.africa
+    for row in REALMS:
+        if row.tag not in settings.keep:
+            continue
+        if ground is None:
+            message = f"{row.name} is kept on ground that the generated Africa did not measure"
+            raise NewWorldExportError(message)
+        realm = reserve_realm(
+            land,
+            row,
+            original,
+            realm_donors(country_text, row),
+            reserved=taken,
+            ground=ground,
+        )
+        realms.append(realm)
+        taken += realm.africa
+        capitals[row.capital] = realm.capital
+    return morocco, mamluks, tuple(realms), remap.with_locations(capitals)
 
 
 def _held_society(  # noqa: PLR0913 - installed data, finished land and optional capacities.
@@ -5464,14 +5523,20 @@ def _held_society(  # noqa: PLR0913 - installed data, finished land and optional
     morocco: MoroccoStart | None,
     mamluks: MamlukStart | None,
     *,
+    realms: Sequence[RealmStart] = (),
     capacity: Mapping[str, int] | None = None,
 ) -> HeldSociety | None:
-    """The 1337 society of the African holdings Morocco and the Mamluks keep, on generated land."""
+    """The 1337 society of the African holdings the kept countries (Morocco, the Mamluks and the
+    chosen realms) hold, on generated land."""
     sides: list[tuple[str, str, tuple[str, ...], str, tuple[str, ...]]] = []
     if morocco is not None and morocco.africa:
         sides.append((MOROCCO, "fez", morocco.africa, morocco.capital, morocco.donors))
     if mamluks is not None and mamluks.africa:
         sides.append((MAMLUKS, CAIRO, mamluks.africa, mamluks.capital, mamluks.donors))
+    sides.extend(
+        (realm.tag, realm.donor_capital, realm.africa, realm.capital, realm.donors)
+        for realm in realms
+    )
     if not sides:
         return None
     paths = _setup_paths(game_dir, regional=True)
@@ -5540,7 +5605,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
         )
     }
     africa = next((region for region in regions if region.key == "africa"), None)
-    africa_capacity, africa_potential = _african_habitability(
+    ground = _african_habitability(
         game_dir,
         world,
         plan,
@@ -5550,7 +5615,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
         africa=africa,
         algorithm=settings.algorithm,
     )
-    morocco, mamluks, remap = reserve_african_countries(
+    morocco, mamluks, realms, remap = reserve_african_countries(
         game_dir,
         plan,
         prepared.shape,
@@ -5559,10 +5624,13 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
         hierarchy,
         africa,
         remap,
-        capacity=africa_capacity,
-        potential=africa_potential,
+        ground=ground,
     )
-    held = (() if morocco is None else morocco.africa) + (() if mamluks is None else mamluks.africa)
+    held = (
+        (() if morocco is None else morocco.africa)
+        + (() if mamluks is None else mamluks.africa)
+        + tuple(key for realm in realms for key in realm.africa)
+    )
     rules = installed_rules(base)
     routes = shared_routes(world, plan, biomes, max_sea_steps=rules.max_sea_steps)
     starts: list[FinalStartPlan] = []
@@ -5638,7 +5706,15 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
             sacred=sacred.values(),
         )
         society = (
-            _held_society(game_dir, plan, boot, morocco, mamluks, capacity=africa_capacity)
+            _held_society(
+                game_dir,
+                plan,
+                boot,
+                morocco,
+                mamluks,
+                realms=realms,
+                capacity=None if ground is None else ground.capacity,
+            )
             if name == "africa"
             else None
         )
@@ -5678,6 +5754,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
         mamluks,
         damascus,
         held_society,
+        realms,
     )
 
 
@@ -5723,6 +5800,9 @@ def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the f
     american_geography = settings.continents.america and not settings.new_world.keep_geography
     real_america = settings.continents.america and settings.new_world.keep_geography
     rewrite = run_stage("script remap", lambda: remap_scripts(game_dir, remap, removed_tags))
+    kept_realms = next(
+        (region.keep for region in settings.continents.regions if region.key == "africa"), ()
+    )
     footprint = (
         world_footprint(
             hierarchy.values(),
@@ -5744,6 +5824,7 @@ def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the f
             ],
             removed_tags=removed_tags,
             footprint=footprint,
+            table=realm_table(kept_realms) if footprint is not None else None,
         )
     except ValueError as error:
         raise NewWorldExportError(str(error)) from error

@@ -8,6 +8,7 @@ import pytest
 
 from rnw import african_realms
 from rnw.african_realms import RealmRow, Shore, SiteProfile
+from rnw.content_decisions import REASONS, REGIONAL_TABLE, Decision, realm_keys, realm_table
 from rnw.eu5_africa_start import (
     COUNTRIES_FILE,
     AfricanGround,
@@ -349,3 +350,36 @@ def test_a_realm_cannot_take_a_removed_or_missing_holding() -> None:
         _ = prepare_realm_start(start, SETUP, {start.capital}, set(land.points))
     with pytest.raises(AfricanStartError, match="distinct new holdings that exist"):
         _ = prepare_realm_start(start, SETUP, set(), set(land.points) - {start.africa[1]})
+
+
+def test_a_world_without_realms_decides_with_the_regional_table() -> None:
+    assert realm_table(()) is REGIONAL_TABLE
+    assert realm_table([]) is REGIONAL_TABLE
+
+
+def test_each_realm_adds_only_its_own_decisions() -> None:
+    for tag in african_realms.REALM_TAGS:
+        table = realm_table([tag])
+        own = realm_keys(tag)
+        assert own, tag
+        assert table.keys() == REGIONAL_TABLE.keys() | own
+        assert not own & REGIONAL_TABLE.keys()
+        for key in own:
+            verdict = table[key]
+            assert verdict.decision is Decision.KEEP, key
+            assert verdict.reason in REASONS, key
+            assert key.startswith("events:"), key
+    everything = realm_table(african_realms.REALM_TAGS)
+    added = frozenset(key for tag in african_realms.REALM_TAGS for key in realm_keys(tag))
+    assert everything.keys() == REGIONAL_TABLE.keys() | added
+    assert realm_table(["ZAN", "ETH"]) == realm_table(["ETH", "ZAN", "ETH"])
+
+
+def test_the_realms_do_not_share_a_decision() -> None:
+    keys = [realm_keys(tag) for tag in african_realms.REALM_TAGS]
+    assert sum(len(found) for found in keys) == len({key for found in keys for key in found})
+
+
+def test_an_unknown_realm_has_no_decisions() -> None:
+    with pytest.raises(ValueError, match="No decisions for the African realm XXX"):
+        _ = realm_table(["XXX"])
