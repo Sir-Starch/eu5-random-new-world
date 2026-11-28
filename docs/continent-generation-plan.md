@@ -343,6 +343,72 @@ terrain-over-capacity holdings from 6–40/86 (28.6k–264.5k excess pops) to 0/
 (1,333.9k–2,249.2k excess) to 9/68 (202.1k static-capacity floor without
 farmland, below vanilla's 22/68 and 689.4k excess).
 
+### African realms (optional)
+
+A generated Africa can also keep **Ethiopia**, **Kilwa** (`ZAN`) or **Mali** (`MAL`). The choice is
+the `keep` list of Africa's settings (`continents.africa.keep`), empty by default, written to a
+settings document and a world code only when it is used, so every existing code, document and
+default world is unchanged. It needs algorithm epoch 65 or later and adds no switch of its own: an
+older epoch with a realm chosen is refused. The design is the D1 route of the
+[study](research/africa-preserved-tags-design.md): the Morocco and Mamluk route, driven by one table
+row per realm (`rnw.african_realms`: tag, the holdings and capital it owns in the installed 1337
+start, the population its seat should be able to carry, and a **site profile**).
+
+- **Site.** After Morocco and the Mamluks, in the order Ethiopia, Kilwa, Mali, each realm takes a
+  connected territory of as many generated African locations as it owned (45, 21 and 21), against
+  what the earlier ones took. `reserve_realm` tries every free location that stands on the realm's
+  ground as the seed of a territory, grows it as Morocco's is (terrain capacity, farming potential,
+  cohesion) with a further cost for each location off the profile, and keeps the territory that
+  meets the profile at the lowest cost, then nearest to where the realm lay. Land joined without a
+  sea crossing wins over a site that needs one. The profile is the ground the realm stood on:
+  Ethiopia 70 % hills, plateau or mountains and away from the sea (a preference), Kilwa 60 % tropical
+  and half of its holdings on a sea shore, Mali 60 % flat tropical land and away from the sea
+  (a preference). A world with no such site stops with an `AfricanStartError` that names the realm
+  and the constraint it could not meet, never with a smaller or poorer realm.
+- **Society.** The realm's own 1337 land is the donor: each new holding takes one donor's pops,
+  rank and town setup (including a rural settlement that has one, as Kilwa's merchant villages),
+  market, institutions and the buildings the realm itself owned, paired exactly as Morocco's
+  (`eu5_held_society`), the capital to the capital, a donor whose town is coastal to a shore
+  holding. The cells stay outside the simulated history and their pops, towns and markets are
+  written as the donors had them.
+- **Record.** The realm's 1337 record stays in `10_countries.txt` (tag, government, ruler,
+  dynasty, characters, diplomacy), with its ownership fields listing the new holdings in the order
+  of the donor fields and the capital re-pointed to the new capital. Its subjects are dropped: their
+  records vanish with their land, as Morocco's `TFL`. The seat of an organization of a kept realm
+  that names a replaced place (the Ethiopian patriarchate, seated in Alexandria) follows the same
+  location replacement as every other replaced place.
+- **Events.** A kept tag is no longer removed, so its dynamic historical events and the chain
+  events that only they fire stay; only the events of the dropped subjects (Ifat for Ethiopia)
+  go. The scripts of the three realms that name a replaced place or a removed country have their
+  own decision rows (`content_decisions.realm_table`, 34 events, all kept), merged only when a realm
+  is kept, so the table of a world without realms is the one it always was. Places follow the
+  position rule of the plan; events that need a vassal by tag wait for the country.
+- **Not part of it.** Realms that are not chosen keep nothing, and the events of a Mali or
+  Ethiopia that another country forms in play are not carried (the D2 option of the study; see
+  [known limitations](known-limitations.md)). The Mali cluster (Ghana, Songhai, the Bambara) is not
+  carried; a further realm needs one row of the table and decision rows for its events.
+
+**[V-EXEC] Installed-game exports** (EU5 1.4.9, build 26655995, epoch 65, `rnw newworld`, written
+files audited; no game was run, so engine behaviour is [UNKNOWN]):
+
+| World (seed) | Kept | Result |
+| --- | --- | --- |
+| America and Africa, all defaults (2) | none | Files identical to the same export of the unchanged tree: 1,362 files, same digest; only `.metadata` differs |
+| America and Africa (1) | ETH MAL ZAN | Realms on 45, 21 and 21 holdings; ground 1000, 904 and 1000 permille on the profile |
+| Real Americas, generated Africa (4) | ETH MAL ZAN | 45, 21 and 21 holdings; ground 955, 761 and 1000 permille; ETH inland, ZAN 523 permille on the shore |
+| Africa only, Morocco Castile, Mamluks Damascus (3) | ETH ZAN | 45 and 21 holdings; the Mamluks retired, so five Ethiopian events that name them wait for the country |
+| Small continents Africa, with Oceania (5) | MAL | 21 holdings, ground 666 permille (14 on flat tropical land, 7 on tropical wetlands) |
+
+Checked in every kept-realm world: the donors' pops, towns, markets, institutions and buildings
+equal what was written (ETH 666,725 pops, 2 towns, 90 institutions, 13 buildings; MAL 376,176, 3,
+42, 1; ZAN 223,030, 8, 42, 0), the culture and religion pairs are the same, no holding exceeds the
+capacity of its terrain (the Mamluks' 9 to 12 over-capacity holdings are the static-capacity floor
+stated above, not the realms'), every tag the realm records name is defined, and the content check
+decided every script object (undecided 0; 1,175 to 1,617 consumers per world). With all three
+realms the realm reservation is 87 locations, the number of the study; with Morocco and the Mamluks
+(154 in the study) that is its 241. The thresholds (site profiles, target capacities) were met on
+these five seeds and not searched further.
+
 ## One generation pipeline
 
 1. **Plan the domains together.** Read and calibrate the installation once.

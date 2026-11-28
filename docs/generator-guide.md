@@ -129,6 +129,16 @@ Ronda, Algeciras, Gibraltar and Marbella.
 - **Independent Sultanate of Damascus** gives all 75 Asian holdings to a new
   Sunni Levantine monarchy with Damascus as its capital.
 
+**African realms** (off by default) lets a generated Africa keep Ethiopia, Kilwa or Mali, the
+three African countries with the most content of their own after Morocco and the Mamluks. A kept
+realm keeps its real name, ruler, dynasty, characters and events. Its real people, towns, markets
+and buildings move onto connected generated holdings (45 for Ethiopia, 21 for Kilwa and 21 for
+Mali, the land each owned in 1337), which the generator picks where the ground suits the realm:
+Ethiopia on highlands away from the sea, Kilwa on a tropical shore, Mali on tropical land. Its
+vassals do not come along, so the few events that need a vassal's city or country wait for it. If
+the generated Africa has no such site the generation stops with a message naming the realm. In a
+settings file and in a world code this is the `keep` list of Africa's settings.
+
 ### Choose a world type
 
 A world type gives you a starting set of settings. Choose the shape you like, then
@@ -654,7 +664,10 @@ file and pass it to `rnw world-code --settings FILE` or `rnw newworld --settings
   "schema": 1,
   "continents": {
     "america": true,
-    "africa": {"preset": "supercontinent", "morocco": "restore", "mamluks": "damascus"},
+    "africa": {
+      "preset": "supercontinent", "morocco": "restore", "mamluks": "damascus",
+      "keep": ["ETH", "ZAN"]
+    },
     "oceania": {"preset": "archipelago"}
   }
 }
@@ -662,7 +675,9 @@ file and pass it to `rnw world-code --settings FILE` or `rnw newworld --settings
 
 Use `true` for a continent's defaults and `false` to keep its original map and
 societies. For Africa, the other Morocco values are `emirate`, `castile` and
-`granada`. The `mamluks` choice defaults to `restore`. Regional `new_world`,
+`granada`. The `mamluks` choice defaults to `restore`. `keep` lists the African realms to
+keep on generated land (`ETH` Ethiopia, `MAL` Mali, `ZAN` Kilwa; empty by default, and needing
+algorithm epoch 65 or later). Regional `new_world`,
 `natives` and `resources` blocks override the continent's preset independently.
 A generated world code includes those choices.
 

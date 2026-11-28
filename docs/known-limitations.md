@@ -70,6 +70,13 @@ These limits apply to **RNW 1.3.0 / epoch 64**. For installation and everyday us
   also present, it becomes an inland sea). Turn the option off to keep the strait.
 - **Some seeds and settings cannot produce a valid world.** Generation stops
   with an error in that case. Use **Generate with a new seed** to retry.
+- **Mali, Ethiopia and Kilwa bring their events only when the world keeps them.** A generated
+  Africa that does not keep them has none of their historical events: a country that forms Mali
+  or Ethiopia in play gets their advances and privileges but no events, and Kilwa does not exist.
+  A kept Mali comes without its vassals (Ghana, Songhai, the Bambara and the others), so the
+  events that need a vassal or one of their cities (Timbuktu, Gao, Djenne) have none to act on,
+  about a third of Mali's. A kept realm keeps its vanilla size on a smaller continent, and
+  generation stops with a message when the land has no site that suits it.
 - **A world made by an earlier algorithm gets no versions.** A version keeps the
   world's land, and the same seed gives other land under another algorithm. Since 1.2.0
   **New peoples**, **New resources** and **Same land, change settings** are off for such a

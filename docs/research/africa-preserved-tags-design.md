@@ -489,3 +489,19 @@ Africa) is a sound answer, and it costs half a day.
 - The place and character counts use a regex census; the margin (objects naming two tags, scripted names built
   at run time) is not measured. The ranks do not depend on it: the gaps between ranks 3 to 5 and the rest are
   larger than the objects at the margin.
+
+## Status of the build (2026-11-28)
+
+Recommendation 1 and the engine side of recommendations 2, 3 and 6 are built: D1 for Ethiopia, Kilwa and
+Mali, default off, as the `continents.africa.keep` setting (CLI, settings document and world code; epoch 65 or
+later), Mali alone without its cluster. The mechanism and the exports that checked it are in the
+[continent plan](../continent-generation-plan.md#african-realms-optional) ([V-EXEC], installed 1.4.9 data,
+five worlds). Not built: the window check boxes (decision 5), the language catalogues for them, and D2 (the
+events of a formed `MAL` or `ETH` where the realm is not chosen, decision 7). Engine behaviour of a kept
+realm on generated land stays [UNKNOWN]; no game was run. Two findings of the build: the setup pruning
+read a seat written as `location:KEY` in the international organizations as no reference, so the
+Ethiopian patriarchate's seat is now rebound with every other replaced place; and a kept realm's rural
+settlements (Kilwa's merchant villages) needed the development, town and atlas stages to accept that rank.
+The realm's place-bound events follow the position rule of the plan: a named place becomes the generated
+location at its position, which is not one of the holdings the realm carries. Remapping a realm's own named
+places onto its carried holdings is the open follow-up.
