@@ -645,6 +645,9 @@ def _generated_kinds(natives: FinalStartPlan) -> dict[str, str]:
         else:
             kinds.update(dict.fromkeys(country.members, TRIBE))
     for key, (rank, _) in natives.ranks.items():
-        # A restored country's megalopolis (Cairo) develops with the cities.
-        kinds[key] = CITY if rank == MEGALOPOLIS else rank
+        # A restored country's megalopolis (Cairo) develops with the cities. A rural settlement
+        # (a donor of a kept realm that has a town setup without being a town) is no urban class:
+        # it keeps its political one, as in the vanilla calibration (``_kind``).
+        if rank in {CITY, TOWN, MEGALOPOLIS}:
+            kinds[key] = CITY if rank == MEGALOPOLIS else rank
     return kinds

@@ -310,6 +310,26 @@ def test_a_restored_megalopolis_develops_with_the_cities_and_keeps_its_rank() ->
     assert development.stats["society_full_permille"]
 
 
+def test_a_kept_realms_rural_settlement_is_no_urban_class() -> None:
+    """A donor of a kept realm can have a town setup and still be a rural settlement (Kilwa's
+    tributary villages); it develops as the land it is, not as a class of its own."""
+    cells = [
+        ("g1", "forest", "tropical", "flatland", 1),
+        ("g2", "forest", "tropical", "flatland", 0),
+        ("g3", "forest", "tropical", "flatland", 0),
+    ]
+    natives = replace(
+        _natives(), ranks={"g2": ("rural_settlement", "kilwa_village"), "g1": ("town", "t")}
+    )
+    development = build_development(
+        calibration=_calibration(), natives=natives, cells=cells, scores={}
+    )
+    kinds = {s.rank: s.kind for s in generated_sites(natives, cells, {}) if s.rank}
+    assert kinds["town"] == "town"
+    assert kinds["rural_settlement"] in {"member", "capital", "tribe", "unorganised"}
+    assert development.stats["society_full_permille"]
+
+
 def test_harbour_values_reproduce_the_vanilla_multiset() -> None:
     """As many ports as vanilla values give back every value; order follows shelter."""
     vanilla = [-10, 0, 0, 0, 25, 50]
