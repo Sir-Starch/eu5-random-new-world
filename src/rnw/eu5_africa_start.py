@@ -10,8 +10,10 @@ import math
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Final
 
+from rnw.african_realms import RealmRow, Shore, SiteProfile
 from rnw.eu5_natives import country_records, map_colors, new_tags
 from rnw.eu5_rewrite import (
+    OWNED_LOCATIONS,
     drop_block_entries,
     owned_locations,
     prune_regional_setup,
@@ -199,8 +201,11 @@ def _habitable_holdings(  # noqa: PLR0913 - graph, habitability inputs and expan
     capacity: Mapping[str, int] | None,
     potential: Mapping[str, int] | None,
     target_capacity: int,
+    site: Mapping[str, int] | None = None,
 ) -> dict[str, None]:
-    """Expand one cohesive connected holding from ``anchor``, favouring habitable ground."""
+    """Expand one cohesive connected holding from ``anchor``, favouring habitable ground.
+
+    ``site`` adds a penalty to the locations that do not suit the realm the holding is for."""
     anchor_px = math.isqrt(distance[anchor])
     base_cache: dict[str, int] = {}
 
@@ -211,6 +216,8 @@ def _habitable_holdings(  # noqa: PLR0913 - graph, habitability inputs and expan
         radial = max(0, math.isqrt(distance[key]) - anchor_px)
         spread = math.isqrt(_distance(points[key], points[anchor], width)) // 2
         value = _habitability_penalty(key, capacity, potential, target_capacity) + radial + spread
+        if site is not None:
+            value += site.get(key, 0)
         base_cache[key] = value
         return value
 
@@ -774,3 +781,355 @@ def apply_morocco_start(  # noqa: PLR0913 - the selected policy and its regional
     )
     _verify_ownership(result.texts[COUNTRIES_FILE], recipient, expected)
     return result
+
+
+# The African realms (``rnw.african_realms``) -----------------------------------------------------
+# A location off the realm's ground costs this much more than one on it, in the units of the
+# habitability penalty (a farmland location of a good climate costs less than 100).
+OFF_GROUND_PENALTY: Final[int] = 400
+# A location on the wrong side of the realm's wish for the sea (a coast it does not want, or an
+# inland one it needs).
+SHORE_PENALTY: Final[int] = 150
+# Pixels of distance from where the realm lay count this much (one per this many pixels) beside
+# the mean habitability penalty of its holdings: the realm lies near its real place when the land
+# serves, and the land decides when it does not.
+_REALM_DISTANCE_DIVISOR: Final[int] = 4
+
+
+@dataclass(frozen=True, slots=True)
+class AfricanGround:
+    """What the finished African land offers a reservation, by location key.
+
+    ``terrain`` is (vegetation, climate, topography); ``shore`` the locations beside a sea (not a
+    lake)."""
+
+    capacity: Mapping[str, int]
+    potential: Mapping[str, int]
+    terrain: Mapping[str, tuple[str, str, str]]
+    shore: frozenset[str]
+
+
+@dataclass(frozen=True, slots=True)
+class RealmDonors:
+    """The land a realm owns in the installed 1337 start: its locations, and how many of them
+    each ownership field of its record lists (core, integrated, conquered, in record order)."""
+
+    keys: tuple[str, ...]
+    fields: tuple[tuple[str, int], ...]
+
+
+@dataclass(frozen=True, slots=True)
+class RealmStart:
+    """The generated holdings reserved for one African realm, by ownership field.
+
+    ``fields`` lists the holdings each field of the realm's 1337 record is to name, the capital
+    first. The realm's donors are the locations it owned, ``donor_capital`` its seat there.
+    ``ground_permille`` and ``shore_permille`` are how much of the site stands on the ground the
+    realm's profile asks for and on a sea shore."""
+
+    tag: str
+    name: str
+    capital: str
+    fields: tuple[tuple[str, tuple[str, ...]], ...]
+    donors: tuple[str, ...]
+    donor_capital: str
+    ground_permille: int
+    shore_permille: int
+
+    @property
+    def africa(self) -> tuple[str, ...]:
+        return tuple(key for _, keys in self.fields for key in keys)
+
+
+def _terrain(ground: AfricanGround, key: str) -> tuple[str, str, str]:
+    found = ground.terrain.get(key)
+    if found is None:
+        message = f"The generated African land has no terrain for {key}"
+        raise AfricanStartError(message)
+    return found
+
+
+def _on_ground(profile: SiteProfile, terrain: tuple[str, str, str]) -> bool:
+    _, climate, topography = terrain
+    return (not profile.topographies or topography in profile.topographies) and (
+        not profile.climates or climate in profile.climates
+    )
+
+
+def _site_penalties(
+    profile: SiteProfile, ground: AfricanGround, keys: Collection[str]
+) -> dict[str, int]:
+    """What each location costs a realm for not being what its profile asks."""
+    found: dict[str, int] = {}
+    for key in keys:
+        penalty = 0 if _on_ground(profile, _terrain(ground, key)) else OFF_GROUND_PENALTY
+        beside_sea = key in ground.shore
+        if (profile.shore is Shore.REQUIRED and not beside_sea) or (
+            profile.shore is Shore.AVOIDED and beside_sea
+        ):
+            penalty += SHORE_PENALTY
+        found[key] = penalty
+    return found
+
+
+def realm_site(
+    profile: SiteProfile, ground: AfricanGround, holdings: Sequence[str]
+) -> tuple[int, int]:
+    """The share (permille) of ``holdings`` on the ground the profile asks for, and on a shore."""
+    on = sum(_on_ground(profile, _terrain(ground, key)) for key in holdings)
+    shore = sum(key in ground.shore for key in holdings)
+    return on * PERMILLE // len(holdings), shore * PERMILLE // len(holdings)
+
+
+def _suits(profile: SiteProfile, on_ground: int, on_shore: int) -> bool:
+    return on_ground >= profile.ground_permille and (
+        profile.shore is not Shore.REQUIRED or on_shore >= profile.shore_permille
+    )
+
+
+def _wants(profile: SiteProfile, count: int) -> str:
+    """The realm's profile in words, for the message that says why no site was found."""
+    ground: list[str] = []
+    if profile.topographies:
+        ground.append(" or ".join(sorted(profile.topographies)))
+    if profile.climates:
+        ground.append(f"{' or '.join(sorted(profile.climates))} climate")
+    text = f"{profile.ground_permille // 10} % of its {count} holdings on {' and '.join(ground)}"
+    if profile.shore is Shore.REQUIRED:
+        text += f" and {profile.shore_permille // 10} % of them on a sea shore"
+    return text
+
+
+def _land_components(
+    neighbours: Mapping[str, Sequence[tuple[int, int, str]]], limit: int
+) -> list[list[str]]:
+    """The connected components of the free land by routes of at most ``limit`` sea steps."""
+    unseen = set(neighbours)
+    found: list[list[str]] = []
+    for start in sorted(neighbours):
+        if start not in unseen:
+            continue
+        unseen.remove(start)
+        component = [start]
+        for key in component:
+            for steps, _, other in neighbours[key]:
+                if steps <= limit and other in unseen:
+                    unseen.remove(other)
+                    component.append(other)
+        found.append(component)
+    return found
+
+
+def _realm_site(  # noqa: PLR0913 - the land, the realm, the ground and what is taken.
+    africa: AfricanLand,
+    row: RealmRow,
+    origins: Mapping[str, Point],
+    *,
+    reserved: Collection[str],
+    ground: AfricanGround,
+    count: int,
+) -> tuple[tuple[str, ...], int, int]:
+    """Grow the best connected site for the realm; the holdings and how well the ground suits.
+
+    Every location that stands on the realm's ground is tried as the seed of a holding of
+    ``count`` locations, grown as Morocco's is (habitable ground, cohesion). The sites that meet
+    the profile compete on their mean habitability penalty and on how far their seed lies from
+    where the realm lay. Land joined without a sea crossing is preferred to land that needs one. No
+    site that meets the profile is an ``AfricanStartError``, never a smaller or poorer realm."""
+    profile = row.profile
+    available = africa.points.keys() - reserved
+    distance = {
+        key: min(_distance(africa.points[key], point, africa.width) for point in origins.values())
+        for key in available
+    }
+    neighbours: dict[str, list[tuple[int, int, str]]] = {key: [] for key in available}
+    reaches = {0}
+    for route in africa.routes:
+        if route.first in available and route.second in available:
+            reaches.add(route.sea_steps)
+            neighbours[route.first].append((route.sea_steps, route.cost, route.second))
+            neighbours[route.second].append((route.sea_steps, route.cost, route.first))
+    site = _site_penalties(profile, ground, available)
+    seeds = sorted(
+        key
+        for key in available
+        if _on_ground(profile, _terrain(ground, key))
+        and (profile.shore is not Shore.REQUIRED or key in ground.shore)
+    )
+    largest = 0
+    best_ground = best_shore = -1
+    for limit in sorted(reaches):
+        components = _land_components(neighbours, limit)
+        largest = max(largest, *(len(component) for component in components), 0)
+        roomy = {key for component in components if len(component) >= count for key in component}
+        winner: tuple[int, int, str] | None = None
+        chosen: tuple[str, ...] = ()
+        for seed in (key for key in seeds if key in roomy):
+            added = tuple(
+                _habitable_holdings(
+                    africa.points,
+                    africa.width,
+                    neighbours,
+                    distance,
+                    anchor=seed,
+                    limit=limit,
+                    count=count,
+                    capacity=ground.capacity,
+                    potential=ground.potential,
+                    target_capacity=row.target_capacity,
+                    site=site,
+                )
+            )
+            if len(added) != count:
+                continue
+            on_ground, on_shore = realm_site(profile, ground, added)
+            best_ground, best_shore = max(best_ground, on_ground), max(best_shore, on_shore)
+            if not _suits(profile, on_ground, on_shore):
+                continue
+            penalty = sum(
+                _habitability_penalty(key, ground.capacity, ground.potential, row.target_capacity)
+                + site[key]
+                for key in added
+            )
+            cost = penalty // count + math.isqrt(distance[seed]) // _REALM_DISTANCE_DIVISOR
+            if winner is None or (cost, distance[seed], seed) < winner:
+                winner = (cost, distance[seed], seed)
+                chosen = added
+        if winner is not None:
+            on_ground, on_shore = realm_site(profile, ground, chosen)
+            return chosen, on_ground, on_shore
+    if len(available) < count:
+        message = (
+            f"{row.name} needs {count} connected locations in Africa, "
+            f"but only {len(available)} are left after Morocco and the Mamluks"
+        )
+    elif largest < count:
+        message = (
+            f"{row.name} needs {count} connected locations in Africa, "
+            f"but the largest connected stretch of free land has {largest}"
+        )
+    else:
+        message = (
+            f"{row.name} needs a site with {_wants(profile, count)}; "
+            f"the best that the generated Africa offers has "
+            f"{max(best_ground, 0) // 10} % on that ground"
+        )
+        if profile.shore is Shore.REQUIRED:
+            message += f" and {max(best_shore, 0) // 10} % on a shore"
+    raise AfricanStartError(message)
+
+
+def realm_donors(text: str, row: RealmRow) -> RealmDonors:
+    """The land ``row``'s realm owns in the installed 1337 start; it must match the table."""
+    block = _countries(text).block(row.tag)
+    if block is None:
+        message = f"The installed 1337 start is missing {row.name} ({row.tag})"
+        raise AfricanStartError(message)
+    seen: set[str] = set()
+    fields: list[tuple[str, int]] = []
+    for entry in block.entries:
+        if entry.key in OWNED_LOCATIONS and isinstance(entry.value, Block):
+            words = [w.value for w in entry.value.words() if isinstance(w.value, str)]
+            fresh = [word for word in dict.fromkeys(words) if word not in seen]
+            if fresh:
+                fields.append((entry.key, len(fresh)))
+                seen.update(fresh)
+    if len(seen) != row.holdings or row.capital not in seen:
+        message = (
+            f"{row.name} should hold {row.holdings} locations with {row.capital} among them "
+            f"in the installed 1337 start, not {len(seen)}"
+        )
+        raise AfricanStartError(message)
+    return RealmDonors(tuple(sorted(seen)), tuple(fields))
+
+
+def reserve_realm(  # noqa: PLR0913 - the table row, finished geography and what is taken.
+    africa: AfricanLand,
+    row: RealmRow,
+    original: Mapping[str, Point],
+    donors: RealmDonors,
+    *,
+    reserved: Collection[str],
+    ground: AfricanGround,
+) -> RealmStart:
+    """Reserve connected generated holdings for ``row``'s realm, as many as it owned.
+
+    The site is grown on habitable ground of the realm's profile near where it lay
+    (``_realm_site``), the capital is the holding nearest the vanilla seat (on a shore where the
+    realm needs one), and the holdings are named in the realm's ownership fields in the vanilla
+    proportion, the nearest to the seat first. Raises ``AfricanStartError`` when the world has no
+    such site."""
+    missing = {row.capital, *donors.keys} - original.keys()
+    if missing:
+        message = f"Missing original locations of {row.name}: {', '.join(sorted(missing))}"
+        raise AfricanStartError(message)
+    count = len(donors.keys)
+    if africa.width <= 0:
+        message = f"{row.name} requires generated Africa"
+        raise AfricanStartError(message)
+    owned, on_ground, on_shore = _realm_site(
+        africa,
+        row,
+        {key: original[key] for key in donors.keys},
+        reserved=reserved,
+        ground=ground,
+        count=count,
+    )
+    seats = [key for key in owned if row.profile.shore is not Shore.REQUIRED or key in ground.shore]
+    capital = _pick_capital(
+        africa,
+        original[row.capital],
+        seats,
+        capacity=ground.capacity,
+        target_capacity=row.target_capacity,
+    )
+    nearest = sorted(
+        (key for key in owned if key != capital),
+        key=lambda key: (_distance(africa.points[key], original[row.capital], africa.width), key),
+    )
+    ranked = [capital, *nearest]
+    fields: list[tuple[str, tuple[str, ...]]] = []
+    start = 0
+    for name, size in donors.fields:
+        fields.append((name, tuple(ranked[start : start + size])))
+        start += size
+    return RealmStart(
+        row.tag,
+        row.name,
+        capital,
+        tuple(fields),
+        donors.keys,
+        row.capital,
+        on_ground,
+        on_shore,
+    )
+
+
+def prepare_realm_start(
+    start: RealmStart, text: str, removed: set[str], final_locations: set[str]
+) -> str:
+    """Add the realm's new holdings to its 1337 record before the original land is pruned."""
+    new_land = start.africa
+    if (
+        len(set(new_land)) != len(new_land)
+        or set(new_land) & removed
+        or set(new_land) - final_locations
+        or start.capital not in new_land
+    ):
+        message = (
+            f"{start.name} needs distinct new holdings that exist, with its capital among them"
+        )
+        raise AfricanStartError(message)
+    for field, keys in start.fields:
+        text = _grant(text, start.tag, field, keys)
+    return text
+
+
+def verify_realm_start(start: RealmStart, text: str) -> None:
+    """The realm owns exactly its holdings, no other country owns one, and its capital is new."""
+    _verify_ownership(text, start.tag, set(start.africa))
+    record = _countries(text).block(start.tag)
+    capital = record.first("capital") if record is not None else None
+    if capital is None or capital.value != start.capital:
+        message = f"The 1337 capital of {start.tag} must be {start.capital}"
+        raise AfricanStartError(message)
