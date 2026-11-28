@@ -150,7 +150,9 @@ def test_pasted_older_codes_use_that_epochs_location_defaults(tmp_path: Path) ->
     key = "new_world.location_px"
     current = controller.default_value(key)
     controller.set_experimental(True)
-    old_code = replace(new_code("continents", 17), generator=epoch.stamp_of(OLDER))
+    # The last epoch before the regional location defaults, whatever the current one is.
+    before_regional = epoch.REGIONAL_LOCATION_DEFAULTS - 1
+    old_code = replace(new_code("continents", 17), generator=epoch.stamp_of(before_regional))
     assert controller.use_code(encode(old_code)) is None
     assert controller.value(key) == old_code.settings().new_world.location_px == 53
     assert controller.quick_level("land") == "normal"

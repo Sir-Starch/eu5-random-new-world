@@ -508,7 +508,7 @@ def test_the_plan_reads_the_land_cells_the_world_numbers_first(tmp_path: Path) -
     game, world = _game(tmp_path), _world()
     settings = build_settings("continents")
     settings = replace(settings, new_world=replace(settings.new_world, wasteland_permille=500))
-    assert settings.algorithm == epoch.NATURAL_WASTELANDS
+    assert settings.algorithm >= epoch.NATURAL_WASTELANDS
     assert _land_count(world) == 11
     got = _wasteland_settings(game, world, settings)
     # the budget counts every land cell (here 11) by the share of the settings

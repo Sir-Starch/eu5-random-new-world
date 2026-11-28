@@ -84,6 +84,10 @@ def test_a_generated_mod_restores_atlas_record_and_previews_after_library_loss(
     code = new_code("continents", 42)
     if defaults == "older_code":
         code = replace(code, generator=epoch.stamp_of(epoch.REGIONAL_LOCATION_DEFAULTS - 1))
+    if defaults == "previous_calibration":
+        # Playable builds of the epoch that introduced the regional defaults still used the
+        # previous ones (``recovery._matches_settings``), so the world is of that epoch.
+        code = replace(code, generator=epoch.stamp_of(epoch.REGIONAL_LOCATION_DEFAULTS))
     request = service.Request(
         game=GameInstall(tmp_path / "game", None, "26043558"),
         code=code,
@@ -98,7 +102,11 @@ def test_a_generated_mod_restores_atlas_record_and_previews_after_library_loss(
     record = replace(made.world.record, release=made.world.generator)
     if defaults == "previous_calibration":
         previous = code.settings(algorithm=epoch.REGIONAL_LOCATION_DEFAULTS - 1)
-        record = replace(record, settings=previous.to_json_data())
+        record = replace(
+            record,
+            algorithm=epoch.REGIONAL_LOCATION_DEFAULTS,
+            settings=previous.to_json_data(),
+        )
     world = replace(
         made.world,
         notes="PRIVATE NOTE",
