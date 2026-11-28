@@ -279,13 +279,20 @@ export class WorldAtlas {
   find(query: string, limit = 40): Match[] {
     const needle = query.trim().toLocaleLowerCase();
     if (!needle) return [];
+    // An ASCII query also finds a name the game spells with accents ("mamluk" in "Mamlūk").
+    const plain = /^[\x00-\x7f]*$/;
+    const typed = plain.test(needle);
+    const matches = (text: string): boolean => {
+      const lowered = text.toLocaleLowerCase();
+      return (
+        lowered.includes(needle) ||
+        (typed && !plain.test(text) && lowered.normalize("NFKD").replace(/\p{Mn}+/gu, "").includes(needle))
+      );
+    };
     const d = this.data;
     const found: Match[] = [];
     d.countries.forEach((country, number) => {
-      if (
-        country.name.toLocaleLowerCase().includes(needle) ||
-        country.tag.toLocaleLowerCase() === needle
-      ) {
+      if (matches(country.name) || country.tag.toLocaleLowerCase() === needle) {
         found.push({
           kind: "country",
           label: `${country.name} (${country.tag})`,
@@ -302,10 +309,7 @@ export class WorldAtlas {
       const shown = d.vocabulary[field] ?? [];
       const raw = d.raw[field] ?? [];
       shown.forEach((label, index) => {
-        if (
-          label.toLocaleLowerCase().includes(needle) ||
-          (raw[index] ?? "").toLocaleLowerCase().includes(needle)
-        ) {
+        if (matches(label) || (raw[index] ?? "").toLocaleLowerCase().includes(needle)) {
           found.push({ kind, label, cells: this.cellsWhere(field, index) });
         }
       });
@@ -313,7 +317,7 @@ export class WorldAtlas {
     const areas = new Map<string, number[]>();
     for (let c = 0; c < this.cells; c++) {
       const name = d.area[c];
-      if (d.kind[c] === LAND && name && name.toLocaleLowerCase().includes(needle)) {
+      if (d.kind[c] === LAND && name && matches(name)) {
         const list = areas.get(name) ?? [];
         list.push(c);
         areas.set(name, list);
@@ -322,7 +326,7 @@ export class WorldAtlas {
     for (const [label, cells] of areas) found.push({ kind: "area", label, cells });
     for (let c = 0; c < this.cells; c++) {
       const name = d.names[c];
-      if (name && d.kind[c] !== SEA && name.toLocaleLowerCase().includes(needle)) {
+      if (name && d.kind[c] !== SEA && matches(name)) {
         found.push({ kind: "place", label: name, cells: [c] });
       }
     }

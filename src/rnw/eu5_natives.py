@@ -323,6 +323,15 @@ class RegionalTemplates:
     town: str
 
 
+@dataclass(frozen=True, slots=True)
+class VanillaCountryDefinition:
+    """Country setup attributes defined in ``in_game/setup/countries/*.txt``."""
+
+    color: tuple[int, int, int] | None
+    culture: str
+    religion: str
+
+
 @dataclass(frozen=True, slots=True, eq=False)
 class VanillaNatives:
     """Calibration read from the vanilla 1337 Americas."""
@@ -1177,6 +1186,21 @@ def overlord_level(setup_text: str, diplomacy_text: str, levels: dict[str, int])
     return min(found)
 
 
+def _named_colors(game_dir: Path) -> dict[str, tuple[int, int, int]]:
+    named: dict[str, tuple[int, int, int]] = {}
+    for match in COLOR_DEFINITION.finditer(_text(game_dir, NAMED_COLORS)):
+        color = _rgb(match.group(2), match.group(3))
+        if color is not None:
+            named[match.group(1)] = color
+    return named
+
+
+def _match_color(
+    match: re.Match[str], named: Mapping[str, tuple[int, int, int]]
+) -> tuple[int, int, int] | None:
+    return _rgb(match.group(1), match.group(2)) if match.group(1) else named.get(match.group(3))
+
+
 def vanilla_colors(game_dir: Path) -> frozenset[tuple[int, int, int]]:
     """Map colours of every vanilla country definition, named ones resolved.
 
@@ -1184,22 +1208,50 @@ def vanilla_colors(game_dir: Path) -> frozenset[tuple[int, int, int]]:
     avoid these. HSV colours are converted with this module's rounding, which can differ
     from the engine's by one unit; a clash is logged only for an exact match.
     """
-    named: dict[str, tuple[int, int, int]] = {}
-    for match in COLOR_DEFINITION.finditer(_text(game_dir, NAMED_COLORS)):
-        color = _rgb(match.group(2), match.group(3))
-        if color is not None:
-            named[match.group(1)] = color
+    named = _named_colors(game_dir)
     colors: set[tuple[int, int, int]] = set()
     for path in sorted((game_dir / COUNTRY_DIR).glob("*.txt")):
         for match in COUNTRY_COLOR.finditer(path.read_text(encoding="utf-8-sig")):
-            color = (
-                _rgb(match.group(1), match.group(2))
-                if match.group(1)
-                else named.get(match.group(3))
-            )
+            color = _match_color(match, named)
             if color is not None:
                 colors.add(color)
     return frozenset(colors)
+
+
+def _block_color(
+    text: str, block: Block, named: Mapping[str, tuple[int, int, int]]
+) -> tuple[int, int, int] | None:
+    for index, item in enumerate(block.entries):
+        if item.key != "color" or not isinstance(item.value, str):
+            continue
+        if item.value in {"rgb", "hsv360", "hsv"} and index + 1 < len(block.entries):
+            body = block.entries[index + 1].value
+            if isinstance(body, Block):
+                return _rgb(item.value, text[body.open + 1 : body.close])
+        return named.get(item.value)
+    return None
+
+
+def vanilla_country_definitions(game_dir: Path) -> dict[str, VanillaCountryDefinition]:
+    """Tag -> resolved colour, primary culture and religion from ``COUNTRY_DIR/*.txt``."""
+    named = _named_colors(game_dir)
+    found: dict[str, VanillaCountryDefinition] = {}
+    for path in sorted((game_dir / COUNTRY_DIR).glob("*.txt")):
+        text = path.read_text(encoding="utf-8-sig")
+        for entry in parse(text).entries:
+            if not entry.key or not isinstance(entry.value, Block):
+                continue
+            color = _block_color(text, entry.value, named)
+            culture = entry.value.first("culture_definition")
+            religion = entry.value.first("religion_definition")
+            found[entry.key] = VanillaCountryDefinition(
+                color=color,
+                culture=str(culture.value) if culture and isinstance(culture.value, str) else "",
+                religion=str(religion.value)
+                if religion and isinstance(religion.value, str)
+                else "",
+            )
+    return found
 
 
 def _main_culture(rows: list[tuple[str, int, str, str]]) -> str:

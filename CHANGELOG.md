@@ -6,6 +6,8 @@
 
 - **Morocco and Mamluk habitability (epoch 65):** anchor Africa's Iberian-strait and Sinai–Delta shores toward habitable Mediterranean grassland and select, pair and place capital holdings for Morocco and the Mamluks by terrain population capacity and farming potential, keeping starting populations within local capacity instead of stranding them on desert.
 
+- **The preview map now shows Morocco and the Mamluks** when they keep their holdings in a generated Africa: their land is coloured by country on the Countries layer, and they appear in the hover panel, the legend, the search and the country counts of both windows, under the names the game gives them in each language.
+
 ## 1.3.0 — 2026-11-26
 
 - **Generate Africa and Oceania alongside or instead of America**, in one world and one mod. Each continent has its own world type, quick questions, Advanced settings, whole-map sketches and drawable sheet in the land editor; **Keep the real Americas** can run alongside generated Africa and Oceania.

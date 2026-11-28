@@ -113,7 +113,7 @@ from rnw.eu5_archetypes import (
     confederation_lines,
     rival_lines,
 )
-from rnw.eu5_atlas import build_atlas
+from rnw.eu5_atlas import build_atlas, held_countries_from_setup
 from rnw.eu5_biomes import (
     BIOME_DEFINITIONS,
     CLIMATE_STEP,
@@ -6115,21 +6115,6 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             docks=docks,
             river_codes=river_codes if real_america is None else locations.result()[1],
         )
-        atlas_json, atlas_png = run_stage(
-            "atlas",
-            lambda: atlas_files(
-                build_atlas(
-                    world=society_world,
-                    plan=society_plan,
-                    biomes=society_biomes,
-                    natives=natives,
-                    mask=canvas.mask if real_america is None else society_world.labels >= 0,
-                    development=development.initial,
-                    column_shift=canvas.col0 - canvas.roll,
-                    map_shape=canvas.shape,
-                )
-            ),
-        )
         texts, text_stats = run_stage(
             "texts",
             lambda: _text_outputs(
@@ -6154,6 +6139,29 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                     key: remap.areas[key] for key in plan.dropped_areas if key in remap.areas
                 },
                 composed=composed_start,
+            ),
+        )
+        # The countries the world keeps (Morocco, the Mamluks) own generated land in the written
+        # setup, not in the plan; the atlas takes them from the file the game reads.
+        atlas_json, atlas_png = run_stage(
+            "atlas",
+            lambda: atlas_files(
+                build_atlas(
+                    world=society_world,
+                    plan=society_plan,
+                    biomes=society_biomes,
+                    natives=natives,
+                    mask=canvas.mask if real_america is None else society_world.labels >= 0,
+                    development=development.initial,
+                    column_shift=canvas.col0 - canvas.roll,
+                    map_shape=canvas.shape,
+                    held=held_countries_from_setup(
+                        game_dir,
+                        texts[_mod_path(f"{SETUP_DIR}/{COUNTRIES_FILE}")].decode("utf-8-sig"),
+                        keys={cell.key for cell in society_plan.cells},
+                        exclude={country.tag for country in natives.countries},
+                    ),
+                )
             ),
         )
         spoken = (

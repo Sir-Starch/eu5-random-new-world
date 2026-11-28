@@ -16,7 +16,7 @@ from rnw import atlas as atlas_module
 from rnw import barrens
 from rnw.atlas import Country
 from rnw.eu5_history_plan import project_start
-from rnw.gui import mapstyle
+from rnw.gui import maps, mapstyle
 from rnw.opinions import TREATIES
 from rnw.wording import Name, english, reference, render
 from tests.fakes import synthetic_atlas
@@ -299,3 +299,56 @@ def test_every_wasteland_topography_the_generator_writes_is_drawn_by_both_window
     heights = {name: mapstyle.TOPOGRAPHY[name]["height"] for name in barrens.TOPOGRAPHY.values()}
     for flat in ("flatland_wasteland", "dune_wasteland"):
         assert heights[flat] < heights["hills_wasteland"] < heights["mountain_wasteland"]
+
+
+def test_held_country_references_ask_the_game_and_render_in_mapstyle_and_tooltip() -> None:
+    """Country references enter ``identifiers`` and render in labels, capitals and tooltips."""
+    found = synthetic_atlas()
+    mam_name = reference(
+        "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank_map",
+        "PREFIX=rank_kingdom_muslim_mamluk_prefix",
+        "RANK=rank_kingdom_muslim_mamluk",
+        "NAME=MAM",
+    )
+    land = np.flatnonzero(found.kinds == mapstyle.LAND)
+    mam = Country("MAM", mam_name, "state", (191, 129, 47), int(land[-1]), 0, 0, 1)
+    owner = found.owner.copy()
+    owner[land[-1]] = 1
+    with_mam = replace(found, countries=(*found.countries, mam), owner=owner)
+
+    wanted = mapstyle.identifiers(with_mam)
+    assert {
+        "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank_map",
+        "rank_kingdom_muslim_mamluk_prefix",
+        "rank_kingdom_muslim_mamluk",
+        "MAM",
+    } <= wanted
+
+    names = {
+        "rank_kingdom_muslim_mamluk_prefix": "Мамлюкский",
+        "rank_kingdom_muslim_mamluk": "Султанат",
+        "MAM": "Египет",
+    }
+    mam_pat = "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank_map"
+    patterns = {mam_pat: "$PREFIX$ $RANK$"}
+
+    def _lookup(k: str) -> str:
+        return names.get(k) or atlas_module.pretty(k)
+
+    words = replace(
+        atlas_module.ENGLISH,
+        key=_lookup,
+        pattern=patterns.get,
+    )
+    styled = mapstyle.style(with_mam, "countries", words, tribes=False, tribes_label="Tribes")
+    labels = [label.text for label in mapstyle.names(with_mam, styled, words, tribes=False)]
+    capitals = [
+        place.name
+        for place in mapstyle.places(with_mam, "countries", words, tribes=False)
+        if place.kind == "capital"
+    ]
+    assert "Мамлюкский Султанат" in labels
+    assert "Мамлюкский Султанат" in capitals
+    facts = atlas_module.describe(with_mam, int(land[-1]))
+    assert facts is not None
+    assert "Мамлюкский Султанат" in maps.describe_text(facts, words)

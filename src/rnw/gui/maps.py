@@ -1542,7 +1542,7 @@ class MapsPanel(QWidget):
         rows: list[tuple[str, str, Callable[[], None] | None]] = []
         country = facts.country
         if country is not None:
-            name = words.name(country.name) if country.name else country.tag
+            name = atlas_module.country_name(country, words)
             rows.append(
                 (
                     "fact.country",
@@ -1866,7 +1866,7 @@ def describe_text(
     lines = [f"{mapstyle.written(facts.name, words) or facts.key}  ({text(f'kind.{facts.kind}')})"]
     if facts.kind == "land":
         country = facts.country
-        owner = words.name(country.name) if country is not None else text("no_country")
+        owner = atlas_module.country_name(country, words) if country else text("no_country")
         lines.append(f"{text('fact.country')}: {owner}")
         if facts.culture:
             culture = words.key(facts.culture)

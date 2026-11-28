@@ -94,9 +94,13 @@ class WordingError(ValueError):
     """A phrase whose term no language knows."""
 
 
-def reference(key: str) -> Phrase:
-    """A name that is the game's own text under ``key``, in whichever language the game is in."""
-    return Phrase(REFERENCE, key)
+def reference(key: str, *fields: str) -> Phrase:
+    """A name that is the game's own text under ``key``, in whichever language the game is in.
+
+    A key that is a name pattern (``$PREFIX$ $RANK$``) takes ``SLOT=key`` fields, the game's text
+    for each part, which the viewer fills in (``atlas.written``); the fields live in
+    ``Phrase.sectors``, which no other reference uses."""
+    return Phrase(REFERENCE, key, fields)
 
 
 def adjective(word: str) -> Phrase:

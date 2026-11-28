@@ -353,7 +353,7 @@ class Reader:
 
     def country(self, tag: str) -> tuple[Section, ...]:
         record = self.atlas.history
-        if record is None:
+        if record is None or tag not in self.countries:
             return (Section(self.say("title"), (Line(self.say("none")),)),)
         country = self.countries[tag]
         beginning = self.beginning(record, country.actor)
@@ -502,9 +502,10 @@ class Reader:
         return found
 
     def dossier(self, tag: str) -> Dossier | None:
-        """The country's society, chronicle and relationships; None when no history was kept."""
+        """The country's society, chronicle and relationships; None when no history was kept, or
+        none of it (a preserved country on generated land, which the history does not cover)."""
         record = self.atlas.history
-        if record is None:
+        if record is None or tag not in self.countries:
             return None
         country = self.countries[tag]
         partners, more = self._partners(record, country.actor)

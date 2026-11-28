@@ -16,12 +16,14 @@ from typing import cast
 import numpy as np
 import pytest
 
-from rnw import colonial_names, content_report, epoch, splnet
+from rnw import atlas, colonial_names, content_report, epoch, splnet
 from rnw.app.discovery import find_games
+from rnw.app.gamenames import name_patterns, shown_names
 from rnw.app.worldcode import decode, encode, rolled
 from rnw.content import CONFEDERATION_COUNCIL, FAMILIES, GREAT_LAW, NATION_FOUNDING
 from rnw.contract import CONTRACT_FILES, aggregate_digest, fingerprint
 from rnw.eu5_archetypes import american_includes
+from rnw.eu5_atlas import held_countries_from_setup
 from rnw.eu5_biomes import PRECIOUS, template_attributes
 from rnw.eu5_canvas import select_canvas
 from rnw.eu5_formation import FORMABLES_FILE
@@ -47,6 +49,7 @@ from rnw.eu5_natives import DEFAULT_CITY, DEFAULT_TOWN, DEFINITION_FILE, vanilla
 from rnw.eu5_newworld import vanilla_geometry
 from rnw.eu5_nw_export import binding_problems, calibrate_development, export_new_world
 from rnw.eu5_places import SPECS
+from rnw.eu5_rewrite import owned_locations
 from rnw.eu5_slots import CLIMATE_GROUPS, COAST_SLOTS, TOPOGRAPHY_GROUPS, SlotTables, synthesize
 from rnw.eu5_splines import GAME_FILE as SPLINE_GAME_FILE
 from rnw.eu5_splines import land_contacts
@@ -100,6 +103,41 @@ def test_local_history_positions_use_observed_ungated_american_ranges() -> None:
         "quality_vs_quantity": (-75, 10),
         "land_vs_naval": (-90, 60),
     }
+
+
+def test_local_the_kept_countries_are_named_as_the_game_names_them() -> None:
+    """Morocco and the Mamluks, which a generated Africa keeps, are drawn in the atlas under the
+    names the game builds for them, in every language; a game patch that changes the rules or
+    the texts shows here."""
+    root_value = os.environ.get("EU5_GAME_DIR")
+    if root_value is None:
+        pytest.skip("EU5_GAME_DIR is not set")
+    root = Path(root_value)
+    setup = (root / "game/main_menu/setup/1337/10_countries.txt").read_text("utf-8-sig")
+    holder = parse(setup).block("countries", "countries")
+    assert holder is not None
+    kept = {"MOR", "MAM"}
+    keys = {
+        key
+        for entry in holder.entries
+        if entry.key in kept and isinstance(entry.value, Block)
+        for key in owned_locations(entry.value)
+    }
+    others = {entry.key for entry in holder.entries if entry.key and entry.key not in kept}
+    found = held_countries_from_setup(root, setup, keys=keys, exclude=others)
+    assert [country.tag for country in found] == ["MOR", "MAM"]
+    assert [country.color for country in found] == [(191, 110, 62), (191, 129, 47)]
+    identifiers = frozenset(key for country in found for key in atlas.reference_keys(country.name))
+    shown: dict[str, list[str]] = {}
+    for language in official_languages(root):
+        names = shown_names(root, language, identifiers)
+        words = atlas.Words(
+            key=names.__getitem__, pattern=name_patterns(root, language, identifiers).get
+        )
+        shown[language] = [atlas.written(country.name, words) for country in found]
+        assert not any("$" in name for name in shown[language])
+    assert shown["english"] == ["Morocco", "Mamlūk Sultanate"]
+    assert shown["russian"] == ["Марокко", "Мамлюкский Султанат"]
 
 
 def test_local_history_text_interfaces_keep_the_required_precedents() -> None:

@@ -43,6 +43,11 @@ describe("atlas", () => {
     expect(atlas.find("aaa")[0]).toMatchObject({ kind: "country", cells: [0] });
     expect(atlas.find("north")[0]).toMatchObject({ kind: "area", cells: [0, 1] });
     expect(atlas.find("  ")).toEqual([]);
+    const mamluks = new WorldAtlas({
+      ...bundle(),
+      countries: [{ tag: "MAM", name: "Mamlūk Sultanate", kind: "state", color: "#bf812f", capital: 0, culture: 0, religion: 0, locations: 1 }],
+    });
+    expect(mamluks.find("mamluk")[0]).toMatchObject({ kind: "country", label: "Mamlūk Sultanate (MAM)", cells: [0] });
   });
 
   it("reads a lens and the cells of a legend entry", () => {

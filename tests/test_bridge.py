@@ -30,6 +30,7 @@ from rnw.gui.bridge import Bridge, BridgeError, serve
 from rnw.gui.controller import NEW, Controller, Phase, Task
 from rnw.png import COLOR_RGB, encode_png
 from rnw.settings import RESOURCE_FIELDS
+from rnw.wording import reference
 from tests.fakes import made_by_older_generator, synthetic_atlas
 
 if TYPE_CHECKING:
@@ -966,3 +967,64 @@ def test_the_resources_of_a_world_that_keeps_the_real_americas_cannot_be_made_ag
     world_plain = cast("library.World", cast("object", SimpleNamespace(code=plain)))
     assert controller.resources_problem(world_kept) == text.text("part.resources.real")
     assert controller.resources_problem(world_plain) is None
+
+
+def test_atlas_bundle_resolves_held_country_names_from_installed_game(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    game = tmp_path / "game"
+    loc = game / "game" / "main_menu" / "localization" / "english"
+    loc.mkdir(parents=True)
+    mam_pat = "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank_map"
+    _ = (loc / "countries_l_english.yml").write_text(
+        f"""l_english:
+ MOR: "Morocco"
+ MAM: "Egypt"
+ mamluk: "Mamlūk"
+ rank_kingdom_muslim: "Sultanate"
+ rank_kingdom_muslim_mamluk_prefix: "$mamluk$"
+ rank_kingdom_muslim_mamluk: "$rank_kingdom_muslim$"
+ {mam_pat}: "$PREFIX$ $RANK$"
+""",
+        encoding="utf-8-sig",
+    )
+    bridge = _bridge(tmp_path, fake_export)
+    world_id = _made(bridge)
+    base = synthetic_atlas()
+    land = np.flatnonzero(base.kinds == atlas.KINDS.index("land"))
+
+    mor = atlas.Country("MOR", reference("MOR"), "state", (191, 110, 62), int(land[0]), 0, 0, 1)
+    mam = atlas.Country(
+        "MAM",
+        reference(
+            "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank_map",
+            "PREFIX=rank_kingdom_muslim_mamluk_prefix",
+            "RANK=rank_kingdom_muslim_mamluk",
+            "NAME=MAM",
+        ),
+        "state",
+        (191, 129, 47),
+        int(land[1]),
+        0,
+        0,
+        1,
+    )
+    owner = base.owner.copy()
+    owner[land[0]] = 1
+    owner[land[1]] = 2
+    built = replace(base, countries=(*base.countries, mor, mam), owner=owner)
+    document, labels = atlas.to_files(built)
+    folder = library.folder(bridge.controller.data, bridge.controller.worlds[0])
+    _ = (folder / atlas.JSON_FILE).write_bytes(document)
+    _ = (folder / atlas.LABELS_FILE).write_bytes(labels)
+    bundle = cast("dict[str, object]", bridge.call("atlas", {"id": world_id}))
+    sent_countries = cast("list[dict[str, object]]", bundle["countries"])
+    assert [(c["tag"], c["name"], c["color"]) for c in sent_countries[1:]] == [
+        ("MOR", "Morocco", "#bf6e3e"),
+        ("MAM", "Mamlūk Sultanate", "#bf812f"),
+    ]
+    owners = cast("list[int]", bundle["owner"])
+    assert (owners[int(land[0])], owners[int(land[1])]) == (1, 2)
+    totals = cast("dict[str, int]", bundle["totals"])
+    assert totals["countries"] == len(base.countries) + 2
+    assert totals["states"] == sum(c.kind == "state" for c in built.countries)

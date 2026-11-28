@@ -35,7 +35,6 @@ from rnw.history_values import SHOWN as SHOWN_VALUES
 from rnw.history_values import poles as value_poles
 from rnw.opinions import TREATIES
 from rnw.topology import euclidean_distance
-from rnw.wording import REFERENCE, Phrase
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Sequence
@@ -1011,9 +1010,9 @@ def _country_names(atlas: Atlas, words: Words, *, tribes: bool) -> list[Label]:
     ):
         if area > 0:
             country = atlas.countries[k]
-            written = words.name(country.name) if country.name else country.tag
+            label = atlas_module.country_name(country, words)
             kind: LabelKind = "country" if country.kind == "state" else "tribe"
-            found.append(Label(written, x, y, area, room, kind))
+            found.append(Label(label, x, y, area, room, kind))
     return found
 
 
@@ -1054,28 +1053,16 @@ def names(atlas: Atlas, lens: StyledLens, words: Words, *, tribes: bool) -> list
     return found
 
 
-def _game_name_key(value: object) -> str:
-    if isinstance(value, Phrase) and value.term == REFERENCE:
-        return value.word
-    if isinstance(value, str):
-        key = value.strip("$")
-        if key != value or ("_" in key and " " not in key):
-            return key
-    return ""
-
-
 def written(value: object, words: Words) -> str:
     """A name of the atlas as the window writes it: a generated name in its language, as the
-    world's localization writes it (a plain name too is transliterated, ``wording.render``), an
-    identifier of the game (a region, an area, a ``$key$`` sea) by the game's name for it."""
-    if key := _game_name_key(value):
-        return words.key(key)
-    return words.name(value) if value else ""  # pyright: ignore[reportArgumentType]
+    world's localization writes it (a plain name too is transliterated, ``wording.render``), or
+    a game identifier/name pattern filled from the game's texts."""
+    return atlas_module.written(value, words)
 
 
 def identifiers(atlas: Atlas) -> frozenset[str]:
-    """The game's identifiers among the atlas's names, regions and areas: what ``written``
-    asks the game to name."""
+    """The game's identifiers among the atlas's countries, names, regions and areas: what
+    ``written`` asks the game to name."""
     found = {word for words in atlas.vocabulary.values() for word in words}
     if atlas.history is not None:
         found.update(country.government for country in atlas.history.countries)
@@ -1088,8 +1075,9 @@ def identifiers(atlas: Atlas) -> frozenset[str]:
             found.update(pole for axis in axes for pole in value_poles(axis))
             found.add("game_concept_societal_values")
     for value in (*atlas.regions, *atlas.areas, *atlas.names):
-        if key := _game_name_key(value):
-            found.add(key)
+        found.update(atlas_module.reference_keys(value))
+    for country in atlas.countries:
+        found.update(atlas_module.reference_keys(country.name))
     found.update(atlas.region_keys or ())
     return frozenset(found)
 
@@ -1141,7 +1129,7 @@ def places(atlas: Atlas, layer: str, words: Words, *, tribes: bool) -> list[Plac
         for country in atlas.countries:
             if country.capital >= 0 and (tribes or country.kind == "state"):
                 x, y = middle[country.capital]
-                title = words.name(country.name) if country.name else country.tag
+                title = atlas_module.country_name(country, words)
                 found.append(Place(country.capital, float(x), float(y), "capital", title))
     if layer == "resources":
         for cell in np.flatnonzero(land & (atlas.material >= 0)):

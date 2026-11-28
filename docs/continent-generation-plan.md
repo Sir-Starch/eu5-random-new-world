@@ -317,6 +317,19 @@ setups that copy another (`cairo_city`, `fez_city`) are resolved with their base
 and a megalopolis develops with the cities. The other cells of the region keep
 the generated history.
 
+The generator's atlas (the preview map, hover panel, search, legend and country counts of both
+windows) shows both countries: the export reads them from the `10_countries.txt` it has written
+(every country that owns generated locations and is not a generated one), takes the colour,
+culture and religion from the game's definition of the tag and names them as the game's map does,
+by the game's own name rules (`rnw.eu5_country_names`; the Mamluks are *Mamlūk Sultanate* and
+Morocco *Morocco*, in each language). The history does not cover them: they are atlas countries
+with no dossier, and their locations count as unowned to the history (`atlas.history_links`).
+
+[V-EXEC] `atlas.json` is outside the mod and the output digest (`record.output_entries` counts only
+the mod's files), so this needs no epoch: the owner-reported world code exported before and after
+the change gives the same 1,465 mod files and output digest, and only `atlas.json` differs (Morocco
+86 locations, the Mamluks 68, both named in all 11 languages). An atlas without them still opens.
+
 [V-EXEC] The owner's combined world exported again has, for Morocco, 86 holdings
 with 1,812.2 thousand pops, 9 towns, one market and 5 buildings, and for the
 Mamluks 68 holdings with 4,807.1 thousand pops, 6 towns (Cairo a megalopolis), one

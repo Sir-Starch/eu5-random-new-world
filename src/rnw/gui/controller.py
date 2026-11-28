@@ -1921,12 +1921,16 @@ class Controller:
         if known is not None and known[0] is found and known[1] == (speaking, game):
             return known[2]
         names: dict[str, str] = {}
+        patterns: dict[str, str] = {}
         if game is not None:
-            names = gamenames.game_names(game, speaking, mapstyle.identifiers(found))
+            identifiers = mapstyle.identifiers(found)
+            names = gamenames.shown_names(game, speaking, identifiers)
+            patterns = gamenames.name_patterns(game, speaking, identifiers)
         words = atlas.Words(
             label=lambda key: text(f"legend.{key}"),
             key=lambda key: names.get(key) or atlas.pretty(key),
             name=lambda name: render(name, speaking),
+            pattern=patterns.get,
         )
         while len(self._words) >= WORDS_KEPT:
             del self._words[next(iter(self._words))]

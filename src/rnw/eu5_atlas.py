@@ -12,22 +12,29 @@ culture, religion, population, society complexity, settlement). This gathers the
 
 from __future__ import annotations
 
+from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
 from rnw.atlas import KINDS, Atlas, Country, history_links
+from rnw.eu5_country_names import Standing, country_names
+from rnw.eu5_natives import vanilla_country_definitions
+from rnw.eu5_rewrite import owned_locations
 from rnw.history_archive import build as build_history
 from rnw.history_archive_checks import validate as validate_history
+from rnw.pdx import Block, parse
 from rnw.timing import measured
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Collection, Mapping, Sequence
+    from pathlib import Path
 
     from numpy.typing import NDArray
 
     from rnw.eu5_biomes import CellBiomes
     from rnw.eu5_newworld import Plan
+    from rnw.eu5_start import Country as StartCountry
     from rnw.eu5_start import FinalStartPlan, PopCohort
     from rnw.newworld import NewWorld
     from rnw.wording import Name
@@ -36,6 +43,96 @@ STEP: Final[int] = 4
 # Sea farther than this many pixels of the atlas from any land is left out of the picture: the
 # box shows the world and its coasts, not the outline of the canvas it was cut from.
 SEA_MARGIN: Final[int] = 40
+
+
+@dataclass(frozen=True, slots=True)
+class HeldCountry:
+    """A country of the game's own that the world keeps and gives generated land (Morocco and the
+    Mamluks beside a generated Africa), as the mod's ``10_countries.txt`` sets it up."""
+
+    tag: str
+    name: Name
+    kind: str
+    members: tuple[str, ...]
+    capital: str
+    culture: str
+    religion: str
+    color: tuple[int, int, int]
+
+
+def _field(block: Block, key: str) -> str:
+    entry = block.first(key)
+    return entry.value if entry is not None and isinstance(entry.value, str) else ""
+
+
+def held_countries_from_setup(
+    game_dir: Path,
+    countries_text: str,
+    *,
+    keys: Collection[str],
+    exclude: Collection[str] = (),
+) -> tuple[HeldCountry, ...]:
+    """The countries of the written ``10_countries.txt`` that own generated locations (``keys``)
+    and are not among ``exclude`` (the generated countries, which the plan already holds).
+
+    Their colour, culture and religion are the game's definition of the tag, their land and
+    capital what the mod writes, their name the one the game builds
+    (``eu5_country_names``).
+    """
+    holder = parse(countries_text).block("countries", "countries")
+    if holder is None:
+        message = "Missing countries block in 10_countries.txt"
+        raise ValueError(message)
+    plan_keys, excluded = frozenset(keys), frozenset(exclude)
+    pending = [
+        (entry.key, entry.value, tuple(sorted(owned_locations(entry.value) & plan_keys)))
+        for entry in holder.entries
+        if entry.key and entry.key not in excluded and isinstance(entry.value, Block)
+    ]
+    pending = [item for item in pending if item[2]]
+    if not pending:
+        return ()
+    definitions = vanilla_country_definitions(game_dir)
+    standings: list[Standing] = []
+    colors: dict[str, tuple[int, int, int]] = {}
+    for tag, block, _ in pending:
+        government = block.block("government")
+        reforms = government.block("reforms") if government is not None else None
+        defined = definitions.get(tag)
+        if defined is None or defined.color is None:
+            message = f"Country {tag} holds generated locations but the game does not define it"
+            raise ValueError(message)
+        colors[tag] = defined.color
+        standings.append(
+            Standing(
+                tag=tag,
+                rank=_field(block, "country_rank"),
+                government=_field(government, "type") if government is not None else "",
+                reforms=frozenset(w.value for w in reforms.words() if isinstance(w.value, str))
+                if reforms is not None
+                else frozenset(),
+                religion=_field(block, "religion") or defined.religion,
+                culture=_field(block, "culture") or defined.culture,
+                country_type="pop" if _field(block, "type") == "pop" else "location",
+            )
+        )
+    names = country_names(game_dir, standings)
+    found: list[HeldCountry] = []
+    for (tag, block, members), standing in zip(pending, standings, strict=True):
+        capital = _field(block, "capital")
+        found.append(
+            HeldCountry(
+                tag=tag,
+                name=names[tag],
+                kind="tribe" if standing.country_type == "pop" else "state",
+                members=members,
+                capital=capital if capital in plan_keys else "",
+                culture=standing.culture,
+                religion=standing.religion,
+                color=colors[tag],
+            )
+        )
+    return tuple(found)
 
 
 def _vocabulary(values: list[str]) -> tuple[tuple[str, ...], dict[str, int]]:
@@ -99,6 +196,7 @@ def build_atlas(  # noqa: PLR0913 - the atlas gathers what the export holds
     map_shape: tuple[int, int] | None = None,
     step: int = STEP,
     margin: int = SEA_MARGIN,
+    held: Sequence[HeldCountry] = (),
 ) -> Atlas:
     """The atlas of the generated New World.
 
@@ -135,6 +233,7 @@ def build_atlas(  # noqa: PLR0913 - the atlas gathers what the export holds
     regions = tuple(written(cell.region) for cell in plan.cells)
     index_of = {key: number for number, key in enumerate(keys)}
     pops = [_main_pop(natives.pops.get(key, ())) for key in keys]
+    all_countries: tuple[StartCountry | HeldCountry, ...] = (*natives.countries, *held)
     cultures, culture_of = _vocabulary([culture for culture, _ in pops])
     religions, religion_of = _vocabulary([religion for _, religion in pops])
     materials, material_of = _vocabulary(list(biomes.raw_material))
@@ -149,7 +248,7 @@ def build_atlas(  # noqa: PLR0913 - the atlas gathers what the export holds
 
     owner = np.full(count, -1, dtype=np.int32)
     countries: list[Country] = []
-    for number, country in enumerate(natives.countries):
+    for number, country in enumerate(all_countries):
         for member in country.members:
             if member in index_of:
                 owner[index_of[member]] = number

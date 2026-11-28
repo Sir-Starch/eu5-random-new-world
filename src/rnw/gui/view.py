@@ -743,7 +743,7 @@ def atlas_bundle(
         "countries": [
             {
                 "tag": country.tag,
-                "name": words.name(country.name) if country.name else country.tag,
+                "name": atlas_module.country_name(country, words),
                 "kind": country.kind,
                 "color": _hex(country.color),
                 "capital": country.capital,

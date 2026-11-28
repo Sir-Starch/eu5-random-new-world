@@ -25,6 +25,8 @@ import hashlib
 import io
 import json
 import math
+import re
+import unicodedata
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final, cast
 
@@ -34,7 +36,7 @@ from PIL import Image
 from rnw import history_archive
 from rnw.history_archive_checks import validate as validate_history
 from rnw.png import COLOR_RGB, encode_png
-from rnw.wording import Name, Phrase, english
+from rnw.wording import REFERENCE, Name, Phrase, english
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
@@ -148,7 +150,9 @@ class AtlasError(ValueError):
 
 @dataclass(frozen=True, slots=True)
 class Country:
-    """A generated country as the atlas knows it."""
+    """A country as the atlas knows it: a generated one, or one of the game's own that the world
+    keeps and gives generated land (Morocco and the Mamluks beside a generated Africa), whose
+    name is then the game's, kept as ``wording.reference`` data."""
 
     tag: str
     name: Name
@@ -254,9 +258,15 @@ def development_text(milli: int) -> str:
     return f"{sign}{whole}" + (f".{rest:03d}".rstrip("0") if rest else "")
 
 
+_SHORT_TAG: Final[re.Pattern[str]] = re.compile(r"[A-Z0-9]{2,5}")
+_PATTERN_SLOT: Final[re.Pattern[str]] = re.compile(r"\$([A-Z][A-Z0-9_]*)\$")
+
+
 def pretty(key: str) -> str:
     """A readable name for an identifier: underscores to spaces, capitals to words; a region or
     an area without the word that says so."""
+    if _SHORT_TAG.fullmatch(key):
+        return key
     plain = (
         key.removeprefix("goods_")
         .removesuffix("_region")
@@ -264,6 +274,27 @@ def pretty(key: str) -> str:
         .removesuffix("_geography")
     )
     return plain.replace("_", " ").strip().title()
+
+
+def _no_pattern(_key: str) -> str | None:
+    return None
+
+
+def _plain_letters(value: str) -> str:
+    """``value`` lower-cased and without accents (``Mamlūk`` as ``mamluk``)."""
+    return "".join(
+        ch
+        for ch in unicodedata.normalize("NFKD", value.casefold())
+        if not unicodedata.combining(ch)
+    )
+
+
+def _matches(needle: str, text: str) -> bool:
+    """Whether ``needle`` (lower-cased) is in ``text``; an ASCII needle also finds a word whose
+    letters carry accents, as a player types a name the game spells with them."""
+    if needle in text.casefold():
+        return True
+    return needle.isascii() and not text.isascii() and needle in _plain_letters(text)
 
 
 # The atlas's own words in the legends, in English; a viewer gives its own (``Words``).
@@ -294,6 +325,72 @@ class Words:
     label: Callable[[str], str] = _label
     key: Callable[[str], str] = pretty
     name: Callable[[Name], str] = english
+    pattern: Callable[[str], str | None] = _no_pattern
+
+
+def game_name_key(value: object) -> str:
+    """The localization identifier named directly by ``value``, or empty if none."""
+    if isinstance(value, Phrase) and value.term == REFERENCE:
+        return value.word
+    if isinstance(value, str):
+        key = value.strip("$")
+        if key != value or ("_" in key and " " not in key):
+            return key
+    return ""
+
+
+def reference_keys(value: object) -> tuple[str, ...]:
+    """Every game localization key needed to resolve ``value`` in ``Words``."""
+    if isinstance(value, Phrase) and value.term == REFERENCE:
+        keys = [value.word, *(item.split("=", 1)[1] for item in value.sectors if "=" in item)]
+        return tuple(keys)
+    key = game_name_key(value)
+    return (key,) if key else ()
+
+
+def _substitute_slots(template: str, bindings: dict[str, str], words: Words) -> str | None:
+    parts: list[str] = []
+    pos = 0
+    for match in _PATTERN_SLOT.finditer(template):
+        slot = match.group(1)
+        if slot not in bindings:
+            return None
+        parts.append(template[pos : match.start()])
+        parts.append(words.key(bindings[slot]))
+        pos = match.end()
+    parts.append(template[pos:])
+    return "".join(parts)
+
+
+def _reference_written(value: Phrase, words: Words, fallback: str) -> str:
+    bindings = dict(item.split("=", 1) for item in value.sectors if "=" in item)
+    if not bindings:
+        return words.key(value.word)
+    template = words.pattern(value.word)
+    if template is not None:
+        substituted = _substitute_slots(template, bindings, words)
+        if substituted is not None:
+            return substituted
+    return (
+        words.key(bindings["NAME"]) if "NAME" in bindings else (fallback or words.key(value.word))
+    )
+
+
+def written(value: object, words: Words, *, fallback: str = "") -> str:
+    """A name of the atlas as ``words`` write it: a generated phrase, a game identifier or a
+    constructed ``$SLOT$`` name pattern filled from game texts."""
+    if isinstance(value, Phrase) and value.term == REFERENCE:
+        return _reference_written(value, words, fallback)
+    if key := game_name_key(value):
+        return words.key(key)
+    if isinstance(value, (str, Phrase)):
+        return words.name(value) if value else fallback
+    return fallback
+
+
+def country_name(country: Country, words: Words) -> str:
+    """What ``words`` call ``country``: its name, else its tag."""
+    return written(country.name, words, fallback=country.tag)
 
 
 ENGLISH: Final[Words] = Words()
@@ -415,12 +512,12 @@ def _paint(
     if layer == "countries":
         paint(land & (atlas.owner < 0), UNCLAIMED, words.label("no_country"))
         for number, country in enumerate(atlas.countries):
-            name = words.name(country.name) if country.name else country.tag
+            name = country_name(country, words)
             paint(land & (atlas.owner == number), country.color, name)
     elif layer == "areas":
         areas, names = _area_index(atlas)
         for number, name in enumerate(names):
-            label = words.name(name) if name else words.label("none")
+            label = written(name, words) or words.label("none")
             paint(land & (areas == number), colour_of(english(name) or "-"), label)
     elif layer in VOCABULARY_LAYERS:
         field = VOCABULARY_LAYERS[layer]
@@ -653,8 +750,8 @@ def find(atlas: Atlas, query: str, *, limit: int = 40, words: Words = ENGLISH) -
         return []
     found: list[Match] = []
     for number, country in enumerate(atlas.countries):
-        label = words.name(country.name) if country.name else country.tag
-        if needle in label.casefold() or needle == country.tag.casefold():
+        label = country_name(country, words)
+        if _matches(needle, label) or needle == country.tag.casefold():
             cells = np.flatnonzero(atlas.owner == number)
             found.append(Match("country", f"{label} ({country.tag})", tuple(int(c) for c in cells)))
     for field, kind in (
@@ -665,13 +762,13 @@ def find(atlas: Atlas, query: str, *, limit: int = 40, words: Words = ENGLISH) -
         values = cast("NDArray[np.int32]", getattr(atlas, field))
         for index, key in enumerate(atlas.vocabulary[field]):
             label = words.key(key)
-            if needle in label.casefold() or needle in key.casefold():
+            if _matches(needle, label) or needle in key.casefold():
                 cells = np.flatnonzero(values == index)
                 found.append(Match(kind, label, tuple(int(c) for c in cells)))
     for cell, name in enumerate(atlas.names):
-        written = words.name(name) if name else ""
-        if written and needle in written.casefold() and atlas.kinds[cell] != KINDS.index("sea"):
-            found.append(Match("place", written, (cell,)))
+        place = written(name, words)
+        if place and _matches(needle, place) and atlas.kinds[cell] != KINDS.index("sea"):
+            found.append(Match("place", place, (cell,)))
     return found[:limit]
 
 
@@ -822,11 +919,19 @@ def _origin(value: object, box: tuple[int, ...]) -> tuple[int, int, int, int] | 
 
 
 def history_links(atlas: Atlas) -> history_archive.AtlasLinks:
-    """The atlas facts a portable history must reproduce."""
+    """The atlas facts a portable history must reproduce.
+
+    The history simulates the generated societies. A country it holds no record of, such as a
+    preserved Morocco or Mamluk state on generated African land, is outside it: it is not linked
+    and the locations it holds are unowned as far as the history goes. Every country the history
+    does record must still be an atlas country, and no location may be both."""
+    recorded = None if atlas.history is None else {fact.tag for fact in atlas.history.countries}
+    kept = [n for n, c in enumerate(atlas.countries) if recorded is None or c.tag in recorded]
+    renumbered = {old: new for new, old in enumerate(kept)}
     return history_archive.AtlasLinks(
         atlas.keys,
-        tuple(int(v) for v in atlas.owner),
-        tuple((c.tag, c.capital) for c in atlas.countries),
+        tuple(renumbered.get(int(v), -1) for v in atlas.owner),
+        tuple((atlas.countries[n].tag, atlas.countries[n].capital) for n in kept),
         frozenset(int(i) for i in np.flatnonzero(atlas.kinds == 0)),
     )
 

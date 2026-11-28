@@ -18,6 +18,7 @@ from rnw.history_archive_checks import validate
 from rnw.history_model import TrajectoryKind
 from rnw.history_presenter import Reader
 from rnw.translations import catalog_languages
+from rnw.wording import reference
 
 from .history_fixtures import divided_valley
 from .test_history_plan import inputs_for, realized_network
@@ -299,3 +300,60 @@ def test_a_country_is_named_as_the_map_names_it_in_both_chronicles(plan: FinalSt
         assert any(f"Realm {tag}" in line.text for line in window.lines)
         assert any("Seat" in line.text for line in window.lines)
         assert f"Realm {tag}" in stories[tag]
+
+
+def _with_held_country(built: atlas.Atlas) -> atlas.Atlas:
+    """The atlas of a world whose mod also gives one more location, past the history's places,
+    to a preserved country the history knows nothing of (Morocco beside a generated Africa)."""
+    cells = built.cells
+    one = np.zeros(1, dtype=np.int32)
+    held = atlas.Country("MOR", reference("MOR"), "state", (191, 110, 62), cells, 0, 0, 1)
+    return replace(
+        built,
+        labels=np.arange(1, cells + 2, dtype=np.int32).reshape(1, -1),
+        keys=(*built.keys, "held_place"),
+        names=(*built.names, "Held Place"),
+        kinds=np.append(built.kinds, np.uint8(0)),
+        areas=(*built.areas, "area"),
+        regions=(*built.regions, "region"),
+        owner=np.append(built.owner, np.int32(len(built.countries))),
+        culture=np.append(built.culture, one),
+        religion=np.append(built.religion, one),
+        material=np.append(built.material, one),
+        climate=np.append(built.climate, one),
+        vegetation=np.append(built.vegetation, one),
+        topography=np.append(built.topography, one),
+        settlement=np.append(built.settlement, one),
+        population=np.append(built.population, np.int64(1000)),
+        complexity=np.append(built.complexity, np.int64(0)),
+        centre=np.vstack([built.centre, np.zeros((1, 2), dtype=np.int32)]),
+        countries=(*built.countries, held),
+    )
+
+
+def test_a_preserved_country_beside_the_history_does_not_break_the_atlas(
+    plan: FinalStartPlan,
+) -> None:
+    """Morocco and the Mamluks keep their tags and own generated land the history simulation never
+    held: the atlas shows them as countries, the history covers only the generated ones, and the
+    window asks no society of them."""
+    built = _with_held_country(history_atlas(plan))
+    assert built.history is not None
+    restored = atlas.from_files(*atlas.to_files(built))
+    assert restored.history == built.history
+    assert [country.tag for country in restored.countries][-1] == "MOR"
+    held = atlas.describe(restored, restored.cells - 1)
+    assert held is not None
+    assert held.country is not None
+    assert held.country.tag == "MOR"
+    assert atlas.totals(restored)["countries"] == len(plan.countries) + 1
+    reader = Reader(restored, "english", atlas.pretty)
+    assert reader.dossier("MOR") is None
+    assert reader.country("MOR")[0].lines[0].text == "No recorded history"
+    assert reader.dossier(plan.countries[0].tag) is not None
+    # A location the history does give to a generated country cannot also belong to a held one.
+    assert restored.history is not None
+    stolen = restored.owner.copy()
+    stolen[0] = len(plan.countries)
+    with pytest.raises(archive.HistoryArchiveError, match="Final ownership"):
+        validate(restored.history, atlas.history_links(replace(restored, owner=stolen)))

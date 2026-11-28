@@ -7,17 +7,20 @@ from __future__ import annotations
 
 import json
 from dataclasses import replace
-from typing import cast
+from typing import TYPE_CHECKING, cast
 
 import numpy as np
 import pytest
 
 from rnw import atlas
 from rnw.atlas import AtlasError
-from rnw.eu5_atlas import build_atlas, grown_mask
+from rnw.eu5_atlas import HeldCountry, build_atlas, grown_mask, held_countries_from_setup
 from rnw.newworld import NewWorld
-from rnw.wording import Phrase, render
+from rnw.wording import Phrase, reference, render
 from tests.fakes import synthetic_atlas, synthetic_world
+
+if TYPE_CHECKING:
+    from pathlib import Path
 
 
 def test_the_box_keeps_the_land_and_its_coasts_and_drops_the_far_sea() -> None:
@@ -267,3 +270,241 @@ def test_regions_and_areas_carry_the_names_the_world_writes_beside_the_game_keys
     made = atlas.describe(before, 1)
     assert made is not None
     assert made.region_key == ""
+
+
+def test_held_countries_enter_atlas_with_owner_capital_colour_and_cultures() -> None:
+    """Preserved countries passed to ``build_atlas`` own their generated land, keep their
+    ``state`` kind, colour, relocated capital and culture/religion vocabularies."""
+    world, plan, biomes, natives, mask = synthetic_world()
+    mam_pattern = "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank_map"
+    morocco = HeldCountry(
+        tag="MOR",
+        name=reference("MOR"),
+        kind="state",
+        members=("rnw_loc_2",),
+        capital="rnw_loc_2",
+        culture="a_culture",
+        religion="sunni",
+        color=(191, 110, 62),
+    )
+    mamluks = HeldCountry(
+        tag="MAM",
+        name=reference(
+            mam_pattern,
+            "PREFIX=rank_kingdom_muslim_mamluk_prefix",
+            "RANK=rank_kingdom_muslim_mamluk",
+            "NAME=MAM",
+        ),
+        kind="state",
+        members=(),
+        capital="",
+        culture="lower_egyptian_culture",
+        religion="sunni",
+        color=(191, 129, 47),
+    )
+    built = build_atlas(
+        world=world,
+        plan=plan,
+        biomes=biomes,
+        natives=natives,
+        mask=mask,
+        step=1,
+        margin=10,
+        held=(morocco, mamluks),
+    )
+    reloaded = atlas.from_files(*atlas.to_files(built))
+    assert atlas.totals(reloaded)["countries"] == 3
+    assert atlas.totals(reloaded)["states"] == 3
+    # A held country's culture is one a location of the atlas has; one no location has is not
+    # added to the vocabulary (it would be a culture to look for that lies nowhere).
+    assert reloaded.countries[1].culture == reloaded.vocabulary["culture"].index("a_culture")
+    assert reloaded.countries[2].culture == -1
+    assert "lower_egyptian_culture" not in reloaded.vocabulary["culture"]
+
+    cell = reloaded.keys.index("rnw_loc_2")
+    assert reloaded.owner[cell] == 1
+    facts = atlas.describe(reloaded, cell)
+    assert facts is not None
+    assert facts.country is not None
+    assert facts.country.tag == "MOR"
+    assert facts.country.capital == cell
+    assert facts.country.color == (191, 110, 62)
+
+    names = {
+        "MOR": "Morocco",
+        "rank_kingdom_muslim_mamluk_prefix": "Mamlūk",
+        "rank_kingdom_muslim_mamluk": "Sultanate",
+        "MAM": "Egypt",
+    }
+    patterns = {mam_pattern: "$PREFIX$ $RANK$"}
+    words = atlas.Words(key=lambda k: names.get(k) or atlas.pretty(k), pattern=patterns.get)
+    country_lens = atlas.lens(reloaded, "countries", words)
+    legend = {label: count for label, _, count in country_lens.legend}
+    assert legend["Morocco"] == 1
+    assert tuple(int(v) for v in country_lens.colours[cell]) == (191, 110, 62)
+    rendered = atlas.render(reloaded, "countries", borders=False)
+    # The capital dot at ``centre[cell]`` is white; adjacent interior pixel keeps Morocco's colour.
+    row, col = int(reloaded.centre[cell, 0]), int(reloaded.centre[cell, 1])
+    assert tuple(int(v) for v in rendered[row, col]) == atlas.CAPITAL
+    assert tuple(int(v) for v in rendered[row + 2, col + 2]) == (191, 110, 62)
+    # Offline fallback shows clean country tags, never raw ``$MOR$`` or ugly title-cased tags.
+    assert atlas.written(reloaded.countries[1].name, atlas.ENGLISH, fallback="MOR") == "MOR"
+    assert atlas.written(reloaded.countries[2].name, atlas.ENGLISH, fallback="MAM") == "MAM"
+    assert [
+        m.label for m in atlas.find(reloaded, "Morocco", words=words) if m.kind == "country"
+    ] == ["Morocco (MOR)"]
+    # ASCII search matches macron-accented Mamlūk Sultanate.
+    assert [
+        m.label for m in atlas.find(reloaded, "mamluk", words=words) if m.kind == "country"
+    ] == ["Mamlūk Sultanate (MAM)"]
+
+
+MAM_BASE = "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank"
+
+
+def _game_with_name_rules(tmp_path: Path, *, prefix_text: bool = True) -> Path:
+    """An installation of three vanilla countries and the game's rules for their names: Morocco
+    is named as its tag, the Mamluks by a kingdom's ``$PREFIX$ $RANK$``."""
+    game = tmp_path / "game_install"
+    (game / "game/main_menu/common/named_colors").mkdir(parents=True)
+    _ = (game / "game/main_menu/common/named_colors/02_map.txt").write_text(
+        "map_morocco = rgb { 191 110 62 }\nmap_mamluks = hsv360 { 34 75 75 }\n",
+        encoding="utf-8",
+    )
+    (game / "game/in_game/setup/countries").mkdir(parents=True)
+    _ = (game / "game/in_game/setup/countries/africa.txt").write_text(
+        """MOR = { color = map_morocco culture_definition = moroccan religion_definition = sunni }
+MAM = {
+    color = map_mamluks
+    culture_definition = lower_egyptian_culture
+    religion_definition = sunni
+}
+GRA = { color = rgb { 200 180 50 } culture_definition = andalusi religion_definition = sunni }
+""",
+        encoding="utf-8",
+    )
+    (game / "game/in_game/common/religions").mkdir(parents=True)
+    _ = (game / "game/in_game/common/religions/muslim.txt").write_text(
+        "sunni = { group = muslim }\n", encoding="utf-8"
+    )
+    rules = game / "game/in_game/common/customizable_localization"
+    rules.mkdir(parents=True)
+    _ = (rules / "country_name_construction.txt").write_text(
+        f"""country_name_construction = {{
+  text = {{
+    localization_key = {MAM_BASE}
+    trigger = {{
+      tag = MAM
+      OR = {{ country_rank = country_rank:rank_empire country_rank = country_rank:rank_kingdom }}
+      religion.group = religion_group:muslim
+    }}
+  }}
+  text = {{
+    localization_key = country_name_construction_sultanate
+    trigger = {{ religion.group = religion_group:muslim }}
+  }}
+  text = {{ localization_key = country_name_construction_prefix_rank_of_name fallback = yes }}
+}}
+""",
+        encoding="utf-8",
+    )
+    _ = (rules / "country_ranks.txt").write_text(
+        """country_flavor = {
+  text = {
+    localization_key = rank_kingdom_muslim_mamluk
+    trigger = { tag = MAM country_rank_is_kingdom = yes religion.group = religion_group:muslim }
+  }
+  text = {
+    localization_key = rank_kingdom_muslim
+    trigger = { country_rank_is_kingdom = yes religion.group = religion_group:muslim }
+  }
+}
+""",
+        encoding="utf-8",
+    )
+    prefix = ' rank_kingdom_muslim_mamluk_prefix: "$mamluk$"\n' if prefix_text else ""
+    for lang, mor, mamluk, sultanate, pattern in (
+        ("english", "Morocco", "Mamlūk", "Sultanate", "$PREFIX$ $RANK$"),
+        ("german", "Marokko", "Mamlūk", "Sultanat", "$PREFIX$$RANK$"),
+    ):
+        folder = game / "game/main_menu/localization" / lang
+        folder.mkdir(parents=True)
+        _ = (folder / f"countries_l_{lang}.yml").write_text(
+            f"""l_{lang}:
+ MOR: "{mor}"
+ MAM: "Egypt"
+ mamluk: "{mamluk}"
+ rank_kingdom_muslim: "{sultanate}"
+{prefix} rank_kingdom_muslim_mamluk: "$rank_kingdom_muslim$"
+ country_name_construction_sultanate_map: "$NAME$"
+ {MAM_BASE}_map: "{pattern}"
+""",
+            encoding="utf-8-sig",
+        )
+    return game
+
+
+SETUP = (
+    "countries = { countries = {\n"
+    "\tMOR = {\n"
+    "\t\town_control_core = { ronda gibraltar rnw_loc_1 rnw_loc_2 }\n"
+    "\t\tcapital = rnw_loc_1\n"
+    "\t\tcountry_rank = rank_kingdom\n"
+    "\t\tgovernment = { type = monarchy }\n"
+    "\t}\n"
+    "\tMAM = {\n"
+    "\t\town_control_core = { rnw_loc_3 }\n"
+    "\t\town_control_integrated = { damascus rnw_loc_4 }\n"
+    "\t\tcapital = rnw_loc_3\n"
+    "\t\tcountry_rank = rank_kingdom\n"
+    "\t\tgovernment = { type = monarchy }\n"
+    "\t}\n"
+    "\tGRA = {\n"
+    "\t\town_control_core = { granada }\n"
+    "\t\tcapital = granada\n"
+    "\t}\n"
+    "\tGEN = { own_control_core = { rnw_loc_5 } capital = rnw_loc_5 }\n"
+    "} }\n"
+)
+GENERATED_KEYS = {"rnw_loc_1", "rnw_loc_2", "rnw_loc_3", "rnw_loc_4", "rnw_loc_5"}
+
+
+def test_held_countries_from_setup_reads_mod_countries_and_name_rules(tmp_path: Path) -> None:
+    """Held countries are read from the written ``10_countries.txt`` and the game's own data: the
+    countries that own generated land, but not the generated ones nor vanilla ones with none."""
+    game = _game_with_name_rules(tmp_path)
+    held = held_countries_from_setup(game, SETUP, keys=GENERATED_KEYS, exclude={"GEN"})
+    assert [c.tag for c in held] == ["MOR", "MAM"]
+    mor_entry, mam_entry = held
+    assert mor_entry.members == ("rnw_loc_1", "rnw_loc_2")
+    assert mor_entry.capital == "rnw_loc_1"
+    assert mor_entry.color == (191, 110, 62)
+    assert (mor_entry.culture, mor_entry.religion, mor_entry.kind) == ("moroccan", "sunni", "state")
+    assert mam_entry.members == ("rnw_loc_3", "rnw_loc_4")
+    assert mam_entry.capital == "rnw_loc_3"
+    assert mam_entry.color == (191, 129, 47)
+    # Morocco's map name is its tag's text; the Mamluks' is the game's pattern and its parts.
+    assert mor_entry.name == reference("MOR")
+    assert mam_entry.name == reference(
+        f"{MAM_BASE}_map",
+        "PREFIX=rank_kingdom_muslim_mamluk_prefix",
+        "RANK=rank_kingdom_muslim_mamluk",
+        "NAME=MAM",
+    )
+
+    # No generated holdings, no held country.
+    disabled = (
+        "countries = { countries = { MOR = { own_control_core = { ronda } } "
+        "MAM = { own_control_core = { damascus } } } }\n"
+    )
+    assert held_countries_from_setup(game, disabled, keys={"rnw_loc_1", "rnw_loc_2"}) == ()
+
+
+def test_a_held_country_the_game_cannot_name_fails_the_export_explicitly(tmp_path: Path) -> None:
+    """A pattern whose part the game has no plain text for is not guessed at or left unnamed."""
+    game = _game_with_name_rules(tmp_path, prefix_text=False)
+    with pytest.raises(ValueError, match=r"PREFIX=rank_kingdom_muslim_mamluk_prefix"):
+        _ = held_countries_from_setup(game, SETUP, keys=GENERATED_KEYS, exclude={"GEN"})
+    undefined = "countries = { countries = { ZZZ = { own_control_core = { rnw_loc_1 } } } }\n"
+    with pytest.raises(ValueError, match="does not define it"):
+        _ = held_countries_from_setup(game, undefined, keys=GENERATED_KEYS)

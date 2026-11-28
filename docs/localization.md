@@ -320,7 +320,10 @@ is a proper name. `seanames`, `eu5_newworld`, `eu5_natives` (wasteland), `eu5_fo
 key once per language with `rnw.wording` (patterns of §3.3, transliteration of §2.3, adjectives
 of §2.5). `$key$` references (the game's ocean areas) are a phrase of their own and render
 unchanged. The atlas stores phrases in a structured form (format 2) so the window renders names in
-its own language; format 1 atlases keep their English strings.
+its own language; format 1 atlases keep their English strings. A country the world keeps
+(Morocco, the Mamluks) is a `$key$` reference whose `SLOT=key` fields are the parts of the game's
+name pattern (`$PREFIX$ $RANK$`); the window fills them from the game's texts
+(`app/gamenames.py`: `shown_names`, `name_patterns`), in its own language.
 
 ### 4.3 Transliteration
 

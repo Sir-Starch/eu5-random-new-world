@@ -6,7 +6,7 @@ from typing import TYPE_CHECKING
 
 import pytest
 
-from rnw.app.gamenames import game_names
+from rnw.app.gamenames import game_names, name_patterns, shown_names
 from rnw.gui import text as window
 from rnw.messages import MESSAGES, say
 from rnw.settings import SettingsError
@@ -76,4 +76,53 @@ def test_the_games_names_are_read_and_stems_completed(tmp_path: Path) -> None:
     assert game_names(tmp_path, "russian", keys) == {
         "abipones_culture": "Абипонская",
         "goods_gold": "Золото",
+    }
+
+
+def test_the_window_resolves_names_made_of_other_texts_and_name_patterns(tmp_path: Path) -> None:
+    """``game_names`` (the exporter's) keeps to plain names; the window's ``shown_names`` also
+    follows ``$key$`` references, and ``name_patterns`` keeps a pattern's ``$SLOT$`` markers."""
+    folder = tmp_path / "game" / "main_menu" / "localization" / "english"
+    folder.mkdir(parents=True)
+    sultanate_map = "country_name_construction_sultanate_map"
+    mam_map = "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank_map"
+    _ = (folder / "government_names_l_english.yml").write_text(
+        f"""l_english:
+ MOR: "Morocco"
+ MAM: "Egypt"
+ mamluk: "Mamlūk"
+ rank_kingdom_muslim: "Sultanate"
+ rank_kingdom_muslim_mamluk_prefix: "$mamluk$"
+ rank_kingdom_muslim_mamluk: "$rank_kingdom_muslim$"
+ {sultanate_map}: "$country_name_construction_prefix_rank_of_name_map$"
+ country_name_construction_prefix_rank_of_name_map: "$NAME$"
+ {mam_map}: "$PREFIX$ $RANK$"
+ broken_ref: "$unknown_loc_key$"
+ loop_a: "$loop_b$"
+ loop_b: "$loop_a$"
+ scripted: "[ROOT.GetName] of $mamluk$"
+""",
+        encoding="utf-8-sig",
+    )
+    keys = frozenset(
+        {
+            "MOR",
+            "rank_kingdom_muslim_mamluk_prefix",
+            "rank_kingdom_muslim_mamluk",
+            sultanate_map,
+            mam_map,
+            "broken_ref",
+            "loop_a",
+            "scripted",
+        }
+    )
+    assert game_names(tmp_path, "english", keys) == {"MOR": "Morocco"}
+    assert shown_names(tmp_path, "english", keys) == {
+        "MOR": "Morocco",
+        "rank_kingdom_muslim_mamluk_prefix": "Mamlūk",
+        "rank_kingdom_muslim_mamluk": "Sultanate",
+    }
+    assert name_patterns(tmp_path, "english", keys) == {
+        sultanate_map: "$NAME$",
+        mam_map: "$PREFIX$ $RANK$",
     }
