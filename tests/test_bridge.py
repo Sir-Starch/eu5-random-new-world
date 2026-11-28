@@ -884,6 +884,29 @@ def test_the_tauri_bridge_sets_the_iberian_land_connection_and_shows_it_in_the_s
         _ = bridge.call("set_iberia_connection", {})
 
 
+def test_the_tauri_bridge_keeps_african_realms_and_shows_them_in_the_state(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    bridge = _bridge(tmp_path, fake_export)
+    assert bridge.call("set_continent", {"key": "africa", "value": True}) is None
+    assert bridge.call("set_continent", {"key": "oceania", "value": True}) is None
+
+    def region(name: str) -> dict[str, object]:
+        new = cast("dict[str, object]", bridge.state()["new"])
+        return cast("dict[str, dict[str, object]]", new["regions"])[name]
+
+    assert region("africa")["keep"] == []
+    assert region("africa")["realm_options"] == ["ETH", "ZAN", "MAL"]
+    assert region("oceania")["realm_options"] == []
+    assert bridge.call("set_african_realms", {"tags": ["MAL", "ETH"]}) is None
+    assert region("africa")["keep"] == ["ETH", "MAL"]
+    assert bridge.controller.region_settings("africa").keep == ("ETH", "MAL")
+    assert bridge.call("set_african_realms", {"tags": []}) is None
+    assert region("africa")["keep"] == []
+    with pytest.raises(BridgeError):
+        _ = bridge.call("set_african_realms", {})
+
+
 def test_a_world_that_keeps_the_real_americas_shows_only_what_applies_to_it(
     tmp_path: Path, fake_export: Exporter
 ) -> None:

@@ -246,3 +246,38 @@ def test_a_settings_document_rejects_an_unknown_iberian_mode() -> None:
     assert kept.continents.regions[0].document()["iberia_connection"] == "allowed"
     plain = build_settings("continents", {"continents": {"africa": True}})
     assert "iberia_connection" not in plain.continents.regions[0].document()
+
+
+def test_african_realms_are_a_choice_of_africa_that_the_epoch_must_be_able_to_make(
+    tmp_path: Path,
+) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_continent("africa", enabled=True)
+    plain = controller.code
+    assert controller.region_settings("africa").keep == ()
+    controller.set_african_realms(["MAL", "ETH"])
+    assert controller.region_settings("africa").keep == ("ETH", "MAL")
+    restored = Controller(data=tmp_path)
+    assert restored.use_code(controller.code) is None
+    assert restored.region_settings("africa").keep == ("ETH", "MAL")
+    # Not a realm, or a realm twice: nothing changes. None leaves a code that never heard of them.
+    controller.set_african_realms(["ETH", "KBO"])
+    controller.set_african_realms(["ETH", "ETH"])
+    assert controller.region_settings("africa").keep == ("ETH", "MAL")
+    controller.set_african_realms([])
+    assert controller.region_settings("africa").keep == ()
+    assert controller.code == plain
+
+
+def test_african_realms_leave_with_an_epoch_that_does_not_have_them(tmp_path: Path) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_experimental(on=True)
+    controller.set_continent("africa", enabled=True)
+    controller.set_african_realms(["ZAN"])
+    assert controller.set_algorithm(64) is None
+    assert controller.region_settings("africa").keep == ()
+    controller.set_african_realms(["ZAN"])  # the epoch cannot make it: nothing changes
+    assert controller.region_settings("africa").keep == ()
+    assert controller.set_algorithm(65) is None
+    controller.set_african_realms(["ZAN"])
+    assert controller.region_settings("africa").keep == ("ZAN",)

@@ -144,6 +144,7 @@ class Bridge:
             ),
             "set_morocco": lambda p: c.set_morocco(_str(p, "policy")),
             "set_mamluks": lambda p: c.set_mamluks(_str(p, "policy")),
+            "set_african_realms": lambda p: c.set_african_realms(_ids(p, "tags")),
             "set_asia_connection": lambda p: c.set_asia_connection(required=_bool(p, "required")),
             "set_vanilla_asia_connection": lambda p: c.set_vanilla_asia_connection(
                 required=_bool(p, "required")

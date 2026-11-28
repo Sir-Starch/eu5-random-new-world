@@ -20,6 +20,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Final, Protocol, cast
 
 from rnw import __version__, atlas, epoch, history_presenter, landmask, worldfile, worldname
+from rnw.african_realms import REALM_TAGS
 from rnw.app import (
     candidates,
     controls,
@@ -546,6 +547,23 @@ class Controller:
                 changes.update(require_asia_connection=None, require_vanilla_asia_connection=None)
             self._edit_region("africa", changes)
 
+    def _african_realms_chosen(self) -> bool:
+        africa = self._continent_document().get("africa")
+        return isinstance(africa, dict) and bool(cast("dict[str, object]", africa).get("keep"))
+
+    def set_african_realms(self, tags: Collection[str]) -> None:
+        """The African realms kept on generated land (``rnw.african_realms``); none is the default.
+
+        An unknown tag, or a choice the chosen algorithm epoch cannot make, changes nothing."""
+        chosen = sorted(set(tags))
+        if (
+            not set(chosen) <= set(REALM_TAGS)
+            or len(chosen) != len(tags)
+            or (chosen and self.algorithm < epoch.HABITABLE_AFRICAN_HOLDINGS)
+        ):
+            return
+        self._edit_region("africa", {"keep": chosen or None})
+
     def set_asia_connection(self, *, required: bool) -> None:
         changes: dict[str, object] = {"require_asia_connection": required}
         if not required:
@@ -877,6 +895,8 @@ class Controller:
             return text("epoch.unavailable", epoch=number, first=first, last=last)
         if number != self.algorithm:
             self.algorithm = number
+            if number < epoch.HABITABLE_AFRICAN_HOLDINGS and self._african_realms_chosen():
+                self._edit_region("africa", {"keep": None})  # the epoch has no African realms
             self._changed()
         return None
 

@@ -13,8 +13,9 @@ from dataclasses import asdict, dataclass, fields, replace
 from enum import StrEnum
 from typing import TYPE_CHECKING, Final, cast
 
+from rnw.african_realms import REALM_TAGS
 from rnw.epoch import CURRENT as ALGORITHM
-from rnw.epoch import DISPERSED_STATES, REGIONAL_LOCATION_DEFAULTS
+from rnw.epoch import DISPERSED_STATES, HABITABLE_AFRICAN_HOLDINGS, REGIONAL_LOCATION_DEFAULTS
 from rnw.rng import RNG_VERSION, check_seed
 
 if TYPE_CHECKING:
@@ -288,6 +289,9 @@ class RegionalSettings:
     # The land drawn in an image instead of by the generator, as America's ``Settings.mask``.
     mask: MaskSettings = MASK
     require_vanilla_asia_connection: bool = False
+    # The African realms kept on generated land (``rnw.african_realms``), tags in sorted order.
+    # Only Africa has them, and none is the default.
+    keep: tuple[str, ...] = ()
 
     def document(self) -> dict[str, object]:
         data: dict[str, object] = {
@@ -310,6 +314,8 @@ class RegionalSettings:
             data["require_vanilla_asia_connection"] = self.require_vanilla_asia_connection
         if self.iberia_connection != IBERIA_OFF:
             data["iberia_connection"] = self.iberia_connection
+        if self.keep:
+            data["keep"] = list(self.keep)
         return data
 
 
@@ -760,6 +766,7 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
                 "require_asia_connection",
                 "require_vanilla_asia_connection",
                 "iberia_connection",
+                "keep",
             )
         )
     if unknown := fields_.keys() - allowed:
@@ -824,6 +831,7 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
         iberia,
         _merge(MASK, f"{key} drawing", fields_.get("mask", {})),
         require_vanilla_asia_connection=vanilla_connection,
+        keep=_realms(fields_.get("keep", []), algorithm),
     )
 
 
@@ -841,6 +849,32 @@ def _resource_weights(region: str, data: dict[object, object]) -> tuple[tuple[st
             raise SettingsError(message)
         weights[name] = value
     return tuple(sorted(weights.items()))
+
+
+def _realms(value: object, algorithm: int) -> tuple[str, ...]:
+    """The African realms to keep, sorted; a list of tags, none by default."""
+    if not isinstance(value, list) or not all(
+        isinstance(tag, str) for tag in cast("list[object]", value)
+    ):
+        message = "The African realms to keep must be a list of tags"
+        raise SettingsError(message)
+    tags = cast("list[str]", value)
+    unknown = sorted(set(tags) - set(REALM_TAGS))
+    if unknown:
+        message = (
+            f"Unknown African realm: {', '.join(unknown)}; choose from {', '.join(REALM_TAGS)}"
+        )
+        raise SettingsError(message)
+    if len(set(tags)) != len(tags):
+        message = "An African realm is listed twice"
+        raise SettingsError(message)
+    if tags and algorithm < HABITABLE_AFRICAN_HOLDINGS:
+        message = (
+            f"Keeping African realms needs algorithm epoch {HABITABLE_AFRICAN_HOLDINGS} or later, "
+            f"not {algorithm}"
+        )
+        raise SettingsError(message)
+    return tuple(sorted(tags))
 
 
 def _morocco_policy(value: object) -> MoroccoPolicy:
