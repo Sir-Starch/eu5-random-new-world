@@ -2410,3 +2410,20 @@ Candidate `local_data/location-defaults/final-package/rnw_exp_hub`.
 Locked checks passed with 3,927 Python and 48 Rust tests. The installed-game
 checks passed (16 passed, 4 optional skips), including a repeat of the
 America-only reference (`424e5729…cf63`, 884 files).
+
+2026-11-29, **African realms and the window for them** (source `dc1f2b0`, pending epoch 65, 1.4.0
+in development). [V-EXEC] Installed the seed 17 all-continent world with Ethiopia, Kilwa and Mali
+kept, **RNW: Combined world QNO5**, in `rnw_exp_world_qno5vkthdl` for EU5 1.4.9 / Steam build
+26655995 (Keep Morocco and Keep Mamluks as defaults). The settings record `keep` as `ETH`,
+`MAL`, `ZAN`, the atlas draws the three realms as countries, all 1,493 manifest files read back
+and the recovery receipt passed in both libraries (native and Proton). Generation took about
+four minutes. The world is not game-validated.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| RNW: Combined world QNO5 | `rnw_exp_world_qno5vkthdl` | `df14ececc9bbeb5105a08dc099f734cf729a09a61b2bc720e5872e5242db4179` |
+
+[V-EXEC] Updated `rnw_exp_hub` to 1.4.0 in the same profile and rebuilt the Linux Tauri window
+binary. Both offscreen Wine self-tests passed and the updater verified the installed files. The
+previous hub is retained in `.rnw-hub-backups/1.3.0-1795906504905402546`. The Windows wheel
+SHA-256 is `a6552e6f8db9ef66a5634134bd082339394514e51a48156f5790d76db48ba2ca`.

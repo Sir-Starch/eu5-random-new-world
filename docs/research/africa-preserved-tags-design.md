@@ -496,8 +496,10 @@ Recommendation 1 and the engine side of recommendations 2, 3 and 6 are built: D1
 Mali, default off, as the `continents.africa.keep` setting (CLI, settings document and world code; epoch 65 or
 later), Mali alone without its cluster. The mechanism and the exports that checked it are in the
 [continent plan](../continent-generation-plan.md#african-realms-optional) ([V-EXEC], installed 1.4.9 data,
-five worlds). Not built: the window check boxes (decision 5), the language catalogues for them, and D2 (the
-events of a formed `MAL` or `ETH` where the realm is not chosen, decision 7). Engine behaviour of a kept
+five worlds). The window side (decision 5) is built too: an African realms group in the Tauri and the
+classic window, a check box for each realm under the game's own country name, and the group's two texts
+in the ten catalogues. Not built: D2 (the events of a formed `MAL` or `ETH` where the realm is not
+chosen, decision 7). Engine behaviour of a kept
 realm on generated land stays [UNKNOWN]; no game was run. Two findings of the build: the setup pruning
 read a seat written as `location:KEY` in the international organizations as no reference, so the
 Ethiopian patriarchate's seat is now rebound with every other replaced place; and a kept realm's rural
