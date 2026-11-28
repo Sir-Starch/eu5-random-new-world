@@ -146,6 +146,40 @@ def test_local_the_kept_countries_are_named_as_the_game_names_them() -> None:
     assert shown["russian"] == ["Марокко", "Мамлюкский Султанат"]
 
 
+def test_local_the_kept_african_realms_are_named_as_the_game_names_them() -> None:
+    """Mali, Ethiopia and Kilwa, which a generated Africa can keep, are drawn in the atlas under
+    the game's own names in every language. The game builds Mali's map name from a rank prefix
+    that none of its texts defines, so the atlas shows the tag's own text."""
+    root_value = os.environ.get("EU5_GAME_DIR")
+    if root_value is None:
+        pytest.skip("EU5_GAME_DIR is not set")
+    root = Path(root_value)
+    setup = (root / "game/main_menu/setup/1337/10_countries.txt").read_text("utf-8-sig")
+    holder = parse(setup).block("countries", "countries")
+    assert holder is not None
+    kept = {row.tag for row in REALMS}
+    keys = {
+        key
+        for entry in holder.entries
+        if entry.key in kept and isinstance(entry.value, Block)
+        for key in owned_locations(entry.value)
+    }
+    others = {entry.key for entry in holder.entries if entry.key and entry.key not in kept}
+    found = held_countries_from_setup(root, setup, keys=keys, exclude=others)
+    assert sorted(country.tag for country in found) == sorted(kept)
+    identifiers = frozenset(key for country in found for key in atlas.reference_keys(country.name))
+    shown: dict[str, dict[str, str]] = {}
+    for language in official_languages(root):
+        names = shown_names(root, language, identifiers)
+        words = atlas.Words(
+            key=names.__getitem__, pattern=name_patterns(root, language, identifiers).get
+        )
+        shown[language] = {c.tag: atlas.written(c.name, words) for c in found}
+        assert not any("$" in name for name in shown[language].values())
+    assert shown["english"] == {"MAL": "Mali", "ETH": "Ethiopia", "ZAN": "Kilwa"}
+    assert shown["russian"] == {"MAL": "Мали", "ETH": "Эфиопия", "ZAN": "Килва"}
+
+
 def test_local_history_text_interfaces_keep_the_required_precedents() -> None:
     root_value = os.environ.get("EU5_GAME_DIR")
     if root_value is None:

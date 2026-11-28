@@ -362,7 +362,9 @@ def test_held_countries_enter_atlas_with_owner_capital_colour_and_cultures() -> 
 MAM_BASE = "country_name_construction_prefix_rank_of_name_but_map_is_just_prefix_rank"
 
 
-def _game_with_name_rules(tmp_path: Path, *, prefix_text: bool = True) -> Path:
+def _game_with_name_rules(
+    tmp_path: Path, *, prefix_text: bool = True, rank_text: bool = True
+) -> Path:
     """An installation of three vanilla countries and the game's rules for their names: Morocco
     is named as its tag, the Mamluks by a kingdom's ``$PREFIX$ $RANK$``."""
     game = tmp_path / "game_install"
@@ -423,6 +425,7 @@ GRA = { color = rgb { 200 180 50 } culture_definition = andalusi religion_defini
         encoding="utf-8",
     )
     prefix = ' rank_kingdom_muslim_mamluk_prefix: "$mamluk$"\n' if prefix_text else ""
+    rank = ' rank_kingdom_muslim_mamluk: "$rank_kingdom_muslim$"\n' if rank_text else ""
     for lang, mor, mamluk, sultanate, pattern in (
         ("english", "Morocco", "Mamlūk", "Sultanate", "$PREFIX$ $RANK$"),
         ("german", "Marokko", "Mamlūk", "Sultanat", "$PREFIX$$RANK$"),
@@ -435,8 +438,7 @@ GRA = { color = rgb { 200 180 50 } culture_definition = andalusi religion_defini
  MAM: "Egypt"
  mamluk: "{mamluk}"
  rank_kingdom_muslim: "{sultanate}"
-{prefix} rank_kingdom_muslim_mamluk: "$rank_kingdom_muslim$"
- country_name_construction_sultanate_map: "$NAME$"
+{prefix}{rank} country_name_construction_sultanate_map: "$NAME$"
  {MAM_BASE}_map: "{pattern}"
 """,
             encoding="utf-8-sig",
@@ -500,10 +502,19 @@ def test_held_countries_from_setup_reads_mod_countries_and_name_rules(tmp_path: 
     assert held_countries_from_setup(game, disabled, keys={"rnw_loc_1", "rnw_loc_2"}) == ()
 
 
-def test_a_held_country_the_game_cannot_name_fails_the_export_explicitly(tmp_path: Path) -> None:
-    """A pattern whose part the game has no plain text for is not guessed at or left unnamed."""
+def test_a_rank_prefix_the_game_has_no_text_for_leaves_the_country_its_own_name(
+    tmp_path: Path,
+) -> None:
+    """Mali's rank prefix is defined by no text of the game: the map shows the tag's own name."""
     game = _game_with_name_rules(tmp_path, prefix_text=False)
-    with pytest.raises(ValueError, match=r"PREFIX=rank_kingdom_muslim_mamluk_prefix"):
+    found = held_countries_from_setup(game, SETUP, keys=GENERATED_KEYS, exclude={"GEN"})
+    assert {country.tag: country.name for country in found}["MAM"] == reference("MAM")
+
+
+def test_a_held_country_the_game_cannot_name_fails_the_export_explicitly(tmp_path: Path) -> None:
+    """A pattern whose rank the game has no plain text for is not guessed at or left unnamed."""
+    game = _game_with_name_rules(tmp_path, rank_text=False)
+    with pytest.raises(ValueError, match=r"RANK=rank_kingdom_muslim_mamluk"):
         _ = held_countries_from_setup(game, SETUP, keys=GENERATED_KEYS, exclude={"GEN"})
     undefined = "countries = { countries = { ZZZ = { own_control_core = { rnw_loc_1 } } } }\n"
     with pytest.raises(ValueError, match="does not define it"):

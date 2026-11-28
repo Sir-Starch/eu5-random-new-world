@@ -175,6 +175,12 @@ def country_names(game_dir: Path, standings: Sequence[Standing]) -> dict[str, Na
         ]
         spoken = shown_names(game_dir, "english", frozenset(f.split("=", 1)[1] for f in fields))
         missing = [field for field in fields if field.split("=", 1)[1] not in spoken]
+        if missing and all(field.startswith("PREFIX=") for field in missing):
+            # The game builds the name with a prefix of the rank that no text defines (Mali's
+            # ``rank_empire_mali_prefix``): what it shows is not in its files, so the map shows the
+            # country's own name and says nothing of a prefix or a rank [UNKNOWN: in-game text].
+            names[tag] = reference(tag)
+            continue
         if missing:
             message = (
                 f"The game builds the map name of {tag} by {base}, but has no plain text for "
