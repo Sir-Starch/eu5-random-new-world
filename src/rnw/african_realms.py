@@ -101,7 +101,12 @@ REALMS: Final[tuple[RealmRow, ...]] = (
         "niani",
         21,
         60_000,
-        SiteProfile(climates=frozenset({"tropical"}), ground_permille=600),
+        SiteProfile(
+            topographies=frozenset({"flatland"}),
+            climates=frozenset({"tropical"}),
+            ground_permille=600,
+            shore=Shore.AVOIDED,
+        ),
     ),
 )
 REALM_TAGS: Final[tuple[str, ...]] = tuple(sorted(row.tag for row in REALMS))
