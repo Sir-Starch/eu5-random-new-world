@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''Pędzel'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''Gumka (maluje morze)'''
+source = "a2d596894428c75f"
+text = '''Gumka (czyści warstwę)'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''Jezioro'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''Otwarta woda; gumka też ją maluje'''
+source = "a86d66f0f24d1603"
+text = '''Otwarta woda: przykrywa ląd warstw poniżej, więc wycina zatoki i cieśniny'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''Maluj ląd pędzlem albo zacznij od gotowego lądu po prawej.'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''Zacznij od'''
+source = "8d974ef2c7a013ca"
+text = '''Dodaj ląd jako warstwę'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''Dodaj teren'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''Dodaje do zwykłego lądu pasma górskie, wyżyny, niziny i jeziora. To, co namalowałeś, zostaje.'''
+source = "96e03749b78383aa"
+text = '''Dodaje do zwykłego lądu pasma górskie, wyżyny, niziny i jeziora na osobnej warstwie. To, co namalowałeś, zostaje.'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''Obraz'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''Importuj obraz…'''
+source = "fefcb13660ca5f68"
+text = '''Importuj obraz jako warstwę…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''Obraz ma inne proporcje niż arkusz; wyśrodkowano go na nim.'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B pędzel · E gumka · G wypełnienie · 1–6 rodzaje · [ ] rozmiar · prawy przycisk pobiera rodzaj · spacja przesuwa'''
+source = "5ece55b81185ae7e"
+text = '''B pędzel · E gumka · G wypełnienie · V przesuwanie warstw · 1–6 rodzaje · [ ] rozmiar · prawy przycisk pobiera rodzaj · spacja przesuwa widok'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''Buduje świat na obrazie w jego własnym rozmiarze, bez edycji tutaj: jego linie brzegowe mogą być dokładniejsze, niż mieści arkusz edytora.'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''Upuść obraz, aby go zaimportować'''
+source = "10a2c101f3b652c8"
+text = '''Upuść obraz, aby dodać go jako warstwę'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''Ramka to arkusz, na którym rysujesz kontynent: {continent}, na mapie 
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''Ramka to arkusz, na którym rysujesz kontynent: {continent}, pokazany na wybranym szkicu: pozostałe kontynenty są takie, jak je narysował, a to, co narysujesz tutaj, zastąpi ląd, który szkic dał temu kontynentowi.'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''Przesuwaj i zmieniaj rozmiar warstw: przeciągnij warstwę lub jej uchwyty (Shift zwalnia proporcje)'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Warstwy'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Warstwa {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Nowa warstwa (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Duplikuj warstwę (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''Scal z warstwą poniżej (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''Przesuń warstwę wyżej'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''Przesuń warstwę niżej'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Usuń warstwę'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''Przeciągnij, aby zmienić kolejność'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Ukryj warstwę'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Pokaż warstwę'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Kliknij dwukrotnie, aby zmienić nazwę'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''Rysuj każdy ląd, pasmo gór lub jezioro na osobnej warstwie, a potem przesuwaj warstwy i zmieniaj ich rozmiar narzędziem przesuwania. Generator dostaje widoczne warstwy razem.'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''Warstwa, na której rysujesz, jest ukryta: najpierw ją pokaż.'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''Rysunek może mieć najwyżej {count} warstw.'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''Warstwę można scalić tylko z warstwą poniżej i tylko wtedy, gdy obie są widoczne.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} – kopia'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Położenie i rozmiar'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Od lewej'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Od góry'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Szerokość'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Wysokość'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''Zachowaj proporcje'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Rozmiar oryginalny'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''Dopasuj do obszaru'''

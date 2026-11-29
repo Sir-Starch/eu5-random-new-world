@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''Кисть'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''Ластик (рисует море)'''
+source = "a2d596894428c75f"
+text = '''Ластик (очищает слой)'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''Озеро'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''Открытая вода; ластик рисует её же'''
+source = "a86d66f0f24d1603"
+text = '''Открытая вода: перекрывает сушу слоёв ниже, так что вырезает заливы и проливы'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''Рисуйте сушу кистью или начните с готовой суши справа.'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''Начать с'''
+source = "8d974ef2c7a013ca"
+text = '''Добавить сушу слоем'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''Добавить местность'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''Добавляет на обычную сушу горные хребты, нагорья, низины и озёра. Нарисованное вами остаётся.'''
+source = "96e03749b78383aa"
+text = '''Добавляет на обычную сушу горные хребты, нагорья, низины и озёра отдельным слоем. Нарисованное вами остаётся.'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''Картинка'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''Импортировать картинку…'''
+source = "fefcb13660ca5f68"
+text = '''Импортировать картинку слоем…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''У картинки другие пропорции, чем у листа; она помещена по центру.'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B кисть · E ластик · G заливка · 1–6 виды · [ ] размер · правая кнопка берёт вид · пробел двигает'''
+source = "5ece55b81185ae7e"
+text = '''B кисть · E ластик · G заливка · V двигать слои · 1–6 виды · [ ] размер · правая кнопка берёт вид · пробел двигает вид'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''Строит мир на картинке в её собственном размере, без правки здесь: береговые линии могут быть тоньше, чем вмещает лист редактора.'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''Перетащите картинку, чтобы импортировать её'''
+source = "10a2c101f3b652c8"
+text = '''Перетащите картинку, чтобы добавить её слоем'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''Рамка — лист, на котором рисуется {contine
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''Рамка — лист, на котором рисуется {continent}, на выбранном наброске: остальные материки такие, как он их нарисовал, а то, что вы нарисуете здесь, заменит сушу, которую набросок дал этому материку.'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''Двигать и менять размер слоёв: тяните слой или его маркеры (Shift снимает сохранение пропорций)'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Слои'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Слой {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Новый слой (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Дублировать слой (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''Слить со слоем ниже (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''Поднять слой'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''Опустить слой'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Удалить слой'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''Перетащите, чтобы изменить порядок'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Скрыть слой'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Показать слой'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Двойной щелчок — переименовать'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''Рисуйте каждую сушу, хребет или озеро на отдельном слое, а затем двигайте слои и меняйте их размер инструментом перемещения. Генератор получит видимые слои вместе.'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''Слой, на котором вы рисуете, скрыт: сначала покажите его.'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''В рисунке не больше {count} слоёв.'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''Слой можно слить только со слоем ниже и только когда оба видимы.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} (копия)'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Положение и размер'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Слева'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Сверху'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Ширина'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Высота'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''Сохранять пропорции'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Исходный размер'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''Вписать в область'''

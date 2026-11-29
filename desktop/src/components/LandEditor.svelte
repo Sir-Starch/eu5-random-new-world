@@ -1,9 +1,10 @@
 <script lang="ts">
   // The land editor: draw the land of a new world on the area the generator can fill, from a
   // ready land or from nothing, with ground kinds (mountains, highlands, lowlands, lakes), and
-  // see what the generator will make of it before it begins. The drawing is a sheet of kinds
-  // (`lib/landEditor`); the generator makes the ready lands, adds terrain, checks and takes the
-  // picture (`rnw.gui.studio`).
+  // see what the generator will make of it before it begins. The drawing is layers of kinds on a
+  // sheet (`lib/layers`): every picture brought in, ready land or new layer is a layer of its own
+  // that can be moved and resized; the generator gets the visible layers together and makes the
+  // ready lands, adds terrain, checks and takes the picture (`rnw.gui.studio`).
   import { onDestroy, onMount, tick } from "svelte";
   import { app, t } from "../lib/app.svelte";
   import {
@@ -18,7 +19,6 @@
     MOUNTAINS,
     SEA,
     SHOWN,
-    Sheet,
     backdropRgba,
     fitCamera,
     refused,
@@ -29,10 +29,32 @@
     type Report,
     type Tool,
   } from "../lib/landEditor";
-  import { greysOfUrl, kindsOfUrl, thumbnail, urlOfKinds } from "../lib/landPictures";
+  import {
+    clearSea,
+    docOfDraft,
+    draftOf,
+    greysOfUrl,
+    kindsOfUrl,
+    layerOfUrl,
+    thumbnail,
+    urlOfKinds,
+  } from "../lib/landPictures";
+  import {
+    Doc,
+    EMPTY,
+    MAX_LAYERS,
+    dragRect,
+    fitRect,
+    frameOf,
+    hashKinds,
+    originalFrame,
+    type Grip,
+    type Rect,
+  } from "../lib/layers";
   import { openFile, saveFile } from "../lib/native";
   import type { EditorInfo } from "../lib/types";
   import Icon from "./Icon.svelte";
+  import LayerThumb from "./LayerThumb.svelte";
   import Check from "./ui/Check.svelte";
 
   const IMAGES = [{ name: "PNG, JPEG, BMP, TIFF", extensions: ["png", "jpg", "jpeg", "bmp", "tif", "tiff"] }];
@@ -46,11 +68,26 @@
     line: "line",
     rectangle: "rectangle",
     ellipse: "ellipse",
+    move: "move",
     pan: "hand",
   };
-  const TOOL_KEYS: Record<string, Tool> = { b: "brush", e: "eraser", g: "fill", l: "line", r: "rectangle", o: "ellipse", h: "pan" };
-  const TOOL_HOTKEY: Record<Tool, string> = { brush: "B", eraser: "E", fill: "G", line: "L", rectangle: "R", ellipse: "O", pan: "H" };
-  const TOOL_LIST: Tool[] = ["brush", "eraser", "fill", "line", "rectangle", "ellipse", "pan"];
+  const TOOL_KEYS: Record<string, Tool> = { b: "brush", e: "eraser", g: "fill", l: "line", r: "rectangle", o: "ellipse", v: "move", h: "pan" };
+  const TOOL_HOTKEY: Record<Tool, string> = { brush: "B", eraser: "E", fill: "G", line: "L", rectangle: "R", ellipse: "O", move: "V", pan: "H" };
+  const TOOL_LIST: Tool[] = ["brush", "eraser", "fill", "line", "rectangle", "ellipse", "move", "pan"];
+  const GRIPS: Grip[] = ["nw", "n", "ne", "e", "se", "s", "sw", "w"];
+  const GRIP_CURSOR: Record<Grip, string> = {
+    move: "move",
+    n: "ns-resize",
+    s: "ns-resize",
+    e: "ew-resize",
+    w: "ew-resize",
+    nw: "nwse-resize",
+    se: "nwse-resize",
+    ne: "nesw-resize",
+    sw: "nesw-resize",
+  };
+  // How near a handle the pointer must be to hold it, in screen pixels.
+  const GRIP_REACH = 8;
   const THUMB_EVERY = 4;
 
   type Stage = "preparing" | "loading" | "ready" | "failed";
@@ -70,11 +107,16 @@
   let armed = $state(false);
   let startedRuns = 0;
   let info = $state<EditorInfo | null>(null);
-  let sheet = $state.raw<Sheet | null>(null);
+  // The drawing: layers of kinds. It is held raw (its buffers are large); `version` says when it changed.
+  let doc = $state.raw<Doc | null>(null);
   let version = $state(0);
   let greys: Uint8Array | null = null;
   let margin: Uint8Array | null = null;
   let inside: Uint8Array | null = null;
+  // The smallest box that holds the area the land may lie in.
+  let areaBox: { x0: number; y0: number; x1: number; y1: number } | null = null;
+  // The picture made of each layer for the draft, until the layer changes.
+  const kept = new Map<number, { rev: number; image: string }>();
 
   // What is drawn with, and how.
   let tool = $state<Tool>("brush");
@@ -82,7 +124,7 @@
   let size = $state(7);
   let terrainOnGround = $state(true);
   let filled = $state(true);
-  const painting = $derived(tool === "eraser" ? SEA : kind);
+  const painting = $derived(tool === "eraser" ? EMPTY : kind);
   const rule = $derived({ ...DEFAULT_RULE, terrainOnGround, filled });
 
   // What is shown.
@@ -108,6 +150,13 @@
   let anchor: [number, number] | null = null;
   let last: [number, number] | null = null;
   let pan = $state<{ x: number; y: number; camera: Camera } | null>(null);
+  // A layer being moved or resized: what is held, where the pointer was and the layer's rectangle then.
+  let placing = $state<{ grip: Grip; from: [number, number]; frame: Rect } | null>(null);
+  let gripOver = $state<Grip | null>(null);
+  // The layers panel: the name being written, and a layer being dragged to another place.
+  let renaming = $state<number | null>(null);
+  let lifting = $state<{ id: number; over: number } | null>(null);
+  let keepRatio = $state(true);
 
   // The ready lands, the terrain to add and what the generator says.
   let starts = $state.raw<Start[]>([]);
@@ -129,21 +178,54 @@
 
   const canUndo = $derived.by(() => {
     void version;
-    return sheet?.canUndo ?? false;
+    return doc?.canUndo ?? false;
   });
   const canRedo = $derived.by(() => {
     void version;
-    return sheet?.canRedo ?? false;
+    return doc?.canRedo ?? false;
   });
   const empty = $derived.by(() => {
     void version;
-    return !!sheet && !sheet.kinds.some((value) => value !== SEA);
+    return !!doc && doc.blankSheet;
   });
   const lines = $derived(report ? sayReport(report) : []);
   const usable = $derived(!working && !checking && !refused(report));
   const under = $derived.by(() => {
     void version;
-    return hover && sheet ? sheet.get(hover[0], hover[1]) : null;
+    return hover && doc ? doc.get(hover[0], hover[1]) : null;
+  });
+  // The layers, the highest first, as the panel lists them.
+  const rows = $derived.by(() => {
+    void version;
+    return doc ? [...doc.layers].reverse().map((layer) => ({
+      layer,
+      id: layer.id,
+      name: layer.name,
+      visible: layer.visible,
+      on: layer.id === doc!.activeId,
+      stamp: `${layer.rev}:${layer.left},${layer.top},${layer.width},${layer.height}`,
+    })) : [];
+  });
+  const activeRow = $derived(rows.findIndex((row) => row.on));
+  // What is on the layer drawn on, as a rectangle of the sheet (null while it holds nothing), and
+  // the same at the picture's own size.
+  const contentFrame = $derived.by(() => {
+    void version;
+    return doc ? frameOf(doc.active) : null;
+  });
+  const original = $derived.by(() => {
+    void version;
+    return doc ? originalFrame(doc.active) : null;
+  });
+  // Where that lies in the stage, in screen pixels.
+  const frameBox = $derived.by(() => {
+    if (!contentFrame) return null;
+    return {
+      x: camera.x + contentFrame.left * camera.scale,
+      y: camera.y + contentFrame.top * camera.scale,
+      w: contentFrame.width * camera.scale,
+      h: contentFrame.height * camera.scale,
+    };
   });
 
   function freshSeed(): number {
@@ -199,10 +281,9 @@
       greys = backdrop;
       margin = coast;
       inside = backdrop.map((grey) => (grey === found.classes.outside ? 0 : 1));
-      let start: Uint8Array | null = null;
-      if (found.image) start = await kindsOfUrl(found.image, found.palette);
-      else start = await savedDraft(found);
-      sheet = new Sheet(found.width, found.height, start ?? undefined);
+      areaBox = boxOfArea(inside, found.width, found.height);
+      doc = await startDrawing(found);
+      kept.clear();
       info = found;
     } catch (error) {
       failure = String(error);
@@ -217,6 +298,40 @@
     void loadKnown();
   }
 
+  /** The box of pixels the area takes (or the whole sheet when it has none). */
+  function boxOfArea(area: Uint8Array, width: number, height: number): { x0: number; y0: number; x1: number; y1: number } {
+    let x0 = width;
+    let y0 = height;
+    let x1 = -1;
+    let y1 = -1;
+    for (let y = 0; y < height; y++) {
+      for (let x = 0; x < width; x++) {
+        if (!area[y * width + x]) continue;
+        if (x < x0) x0 = x;
+        if (x > x1) x1 = x;
+        if (y < y0) y0 = y;
+        if (y > y1) y1 = y;
+      }
+    }
+    return x1 < 0 ? { x0: 0, y0: 0, x1: width - 1, y1: height - 1 } : { x0, y0, x1, y1 };
+  }
+
+  function layerName(number: number): string {
+    return t("editor.layers.name", { number });
+  }
+
+  /** The drawing to start from: the layers kept from the last sitting when they show the picture the
+   * world has (or the world has none), else that picture as a layer, else nothing. */
+  async function startDrawing(found: EditorInfo): Promise<Doc> {
+    const flat = found.image ? await kindsOfUrl(found.image, found.palette) : null;
+    const draft = await savedDraft(found);
+    if (draft && (!flat || draft.hash === hashKinds(flat))) return draft.doc;
+    if (!flat) return new Doc(found.width, found.height, layerName(1));
+    return Doc.of(found.width, found.height, [
+      { name: layerName(1), pixels: clearSea(flat), bw: found.width, bh: found.height, left: 0, top: 0, width: found.width, height: found.height },
+    ]);
+  }
+
   function draftKey(): string {
     return continent === "america" ? DRAFT : `${DRAFT}.${continent}`;
   }
@@ -224,13 +339,7 @@
   /** Go to another continent's sheet: this one's draft is kept, its pictures are let go. */
   function choose(key: string): void {
     if (key === continent || stage === "preparing" || stage === "loading") return;
-    if (sheet && info && version > 0) {
-      try {
-        localStorage.setItem(draftKey(), JSON.stringify({ width: sheet.width, height: sheet.height, image: urlOf() }));
-      } catch {
-        // A draft is a convenience.
-      }
-    }
+    keepDraft();
     clearTimeout(checkTimer);
     clearTimeout(draftTimer);
     cancelAnimationFrame(frame);
@@ -239,7 +348,7 @@
     knownRun++;
     sketchRun++;
     checkRun++;
-    sheet = null;
+    doc = null;
     info = null;
     report = null;
     checking = false;
@@ -254,41 +363,48 @@
     begin();
   }
 
-  async function savedDraft(found: EditorInfo): Promise<Uint8Array | null> {
+  async function savedDraft(found: EditorInfo): Promise<{ doc: Doc; hash: number } | null> {
     try {
-      const kept = JSON.parse(localStorage.getItem(draftKey()) ?? "null") as { width: number; height: number; image: string } | null;
-      if (kept && kept.width === found.width && kept.height === found.height && kept.image) {
-        return await kindsOfUrl(kept.image, found.palette);
-      }
+      const raw = JSON.parse(localStorage.getItem(draftKey()) ?? "null") as unknown;
+      return await docOfDraft(raw, found.width, found.height, found.palette, layerName(1));
     } catch {
       // A draft is a convenience.
     }
     return null;
   }
 
+  /** Keep the layers where the next sitting finds them (a draft is a convenience: when the
+   * browser's store is full the flat picture is kept, and when that does not fit nothing is). */
+  function keepDraft(): void {
+    clearTimeout(draftTimer);
+    if (!doc || !info || version === 0) return;
+    try {
+      localStorage.setItem(draftKey(), JSON.stringify(draftOf(doc, info.palette, kept)));
+    } catch {
+      try {
+        const image = urlOfKinds(doc.kinds, doc.width, doc.height, info.palette);
+        localStorage.setItem(draftKey(), JSON.stringify({ width: doc.width, height: doc.height, image }));
+      } catch {
+        // Not even that fits.
+      }
+    }
+  }
+
   function saveDraft(): void {
     clearTimeout(draftTimer);
-    draftTimer = setTimeout(() => {
-      if (!sheet || !info) return;
-      try {
-        const image = urlOfKinds(sheet.kinds, sheet.width, sheet.height, info.palette);
-        localStorage.setItem(draftKey(), JSON.stringify({ width: sheet.width, height: sheet.height, image }));
-      } catch {
-        // A draft is a convenience.
-      }
-    }, 1200);
+    draftTimer = setTimeout(keepDraft, 1200);
   }
 
   /** The canvases are there: give them the area, the drawing and a camera that shows it all. */
   function setup(): void {
-    if (!sheet || !info || !backCanvas || !drawCanvas || !markCanvas) return;
+    if (!doc || !info || !backCanvas || !drawCanvas || !markCanvas) return;
     for (const canvas of [backCanvas, drawCanvas, markCanvas]) {
-      canvas.width = sheet.width;
-      canvas.height = sheet.height;
+      canvas.width = doc.width;
+      canvas.height = doc.height;
     }
     backContext = backCanvas.getContext("2d");
     drawContext = drawCanvas.getContext("2d");
-    drawImage = new ImageData(sheet.width, sheet.height);
+    drawImage = new ImageData(doc.width, doc.height);
     paintBack();
     paintAll();
     fit();
@@ -297,18 +413,18 @@
   // -- drawing the sheet -------------------------------------------------------------------------
 
   function paintBack(): void {
-    if (!greys || !margin || !info || !sheet || !backContext) return;
-    const rgba = backdropRgba(greys, margin, info.classes, { showAmericas, showIslands, showMargin }, sheet.width);
-    backContext.putImageData(new ImageData(rgba, sheet.width, sheet.height), 0, 0);
+    if (!greys || !margin || !info || !doc || !backContext) return;
+    const rgba = backdropRgba(greys, margin, info.classes, { showAmericas, showIslands, showMargin }, doc.width);
+    backContext.putImageData(new ImageData(rgba, doc.width, doc.height), 0, 0);
   }
 
   function paintBox(x0: number, y0: number, x1: number, y1: number): void {
-    if (!sheet || !drawContext || !drawImage) return;
+    if (!doc || !drawContext || !drawImage) return;
     const data = drawImage.data;
-    const width = sheet.width;
+    const width = doc.width;
     for (let y = y0; y <= y1; y++) {
       for (let x = x0; x <= x1; x++) {
-        const shown = SHOWN[sheet.kinds[y * width + x]!]!;
+        const shown = SHOWN[doc.kinds[y * width + x]!]!;
         const at = (y * width + x) * 4;
         data[at] = shown[0];
         data[at + 1] = shown[1];
@@ -320,16 +436,16 @@
   }
 
   function paintAll(): void {
-    if (!sheet) return;
-    sheet.takeDirty();
-    paintBox(0, 0, sheet.width - 1, sheet.height - 1);
+    if (!doc) return;
+    doc.takeDirty();
+    paintBox(0, 0, doc.width - 1, doc.height - 1);
   }
 
   function schedule(): void {
     if (frame) return;
     frame = requestAnimationFrame(() => {
       frame = 0;
-      const box = sheet?.takeDirty();
+      const box = doc?.takeDirty();
       if (box) paintBox(box.x0, box.y0, box.x1, box.y1);
     });
   }
@@ -342,7 +458,7 @@
   // The generator's marks on the sheet: where a lake opens to the sea.
   $effect(() => {
     const places = report?.open_lakes ?? [];
-    if (!markCanvas || !sheet) return;
+    if (!markCanvas || !doc) return;
     const context = markCanvas.getContext("2d");
     if (!context) return;
     context.clearRect(0, 0, markCanvas.width, markCanvas.height);
@@ -362,7 +478,7 @@
   }
 
   function fit(): void {
-    if (sheet) camera = fitCamera(box(), sheet.width, sheet.height);
+    if (doc) camera = fitCamera(box(), doc.width, doc.height);
   }
 
   function zoom(factor: number): void {
@@ -389,6 +505,12 @@
 
   // -- the pointer -----------------------------------------------------------------------------------
 
+  /** Put the cursor in a field that has just appeared, with its text chosen. */
+  function focusSelect(node: HTMLInputElement): void {
+    node.focus();
+    node.select();
+  }
+
   function changed(): void {
     version++;
     schedule();
@@ -397,14 +519,78 @@
   }
 
   function shape(from: [number, number], to: [number, number]): void {
-    if (!sheet) return;
-    if (tool === "line") sheet.stroke(from[0], from[1], to[0], to[1], size, painting, rule);
-    else if (tool === "rectangle") sheet.rectangle(from[0], from[1], to[0], to[1], size, painting, rule);
-    else if (tool === "ellipse") sheet.ellipse(from[0], from[1], to[0], to[1], size, painting, rule);
+    if (!doc) return;
+    if (tool === "line") doc.stroke(from[0], from[1], to[0], to[1], size, painting, rule);
+    else if (tool === "rectangle") doc.rectangle(from[0], from[1], to[0], to[1], size, painting, rule);
+    else if (tool === "ellipse") doc.ellipse(from[0], from[1], to[0], to[1], size, painting, rule);
+  }
+
+  /** The point of the stage under the pointer, in screen pixels. */
+  function inStage(event: PointerEvent): [number, number] {
+    const rect = stageElement!.getBoundingClientRect();
+    return [event.clientX - rect.left, event.clientY - rect.top];
+  }
+
+  /** Where a handle of the layer drawn on lies in the stage, in screen pixels. */
+  function gripPoint(frame: { x: number; y: number; w: number; h: number }, grip: Grip): [number, number] {
+    const x = grip.includes("w") ? frame.x : grip.includes("e") ? frame.x + frame.w : frame.x + frame.w / 2;
+    const y = grip.includes("n") ? frame.y : grip.includes("s") ? frame.y + frame.h : frame.y + frame.h / 2;
+    return [x, y];
+  }
+
+  /** What of the layer drawn on lies under a point of the stage: one of its handles, the layer
+   * itself (inside its rectangle), or nothing. */
+  function gripAt(px: number, py: number): Grip | null {
+    const frame = frameBox;
+    if (!frame) return null;
+    // The corners first: on a small layer they lie close to the edges' handles.
+    for (const grip of ["nw", "ne", "se", "sw", "n", "e", "s", "w"] as const) {
+      const [x, y] = gripPoint(frame, grip);
+      if (Math.abs(px - x) <= GRIP_REACH && Math.abs(py - y) <= GRIP_REACH) return grip;
+    }
+    return px >= frame.x && px <= frame.x + frame.w && py >= frame.y && py <= frame.y + frame.h ? "move" : null;
+  }
+
+  /** Take hold of what is on a layer with the move tool: a handle or the inside of the frame of the
+   * one drawn on, else the layer that shows under the pointer (which then becomes the one drawn on). */
+  function startPlacing(event: PointerEvent): void {
+    if (!doc) return;
+    const [px, py] = inStage(event);
+    const [fx, fy] = toSheet(camera, px, py);
+    let grip = gripAt(px, py);
+    if (grip === null || (grip === "move" && (event.ctrlKey || event.metaKey))) {
+      const hit = doc.layerAt(Math.floor(fx), Math.floor(fy));
+      if (!hit) return;
+      if (hit.id !== doc.activeId) {
+        doc.select(hit.id);
+        version++;
+      }
+      grip = "move";
+    }
+    if (!doc.beginPlace(doc.activeId)) return;
+    const held = frameOf(doc.active);
+    if (held) placing = { grip, from: [fx, fy], frame: held };
+    else doc.cancelPlace();
+  }
+
+  function keepPlacing(event: PointerEvent): void {
+    if (!doc || !placing) return;
+    const [px, py] = inStage(event);
+    const [fx, fy] = toSheet(camera, px, py);
+    doc.place(dragRect(placing.frame, placing.grip, fx - placing.from[0], fy - placing.from[1], event.shiftKey));
+    version++;
+    schedule();
+  }
+
+  function endPlacing(): void {
+    if (!doc || !placing) return;
+    placing = null;
+    if (doc.endPlace()) changed();
+    else version++;
   }
 
   function down(event: PointerEvent): void {
-    if (!sheet || !stageElement) return;
+    if (!doc || !stageElement) return;
     stageElement.setPointerCapture(event.pointerId);
     const point = at(event);
     if (event.button === 1 || (event.button === 0 && (tool === "pan" || spaceDown))) {
@@ -413,18 +599,25 @@
     }
     if (event.button === 2) {
       // The right button takes the kind under the pointer, as a pipette.
-      const picked = sheet.get(point[0], point[1]);
+      const picked = doc.get(point[0], point[1]);
       kind = picked;
-      if (tool === "eraser" || tool === "pan") tool = "brush";
+      if (tool === "eraser" || tool === "pan" || tool === "move") tool = "brush";
       return;
     }
     if (event.button !== 0) return;
-    sheet.begin();
+    if (tool === "move") {
+      startPlacing(event);
+      return;
+    }
+    if (!doc.begin()) {
+      app.toast("info", t("editor.layers.hidden"), 4);
+      return;
+    }
     if (tool === "brush" || tool === "eraser") {
-      sheet.stamp(point[0], point[1], size, painting, rule);
+      doc.stamp(point[0], point[1], size, painting, rule);
       last = point;
     } else if (tool === "fill") {
-      sheet.fill(point[0], point[1], painting, rule);
+      doc.fill(point[0], point[1], painting, rule);
       finish();
     } else {
       anchor = point;
@@ -434,19 +627,27 @@
   }
 
   function move(event: PointerEvent): void {
-    if (!sheet) return;
+    if (!doc) return;
     const point = at(event);
     hover = point;
     if (pan) {
       camera = { ...pan.camera, x: pan.camera.x + event.clientX - pan.x, y: pan.camera.y + event.clientY - pan.y };
       return;
     }
-    if (!sheet.drawing) return;
+    if (placing) {
+      keepPlacing(event);
+      return;
+    }
+    if (tool === "move") {
+      const [px, py] = inStage(event);
+      gripOver = gripAt(px, py);
+    }
+    if (!doc.drawing) return;
     if (last && (tool === "brush" || tool === "eraser")) {
-      sheet.stroke(last[0], last[1], point[0], point[1], size, painting, rule);
+      doc.stroke(last[0], last[1], point[0], point[1], size, painting, rule);
       last = point;
     } else if (anchor) {
-      sheet.restore();
+      doc.restore();
       shape(anchor, point);
     }
     schedule();
@@ -454,14 +655,15 @@
 
   function up(): void {
     pan = null;
-    if (sheet?.drawing) finish();
+    if (placing) endPlacing();
+    else if (doc?.drawing) finish();
   }
 
   function finish(): void {
-    if (!sheet) return;
+    if (!doc) return;
     anchor = null;
     last = null;
-    if (sheet.commit()) changed();
+    if (doc.commit()) changed();
     else schedule();
   }
 
@@ -477,11 +679,18 @@
   }
 
   function undo(): void {
-    if (sheet?.undo()) changed();
+    if (doc && !doc.drawing && !placing && doc.undo()) changed();
   }
 
   function redo(): void {
-    if (sheet?.redo()) changed();
+    if (doc && !doc.drawing && !placing && doc.redo()) changed();
+  }
+
+  /** Move the layer drawn on by a few pixels (the arrow keys of the move tool). */
+  function nudge(dx: number, dy: number): void {
+    if (!doc || doc.drawing || placing) return;
+    const held = frameOf(doc.active);
+    if (held && doc.setRect(doc.activeId, { ...held, left: held.left + dx, top: held.top + dy })) changed();
   }
 
   function key(event: KeyboardEvent): void {
@@ -496,11 +705,18 @@
       if (event.shiftKey) redo();
       else undo();
     } else if (control && letter === "y") redo();
+    else if (control && letter === "j") duplicateLayer();
+    else if (control && letter === "e") mergeLayer();
+    else if (control && event.shiftKey && letter === "n") addLayer();
     else if (control || event.altKey) return;
+    else if (tool === "move" && event.key.startsWith("Arrow")) {
+      const step = event.shiftKey ? 10 : 1;
+      nudge(event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0, event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0);
+    }
     else if (Object.hasOwn(TOOL_KEYS, letter)) tool = TOOL_KEYS[letter]!;
     else if (/^[1-6]$/.test(event.key)) {
       kind = Number(event.key) - 1;
-      if (tool === "eraser" || tool === "pan") tool = "brush";
+      if (tool === "eraser" || tool === "pan" || tool === "move") tool = "brush";
     } else if (event.key === "[") size = Math.max(MIN_SIZE, size > 8 ? Math.round(size * 0.8) : size - 1);
     else if (event.key === "]") size = Math.min(MAX_SIZE, size >= 8 ? Math.round(size * 1.25) : size + 1);
     else if (event.key === "+" || event.key === "=") zoom(1.25);
@@ -518,8 +734,9 @@
 
   // -- what the generator does -------------------------------------------------------------------
 
+  /** The picture of every visible layer together: what the generator gets. */
   function urlOf(): string {
-    return urlOfKinds(sheet!.kinds, sheet!.width, sheet!.height, info!.palette);
+    return urlOfKinds(doc!.kinds, doc!.width, doc!.height, info!.palette);
   }
 
   function scheduleCheck(): void {
@@ -529,7 +746,7 @@
   }
 
   async function runCheck(): Promise<void> {
-    if (!sheet || !info) return;
+    if (!doc || !info) return;
     const run = ++checkRun;
     const found = await app.call<Report>("land_check", { image: urlOf(), continent });
     if (run !== checkRun) return;
@@ -537,13 +754,116 @@
     checking = false;
   }
 
-  /** Put a drawing on the sheet as one step of the undo. */
-  function take(kinds: Uint8Array): boolean {
-    if (!sheet) return false;
-    const different = sheet.replace(kinds);
-    paintAll();
-    if (different) changed();
-    return different;
+  /** The drawing took a new layer (or could not): the layers are shown again. */
+  function layered(made: unknown): boolean {
+    if (!made) {
+      app.toast("warning", t("editor.layers.full", { count: MAX_LAYERS }), 5);
+      return false;
+    }
+    changed();
+    return true;
+  }
+
+  /** A ready land, a sketch or the game's own land goes onto a layer of its own. */
+  function addKinds(name: string, kinds: Uint8Array): boolean {
+    return !!doc && !doc.drawing && !placing && layered(doc.addKinds(name, kinds));
+  }
+
+  function addLayer(): void {
+    if (doc && !doc.drawing && !placing) layered(doc.addLayer(layerName(doc.layers.length + 1)));
+  }
+
+  function duplicateLayer(): void {
+    if (doc && !doc.drawing && !placing) layered(doc.duplicateLayer(doc.activeId, t("editor.layers.copy", { name: doc.active.name })));
+  }
+
+  function mergeLayer(): void {
+    if (!doc || doc.drawing || placing) return;
+    if (doc.mergeDown(doc.activeId)) changed();
+    else app.toast("info", t("editor.layers.cannot_merge"), 5);
+  }
+
+  function deleteLayer(): void {
+    if (doc && !doc.drawing && !placing && doc.removeLayer(doc.activeId)) changed();
+  }
+
+  function raiseLayer(id: number, by: number): void {
+    if (!doc || doc.drawing || placing) return;
+    if (doc.moveLayer(id, doc.indexOf(id) + by)) changed();
+  }
+
+  function pickLayer(id: number): void {
+    if (!doc || doc.drawing || placing || doc.activeId === id) return;
+    doc.select(id);
+    version++;
+  }
+
+  function showLayer(id: number): void {
+    if (!doc || doc.drawing || placing) return;
+    const layer = doc.layer(id);
+    if (layer && doc.setVisible(id, !layer.visible)) changed();
+  }
+
+  function renamed(id: number, name: string): void {
+    renaming = null;
+    const clean = name.trim();
+    if (doc && clean && doc.renameLayer(id, clean)) changed();
+  }
+
+  // Dragging a layer's row to another place in the list: the grip takes hold, the row under the
+  // pointer is where it goes.
+  function lift(event: PointerEvent, id: number): void {
+    if (event.button !== 0 || !doc || doc.drawing || placing) return;
+    (event.currentTarget as HTMLElement).setPointerCapture(event.pointerId);
+    event.preventDefault();
+    lifting = { id, over: doc.indexOf(id) };
+  }
+
+  function carry(event: PointerEvent): void {
+    if (!lifting || !doc) return;
+    const row = document.elementFromPoint(event.clientX, event.clientY)?.closest<HTMLElement>("[data-layer]");
+    const over = row ? doc.indexOf(Number(row.dataset.layer)) : -1;
+    if (over >= 0 && over !== lifting.over) lifting = { ...lifting, over };
+  }
+
+  function drop(): void {
+    const held = lifting;
+    lifting = null;
+    if (held && doc && doc.moveLayer(held.id, held.over)) changed();
+  }
+
+  /** What is on the layer drawn on, in this place and at this size (a number typed, or a button). */
+  function setPlace(next: Rect): void {
+    if (!doc || doc.drawing || placing) return;
+    if (doc.setRect(doc.activeId, next)) changed();
+  }
+
+  function typed(field: keyof Rect, event: Event): void {
+    const input = event.currentTarget as HTMLInputElement;
+    const value = Math.round(input.valueAsNumber);
+    if (!contentFrame || !Number.isFinite(value)) {
+      input.value = String(contentFrame?.[field] ?? "");
+      return;
+    }
+    const next: Rect = { ...contentFrame };
+    const ratio = contentFrame.width / contentFrame.height;
+    if (field === "width") {
+      next.width = Math.max(1, value);
+      if (keepRatio) next.height = Math.max(1, Math.round(next.width / ratio));
+    } else if (field === "height") {
+      next.height = Math.max(1, value);
+      if (keepRatio) next.width = Math.max(1, Math.round(next.height * ratio));
+    } else next[field] = value;
+    setPlace(next);
+    input.value = String(frameOf(doc!.active)?.[field] ?? "");
+  }
+
+  function originalSize(): void {
+    if (original) setPlace(original);
+  }
+
+  function fitLayer(): void {
+    if (contentFrame && areaBox) setPlace(fitRect(contentFrame, areaBox));
   }
 
   async function loadStarts(): Promise<void> {
@@ -667,7 +987,7 @@
   }
 
   async function decorate(): Promise<void> {
-    if (!sheet || !info || working) return;
+    if (!doc || !info || working || doc.drawing || placing) return;
     const parts = Object.entries(adding)
       .filter(([, on]) => on)
       .map(([name]) => name);
@@ -677,7 +997,10 @@
       const done = await app.call<string>("land_decorate", { image: urlOf(), seed: seed + ++decorations, parts, continent });
       if (!done) return;
       const kinds = await kindsOfUrl(done, info.palette);
-      if (!take(kinds)) app.toast("info", t("editor.nothing_added"), 4);
+      if (!doc) return;
+      const layer = doc.addDifference(t("editor.decorate"), kinds);
+      if (!layer) app.toast("info", t("editor.nothing_added"), 4);
+      else layered(layer);
     } finally {
       working = false;
     }
@@ -693,9 +1016,15 @@
     if (!info || working) return;
     working = true;
     try {
-      const got = await app.call<{ image: string; fit: string }>("land_import", { path, continent });
-      if (!got) return;
-      take(await kindsOfUrl(got.image, info.palette));
+      const got = await app.call<{ image: string; fit: string; rect: [number, number, number, number] }>("land_layer", { path, continent });
+      if (!got || !doc) return;
+      // The picture keeps its own size: its sea is nothing, and it lies where the generator would lay
+      // it on the sheet (stretched, or centred), to be moved and resized from there.
+      const read = await layerOfUrl(got.image, info.palette);
+      const [left, top, width, height] = got.rect;
+      const name = (path.split(/[\\/]/).pop() ?? "").replace(/\.[^.]*$/, "") || layerName(doc.layers.length + 1);
+      const layer = doc.addLayer(name, { pixels: clearSea(read.pixels), bw: read.width, bh: read.height, left, top, width, height });
+      if (!layered(layer)) return;
       if (got.fit === "stretched" || got.fit === "centered") app.toast("info", t(`editor.fit.${got.fit}`), 8);
     } finally {
       working = false;
@@ -729,7 +1058,7 @@
   }
 
   async function exportPicture(): Promise<void> {
-    if (!sheet || !info) return;
+    if (!doc || !info) return;
     const path = await saveFile(t("editor.export"), "new-world-land.png", [{ name: "PNG", extensions: ["png"] }]);
     if (!path) return;
     const message = await app.call<string>("save_png", { path, data: urlOf() });
@@ -737,7 +1066,7 @@
   }
 
   async function use(): Promise<void> {
-    if (!sheet || !info || !usable) return;
+    if (!doc || !info || !usable) return;
     working = true;
     try {
       if (await app.act("use_land_picture", { image: urlOf(), continent })) {
@@ -750,26 +1079,25 @@
   }
 
   function clearSheet(): void {
-    if (sheet?.clear()) {
-      paintAll();
-      changed();
-    }
+    if (doc && !doc.drawing && !placing && doc.clear(layerName(1))) changed();
   }
 
   function close(): void {
-    clearTimeout(draftTimer);
-    if (sheet && info && version > 0) {
-      try {
-        const image = urlOfKinds(sheet.kinds, sheet.width, sheet.height, info.palette);
-        localStorage.setItem(draftKey(), JSON.stringify({ width: sheet.width, height: sheet.height, image }));
-      } catch {
-        // A draft is a convenience.
-      }
-    }
+    keepDraft();
     app.editor = false;
   }
 
-  const cursor = $derived(spaceDown || tool === "pan" ? (pan ? "grabbing" : "grab") : tool === "fill" ? "cell" : "crosshair");
+  const cursor = $derived(
+    spaceDown || tool === "pan"
+      ? pan
+        ? "grabbing"
+        : "grab"
+      : tool === "move"
+        ? GRIP_CURSOR[placing?.grip ?? gripOver ?? "move"]
+        : tool === "fill"
+          ? "cell"
+          : "crosshair",
+  );
   const ring = $derived(tool === "brush" || tool === "eraser" || tool === "line" ? size : 0);
 </script>
 
@@ -891,16 +1219,98 @@
           <canvas class="layer back" bind:this={backCanvas}></canvas>
           <canvas class="layer" class:hidden={!showDrawing} bind:this={drawCanvas}></canvas>
           <canvas class="layer" bind:this={markCanvas}></canvas>
-          {#if hover && ring && !pan && !spaceDown}
+          {#if hover && ring && !pan && !spaceDown && tool !== "move"}
             <span class="ring" style:left={`${hover[0] - (ring - 1) / 2}px`} style:top={`${hover[1] - (ring - 1) / 2}px`} style:width={`${ring}px`} style:height={`${ring}px`}></span>
           {/if}
         </div>
+        {#if tool === "move" && frameBox}
+          <svg class="frame-box" aria-hidden="true">
+            <rect class="outline" x={frameBox.x} y={frameBox.y} width={frameBox.w} height={frameBox.h} />
+            {#each GRIPS as grip (grip)}
+              {@const spot = gripPoint(frameBox, grip)}
+              <rect class="grip-dot" x={spot[0] - 4} y={spot[1] - 4} width="8" height="8" />
+            {/each}
+          </svg>
+        {/if}
         {#if empty}
           <div class="hint" aria-hidden="true">{t("editor.hint")}</div>
         {/if}
       </div>
 
       <aside class="side scroll">
+        <section>
+          <div class="head">
+            <h3>{t("editor.layers")}</h3>
+            <div class="stack-tools">
+              <button class="btn icon small ghost" title={t("editor.layers.add")} aria-label={t("editor.layers.add")} onclick={addLayer}><Icon name="plus" /></button>
+              <button class="btn icon small ghost" title={t("editor.layers.duplicate")} aria-label={t("editor.layers.duplicate")} onclick={duplicateLayer}><Icon name="copy" /></button>
+              <button class="btn icon small ghost" disabled={activeRow < 0 || activeRow >= rows.length - 1} title={t("editor.layers.merge")} aria-label={t("editor.layers.merge")} onclick={mergeLayer}><Icon name="merge" /></button>
+              <button class="btn icon small ghost" disabled={activeRow <= 0} title={t("editor.layers.up")} aria-label={t("editor.layers.up")} onclick={() => raiseLayer(doc!.activeId, 1)}><Icon name="chevronUp" /></button>
+              <button class="btn icon small ghost" disabled={activeRow < 0 || activeRow >= rows.length - 1} title={t("editor.layers.down")} aria-label={t("editor.layers.down")} onclick={() => raiseLayer(doc!.activeId, -1)}><Icon name="chevronDown" /></button>
+              <button class="btn icon small ghost" title={t("editor.layers.delete")} aria-label={t("editor.layers.delete")} onclick={deleteLayer}><Icon name="trash" /></button>
+            </div>
+          </div>
+          <ul class="stack">
+            {#each rows as row (row.id)}
+              <li class="lrow" class:on={row.on} class:off={!row.visible} class:target={!!lifting && lifting.id !== row.id && lifting.over === doc!.indexOf(row.id)} data-layer={row.id}>
+                <button
+                  class="grip"
+                  title={t("editor.layers.drag")}
+                  aria-label={t("editor.layers.drag")}
+                  onpointerdown={(event) => lift(event, row.id)}
+                  onpointermove={carry}
+                  onpointerup={drop}
+                  onpointercancel={drop}
+                ><Icon name="grip" /></button>
+                <button class="eye" aria-pressed={row.visible} title={row.visible ? t("editor.layers.hide") : t("editor.layers.show")} aria-label={row.visible ? t("editor.layers.hide") : t("editor.layers.show")} onclick={() => showLayer(row.id)}>
+                  <Icon name={row.visible ? "eye" : "eyeOff"} />
+                </button>
+                <button class="pick" aria-pressed={row.on} title={t("editor.layers.rename")} onclick={() => pickLayer(row.id)} ondblclick={() => { pickLayer(row.id); renaming = row.id; }}>
+                  <LayerThumb layer={row.layer} stamp={row.stamp} sheetWidth={doc!.width} sheetHeight={doc!.height} />
+                  {#if renaming === row.id}
+                    <!-- svelte-ignore a11y_autofocus -->
+                    <input
+                      class="rename"
+                      value={row.name}
+                      maxlength="60"
+                      aria-label={t("editor.layers.rename")}
+                      use:focusSelect
+                      onclick={(event) => event.stopPropagation()}
+                      ondblclick={(event) => event.stopPropagation()}
+                      onblur={(event) => renamed(row.id, event.currentTarget.value)}
+                      onkeydown={(event) => {
+                        event.stopPropagation();
+                        if (event.key === "Enter") event.currentTarget.blur();
+                        else if (event.key === "Escape") renaming = null;
+                      }}
+                    />
+                  {:else}
+                    <span class="name">{row.name}</span>
+                  {/if}
+                </button>
+              </li>
+            {/each}
+          </ul>
+          <p class="faint note">{t("editor.layers.tip")}</p>
+        </section>
+
+        {#if contentFrame}
+          <section>
+            <div class="head"><h3>{t("editor.layers.place")}</h3></div>
+            <div class="place">
+              <label><span>{t("editor.layers.left")}</span><input type="number" class="num" value={contentFrame.left} onchange={(event) => typed("left", event)} /></label>
+              <label><span>{t("editor.layers.top")}</span><input type="number" class="num" value={contentFrame.top} onchange={(event) => typed("top", event)} /></label>
+              <label><span>{t("editor.layers.width")}</span><input type="number" class="num" min="1" value={contentFrame.width} onchange={(event) => typed("width", event)} /></label>
+              <label><span>{t("editor.layers.height")}</span><input type="number" class="num" min="1" value={contentFrame.height} onchange={(event) => typed("height", event)} /></label>
+            </div>
+            <Check checked={keepRatio} label={t("editor.layers.lock")} onchange={(value) => (keepRatio = value)} />
+            <div class="pair">
+              <button class="btn" disabled={!original || (contentFrame.width === original.width && contentFrame.height === original.height)} onclick={originalSize}>{t("editor.layers.original")}</button>
+              <button class="btn" onclick={fitLayer}>{t("editor.layers.fit")}</button>
+            </div>
+          </section>
+        {/if}
+
         {#if info?.world}
           <section>
             <div class="head"><h3>{t("editor.world")}</h3></div>
@@ -920,7 +1330,7 @@
             <button class="btn small" title={t("editor.reroll_tip")} onclick={again}><Icon name="dice" />{t("editor.reroll")}</button>
           </div>
           {#snippet tile(item: Start)}
-            <button class="start" disabled={!item.kinds} title={item.label} onclick={() => item.kinds && take(item.kinds)}>
+            <button class="start" disabled={!item.kinds} title={item.label} onclick={() => item.kinds && addKinds(item.label, item.kinds)}>
               <span class="picture">{#if item.thumb}<img src={item.thumb} alt="" />{:else}<span class="spinner"></span>{/if}</span>
               <span class="name">{item.label}</span>
             </button>
@@ -1168,6 +1578,25 @@
     border: calc(1.5px / var(--scale)) solid rgba(255, 255, 255, 0.9);
     box-shadow: 0 0 0 calc(1px / var(--scale)) rgba(0, 0, 0, 0.6);
   }
+  .frame-box {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+  .frame-box .outline {
+    fill: none;
+    stroke: var(--accent);
+    stroke-width: 1.5;
+    stroke-dasharray: 6 3;
+  }
+  .frame-box .grip-dot {
+    fill: var(--bg);
+    stroke: var(--accent);
+    stroke-width: 1.5;
+  }
   .hint {
     position: absolute;
     left: 50%;
@@ -1237,6 +1666,119 @@
     background: color-mix(in srgb, var(--map-accent, #ffd54a) 14%, transparent);
     box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.45);
     pointer-events: none;
+  }
+  .stack-tools {
+    display: inline-flex;
+    gap: 1px;
+  }
+  .stack {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: 2px;
+    max-height: 232px;
+    overflow-y: auto;
+  }
+  .lrow {
+    display: flex;
+    align-items: center;
+    gap: 2px;
+    border: 1px solid transparent;
+    border-radius: var(--radius);
+    background: var(--raised);
+  }
+  .lrow.on {
+    border-color: var(--accent);
+    background: var(--accent-soft);
+  }
+  .lrow.target {
+    box-shadow: 0 -2px 0 var(--accent);
+  }
+  .lrow.off .name {
+    color: var(--text-3);
+    font-style: italic;
+  }
+  .lrow button {
+    border: 0;
+    background: transparent;
+    color: var(--text-2);
+    cursor: default;
+  }
+  .lrow .grip,
+  .lrow .eye {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 22px;
+    height: 34px;
+    padding: 0;
+  }
+  .lrow .grip {
+    cursor: grab;
+    touch-action: none;
+    color: var(--text-3);
+  }
+  .lrow .eye:hover,
+  .lrow .grip:hover {
+    color: var(--text);
+  }
+  .lrow .pick {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 6px 3px 2px;
+    text-align: left;
+    color: var(--text);
+    font: 400 12.5px/1.2 var(--font);
+  }
+  .lrow .name {
+    flex: 1;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .lrow .rename {
+    flex: 1;
+    min-width: 0;
+    height: 24px;
+    padding: 0 6px;
+    border: 1px solid var(--accent);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font: inherit;
+  }
+  .place {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px 10px;
+  }
+  .place label {
+    display: grid;
+    gap: 2px;
+    font-size: 11.5px;
+    color: var(--text-2);
+  }
+  .place input {
+    width: 100%;
+    min-width: 0;
+    height: 26px;
+    padding: 0 6px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: var(--bg);
+    color: var(--text);
+    font: 400 12.5px/1 var(--mono);
+  }
+  .pair {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 6px;
   }
   .gallery {
     display: grid;

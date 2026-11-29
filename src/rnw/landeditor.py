@@ -525,31 +525,42 @@ def _islands_touched(islands: Mask, land: Mask) -> int:
     return int(np.unique(parts[islands & land]).size)
 
 
-def to_editor(mask: LandMask, shape: tuple[int, int]) -> tuple[Kinds, str]:
-    """A picture on the editor's sheet of ``shape``, and how it was laid on it: ``exact`` when it
-    is the sheet's size, ``stretched`` when its proportions are the sheet's within the tolerance
-    the generator allows, else ``centered`` at its own proportions with sea round it.
+def placement(
+    source: tuple[int, int], shape: tuple[int, int]
+) -> tuple[str, tuple[int, int, int, int]]:
+    """How a picture of ``source`` (rows, columns) lies on the editor's sheet of ``shape``, and the
+    rectangle (left, top, width, height) of the sheet it takes: ``exact`` when it is the sheet's
+    size, ``stretched`` when its proportions are the sheet's within the tolerance the generator
+    allows (it takes the whole sheet), else ``centered`` at its own proportions with sea round it.
     """
     height, width = shape
+    rows, columns = source
+    if (rows, columns) == (height, width):
+        return "exact", (0, 0, width, height)
+    wanted, given = width * PERMILLE // height, columns * PERMILLE // rows
+    if abs(given - wanted) * PERMILLE <= ASPECT_PERMILLE * wanted:
+        return "stretched", (0, 0, width, height)
+    scale = min(height / rows, width / columns)
+    new_rows, new_columns = max(1, round(rows * scale)), max(1, round(columns * scale))
+    return "centered", ((width - new_columns) // 2, (height - new_rows) // 2, new_columns, new_rows)
+
+
+def to_editor(mask: LandMask, shape: tuple[int, int]) -> tuple[Kinds, str]:
+    """A picture on the editor's sheet of ``shape``, and how it was laid on it (``placement``)."""
     source = (
         mask.kinds if mask.kinds is not None else np.where(mask.land, LAND, SEA).astype(np.uint8)
     )
     rows, columns = source.shape
-    if (rows, columns) == (height, width):
-        return source.copy(), "exact"
-    wanted, given = width * PERMILLE // height, columns * PERMILLE // rows
-    if abs(given - wanted) * PERMILLE <= ASPECT_PERMILLE * wanted:
-        take_rows = np.arange(height, dtype=np.int64) * rows // height
-        take_columns = np.arange(width, dtype=np.int64) * columns // width
-        return source[np.ix_(take_rows, take_columns)], "stretched"
-    scale = min(height / rows, width / columns)
-    new_rows, new_columns = max(1, round(rows * scale)), max(1, round(columns * scale))
+    how, (left, top, new_columns, new_rows) = placement((rows, columns), shape)
+    if how == "exact":
+        return source.copy(), how
     take_rows = np.arange(new_rows, dtype=np.int64) * rows // new_rows
     take_columns = np.arange(new_columns, dtype=np.int64) * columns // new_columns
+    if how == "stretched":
+        return source[np.ix_(take_rows, take_columns)], how
     out = np.zeros(shape, dtype=np.uint8)
-    top, left = (height - new_rows) // 2, (width - new_columns) // 2
     out[top : top + new_rows, left : left + new_columns] = source[np.ix_(take_rows, take_columns)]
-    return out, "centered"
+    return out, how
 
 
 def from_sketch(

@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''Pinceau'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''Gomme (peint la mer)'''
+source = "a2d596894428c75f"
+text = '''Gomme (efface le calque)'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''Lac'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''Eau libre ; la gomme la peint aussi'''
+source = "a86d66f0f24d1603"
+text = '''Eau libre : elle recouvre la terre des calques du dessous, et creuse donc des baies et des détroits'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''Peignez la terre au pinceau ou partez d'une terre prête, à droite.'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''Partir de'''
+source = "8d974ef2c7a013ca"
+text = '''Ajouter une terre en calque'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''Ajouter du relief'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''Ajoute des chaînes de montagnes, des hauts plateaux, des basses terres et des lacs aux terres simples. Ce que vous avez peint reste.'''
+source = "96e03749b78383aa"
+text = '''Ajoute des chaînes de montagnes, des hauts plateaux, des basses terres et des lacs aux terres simples, sur un calque à part. Ce que vous avez peint reste.'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''Image'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''Importer une image…'''
+source = "fefcb13660ca5f68"
+text = '''Importer une image en calque…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''L'image n'a pas les proportions de la feuille ; elle a été centrée dessus.'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B pinceau · E gomme · G remplissage · 1–6 types · [ ] taille · clic droit prend un type · Espace déplace'''
+source = "5ece55b81185ae7e"
+text = '''B pinceau · E gomme · G remplissage · V déplacer les calques · 1–6 types · [ ] taille · clic droit prend un type · Espace déplace la vue'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''Construit le monde sur une image à sa taille d'origine, sans la modifier ici : ses côtes peuvent être plus fines que la feuille de l'éditeur.'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''Déposez une image pour l'importer'''
+source = "10a2c101f3b652c8"
+text = '''Déposez une image pour l'ajouter en calque'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''Le cadre est la feuille sur laquelle vous dessinez ce continent ({cont
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''Le cadre est la feuille sur laquelle vous dessinez ce continent ({continent}), montrée sur l'esquisse choisie : les autres continents sont tels qu'elle les a dessinés, et ce que vous dessinez ici remplace les terres que l'esquisse donnait à ce continent.'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''Déplacer et redimensionner les calques : faites glisser un calque ou ses poignées (Maj libère les proportions)'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Calques'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Calque {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Nouveau calque (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Dupliquer le calque (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''Fusionner avec le calque du dessous (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''Monter le calque'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''Descendre le calque'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Supprimer le calque'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''Faites glisser pour changer l'ordre'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Masquer le calque'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Afficher le calque'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Double-clic pour renommer'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''Dessinez chaque terre, chaîne ou lac sur un calque à part, puis déplacez et redimensionnez les calques avec l'outil de déplacement. Le générateur reçoit les calques visibles ensemble.'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''Le calque sur lequel vous dessinez est masqué : affichez-le d'abord.'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''Un dessin contient {count} calques au plus.'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''Un calque ne peut être fusionné qu'avec le calque du dessous, et seulement si les deux sont visibles.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} (copie)'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Position et taille'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Gauche'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Haut'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Largeur'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Hauteur'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''Conserver les proportions'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Taille d'origine'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''Ajuster à la zone'''

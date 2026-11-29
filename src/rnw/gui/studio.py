@@ -11,6 +11,7 @@ from __future__ import annotations
 
 import base64
 import binascii
+import math
 from typing import TYPE_CHECKING, Final, cast
 
 import numpy as np
@@ -43,6 +44,9 @@ if TYPE_CHECKING:
 PNG_URL: Final[str] = "data:image/png;base64,"
 PNG_SIGNATURE: Final[bytes] = b"\x89PNG\r\n\x1a\n"
 PALETTE: Final[NDArray[np.uint8]] = np.array(KIND_COLORS, dtype=np.uint8)
+# The most pixels a picture brought to the editor keeps (a larger one is read at every other
+# pixel, or every third, until it fits): the editor holds it in memory as a layer.
+LAYER_PIXELS: Final[int] = 8_000_000
 UNPREPARED: Final[str] = "The area is not ready"
 WRONG_SHEET: Final[str] = "The picture is not the editor's sheet"
 NOT_PNG: Final[str] = "The picture is not a PNG data URL"
@@ -301,6 +305,35 @@ def imported(area: LandArea, path: Path) -> dict[str, str]:
         raise StudioError(explain(error)) from error
     image, fit = _lay(mask, area)
     return {"image": image, "fit": fit}
+
+
+def imported_layer(area: LandArea, path: Path) -> dict[str, object]:
+    """A picture from a file as a layer of its own: ``{"image", "fit", "rect", "width", "height"}``.
+    The picture keeps its own size (``width`` by ``height``; the window draws it at ``rect``, where
+    ``rnw.landeditor.placement`` lays it on the sheet), so nothing of it is cut or lost."""
+    try:
+        data = path.read_bytes()
+    except OSError as error:
+        raise StudioError(explain(error)) from error
+    try:
+        kinds = landmask.decode_kinds(data)
+    except LandMaskError as error:
+        raise StudioError(explain(error)) from error
+    rows, columns = cast("tuple[int, int]", kinds.shape)
+    step = 1
+    while math.ceil(rows / step) * math.ceil(columns / step) > LAYER_PIXELS:
+        step += 1
+    if step > 1:
+        kinds = np.ascontiguousarray(kinds[::step, ::step])
+        rows, columns = cast("tuple[int, int]", kinds.shape)
+    how, rect = landeditor.placement((rows, columns), area.picture_shape)
+    return {
+        "image": kinds_url(kinds),
+        "fit": how,
+        "rect": list(rect),
+        "width": columns,
+        "height": rows,
+    }
 
 
 def report(area: LandArea, url: str, settings: NewWorldSettings) -> dict[str, object]:

@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''ブラシ'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''消しゴム（海を塗る）'''
+source = "a2d596894428c75f"
+text = '''消しゴム（レイヤーを消去）'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''湖'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''開けた水域。消しゴムでも塗れます'''
+source = "a86d66f0f24d1603"
+text = '''開けた水域。下のレイヤーの陸地を覆うので、湾や海峡を切り開けます'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''ブラシで陸地を塗るか、右側の用意された陸地から始めてください。'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''開始点'''
+source = "8d974ef2c7a013ca"
+text = '''陸地をレイヤーとして追加'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''地形を追加'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''ふつうの陸地に山脈・高地・低地・湖を追加します。自分で塗った部分はそのまま残ります。'''
+source = "96e03749b78383aa"
+text = '''ふつうの陸地に山脈・高地・低地・湖を、専用のレイヤーとして追加します。自分で塗った部分はそのまま残ります。'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''画像'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''画像を読み込む…'''
+source = "fefcb13660ca5f68"
+text = '''画像をレイヤーとして読み込む…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''画像の縦横比がシートと異なるため、中央に配置しました。'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B ブラシ · E 消しゴム · G 塗りつぶし · 1–6 種類 · [ ] サイズ · 右ボタンで種類を取得 · スペースで移動'''
+source = "5ece55b81185ae7e"
+text = '''B ブラシ · E 消しゴム · G 塗りつぶし · V レイヤー移動 · 1–6 種類 · [ ] サイズ · 右ボタンで種類を取得 · スペースで表示を移動'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''画像を元のサイズのまま使って世界を作ります。ここでは編集しません。エディターのシートより細かい海岸線を保てます。'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''画像をドロップして読み込む'''
+source = "10a2c101f3b652c8"
+text = '''画像をドロップしてレイヤーとして追加'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''枠は、ゲームの地図上で{continent}を描くシートです�
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''枠は{continent}を描くシートで、選んだスケッチの上に表示しています。ほかの大陸はスケッチのとおりで、ここで描いたものが、スケッチがこの大陸に与えた陸地に置き換わります。'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''レイヤーの移動とサイズ変更：レイヤーまたはそのハンドルをドラッグ（Shiftで縦横比の固定を解除）'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''レイヤー'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''レイヤー {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''新規レイヤー（Ctrl+Shift+N）'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''レイヤーを複製（Ctrl+J）'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''下のレイヤーと結合（Ctrl+E）'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''レイヤーを上へ'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''レイヤーを下へ'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''レイヤーを削除'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''ドラッグして順番を変更'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''レイヤーを隠す'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''レイヤーを表示'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''ダブルクリックで名前を変更'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''陸地・山脈・湖をそれぞれ別のレイヤーに描き、移動ツールでレイヤーを動かしたりサイズを変えたりできます。ジェネレーターには表示中のレイヤーがまとめて渡されます。'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''描画先のレイヤーが非表示です。先に表示してください。'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''1つの絵に含められるレイヤーは最大{count}枚です。'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''レイヤーは、すぐ下のレイヤーとだけ、しかも両方が表示中のときだけ結合できます。'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} のコピー'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''位置とサイズ'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''左'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''上'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''幅'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''高さ'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''縦横比を保つ'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''元のサイズ'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''エリアに合わせる'''

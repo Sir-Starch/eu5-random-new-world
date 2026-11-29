@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''画笔'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''橡皮（涂成海洋）'''
+source = "a2d596894428c75f"
+text = '''橡皮（清除图层内容）'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''湖泊'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''开阔水域；橡皮也会涂成海洋'''
+source = "a86d66f0f24d1603"
+text = '''开阔水域；它会盖住下方图层的陆地，因此能开出海湾和海峡'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''用画笔涂画陆地，或从右侧的现成陆地开始。'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''起点'''
+source = "8d974ef2c7a013ca"
+text = '''将陆地添加为图层'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''添加地形'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''为普通陆地添加山脉、高地、低地和湖泊。您已绘制的部分保持不变。'''
+source = "96e03749b78383aa"
+text = '''为普通陆地添加山脉、高地、低地和湖泊，放在单独的图层上。您已绘制的部分保持不变。'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''图片'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''导入图片…'''
+source = "fefcb13660ca5f68"
+text = '''将图片导入为图层…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''图片比例与画布不同，已居中放置。'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B 画笔 · E 橡皮 · G 填充 · 1–6 类型 · [ ] 大小 · 右键取色 · 空格移动'''
+source = "5ece55b81185ae7e"
+text = '''B 画笔 · E 橡皮 · G 填充 · V 移动图层 · 1–6 类型 · [ ] 大小 · 右键取色 · 空格移动视图'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''按图片原始大小生成世界，不在此处编辑：海岸线可以比编辑器画布更精细。'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''拖放图片以导入'''
+source = "10a2c101f3b652c8"
+text = '''拖放图片以添加为图层'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''边框是您在游戏地图上绘制{continent}的画布：框内较�
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''边框是您绘制{continent}的画布，显示在您选择的草图上：其他大陆保持草图中的样子，您在这里绘制的陆地将取代草图给这块大陆的陆地。'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''移动并缩放图层：拖动图层或其控制点（按住 Shift 可不保持比例）'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''图层'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''图层 {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''新建图层（Ctrl+Shift+N）'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''复制图层（Ctrl+J）'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''向下合并（Ctrl+E）'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''上移图层'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''下移图层'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''删除图层'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''拖动以调整顺序'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''隐藏图层'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''显示图层'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''双击重命名'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''把每块陆地、山脉或湖泊画在各自的图层上，再用移动工具移动图层并调整大小。生成器会一并接收所有可见图层。'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''您正在绘制的图层已隐藏，请先显示它。'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''一幅绘图最多包含 {count} 个图层。'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''图层只能合并到它下面的图层，并且两者都必须可见。'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} 副本'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''位置和大小'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''左'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''上'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''宽度'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''高度'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''保持比例'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''原始大小'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''适应区域'''

@@ -194,6 +194,26 @@ def test_a_picture_is_laid_on_the_sheet_by_its_proportions() -> None:
     assert plain.max() == LAND
 
 
+def test_a_picture_has_a_rectangle_on_the_sheet() -> None:
+    sheet = (240, 300)
+    assert landeditor.placement(sheet, sheet) == ("exact", (0, 0, 300, 240))
+    assert landeditor.placement((480, 600), sheet) == ("stretched", (0, 0, 300, 240))
+    assert landeditor.placement((300, 300), sheet) == ("centered", (30, 0, 240, 240))
+    # The layer the window makes of a picture reads it as ``to_editor`` lays it on the sheet.
+    for shape in ((240, 300), (480, 600), (300, 300), (90, 400)):
+        mask = _mask(shape)
+        laid, how = landeditor.to_editor(mask, sheet)
+        assert how == landeditor.placement(shape, sheet)[0]
+        _, (left, top, width, height) = landeditor.placement(shape, sheet)
+        source = mask.kinds
+        assert source is not None
+        rows = np.arange(height) * shape[0] // height
+        columns = np.arange(width) * shape[1] // width
+        flat = np.zeros(sheet, dtype=np.uint8)
+        flat[top : top + height, left : left + width] = source[np.ix_(rows, columns)]
+        assert np.array_equal(flat, laid)
+
+
 def test_a_sketch_becomes_kinds() -> None:
     picture = np.zeros((4, 5, 3), dtype=np.uint8)
     picture[:] = (30, 58, 110)

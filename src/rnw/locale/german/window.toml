@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''Pinsel'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''Radierer (malt Meer)'''
+source = "a2d596894428c75f"
+text = '''Radierer (leert die Ebene)'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''See'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''Offenes Wasser; der Radierer malt es auch'''
+source = "a86d66f0f24d1603"
+text = '''Offenes Wasser: Es überdeckt das Land der Ebenen darunter und schneidet so Buchten und Meerengen'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''Male Land mit dem Pinsel oder beginne rechts mit einem fertigen Land.'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''Beginnen mit'''
+source = "8d974ef2c7a013ca"
+text = '''Land als Ebene hinzufügen'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''Gelände hinzufügen'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''Fügt einfachem Land Gebirgsketten, Hochland, Tiefland und Seen hinzu. Was du gemalt hast, bleibt.'''
+source = "96e03749b78383aa"
+text = '''Fügt einfachem Land Gebirgsketten, Hochland, Tiefland und Seen auf einer eigenen Ebene hinzu. Was du gemalt hast, bleibt.'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''Bild'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''Bild importieren …'''
+source = "fefcb13660ca5f68"
+text = '''Bild als Ebene importieren …'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''Das Bild hat andere Proportionen als das Blatt; es wurde darauf zentriert.'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B Pinsel · E Radierer · G Füllen · 1–6 Arten · [ ] Größe · rechte Taste wählt eine Art · Leertaste verschiebt'''
+source = "5ece55b81185ae7e"
+text = '''B Pinsel · E Radierer · G Füllen · V Ebenen verschieben · 1–6 Arten · [ ] Größe · rechte Taste wählt eine Art · Leertaste verschiebt die Ansicht'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''Baut die Welt auf einem Bild in seiner eigenen Größe auf, ohne es hier zu bearbeiten: Seine Küsten können feiner sein, als das Blatt des Editors hergibt.'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''Bild ablegen, um es zu importieren'''
+source = "10a2c101f3b652c8"
+text = '''Bild ablegen, um es als Ebene hinzuzufügen'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''Der Rahmen ist das Blatt, auf dem Sie {continent} zeichnen, auf der Ka
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''Der Rahmen ist das Blatt, auf dem Sie {continent} zeichnen, gezeigt auf der gewählten Skizze: Die anderen Kontinente sind so, wie sie sie gezeichnet hat, und was Sie hier zeichnen, ersetzt das Land, das die Skizze diesem Kontinent gab.'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''Ebenen verschieben und skalieren: Ebene oder Griffe ziehen (Umschalt gibt die Proportionen frei)'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Ebenen'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Ebene {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Neue Ebene (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Ebene duplizieren (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''Mit der Ebene darunter vereinen (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''Ebene nach oben'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''Ebene nach unten'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Ebene löschen'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''Ziehen, um die Reihenfolge zu ändern'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Ebene ausblenden'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Ebene einblenden'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Doppelklick zum Umbenennen'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''Male jedes Land, Gebirge oder jeden See auf einer eigenen Ebene und verschiebe und skaliere die Ebenen dann mit dem Verschieben-Werkzeug. Der Generator erhält die sichtbaren Ebenen zusammen.'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''Die Ebene, auf der du malst, ist ausgeblendet: Blende sie zuerst ein.'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''Eine Zeichnung enthält höchstens {count} Ebenen.'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''Eine Ebene lässt sich nur mit der Ebene darunter vereinen, und nur wenn beide sichtbar sind.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} Kopie'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Position und Größe'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Links'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Oben'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Breite'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Höhe'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''Proportionen beibehalten'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Originalgröße'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''In das Gebiet einpassen'''

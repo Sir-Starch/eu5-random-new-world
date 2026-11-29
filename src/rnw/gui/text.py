@@ -458,11 +458,14 @@ STRINGS: Final[dict[str, str]] = {
     "editor.layer.margin": "Show the coast margin: land drawn in the hatched band is dropped",
     "editor.tools": "Tools",
     "editor.tool.brush": "Brush",
-    "editor.tool.eraser": "Eraser (paints sea)",
+    "editor.tool.eraser": "Eraser (clears the layer)",
     "editor.tool.fill": "Fill",
     "editor.tool.line": "Line",
     "editor.tool.rectangle": "Rectangle",
     "editor.tool.ellipse": "Ellipse",
+    "editor.tool.move": (
+        "Move and resize layers: drag a layer or its handles (Shift frees the proportions)"
+    ),
     "editor.tool.pan": "Move the view (or hold Space)",
     "editor.kinds": "What to paint",
     "editor.kind.sea": "Sea",
@@ -471,12 +474,44 @@ STRINGS: Final[dict[str, str]] = {
     "editor.kind.highlands": "Highlands",
     "editor.kind.lowlands": "Lowlands",
     "editor.kind.lake": "Lake",
-    "editor.kind.sea.tip": "Open water; the eraser paints it too",
+    "editor.kind.sea.tip": (
+        "Open water: it covers the land of the layers below, so it cuts bays and straits"
+    ),
     "editor.kind.land.tip": "Plain land: the generator chooses its relief",
     "editor.kind.mountains.tip": "Mountains: a range or high peaks rise here",
     "editor.kind.highlands.tip": "Highlands: hills and plateaus",
     "editor.kind.lowlands.tip": "Lowlands: flat plains and valleys",
     "editor.kind.lake.tip": "A lake: water that land encloses",
+    "editor.layers": "Layers",
+    "editor.layers.name": "Layer {number}",
+    "editor.layers.add": "New layer (Ctrl+Shift+N)",
+    "editor.layers.duplicate": "Duplicate layer (Ctrl+J)",
+    "editor.layers.merge": "Merge into the layer below (Ctrl+E)",
+    "editor.layers.up": "Raise layer",
+    "editor.layers.down": "Lower layer",
+    "editor.layers.delete": "Delete layer",
+    "editor.layers.drag": "Drag to change the order",
+    "editor.layers.hide": "Hide layer",
+    "editor.layers.show": "Show layer",
+    "editor.layers.rename": "Double-click to rename",
+    "editor.layers.tip": (
+        "Draw each land, range or lake on a layer of its own, then move and resize layers with "
+        "the Move tool. The generator gets the visible layers together."
+    ),
+    "editor.layers.hidden": "The layer you draw on is hidden: show it first.",
+    "editor.layers.full": "A drawing holds {count} layers at most.",
+    "editor.layers.cannot_merge": (
+        "A layer can be merged only into the layer below it, and only when both are visible."
+    ),
+    "editor.layers.copy": "{name} copy",
+    "editor.layers.place": "Position and size",
+    "editor.layers.left": "Left",
+    "editor.layers.top": "Top",
+    "editor.layers.width": "Width",
+    "editor.layers.height": "Height",
+    "editor.layers.lock": "Keep proportions",
+    "editor.layers.original": "Original size",
+    "editor.layers.fit": "Fit to the area",
     "editor.size": "Size",
     "editor.on_ground": "Terrain on land only",
     "editor.on_ground_tip": (
@@ -484,7 +519,7 @@ STRINGS: Final[dict[str, str]] = {
     ),
     "editor.filled": "Filled shapes",
     "editor.hint": "Paint land with the brush, or start from a ready land on the right.",
-    "editor.start": "Start from",
+    "editor.start": "Add a land as a layer",
     "editor.sketch_run": "Sketch continents",
     "editor.sketch_tip": (
         "Sketch six continents with this world's settings; they join the ready lands above."
@@ -494,7 +529,7 @@ STRINGS: Final[dict[str, str]] = {
         "Build the world on a picture at its own size, without editing it here: its coastlines "
         "can be finer than the editor's sheet holds."
     ),
-    "editor.drop": "Drop a picture to import it",
+    "editor.drop": "Drop a picture to add it as a layer",
     "editor.reroll": "Roll again",
     "editor.reroll_tip": "Another shape for each ready land",
     "editor.preset.supercontinent": "Supercontinent",
@@ -518,7 +553,8 @@ STRINGS: Final[dict[str, str]] = {
     "editor.sketch": "Sketch {number}",
     "editor.decorate": "Add terrain",
     "editor.decorate_tip": (
-        "Adds mountain chains, highlands, lowlands and lakes to plain land. What you painted stays."
+        "Adds mountain chains, highlands, lowlands and lakes to plain land, on a layer of "
+        "their own. What you painted stays."
     ),
     "editor.add.mountains": "Mountain chains",
     "editor.add.highlands": "Highlands",
@@ -551,7 +587,7 @@ STRINGS: Final[dict[str, str]] = {
         "piece, to the nearest open sea."
     ),
     "editor.picture": "Picture",
-    "editor.import": "Import a picture…",
+    "editor.import": "Import a picture as a layer…",
     "editor.export": "Save the drawing…",
     "editor.clear": "Clear the sheet",
     "editor.fit.stretched": "The picture was stretched to the sheet.",
@@ -559,8 +595,8 @@ STRINGS: Final[dict[str, str]] = {
         "The picture has other proportions than the sheet; it was centered on it."
     ),
     "editor.keys": (
-        "B brush · E eraser · G fill · 1–6 kinds · [ ] size · right button takes a kind · "
-        "Space moves"
+        "B brush · E eraser · G fill · V move layers · 1–6 kinds · [ ] size · "
+        "right button takes a kind · Space moves the view"
     ),
     "rolled_code": "This is a version of its continent: {parts} made again.",
     "bad_seed": "A seed is a whole number from 0 to 18446744073709551615.",

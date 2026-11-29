@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''Pincel'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''Goma (pinta mar)'''
+source = "a2d596894428c75f"
+text = '''Goma (borra la capa)'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''Lago'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''Agua abierta; la goma también la pinta'''
+source = "a86d66f0f24d1603"
+text = '''Agua abierta: cubre la tierra de las capas inferiores, así que abre bahías y estrechos'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''Pinta la tierra con el pincel o parte de una tierra lista a la derecha.'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''Empezar desde'''
+source = "8d974ef2c7a013ca"
+text = '''Añadir una tierra como capa'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''Añadir terreno'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''Añade cordilleras, tierras altas, tierras bajas y lagos a la tierra simple. Lo que pintaste se queda.'''
+source = "96e03749b78383aa"
+text = '''Añade cordilleras, tierras altas, tierras bajas y lagos a la tierra simple, en una capa propia. Lo que pintaste se queda.'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''Imagen'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''Importar una imagen…'''
+source = "fefcb13660ca5f68"
+text = '''Importar una imagen como capa…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''La imagen tiene otras proporciones que el lienzo; se centró en él.'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B pincel · E goma · G relleno · 1–6 tipos · [ ] tamaño · el botón derecho toma un tipo · Espacio mueve'''
+source = "5ece55b81185ae7e"
+text = '''B pincel · E goma · G relleno · V mover capas · 1–6 tipos · [ ] tamaño · el botón derecho toma un tipo · Espacio mueve la vista'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''Construye el mundo sobre una imagen a su tamaño original, sin editarla aquí: sus costas pueden ser más finas de lo que admite el lienzo del editor.'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''Suelta una imagen para importarla'''
+source = "10a2c101f3b652c8"
+text = '''Suelta una imagen para añadirla como capa'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''El marco es la hoja en la que dibujas {continent}, sobre el mapa del j
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''El marco es la hoja en la que dibujas {continent}, mostrada sobre el esbozo elegido: los demás continentes están como los dibujó, y lo que dibujes aquí sustituye la tierra que el esbozo dio a este continente.'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''Mover y redimensionar capas: arrastra una capa o sus tiradores (Mayús libera las proporciones)'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Capas'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Capa {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Nueva capa (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Duplicar capa (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''Combinar con la capa inferior (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''Subir capa'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''Bajar capa'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Eliminar capa'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''Arrastra para cambiar el orden'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Ocultar capa'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Mostrar capa'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Doble clic para renombrar'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''Dibuja cada tierra, cordillera o lago en una capa propia y luego mueve y redimensiona las capas con la herramienta de mover. El generador recibe las capas visibles juntas.'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''La capa en la que dibujas está oculta: muéstrala primero.'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''Un dibujo admite {count} capas como máximo.'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''Una capa solo se puede combinar con la capa inferior, y solo si ambas están visibles.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} copia'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Posición y tamaño'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Izquierda'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Arriba'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Ancho'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Alto'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''Mantener proporciones'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Tamaño original'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''Ajustar al área'''

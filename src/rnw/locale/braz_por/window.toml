@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''Pincel'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''Borracha (pinta mar)'''
+source = "a2d596894428c75f"
+text = '''Borracha (limpa a camada)'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''Lago'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''Água aberta; a borracha também a pinta'''
+source = "a86d66f0f24d1603"
+text = '''Água aberta: cobre a terra das camadas abaixo, então abre baías e estreitos'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''Pinte a terra com o pincel ou parta de uma terra pronta à direita.'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''Começar de'''
+source = "8d974ef2c7a013ca"
+text = '''Adicionar uma terra como camada'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''Adicionar terreno'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''Adiciona cadeias de montanhas, planaltos, planícies e lagos à terra simples. O que você pintou permanece.'''
+source = "96e03749b78383aa"
+text = '''Adiciona cadeias de montanhas, planaltos, planícies e lagos à terra simples, em uma camada própria. O que você pintou permanece.'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''Imagem'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''Importar uma imagem…'''
+source = "fefcb13660ca5f68"
+text = '''Importar uma imagem como camada…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''A imagem tem proporções diferentes das da folha; foi centralizada nela.'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B pincel · E borracha · G preencher · 1–6 tipos · [ ] tamanho · botão direito pega um tipo · Espaço move'''
+source = "5ece55b81185ae7e"
+text = '''B pincel · E borracha · G preencher · V mover camadas · 1–6 tipos · [ ] tamanho · botão direito pega um tipo · Espaço move a vista'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''Constrói o mundo sobre uma imagem no tamanho original, sem editá-la aqui: suas costas podem ser mais finas do que a folha do editor comporta.'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''Solte uma imagem para importá-la'''
+source = "10a2c101f3b652c8"
+text = '''Solte uma imagem para adicioná-la como camada'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''A moldura é a folha em que você desenha {continent}, no mapa do jogo
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''A moldura é a folha em que você desenha {continent}, mostrada no esboço escolhido: os outros continentes estão como ele os desenhou, e o que você desenhar aqui substitui a terra que o esboço deu a este continente.'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''Mover e redimensionar camadas: arraste uma camada ou suas alças (Shift libera as proporções)'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Camadas'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Camada {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Nova camada (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Duplicar camada (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''Mesclar com a camada abaixo (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''Subir camada'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''Descer camada'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Excluir camada'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''Arraste para mudar a ordem'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Ocultar camada'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Mostrar camada'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Clique duas vezes para renomear'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''Desenhe cada terra, cadeia de montanhas ou lago em uma camada própria e depois mova e redimensione as camadas com a ferramenta de mover. O gerador recebe as camadas visíveis juntas.'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''A camada em que você desenha está oculta: mostre-a primeiro.'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''Um desenho comporta no máximo {count} camadas.'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''Uma camada só pode ser mesclada com a camada abaixo dela, e só quando as duas estão visíveis.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} (cópia)'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Posição e tamanho'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Esquerda'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Topo'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Largura'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Altura'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''Manter proporções'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Tamanho original'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''Ajustar à área'''

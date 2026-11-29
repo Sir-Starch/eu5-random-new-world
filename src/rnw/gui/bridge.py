@@ -182,7 +182,7 @@ class Bridge:
             "land_sketch": lambda p: self._studio(self.land_sketch, p),
             "land_composed": lambda p: self._studio(self.land_composed, p),
             "land_decorate": lambda p: self._studio(self.land_decorate, p),
-            "land_import": lambda p: self._studio(self.land_import, p),
+            "land_layer": lambda p: self._studio(self.land_layer, p),
             "land_check": lambda p: self._studio(self.land_check, p),
             "use_land_picture": self.use_land_picture,
             "sketch_candidates": lambda _p: c.sketch_candidates(),
@@ -385,8 +385,8 @@ class Bridge:
             self._sheet(params), _str(params, "image"), _int(params, "seed"), _ids(params, "parts")
         )
 
-    def land_import(self, params: Params) -> dict[str, str]:
-        return studio.imported(self._sheet(params), Path(_str(params, "path")))
+    def land_layer(self, params: Params) -> dict[str, object]:
+        return studio.imported_layer(self._sheet(params), Path(_str(params, "path")))
 
     def land_check(self, params: Params) -> dict[str, object]:
         return studio.report(self._sheet(params), _str(params, "image"), self._new_world(params))

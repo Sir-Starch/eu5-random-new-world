@@ -14,7 +14,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from rnw import landeditor
+from rnw import landeditor, landmask
 from rnw.app import candidates, service
 from rnw.app.discovery import Environment, GameInstall, Profile
 from rnw.app.worldcode import decode
@@ -53,6 +53,11 @@ def _sheet() -> LandArea:
 
 def _decoded(url: str) -> NDArray[np.uint8]:
     return studio.kinds_of(url, _sheet())
+
+
+def _decoded_picture(url: str) -> NDArray[np.uint8]:
+    """The kinds of a picture of any size."""
+    return landmask.decode_kinds(studio.png_of(url))
 
 
 def _grey(path: Path, shape: tuple[int, int]) -> Path:
@@ -199,6 +204,35 @@ def test_a_file_is_laid_on_the_sheet(tmp_path: Path) -> None:
     _ = junk.write_bytes(b"junk")
     with pytest.raises(studio.StudioError, match="cannot be read"):
         _ = studio.imported(area, junk)
+
+
+def test_a_file_is_a_layer_of_its_own_size(tmp_path: Path) -> None:
+    area = _sheet()
+    rows, columns = area.picture_shape
+    same = studio.imported_layer(area, _grey(tmp_path / "same.png", area.picture_shape))
+    assert (same["fit"], same["rect"]) == ("exact", [0, 0, columns, rows])
+    wide = studio.imported_layer(area, _grey(tmp_path / "wide.png", (300, 1200)))
+    assert wide["fit"] == "centered"
+    assert (wide["width"], wide["height"]) == (1200, 300)
+    left, top, width, height = cast("list[int]", wide["rect"])
+    assert width == columns
+    assert top + height <= rows
+    assert _decoded_picture(cast("str", wide["image"])).shape == (300, 1200)
+    with pytest.raises(studio.StudioError):
+        _ = studio.imported_layer(area, tmp_path / "missing.png")
+    assert left == 0
+
+
+def test_a_huge_file_is_read_at_every_other_pixel(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    area = _sheet()
+    monkeypatch.setattr(studio, "LAYER_PIXELS", 60_000)
+    big = studio.imported_layer(area, _grey(tmp_path / "big.png", (400, 500)))
+    assert big["width"] == 250
+    assert big["height"] == 200
+    assert big["fit"] == "stretched"
+    assert cast("list[int]", big["rect"]) == [0, 0, area.picture_shape[1], area.picture_shape[0]]
 
 
 # -- the controller and the bridge ----------------------------------------------------------------

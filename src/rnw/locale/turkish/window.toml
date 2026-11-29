@@ -2959,8 +2959,8 @@ source = "8624ca0fcb3cd60d"
 text = '''Fırça'''
 
 ["editor.tool.eraser"]
-source = "ce8ecb4b609997f0"
-text = '''Silgi (deniz boyar)'''
+source = "a2d596894428c75f"
+text = '''Silgi (katmanı temizler)'''
 
 ["editor.tool.fill"]
 source = "033955d469b620d6"
@@ -3011,8 +3011,8 @@ source = "52082793941524be"
 text = '''Göl'''
 
 ["editor.kind.sea.tip"]
-source = "73598b587082becb"
-text = '''Açık su; silgi de bunu boyar'''
+source = "a86d66f0f24d1603"
+text = '''Açık su: alttaki katmanların karasını örter, böylece koylar ve boğazlar açar'''
 
 ["editor.kind.land.tip"]
 source = "e77b3a7d1c538203"
@@ -3055,8 +3055,8 @@ source = "c5e54f5fab5d526a"
 text = '''Karayı fırçayla boyayın ya da sağdaki hazır bir karadan başlayın.'''
 
 ["editor.start"]
-source = "eb3f51dc872678ef"
-text = '''Başlangıç'''
+source = "8d974ef2c7a013ca"
+text = '''Bir karayı katman olarak ekle'''
 
 ["editor.reroll"]
 source = "fe223c925f14f43e"
@@ -3119,8 +3119,8 @@ source = "1500b943fcc83323"
 text = '''Arazi ekle'''
 
 ["editor.decorate_tip"]
-source = "97ab40e8a4f4c535"
-text = '''Düz karaya sıradağlar, yaylalar, ovalar ve göller ekler. Boyadığınız yerler olduğu gibi kalır.'''
+source = "96e03749b78383aa"
+text = '''Düz karaya sıradağlar, yaylalar, ovalar ve göller ekler; bunlar ayrı bir katmana gelir. Boyadığınız yerler olduğu gibi kalır.'''
 
 ["editor.add.mountains"]
 source = "2cf0cc0de2217709"
@@ -3187,8 +3187,8 @@ source = "9a1c54f55e7cfb1c"
 text = '''Resim'''
 
 ["editor.import"]
-source = "223e8d923bc89c33"
-text = '''Resim içe aktar…'''
+source = "fefcb13660ca5f68"
+text = '''Resmi katman olarak içe aktar…'''
 
 ["editor.export"]
 source = "d4ad76c90156e777"
@@ -3207,8 +3207,8 @@ source = "46d4757e4a4f2756"
 text = '''Resmin oranları tuvalinkinden farklı; tuvalin ortasına yerleştirildi.'''
 
 ["editor.keys"]
-source = "cf3641c3ee84f5a8"
-text = '''B fırça · E silgi · G doldur · 1–6 türler · [ ] boyut · sağ tuş bir tür alır · Boşluk kaydırır'''
+source = "5ece55b81185ae7e"
+text = '''B fırça · E silgi · G doldur · V katmanları taşı · 1–6 türler · [ ] boyut · sağ tuş bir tür alır · Boşluk görünümü kaydırır'''
 
 ["error.mask.lake_open"]
 source = "c0572bc2ba55387d"
@@ -3231,8 +3231,8 @@ source = "c6930696b0cc8f4c"
 text = '''Dünyayı resmi kendi boyutunda kullanarak kurar, burada düzenlemez: kıyı çizgileri düzenleyicinin tuvalinin taşıyabileceğinden daha ince olabilir.'''
 
 ["editor.drop"]
-source = "abe68d23e39712da"
-text = '''İçe aktarmak için bir resim bırakın'''
+source = "10a2c101f3b652c8"
+text = '''Katman olarak eklemek için bir resim bırakın'''
 
 ["editor.group_ready"]
 source = "c38b0ef175ce7c4e"
@@ -3520,3 +3520,107 @@ text = '''Çerçeve, oyunun haritasında {continent} karasını çizdiğiniz say
 ["editor.world_sketch"]
 source = "a7f51d54c6465fb7"
 text = '''Çerçeve, {continent} karasını çizdiğiniz sayfadır ve seçtiğiniz taslağın üzerinde gösterilir: diğer kıtalar taslağın çizdiği gibidir, burada çizdiğiniz ise taslağın bu kıtaya verdiği karanın yerini alır.'''
+
+["editor.tool.move"]
+source = "f9f9639922edca37"
+text = '''Katmanları taşı ve yeniden boyutlandır: bir katmanı ya da tutamaçlarını sürükleyin (Shift oranları serbest bırakır)'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Katmanlar'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Katman {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Yeni katman (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Katmanı çoğalt (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "42fc5975e3c6afdc"
+text = '''Alttaki katmanla birleştir (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "0a8739eac70be2bc"
+text = '''Katmanı yukarı al'''
+
+["editor.layers.down"]
+source = "2a8b4fa3a2fc056d"
+text = '''Katmanı aşağı al'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Katmanı sil'''
+
+["editor.layers.drag"]
+source = "8fc69e1c185e63bf"
+text = '''Sırayı değiştirmek için sürükleyin'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Katmanı gizle'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Katmanı göster'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Yeniden adlandırmak için çift tıklayın'''
+
+["editor.layers.tip"]
+source = "d2d2513109c4b6c2"
+text = '''Her karayı, sıradağı ya da gölü ayrı bir katmana çizin; sonra katmanları taşıma aracıyla taşıyıp yeniden boyutlandırın. Üreteç görünür katmanları birlikte alır.'''
+
+["editor.layers.hidden"]
+source = "8bab17d5d0832f7b"
+text = '''Üzerinde çizdiğiniz katman gizli: önce onu gösterin.'''
+
+["editor.layers.full"]
+source = "4af4ab3a1d6a3b94"
+text = '''Bir çizim en çok {count} katman taşır.'''
+
+["editor.layers.cannot_merge"]
+source = "c18eb47224c60874"
+text = '''Bir katman yalnızca altındaki katmanla ve yalnızca ikisi de görünürken birleştirilebilir.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} kopyası'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Konum ve boyut'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Sol'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Üst'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Genişlik'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Yükseklik'''
+
+["editor.layers.lock"]
+source = "eef46f524b18078c"
+text = '''Oranları koru'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Özgün boyut'''
+
+["editor.layers.fit"]
+source = "f02beec495b91bd0"
+text = '''Alana sığdır'''
