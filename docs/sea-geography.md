@@ -159,8 +159,14 @@ From epoch 65 (`epoch.CLEAN_SEAS`):
   `continent_domains._without_slits` (worlds of several continents, by the nearest canvas) give
   them to the canvas. Water within 15 pixels of a shore no canvas holds stays retained, so the
   Old World's coasts keep their buffer, and so do arms far from every canvas (the game's own).
+  Only parts that join canvas water edge to edge are taken: a part seen from the canvas across a
+  corner or across retained water would be a one-pixel or tiny enclave of the canvas (seven
+  appeared in an Africa and Oceania world and stopped its export).
   The contact between a retained sea and a closed ocean zone that such an arm carried is no route:
-  `_check_world` treats it like the shared-ocean case (`impassable_ocean_edges`) from epoch 65.
+  `_check_world` treats it like the shared-ocean case (`impassable_ocean_edges`) from epoch 65,
+  and a closed zone there is any zone of more than one continent (`ambiguous`, as in the sea
+  circuit), not only one of an ocean continent: the ocean wasteland `azores_biscay_ridge` counts
+  as African in the game's files.
 
 Measured on the same world and code (the owner's, `rnw world` into a scratch folder, the same
 installed 1.4.9 files):
@@ -168,32 +174,38 @@ installed 1.4.9 files):
 | | 1.3.0 | epoch 65 |
 |---|---|---|
 | rectangular cells | 73 | 0 |
-| navigable generated cells | 1,549 | 1,596 |
+| navigable generated cells | 1,549 | 1,595 |
 | cells above 1.8 times the median / above 2.5 | 19 / 4 | 23 / 2 |
-| passable cells without land that touch closed ocean, with at most two navigable neighbours | 14 | 5 |
+| passable cells without land that touch closed ocean, with at most two navigable neighbours | 14 | 4 |
 | currents pointing more than 60° from every navigable neighbour | 9 | 2 |
 | closed-ocean arms under about 40 px wide beside two or more generated cells | 12 | 7 |
 | cells with at least ten sea neighbours / most | 7 / 10 | 7 / 11 |
-| cells with more than 40 % of their pixels in parts under 60 px | 248 | 227 |
+| cells with more than 40 % of their pixels in parts under 60 px | 248 | 226 |
 
 The two long strips at the Pacific join (230 and 392 pixels, beside seven and nine cells) are
 gone and the island rings touch the cells round them; the seven arms that remain are 44–98
-pixels long. Of the five cells with at most two navigable neighbours, three lie on the polar edge
-of the map and two continue into the game's own water. Two currents still point away from every
+pixels long. Of the four cells with at most two navigable neighbours, three lie on the polar edge
+of the map and one continues into the game's own water. Two currents still point away from every
 neighbour. The cells with many neighbours are in the dense archipelagos of the game's own small
 zones, and the cells that stay thin are straits, inland seas and coasts. The measuring scripts
 are not part of the repository; the numbers can be reproduced by exporting the code and counting on
 `locations.png`.
 
-The world of America, Africa and Oceania (continents seed 7) exports without a validator error at
-epoch 65 and, counted the same way on the written files, changes less, because it had no
-rectangular cells in the written raster to begin with: navigable generated cells 1,974 against
+Worlds of America, Africa and Oceania (seeds 7 and 101) and of Africa and Oceania alone (seed 23)
+export without a validator error at epoch 65. The first of them (continents seed 7), counted the
+same way on the written files, changes less, because it had no rectangular cells in the written
+raster to begin with: navigable generated cells 1,974 against
 2,006, currents pointing into a wall 4 against 0, passable cells without land that touch closed
 ocean and have at most two navigable neighbours 5 against 1, cells with more than 40 % of their
 pixels in parts under 60 px 151 against 127, arms beside two or more generated cells 10 against 9.
-Two cells with many neighbours remain exactly as in epoch 64: a polar band that spans the width of
-the map (38 neighbours, 30 times the median area) and a cell in the Pacific (33 neighbours).
-They are not part of this change.
+Two cells with many neighbours remain exactly as in epoch 64 and are **open**: a winding strip
+along the polar edge across the seam of the map, about 2,500 px long and 100–150 px thick (38
+neighbours, 30 times the median area), and a cell in the Pacific (33 neighbours, 12 times). Neither
+comes out of `seacells.partition` (the three captured partitions of that world have no degree
+above 11 and at most three cells above 1.8 times the median), so a later step makes them; the
+folding of cells that no port can serve (`ports.settle_seas`) along a coast of retained Old World
+land is the likely one [INFERRED, not traced]. The owner's America-only world has no such cell
+(most neighbours 10–11).
 
 **Compact sea cells, 1.3.0 / pending epoch 64 (2026-11-24):** the owner's report was that generated
 sea cells looked grown like land cells: crooked outlines, tails, a few cells with access to far

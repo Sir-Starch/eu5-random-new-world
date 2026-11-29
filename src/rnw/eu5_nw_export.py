@@ -1748,7 +1748,8 @@ def _check_world(  # noqa: C901, PLR0913, PLR0915, PLR0917 - check the raster an
     A contact between a retained sea and a closed ocean zone is no route. A world of several
     continents never kept it when a canvas replaced the shared water; from
     ``epoch.CLEAN_SEAS`` any world may lose it where the canvas takes the thin arm of closed
-    ocean that carried it.
+    ocean that carried it, and a closed zone is any zone of more than one continent (the
+    convention of the sea circuit), not only one that belongs to an ocean continent of its own.
 
     ``final`` is the label raster of the finished map (``_final_labels``). Also returns the
     vanilla locations that touch a generated one, which the selection cover reads.
@@ -1819,7 +1820,11 @@ def _check_world(  # noqa: C901, PLR0913, PLR0915, PLR0917 - check the raster an
         for pair in lost
         if closed_edges
         and all(sea[i] for i in pair)
-        and any(game_map.ambiguous[i] and continents[i] in closed_oceans for i in pair)
+        and any(
+            game_map.ambiguous[i]
+            and (algorithm >= epoch.CLEAN_SEAS or continents[i] in closed_oceans)
+            for i in pair
+        )
     }
     missing = sorted(set(lost) - linked - impassable_ocean_edges)
     if missing:

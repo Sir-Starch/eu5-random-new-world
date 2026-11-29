@@ -56,6 +56,16 @@ def test_an_arm_against_one_canvas_edge_is_taken_too() -> None:
     assert arm[:60, 100 : 100 + ARM].all()
 
 
+def test_a_part_that_touches_the_canvas_only_at_a_corner_is_left() -> None:
+    taken = np.zeros((300, 300), dtype=np.bool_)
+    taken[:120, :100] = True
+    retained = np.zeros_like(taken)
+    retained[120:140, 100 : 100 + ARM] = True  # meets the canvas only diagonally, at (120, 100)
+    assert not thin_arms(retained, taken).any()
+    retained[120:140, 99] = True  # one column more and it joins edge to edge
+    assert thin_arms(retained, taken)[120:130, 99].all()
+
+
 def test_an_arm_far_from_the_canvas_is_the_game_s_own() -> None:
     retained, taken = _squeezed()
     far = retained.copy()

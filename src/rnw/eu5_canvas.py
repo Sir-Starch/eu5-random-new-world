@@ -230,12 +230,21 @@ def thin_arms(
     """The pixels of ``retained`` water that an opening of ``SLIT_RADIUS`` removes (an arm
     thinner than ``MIN_THICKNESS_PX``) and that lie within ``SLIT_RADIUS`` of ``taken`` water.
     Arms the canvas does not touch are the game's own, and so is the water at a retained
-    ``shore`` (land the canvas does not hold): the canvas keeps clear of the old world's coasts."""
+    ``shore`` (land the canvas does not hold): the canvas keeps clear of the old world's coasts.
+    Only the parts that join ``taken`` water edge to edge are arms: a part that reaches it across
+    a corner, or across water that stays retained, would be an enclave of the canvas."""
     edge = distance_from(~retained, SLIT_RADIUS + 1, octagonal=True, wrap_x=wrap_x)
     opened = distance_from(edge > SLIT_RADIUS, SLIT_RADIUS + 1, octagonal=True, wrap_x=wrap_x)
     near = distance_from(taken, SLIT_RADIUS + 1, octagonal=True, wrap_x=wrap_x)
     arm = retained & (opened > SLIT_RADIUS) & (near <= SLIT_RADIUS)
-    return arm if shore is None else arm & ~shore
+    if shore is not None:
+        arm &= ~shore
+    if not arm.any():
+        return arm
+    parts = label_components(np.where(arm | taken, 0, -1).astype(np.int32), wrap_x=wrap_x)
+    joined = np.zeros(int(parts.max()) + 1, dtype=np.bool_)
+    joined[parts[taken]] = True
+    return arm & joined[parts]
 
 
 def _take_arms(
