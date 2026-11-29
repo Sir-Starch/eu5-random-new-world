@@ -293,24 +293,13 @@ def decorated(kinds: NDArray[np.uint8], seed: int, parts: Collection[str]) -> ND
     )
 
 
-def imported(area: LandArea, path: Path) -> dict[str, str]:
-    """A picture from a file, laid on the sheet: ``{"image", "fit"}``."""
-    try:
-        data = path.read_bytes()
-    except OSError as error:
-        raise StudioError(explain(error)) from error
-    try:
-        mask = landmask.from_kinds(landmask.decode_kinds(data))
-    except LandMaskError as error:
-        raise StudioError(explain(error)) from error
-    image, fit = _lay(mask, area)
-    return {"image": image, "fit": fit}
-
-
-def imported_layer(area: LandArea, path: Path) -> dict[str, object]:
-    """A picture from a file as a layer of its own: ``{"image", "fit", "rect", "width", "height"}``.
-    The picture keeps its own size (``width`` by ``height``; the window draws it at ``rect``, where
-    ``rnw.landeditor.placement`` lays it on the sheet), so nothing of it is cut or lost."""
+def layer_of(
+    area: LandArea, path: Path
+) -> tuple[NDArray[np.uint8], str, tuple[int, int, int, int]]:
+    """A picture from a file as a layer of its own: its kinds at their own size, how the generator
+    would lay it on the sheet (``rnw.landeditor.placement``) and the rectangle (left, top, width,
+    height) of the sheet that takes, so that nothing of it is cut or lost. A picture of more than
+    ``LAYER_PIXELS`` is read at every other pixel (every third, ...) until it fits."""
     try:
         data = path.read_bytes()
     except OSError as error:
@@ -327,6 +316,14 @@ def imported_layer(area: LandArea, path: Path) -> dict[str, object]:
         kinds = np.ascontiguousarray(kinds[::step, ::step])
         rows, columns = cast("tuple[int, int]", kinds.shape)
     how, rect = landeditor.placement((rows, columns), area.picture_shape)
+    return kinds, how, rect
+
+
+def imported_layer(area: LandArea, path: Path) -> dict[str, object]:
+    """A picture from a file as a layer of its own, for the Tauri window: ``{"image", "fit",
+    "rect", "width", "height"}`` (``layer_of``, the picture as a PNG at its own size)."""
+    kinds, how, rect = layer_of(area, path)
+    rows, columns = cast("tuple[int, int]", kinds.shape)
     return {
         "image": kinds_url(kinds),
         "fit": how,

@@ -189,23 +189,6 @@ def test_the_report_gives_the_numbers_the_window_turns_into_sentences() -> None:
     }
 
 
-def test_a_file_is_laid_on_the_sheet(tmp_path: Path) -> None:
-    area = _sheet()
-    same = studio.imported(area, _grey(tmp_path / "same.png", area.picture_shape))
-    assert same["fit"] == "exact"
-    other = studio.imported(area, _grey(tmp_path / "other.png", (480, 600)))
-    assert other["fit"] == "stretched"
-    square = studio.imported(area, _grey(tmp_path / "square.png", (300, 300)))
-    assert square["fit"] == "centered"
-    assert _decoded(square["image"]).shape == area.picture_shape
-    with pytest.raises(studio.StudioError):
-        _ = studio.imported(area, tmp_path / "missing.png")
-    junk = tmp_path / "junk.png"
-    _ = junk.write_bytes(b"junk")
-    with pytest.raises(studio.StudioError, match="cannot be read"):
-        _ = studio.imported(area, junk)
-
-
 def test_a_file_is_a_layer_of_its_own_size(tmp_path: Path) -> None:
     area = _sheet()
     rows, columns = area.picture_shape
@@ -221,6 +204,18 @@ def test_a_file_is_a_layer_of_its_own_size(tmp_path: Path) -> None:
     with pytest.raises(studio.StudioError):
         _ = studio.imported_layer(area, tmp_path / "missing.png")
     assert left == 0
+    junk = tmp_path / "junk.png"
+    _ = junk.write_bytes(b"junk")
+    with pytest.raises(studio.StudioError, match="cannot be read"):
+        _ = studio.layer_of(area, junk)
+
+
+def test_a_layer_of_a_file_is_its_kinds_at_their_own_size(tmp_path: Path) -> None:
+    area = _sheet()
+    kinds, how, rect = studio.layer_of(area, _grey(tmp_path / "square.png", (300, 300)))
+    assert kinds.shape == (300, 300)
+    assert how == "centered"
+    assert rect[2] == rect[3] == min(area.picture_shape)
 
 
 def test_a_huge_file_is_read_at_every_other_pixel(

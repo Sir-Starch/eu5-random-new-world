@@ -8,6 +8,7 @@ of each continent kept in the data folder."""
 from __future__ import annotations
 
 import io
+import json
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final, cast
 
@@ -19,6 +20,7 @@ from PySide6.QtGui import QColor, QIcon, QImage, QPainter, QPen, QPixmap, QPolyg
 from rnw import landmask
 from rnw.gui import studio
 from rnw.gui.land_canvas import AREA, HATCH, OUTSIDE
+from rnw.gui.land_layers import EMPTY, Doc, Layer, LayerInit, sample, without_sea
 from rnw.gui.land_sheet import SEA, SHOWN
 from rnw.gui.text import text
 from rnw.landmask import LandMaskError
@@ -107,6 +109,30 @@ def thumbnail(kinds: NDArray[np.uint8], inside: NDArray[np.bool_]) -> QPixmap:
     return QPixmap.fromImage(image.copy())
 
 
+LAYER_THUMB_WIDTH: Final[int] = 44
+# The two greys of the checkerboard that shows where a layer is nothing.
+CHECKER: Final[tuple[int, int]] = (44, 54)
+
+
+def layer_thumbnail(layer: Layer, sheet_width: int, sheet_height: int) -> QPixmap:
+    """A small picture of where a layer lies on the sheet and what is on it (its sea shows as the
+    area's sea, what is nothing as a checkerboard)."""
+    width = LAYER_THUMB_WIDTH
+    height = max(1, round(width * sheet_height / sheet_width))
+    xs = ((np.arange(width) + 0.5) * sheet_width / width).astype(np.intp)
+    ys = ((np.arange(height) + 0.5) * sheet_height / height).astype(np.intp)
+    kinds = sample(layer, xs, ys)
+    rows, columns = np.indices((height, width))
+    grey = np.where(((columns // 2 + rows // 2) & 1) == 1, CHECKER[1], CHECKER[0]).astype(np.uint8)
+    rgb = np.stack([grey, grey, grey + 2], axis=-1)
+    drawn = kinds != EMPTY
+    rgb[drawn] = SHOWN[kinds[drawn], :3]
+    rgb[kinds == SEA] = AREA
+    rgb = np.ascontiguousarray(rgb)
+    image = QImage(rgb.data, width, height, width * 3, QImage.Format.Format_RGB888)
+    return QPixmap.fromImage(image.copy())
+
+
 def swatch(kind: int, size: int = 14) -> QIcon:
     pixmap = QPixmap(size, size)
     if kind == SEA:
@@ -167,6 +193,11 @@ def tool_icon(name: str, colour: QColor) -> QIcon:
             painter.drawRect(QRectF(4, 5, 14, 12))
         case "ellipse":
             painter.drawEllipse(QRectF(3, 5, 16, 12))
+        case "move":  # a layer's frame with its handles
+            painter.drawRect(QRectF(5, 5, 12, 12))
+            painter.setBrush(colour)
+            for x, y in ((5, 5), (17, 5), (5, 17), (17, 17), (11, 5), (11, 17), (5, 11), (17, 11)):
+                painter.drawRect(QRectF(x - 1.5, y - 1.5, 3, 3))
         case _:  # the hand: a cross of four arrows
             painter.drawLine(QPointF(11, 3), QPointF(11, 19))
             painter.drawLine(QPointF(3, 11), QPointF(19, 11))
@@ -178,30 +209,127 @@ def tool_icon(name: str, colour: QColor) -> QIcon:
     return QIcon(pixmap)
 
 
+def stack_icon(name: str, colour: QColor) -> QIcon:
+    """A small drawing of a button of the layers' list, in the colour of the window's text."""
+    pixmap = QPixmap(22, 22)
+    pixmap.fill(Qt.GlobalColor.transparent)
+    painter = QPainter(pixmap)
+    painter.setRenderHint(QPainter.RenderHint.Antialiasing)
+    pen = QPen(colour, 2)
+    pen.setCapStyle(Qt.PenCapStyle.RoundCap)
+    pen.setJoinStyle(Qt.PenJoinStyle.RoundJoin)
+    painter.setPen(pen)
+    painter.setBrush(Qt.BrushStyle.NoBrush)
+    match name:
+        case "add":
+            painter.drawLine(QPointF(11, 5), QPointF(11, 17))
+            painter.drawLine(QPointF(5, 11), QPointF(17, 11))
+        case "duplicate":
+            painter.drawRect(QRectF(4, 7, 10, 10))
+            painter.drawRect(QRectF(8, 4, 10, 10))
+        case "merge":
+            painter.drawRect(QRectF(5, 4, 12, 5))
+            painter.drawRect(QRectF(5, 13, 12, 5))
+            painter.drawLine(QPointF(11, 9.5), QPointF(11, 12.5))
+        case "up":
+            painter.drawPolyline(QPolygonF([QPointF(5, 14), QPointF(11, 8), QPointF(17, 14)]))
+        case "down":
+            painter.drawPolyline(QPolygonF([QPointF(5, 8), QPointF(11, 14), QPointF(17, 8)]))
+        case _:  # delete
+            painter.drawLine(QPointF(6, 6), QPointF(16, 16))
+            painter.drawLine(QPointF(16, 6), QPointF(6, 16))
+    _ = painter.end()
+    return QIcon(pixmap)
+
+
 # -- drafts -----------------------------------------------------------------------------------
 
 
 class Drafts:
-    """What was drawn and not used, one picture for each continent, kept in the data folder so
-    that closing the editor (or the generator) loses nothing."""
+    """What was drawn and not used, the layers of each continent, kept in the data folder so that
+    closing the editor (or the generator) loses nothing. A draft is a compressed archive of the
+    layers' pictures and a line of JSON that says where each lies; the flat PNG that older
+    versions kept is still read."""
 
     def __init__(self, folder: Path) -> None:
         self.folder: Path = folder
 
     def _path(self, continent: str) -> Path:
+        return self.folder / f"land-draft-{continent}.npz"
+
+    def _flat(self, continent: str) -> Path:
         return self.folder / f"land-draft-{continent}.png"
 
-    def load(self, continent: str, shape: tuple[int, int]) -> NDArray[np.uint8] | None:
-        """The draft of ``continent`` when it is the size of the sheet; else None."""
+    def load(self, continent: str, shape: tuple[int, int], name: str = "") -> Doc | None:
+        """The draft of ``continent`` as a drawing, when it is for a sheet of this shape (rows,
+        columns); else None. ``name`` is what the layer of an older, flat draft is called."""
+        height, width = shape
         try:
-            kinds = landmask.decode_kinds(self._path(continent).read_bytes())
+            return self._load_layers(continent, width, height)
+        except (OSError, ValueError, KeyError, TypeError, json.JSONDecodeError):
+            pass
+        try:
+            kinds = landmask.decode_kinds(self._flat(continent).read_bytes())
         except (OSError, LandMaskError):
             return None
-        return kinds if kinds.shape == shape else None
+        if kinds.shape != shape:
+            return None
+        return Doc.of(width, height, [LayerInit(without_sea(kinds), 0, 0, width, height, name)])
 
-    def save(self, continent: str, kinds: NDArray[np.uint8]) -> None:
+    def _load_layers(self, continent: str, width: int, height: int) -> Doc | None:
+        with np.load(self._path(continent), allow_pickle=False) as kept:
+            meta = cast("dict[str, object]", json.loads(str(kept["meta"])))
+            if meta["width"] != width or meta["height"] != height:
+                return None
+            inits: list[LayerInit] = []
+            for number, one in enumerate(cast("list[dict[str, object]]", meta["layers"])):
+                pixels = np.asarray(kept[f"layer{number}"], dtype=np.uint8)
+                if pixels.ndim != 2:  # noqa: PLR2004 - rows by columns
+                    return None
+                inits.append(
+                    LayerInit(
+                        pixels,
+                        cast("int", one["left"]),
+                        cast("int", one["top"]),
+                        cast("int", one["width"]),
+                        cast("int", one["height"]),
+                        cast("str", one["name"]),
+                        visible=bool(one["visible"]),
+                    )
+                )
+            if not inits:
+                return None
+            return Doc.of(width, height, inits, cast("int", meta["active"]))
+
+    def save(self, continent: str, doc: Doc) -> None:
+        meta = {
+            "v": 2,
+            "width": doc.width,
+            "height": doc.height,
+            "active": doc.index_of(doc.active_id),
+            "layers": [
+                {
+                    "name": layer.name,
+                    "visible": layer.visible,
+                    "left": layer.left,
+                    "top": layer.top,
+                    "width": layer.width,
+                    "height": layer.height,
+                }
+                for layer in doc.layers
+            ],
+        }
+        pictures = {f"layer{number}": layer.pixels for number, layer in enumerate(doc.layers)}
+        kept = self._path(continent)
+        scratch = kept.with_suffix(".tmp")
         try:
             self.folder.mkdir(parents=True, exist_ok=True)
-            _ = self._path(continent).write_bytes(studio.kinds_png(kinds))
+            with scratch.open("wb") as handle:
+                np.savez_compressed(
+                    handle,
+                    meta=np.array(json.dumps(meta)),
+                    **pictures,  # pyright: ignore[reportArgumentType] - numpy's stub reads these as flags
+                )
+            _ = scratch.replace(kept)
         except OSError:
             pass  # A draft is a convenience.

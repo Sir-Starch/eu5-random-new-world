@@ -14,6 +14,7 @@ import pytest
 
 from rnw.app import service
 from rnw.app.discovery import Environment, GameInstall, Profile
+from rnw.gui import studio
 from rnw.gui.controller import Controller, Phase
 from rnw.gui.land_pictures import Drafts, say_report, thumbnail
 from rnw.gui.text import text
@@ -21,7 +22,7 @@ from rnw.landmask import LAKE, LAND, MOUNTAINS, SEA
 from tests.test_studio import _full_area  # pyright: ignore[reportPrivateUsage]
 
 try:  # the window needs PySide6 and the system's graphics libraries
-    from PySide6.QtCore import QPoint, Qt
+    from PySide6.QtCore import QModelIndex, QPoint, Qt
     from PySide6.QtTest import QTest
     from PySide6.QtWidgets import QApplication, QMessageBox
 
@@ -110,8 +111,8 @@ def _drag(dialog: LandEditorDialog, start: tuple[int, int], end: tuple[int, int]
 
 
 def _sheet(dialog: LandEditorDialog) -> NDArray[np.uint8]:
-    assert dialog.sheet is not None
-    return dialog.sheet.kinds
+    assert dialog.doc is not None
+    return dialog.doc.kinds
 
 
 @pytest.mark.usefixtures("application")
@@ -123,9 +124,9 @@ def test_the_editor_cuts_the_area_and_opens_an_empty_sheet(
     try:
         assert dialog.stage == "ready"
         assert len(cut) == 1
-        assert dialog.sheet is not None
-        assert (dialog.sheet.width, dialog.sheet.height) == (300, 240)
-        assert dialog.sheet.empty
+        assert dialog.doc is not None
+        assert (dialog.doc.width, dialog.doc.height) == (300, 240)
+        assert dialog.doc.empty
         assert not dialog.use_button.isEnabled()  # no land yet
         pump(lambda: dialog.report is not None)
         assert dialog.report is not None
@@ -200,7 +201,9 @@ def test_a_ready_land_is_laid_checked_and_used_for_the_world(
         gallery = dialog.galleries["ready"]
         pump(lambda: gallery.count() > 0 and gallery.item(0).flags() != Qt.ItemFlag.NoItemFlags)
         dialog._start_clicked(gallery.item(0))  # pyright: ignore[reportPrivateUsage]
-        assert not dialog.sheet.empty  # pyright: ignore[reportOptionalMemberAccess]
+        assert dialog.doc is not None
+        assert not dialog.doc.empty
+        assert len(dialog.doc.layers) == 2  # the land came on a layer of its own
         pump(lambda: not dialog.checking and dialog.use_button.isEnabled())
         assert dialog.lines[-1].level == "ok"
         assert (
@@ -210,7 +213,8 @@ def test_a_ready_land_is_laid_checked_and_used_for_the_world(
         # terrain is added to the plain land on a worker
         dialog.decorate_button.click()
         pump(lambda: not dialog.working)
-        assert dialog.sheet.counts()[MOUNTAINS] > 0  # pyright: ignore[reportOptionalMemberAccess]
+        assert dialog.doc.counts()[MOUNTAINS] > 0
+        assert len(dialog.doc.layers) == 3  # and so did the terrain, above it
         pump(lambda: not dialog.checking)
         dialog.use_button.click()
         assert dialog.result() == 1
@@ -294,8 +298,8 @@ def test_each_continent_of_the_world_has_its_own_sheet_and_land(
         dialog.continent_buttons["africa"].click()
         assert dialog.continent == "africa"
         pump(lambda: dialog.stage == "ready" and dialog.continent == "africa")
-        assert dialog.sheet is not None
-        assert dialog.sheet.empty  # another continent's sheet, not America's drawing
+        assert dialog.doc is not None
+        assert dialog.doc.empty  # another continent's sheet, not America's drawing
         assert dialog.drafts.load("america", (240, 300)) is not None
         gallery = dialog.galleries["ready"]
         pump(lambda: gallery.count() > 0 and gallery.item(0).flags() != Qt.ItemFlag.NoItemFlags)
@@ -419,3 +423,192 @@ def test_a_ready_land_is_shown_small_on_the_area() -> None:
     pixmap = thumbnail(kinds, area.area)
     assert pixmap.width() == -(-area.picture_shape[1] // 4)
     assert pixmap.height() == -(-area.picture_shape[0] // 4)
+
+
+def _picture(path: Path, rows: int, columns: int) -> Path:
+    """A picture of land inside sea, to bring onto the sheet as a layer."""
+    kinds = np.full((rows, columns), SEA, dtype=np.uint8)
+    kinds[rows // 4 : rows * 3 // 4, columns // 4 : columns * 3 // 4] = LAND
+    _ = path.write_bytes(studio.kinds_png(kinds))
+    return path
+
+
+def _names(dialog: LandEditorDialog) -> list[str]:
+    return [dialog.stack.item(row).text() for row in range(dialog.stack.count())]
+
+
+@pytest.mark.usefixtures("application")
+def test_a_picture_comes_as_a_layer_that_can_be_moved_and_resized(
+    tmp_path: Path, fake_export: Exporter, cut: list[int], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _ = cut
+    warnings: list[str] = []
+
+    def warn(*arguments: object) -> None:
+        warnings.append(str(arguments[-1]))
+
+    monkeypatch.setattr(QMessageBox, "warning", warn)
+    dialog = _opened(_controller(tmp_path, fake_export))
+    try:
+        doc = dialog.doc
+        assert doc is not None
+        assert _names(dialog) == ["Layer 1"]
+        dialog.bring(_picture(tmp_path / "isle.png", 80, 160))
+        pump(lambda: not dialog.working)
+        assert not warnings
+        assert len(doc.layers) == 2
+        assert _names(dialog) == ["isle", "Layer 1"]  # the top layer first
+        assert doc.active.name == "isle"
+        # 160 x 80 on a sheet of 300 x 240 is laid centred at its own proportions; its sea is
+        # nothing
+        assert (doc.active.left, doc.active.top, doc.active.width, doc.active.height) == (
+            0,
+            45,
+            300,
+            150,
+        )
+        assert doc.get(150, 120) == LAND
+        assert doc.get(10, 60) == SEA
+        assert dialog.place_fields["width"].value() == 150  # what is on it: half of the layer
+        # the move tool drags the layer
+        QTest.keyClick(dialog, Qt.Key.Key_V)
+        assert dialog.canvas.tool == "move"
+        before = doc.active.left
+        _drag(dialog, (150, 120), (180, 140))
+        assert doc.active.left == before + 30
+        assert doc.active.top == 45 + 20
+        assert dialog.place_fields["left"].value() == 75 + 30
+        assert doc.get(180, 140) == LAND
+        assert dialog.undo_button.isEnabled()
+        QTest.keyClick(dialog, Qt.Key.Key_Z, Qt.KeyboardModifier.ControlModifier)
+        assert doc.active.left == before
+        assert doc.get(150, 120) == LAND
+        # the numbers resize it (the proportions stay), and the original size comes back
+        dialog.place_fields["width"].setValue(75)
+        assert (doc.active.width, doc.active.height) == (150, 76)  # 37.5 rounds half up to 38
+        assert dialog.place_fields["height"].value() == 38
+        dialog._original_size()  # pyright: ignore[reportPrivateUsage]
+        assert dialog.place_fields["width"].value() == 80  # the land of a picture of 160
+        dialog._fit_layer()  # pyright: ignore[reportPrivateUsage]
+        assert dialog.place_fields["width"].value() >= 50
+    finally:
+        dialog.reject()
+
+
+@pytest.mark.usefixtures("application")
+def test_layers_are_drawn_on_hidden_renamed_ordered_merged_and_kept(
+    tmp_path: Path, fake_export: Exporter, cut: list[int]
+) -> None:
+    _ = cut
+    controller = _controller(tmp_path, fake_export)
+    dialog = _opened(controller)
+    try:
+        doc = dialog.doc
+        assert doc is not None
+        _drag(dialog, (60, 60), (200, 60))
+        dialog.stack_buttons["add"].click()
+        assert _names(dialog) == ["Layer 2", "Layer 1"]
+        QTest.keyClick(dialog, Qt.Key.Key_3)
+        _drag(dialog, (100, 60), (120, 60))
+        assert (_sheet(dialog)[60, 100:121] == MOUNTAINS).all()
+        # the eraser clears the layer it draws on, and shows what is below
+        QTest.keyClick(dialog, Qt.Key.Key_E)
+        _drag(dialog, (100, 60), (120, 60))
+        assert (_sheet(dialog)[60, 100:121] == LAND).all()
+        # a layer is hidden by its check and brought back by the undo
+        top = dialog.stack.item(0)
+        top.setCheckState(Qt.CheckState.Unchecked)
+        assert not doc.layers[1].visible
+        pump(lambda: not dialog._stack_timer.isActive())  # pyright: ignore[reportPrivateUsage]
+        QTest.keyClick(dialog, Qt.Key.Key_Z, Qt.KeyboardModifier.ControlModifier)
+        assert doc.layers[1].visible
+        # a layer is renamed by its row
+        dialog.stack.item(1).setText("Mainland")
+        assert doc.layers[0].name == "Mainland"
+        pump(lambda: not dialog._stack_timer.isActive())  # pyright: ignore[reportPrivateUsage]
+        assert _names(dialog) == ["Layer 2", "Mainland"]
+        # a row dragged to another place moves the layer
+        model = dialog.stack.model()
+        assert model is not None
+        assert model.moveRow(QModelIndex(), 0, QModelIndex(), 2)
+        pump(lambda: not dialog._stack_timer.isActive())  # pyright: ignore[reportPrivateUsage]
+        assert [layer.name for layer in doc.layers] == ["Layer 2", "Mainland"]
+        assert _names(dialog) == ["Mainland", "Layer 2"]
+        dialog.stack.setCurrentRow(0)  # a row chosen is the layer drawn on
+        assert doc.active.name == "Mainland"
+        dialog.stack_buttons["merge"].click()
+        assert [layer.name for layer in doc.layers] == ["Layer 2"]
+        assert doc.counts()[LAND] > 0
+    finally:
+        dialog.reject()
+
+
+@pytest.mark.usefixtures("application")
+def test_the_layers_are_kept_in_the_draft_and_come_back_with_the_editor(
+    tmp_path: Path, fake_export: Exporter, cut: list[int]
+) -> None:
+    _ = cut
+    controller = _controller(tmp_path, fake_export)
+    dialog = _opened(controller)
+    try:
+        doc = dialog.doc
+        assert doc is not None
+        _drag(dialog, (60, 60), (200, 60))
+        dialog.stack_buttons["add"].click()
+        QTest.keyClick(dialog, Qt.Key.Key_6)
+        _drag(dialog, (100, 60), (120, 60))
+        assert dialog.stack.item(0).text() == "Layer 2"
+        dialog.stack.item(0).setCheckState(Qt.CheckState.Unchecked)
+        pump(lambda: not dialog._stack_timer.isActive())  # pyright: ignore[reportPrivateUsage]
+        names = [layer.name for layer in doc.layers]
+        drawn = doc.kinds.copy()
+    finally:
+        dialog.reject()  # closing keeps what was drawn
+    again = _opened(controller)
+    try:
+        assert again.doc is not None
+        assert [layer.name for layer in again.doc.layers] == names
+        assert [layer.visible for layer in again.doc.layers] == [True, False]
+        assert np.array_equal(again.doc.kinds, drawn)
+        draft = Drafts(controller.data).load("america", (240, 300))
+        assert draft is not None
+        assert np.array_equal(draft.kinds, drawn)
+    finally:
+        again.reject()
+
+
+@pytest.mark.usefixtures("application")
+def test_a_hidden_layer_is_not_drawn_on_and_the_editor_says_so(
+    tmp_path: Path, fake_export: Exporter, cut: list[int]
+) -> None:
+    _ = cut
+    dialog = _opened(_controller(tmp_path, fake_export))
+    try:
+        doc = dialog.doc
+        assert doc is not None
+        dialog.stack.item(0).setCheckState(Qt.CheckState.Unchecked)
+        pump(lambda: not dialog._stack_timer.isActive())  # pyright: ignore[reportPrivateUsage]
+        _drag(dialog, (60, 60), (100, 60))
+        assert doc.empty
+        assert dialog.message.text() == text("editor.layers.hidden")
+    finally:
+        dialog.reject()
+
+
+@pytest.mark.usefixtures("application")
+def test_a_flat_draft_of_an_older_version_is_still_read(
+    tmp_path: Path, fake_export: Exporter, cut: list[int]
+) -> None:
+    _ = cut
+    controller = _controller(tmp_path, fake_export)
+    kinds = np.zeros((240, 300), dtype=np.uint8)
+    kinds[50:100, 50:100] = LAND
+    controller.data.mkdir(parents=True, exist_ok=True)
+    _ = (controller.data / "land-draft-america.png").write_bytes(studio.kinds_png(kinds))
+    dialog = _opened(controller)
+    try:
+        assert dialog.doc is not None
+        assert np.array_equal(dialog.doc.kinds, kinds)
+        assert [layer.name for layer in dialog.doc.layers] == ["Layer 1"]
+    finally:
+        dialog.reject()

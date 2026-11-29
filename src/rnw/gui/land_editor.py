@@ -3,8 +3,8 @@ the generator can fill, from a ready land or from nothing, with ground kinds (mo
 lowlands, lakes), and see what the generator will make of it before it begins.
 
 It is the Qt twin of ``desktop/src/components/LandEditor.svelte`` and asks the generator for the
-same things through ``rnw.gui.studio``; the drawing itself is ``rnw.gui.land_sheet`` on the
-canvas of ``rnw.gui.land_canvas``. Everything slow (a ready land, a check, added terrain, a
+same things through ``rnw.gui.studio``; the drawing itself, in layers, is ``rnw.gui.land_layers``
+on the canvas of ``rnw.gui.land_canvas``. Everything slow (a ready land, a check, added terrain, a
 picture from a file) runs on a worker so that the window stays awake.
 """
 
@@ -18,6 +18,7 @@ from __future__ import annotations
 import math
 import threading
 from concurrent.futures import ThreadPoolExecutor
+from functools import partial
 from html import escape
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, cast, override
@@ -34,6 +35,7 @@ from PySide6.QtGui import (
     QPixmap,
 )
 from PySide6.QtWidgets import (
+    QAbstractItemView,
     QButtonGroup,
     QCheckBox,
     QDialog,
@@ -50,6 +52,7 @@ from PySide6.QtWidgets import (
     QPushButton,
     QScrollArea,
     QSlider,
+    QSpinBox,
     QStackedWidget,
     QToolButton,
     QVBoxLayout,
@@ -69,17 +72,31 @@ from rnw.gui.land_canvas import (
     Layers,
     backdrop_rgba,
 )
+from rnw.gui.land_layers import (
+    MAX_LAYERS,
+    MAX_OFFSET,
+    Doc,
+    Layer,
+    LayerInit,
+    Rect,
+    fit_rect,
+    frame_of,
+    original_frame,
+    without_sea,
+)
 from rnw.gui.land_pictures import (
     Drafts,
     Line,
     grey,
     layer_icon,
+    layer_thumbnail,
     say_report,
+    stack_icon,
     swatch,
     thumbnail,
     tool_icon,
 )
-from rnw.gui.land_sheet import LAND, MAX_SIZE, MIN_SIZE, Rule, Sheet
+from rnw.gui.land_sheet import LAND, MAX_SIZE, MIN_SIZE, Box, Rule
 from rnw.gui.text import explain, text
 from rnw.settings import AMERICA
 
@@ -101,9 +118,38 @@ TOOL_KEYS: Final[dict[str, str]] = {
     "l": "line",
     "r": "rectangle",
     "o": "ellipse",
+    "v": "move",
     "h": "pan",
 }
+ARROWS: Final[dict[int, tuple[int, int]]] = {
+    Qt.Key.Key_Left.value: (-1, 0),
+    Qt.Key.Key_Right.value: (1, 0),
+    Qt.Key.Key_Up.value: (0, -1),
+    Qt.Key.Key_Down.value: (0, 1),
+}
+# Control and a letter that is a layer's key (with Shift for the new layer).
+LAYER_KEYS: Final[dict[int, str]] = {
+    Qt.Key.Key_J.value: "duplicate",
+    Qt.Key.Key_E.value: "merge",
+    Qt.Key.Key_N.value: "add",
+}
+STACK_BUTTONS: Final[tuple[tuple[str, str], ...]] = (
+    ("add", "editor.layers.add"),
+    ("duplicate", "editor.layers.duplicate"),
+    ("merge", "editor.layers.merge"),
+    ("up", "editor.layers.up"),
+    ("down", "editor.layers.down"),
+    ("delete", "editor.layers.delete"),
+)
+PLACE_FIELDS: Final[tuple[tuple[str, str], ...]] = (
+    ("left", "editor.layers.left"),
+    ("top", "editor.layers.top"),
+    ("width", "editor.layers.width"),
+    ("height", "editor.layers.height"),
+)
 THUMB_ICON: Final[QSize] = QSize(104, 68)
+LAYER_ICON_WIDTH: Final[int] = 44
+LAYER_ICON_HEIGHT: Final[int] = 32
 CHECK_DELAY_MS: Final[int] = 350
 DRAFT_DELAY_MS: Final[int] = 1200
 POLL_MS: Final[int] = 120
@@ -239,7 +285,7 @@ class LandEditorDialog(QDialog):
         self._work: _Async = _Async()
         _ = self._work.done.connect(self._arrived)
         self.stage: str = "preparing"
-        self.sheet: Sheet | None = None
+        self.doc: Doc | None = None
         self.area: LandArea | None = None
         self.settings: NewWorldSettings | None = None
         self.info: dict[str, object] = {}
@@ -257,7 +303,15 @@ class LandEditorDialog(QDialog):
         self._sketched: str = ""
         self._started: int = 0
         self.used: bool = False
+        # What the layers' list holds (the ids, top first) and the small pictures made for it.
+        self._stack_ids: list[int] = []
+        self._thumbs: dict[int, tuple[tuple[int, int, int, int, int], QPixmap]] = {}
+        self._syncing: bool = False
         self._build()
+        self._stack_timer: QTimer = QTimer(self)
+        self._stack_timer.setSingleShot(True)
+        self._stack_timer.setInterval(0)
+        _ = self._stack_timer.timeout.connect(self._show_stack)
         self._check_timer: QTimer = QTimer(self)
         self._check_timer.setSingleShot(True)
         self._check_timer.setInterval(CHECK_DELAY_MS)
@@ -438,6 +492,8 @@ class LandEditorDialog(QDialog):
         _ = self.canvas.hovered.connect(self._hovered)
         _ = self.canvas.picked.connect(self._pick_kind)
         _ = self.canvas.zoomed.connect(self._zoomed)
+        _ = self.canvas.layers_touched.connect(self._touched)
+        _ = self.canvas.blocked.connect(lambda: self._tell(text("editor.layers.hidden")))
         return page
 
     def _options(self) -> QWidget:
@@ -518,6 +574,8 @@ class LandEditorDialog(QDialog):
         scroll.setFixedWidth(GLOBE_WIDTH + 70)
         inner = QWidget()
         column = QVBoxLayout(inner)
+        column.addWidget(self._stack_box())
+        column.addWidget(self._place_box())
         column.addWidget(self._world_box())
         column.addWidget(self._start_box())
         column.addWidget(self._decorate_box())
@@ -532,6 +590,64 @@ class LandEditorDialog(QDialog):
         label.setWordWrap(True)
         label.setStyleSheet("color: palette(placeholder-text)")
         return label
+
+    def _stack_box(self) -> QGroupBox:
+        """The layers, the top one first: each shows its picture, can be hidden, renamed (a double
+        click) and dragged to another place of the list."""
+        box = QGroupBox(text("editor.layers"))
+        column = QVBoxLayout(box)
+        bar = QHBoxLayout()
+        bar.setSpacing(2)
+        colour = self.palette().buttonText().color()
+        self.stack_buttons: dict[str, QToolButton] = {}
+        for name, key in STACK_BUTTONS:
+            button = self._tool_button("", text(key))
+            button.setIcon(stack_icon(name, colour))
+            self.stack_buttons[name] = button
+            bar.addWidget(button)
+            _ = button.clicked.connect(lambda _checked=False, name=name: self._stack_action(name))
+        bar.addStretch(1)
+        column.addLayout(bar)
+        self.stack: QListWidget = QListWidget()
+        self.stack.setIconSize(QSize(LAYER_ICON_WIDTH, LAYER_ICON_HEIGHT))
+        self.stack.setSelectionMode(QAbstractItemView.SelectionMode.SingleSelection)
+        self.stack.setDragDropMode(QAbstractItemView.DragDropMode.InternalMove)
+        self.stack.setDefaultDropAction(Qt.DropAction.MoveAction)
+        self.stack.setMinimumHeight(150)
+        self.stack.setMaximumHeight(250)
+        self.stack.setToolTip(f"{text('editor.layers.drag')}\n{text('editor.layers.rename')}")
+        column.addWidget(self.stack)
+        column.addWidget(self._note(text("editor.layers.tip")))
+        _ = self.stack.currentRowChanged.connect(self._stack_chosen)
+        _ = self.stack.itemChanged.connect(self._stack_edited)
+        _ = self.stack.model().rowsMoved.connect(self._stack_moved)
+        return box
+
+    def _place_box(self) -> QGroupBox:
+        """Where what is on the layer drawn on lies, and its size, in the sheet's pixels."""
+        box = QGroupBox(text("editor.layers.place"))
+        grid = QGridLayout(box)
+        self.place_fields: dict[str, QSpinBox] = {}
+        for number, (field, key) in enumerate(PLACE_FIELDS):
+            spin = QSpinBox()
+            spin.setRange(-MAX_OFFSET if number < 2 else 1, MAX_OFFSET)  # noqa: PLR2004 - left, top
+            spin.setKeyboardTracking(False)
+            spin.setAccessibleName(text(key))
+            self.place_fields[field] = spin
+            grid.addWidget(QLabel(text(key)), number // 2 * 2, number % 2)
+            grid.addWidget(spin, number // 2 * 2 + 1, number % 2)
+            _ = spin.valueChanged.connect(partial(self._typed, field))
+        self.keep_ratio: QCheckBox = QCheckBox(text("editor.layers.lock"))
+        self.keep_ratio.setChecked(True)
+        self.keep_ratio.setFocusPolicy(Qt.FocusPolicy.NoFocus)
+        grid.addWidget(self.keep_ratio, 4, 0, 1, 2)
+        self.original_button: QPushButton = QPushButton(text("editor.layers.original"))
+        self.fit_button: QPushButton = QPushButton(text("editor.layers.fit"))
+        grid.addWidget(self.original_button, 5, 0)
+        grid.addWidget(self.fit_button, 5, 1)
+        _ = self.original_button.clicked.connect(self._original_size)
+        _ = self.fit_button.clicked.connect(self._fit_layer)
+        return box
 
     def _world_box(self) -> QGroupBox:
         self.world_box: QGroupBox = QGroupBox(text("editor.world"))
@@ -729,20 +845,15 @@ class LandEditorDialog(QDialog):
                 classes["outside"], classes["area"], classes["islands"], classes["americas"]
             )
             self.inside = self.greys != self.classes.outside
-            image = cast("str", found["image"])
-            start = (
-                studio.kinds_of(image, area)
-                if image
-                else self.drafts.load(self.continent, area.picture_shape)
-            )
-            self.sheet = Sheet(cast("int", found["width"]), cast("int", found["height"]), start)
+            self.doc = self._start_drawing(found, area)
         except (studio.StudioError, OSError, ValueError) as error:
             self._fail(str(error))
             return
         self.info = found
         self._poll_timer.start()
-        self.size_label.setText(f"{self.sheet.width} \u00d7 {self.sheet.height}")
-        self.canvas.set_sheet(self.sheet, self._back())
+        self.size_label.setText(f"{self.doc.width} \u00d7 {self.doc.height}")
+        self.canvas.set_doc(self.doc, self._back())
+        self._show_stack()
         self._show_stage("ready")
         self.canvas.fit()
         self.canvas.setFocus()
@@ -753,6 +864,25 @@ class LandEditorDialog(QDialog):
         self._load_known()
         self._load_sketches()
         self._refresh_buttons()
+
+    def _layer_name(self, number: int) -> str:
+        return text("editor.layers.name", number=number)
+
+    def _start_drawing(self, found: dict[str, object], area: LandArea) -> Doc:
+        """The drawing to start from: the layers kept from the last sitting when they show the
+        picture the world has (or the world has none), else that picture as a layer, else
+        nothing."""
+        width, height = cast("int", found["width"]), cast("int", found["height"])
+        image = cast("str", found["image"])
+        flat = studio.kinds_of(image, area) if image else None
+        draft = self.drafts.load(self.continent, area.picture_shape, self._layer_name(1))
+        if draft is not None and (flat is None or np.array_equal(draft.kinds, flat)):
+            return draft
+        if flat is None:
+            return Doc(width, height, self._layer_name(1))
+        return Doc.of(
+            width, height, [LayerInit(without_sea(flat), 0, 0, width, height, self._layer_name(1))]
+        )
 
     def _back(self) -> NDArray[np.uint8]:
         assert self.greys is not None  # noqa: S101 - the sheet is open
@@ -815,7 +945,7 @@ class LandEditorDialog(QDialog):
 
     def _kind_chosen(self, kind: int) -> None:
         self.canvas.kind = kind
-        if self.canvas.tool in {"eraser", "pan"}:
+        if self.canvas.tool in {"eraser", "pan", "move"}:
             self._tool_chosen("brush")
 
     def _pick_kind(self, kind: int) -> None:
@@ -840,56 +970,293 @@ class LandEditorDialog(QDialog):
         self.zoom_button.setText(f"{round(scale * 100)} %")
 
     def _hovered(self, x: int, y: int) -> None:
-        sheet = self.sheet
-        if sheet is None or x < 0 or y < 0:
+        doc = self.doc
+        if doc is None or x < 0 or y < 0:
             self.coordinates.setText("")
             self.under.setText("")
             return
         self.coordinates.setText(f"{x}, {y}")
-        self.under.setText(text(f"editor.kind.{KIND_NAMES[sheet.get(x, y)]}"))
+        self.under.setText(text(f"editor.kind.{KIND_NAMES[doc.get(x, y)]}"))
 
-    # -- the sheet changed -------------------------------------------------------------------
+    # -- the drawing changed -----------------------------------------------------------------
 
-    def _changed(self) -> None:
+    def _changed(self, *, later: bool = False) -> None:
+        """The drawing is another: check it again, keep a draft, and show the layers as they are
+        (now, or once the event that changed them is over)."""
         self.version += 1
         self._schedule_check()
         self._draft_timer.start()
+        if later:
+            self._stack_timer.start()
+        else:
+            self._show_stack()
         self._refresh_buttons()
 
     def _undo(self) -> None:
-        if self.sheet is not None and self.sheet.undo():
+        doc = self.doc
+        if doc is not None and not doc.drawing and not doc.placing and doc.undo():
             self.canvas.refresh()
             self._changed()
 
     def _redo(self) -> None:
-        if self.sheet is not None and self.sheet.redo():
+        doc = self.doc
+        if doc is not None and not doc.drawing and not doc.placing and doc.redo():
             self.canvas.refresh()
             self._changed()
 
-    def take(self, kinds: NDArray[np.uint8]) -> bool:
-        """Put a drawing on the sheet as one step of the undo; whether it differs."""
-        sheet = self.sheet
-        if sheet is None:
+    def _layered(self, made: Layer | None) -> bool:
+        """The drawing took a new layer (or could not): the layers are shown again."""
+        if made is None:
+            self._tell(text("editor.layers.full", count=MAX_LAYERS))
             return False
-        different = sheet.replace(kinds)
-        self.canvas.repaint_all()
-        if different:
-            self._changed()
-        return different
+        self.canvas.refresh()
+        self._changed()
+        return True
+
+    def _free(self) -> Doc | None:
+        """The drawing, when nothing is drawn or moved in it (so that its layers may change)."""
+        doc = self.doc
+        return doc if doc is not None and not doc.drawing and not doc.placing else None
+
+    def add_kinds(self, name: str, kinds: NDArray[np.uint8]) -> bool:
+        """A ready land, a sketch or the game's own land goes onto a layer of its own."""
+        doc = self._free()
+        return doc is not None and self._layered(doc.add_kinds(name, kinds))
 
     def _clear_sheet(self) -> None:
-        sheet = self.sheet
-        if sheet is not None and sheet.clear():
+        doc = self._free()
+        if doc is not None and doc.clear(self._layer_name(1)):
             self.canvas.repaint_all()
             self._changed()
 
+    # -- the layers ----------------------------------------------------------------------------
+
+    def _thumb(self, doc: Doc, layer: Layer) -> QPixmap:
+        key = (layer.rev, layer.left, layer.top, layer.width, layer.height)
+        kept = self._thumbs.get(layer.id)
+        if kept is None or kept[0] != key:
+            kept = (key, layer_thumbnail(layer, doc.width, doc.height))
+            self._thumbs[layer.id] = kept
+        return kept[1]
+
+    def _show_stack(self) -> None:
+        """The layers' list as the drawing has them, the top one first."""
+        doc = self.doc
+        if doc is None:
+            return
+        self._syncing = True
+        _ = self.stack.blockSignals(True)  # noqa: FBT003 - Qt's call
+        self.stack.clear()
+        for layer in reversed(doc.layers):
+            item = QListWidgetItem(layer.name)
+            item.setData(Qt.ItemDataRole.UserRole, layer.id)
+            item.setFlags(
+                Qt.ItemFlag.ItemIsEnabled
+                | Qt.ItemFlag.ItemIsSelectable
+                | Qt.ItemFlag.ItemIsUserCheckable
+                | Qt.ItemFlag.ItemIsEditable
+                | Qt.ItemFlag.ItemIsDragEnabled
+            )
+            item.setCheckState(Qt.CheckState.Checked if layer.visible else Qt.CheckState.Unchecked)
+            item.setIcon(QIcon(self._thumb(doc, layer)))
+            item.setToolTip(text("editor.layers.hide" if layer.visible else "editor.layers.show"))
+            self.stack.addItem(item)
+            if layer.id == doc.active_id:
+                self.stack.setCurrentItem(item)
+        _ = self.stack.blockSignals(False)  # noqa: FBT003 - Qt's call
+        self._syncing = False
+        self._stack_ids = [layer.id for layer in reversed(doc.layers)]
+        alive = {layer.id for layer in doc.layers}
+        self._thumbs = {found: kept for found, kept in self._thumbs.items() if found in alive}
+        self._sync_place()
+        self._refresh_stack_buttons()
+
+    def _refresh_stack_buttons(self) -> None:
+        doc = self.doc
+        ready = self.stage == "ready" and doc is not None and not self.working
+        free = ready and doc is not None and not doc.drawing and not doc.placing
+        index = doc.index_of(doc.active_id) if doc is not None else -1
+        count = len(doc.layers) if doc is not None else 0
+        buttons = self.stack_buttons
+        buttons["add"].setEnabled(free and count < MAX_LAYERS)
+        buttons["duplicate"].setEnabled(free and count < MAX_LAYERS)
+        buttons["merge"].setEnabled(free and index > 0)
+        buttons["up"].setEnabled(free and 0 <= index < count - 1)
+        buttons["down"].setEnabled(free and index > 0)
+        buttons["delete"].setEnabled(free)
+
+    def _stack_action(self, name: str) -> None:
+        doc = self._free()
+        if doc is None:
+            return
+        active = doc.active
+        if name == "add":
+            _ = self._layered(doc.add_layer(self._layer_name(len(doc.layers) + 1)))
+        elif name == "duplicate":
+            copy = text("editor.layers.copy", name=active.name)
+            _ = self._layered(doc.duplicate_layer(active.id, copy))
+        elif name == "merge":
+            if doc.merge_down(active.id):
+                self.canvas.refresh()
+                self._changed()
+            else:
+                self._tell(text("editor.layers.cannot_merge"))
+        elif name == "delete":
+            if doc.remove_layer(active.id):
+                self.canvas.refresh()
+                self._changed()
+        elif doc.move_layer(active.id, doc.index_of(active.id) + (1 if name == "up" else -1)):
+            self.canvas.refresh()
+            self._changed()
+        self.canvas.setFocus()
+
+    def _stack_chosen(self, row: int) -> None:
+        """A row of the list was chosen: that layer is the one drawn on."""
+        doc = self.doc
+        if self._syncing or doc is None or row < 0 or row >= len(self._stack_ids):
+            return
+        if doc.drawing or doc.placing:
+            return
+        if doc.select(self._stack_ids[row]):
+            self.canvas.update()
+            self._sync_place()
+            self._refresh_stack_buttons()
+            self.canvas.setFocus()
+
+    def _stack_edited(self, item: QListWidgetItem) -> None:
+        """A row was shown or hidden (its check) or renamed (its text)."""
+        doc = self._free()
+        if self._syncing or doc is None:
+            return
+        layer = doc.layer(cast("int", item.data(Qt.ItemDataRole.UserRole)))
+        if layer is None:
+            return
+        done = doc.set_visible(layer.id, item.checkState() == Qt.CheckState.Checked)
+        name = item.text().strip()
+        if name and name != layer.name:
+            done = doc.rename_layer(layer.id, name) or done
+        self.canvas.refresh()
+        self._changed(later=True)
+        if not done:
+            self._stack_timer.start()  # an empty name is put back
+        self.canvas.setFocus()
+
+    def _stack_moved(self) -> None:
+        """A row was dragged to another place: the layer goes there."""
+        doc = self._free()
+        if self._syncing or doc is None:
+            return
+        now = [
+            cast("int", self.stack.item(row).data(Qt.ItemDataRole.UserRole))
+            for row in range(self.stack.count())
+        ]
+        before = self._stack_ids
+        moved = next(
+            (
+                one
+                for one in now
+                if [other for other in now if other != one]
+                == [other for other in before if other != one]
+            ),
+            None,
+        )
+        if moved is not None and now != before:
+            _ = doc.move_layer(moved, len(now) - 1 - now.index(moved))
+            self.canvas.refresh()
+        self._changed(later=True)
+
+    def _touched(self) -> None:
+        """The canvas chose another layer or moved one: the numbers (and the row) follow."""
+        doc = self.doc
+        if doc is None:
+            return
+        if self._stack_ids and doc.active_id in self._stack_ids:
+            row = self._stack_ids.index(doc.active_id)
+            if self.stack.currentRow() != row:
+                _ = self.stack.blockSignals(True)  # noqa: FBT003 - Qt's call
+                self.stack.setCurrentRow(row)
+                _ = self.stack.blockSignals(False)  # noqa: FBT003 - Qt's call
+        self._sync_place()
+        self._refresh_stack_buttons()
+
+    def _sync_place(self) -> None:
+        """What the numbers of position and size say: the frame of the layer drawn on."""
+        doc = self.doc
+        frame = frame_of(doc.active) if doc is not None else None
+        self._syncing = True
+        for field, spin in self.place_fields.items():
+            spin.setEnabled(frame is not None)
+            if frame is not None:
+                spin.setValue(cast("int", getattr(frame, field)))
+        self._syncing = False
+        original = original_frame(doc.active) if doc is not None else None
+        free = doc is not None and not doc.drawing and not doc.placing
+        self.original_button.setEnabled(
+            free and frame is not None and original is not None and original != frame
+        )
+        self.fit_button.setEnabled(free and frame is not None and self.inside is not None)
+
+    def _set_place(self, frame: Rect) -> None:
+        doc = self._free()
+        if doc is None:
+            return
+        if doc.set_rect(doc.active_id, frame):
+            self.canvas.refresh()
+            self._changed()
+        else:
+            self._sync_place()
+
+    def _typed(self, field: str, value: int) -> None:
+        """A number of position or size was typed."""
+        doc = self.doc
+        if self._syncing or doc is None:
+            return
+        frame = frame_of(doc.active)
+        if frame is None:
+            return
+        found = {"left": frame.left, "top": frame.top, "width": frame.width, "height": frame.height}
+        found[field] = value
+        if self.keep_ratio.isChecked():
+            ratio = frame.width / frame.height
+            if field == "width":
+                found["height"] = max(1, int(value / ratio + 0.5))
+            elif field == "height":
+                found["width"] = max(1, int(value * ratio + 0.5))
+        self._set_place(Rect(found["left"], found["top"], found["width"], found["height"]))
+
+    def _original_size(self) -> None:
+        doc = self.doc
+        original = original_frame(doc.active) if doc is not None else None
+        if original is not None:
+            self._set_place(original)
+
+    def _fit_layer(self) -> None:
+        doc, inside = self.doc, self.inside
+        frame = frame_of(doc.active) if doc is not None else None
+        if frame is None or inside is None:
+            return
+        rows, columns = np.nonzero(inside)
+        area = (
+            Box(int(columns.min()), int(rows.min()), int(columns.max()), int(rows.max()))
+            if rows.size
+            else Box(0, 0, inside.shape[1] - 1, inside.shape[0] - 1)
+        )
+        self._set_place(fit_rect(frame, area))
+
+    def _nudge(self, dx: int, dy: int) -> None:
+        """Move what is on the layer drawn on by a few pixels (the arrow keys of the move tool)."""
+        doc = self._free()
+        frame = frame_of(doc.active) if doc is not None else None
+        if doc is not None and frame is not None:
+            self._set_place(Rect(frame.left + dx, frame.top + dy, frame.width, frame.height))
+
     def _refresh_buttons(self) -> None:
-        sheet = self.sheet
-        ready = self.stage == "ready" and sheet is not None
+        doc = self.doc
+        ready = self.stage == "ready" and doc is not None
         controller = self.controller
-        self.undo_button.setEnabled(ready and sheet is not None and sheet.can_undo)
-        self.redo_button.setEnabled(ready and sheet is not None and sheet.can_redo)
-        empty = sheet is None or sheet.empty
+        self.undo_button.setEnabled(ready and doc is not None and doc.can_undo)
+        self.redo_button.setEnabled(ready and doc is not None and doc.can_redo)
+        empty = doc is None or doc.empty
         refused = self.report is None or cast("str", self.report["refusal"]) != ""
         usable = ready and not self.working and not self.checking and not refused
         self.use_button.setEnabled(usable)
@@ -926,6 +1293,7 @@ class LandEditorDialog(QDialog):
             if sketching
             else text("editor.sketch_run")
         )
+        self._refresh_stack_buttons()
         self._show_verdict()
 
     def _show_verdict(self) -> None:
@@ -945,10 +1313,10 @@ class LandEditorDialog(QDialog):
         self._refresh_buttons()
 
     def _run_check(self) -> None:
-        sheet, area, settings = self.sheet, self.area, self.settings
-        if sheet is None or area is None or settings is None:
+        doc, area, settings = self.doc, self.area, self.settings
+        if doc is None or area is None or settings is None:
             return
-        kinds = sheet.kinds.copy()
+        kinds = doc.kinds.copy()
         _ = self._work.submit("check", lambda: studio.report_of(kinds, area, settings))
 
     def _show_report(self, report: dict[str, object]) -> None:
@@ -998,7 +1366,7 @@ class LandEditorDialog(QDialog):
     def _start_clicked(self, item: QListWidgetItem) -> None:
         kinds = item.data(Qt.ItemDataRole.UserRole + 1)
         if isinstance(kinds, np.ndarray):
-            _ = self.take(cast("NDArray[np.uint8]", kinds))
+            _ = self.add_kinds(item.text(), cast("NDArray[np.uint8]", kinds))
 
     def _own_land(self) -> str:
         return (
@@ -1106,15 +1474,15 @@ class LandEditorDialog(QDialog):
     # -- added terrain ---------------------------------------------------------------------------
 
     def _decorate(self) -> None:
-        sheet = self.sheet
-        if sheet is None or self.working:
+        doc = self._free()
+        if doc is None or self.working:
             return
         parts = [name for name, check in self.adds.items() if check.isChecked()]
         if not parts:
             return
         self.working = True
         self._decorations += 1
-        kinds, seed = sheet.kinds.copy(), self.seed + self._decorations
+        kinds, seed = doc.kinds.copy(), self.seed + self._decorations
         _ = self._work.submit("decorate", lambda: studio.decorated(kinds, seed, parts))
         self._refresh_buttons()
 
@@ -1128,12 +1496,12 @@ class LandEditorDialog(QDialog):
             self.bring(Path(chosen))
 
     def bring(self, path: Path) -> None:
-        """A picture dropped on the editor, or chosen, goes onto the sheet."""
+        """A picture dropped on the editor, or chosen, goes onto the sheet as a layer of its own."""
         area = self.area
         if area is None or self.working or self.stage != "ready":
             return
         self.working = True
-        _ = self._work.submit("import", lambda: studio.imported(area, path))
+        _ = self._work.submit("import", lambda: studio.layer_of(area, path), path)
         self._refresh_buttons()
 
     def _use_as_is(self) -> None:
@@ -1151,8 +1519,8 @@ class LandEditorDialog(QDialog):
         self.accept()
 
     def _export_picture(self) -> None:
-        sheet = self.sheet
-        if sheet is None:
+        doc = self.doc
+        if doc is None:
             return
         chosen, _ = QFileDialog.getSaveFileName(
             self, text("editor.export"), str(Path.home() / "new-world-land.png"), "PNG (*.png)"
@@ -1160,7 +1528,7 @@ class LandEditorDialog(QDialog):
         if not chosen:
             return
         try:
-            _ = Path(chosen).write_bytes(studio.kinds_png(sheet.kinds))
+            _ = Path(chosen).write_bytes(studio.kinds_png(doc.kinds))
         except OSError as error:
             _ = QMessageBox.warning(self, text("editor.export"), explain(error))
             return
@@ -1181,10 +1549,10 @@ class LandEditorDialog(QDialog):
         self._tell(text("picture_saved", path=chosen))
 
     def _use(self) -> None:
-        sheet = self.sheet
-        if sheet is None or not self.use_button.isEnabled():
+        doc = self.doc
+        if doc is None or not self.use_button.isEnabled():
             return
-        problem = self.controller.use_land_picture(studio.kinds_png(sheet.kinds), self.continent)
+        problem = self.controller.use_land_picture(studio.kinds_png(doc.kinds), self.continent)
         if problem:
             _ = QMessageBox.warning(self, text("editor.title"), problem)
             return
@@ -1200,7 +1568,7 @@ class LandEditorDialog(QDialog):
         elif name == "decorate":
             self._decorated(payload)
         elif name == "import":
-            self._imported(payload)
+            self._imported(payload, tag)
         elif (
             isinstance(tag, tuple)
             and isinstance(payload, np.ndarray)
@@ -1211,34 +1579,46 @@ class LandEditorDialog(QDialog):
             self._fill_tile(group, index, cast("NDArray[np.uint8]", payload))
 
     def _decorated(self, payload: object) -> None:
+        """The terrain the generator made comes onto a layer of its own, above the others."""
         self.working = False
-        if isinstance(payload, np.ndarray):
-            if not self.take(cast("NDArray[np.uint8]", payload)):
+        doc = self.doc
+        if isinstance(payload, np.ndarray) and doc is not None:
+            if doc.drawing or doc.placing:
                 self._tell(text("editor.nothing_added"))
+            else:
+                made = doc.add_difference(
+                    text("editor.decorate"), cast("NDArray[np.uint8]", payload)
+                )
+                if made is None:
+                    self._tell(text("editor.nothing_added"))
+                else:
+                    _ = self._layered(made)
         elif isinstance(payload, Exception):
             self._tell(explain(payload))
         self._refresh_buttons()
 
-    def _imported(self, payload: object) -> None:
+    def _imported(self, payload: object, path: object) -> None:
+        """A picture from a file comes onto a layer of its own, at its own size, where the
+        generator would lay it on the sheet; it can be moved and resized from there."""
         self.working = False
+        doc = self._free()
         if isinstance(payload, Exception):
             _ = QMessageBox.warning(self, text("editor.import"), explain(payload))
-        elif isinstance(payload, dict) and self.area is not None:
-            got = cast("dict[str, str]", payload)
-            try:
-                _ = self.take(studio.kinds_of(got["image"], self.area))
-            except studio.StudioError as error:
-                _ = QMessageBox.warning(self, text("editor.import"), str(error))
-            else:
-                if got["fit"] in {"stretched", "centered"}:
-                    self._tell(text(f"editor.fit.{got['fit']}"))
+        elif isinstance(payload, tuple) and doc is not None:
+            kinds, how, rect = cast(
+                "tuple[NDArray[np.uint8], str, tuple[int, int, int, int]]", payload
+            )
+            name = Path(str(path)).stem or self._layer_name(len(doc.layers) + 1)
+            made = doc.add_layer(name, LayerInit(without_sea(kinds), *rect))
+            if self._layered(made) and how in {"stretched", "centered"}:
+                self._tell(text(f"editor.fit.{how}"))
         self._refresh_buttons()
 
     # -- drafts and closing --------------------------------------------------------------------
 
     def _save_draft(self) -> None:
-        if self.sheet is not None and self.version > 0:
-            self.drafts.save(self.continent, self.sheet.kinds)
+        if self.doc is not None and self.version > 0:
+            self.drafts.save(self.continent, self.doc)
 
     def _choose(self, key: str) -> None:
         """Go to another continent's sheet: this one's draft is kept, its pictures are let go."""
@@ -1252,7 +1632,9 @@ class LandEditorDialog(QDialog):
             self._work.cancel(name)
         self.working = False
         self.checking = False
-        self.sheet = None
+        self.doc = None
+        self._stack_ids = []
+        self.stack.clear()
         self.report = None
         self.lines = []
         self.version = 0
@@ -1283,18 +1665,26 @@ class LandEditorDialog(QDialog):
         else:
             super().keyPressEvent(event)
 
-    def _key(self, event: QKeyEvent) -> bool:
+    def _key(self, event: QKeyEvent) -> bool:  # noqa: PLR0912 - one key, one action
         """Carry out a key of the editor; whether it was one."""
         control = bool(event.modifiers() & Qt.KeyboardModifier.ControlModifier)
+        shift = bool(event.modifiers() & Qt.KeyboardModifier.ShiftModifier)
         key = event.key()
         if control and key in {Qt.Key.Key_Z, Qt.Key.Key_Y}:
-            if key == Qt.Key.Key_Y or event.modifiers() & Qt.KeyboardModifier.ShiftModifier:
+            if key == Qt.Key.Key_Y or shift:
                 self._redo()
             else:
                 self._undo()
             return True
+        if control and key in LAYER_KEYS and (shift or key != Qt.Key.Key_N.value):
+            self._stack_action(LAYER_KEYS[key])
+            return True
         if control or event.modifiers() & Qt.KeyboardModifier.AltModifier:
             return False
+        if self.canvas.tool == "move" and key in ARROWS:
+            step_x, step_y = ARROWS[key]
+            self._nudge(step_x * (10 if shift else 1), step_y * (10 if shift else 1))
+            return True
         letter = event.text().lower()
         if letter in TOOL_KEYS:
             self._tool_chosen(TOOL_KEYS[letter])
