@@ -1755,7 +1755,13 @@ def _sea_cells(  # noqa: PLR0913 - partition inputs and the physical replacement
     """Partition actual ocean routes separately from ordinary water."""
     if algorithm >= epoch.COMPACT_SEAS:
         return _compact_sea_cells(
-            ocean, key=key, spacing=spacing, smallest=smallest, bands=bands, domain=domain
+            ocean,
+            key=key,
+            spacing=spacing,
+            smallest=smallest,
+            bands=bands,
+            domain=domain,
+            tiled=algorithm < epoch.CLEAN_SEAS,
         )
 
     def sea_part(mask: NDArray[np.bool_]) -> NDArray[np.int32]:
@@ -1809,11 +1815,12 @@ def _compact_sea_cells(  # noqa: PLR0913 - partition inputs and the physical rep
     smallest: int,
     bands: NDArray[np.bool_] | None,
     domain: NDArray[np.bool_] | None,
+    tiled: bool,
 ) -> NDArray[np.int32]:
     """The sea cells of epoch 64 (``epoch.COMPACT_SEAS``, ``rnw.seacells``): compact pieces of
     water of one size, divided on the way through the water. The crossings are chains of cells
     along their centre lines, as before; their sites keep their places."""
-    labels = partition_sea(ocean, key, spacing=spacing, bands=bands, domain=domain)
+    labels = partition_sea(ocean, key, spacing=spacing, bands=bands, domain=domain, tiled=tiled)
     parts = label_components(labels)
     del labels
     cells = merge_small(np.where(ocean, parts, -1).astype(np.int32), smallest)

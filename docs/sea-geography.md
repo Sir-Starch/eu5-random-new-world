@@ -125,6 +125,76 @@ wide, a sea of deep cells and not a lane. Courses now run through the shallow st
 chain that continues the straight path through a junction is the course and not a branch, and a cell
 with eight or more lane cells within 2.2 typical cells (a wide stretch) carries no arrow. [V-EXEC]
 
+**Clean sea cells, 1.4.0 / pending epoch 65 (2026-11-29, C566):** the owner's report on the world
+*The Sundered Coil* (America with a drawn land mask and expanded oceans) was long thin tails,
+cells with many neighbours, short stubs of cells that run into closed ocean (some with
+currents), a "visual" grid that did not match the locations lens, and strips of impassable water
+between sea locations, usually round vanilla islands. Measured on the written files
+(`locations.png`, `default.map`, the templates), 1.3.0 and 1.4.0 before this change gave the same
+numbers: these were gaps of 1.3.0 (C558 had checked area, size ratio, neighbours and folds, not
+shape, stubs or strips). The causes:
+
+- **Tiles.** The open-water grid of epoch 64 (`seacells._grid`) is made of complete axis-aligned
+  rectangles. The lens draws the raster, so it shows the squares; the default view draws the
+  borders as smoothed curves that cut a square's corners, round a row of tiles and leave gaps where
+  lines meet. [V-GAME owner's screenshots of one place with and without the lens; the smoothing
+  is [INFERRED] from them, not read from the engine.] In the owner's world 73 of 1,549 navigable
+  cells were rectangles with a fill above 0.96, and 63 of them touched closed ocean.
+- **The edge of the domain.** `seacells.layout` took the straight edge of the generated domain
+  for a shore, so a column or two of right-angled coastal cells ran along every border with a
+  retained closed ocean, and the cells that ended there were passable stubs.
+- **Strips.** `eu5_canvas.select_canvas` kept the part of a closed ocean that a canvas left as
+  an identity of its own without regard for its width (the thickness rule decides only whether a
+  whole remainder is taken). A part a few pixels wide and 240–400 long stayed between island
+  rings, lanes and cells as a wasteland strip.
+
+From epoch 65 (`epoch.CLEAN_SEAS`):
+
+- **No tiles.** `seacells.partition(..., tiled=False)` divides open water into relaxed cells like
+  the shore bands (obtuse corners, the same size), and `layout` receives the domain so that its
+  edge is no shore. Epochs before 65 keep the tiles and the shore edge.
+- **Thin arms of closed ocean.** `eu5_canvas.thin_arms` finds the pixels of a retained closed
+  zone that an opening of 15 pixels (half of `MIN_THICKNESS_PX`) removes and that lie within 15
+  pixels of canvas water. `select_canvas` (for expanded canvases) and
+  `continent_domains._without_slits` (worlds of several continents, by the nearest canvas) give
+  them to the canvas. Water within 15 pixels of a shore no canvas holds stays retained, so the
+  Old World's coasts keep their buffer, and so do arms far from every canvas (the game's own).
+  The contact between a retained sea and a closed ocean zone that such an arm carried is no route:
+  `_check_world` treats it like the shared-ocean case (`impassable_ocean_edges`) from epoch 65.
+
+Measured on the same world and code (the owner's, `rnw world` into a scratch folder, the same
+installed 1.4.9 files):
+
+| | 1.3.0 | epoch 65 |
+|---|---|---|
+| rectangular cells | 73 | 0 |
+| navigable generated cells | 1,549 | 1,596 |
+| cells above 1.8 times the median / above 2.5 | 19 / 4 | 23 / 2 |
+| passable cells without land that touch closed ocean, with at most two navigable neighbours | 14 | 5 |
+| currents pointing more than 60° from every navigable neighbour | 9 | 2 |
+| closed-ocean arms under about 40 px wide beside two or more generated cells | 12 | 7 |
+| cells with at least ten sea neighbours / most | 7 / 10 | 7 / 11 |
+| cells with more than 40 % of their pixels in parts under 60 px | 248 | 227 |
+
+The two long strips at the Pacific join (230 and 392 pixels, beside seven and nine cells) are
+gone and the island rings touch the cells round them; the seven arms that remain are 44–98
+pixels long. Of the five cells with at most two navigable neighbours, three lie on the polar edge
+of the map and two continue into the game's own water. Two currents still point away from every
+neighbour. The cells with many neighbours are in the dense archipelagos of the game's own small
+zones, and the cells that stay thin are straits, inland seas and coasts. The measuring scripts
+are not part of the repository; the numbers can be reproduced by exporting the code and counting on
+`locations.png`.
+
+The world of America, Africa and Oceania (continents seed 7) exports without a validator error at
+epoch 65 and, counted the same way on the written files, changes less, because it had no
+rectangular cells in the written raster to begin with: navigable generated cells 1,974 against
+2,006, currents pointing into a wall 4 against 0, passable cells without land that touch closed
+ocean and have at most two navigable neighbours 5 against 1, cells with more than 40 % of their
+pixels in parts under 60 px 151 against 127, arms beside two or more generated cells 10 against 9.
+Two cells with many neighbours remain exactly as in epoch 64: a polar band that spans the width of
+the map (38 neighbours, 30 times the median area) and a cell in the Pacific (33 neighbours).
+They are not part of this change.
+
 **Compact sea cells, 1.3.0 / pending epoch 64 (2026-11-24):** the owner's report was that generated
 sea cells looked grown like land cells: crooked outlines, tails, a few cells with access to far
 more neighbours than usual, and huge cells that let a ship be on both sides of a strait, where a

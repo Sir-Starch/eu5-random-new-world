@@ -325,11 +325,13 @@ def test_a_cached_canvas_is_the_selected_one_and_is_not_selected_again(
     canvas = _canvas()
     calls: list[tuple[int, bool]] = []
 
-    def select(_map: object, band: int, *, expanded: bool) -> Canvas:
+    def select(_map: object, band: int, *, expanded: bool, algorithm: int = 0) -> Canvas:
+        _ = algorithm
         calls.append((band, expanded))
         return canvas
 
-    def plain_select(_map: object, _band: int, *, expanded: bool) -> Canvas:
+    def plain_select(_map: object, _band: int, *, expanded: bool, algorithm: int = 0) -> Canvas:
+        _ = algorithm
         assert not expanded
         return plain
 
@@ -355,7 +357,8 @@ def test_a_cached_canvas_is_the_selected_one_and_is_not_selected_again(
 def test_a_damaged_canvas_fails_instead_of_being_selected_again(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    def select(_map: object, _band: int, *, expanded: bool) -> Canvas:
+    def select(_map: object, _band: int, *, expanded: bool, algorithm: int = 0) -> Canvas:
+        _ = algorithm
         assert expanded
         return _canvas()
 

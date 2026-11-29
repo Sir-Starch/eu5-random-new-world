@@ -191,17 +191,22 @@ def _compact_islands(solid: NDArray[np.int64], step: int, spacing: int) -> NDArr
     return land & small[parts]
 
 
-def layout(ocean: NDArray[np.bool_], spacing: int) -> Layout:
+def layout(
+    ocean: NDArray[np.bool_], spacing: int, *, domain: NDArray[np.bool_] | None = None
+) -> Layout:
     """The coarse raster of ``ocean`` and its regions: the bands along the coast and the straits.
 
     Whatever is not ocean is the shore the bands follow: the land, the lakes and the edge of the
     generated domain, where the cells lie along the edge as they lie along a coast. Distances and
     the coarse partition can run across a small island. The true water mask still excludes it
     when the full-resolution cells are drawn.
+
+    With a ``domain`` (epoch 65) the edge of the generated domain is no shore: only land and lakes
+    are, so the cells beside the edge are ordinary cells cut by it, not two rows of rectangles.
     """
     step = coarse_step(spacing)
     mass = _mass(ocean, step)
-    solid = _mass(~ocean, step)
+    solid = _mass(~ocean if domain is None else ~ocean & domain, step)
     covered = _compact_islands(solid, step, spacing)
     water = (mass > 0) | covered
     land = (2 * solid >= step * step) & ~covered
@@ -343,16 +348,22 @@ def _grid(
     return np.repeat(np.repeat(tiles, np.diff(rows), axis=0), np.diff(columns), axis=1)
 
 
-def partition(
+def partition(  # noqa: PLR0913 - the water, its key, the grid and what is open.
     ocean: NDArray[np.bool_],
     key: int,
     *,
     spacing: int,
     bands: NDArray[np.bool_] | None = None,
     domain: NDArray[np.bool_] | None = None,
+    tiled: bool = True,
 ) -> NDArray[np.int32]:
-    """Lay out the offshore grid and solve the water along its coasts at the original resolution."""
-    flags = layout(ocean, spacing)
+    """Lay out the offshore grid and solve the water along its coasts at the original resolution.
+
+    ``tiled`` keeps whole grid tiles in open water as drawn (epoch 64). Without it (epoch 65,
+    ``epoch.CLEAN_SEAS``) all the water is relaxed into cells with obtuse corners: the game
+    redraws a border as a smoothed curve, so a right-angled tile is drawn as a different shape.
+    """
+    flags = layout(ocean, spacing, domain=None if tiled else domain)
     rows, columns = jittered_sites(key, ocean.shape, spacing)
     pinned_rows = np.empty(0, dtype=np.int64)
     pinned_columns = np.empty(0, dtype=np.int64)
@@ -372,6 +383,7 @@ def partition(
         pinned_rows=pinned_rows,
         pinned_columns=pinned_columns,
         spacing=spacing,
+        tiled=tiled,
     )
 
 
@@ -384,9 +396,13 @@ def _draw(  # noqa: PLR0913 - the mesh, size and two sets of coordinates.
     pinned_rows: NDArray[np.int64],
     pinned_columns: NDArray[np.int64],
     spacing: int,
+    tiled: bool,
 ) -> NDArray[np.int32]:
     step = flags.step
-    tiles = _grid(flags, spacing, pinned_rows // step, pinned_columns // step)
+    if tiled:
+        tiles = _grid(flags, spacing, pinned_rows // step, pinned_columns // step)
+    else:
+        tiles = np.full(flags.water.shape, -1, dtype=np.int32)
     water = flags.water & (tiles < 0)
     bands = np.where(water, np.minimum(flags.depth // flags.band, BANDS) + 1, 0)
     bands[flags.neck & water] = BANDS + 2

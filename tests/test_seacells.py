@@ -220,6 +220,7 @@ def test_pinned_sites_keep_their_place() -> None:
         pinned_rows=pin_rows,
         pinned_columns=pin_columns,
         spacing=SPACING,
+        tiled=True,
     )
     assert labels[150, 100] == 0
     assert labels[150, 300] == 1
@@ -239,7 +240,42 @@ def test_the_previous_epoch_still_divides_the_sea_with_straight_distance() -> No
     current = newworld._sea_cells(  # pyright: ignore[reportPrivateUsage]
         ocean, key=9, spacing=40, smallest=30, bands=None
     )
-    assert np.array_equal(new, current)
+    clean = newworld._sea_cells(  # pyright: ignore[reportPrivateUsage]
+        ocean, key=9, spacing=40, smallest=30, bands=None, algorithm=epoch.CLEAN_SEAS
+    )
+    assert np.array_equal(clean, current)
     assert not np.array_equal(old, new)
     assert np.array_equal(old >= 0, ocean)
     assert np.array_equal(new >= 0, ocean)
+
+
+def test_the_clean_switch_is_part_of_the_epoch_table() -> None:
+    assert epoch.SWITCHES["CLEAN_SEAS"] == epoch.CLEAN_SEAS == 65
+
+
+def test_without_tiles_no_open_cell_is_a_rectangle() -> None:
+    """The game redraws a border as a smoothed curve, so a right-angled tile is drawn as another
+    shape: from epoch 65 open water is relaxed into cells with obtuse corners."""
+    ocean = np.ones((420, 480), dtype=np.bool_)
+    labels = seacells.partition(ocean, 5, spacing=SPACING, tiled=False)
+    cells = [int(cell) for cell in np.unique(labels) if cell >= 0]
+    rectangles = 0
+    for cell in cells:
+        rows, columns = np.nonzero(labels == cell)
+        box = (np.ptp(rows) + 1) * (np.ptp(columns) + 1)
+        rectangles += int(len(rows) >= 0.96 * box)
+    assert len(cells) > 30
+    assert rectangles <= len(cells) // 20
+    tiled = seacells.partition(ocean, 5, spacing=SPACING, tiled=True)
+    assert not np.array_equal(tiled, labels)
+
+
+def test_the_edge_of_the_domain_is_no_shore_when_the_sea_is_clean() -> None:
+    domain = np.zeros((420, 480), dtype=np.bool_)
+    domain[:, :300] = True
+    ocean = domain.copy()
+    shore = seacells.layout(ocean, SPACING)
+    open_edge = seacells.layout(ocean, SPACING, domain=domain)
+    near = slice(None), slice(280 // shore.step, 295 // shore.step)
+    assert (shore.depth[near] < shore.band * seacells.BANDS).any()
+    assert (open_edge.depth[near] >= open_edge.band * seacells.BANDS).all()

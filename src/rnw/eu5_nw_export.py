@@ -1741,8 +1741,14 @@ def _check_world(  # noqa: C901, PLR0913, PLR0915, PLR0917 - check the raster an
     inland_sizes: NDArray[np.int64] | None = None,
     iberian_link: bool = False,
     outside_water: Collection[int] | None = None,
+    algorithm: int = epoch.CURRENT,
 ) -> tuple[dict[str, int], frozenset[int]]:
     """Connectivity, sea reachability and Old World contact preservation.
+
+    A contact between a retained sea and a closed ocean zone is no route. A world of several
+    continents never kept it when a canvas replaced the shared water; from
+    ``epoch.CLEAN_SEAS`` any world may lose it where the canvas takes the thin arm of closed
+    ocean that carried it.
 
     ``final`` is the label raster of the finished map (``_final_labels``). Also returns the
     vanilla locations that touch a generated one, which the selection cover reads.
@@ -1802,12 +1808,18 @@ def _check_world(  # noqa: C901, PLR0913, PLR0915, PLR0917 - check the raster an
         if world.wrap_x
         else set[tuple[int, int]]()
     )
+    closed_edges = world.wrap_x or algorithm >= epoch.CLEAN_SEAS
+    closed_oceans = (
+        oceans
+        if world.wrap_x
+        else frozenset(key for key in continents if key.endswith("_ocean_continent"))
+    )
     impassable_ocean_edges = {
         pair
         for pair in lost
-        if world.wrap_x
+        if closed_edges
         and all(sea[i] for i in pair)
-        and any(game_map.ambiguous[i] and continents[i] in oceans for i in pair)
+        and any(game_map.ambiguous[i] and continents[i] in closed_oceans for i in pair)
     }
     missing = sorted(set(lost) - linked - impassable_ocean_edges)
     if missing:
@@ -4424,6 +4436,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
             game_map,
             settings.new_world.ocean_band_px,
             expanded=bool(settings.new_world.expand_oceans or settings.new_world.landform),
+            algorithm=settings.algorithm,
         ),
     )
     vanilla_waters = read_waters(_read(game_dir, TEMPLATES))
@@ -4638,6 +4651,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
             identities.result()[1],
             shapes.zones,
             settings.new_world,
+            algorithm=settings.algorithm,
         ),
     )
     store, vanilla_attributes, new_world_keys, calibration = reads.result()
@@ -4819,6 +4833,7 @@ class CompositionInputs:
     sea_circuit: bool
     iberia_connection: str = "off"
     require_vanilla_asia_connection: bool = False
+    algorithm: int = epoch.CURRENT
 
     def plan(self, game_map: Eu5Map, seed: int) -> tuple[Domain, ...]:
         """The continents' domains, as the export plans them for ``seed``."""
@@ -4832,6 +4847,7 @@ class CompositionInputs:
                 iberia_connection=self.iberia_connection,
                 retained_tolls=self.retained_tolls,
                 closed_waters=self.closed_waters,
+                algorithm=self.algorithm,
             )
         )
 
@@ -4870,6 +4886,7 @@ def composition_inputs(game_dir: Path, settings: Settings) -> CompositionInputs:
         require_vanilla_asia_connection=any(
             region.require_vanilla_asia_connection for region in settings.continents.regions
         ),
+        algorithm=settings.algorithm,
     )
 
 
@@ -5348,6 +5365,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             inland_sizes=_inland_sizes(shared, shapes.coast, geography),
             iberian_link=any(region.domain.join_iberia for region in regions),
             outside_water=shapes.coast.outside_water,
+            algorithm=settings.algorithm,
         ),
     )
     _check_land_links(regions, checks)

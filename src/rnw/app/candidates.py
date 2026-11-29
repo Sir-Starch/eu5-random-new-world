@@ -262,6 +262,7 @@ def _canvas(game_dir: Path, settings: Settings, cache: Path | None) -> Canvas:
             game_map,
             shape.ocean_band_px,
             expanded=bool(shape.expand_oceans or shape.landform),
+            algorithm=settings.algorithm,
         ),
     )
 

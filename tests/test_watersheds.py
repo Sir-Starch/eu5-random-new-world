@@ -56,6 +56,8 @@ from tests.fakes import SIZES
 if TYPE_CHECKING:
     from collections.abc import Callable
 
+    from numpy.typing import NDArray
+
     from rnw.eu5_biomes import ClimateGrid
     from rnw.eu5_canvas import Canvas
     from rnw.eu5_map import Eu5Map
@@ -1116,6 +1118,15 @@ def _beside_retained_land(algorithm: int, retained: int | None) -> NewWorld:
     )
 
 
+def _land_partition(world: NewWorld) -> NDArray[np.int32]:
+    """The land cells' partition of the raster, whatever the sea cells are numbered."""
+    land = np.array([kind is CellClass.LAND for kind in world.classes], dtype=bool)
+    on_land = (world.labels >= 0) & land[np.maximum(world.labels, 0)]
+    cells = np.where(on_land, world.labels, -1)
+    present = np.unique(cells[on_land])
+    return np.where(on_land, np.searchsorted(present, cells), -1).astype(np.int32)
+
+
 def _px_of_cells_touching(world: NewWorld, rows: slice, column: int) -> list[int]:
     cells = np.unique(world.labels[rows, column])
     return sorted(
@@ -1133,10 +1144,12 @@ def test_cells_beside_retained_land_grow_from_its_locations_from_epoch_65_only()
     # no epoch has any, as in a land beside a retained neighbour that has none.
     older = _beside_retained_land(epoch.CONTACT_SIZES - 1, retained)
     assert np.array_equal(older.labels, ignored.labels)
-    assert np.array_equal(_beside_retained_land(epoch.CONTACT_SIZES, None).labels, ignored.labels)
+    # The sea is cut another way from epoch 65 (``CLEAN_SEAS``): compare the land alone.
+    kept = _land_partition(ignored)
+    assert np.array_equal(_land_partition(_beside_retained_land(epoch.CONTACT_SIZES, None)), kept)
     # Locations much larger than the plan's cells do not bind it.
     huge = _beside_retained_land(epoch.CONTACT_SIZES, 10**7)
-    assert np.array_equal(huge.labels, ignored.labels)
+    assert np.array_equal(_land_partition(huge), kept)
     graded = _beside_retained_land(epoch.CONTACT_SIZES, retained)
     # The cell that met the patch was ten times the size of its locations, and now they are
     # cells within a few times it, as the neighbours of vanilla's locations are.

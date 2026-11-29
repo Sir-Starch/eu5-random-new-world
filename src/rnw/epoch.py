@@ -162,6 +162,9 @@ DISPERSED_STATES: Final[int] = (
     65  # 1.4.0: a continent's hearths and state land follow its planned share; Africa plans less.
 )
 CONTACT_SIZES: Final[int] = 65  # 1.4.0: cells beside retained land grade from its locations' sizes.
+CLEAN_SEAS: Final[int] = (
+    65  # 1.4.0: no right-angled sea tiles, the domain edge is no shore, thin closed arms are taken.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -186,6 +189,7 @@ SWITCHES: Final[dict[str, int]] = {
     "HABITABLE_AFRICAN_HOLDINGS": HABITABLE_AFRICAN_HOLDINGS,
     "DISPERSED_STATES": DISPERSED_STATES,
     "CONTACT_SIZES": CONTACT_SIZES,
+    "CLEAN_SEAS": CLEAN_SEAS,
 }
 
 

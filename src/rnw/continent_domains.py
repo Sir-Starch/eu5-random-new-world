@@ -13,7 +13,15 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw.eu5_canvas import NEW_WORLD, CanvasError, roll_for, select_canvas
+from rnw import epoch
+from rnw.eu5_canvas import (
+    NEW_WORLD,
+    SLIT_RADIUS,
+    CanvasError,
+    roll_for,
+    select_canvas,
+    thin_arms,
+)
 from rnw.eu5_pacific import IslandGroup, ocean_island_groups
 from rnw.islands import Footprint
 from rnw.model import CellClass
@@ -25,6 +33,7 @@ from rnw.topology import (
     adjacency_pairs,
     distance_from,
     label_components,
+    nearest_label,
     unpack_pairs,
 )
 from rnw.watersheds import DENSITY_STEP
@@ -86,6 +95,7 @@ EURASIAN_LINES: Final[tuple[tuple[int, int], ...]] = (
 NAVAL_ANCHORS: Final[frozenset[str]] = frozenset(
     {"cape_lecton", "dardanelles", "gulf_patras", "favaritx_cape"}
 )
+SLIT_ROWS: Final[int] = 512
 
 
 @dataclass(frozen=True, slots=True)
@@ -295,11 +305,14 @@ def _coastal_claim(
     return claim & open_[labels]
 
 
-def _legacy_domain(game_map: Eu5Map, settings: NewWorldSettings) -> Domain:
+def _legacy_domain(
+    game_map: Eu5Map, settings: NewWorldSettings, algorithm: int = epoch.CURRENT
+) -> Domain:
     canvas = select_canvas(
         game_map,
         settings.ocean_band_px,
         expanded=bool(settings.expand_oceans or settings.landform),
+        algorithm=algorithm,
     )
     if canvas.template is None:
         message = "The American canvas has no vanilla footprint"
@@ -1424,14 +1437,16 @@ def _near_african_shores(footprint: NDArray[np.bool_], width: int) -> NDArray[np
     return distance_from(footprint, reach + 1, octagonal=True) <= reach
 
 
-def _claim_america(
+def _claim_america(  # noqa: PLR0913 - the map, the selection, what is claimed and the epoch.
     game_map: Eu5Map,
     selected: Mapping[str, NewWorldSettings],
     occupied: NDArray[np.bool_],
     sea: NDArray[np.bool_],
     claims: OceanClaims,
+    *,
+    algorithm: int,
 ) -> Domain:
-    source = _legacy_domain(game_map, selected[NEW_WORLD])
+    source = _legacy_domain(game_map, selected[NEW_WORLD], algorithm)
     mask = source.mask.copy()
     if source.legacy_canvas is not None:
         for island in source.legacy_canvas.footprints:
@@ -1570,6 +1585,71 @@ def _without_islets(game_map: Eu5Map, domains: Sequence[Domain]) -> tuple[Domain
     return tuple(result)
 
 
+def _take_slits(
+    game_map: Eu5Map, domains: Sequence[Domain], waters: Collection[str], algorithm: int
+) -> tuple[Domain, ...]:
+    """``_without_slits`` for the retained closed waters named ``waters``, from the epoch of
+    ``epoch.CLEAN_SEAS``."""
+    if algorithm < epoch.CLEAN_SEAS:
+        return tuple(domains)
+    closed = np.fromiter((key in waters for key in game_map.keys), dtype=bool)
+    return _without_slits(game_map, domains, closed)
+
+
+def _without_slits(
+    game_map: Eu5Map, domains: Sequence[Domain], closed: NDArray[np.bool_]
+) -> tuple[Domain, ...]:
+    """Give the canvases the thin arms of retained closed water that lie against them.
+
+    A closed ocean the canvases do not replace keeps its identity and its game geometry, but
+    where it is squeezed between canvas water, or between canvas water and a shore, into an
+    arm thinner than ``MIN_THICKNESS_PX`` it is a strip of impassable water of a few pixels
+    between two sea cells, which should simply be neighbours. Such an arm (the part of the closed
+    water an opening of ``SLIT_RADIUS`` removes) is claimed by the canvas nearest to it when it
+    lies within ``SLIT_RADIUS`` of that canvas. Arms far from every canvas are the game's own,
+    and so is the water within ``SLIT_RADIUS`` of a shore no canvas holds.
+    """
+    labels = game_map.labels
+    height = int(labels.shape[0])
+    owner = np.full(labels.shape, -1, dtype=np.int8)
+    for number, domain in enumerate(domains):
+        for crop, original in domain.spans():
+            view = owner[domain.rows, original]
+            view[domain.mask[:, crop]] = number
+    solid = np.fromiter(
+        (kind not in {CellClass.SEA, CellClass.LAKE} for kind in game_map.classes), dtype=bool
+    )
+    taken = np.full(labels.shape, -1, dtype=np.int8)
+    reach = 2 * SLIT_RADIUS + 4
+    for first in range(0, height, SLIT_ROWS):
+        checkpoint()
+        low, high = max(0, first - reach), min(height, first + SLIT_ROWS + reach)
+        own = owner[low:high]
+        retained = closed[labels[low:high]] & (own < 0)
+        if not retained.any():
+            continue
+        canvas = own >= 0
+        land = solid[labels[low:high]] & ~canvas
+        shore = distance_from(land, SLIT_RADIUS + 1, octagonal=True, wrap_x=True) <= SLIT_RADIUS
+        arm = thin_arms(retained, canvas, shore=shore, wrap_x=True)
+        if not arm.any():
+            continue
+        nearest = nearest_label(own.astype(np.int32), canvas, 2 * SLIT_RADIUS)
+        arm &= nearest >= 0
+        rows = slice(first - low, first - low + min(SLIT_ROWS, height - first))
+        view = taken[first : first + SLIT_ROWS]
+        view[arm[rows]] = nearest[rows][arm[rows]].astype(np.int8)
+    if not (taken >= 0).any():
+        return tuple(domains)
+    result: list[Domain] = []
+    for number, domain in enumerate(domains):
+        mask = domain.mask.copy()
+        for crop, original in domain.spans():
+            mask[:, crop] |= taken[domain.rows, original] == number
+        result.append(replace(domain, mask=mask))
+    return tuple(result)
+
+
 def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained facts it plans around.
     game_map: Eu5Map,
     selected: Mapping[str, NewWorldSettings],
@@ -1580,6 +1660,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
     iberia_connection: str = "off",
     retained_tolls: Collection[str] = (),
     closed_waters: Collection[str] = (),
+    algorithm: int = epoch.CURRENT,
 ) -> tuple[Domain, ...]:
     """Plan selected regions once, dividing shared oceans before generating any land.
 
@@ -1593,7 +1674,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
     for key, settings in selected.items():
         _validate_geography(CONTINENTS[key], settings)
     if tuple(selected) == (NEW_WORLD,):
-        return (_legacy_domain(game_map, selected[NEW_WORLD]),)
+        return (_legacy_domain(game_map, selected[NEW_WORLD], algorithm),)
 
     game_map = _release_atlantic_island_sites(game_map, selected)
     sea = np.fromiter((kind is CellClass.SEA for kind in game_map.classes), dtype=bool)
@@ -1688,7 +1769,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
                 released=None if released is None else released == 0,
             )
             if complete or (seed is not None and _expanded_america(selected[NEW_WORLD]))
-            else _claim_america(game_map, selected, occupied, sea, claims)
+            else _claim_america(game_map, selected, occupied, sea, claims, algorithm=algorithm)
         )
         planned[NEW_WORLD] = america
         for crop, original in america.spans():
@@ -1722,6 +1803,9 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
                 if key in planned
             ],
         )
+    domains = _take_slits(
+        game_map, domains, {*closed_waters} - {*retained_tolls, *NAVAL_ANCHORS}, algorithm
+    )
     return tuple(
         _african_interfaces(
             game_map, domain, solid, frontier, required=required, vanilla=vanilla, variable=variable

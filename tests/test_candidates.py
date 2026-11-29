@@ -39,7 +39,8 @@ def test_sketches_use_the_worlds_land_stage_and_leave_no_mod(
     def load(_root: Path) -> MapStub:
         return MapStub(np.zeros((160, 192), dtype=np.int32))
 
-    def select(_map: MapStub, _band: int, *, expanded: bool) -> Canvas:
+    def select(_map: MapStub, _band: int, *, expanded: bool, algorithm: int = 0) -> Canvas:
+        _ = algorithm
         assert expanded
         return canvas
 
@@ -87,7 +88,8 @@ def test_sketches_made_beside_each_other_equal_one_after_the_other_and_keep_thei
     def load(_root: Path) -> MapStub:
         return MapStub(np.zeros((1, 1), dtype=np.int32))
 
-    def select(_map: MapStub, _band: int, *, expanded: bool) -> Canvas:
+    def select(_map: MapStub, _band: int, *, expanded: bool, algorithm: int = 0) -> Canvas:
+        _ = algorithm
         assert expanded
         return canvas
 

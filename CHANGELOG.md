@@ -2,6 +2,16 @@
 
 ## Unreleased
 
+- **Cleaner sea cells (epoch 65):** generated sea cells are no longer cut as right-angled tiles.
+  The game draws a border between locations as a smoothed curve, so a tile with square corners,
+  stairs or a row of tiles along a coast was drawn as another shape than the locations lens
+  shows, and the lines left gaps where they met. Open water is now divided into relaxed cells
+  with obtuse corners, and the edge of a generated ocean is no longer treated as a shore, which
+  removes the columns of square cells and the short stubs of cells that ran into closed ocean.
+  Thin arms of closed ocean a few pixels wide that were left between generated cells (a strip of
+  impassable water where the cells should simply be neighbours, usually round islands) are now
+  given to the generated water. Earlier epochs make the same worlds as before.
+
 - **Historical formables and regional decisions (epoch 65):** respect required religions alongside cultural gates when rebinding formables (explicitly disabling tags whose culture-and-religion combination does not appear), stop disabling large-territory formables on generated continents when their people hold at least a six-location zone core, and scale area location-count thresholds in reused decisions such as `maghreb_masters_of_the_sahara` to the generated area's size.
 
 - **Morocco and Mamluk habitability (epoch 65):** anchor Africa's Iberian-strait and Sinai–Delta shores toward habitable Mediterranean grassland and select, pair and place capital holdings for Morocco and the Mamluks by terrain population capacity and farming potential, keeping starting populations within local capacity instead of stranding them on desert.

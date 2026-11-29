@@ -122,7 +122,8 @@ def counted(monkeypatch: pytest.MonkeyPatch) -> _Counter:
         counter.loads += 1
         return MapStub()
 
-    def select(_map: MapStub, _band: int, *, expanded: bool) -> Canvas:
+    def select(_map: MapStub, _band: int, *, expanded: bool, algorithm: int = 0) -> Canvas:
+        _ = algorithm
         assert expanded
         counter.selections += 1
         return _canvas()

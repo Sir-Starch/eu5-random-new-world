@@ -17,6 +17,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
+from rnw import epoch
 from rnw.eu5_pacific import REFERENCE_WIDTH, IslandGroup, expansion
 from rnw.islands import Footprint
 from rnw.model import CellClass
@@ -42,6 +43,9 @@ MIN_REMAINDER_PX: Final[int] = 3000
 # thin is less than two thirds of the thinnest core. (The 20 px of the first rule left the bolts
 # of 22-25 px: twelve zones of the installed map, 0.1 % of the canvas's area.)
 MIN_THICKNESS_PX: Final[int] = 30
+# An arm of retained closed water thinner than ``MIN_THICKNESS_PX`` (twice this radius) that lies
+# against the canvas is no impassable sea: from ``epoch.CLEAN_SEAS`` the canvas takes it.
+SLIT_RADIUS: Final[int] = MIN_THICKNESS_PX // 2
 EXPANDED_BAND_PX: Final[int] = 1600
 OCEAN_SECTOR: Final[tuple[int, int]] = (1600, 6500)
 
@@ -216,6 +220,42 @@ def _thickness(mask: NDArray[np.bool_]) -> float:
     return 2.0 * int(np.count_nonzero(mask)) / max(perimeter, 1)
 
 
+def thin_arms(
+    retained: NDArray[np.bool_],
+    taken: NDArray[np.bool_],
+    *,
+    shore: NDArray[np.bool_] | None = None,
+    wrap_x: bool = False,
+) -> NDArray[np.bool_]:
+    """The pixels of ``retained`` water that an opening of ``SLIT_RADIUS`` removes (an arm
+    thinner than ``MIN_THICKNESS_PX``) and that lie within ``SLIT_RADIUS`` of ``taken`` water.
+    Arms the canvas does not touch are the game's own, and so is the water at a retained
+    ``shore`` (land the canvas does not hold): the canvas keeps clear of the old world's coasts."""
+    edge = distance_from(~retained, SLIT_RADIUS + 1, octagonal=True, wrap_x=wrap_x)
+    opened = distance_from(edge > SLIT_RADIUS, SLIT_RADIUS + 1, octagonal=True, wrap_x=wrap_x)
+    near = distance_from(taken, SLIT_RADIUS + 1, octagonal=True, wrap_x=wrap_x)
+    arm = retained & (opened > SLIT_RADIUS) & (near <= SLIT_RADIUS)
+    return arm if shore is None else arm & ~shore
+
+
+def _take_arms(
+    part: NDArray[np.bool_],
+    canvas: NDArray[np.bool_],
+    land: NDArray[np.bool_],
+    *,
+    wrap_x: bool,
+    algorithm: int,
+) -> None:
+    """Move the thin arms of the remainder ``part`` into the ``canvas`` window, in place, from
+    the epoch of ``epoch.CLEAN_SEAS``."""
+    if algorithm < epoch.CLEAN_SEAS:
+        return
+    shore = distance_from(land, SLIT_RADIUS + 1, octagonal=True, wrap_x=wrap_x) <= SLIT_RADIUS
+    arm = thin_arms(part, canvas, shore=shore, wrap_x=wrap_x)
+    canvas |= arm
+    part &= ~arm
+
+
 def _crop_labels(game_map: Eu5Map, canvas: Canvas) -> NDArray[np.int32]:
     crop = np.empty(canvas.mask.shape, dtype=np.int32)
     for columns, world in canvas.spans():
@@ -344,7 +384,9 @@ def _expand(
     return added.canvas, added.groups
 
 
-def select_canvas(game_map: Eu5Map, band_px: int, *, expanded: bool = False) -> Canvas:
+def select_canvas(
+    game_map: Eu5Map, band_px: int, *, expanded: bool = False, algorithm: int = epoch.CURRENT
+) -> Canvas:
     """Return the canvas for ``band_px`` of ocean around the New World."""
     count = len(game_map.keys)
     groups: tuple[IslandGroup, ...] = ()
@@ -374,9 +416,15 @@ def select_canvas(game_map: Eu5Map, band_px: int, *, expanded: bool = False) -> 
         # Closed-ocean remainders are partitioned into connected identities by the
         # ocean planner. Their geometry no longer vetoes the generation domain.
         if expanded and game_map.ambiguous[zone]:
-            components = label_components(
-                part.astype(np.int32), wrap_x=part.shape[1] == rolled.shape[1]
+            wrap = part.shape[1] == rolled.shape[1]
+            _take_arms(
+                part,
+                canvas[window],
+                (other & ~sea)[rolled[window]],
+                wrap_x=wrap,
+                algorithm=algorithm,
             )
+            components = label_components(part.astype(np.int32), wrap_x=wrap)
             sizes = np.bincount(components[part])
             ocean_parts.extend(
                 OceanRemainder(

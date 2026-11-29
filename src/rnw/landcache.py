@@ -233,22 +233,42 @@ def code_identity() -> str:
     return _CODE[0]
 
 
-def canvas_key(game_map: Eu5Map, band_px: int, *, expanded: bool) -> str:
-    """The identity of a canvas: the digests of the map's files, the two settings and the code."""
-    spec = (2, code_identity(), tuple(game_map.inputs), len(game_map.keys), band_px, expanded)
+def canvas_key(
+    game_map: Eu5Map, band_px: int, *, expanded: bool, algorithm: int = epoch.CURRENT
+) -> str:
+    """The identity of a canvas: the digests of the map's files, the two settings, whether it
+    takes the thin arms of closed water (``epoch.CLEAN_SEAS``) and the code."""
+    clean = algorithm >= epoch.CLEAN_SEAS
+    spec = (
+        3,
+        code_identity(),
+        tuple(game_map.inputs),
+        len(game_map.keys),
+        band_px,
+        expanded,
+        clean,
+    )
     return hashlib.sha256(repr(spec).encode("utf-8")).hexdigest()
 
 
-def get_canvas(cache: Path | None, game_map: Eu5Map, band_px: int, *, expanded: bool) -> Canvas:
+def get_canvas(
+    cache: Path | None,
+    game_map: Eu5Map,
+    band_px: int,
+    *,
+    expanded: bool,
+    algorithm: int = epoch.CURRENT,
+) -> Canvas:
     """``select_canvas`` of the map, read from the cache when it was selected before."""
     if cache is None:
-        return select_canvas(game_map, band_px, expanded=expanded)
-    target = cache / CANVASES / f"{canvas_key(game_map, band_px, expanded=expanded)}{CANVAS_SUFFIX}"
+        return select_canvas(game_map, band_px, expanded=expanded, algorithm=algorithm)
+    key = canvas_key(game_map, band_px, expanded=expanded, algorithm=algorithm)
+    target = cache / CANVASES / f"{key}{CANVAS_SUFFIX}"
     if target.exists():
         canvas = _read_canvas(target)
         touch(target)
         return canvas
-    canvas = select_canvas(game_map, band_px, expanded=expanded)
+    canvas = select_canvas(game_map, band_px, expanded=expanded, algorithm=algorithm)
     _write_canvas(target, canvas)
     prune(cache)
     return canvas

@@ -460,6 +460,7 @@ def land_area(
         inputs.band_px,
         expanded=inputs.expanded,
         plan=inputs.plan,
+        algorithm=inputs.algorithm,
     )
 
 

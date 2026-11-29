@@ -26,7 +26,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw import landcache
+from rnw import epoch, landcache
 from rnw.continent_domains import CONTINENTS, retired_atlantic_islands
 from rnw.eu5_map import input_fingerprints, load_map
 from rnw.eu5_nw_export import TEMPLATES, CompositionInputs, retained_facts
@@ -76,6 +76,7 @@ class DomainPlan:
     join_asia: bool
     iberia: str = "off"
     vanilla_asia: bool = False
+    algorithm: int = epoch.CURRENT
 
 
 @dataclass(frozen=True, slots=True)
@@ -87,6 +88,7 @@ class AreaInputs:
     band_px: int
     expanded: bool
     plan: DomainPlan | None = None
+    algorithm: int = epoch.CURRENT
 
 
 def area_inputs(
@@ -96,7 +98,7 @@ def area_inputs(
     shape = settings.new_world
     expanded = bool(shape.expand_oceans or shape.landform)
     if not settings.continents.regions:
-        return AreaInputs(game_dir, shape.ocean_band_px, expanded)
+        return AreaInputs(game_dir, shape.ocean_band_px, expanded, algorithm=settings.algorithm)
     shapes: list[tuple[str, int, bool, bool, int]] = []
     if settings.continents.america and not shape.keep_geography:
         shapes.append(
@@ -129,7 +131,9 @@ def area_inputs(
             vanilla_asia=any(
                 one.require_vanilla_asia_connection for one in settings.continents.regions
             ),
+            algorithm=settings.algorithm,
         ),
+        settings.algorithm,
     )
 
 
@@ -205,7 +209,12 @@ def from_canvas(canvas: Canvas) -> LandArea:
 
 
 def area_key(
-    game_dir: Path, band_px: int, *, expanded: bool, plan: DomainPlan | None = None
+    game_dir: Path,
+    band_px: int,
+    *,
+    expanded: bool,
+    plan: DomainPlan | None = None,
+    algorithm: int = epoch.CURRENT,
 ) -> str:
     """The identity of an area: the fingerprints of the map's files, the two settings and the
     code; of an area in a world of several continents also its plan and the file of the game's
@@ -216,6 +225,7 @@ def area_key(
         tuple(input_fingerprints(game_dir)),
         band_px,
         expanded,
+        algorithm >= epoch.CLEAN_SEAS,
     )
     if plan is not None:
         spec = (*spec, plan, _file_digest(game_dir / TEMPLATES))
@@ -227,20 +237,21 @@ def _file_digest(path: Path) -> str:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
-def get_area(
+def get_area(  # noqa: PLR0913 - the cache, the game, the shape of the area and the epoch.
     cache: Path | None,
     game_dir: Path,
     band_px: int,
     *,
     expanded: bool,
     plan: DomainPlan | None = None,
+    algorithm: int = epoch.CURRENT,
 ) -> LandArea:
     """The area of the installed game's map for ``band_px`` of ocean (or, with ``plan``, the area
     of a continent in a world of several), from the cache when it was chosen before (a fraction
     of a second), else chosen now (seconds) and kept."""
     target = None
     if cache is not None:
-        key = area_key(game_dir, band_px, expanded=expanded, plan=plan)
+        key = area_key(game_dir, band_px, expanded=expanded, plan=plan, algorithm=algorithm)
         target = cache / landcache.AREAS / f"{key}{landcache.AREA_SUFFIX}"
     if target is not None and target.exists():
         area = read_area(target)
@@ -263,7 +274,9 @@ def get_area(
     else:
         canvas = run_stage(
             "select canvas",
-            lambda: landcache.get_canvas(cache, game_map, band_px, expanded=expanded),
+            lambda: landcache.get_canvas(
+                cache, game_map, band_px, expanded=expanded, algorithm=algorithm
+            ),
         )
         area = replace(
             from_canvas(canvas), origin=(0, (canvas.col0 - canvas.roll) % width, height, width)
@@ -306,6 +319,7 @@ def planned_domains(game_dir: Path, game_map: Eu5Map, plan: DomainPlan) -> tuple
         sea_circuit=False,
         iberia_connection=plan.iberia,
         require_vanilla_asia_connection=plan.vanilla_asia,
+        algorithm=plan.algorithm,
     )
     return composition.plan(game_map, plan.seed)
 
