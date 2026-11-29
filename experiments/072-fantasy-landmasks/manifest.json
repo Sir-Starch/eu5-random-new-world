@@ -2971,15 +2971,6 @@
    "land_permille": 267
   },
   {
-   "id": 328,
-   "original": "0328-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
-   "family": 28,
-   "original_sha256": "0c9bf3f3f127cb3fee39ffbbc53a6d585526115c58edd63a0462eac054080e51",
-   "pixels_sha256": "59069954b75d2a924e4fe8e52b2e16124d56e6142d3408672e14b24e56a15e02",
-   "channel_spread": 19,
-   "land_permille": 232
-  },
-  {
    "id": 329,
    "original": "0329-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
@@ -5228,6 +5219,13 @@
    "pixels_sha256": "3f57fbc33b983cf46bd4e54afaf59c1d6c749c9270105e8f5caf9ceced0a2825",
    "channel_spread": 11,
    "land_permille": 398
+  }
+ ],
+ "excluded": [
+  {
+   "original": "0328-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
+   "original_sha256": "0c9bf3f3f127cb3fee39ffbbc53a6d585526115c58edd63a0462eac054080e51",
+   "reason": "picture 0328: a collage of ten small lands in one frame, not one continent (owner)"
   }
  ]
 }

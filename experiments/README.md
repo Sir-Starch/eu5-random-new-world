@@ -106,3 +106,5 @@ authorization to create or install one.
 - [070 — Known lands](070-known-lands/README.md): outlines of four famous fantasy lands cut out of map pictures as starting points for the land editor; 1.2.2 (unreleased).
 
 - [072 — Fantasy land masks](072-fantasy-landmasks/README.md): the owner's 575 fantasy-continent masks as local training data (not tracked), manifest, measurements and the decision why; the data of the [fantasy land plan](../docs/fantasy-land-plan.md).
+
+- [073 — Fantasy-mask harness](073-fantasy-harness/README.md): how a generator of fantasy masks is judged (register of detectors with real-vs-real bands, novelty, classifier two-sample tests, motif sheets) and the three baselines that pass phase 1's gate; offline, GPU.

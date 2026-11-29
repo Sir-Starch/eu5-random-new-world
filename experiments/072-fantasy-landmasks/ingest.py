@@ -1,6 +1,6 @@
 """Ingest the fantasy land-mask dataset into ``local_data/fantasy-masks`` and write its manifest.
 
-The dataset is the owner's: 575 black-and-white pictures of fantasy continents (white land, black
+The dataset is the owner's: black-and-white pictures of fantasy continents (white land, black
 sea), 1254 x 1254, made with an image generator on 2026-11-29, about ten per prompt. The pictures
 are not tracked in git (they stay in ``local_data/``, see ``README.md``); this script makes the copy
 reproducible and checkable from the manifest, which is tracked.
@@ -8,10 +8,10 @@ reproducible and checkable from the manifest, which is tracked.
     uv run python experiments/072-fantasy-landmasks/ingest.py ingest --source DIR
     uv run python experiments/072-fantasy-landmasks/ingest.py verify
 
-``ingest`` reads every picture of ``DIR``, checks that its three colour channels are equal (the
-pictures are greys saved as RGB), writes the grey as a one-channel PNG named by its id and records
-the hashes. Nothing is thresholded: the grey ramp at a coast holds the shore's position inside the
-pixel. ``verify`` reads the copies again and compares their pixels with the manifest.
+``ingest`` reads every picture of ``DIR`` but the ``EXCLUDED`` ones, checks that its three colour
+channels are equal (the pictures are greys saved as RGB), writes the grey as a one-channel PNG named
+by its id and records the hashes. Nothing is thresholded: the grey ramp at a coast is kept.
+``verify`` reads the copies again and compares their pixels with the manifest.
 """
 
 from __future__ import annotations
@@ -37,6 +37,12 @@ LAND_LEVEL = 128
 # differ by more than ``MAX_MEAN_SPREAD`` on average is a coloured one and is refused.
 MAX_MEAN_SPREAD = 3.0
 NAME = re.compile(r"^(\d{4})-(.*)\.png$")
+# Source pictures left out of the set, by the SHA-256 of the original file, with the reason.
+EXCLUDED = {
+    "0c9bf3f3f127cb3fee39ffbbc53a6d585526115c58edd63a0462eac054080e51": (
+        "picture 0328: a collage of ten small lands in one frame, not one continent (owner)"
+    ),
+}
 
 
 def _sha256(data: bytes) -> str:
@@ -70,7 +76,13 @@ def ingest(source: Path, dest: Path, manifest_path: Path) -> None:
     masks.mkdir(parents=True, exist_ok=True)
     families: dict[str, int] = {}
     entries = []
+    excluded = []
     for path in files:
+        digest = _sha256(path.read_bytes())
+        if digest in EXCLUDED:
+            excluded.append({"original": path.name, "original_sha256": digest})
+            excluded[-1]["reason"] = EXCLUDED[digest]
+            continue
         found = NAME.match(path.name)
         if found is None:
             message = f"unexpected file name {path.name!r}"
@@ -89,7 +101,7 @@ def ingest(source: Path, dest: Path, manifest_path: Path) -> None:
                 "id": number,
                 "original": path.name,
                 "family": family,
-                "original_sha256": _sha256(path.read_bytes()),
+                "original_sha256": digest,
                 "pixels_sha256": _sha256(grey.tobytes()),
                 "channel_spread": spread,
                 "land_permille": int((grey >= LAND_LEVEL).sum() * 1000 // grey.size),
@@ -105,6 +117,7 @@ def ingest(source: Path, dest: Path, manifest_path: Path) -> None:
         "land_level": LAND_LEVEL,
         "families": [prompt for prompt in families],  # noqa: C416 - kept in first-seen order
         "masks": entries,
+        "excluded": excluded,
     }
     manifest_path.write_text(
         json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"

@@ -4,7 +4,7 @@
 
 ## What it is
 
-575 black-and-white pictures of fantasy continents (white land, black sea), 1254 × 1254, made by
+574 black-and-white pictures of fantasy continents (white land, black sea), 1254 × 1254, made by
 the owner with an image generator on 2026-11-29, about ten per prompt, from 49 prompt wordings
 (`families` in `manifest.json`; the file names carry the first 80 characters of each prompt). They
 are the training and evaluation data for a generator that learns to make masks of their kind
@@ -25,16 +25,17 @@ are the training and evaluation data for a generator that learns to make masks o
 - The three colour channels of the source differ by 0.3 levels on average (up to 36 at a pixel):
   colour noise of the source, no shape. The copy keeps the **luminance** as one grey channel.
   Nothing is thresholded: the grey ramp at a coast (0.7 px wide between levels 64 and 192) is
-  kept; whether it holds the shore's position inside the pixel is checked in the plan's phase 1.
+  kept. It holds the shore's position inside the pixel (experiment 073: a grey level follows the
+  land share of its neighbours, Spearman 0.78).
 
 ## What the pictures are [V-EXEC 2026-11-29, `analyze.py`]
 
-Land is level ≥ 128. Percentiles over the 575 pictures (10th / median / 90th):
+Land is level ≥ 128. Percentiles over the 574 pictures (10th / median / 90th):
 
 | Measure | 10th | median | 90th | Note |
 |---|---|---|---|---|
 | land share | 0.27 | 0.34 | 0.41 | range 0.15 to 0.50 |
-| pixels in all | | | | 904 million; land 309 million; coast (land beside sea, 4-connected) about 20 million |
+| pixels in all | | | | 903 million; land 308 million; coast (land beside sea, 4-connected) about 20 million |
 | pieces of land (4-connected) | 116 | 206 | 337 | 137 of them reach 24 px (the editor's `SPECK`) |
 | pieces of 500 px or more | 10 | 18 | 31 | |
 | largest piece's share of the land | 0.34 | 0.86 | 0.95 | |
@@ -47,7 +48,7 @@ Land is level ≥ 128. Percentiles over the 575 pictures (10th / median / 90th):
 | sea width, likewise | 7.2 | 51 | 218 | |
 | land / sea removed by a 3 × 3 opening / closing | 0.4 / 0.1 % | 0.9 / 0.2 % | 1.4 / 0.4 % | features of two pixels or less |
 | indentation at r = 8 / 16 / 32 / 64 / 128 px | 0.05 / 0.13 / 0.24 / 0.38 / 0.48 | 0.08 / 0.17 / 0.31 / 0.46 / 0.55 | 0.11 / 0.22 / 0.37 / 0.53 / 0.63 | share of the land closed by a disc of r that is sea: bays and gulfs narrower than 2r |
-| gulfs of 3,000 px or more at r = 64 | 5 | 10 | 16 | 5,990 in all |
+| gulfs of 3,000 px or more at r = 64 | 5 | 10 | 16 | 5,976 in all |
 | nearest other picture, overlap at 96 × 96 | 0.41 | 0.47 | 0.51 | best of eight turns and mirrors; any picture 0.467, of another family 0.466 |
 
 **Structure** [V-EXEC 2026-11-29, `structure.py`]: each picture split into *subcontinents* (lobes of
@@ -56,27 +57,29 @@ lobe's radius lies between them; a prototype, thresholds not tuned) and the link
 
 | Per picture | 10th | median | 90th | In all |
 |---|---|---|---|---|
-| subcontinents (at least 1.2 % of the land) | 5 | 10 | 15 | 5,798 |
-| necks between them | 3 | 7 | 12 | 4,127 |
-| groups of subcontinents joined by necks | 1 | 2 | 6 | 1,820 |
-| straits (no neck, a gap of 64 px or less) | 0 | 3 | 10 | 2,702 |
-| rings (cycles of necks) | 0 | 0 | 1 | 149; 80 pictures have one |
-| largest subcontinent's share of the land | 0.17 | 0.31 | 0.69 | under 0.5 in 430 pictures |
+| subcontinents (at least 1.2 % of the land) | 5 | 10 | 15 | 5,763 |
+| necks between them | 3 | 7 | 12 | 4,112 |
+| groups of subcontinents joined by necks | 1 | 2 | 6 | 1,799 |
+| straits (no neck, a gap of 64 px or less) | 0 | 3 | 10 | 2,676 |
+| rings (cycles of necks) | 0 | 0 | 1 | 148; 79 pictures have one |
+| largest subcontinent's share of the land | 0.17 | 0.31 | 0.69 | under 0.5 in 429 pictures |
 | satellites' share of the land | 0.05 | 0.08 | 0.14 | |
 | neck width (median of the picture), px | 33 | 48 | 67 | strait gap, median of the picture: 29 |
 
-**Branching inlets** [V-EXEC 2026-11-29, `branching.py`, every fourth picture: 144]: sea networks narrower
-than 6 px whose skeleton is 40 px or longer and that have two or more branch points (a dendritic
-fjord is a tree). 62 pictures hold one or more, 15 hold five or more, 3 hold fifteen or more; the
-longest skeleton is 830 px. The same on land (tendrils, spits): 9 pictures, none over 55 px.
+**Branching inlets** [V-EXEC 2026-11-30, `branching.py` on every fourth picture; the full set by
+experiment 073's detector]: sea networks narrower than 6 px whose skeleton is 40 px or longer and
+that have two or more branch points (a dendritic fjord is a tree). Of all 574 pictures, 195 hold
+one or more, 51 hold five or more, 13 hold fifteen or more; the longest skeleton is 830 px. The same
+on land (tendrils, spits): 12 of 144 sampled pictures, none over 55 px.
 
-Tails: 124 pictures are fragmented (the largest piece under half the land), 33 scattered (under a
-quarter), 68 have two or more enclosed seas of 500 px, 15 fill less than three quarters of the
-frame, 7 touch it, 15 are under 20 % land and 10 over 45 %. Picture **0328 is a 3 × 3 collage** of
-nine small lands in one frame (it is not one continent): it is cut into its nine lands before training.
+Tails: 123 pictures are fragmented (the largest piece under half the land), 32 scattered (under a
+quarter), 67 have two or more enclosed seas of 500 px, 15 fill less than three quarters of the
+frame, 7 touch it, 15 are under 20 % land and 10 over 45 %. Picture **0328**, a collage of ten
+small lands in one frame (not one continent), is removed on the owner's word (2026-11-30):
+`ingest.py` skips it by its hash and lists it under `excluded` in the manifest; 574 pictures remain.
 
 Reading: a picture is a **cluster of lobes** (ten, none dominant) joined by necks and straits, so the
-data for the large forms is thousands of parts, not 575 pictures. The **coast is real, native detail** (crisp edge, features from about 4 px, 1.2
+data for the large forms is thousands of parts, not 574 pictures. The **coast is real, native detail** (crisp edge, features from about 4 px, 1.2
 dimension, 38 × the root of the area) cut at every scale, from capes to gulfs through a whole
 continent (the indentation rows): that is what the set teaches. The **frame is an artefact** of
 the pictures being square (one round mass filling 90 % of it, centred) and is described here, not a

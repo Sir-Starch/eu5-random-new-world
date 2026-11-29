@@ -1,13 +1,15 @@
 # Fantasy land masks: a generator that learns the owner's masks and makes new ones
 
-Plan, 2026-11-29. Status: **plan; nothing of the generator is built.** Only the dataset's ingest
-and measurements exist ([experiment 072](../experiments/072-fantasy-landmasks/README.md)).
+Plan, 2026-11-29. Status (2026-11-30): **phase 1 done, its gate passed; nothing of the generator
+is built yet.** The dataset's ingest and measurements are
+[experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
+generator is [experiment 073](../experiments/073-fantasy-harness/README.md).
 Evidence labels as in AGENTS: [V-GAME] the owner's observation, [V-EXEC] measured here,
 [INFERRED] a premise, [UNKNOWN] not yet measured.
 
 ## The task
 
-Learn from the owner's 575 black-and-white fantasy-continent masks, and make new masks **from
+Learn from the owner's 574 black-and-white fantasy-continent masks, and make new masks **from
 noise** that are **nearly indistinguishable from them and unique**. This covers the whole shape
 of the continent, the subcontinents and how they connect (necks, straits, chains, rings), gulfs
 through the continent, crescents, curls, the bends of straits, gulfs branching like a tree,
@@ -21,23 +23,24 @@ of these masks, put into the land editor as a picture, gives a world whose conti
 as the mask. The generator's output is therefore a mask of the same kind, and the land editor's
 existing route is its whole integration. The generator places no constraint on the mask.
 
-## What the 575 masks hold [V-EXEC]
+## What the 574 masks hold [V-EXEC]
 
 Methods and full tables: the experiment's README (`analyze.py`, `structure.py`, `branching.py`).
 
-- **Size.** 904 million pixels, 309 million of them land (a share of 0.34). About 20 million
+- **Size.** 903 million pixels, 308 million of them land (a share of 0.34). About 20 million
   pixels lie on the coast (land beside sea, 4-connected). Each picture is 1254 × 1254, one grey
   channel, and the edge ramp is 0.7 px wide.
-- **Parts, not pictures.** 5,798 subcontinents, 4,127 necks, 2,702 straits, 5,990 gulfs of 3,000
-  px or more and 149 rings. A median picture has 10 subcontinents (5 to 15), the largest holding
+- **Parts, not pictures.** 5,763 subcontinents, 4,112 necks, 2,676 straits, 5,976 gulfs of 3,000
+  px or more and 148 rings. A median picture has 10 subcontinents (5 to 15), the largest holding
   31 % of the land, 7 necks, 3 straits, and 2 groups joined by necks.
 - **The coast is cut at every scale.** Closed by a disc of r = 8, 16, 32, 64 and 128 px, a median
   8, 17, 31, 46 and 55 % of the closed area is sea. The coast is 38 times the root of the area,
   its box dimension is 1.21, and land features start at about 4 px.
 - **Branching inlets.** These are sea networks narrower than 6 px with two or more branch points.
-  In 144 sampled masks, 62 hold one or more, 15 hold five or more and 3 hold fifteen or more. The
-  longest skeleton is 830 px. Thin land tendrils are rare (9 of 144).
-- **Regimes.** 124 masks are fragmented, 33 scattered, and 68 have two or more inland seas of 500
+  195 masks hold one or more, 51 hold five or more and 13 hold fifteen or more (1,008 networks).
+  The longest skeleton is 830 px; most trees are of Strahler order 2, 168 of order 3, and the
+  median fork opens 90 degrees. Thin land tendrils are rare.
+- **Regimes.** 123 masks are fragmented, 32 scattered, and 67 have two or more inland seas of 500
   px.
 - **Variety.** There are no near-duplicates: the nearest other picture overlaps 0.47 at 96 × 96,
   best of eight turns and mirrors. Pictures of one prompt family are no closer to each other than
@@ -47,9 +50,11 @@ Methods and full tables: the experiment's README (`analyze.py`, `structure.py`, 
 **All of it is used:**
 
 - **Every mask trains the final model.** Folds by prompt family exist only to measure.
-- **Picture 0328** is a 3 × 3 collage and is cut into its nine lands, not dropped.
-- **The grey edge is kept** as the finest level's target, not thresholded. [UNKNOWN] Whether it
-  holds the shore's position inside the pixel is checked in phase 1.
+- **Picture 0328** (ten small lands in one frame, a collage) is removed on the owner's word;
+  `ingest.py` skips it by its hash.
+- **The grey edge is kept** as the finest level's target, not thresholded. It holds the shore's
+  position inside the pixel: half the coast pixels are grey, and a grey level follows the land
+  share of its neighbours (Spearman 0.78, [V-EXEC] experiment 073).
 - **The eight exact turns and mirrors (D4)** multiply the data without resampling a pixel.
 - **Each mask's character goes into its learned codes**, and each prompt family is a prior over
   them (below).
@@ -83,7 +88,7 @@ fresh noise, the code map and any labels. The exact sizes are fixed by phase 2.
   the edge ramp.
 - **The levels from 128 px up** are fully convolutional and are trained on crops, where the data
   is rich (about 20 million coast pixels). The coarse levels train on whole masks, where the data
-  is scarce (575 × 8). The coarse levels decide memorisation, and phase 2 measures exactly that.
+  is scarce (574 × 8). The coarse levels decide memorisation, and phase 2 measures exactly that.
 
 **Augmentation.** The exact D4 group applies at every level. Continuous rotation applies at the
 coarsest level only, and only if the harness shows that it adds no artefact. There is no stretch
@@ -139,17 +144,17 @@ data or labels, never a hand-made module.
 
 | Pattern | Detector | In the data | Pass |
 |---|---|---|---|
-| Straits: bend, tortuosity, width profile | medial axis of the sea between land pieces: centreline curvature histogram, tortuosity, width along the line | [UNKNOWN], detector to build; gap median 29 px | curvature and width distributions in the band |
-| Branching inlets | thin sea networks: skeleton length, branch points (`branching.py`); to add: branch angles and orders | 62 of 144 sampled masks | prevalence and network statistics in the band |
+| Straits: bend, tortuosity, width profile | midline of the sea between land pieces: length, tortuosity, turning, sweep, width along the line | 36,243 paths; median width 32 px, sweep 45 degrees | the distributions in the band |
+| Branching inlets | thin sea networks: length, tips, Strahler order, fork angles | 195 of 574 masks, 1,008 networks | prevalence and network statistics in the band |
 | Land tendrils and spits | the same on land | rare | prevalence in the band |
-| Curls, spirals, hooks | coast curvature, turns over 180 degrees, handedness | [UNKNOWN], detector to build | counts and handedness in the band |
+| Curls, spirals, hooks | coast turning at 4 and 16 px: turns of 270 and 360 degrees, how one-sided | median 17 curls and 7 spirals per mask at 16 px; inside one mask they mostly turn one way | counts and one-sidedness in the band |
 | Gulfs through a continent | indentation spectrum r = 8 to 128; gulfs of 3,000 px | measured | spectrum in the band |
 | Subcontinents, necks, straits between them | `structure.py` | measured | descriptor distributions in the band |
-| Rings, crescents | cycles of necks; a ring with one link missing | 149 rings in 80 masks | rates in the band |
+| Rings, crescents | cycles of necks; gulfs whose rim is nearly all land | 148 rings in 79 masks; 1,706 crescent bays | rates in the band |
 | Islands and satellite trails | size distribution, distance to the mainland, spacing along a trail | satellites 8 % of the land | in the band |
 | Inland seas and lakes | enclosed water by size | 68 masks with two or more of 500 px | rates and sizes in the band |
 | Coast texture | coast over root area, box dimension, curvature histogram, width spectra, thin shares, edge ramp | measured | in the band |
-| Character along one coast | the texture rows per region of a mask: how much they vary inside one picture | [UNKNOWN] | spread in the band |
+| Character along one coast | roughness per cell of a 4 × 4 grid, and its spread inside one picture | measured | spread in the band |
 
 **Motif discovery for what nobody has named.** Cluster embeddings of real patches (64, 128 and
 256 px) and show the owner one sheet per cluster with the question "is this a pattern you care
@@ -166,8 +171,9 @@ about?". Each answer adds rows.
     masks are to the training ones (median 0.47).
   - No 64 px patch is identical to a training patch beyond the rate between real masks.
   - Samples are no closer to each other than real masks.
-  - Two baselines must fail: a copied training mask must fail novelty, and a thresholded noise
-    field must fail fidelity.
+  - Three baselines prove the harness: copied training masks must fail novelty, thresholded
+    noise must fail fidelity, and unseen masks with the detail under four pixels removed must pass
+    the whole-shape rows and fail the detail rows and the classifiers (all three do).
 - **The pattern register.** Every row is inside its band.
 - **The owner's blind sheet.** Per milestone, 48 samples are mixed with 48 real masks. It takes a
   few minutes of looking at pictures and needs no game session. Taste decides "beautiful"; the
@@ -208,8 +214,8 @@ about?". Each answer adds rows.
 | # | Phase | Deliverable | Gate |
 |---|---|---|---|
 | 0 | Dataset | ingest, manifest, measurements, this plan (**done 2026-11-29**) | — |
-| 1 | Harness | five folds by family; 0328 cut into nine; the grey-edge check; detectors (strait centrelines first, branch angles, curls); whole-mask and patch classifiers; novelty measures; motif sheets; the two baselines | the real-vs-real floor is stable, and each baseline fails the test it should fail |
-| 2 | Learning curve | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 575 masks; fidelity and novelty against held-out families | it decides whether 575 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
+| 1 | Harness (**done 2026-11-30**, gate passed, experiment 073) | five folds by family; 0328 removed; the grey-edge check; detectors (strait centrelines first, branch angles, curls); whole-mask and patch classifiers; novelty measures; motif sheets; the three baselines | the real-vs-real floor is stable, and each baseline fails the test it should fail |
+| 2 | Learning curve | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 574 masks; fidelity and novelty against held-out families | it decides whether 574 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
 | 3 | Whole shape | coarse levels with codes and labels | arrangement rows, whole-mask test at 128 and 256 px and novelty in their bands; the owner's sheet |
 | 4 | Detail | levels to the native 1254 px with the grey edge | patch tests, detail rows (strait bends, branching inlets, curls) and the whole-mask test at 1254 px in their bands; the owner's sheet |
 | 5 | Mixing and variants | code maps across examples, longer, wider, built from parts | each in its rows' and patch tests' bands; the owner's sheet |
@@ -223,7 +229,7 @@ about?". Each answer adds rows.
 
 ## Risks
 
-- **Memorisation of whole shapes** with 575 masks. Phase 2 measures it before anything larger is
+- **Memorisation of whole shapes** with 574 masks. Phase 2 measures it before anything larger is
   built. More masks are the cheap fix, since the owner can make them.
 - **The classifier is only as strong as we train it.** The owner's blind sheet is the last judge.
 - **The range of character is the set's.** A new kind of continent needs new masks.
