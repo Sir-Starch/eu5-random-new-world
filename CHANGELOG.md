@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **Layers in the land editor.** A picture used to be stretched or centred into the sheet when it
+  was imported, so a mask that did not fit could be neither moved nor made smaller. The editor now
+  keeps layers, in both windows. A picture from a file, a ready, famous or sketched land and the
+  terrain **Add terrain** makes each come in as a layer of their own, and you can add layers and
+  draw each land, range or lake on one. The **Move** tool (V) drags a layer and resizes it by its
+  handles (Shift frees the proportions), the **Position and size** numbers do the same exactly, and
+  *Original size* and *Fit to the area* put it back or fit it; a layer can be hidden, renamed,
+  duplicated, merged into the one below, reordered by dragging and deleted, each with an undo. A
+  layer keeps all of its picture while it lies partly off the sheet, so nothing is cut by moving it
+  and nothing is lost by shrinking it. The Sea kind covers what lies below it (bays and straits);
+  the eraser clears the layer. The generator still gets one picture, the visible layers together,
+  and drafts keep every layer of every continent. The classic window has the same layers.
+
 - **Cleaner sea cells (epoch 65):** generated sea cells are no longer cut as right-angled tiles.
   The game draws a border between locations as a smoothed curve, so a tile with square corners,
   stairs or a row of tiles along a coast was drawn as another shape than the locations lens

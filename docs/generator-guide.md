@@ -204,7 +204,18 @@ by **Sketch continents** (six sketches with this world's settings; they reveal t
 when the game's locations are created; they are drawn side by side, as many at once as your
 processor and free memory allow, and the world you make from a sketch starts from its kept land
 instead of drawing it again), or paint from nothing with the brush, eraser, fill, line,
-rectangle and ellipse. Besides sea and plain land, four kinds of ground can be painted:
+rectangle and ellipse. Everything you add comes as a **layer**: a ready, famous or sketched land,
+a picture from a file and the terrain **Add terrain** makes each take a layer of their own, and
+**+** makes an empty one to paint on (a range of mountains on one layer, an island on another). The
+list of layers at the top of the editor shows each layer's picture; tick a layer to show or hide it,
+double-click its name to rename it, drag it to change which is on top, and use the buttons (or
+Ctrl+J, Ctrl+E, Ctrl+Shift+N) to duplicate it, merge it into the layer below, add or delete one. The
+**Move** tool (V) drags the layer you are drawing on and resizes it by its handles (Shift frees the
+proportions; Ctrl+click or a click outside its frame picks the layer under the pointer), and
+**Position and size** takes exact numbers with *Original size* and *Fit to the area*. Moving and
+resizing never cut anything: a layer keeps its whole picture even where it lies off the sheet, and
+every change has its undo. The sea you paint covers the layers below it (use it to cut a bay or a
+strait); the eraser clears the layer you are on, so what is below shows again. Besides sea and plain land, four kinds of ground can be painted:
 **mountains**, **highlands**, **lowlands** and **lakes**. **Add terrain** draws mountain chains,
 highlands, lowlands and lakes onto plain land for you and leaves what you painted alone.
 
@@ -217,7 +228,8 @@ land) is ringed on the sheet, and the drawing cannot be used until it is closed 
 time.
 
 Pictures come and go inside the editor too. Drop a picture on the window (on the new world's page
-or on the editor) or choose **Import a picture…** to lay it on the sheet and go on painting;
+or on the editor) or choose **Import a picture as a layer…** to add it as a layer at its own size
+(its sea is nothing, so it lies over what is below) and go on painting;
 **Use a picture as it is…** builds the world on a picture at its own size, with no editing and
 finer coastlines than the sheet holds; **Save the drawing…** writes the drawing as a picture; and
 **Save template…** writes a picture of the area to paint on in any program (a second once the area

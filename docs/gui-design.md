@@ -106,12 +106,22 @@ of its own.
 - *Land editor* (`gui/land_editor.py`, `land_canvas.py`, `land_sheet.py`, `land_pictures.py`): a
   maximised dialog for the sheet of any continent, drawn by the processor (a `QWidget` painted
   with NumPy, no web view, no OpenGL, so it runs under Proton as it is). The sheet logic
-  (`land_sheet.py`) is pure NumPy: pencil, eraser, line, rectangle, ellipse, fill (by the native
-  flood fill), pipette, terrain-on-ground and filled shapes, undo kept as changed pixels. Cutting
+  (`land_layers.py`, with the kinds and dabs in `land_sheet.py`) is pure NumPy and the twin of
+  `desktop/src/lib/layers.ts`: layers of kinds (`EMPTY` is nothing, sea covers) each with a
+  rectangle on the sheet, moved and resized by changing the rectangle only (nearest-pixel
+  reading; rounding goes half up, as in the Tauri editor, so both windows put a layer on the
+  same pixels), flattened over sea; pencil, eraser, line, rectangle, ellipse, fill (by the
+  native flood fill), pipette, terrain-on-ground and filled shapes paint on the drawn-on layer;
+  one undo through strokes (changed pixels), moves and changes of the stack. The Move tool draws
+  the frame and eight handles; the side panel lists the layers (check, rename, drag) and takes
+  Position and size. Cutting
   the area, the generator's check, Add terrain and Use run on worker threads and are asked of
   `studio` and the controller, exactly as the bridge asks them; ready, famous and sketched
-  lands are galleries; a drawing is kept as a draft in the data folder for each continent and
-  restored; keys, zoom, drag-and-drop and import/export follow the Tauri editor.
+  lands are galleries (each tile, a picture from a file and the terrain Add terrain makes come
+  in as a layer); a drawing is kept as a draft of its layers in the data folder for each
+  continent (`land-draft-<continent>.npz`, the flat PNG of older versions still read) and
+  restored when it shows the picture the world has; keys, zoom, drag-and-drop and import/export
+  follow the Tauri editor.
 - *Queue* (`gui/queue_list.py`): a row for each world waiting (▶ the one being made, ⚠ a failed
   one with its error as the tip, ✕ to take any waiting world out).
 - *Progress*: the continents of the world being made as its title; when it is made, Open the
@@ -204,10 +214,18 @@ game's map with the areas of the other generated continents in a darker grey; it
 America alone, or the chosen sketch's land of the continent drawn as a place to start from, the
 template, importing and using a picture; a picture dropped on the window is imported): a toolbar of
 brush, eraser, fill, line, rectangle, ellipse and hand on the left, the six kinds of ground and the
-brush options over the sheet, and on the right the starting lands in three groups (ready lands, famous lands, sketched continents), Add terrain, the generator's check
-and the picture's import, save and clear; the status line repeats the check's worst line. The sheet
+brush options over the sheet, and on the right the layers (a list with each layer's picture, an
+eye, a rename by double click and a drag to reorder; add, duplicate, merge down, raise, lower and
+delete; Position and size with Original size and Fit to the area), the starting lands in three
+groups (ready lands, famous lands, sketched continents, each added as a layer), Add terrain (a
+layer above the others), the generator's check and the picture's import (as a layer, at its own
+size, from the bridge's `land_layer`), save and clear; the Move tool (V) drags a layer by its frame
+and resizes it by eight handles (Shift frees the proportions). The drawing is `lib/layers.ts`: a
+layer is its own buffer of kinds (255 is nothing, sea covers) with a rectangle on the sheet, so a
+move or resize changes the rectangle only and loses nothing; what the generator gets is the visible
+layers over sea. The status line repeats the check's worst line. The sheet
 is the area at an eighth of the map's size, zoomed and panned in the window; undo keeps changed
-pixels only. While a world is made, its
+pixels and, for moves and the stack, the layers' rectangles (pictures are shared by reference). While a world is made, its
 progress, stages, ETA and Cancel, with the queue under them; afterwards the outcome with Open
 the world or a retry. The queue (its worlds, Run queue, Clear queue, a remove button for each)
 sits below the sketches at rest, so that the grid does not move with each world added. The inspector's tabs are World
