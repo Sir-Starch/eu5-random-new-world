@@ -167,6 +167,27 @@ From epoch 65 (`epoch.CLEAN_SEAS`):
   and a closed zone there is any zone of more than one continent (`ambiguous`, as in the sea
   circuit), not only one of an ocean continent: the ocean wasteland `azores_biscay_ridge` counts
   as African in the game's files.
+- **Land without a port row needs no port from a cell.** A vanilla land location that has no row
+  in `ports.csv` is no coast for the choice of ports (`eu5_seas.foreign_coast(...,
+  portless_land=True)`). The game itself leaves 292 sea zones without a port that touch only
+  locations without a row; every coastal land without a row lacks `natural_harbor_suitability` and every
+  one with a row has it [V-LOCAL 1.4.9], and the baseline logs of the map checker hold no line
+  about those zones [V-GAME 1.4.1, 1.4.2]. Cells along the coast of Chukotka, whose lands have no
+  row, had been folded into one snake along the polar edge to find a port.
+- **A shore that no generated land can serve goes back to the retained water.** A generated cell
+  that touches vanilla land whose port stays with a retained zone, and no land of the generated
+  world, cannot be given a port (`ports.py`); it was folded with the cells between it and the
+  nearest generated land, fourteen of them across the Pacific beside the islets of Misool and
+  Waigeo. `rnw.coast_trim` now gives the band of the cell along that land (8 pixels wide, wider
+  where a narrow channel needs it, at most 30 % of the cell) to the retained water that already
+  lies beside it and has a port of its own, so that the retained zone grows as the game's own
+  zones ring their islets. The pixels leave the canvas (`Canvas.annexed`, allowed by the
+  written-raster check), take that zone's label and colour on a copy of the map, and the world is
+  derived again; this runs before `settle_coast` (`eu5_seas.trim_held_coast`). The sea beside a
+  land that has a port elsewhere is named by the checker if no row names it [V-GAME 1.4.4, C232],
+  which is why only water that has a port of its own may take the band. The game has no such
+  zone: the only two coastal zones without a port that touch a land with a row (`mallum_coast`,
+  `manuae_coast`) touch wasteland [V-LOCAL 1.4.9].
 
 Measured on the same world and code (the owner's, `rnw world` into a scratch folder, the same
 installed 1.4.9 files):
@@ -198,14 +219,26 @@ raster to begin with: navigable generated cells 1,974 against
 2,006, currents pointing into a wall 4 against 0, passable cells without land that touch closed
 ocean and have at most two navigable neighbours 5 against 1, cells with more than 40 % of their
 pixels in parts under 60 px 151 against 127, arms beside two or more generated cells 10 against 9.
-Two cells with many neighbours remain exactly as in epoch 64 and are **open**: a winding strip
-along the polar edge across the seam of the map, about 2,500 px long and 100–150 px thick (38
-neighbours, 30 times the median area), and a cell in the Pacific (33 neighbours, 12 times). Neither
-comes out of `seacells.partition` (the three captured partitions of that world have no degree
-above 11 and at most three cells above 1.8 times the median), so a later step makes them; the
-folding of cells that no port can serve (`ports.settle_seas`) along a coast of retained Old World
-land is the likely one [INFERRED, not traced]. The owner's America-only world has no such cell
-(most neighbours 10–11).
+The two cells with dozens of neighbours that composed worlds had at epochs 64 and 65 alike were
+made by `ports.settle_seas`, not by `seacells.partition`. Replaying the captured input of the
+settling on the continents world (seed 7): without the first rule above 91 cells were folded and
+one of them was 457,000 pixels; with it 67 and none; the Pacific cell was a chain of 14 folded
+cells, 12.4 times the median, which the second rule removes. After both, the largest generated
+cell of that world is 4.6 times the median with 11 neighbours (it was 30 and 12 times, with 38 and
+33 neighbours); the second continents world (seed 101) has no cell above 2.7 times the median or
+with more than 9 neighbours, and the Africa and Oceania world (seed 23) none above 2.2 times. All
+three export without a validator error, the America-only worlds of this section come out byte for
+byte as before this step, and so does the pending reference world of the tests.
+
+**Cells with many neighbours.** At epoch 65 the owner's world has 7 cells with at least ten
+sea neighbours among 1,595 navigable cells (most 11), the same world with another seed 4 among
+1,625 (most 10); the game's own sea has 6 among 4,744 (most 10). The share with at least eight
+neighbours is the same: 3.4 % and 3.8 % against 3.6 %. Six of the seven in the owner's world sit
+among the game's own small island zones (three to seven of their neighbours are those zones,
+0.15–0.74 times the median area); the seventh is the largest cell of the world, 3.3 times the
+median, with ten generated neighbours for its size. Merging or shrinking generated cells does not
+remove contacts with the game's own island zones, and the count follows the number of islet zones
+round a cell, as it does in the game; no limit on the count is imposed.
 
 **Compact sea cells, 1.3.0 / pending epoch 64 (2026-11-24):** the owner's report was that generated
 sea cells looked grown like land cells: crooked outlines, tails, a few cells with access to far

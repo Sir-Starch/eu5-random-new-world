@@ -9,7 +9,8 @@ inside it (Bermuda, Saint Helena). Three things follow from that [V-GAME 1.4.4, 
   cell it touches (its own coordinates kept) and takes part in the choice of ports like land of
   the generated world (``rnw.ports``);
 * the generated sea cells that touch vanilla land with a port of its own can only be served by
-  generated land, which ``settle_seas`` sees to;
+  generated land, which ``settle_seas`` sees to; from epoch 65 a cell that no generated land can
+  serve gives its shore to the retained water beside it first (``trim_held_coast``);
 * the game's lanes of deep water (its currents) that touch the generated water are continued
   into it, and the courses of the lanes that the canvas replaced are where the generated lanes
   run (``rnw.lanes``, ``rnw.currents``); the rest of the open ocean is closed to ships, as it
@@ -33,6 +34,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
+from rnw.coast_trim import Trim, trim_cell
 from rnw.crossings import pixels as crossing_pixels
 from rnw.crossings import sections as crossing_sections
 from rnw.currents import HUNDREDTHS, Vector, check_courses, flow
@@ -42,7 +44,7 @@ from rnw.eu5_oceans import emitted_cells
 from rnw.lanes import Course, plan_lanes
 from rnw.model import CellClass
 from rnw.newworld import derive_world
-from rnw.ports import ForeignCoast, relabel, settle_seas
+from rnw.ports import ForeignCoast, coast_links, pair_lengths, relabel, settle_seas
 from rnw.sea_routes import cyclic_end, navigation_links
 from rnw.seas import Topography, Waters, analyse, inland_seas
 from rnw.straits import CROSSING_PX
@@ -79,6 +81,8 @@ LAND_LIKE: Final[frozenset[CellClass]] = frozenset(
     {CellClass.LAND, CellClass.WASTELAND, CellClass.NON_OWNABLE}
 )
 PERMILLE: Final[int] = 1000
+# Pixels of the game's map kept round a cell whose shore is trimmed.
+TRIM_MARGIN: Final[int] = 3
 # No current of the game is stronger than this (vanilla 1.4.3: 54 to 125).
 MAX_STRENGTH: Final[float] = 200.0
 
@@ -102,14 +106,23 @@ def read_ports(text: str) -> dict[str, VanillaPort]:
     return ports
 
 
-def foreign_coast(
+def foreign_coast(  # noqa: PLR0913 - the map, world, contacts, ports and what was replaced.
     game_map: Eu5Map,
     world: NewWorld,
     contacts: Collection[tuple[int, int]],
     ports: Mapping[str, VanillaPort],
     removed: Collection[str],
+    *,
+    portless_land: bool = False,
 ) -> ForeignCoast:
-    """The vanilla land that touches generated sea cells, sorted by what becomes of its port."""
+    """The vanilla land that touches generated sea cells, sorted by what becomes of its port.
+
+    With ``portless_land`` a vanilla land location that has no port row is no coast for a port.
+    The game leaves 292 sea zones without a port that touch only locations without a row: every
+    coastal land without a row lacks ``natural_harbor_suitability``, every coastal land with a row
+    has it, and the baseline logs of the checker hold no line about the zones [V-LOCAL 1.4.9,
+    V-GAME 1.4.1 and 1.4.2]. A generated cell that touches only such land needs no port.
+    """
     free: dict[str, set[int]] = {}
     held: set[int] = set()
     for label, cell in sorted(contacts):
@@ -120,11 +133,125 @@ def foreign_coast(
             continue
         key = game_map.keys[label]
         port = ports.get(key)
+        if portless_land and port is None:
+            continue
         if port is not None and port.sea in removed:
             free.setdefault(key, set()).add(cell)
         else:
             held.add(cell)
     return ForeignCoast({key: frozenset(cells) for key, cells in free.items()}, frozenset(held))
+
+
+def _window(mask: np.ndarray[tuple[int, ...], np.dtype[np.bool_]]) -> tuple[slice, int, int]:
+    """The rows of the pixels of ``mask`` and the columns that run a few pixels beyond them (they
+    may lie outside the raster, where the game's map goes on), with ``TRIM_MARGIN`` around."""
+    rows, columns = np.nonzero(mask)
+    height = mask.shape[0]
+    return (
+        slice(
+            max(int(rows.min()) - TRIM_MARGIN, 0), min(int(rows.max()) + TRIM_MARGIN + 1, height)
+        ),
+        int(columns.min()) - TRIM_MARGIN,
+        int(columns.max()) + TRIM_MARGIN + 1,
+    )
+
+
+def trim_held_coast(
+    game_map: Eu5Map,
+    canvas: Canvas,
+    world: NewWorld,
+    *,
+    ports: Mapping[str, VanillaPort],
+    removed: Collection[str],
+) -> tuple[Eu5Map, Canvas, NewWorld, int]:
+    """The map, canvas and world without the shores that no generated port can serve.
+
+    A generated sea cell that touches vanilla land whose port stays with a retained zone, and no
+    land of the generated world, could only be served by folding a chain of cells into it
+    (``rnw.ports``). The band of the cell along that land goes to the retained water beside it
+    that has a port of its own (``rnw.coast_trim``): the pixels leave the canvas and take that
+    water's label and colour on the map. The three returned objects are new where something was
+    trimmed (the map's arrays are copies), and the last value counts the pixels taken; the
+    arguments are returned as they are when no cell needs it.
+    """
+    contacts = outside_contacts(game_map, canvas, world, len(game_map.keys))
+    foreign = foreign_coast(game_map, world, contacts, ports, removed, portless_land=True)
+    links, _ = coast_links(world, foreign, pair_lengths(world))
+    touched = {sea for seas in links.values() for sea in seas}
+    stranded = sorted(foreign.held - touched)
+    if not stranded:
+        return game_map, canvas, world, 0
+    served_zones = {port.sea for key, port in ports.items() if key not in removed}
+    count = len(game_map.keys)
+    held = np.zeros(count + 1, dtype=bool)
+    water = np.zeros(count + 1, dtype=bool)
+    for label, key in enumerate(game_map.keys):
+        if game_map.classes[label] is CellClass.LAND:
+            port = ports.get(key)
+            held[label] = port is not None and port.sea not in removed
+        elif game_map.classes[label] is CellClass.SEA:
+            water[label] = key not in removed and key in served_zones
+    trims: list[tuple[int, int, Trim]] = []
+    width = world.labels.shape[1]
+    for cell in stranded:
+        rows, left, right = _window(world.labels == cell)
+        columns = np.arange(left, right, dtype=np.int64)
+        inner = (columns >= 0) & (columns < width)
+        generated = np.full((rows.stop - rows.start, columns.size), -1, dtype=np.int32)
+        generated[:, inner] = np.where(
+            canvas.mask[rows][:, columns[inner]], world.labels[rows][:, columns[inner]], -1
+        )
+        trim = trim_cell(
+            generated,
+            game_map.labels[rows][:, np.asarray(canvas.world_column(columns))],
+            cell,
+            held,
+            water,
+        )
+        if trim is not None:
+            trims.append((rows.start, left, trim))
+    if not trims:
+        return game_map, canvas, world, 0
+    labels = world.labels.copy()
+    mask = canvas.mask.copy()
+    map_labels = game_map.labels.copy()
+    map_rgb = game_map.rgb.copy()
+    given_rows: list[np.ndarray[tuple[int, ...], np.dtype[np.int64]]] = []
+    given_columns: list[np.ndarray[tuple[int, ...], np.dtype[np.int64]]] = []
+    for top, left, trim in trims:
+        down = trim.rows + top
+        over = trim.columns + left
+        labels[down, over] = -1
+        mask[down, over] = False
+        across = np.asarray(canvas.world_column(over))
+        map_labels[down, across] = trim.labels
+        packed = game_map.colors[trim.labels]
+        map_rgb[down, across] = np.stack(
+            [(packed >> 16) & 0xFF, (packed >> 8) & 0xFF, packed & 0xFF], axis=1
+        ).astype(np.uint8)
+        given_rows.append(down)
+        given_columns.append(across)
+    taken = int(sum(part.size for part in given_rows))
+    fresh = derive_world(labels, world.classes, world.elevation, wrap_x=world.wrap_x)
+    return (
+        replace(game_map, labels=map_labels, rgb=map_rgb),
+        replace(
+            canvas,
+            mask=mask,
+            annexed=(np.concatenate(given_rows), np.concatenate(given_columns)),
+        ),
+        replace(
+            world,
+            labels=labels,
+            pixels=fresh.pixels,
+            centroids=fresh.centroids,
+            interior=fresh.interior,
+            mean_elevation=fresh.mean_elevation,
+            spread=fresh.spread,
+            edges=fresh.edges,
+        ),
+        taken,
+    )
 
 
 VANILLA_TEMPLATE: Final[re.Pattern[str]] = re.compile(
@@ -216,6 +343,7 @@ def settle_coast(  # noqa: PLR0913 - the coast reads the map, canvas, world, por
     minimum_sea: int = 0,
     dissolve: bool = False,
     classify_shared_basins: bool = False,
+    portless_land: bool = False,
 ) -> Coast:
     """Settle the sea cells of ``world`` against ports; collect the game's lanes beside it.
 
@@ -225,7 +353,7 @@ def settle_coast(  # noqa: PLR0913 - the coast reads the map, canvas, world, por
     contacts = outside_contacts(game_map, canvas, world, len(game_map.keys))
     settled = settle_seas(
         world,
-        foreign_coast(game_map, world, contacts, ports, removed),
+        foreign_coast(game_map, world, contacts, ports, removed, portless_land=portless_land),
         shared_coast=world.wrap_x,
         minimum_sea=minimum_sea,
         dissolve=dissolve,

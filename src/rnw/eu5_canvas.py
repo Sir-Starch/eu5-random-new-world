@@ -101,6 +101,9 @@ class Canvas:
     drowned: NDArray[np.bool_] | None = None
     # Retired Atlantic island pieces outside the generated canvases. Their terrain becomes sea.
     flooded_land: tuple[OceanRemainder, ...] = ()
+    # Rows and map columns of the pixels a generated sea cell gave back to the retained water
+    # beside it (``rnw.coast_trim``): off the mask, with that water's colour on the map.
+    annexed: tuple[NDArray[np.int64], NDArray[np.int64]] | None = None
 
     def rolled(self, labels: NDArray[np.int32], rows: slice | None = None) -> NDArray[np.int32]:
         """Rows of the map's ``labels`` in rolled coordinates (the map is not kept rolled)."""

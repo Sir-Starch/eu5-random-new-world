@@ -119,6 +119,32 @@ def test_vanilla_land_whose_sea_was_replaced_is_free_and_the_rest_is_held() -> N
     assert coast.held == frozenset({2})
 
 
+def test_vanilla_land_without_a_port_row_is_no_coast_for_a_port_from_clean_seas() -> None:
+    world = block_world(["...", "..."], block=2)
+    game_map = _map(
+        ["bermuda", "stockholm", "tundra", "bermuda_island"],
+        [CellClass.LAND, CellClass.LAND, CellClass.LAND, CellClass.SEA],
+    )
+    contacts = {(0, 0), (1, 2), (2, 2)}
+    ports = read_ports(PORTS)
+    assert "tundra" not in ports
+    before = foreign_coast(game_map, world, contacts, ports, removed={"bermuda_island"})
+    assert before.held == frozenset({2})
+    only_tundra = foreign_coast(
+        game_map, world, {(2, 2)}, ports, removed={"bermuda_island"}, portless_land=False
+    )
+    assert only_tundra.held == frozenset({2})
+    clean = foreign_coast(
+        game_map, world, {(2, 2)}, ports, removed={"bermuda_island"}, portless_land=True
+    )
+    assert clean.held == frozenset()
+    assert clean.free == {}
+    both = foreign_coast(
+        game_map, world, contacts, ports, removed={"bermuda_island"}, portless_land=True
+    )
+    assert both.held == frozenset({2})  # stockholm still holds its port
+
+
 def _world_with_ports() -> tuple[NewWorld, Plan]:
     layout = ["AAAAAAA", "1111111", "2222222", "3333333", "4444444"]
     world = block_world(layout, block=2)

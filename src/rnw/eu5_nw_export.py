@@ -339,6 +339,7 @@ from rnw.eu5_seas import (
     settle_coast,
     shape_water,
     straddles_seam,
+    trim_held_coast,
     verify_crossings,
     verify_locators,
     verify_seas,
@@ -4420,7 +4421,7 @@ def _water_textures(  # noqa: PLR0913 - read the fixed map plus the new mask and
     return stats
 
 
-def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy geography stages.
+def _prepare_american_geography(  # noqa: C901, PLR0913, PLR0915 - preserve the legacy geography stages.
     stages: Stages,
     spool: Spool,
     game_dir: Path,
@@ -4554,6 +4555,11 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
         land_biomes = (land_cells, land_stats)
     else:
         skip_stages("land character")
+    if settings.algorithm >= epoch.CLEAN_SEAS:
+        # A shore that no generated land can give a port goes to the retained water beside it.
+        game_map, canvas, world, _ = trim_held_coast(
+            game_map, canvas, world, ports=vanilla_ports, removed=removed
+        )
     settled = run_stage(
         "settle coasts",
         lambda: settle_coast(
@@ -4565,6 +4571,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
             removed=removed,
             designed=designed,
             dissolve=settings.algorithm >= epoch.COMPACT_SEAS,
+            portless_land=settings.algorithm >= epoch.CLEAN_SEAS,
         ),
     )
     shapes = run_stage("water shapes", lambda: shape_water(settled))
@@ -5271,6 +5278,12 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     )
     vanilla_ports = read_ports(_read(game_dir, PORTS))
     vanilla_waters = read_waters(_read(game_dir, TEMPLATES))
+    if settings.algorithm >= epoch.CLEAN_SEAS:
+        # A shore that no generated land can give a port goes to the retained water beside it.
+        game_map, canvas, trimmed, _ = trim_held_coast(
+            game_map, canvas, shared.world, ports=vanilla_ports, removed=vanilla.removed
+        )
+        shared = replace(shared, canvas=canvas, world=trimmed)
     coast = run_stage(
         "settle coasts",
         lambda: settle_coast(
@@ -5285,6 +5298,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             else 0,
             dissolve=settings.algorithm >= epoch.COMPACT_SEAS,
             classify_shared_basins="africa" in geography,
+            portless_land=settings.algorithm >= epoch.CLEAN_SEAS,
         ),
     )
     shapes = run_stage(
@@ -6481,6 +6495,8 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
         outside = changed.copy()
         canvas.put(outside, np.zeros(canvas.mask.shape, dtype=bool))
         outside[moved_pixels(canvas)] = False
+        if canvas.annexed is not None:
+            outside[canvas.annexed] = False
         if plan.oceans is not None:
             plan.oceans.paint(outside, canvas, clear=True)
         if np.any(outside):

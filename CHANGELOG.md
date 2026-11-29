@@ -10,7 +10,11 @@
   removes the columns of square cells and the short stubs of cells that ran into closed ocean.
   Thin arms of closed ocean a few pixels wide that were left between generated cells (a strip of
   impassable water where the cells should simply be neighbours, usually round islands) are now
-  given to the generated water. Earlier epochs make the same worlds as before.
+  given to the generated water. Worlds that bring Africa or Oceania no longer get one winding
+  sea cell along the polar edge or a cell stretched across the Pacific beside islets that the
+  game keeps: coasts of land without a port need no port from a cell, and a shore that no
+  generated land can serve goes back to the retained water beside it (largest cell 4.6 times the
+  median instead of 30). Earlier epochs make the same worlds as before.
 
 - **Historical formables and regional decisions (epoch 65):** respect required religions alongside cultural gates when rebinding formables (explicitly disabling tags whose culture-and-religion combination does not appear), stop disabling large-territory formables on generated continents when their people hold at least a six-location zone core, and scale area location-count thresholds in reused decisions such as `maghreb_masters_of_the_sahara` to the generated area's size.
 
