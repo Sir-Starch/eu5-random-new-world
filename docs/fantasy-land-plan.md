@@ -1,0 +1,231 @@
+# Fantasy land masks: a generator that learns the owner's masks and makes new ones
+
+Plan, 2026-11-29. Status: **plan; nothing of the generator is built.** Only the dataset's ingest
+and measurements exist ([experiment 072](../experiments/072-fantasy-landmasks/README.md)).
+Evidence labels as in AGENTS: [V-GAME] the owner's observation, [V-EXEC] measured here,
+[INFERRED] a premise, [UNKNOWN] not yet measured.
+
+## The task
+
+Learn from the owner's 575 black-and-white fantasy-continent masks, and make new masks **from
+noise** that are **nearly indistinguishable from them and unique**. This covers the whole shape
+of the continent, the subcontinents and how they connect (necks, straits, chains, rings), gulfs
+through the continent, crescents, curls, the bends of straits, gulfs branching like a tree,
+islands and their trails, and every pixel of the coast. One continent may combine forms learned
+from different examples, one part like one picture and another like another. The square frame of
+the pictures is an artefact and is not a requirement. Lands may also come longer, wider, turned,
+mirrored or built from parts, and must stay recognisable as the same kind.
+
+**The world generator is not changed.** [V-GAME, owner, 2026-11-26 and 2026-11-29, EU5 1.4] Any
+of these masks, put into the land editor as a picture, gives a world whose continent is as good
+as the mask. The generator's output is therefore a mask of the same kind, and the land editor's
+existing route is its whole integration. The generator places no constraint on the mask.
+
+## What the 575 masks hold [V-EXEC]
+
+Methods and full tables: the experiment's README (`analyze.py`, `structure.py`, `branching.py`).
+
+- **Size.** 904 million pixels, 309 million of them land (a share of 0.34). About 20 million
+  pixels lie on the coast (land beside sea, 4-connected). Each picture is 1254 × 1254, one grey
+  channel, and the edge ramp is 0.7 px wide.
+- **Parts, not pictures.** 5,798 subcontinents, 4,127 necks, 2,702 straits, 5,990 gulfs of 3,000
+  px or more and 149 rings. A median picture has 10 subcontinents (5 to 15), the largest holding
+  31 % of the land, 7 necks, 3 straits, and 2 groups joined by necks.
+- **The coast is cut at every scale.** Closed by a disc of r = 8, 16, 32, 64 and 128 px, a median
+  8, 17, 31, 46 and 55 % of the closed area is sea. The coast is 38 times the root of the area,
+  its box dimension is 1.21, and land features start at about 4 px.
+- **Branching inlets.** These are sea networks narrower than 6 px with two or more branch points.
+  In 144 sampled masks, 62 hold one or more, 15 hold five or more and 3 hold fifteen or more. The
+  longest skeleton is 830 px. Thin land tendrils are rare (9 of 144).
+- **Regimes.** 124 masks are fragmented, 33 scattered, and 68 have two or more inland seas of 500
+  px.
+- **Variety.** There are no near-duplicates: the nearest other picture overlaps 0.47 at 96 × 96,
+  best of eight turns and mirrors. Pictures of one prompt family are no closer to each other than
+  to others (0.467 against 0.466).
+- **The frame.** One round mass fills 90 % of the square, centred within 3 %.
+
+**All of it is used:**
+
+- **Every mask trains the final model.** Folds by prompt family exist only to measure.
+- **Picture 0328** is a 3 × 3 collage and is cut into its nine lands, not dropped.
+- **The grey edge is kept** as the finest level's target, not thresholded. [UNKNOWN] Whether it
+  holds the shore's position inside the pixel is checked in phase 1.
+- **The eight exact turns and mirrors (D4)** multiply the data without resampling a pixel.
+- **Each mask's character goes into its learned codes**, and each prompt family is a prior over
+  them (below).
+- **The analysers' descriptors** become the generator's optional labels and the pattern register's
+  detectors.
+- **The learning curve** (phase 2) says whether more masks are needed and which kinds. New masks
+  enter through `ingest.py` and the manifest like these.
+
+## The invariant
+
+> **The generator learns the full mask distribution end to end, at every scale. Analysers (lobes,
+> necks, straits, branching, indentation, curls) are measuring instruments and optional labels.
+> They are never a stage that generation passes through.**
+
+A pattern the model misses shows up as a failed row in the harness, and a newly named pattern
+costs one detector. Nothing hand-made stands between the noise and the mask.
+
+## The generator (the hypothesis to test)
+
+**Levels.** The mask is made coarse to fine: about 64, 128, 256 and 512 px, then the native 1254
+px with its grey edge. Each level is a conditional generative model. It takes the level above,
+fresh noise, the code map and any labels. The exact sizes are fixed by phase 2.
+
+- **The coarse levels (about 64 and 128 px)** see the whole picture and make the **whole shape**:
+  the masses and subcontinents, how they are joined by necks and parted by straits, gulfs through
+  the continent, inland seas, rings and crescents. At 64 px a median subcontinent is about 12 px
+  across and a neck about 2.5 px wide, so the arrangement is fully there.
+- **The middle levels (256 and 512 px)** make peninsulas, inlets, island trails and the course
+  and bend of every strait.
+- **The native level** makes the coast to the pixel: dendrite tips, hairline straits, curls and
+  the edge ramp.
+- **The levels from 128 px up** are fully convolutional and are trained on crops, where the data
+  is rich (about 20 million coast pixels). The coarse levels train on whole masks, where the data
+  is scarce (575 × 8). The coarse levels decide memorisation, and phase 2 measures exactly that.
+
+**Augmentation.** The exact D4 group applies at every level. Continuous rotation applies at the
+coarsest level only, and only if the harness shows that it adds no artefact. There is no stretch
+and no warp: they make shapes the set does not have.
+
+**Codes: one part like one example, another like another.** Every training mask has a coarse grid
+of learned codes, one per region, fitted jointly with the model (an auto-decoder). Each prompt
+family is a prior over its masks' codes. The codes are narrow and regularised, so they carry
+**character** (how this mask cuts its coasts, gulfs and straits) and not the layout, which comes
+from the noise. At run time:
+
+- the codes are drawn from the fitted distribution and are never a training mask's codes as they
+  are;
+- a code map can give regions codes of different examples, so one continent mixes their
+  characters.
+
+Two tests show the split. The same codes with different noise make different layouts (novelty).
+The same noise with different codes changes the character.
+
+**Labels (optional).** These are the analysers' descriptors: land share, subcontinents,
+fragmentation, inland seas, branching density and so on. They have dropout in training and
+classifier-free guidance at run time. Without labels the generator samples the set's own
+distribution. With them, a player or a preset can ask for "more broken" or "more land".
+
+**Model class.** The default is diffusion or flow matching at every level. It gives the best
+coverage of a small set and trains stably, and cascades of this kind are the established way to
+reach high resolution. The coarse levels use a U-Net with attention, the finer ones a
+convolutional network. Distillation to a few steps follows if the run time needs it. Only if
+the harness asks for them, the spike compares tokens with a transformer at the coarse levels
+(exact control of counts) and an adversarial refiner at the native level (speed).
+
+**Randomness.** Everything comes from one seed. A world made from a generated mask keeps that
+mask, like any drawn world (below).
+
+## Variants: longer, wider, turned, built from parts
+
+- **Turned and mirrored** come from D4 and are exact.
+- **Longer, wider and built from parts** are made by outpainting with the same model. The levels
+  are also trained to fill a masked region, so a continent can be extended past its frame, or
+  joined from parts that carry different codes.
+- **The coarse levels are also trained on canvases of other aspects**, with the mask set in a
+  wider sea.
+
+No tolerance is assumed. Each variant is accepted only when its register rows and patch tests stay
+in the real band (phase 5).
+
+## The pattern register (verification, never a stage)
+
+Every pattern the owner names becomes a row with a detector, its prevalence in the data and a pass
+criterion. The pass criterion is that the generated distribution lies inside the band of held-out
+real masks against the training ones (the real-vs-real floor). A failed row means more capacity,
+data or labels, never a hand-made module.
+
+| Pattern | Detector | In the data | Pass |
+|---|---|---|---|
+| Straits: bend, tortuosity, width profile | medial axis of the sea between land pieces: centreline curvature histogram, tortuosity, width along the line | [UNKNOWN], detector to build; gap median 29 px | curvature and width distributions in the band |
+| Branching inlets | thin sea networks: skeleton length, branch points (`branching.py`); to add: branch angles and orders | 62 of 144 sampled masks | prevalence and network statistics in the band |
+| Land tendrils and spits | the same on land | rare | prevalence in the band |
+| Curls, spirals, hooks | coast curvature, turns over 180 degrees, handedness | [UNKNOWN], detector to build | counts and handedness in the band |
+| Gulfs through a continent | indentation spectrum r = 8 to 128; gulfs of 3,000 px | measured | spectrum in the band |
+| Subcontinents, necks, straits between them | `structure.py` | measured | descriptor distributions in the band |
+| Rings, crescents | cycles of necks; a ring with one link missing | 149 rings in 80 masks | rates in the band |
+| Islands and satellite trails | size distribution, distance to the mainland, spacing along a trail | satellites 8 % of the land | in the band |
+| Inland seas and lakes | enclosed water by size | 68 masks with two or more of 500 px | rates and sizes in the band |
+| Coast texture | coast over root area, box dimension, curvature histogram, width spectra, thin shares, edge ramp | measured | in the band |
+| Character along one coast | the texture rows per region of a mask: how much they vary inside one picture | [UNKNOWN] | spread in the band |
+
+**Motif discovery for what nobody has named.** Cluster embeddings of real patches (64, 128 and
+256 px) and show the owner one sheet per cluster with the question "is this a pattern you care
+about?". Each answer adds rows.
+
+## Acceptance
+
+- **Whole masks.** The output is meant to be of the set's kind, so whole masks are compared. A
+  classifier is trained to tell held-out real masks from generated ones at 256 px and at the
+  native 1254 px. Pass: chance within the 95 % interval, pooled over the five folds.
+- **Patches.** The same test on 64, 128 and 256 px patches.
+- **Novelty.**
+  - Each sample's nearest training mask (96 × 96, best of D4) is no closer than held-out real
+    masks are to the training ones (median 0.47).
+  - No 64 px patch is identical to a training patch beyond the rate between real masks.
+  - Samples are no closer to each other than real masks.
+  - Two baselines must fail: a copied training mask must fail novelty, and a thresholded noise
+    field must fail fidelity.
+- **The pattern register.** Every row is inside its band.
+- **The owner's blind sheet.** Per milestone, 48 samples are mixed with 48 real masks. It takes a
+  few minutes of looking at pictures and needs no game session. Taste decides "beautiful"; the
+  numbers say "faithful".
+- **End to end.** A few generated masks go through the land editor's route offline into worlds,
+  as the owner's masks do.
+
+## Delivery
+
+- **Output contract.** A grey PNG of the dataset's kind: white land, black sea, the native edge
+  ramp, 1254 px on its long side.
+- **First form.** An action of the land editor in both windows makes a fantasy land and places it
+  as a picture layer, exactly as a picture the player loads. Options: seed, labels, mixed
+  characters.
+- **Worlds.** The world is then a drawn-land world, and those travel in `.rnworld` with their land
+  image ([generator guide](generator-guide.md)). A world's reproduction therefore does not depend
+  on the network's arithmetic, and no existing world changes.
+- **Runtime.** The trained model ships as an asset. Its inference runtime is chosen in phase 6:
+  our own kernel in the native module, or a packaged runtime. A new runtime dependency goes
+  through the distribution review (AGENTS). The time on the minimum specification is measured
+  there.
+- **Training** stays offline, in an isolated environment under `local_data/`.
+- **Records.** `legal.md` records the model asset and its provenance: the owner's masks, made with
+  an image generator. ADR 0014 records the chosen form.
+
+## Options considered
+
+| Idea | Verdict |
+|---|---|
+| Cascaded learned generator with codes and labels | the hypothesis |
+| Latent diffusion: one model on the latent of an autoencoder trained on crops | a strong alternative; the phase 2 spike runs it beside the cascade, and the harness decides |
+| A hand-made description (lobes, necks, links) rendered into a mask | rejected: it loses every pattern it does not name; kept as detectors and labels |
+| Patch quilting or collage of the pictures | rejected: copies stretches of the set and teaches seams; useful only as a novelty baseline |
+| A fitted procedural generator | rejected: too generic to be indistinguishable |
+
+## Phases and gates
+
+| # | Phase | Deliverable | Gate |
+|---|---|---|---|
+| 0 | Dataset | ingest, manifest, measurements, this plan (**done 2026-11-29**) | — |
+| 1 | Harness | five folds by family; 0328 cut into nine; the grey-edge check; detectors (strait centrelines first, branch angles, curls); whole-mask and patch classifiers; novelty measures; motif sheets; the two baselines | the real-vs-real floor is stable, and each baseline fails the test it should fail |
+| 2 | Learning curve | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 575 masks; fidelity and novelty against held-out families | it decides whether 575 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
+| 3 | Whole shape | coarse levels with codes and labels | arrangement rows, whole-mask test at 128 and 256 px and novelty in their bands; the owner's sheet |
+| 4 | Detail | levels to the native 1254 px with the grey edge | patch tests, detail rows (strait bends, branching inlets, curls) and the whole-mask test at 1254 px in their bands; the owner's sheet |
+| 5 | Mixing and variants | code maps across examples, longer, wider, built from parts | each in its rows' and patch tests' bands; the owner's sheet |
+| 6 | Delivery | runtime, editor action in both windows, catalogues, guide, `legal.md`, ADR 0014, tests, hub | `make check`, worlds made offline from generated masks |
+
+**If a gate fails.**
+
+- Fidelity short: more capacity or more masks.
+- Copies: more masks, narrower codes or a smaller coarse level.
+- The invariant stays in either case.
+
+## Risks
+
+- **Memorisation of whole shapes** with 575 masks. Phase 2 measures it before anything larger is
+  built. More masks are the cheap fix, since the owner can make them.
+- **The classifier is only as strong as we train it.** The owner's blind sheet is the last judge.
+- **The range of character is the set's.** A new kind of continent needs new masks.
+- **The run time on the minimum specification** (phase 6).
+- **Training load.** About 16 threads in all, at `nice` 10 (owner's rule); the GPU is used.

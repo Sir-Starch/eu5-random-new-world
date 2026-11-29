@@ -104,3 +104,5 @@ authorization to create or install one.
 - [069 — Campaign mod corrections](069-campaign-mod-fixes/README.md): correct treaty scripts/labels, boundary river drawing, duplicate VFX records and initial guild capacities from the completed EVXP audit; 0.13.6 / epoch 43, reproduced reference and separately installed candidate, unresolved attributions retained.
 
 - [070 — Known lands](070-known-lands/README.md): outlines of four famous fantasy lands cut out of map pictures as starting points for the land editor; 1.2.2 (unreleased).
+
+- [072 — Fantasy land masks](072-fantasy-landmasks/README.md): the owner's 575 fantasy-continent masks as local training data (not tracked), manifest, measurements and the decision why; the data of the [fantasy land plan](../docs/fantasy-land-plan.md).

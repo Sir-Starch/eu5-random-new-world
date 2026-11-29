@@ -90,6 +90,8 @@ max-complexity = 12
 "src/rnw/gui/text.py" = ["RUF001"]
 # Recipes tuned by eye against map pictures: a research script, not product code.
 "experiments/070-known-lands/build_lands.py" = ["ALL"]
+# The dataset's ingest and analysis scripts, run by path, with the thresholds of a measurement.
+"experiments/072-fantasy-landmasks/*.py" = ["INP001", "PLR2004"]
 # A design script, not product code: long SVG path strings, copy in every script of the game's
 # languages, and one call to the external renderer.
 "docs/images/workshop/make_banners.py" = [

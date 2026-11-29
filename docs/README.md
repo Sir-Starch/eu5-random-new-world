@@ -20,6 +20,7 @@ guidance from the historical record; an old unchecked box is not a current task.
 | [Roadmap](roadmap.md) | Released scope and owner-requested future directions |
 | [1.2.0 plan](history-plan.md) | Accepted design, decisions, phases and acceptance criteria for history and geopolitics |
 | [Continent generation plan](continent-generation-plan.md) | Optional America, Africa and Oceania worlds in 1.3.0: player choices, architecture, measurements and acceptance order |
+| [Fantasy land plan](fantasy-land-plan.md) | Plan for a generator that learns the owner's 575 fantasy masks and makes new, unique masks of their kind for the land editor (not built yet) |
 | [Generation performance plan](performance-plan.md) | Faster full generation with unchanged world bytes: profiling, Rust kernels, exact reuse and acceptance targets |
 | [Testing](testing.md) | Appropriate offline checks, CI and bounded owner-only game observation |
 | [Release process](release-process.md) | Version/tag/package/publication workflow and permanent hub identity |
