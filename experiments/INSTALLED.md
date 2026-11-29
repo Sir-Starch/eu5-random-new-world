@@ -2427,3 +2427,26 @@ four minutes. The world is not game-validated.
 binary. Both offscreen Wine self-tests passed and the updater verified the installed files. The
 previous hub is retained in `.rnw-hub-backups/1.3.0-1795906504905402546`. The Windows wheel
 SHA-256 is `a6552e6f8db9ef66a5634134bd082339394514e51a48156f5790d76db48ba2ca`.
+
+2026-11-29, **Clean sea cells** (source `9aff85f`, pending epoch 65, 1.4.0 in development).
+[V-EXEC] Installed a variant of the owner's *The Sundered Coil* (their code with the seed one higher,
+on their drawn land mask, so that the world installed as `rnw_exp_world_w7kvzw2orh` stays as it is)
+in `rnw_exp_world_zz4btak3r5` for EU5 1.4.9 / Steam build 26655995. Counted on its written files
+against the owner's world made by 1.3.0: 0 rectangular sea cells (73), 2 currents pointing into a
+wall (9), 7 arms of closed ocean beside two or more generated cells (12), 2 passable cells without
+land and with at most two navigable neighbours that touch closed ocean (14 on the owner's code);
+cells with at least ten sea neighbours 4 (7). The world is not game-validated. The owner's exact code
+made again by the same source gives the same counts as in the
+[sea geography](../docs/sea-geography.md) section.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| The Sundered Coil, seed + 1 | `rnw_exp_world_zz4btak3r5` | `8c36ac313f3e2454cfa1d7ca10617bbc5e7b094f2a25b833da00ff893cf07e17` |
+
+[V-EXEC] Updated `rnw_exp_hub` to the same source (the Linux window binary is unchanged). Both
+offscreen Wine self-tests passed and the updater verified the installed files. The previous hub is
+retained in `.rnw-hub-backups/1.4.0-1795964437914132207`. The Windows wheel SHA-256 is
+`5d313db948dc52b05181910720c06e4e3c3cb354f1294e4099752ef73cd58755`. Worlds of the continents
+(seeds 7 and 101) and of Africa and Oceania alone (seed 23) were made at epoch 65 into scratch
+folders and passed the export's checks; the epoch-64 reference world reproduces byte for byte and the
+pending epoch-65 reference digest was refreshed (`95a2265b…4432`, 884 files).
