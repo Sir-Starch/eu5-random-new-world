@@ -4421,7 +4421,33 @@ def _water_textures(  # noqa: PLR0913 - read the fixed map plus the new mask and
     return stats
 
 
-def _prepare_american_geography(  # noqa: C901, PLR0913, PLR0915 - preserve the legacy geography stages.
+def _trim_shores(  # noqa: PLR0913, PLR0917 - the prepared vanilla, the map, canvas and world, and the ports.
+    prepared: _PreparedVanilla,
+    game_map: Eu5Map,
+    canvas: Canvas,
+    world: NewWorld,
+    ports: Mapping[str, VanillaPort],
+    removed: Collection[str],
+    algorithm: int,
+) -> tuple[Eu5Map, Canvas, NewWorld, dict[str, int]]:
+    """The map, canvas and world of epoch 65 on with the shores no generated land can serve given
+    back to the retained water (``eu5_seas.trim_held_coast``); counts of what was found, empty
+    before. The trim edits the map and the masks where they stand, so every stage that reads the
+    map is finished first."""
+    if algorithm < epoch.CLEAN_SEAS:
+        return game_map, canvas, world, {}
+    for future in (
+        prepared.reads,
+        prepared.geometries,
+        prepared.climates,
+        prepared.levels,
+        prepared.natives,
+    ):
+        _ = future.result()
+    return trim_held_coast(game_map, canvas, world, ports=ports, removed=removed)
+
+
+def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy geography stages.
     stages: Stages,
     spool: Spool,
     game_dir: Path,
@@ -4555,11 +4581,9 @@ def _prepare_american_geography(  # noqa: C901, PLR0913, PLR0915 - preserve the 
         land_biomes = (land_cells, land_stats)
     else:
         skip_stages("land character")
-    if settings.algorithm >= epoch.CLEAN_SEAS:
-        # A shore that no generated land can give a port goes to the retained water beside it.
-        game_map, canvas, world, _ = trim_held_coast(
-            game_map, canvas, world, ports=vanilla_ports, removed=removed
-        )
+    game_map, canvas, world, trim_counts = _trim_shores(
+        prepared, game_map, canvas, world, vanilla_ports, removed, settings.algorithm
+    )
     settled = run_stage(
         "settle coasts",
         lambda: settle_coast(
@@ -4671,6 +4695,7 @@ def _prepare_american_geography(  # noqa: C901, PLR0913, PLR0915 - preserve the 
     vanilla_hashes = localization.result()
     loc_keys, plan = identities.result()
     world_checks, neighbours = checks.result()
+    world_checks.update(trim_counts)
     if plan.oceans is not None:
         removed -= plan.oceans.retained
     _check_identity_budget(game_map, removed, plan)
@@ -5278,12 +5303,16 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     )
     vanilla_ports = read_ports(_read(game_dir, PORTS))
     vanilla_waters = read_waters(_read(game_dir, TEMPLATES))
-    if settings.algorithm >= epoch.CLEAN_SEAS:
-        # A shore that no generated land can give a port goes to the retained water beside it.
-        game_map, canvas, trimmed, _ = trim_held_coast(
-            game_map, canvas, shared.world, ports=vanilla_ports, removed=vanilla.removed
-        )
-        shared = replace(shared, canvas=canvas, world=trimmed)
+    game_map, canvas, trimmed, trim_counts = _trim_shores(
+        vanilla,
+        game_map,
+        canvas,
+        shared.world,
+        vanilla_ports,
+        vanilla.removed,
+        settings.algorithm,
+    )
+    shared = replace(shared, canvas=canvas, world=trimmed)
     coast = run_stage(
         "settle coasts",
         lambda: settle_coast(
@@ -5397,6 +5426,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
         message = f"{enclaves} generated sea locations are enclosed by retained locations"
         raise NewWorldExportError(message)
     checks["enclosed_small_sea_locations"] = enclaves
+    checks.update(trim_counts)
     return _ExportGeography(
         game_map,
         canvas,

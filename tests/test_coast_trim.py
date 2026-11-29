@@ -114,23 +114,49 @@ def test_a_shore_that_no_generated_land_serves_leaves_the_canvas_for_the_retaine
     world = derive_world(cells, (CellClass.SEA,), np.zeros(cells.shape, dtype=np.int32))
     ports = {"islet": VanillaPort("strait", "1", "1")}
     before = labels.copy()
-    fixed_map, fixed_canvas, fixed_world, taken = trim_held_coast(
+    fixed_map, fixed_canvas, fixed_world, counts = trim_held_coast(
         game_map, canvas, world, ports=ports, removed={"gone"}
     )
+    taken = counts["trimmed_pixels"]
+    assert counts == {"stranded_shores": 1, "trimmed_shores": 1, "trimmed_pixels": taken}
     assert taken > 0
-    assert (game_map.labels == before).all()
-    assert canvas.mask.all()
+    # The arrays are edited where they stand, and the new objects share them.
+    assert fixed_map.labels is game_map.labels
+    assert fixed_canvas.mask is canvas.mask
+    assert fixed_world.labels is world.labels
     assert (fixed_world.labels == -1).sum() == taken
     assert int(fixed_world.pixels[0]) == cells.size - taken
     assert (~fixed_canvas.mask).sum() == taken
     assert fixed_canvas.annexed is not None
     assert fixed_canvas.annexed[0].size == taken
-    assert canvas.annexed is None
     gone = (fixed_map.labels != before) & (before == 2)
     assert gone.sum() == taken
     assert (fixed_map.labels[gone] == 1).all()
     assert (fixed_map.rgb[gone] == [0x44, 0x55, 0x66]).all()
     assert fixed_map.labels[20:24, 15].tolist() == [0, 0, 0, 0]
+
+
+def test_a_raster_that_cannot_be_written_is_copied_not_edited() -> None:
+    game_map, canvas, labels = _coast_of_an_islet()
+    cells = np.zeros(canvas.mask.shape, dtype=np.int32)
+    world = derive_world(cells, (CellClass.SEA,), np.zeros(cells.shape, dtype=np.int32))
+    for array in (game_map.labels, canvas.mask, world.labels):
+        array.flags.writeable = False
+    before = labels.copy()
+    fixed_map, fixed_canvas, fixed_world, counts = trim_held_coast(
+        game_map,
+        canvas,
+        world,
+        ports={"islet": VanillaPort("strait", "1", "1")},
+        removed={"gone"},
+    )
+    assert counts["trimmed_pixels"] > 0
+    assert (game_map.labels == before).all()
+    assert canvas.mask.all()
+    assert (world.labels == 0).all()
+    assert fixed_map.labels is not game_map.labels
+    assert (~fixed_canvas.mask).sum() == counts["trimmed_pixels"]
+    assert (fixed_world.labels == -1).sum() == counts["trimmed_pixels"]
 
 
 def test_nothing_is_changed_where_a_land_of_the_world_serves_the_cell() -> None:
@@ -145,4 +171,4 @@ def test_nothing_is_changed_where_a_land_of_the_world_serves_the_cell() -> None:
     assert same[0] is game_map
     assert same[1] is canvas
     assert same[2] is world
-    assert same[3] == 0
+    assert same[3] == {"stranded_shores": 0, "trimmed_shores": 0, "trimmed_pixels": 0}

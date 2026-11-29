@@ -182,12 +182,14 @@ From epoch 65 (`epoch.CLEAN_SEAS`):
   where a narrow channel needs it, at most 30 % of the cell) to the retained water that already
   lies beside it and has a port of its own, so that the retained zone grows as the game's own
   zones ring their islets. The pixels leave the canvas (`Canvas.annexed`, allowed by the
-  written-raster check), take that zone's label and colour on a copy of the map, and the world is
-  derived again; this runs before `settle_coast` (`eu5_seas.trim_held_coast`). The sea beside a
+  written-raster check), take that zone's label and colour on the map, and the world is derived again; this runs before `settle_coast` (`eu5_seas.trim_held_coast`). The sea beside a
   land that has a port elsewhere is named by the checker if no row names it [V-GAME 1.4.4, C232],
   which is why only water that has a port of its own may take the band. The game has no such
   zone: the only two coastal zones without a port that touch a land with a row (`mallum_coast`,
-  `manuae_coast`) touch wasteland [V-LOCAL 1.4.9].
+  `manuae_coast`) touch wasteland [V-LOCAL 1.4.9]. The export records how many shores it found,
+  trimmed and left (`stranded_shores`, `trimmed_shores`, `trimmed_pixels` under `invariants` in
+  `report.json`); a shore that cannot be trimmed (a cell across the seam, a band over 30 % of
+  the cell, a channel the band does not reach) is folded as before.
 
 Measured on the same world and code (the owner's, `rnw world` into a scratch folder, the same
 installed 1.4.9 files):
@@ -226,19 +228,25 @@ one of them was 457,000 pixels; with it 67 and none; the Pacific cell was a chai
 cells, 12.4 times the median, which the second rule removes. After both, the largest generated
 cell of that world is 4.6 times the median with 11 neighbours (it was 30 and 12 times, with 38 and
 33 neighbours); the second continents world (seed 101) has no cell above 2.7 times the median or
-with more than 9 neighbours, and the Africa and Oceania world (seed 23) none above 2.2 times. All
-three export without a validator error, the America-only worlds of this section come out byte for
+with more than 9 neighbours, the Africa and Oceania world (seed 23) none above 2.2 times, and two
+more continents worlds (seeds 3 and 11) have three shores each that no generated land can serve, all
+three trimmed (838 and 662 pixels), and no cell above 3.4 times. All
+five export without a validator error, the America-only worlds of this section come out byte for
 byte as before this step, and so does the pending reference world of the tests.
 
-**Cells with many neighbours.** At epoch 65 the owner's world has 7 cells with at least ten
-sea neighbours among 1,595 navigable cells (most 11), the same world with another seed 4 among
+**Cells with many neighbours.** At epoch 65 the owner's world has 7 cells with at least ten sea
+neighbours among 1,595 navigable cells (most 11); the same world with another seed has 4 among
 1,625 (most 10); the game's own sea has 6 among 4,744 (most 10). The share with at least eight
-neighbours is the same: 3.4 % and 3.8 % against 3.6 %. Six of the seven in the owner's world sit
-among the game's own small island zones (three to seven of their neighbours are those zones,
-0.15–0.74 times the median area); the seventh is the largest cell of the world, 3.3 times the
-median, with ten generated neighbours for its size. Merging or shrinking generated cells does not
-remove contacts with the game's own island zones, and the count follows the number of islet zones
-round a cell, as it does in the game; no limit on the count is imposed.
+neighbours is the same: 3.4 % and 3.8 % against 3.6 %. The excess over the game is contacts of
+under ten pixels, the corners where three or four cells meet: leaving those out the owner's
+world has 4 cells with ten neighbours and none with eleven, and the game's sea has 4 with ten and
+none above. Six of the seven in the owner's world sit among the game's own small island zones
+(three to seven of their neighbours are those zones, 0.15–0.74 times the median area); the
+seventh is the largest cell of the world, 3.3 times the median, with ten generated neighbours for
+its size. In epoch 64 three of the seven were cells of the grid among ten generated neighbours of
+the usual size. Whether the game takes a contact of one pixel for a neighbour is not known, so
+no limit on the count is imposed: merging or shrinking generated cells does not remove contacts
+with the game's own island zones.
 
 **Compact sea cells, 1.3.0 / pending epoch 64 (2026-11-24):** the owner's report was that generated
 sea cells looked grown like land cells: crooked outlines, tails, a few cells with access to far

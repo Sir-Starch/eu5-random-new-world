@@ -156,6 +156,13 @@ def _window(mask: np.ndarray[tuple[int, ...], np.dtype[np.bool_]]) -> tuple[slic
     )
 
 
+def _writable[Pixel: np.generic](
+    array: np.ndarray[tuple[int, ...], np.dtype[Pixel]],
+) -> np.ndarray[tuple[int, ...], np.dtype[Pixel]]:
+    """``array`` itself when it can be written to, else a copy."""
+    return array if array.flags.writeable else array.copy()
+
+
 def trim_held_coast(
     game_map: Eu5Map,
     canvas: Canvas,
@@ -163,24 +170,28 @@ def trim_held_coast(
     *,
     ports: Mapping[str, VanillaPort],
     removed: Collection[str],
-) -> tuple[Eu5Map, Canvas, NewWorld, int]:
+) -> tuple[Eu5Map, Canvas, NewWorld, dict[str, int]]:
     """The map, canvas and world without the shores that no generated port can serve.
 
     A generated sea cell that touches vanilla land whose port stays with a retained zone, and no
     land of the generated world, could only be served by folding a chain of cells into it
     (``rnw.ports``). The band of the cell along that land goes to the retained water beside it
     that has a port of its own (``rnw.coast_trim``): the pixels leave the canvas and take that
-    water's label and colour on the map. The three returned objects are new where something was
-    trimmed (the map's arrays are copies), and the last value counts the pixels taken; the
-    arguments are returned as they are when no cell needs it.
+    water's label and colour on the map. The export owns the arrays of the map's labels and
+    colours, the canvas mask and the world's labels (the colours of the map are written into it
+    as well), so they are edited where they stand, which a copy of a raster of 130 million pixels
+    would cost; nothing may be reading them meanwhile. Returns the map, the canvas and the world
+    (new objects sharing the edited arrays) and the counts of cells found, trimmed and left, and
+    of the pixels taken; the arguments are returned as they are when no cell needs it.
     """
     contacts = outside_contacts(game_map, canvas, world, len(game_map.keys))
     foreign = foreign_coast(game_map, world, contacts, ports, removed, portless_land=True)
     links, _ = coast_links(world, foreign, pair_lengths(world))
     touched = {sea for seas in links.values() for sea in seas}
     stranded = sorted(foreign.held - touched)
+    counts = {"stranded_shores": len(stranded), "trimmed_shores": 0, "trimmed_pixels": 0}
     if not stranded:
-        return game_map, canvas, world, 0
+        return game_map, canvas, world, counts
     served_zones = {port.sea for key, port in ports.items() if key not in removed}
     count = len(game_map.keys)
     held = np.zeros(count + 1, dtype=bool)
@@ -211,11 +222,11 @@ def trim_held_coast(
         if trim is not None:
             trims.append((rows.start, left, trim))
     if not trims:
-        return game_map, canvas, world, 0
-    labels = world.labels.copy()
-    mask = canvas.mask.copy()
-    map_labels = game_map.labels.copy()
-    map_rgb = game_map.rgb.copy()
+        return game_map, canvas, world, counts
+    labels = _writable(world.labels)
+    mask = _writable(canvas.mask)
+    map_labels = _writable(game_map.labels)
+    map_rgb = _writable(game_map.rgb)
     given_rows: list[np.ndarray[tuple[int, ...], np.dtype[np.int64]]] = []
     given_columns: list[np.ndarray[tuple[int, ...], np.dtype[np.int64]]] = []
     for top, left, trim in trims:
@@ -231,7 +242,8 @@ def trim_held_coast(
         ).astype(np.uint8)
         given_rows.append(down)
         given_columns.append(across)
-    taken = int(sum(part.size for part in given_rows))
+    counts["trimmed_shores"] = len(trims)
+    counts["trimmed_pixels"] = int(sum(part.size for part in given_rows))
     fresh = derive_world(labels, world.classes, world.elevation, wrap_x=world.wrap_x)
     return (
         replace(game_map, labels=map_labels, rgb=map_rgb),
@@ -250,7 +262,7 @@ def trim_held_coast(
             spread=fresh.spread,
             edges=fresh.edges,
         ),
-        taken,
+        counts,
     )
 
 
