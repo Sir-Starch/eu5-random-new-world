@@ -2471,3 +2471,16 @@ retained in `.rnw-hub-backups/1.4.0-1795972247840062503`. The Windows wheel SHA-
 `c13c6ed364a18074553ca42ffa95ca65b4ff6ccbe41ab2b367c6c801b803dd68`. Locked checks passed with 4,035
 Python and 48 Rust tests; the pending reference world and the epoch-64 reference reproduce byte for
 byte. A composed export of seed 7 peaks at 11.0 GiB of memory, 66 MiB more than without the step.
+
+2026-11-29, **Layers in the land editor** (source `81b4b22`, 1.4.0 in development; no world bytes
+change, so no new world was made). [V-EXEC] Updated `rnw_exp_hub` to the layered land editor of both
+windows and rebuilt the Linux Tauri window (`npx tauri build --no-bundle --ci`). Both offscreen Wine
+self-tests passed (window, native kernels and world codes; window shell and bridge) and the updater
+verified the installed files. The previous hub is retained in
+`.rnw-hub-backups/1.4.0-1795977889878370231`. The Windows wheel SHA-256 is
+`605e363eee9c24509950a0d35fb284076488343a8f836449c866deeee882d228`. Python tests (4,068) pass and the
+layered drawing has 42 Tauri unit tests and 36 for the Qt twin. [V-LOCAL] The Tauri editor was driven in
+a headless Chromium on the vite server (import as a layer, move and resize, hide, rename, reorder,
+merge, Add terrain as a layer, a draft reopened, dark theme and 1080 × 700), and the Qt dialog was
+driven offscreen with the pointer and keys (move, resize by the numbers, hide, rename, drag to
+reorder, merge, drafts). Neither window was driven in the game.
