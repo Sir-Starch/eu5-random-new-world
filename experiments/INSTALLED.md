@@ -2450,3 +2450,24 @@ retained in `.rnw-hub-backups/1.4.0-1795964437914132207`. The Windows wheel SHA-
 (seeds 7 and 101) and of Africa and Oceania alone (seed 23) were made at epoch 65 into scratch
 folders and passed the export's checks; the epoch-64 reference world reproduces byte for byte and the
 pending epoch-65 reference digest was refreshed (`95a2265b…4432`, 884 files).
+
+2026-11-29, **Giant sea cells of composed worlds** (source `a53cdfe`, pending epoch 65, 1.4.0 in
+development). [V-EXEC] Installed the continents world of seed 7 (America, Africa and Oceania),
+**RNW: Combined world HWNA**, in `rnw_exp_world_hwnahzmgvj` for EU5 1.4.9 / Steam build 26655995, a
+new folder (1,464 manifest files, `7113b07f…d16b`). Its largest generated sea cell is 4.6 times the
+median area with 11 neighbours, where epochs 64 and 65 before this step made a strip of 30 times
+along the polar edge (38 neighbours) and a cell of 12 times in the Pacific (33). Seeds 101, 3, 11
+(continents) and 23 (Africa and Oceania alone) export at epoch 65 with no validator error and no
+cell above 3.4 times; the America-only variant `rnw_exp_world_zz4btak3r5` is made again with the
+same manifest SHA-256 as above, so it stays installed as it is. The world is not game-validated.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| RNW: Combined world HWNA, seed 7 | `rnw_exp_world_hwnahzmgvj` | `e2a2be2e87ff715ca6a2bc6e0d2917949b6abe6fb76590b71ac79c53cf7ea2cd` |
+
+[V-EXEC] Updated `rnw_exp_hub` to the same source (the Linux window binary is unchanged). Both
+offscreen Wine self-tests passed and the updater verified the installed files. The previous hub is
+retained in `.rnw-hub-backups/1.4.0-1795972247840062503`. The Windows wheel SHA-256 is
+`c13c6ed364a18074553ca42ffa95ca65b4ff6ccbe41ab2b367c6c801b803dd68`. Locked checks passed with 4,035
+Python and 48 Rust tests; the pending reference world and the epoch-64 reference reproduce byte for
+byte. A composed export of seed 7 peaks at 11.0 GiB of memory, 66 MiB more than without the step.
