@@ -116,7 +116,9 @@ and a correct generator could fail them for it. The baselines below are made fro
 the model has seen, or (noise) fail by far, so their verdicts stand. Before a generator is judged on
 these rows: train the land encoder without one fold, transfer the groups, and see whether that
 fold's shares move past the band's edge; if they do, the motif model is fitted per fold like the
-classifiers.
+classifiers. The pooled bands below make this the first step: most shares of cracks, island arcs
+and arms are held to 1.14 to 1.4 times the owner's, so a drop of 15 to 20 % on masks the model has
+not seen would fail a correct generator.
 
 `checks.py` checks the detectors [V-EXEC 2026-11-30]:
 
@@ -165,10 +167,11 @@ passes what it should pass, and these verdicts hold with any one fold left out.
 
 How much of the fjord trees a set can lose (`debranched` at other shares, three draws of the masks
 each): 20 % passes (0.80 to 0.92), 30 % fails (1.33 to 1.46), 40 % 1.9 to 2.2, 75 % 5.1 to 5.8, all
-with any fold left out too. The shares of the fjord motifs alone fail only at about 75 %: they live
-in 22 to 26 of the 49 families, so another draw of families could hold half as many or twice as
-many. The number of masks holding trees narrower than 16 px (54 % of the owner's, in 46 families)
-is what catches a smaller loss.
+with any fold left out too. The shares of the fjord motifs alone fail between a loss of half and
+three quarters (at half, one of the three draws; at three quarters, all): they live in 22 to 26 of
+the 49 families, so another draw of families could hold half as many or twice as many. The number
+of masks holding trees narrower than 16 px (`sea_r8_trees.held`: 54 % of the owner's, in 46
+families) is what catches the loss at 30 %.
 
 What this says about the harness:
 
