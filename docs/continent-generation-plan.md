@@ -226,6 +226,16 @@ Tordesillas rules to America, with a distinct contact policy for Africa's natura
 boundary. Derive initial discovery from each region's role in 1337 and its actual
 contacts, retaining the American discovery behavior for America-only worlds.
 
+[V-EXEC] In the RNW 1.3.0 (epoch 64) Africa-only Supercontinent export at seed
+101 on EU5 1.4.9 / build 26655995, the Mamluks' starting discovery lists cover
+14 of their 68 African holdings and all 75 Asian holdings. Morocco's cover 32
+of its 86 African holdings and all four Iberian holdings. The equivalent vanilla
+lists cover every holding of both countries. The exporter grants the generated
+holdings separately from discovery and keeps the region entries in the vanilla
+templates, so holdings that move outside the known regions, areas and provinces
+can be omitted from starting discovery. This file comparison leaves the reported
+in-game visibility of all Africa unverified. [Workshop report](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331#comments)
+
 Vanilla setup outside an enabled footprint remains in place. The 1337 setup of
 EU5 1.4.9 build 26655995 has 1,566 countries with land. Only Morocco and the
 Mamluks own locations both in Africa and abroad. This counts all starting
