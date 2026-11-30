@@ -4,6 +4,8 @@
        experiments/073-fantasy-harness/harness.py"
     $H floor               # the owner's masks: features, the register's bands
     $H judge NAME [NAME]   # register, novelty and classifiers for local_data/.../sets/NAME
+    $H judge --register NAME [NAME]   # the register again, novelty and classifiers kept
+    $H probe               # the fjord row's probes, register only, into report/probes/
     $H report              # report.md of every judged set, and the gate of phase 1
 
 A set to judge is ``local_data/fantasy-harness/sets/<NAME>/fold<k>/*.png``: per fold *k*, at least
@@ -19,6 +21,25 @@ import sys
 from common import OUT, read_json, write_json
 
 REPORT = OUT / "report"
+PROBES = REPORT / "probes"
+FJORD_ROW = "Fjord trees (branching sea inlets)"
+# The probes of the fjord row: the owner's unseen masks with their sea narrower than 16 px filled
+# (defjord) or narrower than 6 px (detwig, the twigs of 64/17); and a mix (debranched) in which
+# a share of each fold's masks lose their fjord trees, as when defjord fills them, while every mask
+# keeps its channel length and wider networks: a set with the owner's channels but too few trees.
+FILLED_PROBES = ("defjord", "detwig")
+DEBRANCHED = (
+    "sea_r3_trees",
+    "sea_r8_trees",
+    "motif_256_20",
+    "motif_128_20",
+    "motif_64_17",
+    "sea_r8_tips",
+    "sea_r8_order",
+    "sea_r8_fork_angle",
+)
+DEBRANCHED_SHARE = 0.5
+DEBRANCHED_SEED = 11
 # What phase 1's gate asks of each baseline: which verdicts must fail and which must pass.
 WHOLE_SHAPE_ROWS = ("Whole land and frame", "Subcontinents, necks, straits between them")
 # Rows of detail under about 4 px. The fjord trees are not one: their branching lives at 4 to 35 px
@@ -43,14 +64,22 @@ def floor() -> None:
     sys.stdout.write(f"band of {sum(len(fold) for fold in real)} masks -> {path}\n")
 
 
-def judge(names: list[str]) -> None:
-    import classify
-    import novelty
+def judge(names: list[str], *, register_only: bool = False) -> None:
     import register
-    import torch
 
     real = register.real_features()
     band = read_json(OUT / "register" / "band.json")
+    if register_only:
+        for name in names:
+            path = REPORT / f"{name}.json"
+            verdict = register.judge(register.set_features(name, OUT / "sets" / name), real, band)
+            write_json(path, {**read_json(path), "register": verdict})
+            sys.stdout.write(f"{name}: register judged again -> {path}\n")
+        return
+    import classify
+    import novelty
+    import torch
+
     found = novelty.measure({name: novelty.set_lists(OUT / "sets" / name) for name in names})
     novel = novelty.judge(found)
     device = "cuda" if torch.cuda.is_available() else "cpu"
@@ -63,6 +92,47 @@ def judge(names: list[str]) -> None:
         )
         sys.stdout.write(f"{name}: judged -> {REPORT / f'{name}.json'}\n")
     write_json(REPORT / "novelty-reference.json", novel["reference"])
+
+
+def debranched(real: list[list[dict]], filled: list[list[dict]], share: float) -> list[list[dict]]:
+    """The owner's masks per fold, a ``share`` of which take ``DEBRANCHED`` from ``filled``."""
+    import numpy as np
+
+    rng = np.random.default_rng(DEBRANCHED_SEED)
+    result = []
+    for fold, other in zip(real, filled, strict=True):
+        chosen = set(rng.choice(len(fold), round(share * len(fold)), replace=False).tolist())
+        masks = []
+        for n, mask in enumerate(fold):
+            if n not in chosen:
+                masks.append(mask)
+                continue
+            scalars, items = dict(mask["scalars"]), dict(mask["items"])
+            for name in DEBRANCHED:
+                if name in scalars:
+                    scalars[name] = other[n]["scalars"][name]
+                else:
+                    items[name] = other[n]["items"].get(name, [])
+            masks.append({**mask, "scalars": scalars, "items": items})
+        result.append(masks)
+    return result
+
+
+def probe() -> None:
+    import register
+
+    real = register.real_features()
+    band = read_json(OUT / "register" / "band.json")
+    sets = {name: register.set_features(name, OUT / "sets" / name) for name in FILLED_PROBES}
+    sets["debranched"] = debranched(real, sets["defjord"], DEBRANCHED_SHARE)
+    for name, features in sets.items():
+        verdict = register.judge(features, real, band)
+        write_json(PROBES / f"{name}.json", {"register": verdict})
+        row = verdict["rows"][FJORD_ROW]
+        sys.stdout.write(
+            f"{name}: fjord row {'pass' if row['pass'] else 'FAIL'} {row['worst'][0]:.2f} "
+            f"({row['worst'][1]}) -> {PROBES / f'{name}.json'}\n"
+        )
 
 
 def _classifiers(name: str, classify: object, device: str) -> dict:
@@ -134,12 +204,32 @@ def report() -> None:
                 mark = " pass" if _classifier_pass(found, floor_tests[test]) else " FAIL"
             cells.append(f"{found['accuracy']:.3f}{mark}")
         lines.append(f"| {name} | " + " | ".join(cells) + " |")
+    probes = _probes()
+    if probes:
+        lines += ["", "## Probes of the fjord row (register only)", ""]
+        lines += ["| Probe | Fjord row | Row with one fold left out |", "|---|---|---|"]
+        for name, found in probes.items():
+            row = found["register"]["rows"][FJORD_ROW]
+            stable = FJORD_ROW not in found["register"]["changed_without_fold"]
+            lines.append(
+                f"| {name} | {'pass' if row['pass'] else 'FAIL'} {row['worst'][0]:.2f} "
+                f"({row['worst'][1]}) | {'same' if stable else 'changes'} |"
+            )
     lines += ["", "## Gate of phase 1", ""]
     for line in gate(data):
         lines.append(f"- {line}")
     path = OUT / "report.md"
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     sys.stdout.write("\n".join(lines) + f"\n\n-> {path}\n")
+
+
+def _probes() -> dict:
+    names = [*FILLED_PROBES, "debranched"]
+    return {
+        name: read_json(PROBES / f"{name}.json")
+        for name in names
+        if (PROBES / f"{name}.json").exists()
+    }
 
 
 def _stable(found: dict, rows: tuple[str, ...] | None = None) -> bool:
@@ -201,6 +291,18 @@ def gate(data: dict) -> list[str]:
         and _stable(detail, WHOLE_SHAPE_ROWS + DETAIL_ROWS)
         and _stable(edge, shape_rows),
     }
+    probes = _probes()
+    for name, what in (
+        ("defjord", "sea narrower than 16 px filled"),
+        ("detwig", "sea narrower than 6 px filled"),
+        ("debranched", f"fjord trees lost in {DEBRANCHED_SHARE:.0%} of the masks, channels kept"),
+    ):
+        found = probes.get(name)
+        checks[f"{name} ({what}) fails the fjord row, with any fold left out too"] = (
+            found is not None
+            and not found["register"]["rows"][FJORD_ROW]["pass"]
+            and _stable(found, (FJORD_ROW,))
+        )
     lines += [f"{name}: {'yes' if ok else 'NO'}" for name, ok in checks.items()]
     lines.append(f"**gate: {'passed' if all(checks.values()) else 'not passed'}**")
     return lines
@@ -211,13 +313,17 @@ def main() -> None:
     commands = parser.add_subparsers(dest="command", required=True)
     commands.add_parser("floor")
     judged = commands.add_parser("judge")
+    judged.add_argument("--register", action="store_true", help="keep novelty and classifiers")
     judged.add_argument("names", nargs="+")
+    commands.add_parser("probe")
     commands.add_parser("report")
     arguments = parser.parse_args()
     if arguments.command == "floor":
         floor()
     elif arguments.command == "judge":
-        judge(arguments.names)
+        judge(arguments.names, register_only=arguments.register)
+    elif arguments.command == "probe":
+        probe()
     else:
         report()
 

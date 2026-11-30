@@ -2,8 +2,8 @@
 model that measures how often a mask holds the forms the owner picked.
 
     M="nice -n 10 local_data/fantasy-env/bin/python experiments/073-fantasy-harness/motifs.py"
-    $M sheets       # the sheets the owner judges, and their grey model in motifs/model-grey/
-    $M grey-model   # the grey model again, without drawing sheets
+    $M sheets       # new sheets and their grey model in motifs/model-grey/ (replaces it)
+    $M grey-model   # a new grey model, without sheets (replaces motifs/model-grey/)
     $M picks        # the owner's picked rows (PICKS) found in the grey model: motifs/picked.json
     $M model        # the measuring model on the land, with the owner's groups: motifs/model/
 
@@ -17,13 +17,17 @@ group's sheet row shows the windows nearest its centre, from different masks.
 those sheets). Training on the GPU is not bit-for-bit repeatable, so a model trained again numbers
 and bounds its groups a little differently; ``picks`` finds every picked row in the grey model by
 the very windows the sheet shows (their centres do not depend on the network) and records how many
-of them fall in one group. The grey model of ``model-grey/`` put 7 or 8 of the 8 shown windows of
-every picked row in one group: its groups are the owner's.
+of them fall in one group. The grey model kept in ``model-grey/`` was trained again by the same
+procedure after the sheets were drawn; it put 7 or 8 of the 8 shown windows of every picked row in
+one group, so its groups are the owner's. Training it again renumbers the groups: ``picks`` and
+``model`` must then be run again, and their counts checked.
 
-**Measuring on the land.** The sheets' network saw the grey pictures and had learnt their source
-noise: given the same windows as land (level 128 or more), it put only 20 to 44 % of them in their
-own groups, so as a statistic it would judge the grey of a generator's masks, not their forms (the
-grey edge is the register's edge row). ``model`` therefore trains the same network on the land and
+**Measuring on the land.** The sheets' network saw the grey pictures and is sensitive to the grey:
+given the same windows as land (level 128 or more), it put only 20 to 44 % of them in their own
+groups. Land pictures lie outside what it was trained on, so this does not show that its groups are
+made of grey rather than form (the sheets look coherent in form), but as a statistic it would
+answer to the grey of a generator's masks as well as their forms (the grey edge is the register's
+edge row). ``model`` therefore trains the same network on the land and
 takes, for every group of the grey model, the mean of its windows' land embeddings as the group's
 centre: a land window goes to the nearest. This keeps the owner's groups as the owner saw them;
 how well the land alone finds them (recall and precision over all windows) is in

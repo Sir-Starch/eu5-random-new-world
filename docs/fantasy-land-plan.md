@@ -1,7 +1,8 @@
 # Fantasy land masks: a generator that learns the owner's masks and makes new ones
 
 Plan, 2026-11-29. Status (2026-11-30): **phase 1 done, its gate passed, with the owner's motif
-picks as four rows of the register; nothing of the generator is built yet.** The dataset's ingest and measurements are
+picks as four rows of the register and the fjord row checked by three probes; nothing of the
+generator is built yet.** The dataset's ingest and measurements are
 [experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
 generator is [experiment 073](../experiments/073-fantasy-harness/README.md).
 Evidence labels as in AGENTS: [V-GAME] the owner's observation, [V-EXEC] measured here,
@@ -146,15 +147,19 @@ in the real band (phase 5).
 Every pattern the owner names becomes a row with a detector, its prevalence in the data and a pass
 criterion. The pass criterion is that the generated distribution lies inside the band of held-out
 real masks against the training ones (the real-vs-real floor). A failed row means more capacity,
-data or labels, never a hand-made module.
+data or labels, never a hand-made module. A pattern that lives in a few prompt families (fjord
+trees) is not held by that band: an unseen fold of families without it is as far from the training
+part as a set that has none at all. The owner's picked rows therefore also compare how much of each
+pattern a set holds, pooled over its folds (mean per mask, share of masks holding it), against a
+band of two independent resamples of the owner's families [V-EXEC 2026-11-30, experiment 073].
 
 | Pattern | Detector | In the data | Pass |
 |---|---|---|---|
 | Straits: bend, tortuosity, width profile | midline of the sea between land pieces: length, tortuosity, turning, sweep, width along the line | 35,516 paths; median width 32 px, sweep 47 degrees | the distributions in the band |
-| Fjord trees (branching sea inlets) [owner's picks 256/20, 128/20, 64/17] | sea channels inside one land piece at 6, 16 and 40 px: trees, tips, Strahler order, fork angles; the picked motifs' shares | 1,349 trees narrower than 16 px in 310 masks | prevalence, tree statistics and shares in the band |
-| Winding sea cracks and fingers [256/19, 256/18, 128/18, 128/10, 64/5] | the stems of the same channels: length, length over chord, bend, width and its variation; the motifs' shares | 9 networks narrower than 16 px per mask | in the band |
-| Island arcs and trails [256/7, 256/17, 128/15, 64/18, 256/4] | islands joined across gaps up to 32 px: chains, straightness, net turning, one-way turning, alignment of islands; the motifs' shares | 12 chains per mask, 71 % of islands | in the band |
-| Swept arms and curling bays [256/8, 256/14, 256/15] | land arms narrower than 64 px: length, width, bend, turning, one-sidedness; the motifs' shares | 76 arms per mask | in the band |
+| Fjord trees (branching sea inlets) [owner's picks 256/20, 128/20, 64/17] | sea channels inside one land piece at 6, 16 and 40 px: trees, tips, Strahler order, fork angles; the picked motifs' shares | 1,349 trees narrower than 16 px in 310 masks | tree statistics and shares in the band; trees and shares pooled in the family band |
+| Winding sea cracks and fingers [256/19, 256/18, 128/18, 128/10, 64/5] | the stems of the same channels: length, length over chord, bend, width and its variation; the motifs' shares | 9 networks narrower than 16 px per mask | in the band; networks and shares pooled in the family band |
+| Island arcs and trails [256/7, 256/17, 128/15, 64/18, 256/4] | islands joined across gaps up to 32 px: chains, straightness, net turning, one-way turning, alignment of islands; the motifs' shares | 12 chains per mask, 71 % of islands | in the band; chains and shares pooled in the family band |
+| Swept arms and curling bays [256/8, 256/14, 256/15] | land arms narrower than 64 px: length, width, bend, turning, one-sidedness; the motifs' shares | 76 arms per mask | in the band; arms and shares pooled in the family band |
 | Land tendrils and spits | the same on land | rare | prevalence in the band |
 | Curls, spirals, hooks | coast turning at 4 and 16 px: turns of 270 and 360 degrees, how one-sided | median 14 curls and 4 spirals per mask at 16 px; inside one mask they mostly turn one way | counts and one-sidedness in the band |
 | Gulfs through a continent | indentation spectrum r = 8 to 128; gulfs of 3,000 px | measured | spectrum in the band |
@@ -167,13 +172,15 @@ data or labels, never a hand-made module.
 
 **Motif discovery for what nobody has named.** Cluster embeddings of real patches (64, 128 and
 256 px) and show the owner one sheet per cluster with the question "is this a pattern you care
-about?". Each answer adds rows. The owner answered on 2026-11-30: everything on the sheets matters, many
-groups are alike; the owner picked 16 rarer groups to keep, most of all the fjord trees (256/20,
-128/20), the winding cracks (256/19) and the fjord twigs (64/17). They are the four rows marked with
-their picks above: a hand detector carries a row where it separates the group's windows from the
-rest (the channel axis narrower than 16 px does for fjord trees and cracks, AUC 0.84 to 0.92 over
-all windows), and every row carries the share of a mask's windows in each picked group, measured
-by the frozen motif model, so a generator must hold each motif as often as the owner's masks do.
+about?". Each answer adds rows. The owner answered on 2026-11-30: everything on the sheets
+matters, many groups are alike; the owner picked 16 rarer groups to keep, most of all the fjord
+trees (256/20, 128/20), the winding cracks (256/19) and the fjord twigs (64/17). They are the four
+rows marked with their picks above: a hand detector carries a row where it separates the group's
+windows from the rest (the channel axis narrower than 16 px does for fjord trees and cracks, AUC
+0.84 to 0.92 over all windows), and every row carries the share of a mask's windows in each picked
+group, measured by the frozen motif model, so a generator must hold each motif as often as the
+owner's masks do; pooled over the folds, a set that loses the fjord trees in 30 % of its masks
+fails the fjord row [V-EXEC 2026-11-30].
 
 ## Acceptance
 

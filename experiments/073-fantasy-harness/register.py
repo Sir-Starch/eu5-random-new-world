@@ -23,6 +23,19 @@ of the masks), so a band depends on which families its folds hold. ``bands`` als
 without each fold, and ``judge`` gives the verdict of every row without each fold (the set's median
 over the other folds against that band): a verdict that changes when one fold is left out rests on
 those families, not on the set.
+
+**Pooled abundance.** A pattern that lives in a few families defeats the band: a fold of families
+without fjord trees is as far from the training part as a set with no fjord trees at all, so the
+band of a per-mask count or share is wide enough to let a set lose the pattern entirely (the owner's
+fjord motifs, mean over spread 0.35 to 0.46 against band edges of 0.57 to 0.69). The picked rows
+therefore also judge how much of each pattern a set holds pooled over all its folds:
+``<name>.mean``, the mean per mask, and ``<name>.held``, the share of masks holding at least
+``HELD_SHARE`` (a motif share) or ``HELD_COUNT`` (a count) of it. The distance is
+``|log(set / owner's)|``; the band's edge is the ``BAND_PERCENTILE`` th percentile of the same
+between two independent resamples of the owner's prompt families (families drawn with replacement,
+all their masks with them), so it holds how much another draw of families like the owner's could
+differ. Without fold *k*, the set's other folds are compared with the owner's other folds, against
+a band of their families.
 """
 
 from __future__ import annotations
@@ -31,7 +44,16 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 import numpy as np
-from common import OUT, file_key, mask_path, parallel, read_json, set_paths, write_json
+from common import (
+    OUT,
+    file_key,
+    manifest,
+    mask_path,
+    parallel,
+    read_json,
+    set_paths,
+    write_json,
+)
 from folds import load_folds
 from scipy.stats import wasserstein_distance
 
@@ -43,12 +65,14 @@ DRAWS = 20000
 SUBSET_SHARE = 0.8
 BAND_PERCENTILE = 97.5
 SEED = 7307
+HELD_SHARE = 0.05
+HELD_COUNT = 1.0
 
 
 @dataclass(frozen=True)
 class Stat:
     name: str
-    kind: str  # "scalar" or "items"
+    kind: str  # "scalar", "items" or "pooled"
 
 
 def _s(*names: str) -> tuple[Stat, ...]:
@@ -57,6 +81,14 @@ def _s(*names: str) -> tuple[Stat, ...]:
 
 def _i(*names: str) -> tuple[Stat, ...]:
     return tuple(Stat(name, "items") for name in names)
+
+
+def _mean(*names: str) -> tuple[Stat, ...]:
+    return tuple(Stat(f"{name}.mean", "pooled") for name in names)
+
+
+def _held(*names: str) -> tuple[Stat, ...]:
+    return tuple(Stat(f"{name}.held", "pooled") for name in names)
 
 
 FJORD_ROW = "Fjord trees (branching sea inlets)"
@@ -111,7 +143,12 @@ ROWS: dict[str, tuple[Stat, ...]] = {
         "sea_r20_order",
         "sea_r8_fork_angle",
         "sea_r20_fork_angle",
-    ),
+    )
+    # sea_r3_trees is left out: 4 % of the masks (10 families) hold one, so its pooled band is
+    # wider than any loss; the r3 twigs are judged by r8's order and forks. r20 trees are in 94 %
+    # of the masks, so only their mean is pooled.
+    + _mean("sea_r8_trees", "sea_r20_trees", "motif_256_20", "motif_128_20", "motif_64_17")
+    + _held("sea_r8_trees", "motif_256_20", "motif_128_20", "motif_64_17"),
     "Winding sea cracks and fingers": _s(
         "sea_r8_networks",
         "sea_r20_networks",
@@ -131,7 +168,17 @@ ROWS: dict[str, tuple[Stat, ...]] = {
         "sea_r20_bend",
         "sea_r20_width",
         "sea_r20_width_variation",
-    ),
+    )
+    + _mean(
+        "sea_r8_networks",
+        "sea_r20_networks",
+        "motif_256_19",
+        "motif_256_18",
+        "motif_128_18",
+        "motif_128_10",
+        "motif_64_5",
+    )
+    + _held("motif_256_19", "motif_256_18", "motif_128_18", "motif_128_10", "motif_64_5"),
     "Island arcs and trails": _s(
         "island_chains",
         "chained_share",
@@ -141,7 +188,11 @@ ROWS: dict[str, tuple[Stat, ...]] = {
         "motif_64_18",
         "motif_256_4",
     )
-    + _i("chain_islands", "chain_straightness", "chain_turn", "chain_one_way", "chain_alignment"),
+    + _i("chain_islands", "chain_straightness", "chain_turn", "chain_one_way", "chain_alignment")
+    + _mean(
+        "island_chains", "motif_256_7", "motif_256_17", "motif_128_15", "motif_64_18", "motif_256_4"
+    )
+    + _held("motif_256_7", "motif_256_17", "motif_128_15", "motif_64_18", "motif_256_4"),
     "Swept arms and curling bays": _s(
         "land_r32_networks",
         "land_r32_one_sided",
@@ -150,7 +201,9 @@ ROWS: dict[str, tuple[Stat, ...]] = {
         "motif_256_14",
         "motif_256_15",
     )
-    + _i("land_r32_length", "land_r32_width", "land_r32_bend", "land_r32_turn"),
+    + _i("land_r32_length", "land_r32_width", "land_r32_bend", "land_r32_turn")
+    + _mean("land_r32_networks", "motif_256_8", "motif_256_14", "motif_256_15")
+    + _held("motif_256_8", "motif_256_14", "motif_256_15"),
     "Land tendrils and spits": _s("thin_land", "land_width_p10"),
     "Curls, spirals, hooks": _s(
         "curls_s4", "curls_s16", "spirals_s4", "spirals_s16", "curls_s16_one_sided"
@@ -225,6 +278,12 @@ def features(name: str, paths: list[Path]) -> list[dict]:
     return result
 
 
+def real_families() -> list[list[int]]:
+    """Per fold, the prompt family of each of the owner's masks (order of ``real_features``)."""
+    family = {entry["id"]: entry["family"] for entry in manifest()["masks"]}
+    return [[family[mask_id] for mask_id in fold] for fold in load_folds()]
+
+
 def real_features() -> list[list[dict]]:
     """Per fold, the features of the owner's masks of that fold."""
     folds = load_folds()
@@ -272,14 +331,89 @@ def statistics() -> list[Stat]:
     return list(seen.values())
 
 
+def _per_mask() -> list[Stat]:
+    return [stat for stat in statistics() if stat.kind != "pooled"]
+
+
+def _pooled() -> list[Stat]:
+    return [stat for stat in statistics() if stat.kind == "pooled"]
+
+
+def _per_mask_values(masks: list[dict], name: str) -> np.ndarray:
+    """A pooled statistic's per-mask values: the scalar (``.mean``) or whether the mask holds it."""
+    base, how = name.rsplit(".", 1)
+    values = np.array([scalar_value(mask, base) for mask in masks], dtype=np.float64)
+    if how == "held":
+        return (values >= (HELD_SHARE if base.startswith("motif_") else HELD_COUNT)).astype(float)
+    return values
+
+
+def _log_ratio(test: float, reference: float) -> float:
+    floor = 1e-3 * reference if reference > 0 else 1e-9
+    return float(abs(np.log((test + floor) / (reference + floor))))
+
+
+def _pooled_band(values: np.ndarray, families: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """``|log ratio|`` of the means of two independent family resamples, ``DRAWS`` times."""
+    found, index = np.unique(families, return_inverse=True)
+    sums = np.bincount(index, weights=values, minlength=len(found))
+    counts = np.bincount(index, minlength=len(found)).astype(np.float64)
+    first = rng.integers(len(found), size=(DRAWS, len(found)))
+    second = rng.integers(len(found), size=(DRAWS, len(found)))
+    one = sums[first].sum(axis=1) / counts[first].sum(axis=1)
+    two = sums[second].sum(axis=1) / counts[second].sum(axis=1)
+    floor = 1e-3 * float(values.mean()) if values.mean() > 0 else 1e-9
+    return np.abs(np.log((one + floor) / (two + floor)))
+
+
+def _pooled_bands(real: list[list[dict]]) -> dict:
+    families = real_families()
+    if [len(fold) for fold in families] != [len(fold) for fold in real]:
+        message = "the owner's features and families do not match"
+        raise ValueError(message)
+    rng = np.random.default_rng(SEED + 70)
+    result = {}
+    for stat in _pooled():
+        values = [_per_mask_values(fold, stat.name) for fold in real]
+        everything = _pooled_band(np.concatenate(values), np.concatenate(families), rng)
+        upper = float(np.percentile(everything, BAND_PERCENTILE))
+        without = []
+        for k in range(len(real)):
+            kept = [j for j in range(len(real)) if j != k]
+            left = _pooled_band(
+                np.concatenate([values[j] for j in kept]),
+                np.concatenate([families[j] for j in kept]),
+                rng,
+            )
+            without.append(float(np.percentile(left, BAND_PERCENTILE)))
+        result[stat.name] = {
+            "upper": upper,
+            "median": float(np.median(everything)),
+            "fold_medians": [],
+            "without_fold": without,
+            "spread": max(abs(edge / max(upper, 1e-9) - 1) for edge in without),
+        }
+    return result
+
+
+def _pooled_distances(test: list[list[dict]], real: list[list[dict]], folds: list[int]) -> dict:
+    """``|log ratio|`` of every pooled statistic: the set's ``folds`` against the owner's."""
+    result = {}
+    for stat in _pooled():
+        found = np.concatenate([_per_mask_values(test[k], stat.name) for k in folds])
+        owner = np.concatenate([_per_mask_values(real[k], stat.name) for k in folds])
+        result[stat.name] = _log_ratio(float(found.mean()), float(owner.mean()))
+    return result
+
+
 def _subset_distances(test: list[dict], train: list[dict], size: int, seed: int) -> dict:
     rng = np.random.default_rng(seed)
-    references = {stat.name: stat_values(train, stat) for stat in statistics()}
-    result: dict[str, list[float]] = {stat.name: [] for stat in statistics()}
+    references = {stat.name: stat_values(train, stat) for stat in _per_mask()}
+    result: dict[str, list[float]] = {stat.name: [] for stat in _per_mask()}
     for _ in range(SUBSETS):
         chosen = rng.choice(len(test), size=min(size, len(test)), replace=False)
         subset = [test[i] for i in chosen]
-        for stat in statistics():
+        for stat in _per_mask():
             result[stat.name].append(distance(stat_values(subset, stat), references[stat.name]))
     return result
 
@@ -287,7 +421,7 @@ def _subset_distances(test: list[dict], train: list[dict], size: int, seed: int)
 def _draws(sets: list[list[dict]], real: list[list[dict]], seed: int) -> dict[str, np.ndarray]:
     """Per statistic, the subset distances of a set's masks of each fold from that fold's training
     part (the owner's other folds): folds x ``SUBSETS``. The set may be the owner's own."""
-    found: dict[str, list[list[float]]] = {stat.name: [] for stat in statistics()}
+    found: dict[str, list[list[float]]] = {stat.name: [] for stat in _per_mask()}
     for k, held in enumerate(real):
         train = [mask for j, fold in enumerate(real) if j != k for mask in fold]
         size = int(SUBSET_SHARE * len(held))
@@ -320,6 +454,7 @@ def bands(real: list[list[dict]]) -> dict:
             "without_fold": without,
             "spread": max(abs(edge / max(upper, 1e-9) - 1) for edge in without),
         }
+    result.update(_pooled_bands(real))
     return result
 
 
@@ -342,18 +477,21 @@ def judge(test: list[list[dict]], real: list[list[dict]], band: dict) -> dict:
     per_fold = {
         name: np.median(draws, axis=1) for name, draws in _draws(test, real, SEED + 100).items()
     }
+    everything = list(range(len(real)))
     stats = {}
-    for name, values in per_fold.items():
-        value = float(np.median(values))
+    found = {name: float(np.median(values)) for name, values in per_fold.items()}
+    found.update(_pooled_distances(test, real, everything))
+    for name, value in found.items():
         upper = band[name]["upper"]
         stats[name] = {"distance": value, "upper": upper, "pass": bool(value <= upper)}
     rows = _rows(stats)
     without = []
-    for k in range(len(real)):
-        kept = [j for j in range(len(real)) if j != k]
+    for k in everything:
+        kept = [j for j in everything if j != k]
+        found = {name: float(np.median(values[kept])) for name, values in per_fold.items()}
+        found.update(_pooled_distances(test, real, kept))
         left = {}
-        for name, values in per_fold.items():
-            value = float(np.median(values[kept]))
+        for name, value in found.items():
             upper = band[name]["without_fold"][k]
             left[name] = {"distance": value, "upper": upper, "pass": bool(value <= upper)}
         without.append({row: found["pass"] for row, found in _rows(left).items()})

@@ -1,7 +1,7 @@
 """Baseline sets that the harness must catch, each in the layout of a judged set.
 
     env OMP_NUM_THREADS=1 nice -n 10 local_data/fantasy-env/bin/python \
-        experiments/073-fantasy-harness/baselines.py [NAME...]
+        experiments/073-fantasy-harness/baselines.py [NAME...]   # all sets and probes
 
 Each set has, per fold *k*, as many masks as fold *k* holds, in
 ``local_data/fantasy-harness/sets/<name>/fold<k>/``:
@@ -22,6 +22,11 @@ Each set has, per fold *k*, as many masks as fold *k* holds, in
   land gives the owner's numbers and the classifiers (which see the land) see the owner's masks; it
   tests the detectors that read the grey: curls (traced at sub-pixel level) and the edge row.
 
+* ``defjord`` and ``detwig`` (probes of the fjord row, judged by the register only): the masks of
+  fold *k* with their sea channels filled with land, those narrower than 16 px (fjords, cracks)
+  or only those narrower than 6 px (the fjords' twigs). The sea filled is what an opening of the
+  sea by a disc of radius 8 or 3 does not reach.
+
 ``noise``, ``detail``, ``detail2`` and ``edge`` get one edge: ``render`` thresholds a smooth field
 at ``SUPER`` times the resolution and reduces it with a bilinear filter, which gives the dataset's
 share of grey coast pixels and how a grey level follows the land around it (experiment 073's edge
@@ -38,12 +43,14 @@ import numpy as np
 from common import LAND_LEVEL, OUT, SIDE, d4, load, mask_path, parallel
 from folds import load_folds
 from PIL import Image
+from scipy import ndimage
 
 SEED = 7303
 NOISE_BETA = 3.6
 ENVELOPE = 1.6
 SUPER = 4
 REDUCE = {"detail": 4, "detail2": 2, "edge": 1}
+FILL = {"defjord": 8, "detwig": 3}
 
 
 def render(field: np.ndarray, level: float) -> np.ndarray:
@@ -83,6 +90,20 @@ def reduced_mask(grey: np.ndarray, reduce: int) -> np.ndarray:
     side = SIDE // reduce
     small = np.asarray(Image.fromarray(grey).resize((side, side), Image.Resampling.BOX))
     return render(_enlarged(small), 127.5)
+
+
+def filled_mask(grey: np.ndarray, radius: float) -> np.ndarray:
+    """The mask with land where its sea is narrower than ``2 * radius``: sea that the opening of
+    the sea by a disc of ``radius`` (exact distance transforms) does not reach."""
+    sea = grey < LAND_LEVEL
+    inner = ndimage.distance_transform_edt(sea) > radius
+    reached = ndimage.distance_transform_edt(~inner) <= radius
+    return np.where(sea & ~reached, 255, grey).astype(np.uint8)
+
+
+def _filled(job: tuple[str, int]) -> np.ndarray:
+    name, mask_id = job
+    return filled_mask(load(mask_path(mask_id)), FILL[name])
 
 
 def _reduced(job: tuple[str, int]) -> np.ndarray:
@@ -127,15 +148,17 @@ def build(names: list[str]) -> None:
             shares = [float((load(mask_path(i)) >= 128).mean()) for i in fold]
             noises.append([noise_mask(rng, share) for share in shares])
         _write("noise", noises)
-    for name in REDUCE:
-        if name in names:
-            jobs = [(name, mask_id) for fold in folds for mask_id in fold]
-            found = iter(parallel(_reduced, jobs))
-            _write(name, [[next(found) for _ in fold] for fold in folds])
+    for table, function in ((REDUCE, _reduced), (FILL, _filled)):
+        for name in table:
+            if name in names:
+                jobs = [(name, mask_id) for fold in folds for mask_id in fold]
+                found = iter(parallel(function, jobs))
+                _write(name, [[next(found) for _ in fold] for fold in folds])
 
 
 SETS = ("copy", "noise", *REDUCE)
+PROBES = tuple(FILL)
 
 
 if __name__ == "__main__":
-    build(sys.argv[1:] or list(SETS))
+    build(sys.argv[1:] or [*SETS, *PROBES])

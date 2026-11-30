@@ -86,6 +86,38 @@ recall and precision of the last column.
 Branching of channels tells fjord trees from cracks only partly (forks per length, 256/20 against
 256/19: AUC 0.75): both are the same channels, more or less branched, and both rows hold them.
 
+**Rare patterns are also judged pooled.** The first version of these rows judged every count and
+share only per fold, and that let a set lose most of its fjord trees: with the trees taken out of
+75 % of the masks and the channels' length kept, the fjord row still passed (it failed at 90 %). The
+motif model saw the loss (the fjord shares fell 4 to 26 times when the fjords or only their twigs
+were filled); the band could not show it. Fjord trees live in some families and not in others, so a
+held-out fold without them is as far from the training part as a set with none at all: for the
+three fjord motifs, 256/19 and the trees under 6 and 16 px, even total absence was inside the band
+(mean over spread 0.18 to 0.72 against band edges of 0.57 to 1.36). Each picked row now also
+compares, pooled over all of a set's folds, the mean per mask of its counts and shares (`.mean`)
+and the share of masks holding them (`.held`: a count of 1 or a motif share of 5 %) with the
+owner's, as `|log ratio|`, against the 97.5th percentile of the same between two independent
+resamples of the owner's 49 families (`register.py`). Not pooled: trees under 6 px (4 % of the
+masks, 10 families, so their band is wider than any loss; the twigs are judged by the order and
+forks under 16 px) and whether a mask holds networks of channels or arms, trees under 40 px or
+island chains (nearly every mask does).
+
+Three probes check the fjord row, judged by the register only (`harness.py probe`): the owner's
+unseen masks with their sea narrower than 16 px filled (`defjord`), narrower than 6 px (`detwig`:
+the twigs of 64/17 gone), and a mix of the owner's features in which half of each fold's masks lose
+their fjord trees (trees, their tips, order, forks and the fjord motifs' shares as `defjord` leaves
+them) while every mask keeps its channels' length and its networks under 40 px (`debranched`). The
+gate requires all three to fail the fjord row, with any fold left out too.
+
+**Open: the motif model has seen every mask.** Its encoders, groups and transfer were fitted on all
+574 masks, held-out folds included, so the bands of the motif shares are measured on masks the
+model knows, while a generator's masks are new to it. That can shift the shares of any unseen mask,
+and a correct generator could fail them for it. The baselines below are made from the owner's masks
+the model has seen, or (noise) fail by far, so their verdicts stand. Before a generator is judged on
+these rows: train the land encoder without one fold, transfer the groups, and see whether that
+fold's shares move past the band's edge; if they do, the motif model is fitted per fold like the
+classifiers.
+
 `checks.py` checks the detectors [V-EXEC 2026-11-30]:
 
 - **Drawn shapes.** A strait winding along a sine through a block of land, 20 px wide, gives one
@@ -120,10 +152,23 @@ passes what it should pass, and these verdicts hold with any one fold left out.
 | Set | Register (16 rows; worst statistic over its band edge) | Novelty | Classifiers (accuracy; 0.5 = chance) |
 |---|---|---|---|
 | `copy`: training masks, none twice, turned or mirrored | all pass (worst 0.67) | **fails**: whole overlap 0.998; 26 % of coast windows as near a training window as real ones get in 1 % | the floor: 0.52, 0.54 whole (256, 1254 px); 0.50, 0.50, 0.50 windows (64, 128, 256 px) |
-| `noise`: fractal noise on a round mass | **all fail** (3.8 to 65 times the band; island chains 21: its islands do not lie along their chains) | fails (generic: overlaps everything, masks alike) | **fail**: 1.00, 1.00; 1.00, 1.00, 1.00 |
-| `detail`: unseen masks, detail under 4 px lost | whole land and subcontinents pass (0.79, 0.78); winding cracks (5.9), swept arms (4.6), island arcs (3.1), tendrils, curls, straits, fine gulfs, islands, coast texture **fail** (1.3 to 3); fjord trees, rings and inland seas fail at the edge (1.26, 1.03, 1.02), verdicts that change with a fold left out | passes | **fail**: 0.88, 0.95; 0.98, 0.99, 1.00 |
-| `detail2`: detail under 2 px lost (a probe) | winding cracks (1.49), swept arms (1.37), tendrils (1.31), island arcs (1.11) and curls (1.02) fail, the rest passes | passes | 0.51 at 256 px; **fail** 1.00 at 1254 px and 0.96, 0.99, 1.00 on windows |
+| `noise`: fractal noise on a round mass | **all fail** (3.8 to 65 times the band; island arcs 36, by the number of chains) | fails (generic: overlaps everything, masks alike) | **fail**: 1.00, 1.00; 1.00, 1.00, 1.00 |
+| `detail`: unseen masks, detail under 4 px lost | whole land and subcontinents pass (0.79, 0.78); island arcs (13), winding cracks (5.9), swept arms (4.6), fjord trees (4.3: 0.7 trees per mask against 2.3), tendrils, curls, straits, fine gulfs, islands, coast texture **fail** (1.3 to 3); rings and inland seas fail at the edge (1.03, 1.02), verdicts that change with a fold left out | passes | **fail**: 0.88, 0.95; 0.98, 0.99, 1.00 |
+| `detail2`: detail under 2 px lost (a probe) | winding cracks (1.49), swept arms (1.37), fjord trees (1.35), tendrils (1.31), island arcs (1.11) and curls (1.02) fail, the rest passes | passes | 0.51 at 256 px; **fail** 1.00 at 1254 px and 0.96, 0.99, 1.00 on windows |
 | `edge`: the owner's unseen masks, only the grey redrawn | every row passes but the edge row (15.7) | passes | the owner's land, so chance by construction |
+
+| Probe of the fjord row | Fjord row | With one fold left out |
+|---|---|---|
+| `defjord`: sea narrower than 16 px filled | **fails** (no tree under 16 px left) | fails |
+| `detwig`: sea narrower than 6 px filled | **fails** 9.2 (masks holding 64/17's twigs) | fails |
+| `debranched`: fjord trees lost in half the masks, channels kept | **fails** 2.8 (masks holding trees) | fails |
+
+How much of the fjord trees a set can lose (`debranched` at other shares, three draws of the masks
+each): 20 % passes (0.80 to 0.92), 30 % fails (1.33 to 1.46), 40 % 1.9 to 2.2, 75 % 5.1 to 5.8, all
+with any fold left out too. The shares of the fjord motifs alone fail only at about 75 %: they live
+in 22 to 26 of the 49 families, so another draw of families could hold half as many or twice as
+many. The number of masks holding trees narrower than 16 px (54 % of the owner's, in 46 families)
+is what catches a smaller loss.
 
 What this says about the harness:
 
@@ -131,19 +176,20 @@ What this says about the harness:
   certainty, at native size and on windows. The register is what names the pattern that is off: it
   sees a loss under 4 px in every row of detail, and a loss under 2 px in the winding cracks (the
   lobed walls of sea channels), swept arms, island arcs, thin land tendrils and curls.
-- **Fjord trees are not fine detail.** Their branching lives at 4 to 35 px and keeps its numbers
-  when the detail under 4 px is lost (tips 0.40, order 0.79, fork angles 0.85 of the band edge); a
-  generator's fjords are judged on their trees, their share of the owner's motifs and, for the
-  lobes of their walls, the row of winding cracks. The gate's list of detail rows therefore holds
-  the cracks in place of the first version's 6 px inlets.
+- **Fjord trees have their own gate.** Losing the detail under 4 px takes the twigs, and with them
+  most trees under 16 px (0.7 per mask against 2.3), so `detail` fails the fjord row (4.3) and
+  even `detail2` does (1.35); the trees that remain keep their form (tips 0.40, order 0.79, fork
+  angles 0.85 of the band edge). The gate's list of detail rows holds the winding cracks (the
+  lobed walls of sea channels) in place of the first version's 6 px inlets, and the fjord row is
+  checked by its three probes.
 - **The edge row tells the grey apart.** With the land kept exactly, a redrawn edge passes every
   other row and fails the edge row by 16 times its band: the owner's ramp (with its ringing and
   noise) is a distinct, measurable property that the finest level of a generator has to learn.
 - **The families set the band's width.** The owner's own unseen masks sit at a median of 0.54 of
-  the band's edge. Left out one at a time, folds move 76 of 116 band edges by more than 15 % (fjord
-  statistics by up to 88 %: fjord trees are common in some families and absent in others). That
-  is the resolution of 574 masks in 49 families, and it is why the verdicts are also given
-  without each fold.
+  the band's edge. Left out one at a time, folds move 114 of 155 band edges by more than 15 %
+  (fjord statistics by up to 88 %: fjord trees are common in some families and absent in others;
+  and every pooled edge, drawn from four fifths of the families). That is the resolution of 574
+  masks in 49 families, and it is why the verdicts are also given without each fold.
 - **The floor.** `copy` scores 0.54 at 1254 px: its masks come from a few training families in both
   halves of the test, so a network learns their style. A generator trained on those families
   carries the same, so `copy` is its floor.
@@ -152,7 +198,13 @@ What this says about the harness:
   channels (117 networks in 52 masks: the twigs of the fjords, not the fjords); curls depending on
   where a coast's tracing started; copies drawn with repeats; a set made from the owner's masks
   judged by networks trained on their sources (it scored far below chance); and motif groups
-  measured on the grey, where the network had learnt the pictures' source noise.
+  measured by the grey network, which is sensitive to the grey (given land windows it kept only 20
+  to 44 % of them in their groups); and the picked rows judged only per fold, which let a set lose
+  most of its fjord trees.
+- **Open, not a hold:** two older statistics cannot show total absence through their band either:
+  rings per mask (`sc_cycles`, 148 rings in 79 masks; mean over spread 0.30 against 0.33) and the
+  share of inland water (0.29 against 0.34). Their rows have other statistics; if a generator's
+  rings or lakes go missing unnoticed, they are pooled like the picked rows.
 
 What the detectors found in the owner's 574 masks (medians per mask, 10th to 90th percentile):
 
@@ -190,19 +242,22 @@ uv pip install --python local_data/fantasy-env/bin/python numpy scipy scikit-ima
 
 P="env OMP_NUM_THREADS=1 nice -n 10 local_data/fantasy-env/bin/python experiments/073-fantasy-harness"
 $P/folds.py                 # folds.json (tracked)
-$P/baselines.py             # the copy, noise, detail, detail2 and edge sets
+$P/baselines.py             # the copy, noise, detail, detail2 and edge sets; defjord, detwig
 $P/motifs.py sheets         # motifs/scale{64,128,256}.png for the owner, and their grey model
 $P/motifs.py picks          # the owner's picked rows (motifs.PICKS) in the grey model
 $P/motifs.py model          # the land model that measures the picked groups (occupancy.py)
 $P/harness.py floor         # the owner's features and the register's band
 $P/checks.py                # the detectors on drawn shapes and turned masks
 $P/harness.py judge copy noise detail detail2 edge
+$P/harness.py probe         # the fjord row's probes (register only)
 $P/harness.py report        # local_data/fantasy-harness/report.md and the gate
+$P/harness.py judge --register copy noise detail detail2 edge   # after a change of the register
 ```
 
-The sheets of 2026-11-30 were drawn before the grey model was kept; `motifs.py grey-model` trained
-it again, and `picks` found the owner's rows in it (7 or 8 of 8 shown windows each). Running
-`sheets` again draws new sheets whose rows the owner has not judged.
+The sheets of 2026-11-30 were drawn before the grey model was kept; it was trained again by the
+same procedure into `motifs/model-grey/`, and `picks` found the owner's rows in it (7 or 8 of 8
+shown windows each). Do not run `sheets` or `grey-model` again: either replaces that model and
+renumbers its groups (and `sheets` draws new sheets the owner has not judged).
 
 Outputs stay in `local_data/fantasy-harness/` (features, sets, reports, sheets). Load: 12 worker
 processes of one thread each, the GPU for novelty, classifiers and motifs. Remove: delete
