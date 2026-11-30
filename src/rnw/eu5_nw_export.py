@@ -83,6 +83,7 @@ from rnw.eu5_africa_start import (
     algeciras,
     apply_morocco_start,
     damascus_sultanate,
+    discover_provinces,
     morocco_donors,
     prepare_mamluk_start,
     prepare_realm_start,
@@ -91,6 +92,7 @@ from rnw.eu5_africa_start import (
     reserve_morocco,
     reserve_realm,
     verify_mamluk_start,
+    verify_province_discovery,
     verify_realm_start,
 )
 from rnw.eu5_ai import (
@@ -2335,10 +2337,13 @@ class ComposedStart:
     realms: tuple[RealmStart, ...] = ()
 
     @property
-    def african_holdings(self) -> tuple[str, ...]:
-        morocco = () if self.morocco is None else self.morocco.africa
-        mamluks = () if self.mamluks is None else self.mamluks.africa
-        return morocco + mamluks + tuple(key for realm in self.realms for key in realm.africa)
+    def african_holdings(self) -> dict[str, tuple[str, ...]]:
+        holdings = {realm.tag: realm.africa for realm in self.realms}
+        if self.morocco is not None and self.morocco.africa:
+            holdings[MOROCCO] = self.morocco.africa
+        if self.mamluks is not None and self.mamluks.africa:
+            holdings[MAMLUKS] = self.mamluks.africa
+        return holdings
 
 
 def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its bound identities.
@@ -2351,6 +2356,7 @@ def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its boun
     plan: Plan,
     removed: set[str],
     gone: set[str],
+    algorithm: int,
 ) -> SetupResult:
     written = pop_lines(natives.pops)
     if start is None:
@@ -2358,20 +2364,32 @@ def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its boun
     texts[COUNTRIES_FILE] = remap_discoveries(texts[COUNTRIES_FILE], start.remap)
     kept = start.real_america
     restored = frozenset(() if kept is None else (game_map.keys[i] for i in kept.keep))
-    pops = {cell.key: written.get(cell.key, []) for cell in emitted_cells(plan)}
+    cells = emitted_cells(plan)
+    pops = {cell.key: written.get(cell.key, []) for cell in cells}
     if kept is not None:
         pops.update({game_map.keys[i]: written.get(game_map.keys[i], []) for i in kept.keep})
     original = {
         key: (int(row), int(column))
         for key, row, column in zip(game_map.keys, geometry.rows, geometry.columns, strict=True)
     }
-    final = set(game_map.keys).difference(removed) | {cell.key for cell in emitted_cells(plan)}
-    holdings = set(start.african_holdings)
-    if holdings - written.keys() or any(
-        holdings.intersection(country.members) for country in natives.countries
+    generated = {cell.key for cell in cells}
+    final = set(game_map.keys).difference(removed) | generated
+    holdings_by_tag = start.african_holdings
+    holdings = {key for keys in holdings_by_tag.values() for key in keys}
+    if (
+        holdings - generated
+        or holdings - written.keys()
+        or any(holdings.intersection(country.members) for country in natives.countries)
     ):
-        message = "Reserved African holdings must have populations and no generated owner"
+        message = "Reserved African holdings must be generated, populated and have no other owner"
         raise NewWorldExportError(message)
+    known_provinces: dict[str, set[str]] = {}
+    if algorithm >= epoch.AFRICAN_HOLDING_DISCOVERY and holdings_by_tag:
+        provinces = {cell.key: cell.province for cell in cells if cell.key in holdings}
+        known_provinces = {
+            tag: {provinces[key] for key in keys} for tag, keys in holdings_by_tag.items()
+        }
+        texts[COUNTRIES_FILE] = discover_provinces(texts[COUNTRIES_FILE], known_provinces)
     mamluks = start.mamluks
     damascus = start.damascus
     if mamluks is not None:
@@ -2420,6 +2438,7 @@ def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its boun
         )
     for realm in start.realms:
         verify_realm_start(realm, result.texts[COUNTRIES_FILE])
+    verify_province_discovery(result.texts[COUNTRIES_FILE], known_provinces)
     return result
 
 
@@ -2482,6 +2501,7 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
     new_world_keys: set[str],
     resources_seed: int,
     area_replacements: dict[str, str],
+    algorithm: int,
     composed: ComposedStart | None = None,
 ) -> tuple[dict[str, bytes], dict[str, object]]:
     bodies = _template_bodies(_read(game_dir, TEMPLATES))
@@ -2590,6 +2610,7 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
         plan=plan,
         removed=removed,
         gone=gone,
+        algorithm=algorithm,
     )
     ai_decisions = _ai_assignment_records(game_dir, natives, society_world, society_plan)
     ai_records = ai_assignments(ai_decisions)
@@ -6291,6 +6312,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                 area_replacements={
                     key: remap.areas[key] for key in plan.dropped_areas if key in remap.areas
                 },
+                algorithm=settings.algorithm,
                 composed=composed_start,
             ),
         )

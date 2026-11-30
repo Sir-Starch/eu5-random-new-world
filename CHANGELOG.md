@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- **Starting discovery in generated Africa (epoch 65).** The Mamluks, Morocco and any
+  other restored African realms start with their own new provinces explored.
+
 - **Layers in the land editor.** A picture used to be stretched or centred into the sheet when it
   was imported, so a mask that did not fit could be neither moved nor made smaller. The editor now
   keeps layers, in both windows. A picture from a file, a ready, famous or sketched land and the

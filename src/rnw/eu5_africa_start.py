@@ -688,19 +688,46 @@ def verify_mamluk_start(start: MamlukStart, text: str, tag: str) -> None:
         raise AfricanStartError(message)
 
 
-def _discover_capital(text: str, province: str) -> str:
-    # The vanilla rivalry survives and Castile already knew Morocco's old seat.
-    castile = _countries(text).block(CASTILE)
-    if castile is None or not province:
-        message = "Castile needs the new Moroccan capital's province for its starting rivalry"
-        raise AfricanStartError(message)
+def _province_words(known: Block | None) -> set[str]:
+    return (
+        set()
+        if known is None
+        else {word.value for word in known.words() if isinstance(word.value, str)}
+    )
+
+
+def discover_provinces(text: str, provinces_by_tag: Mapping[str, Collection[str]]) -> str:
+    """Add explicit starting knowledge of the named provinces to each recipient."""
+    if not provinces_by_tag:
+        return text
+    countries = _countries(text)
     edits = Edits()
-    known = castile.block("discovered_provinces")
-    if known is None:
-        edits.insert(castile.open + 1, f"\n\t\tdiscovered_provinces = {{ {province} }}\n")
-    elif all(word.value != province for word in known.words()):
-        edits.insert(known.close, f" {province} ")
+    for tag, provinces in provinces_by_tag.items():
+        country = countries.block(tag)
+        if country is None:
+            message = f"Missing 1337 discovery recipient {tag}"
+            raise AfricanStartError(message)
+        known = country.block("discovered_provinces")
+        missing = sorted(set(provinces) - _province_words(known))
+        if missing:
+            members = " ".join(missing)
+            if known is None:
+                edits.insert(country.open + 1, f"\n\t\tdiscovered_provinces = {{ {members} }}\n")
+            else:
+                edits.insert(known.close, f" {members} ")
     return edits.apply(text)
+
+
+def verify_province_discovery(text: str, provinces_by_tag: Mapping[str, Collection[str]]) -> None:
+    """Check that the rewritten starting records still name every required province."""
+    if not provinces_by_tag:
+        return
+    countries = _countries(text)
+    for tag, provinces in provinces_by_tag.items():
+        missing = set(provinces) - _province_words(countries.block(tag, "discovered_provinces"))
+        if missing:
+            message = f"{tag} lacks starting discovery of {', '.join(sorted(missing))}"
+            raise AfricanStartError(message)
 
 
 def apply_morocco_start(  # noqa: PLR0913 - the selected policy and its regional setup inputs.
@@ -743,8 +770,13 @@ def apply_morocco_start(  # noqa: PLR0913 - the selected policy and its regional
             raise AfricanStartError(message)
         capitals[MOROCCO] = start.capital
         places["fez"] = start.capital
-        prepared[COUNTRIES_FILE] = _discover_capital(
-            _grant(text, MOROCCO, "own_control_core", start.africa), start.capital_province
+        # The vanilla rivalry survives and Castile already knew Morocco's old seat.
+        if countries.block(CASTILE) is None or not start.capital_province:
+            message = "Castile needs the new Moroccan capital's province for its starting rivalry"
+            raise AfricanStartError(message)
+        prepared[COUNTRIES_FILE] = discover_provinces(
+            _grant(text, MOROCCO, "own_control_core", start.africa),
+            {CASTILE: (start.capital_province,)},
         )
         recipient = MOROCCO
         expected.update(start.africa)

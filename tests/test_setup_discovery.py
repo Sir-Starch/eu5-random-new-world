@@ -6,6 +6,11 @@ from typing import TYPE_CHECKING
 
 import pytest
 
+from rnw.eu5_africa_start import (
+    AfricanStartError,
+    discover_provinces,
+    verify_province_discovery,
+)
 from rnw.eu5_nw_export import (
     _discovery_outputs,  # pyright: ignore[reportPrivateUsage]
     _setup_paths,  # pyright: ignore[reportPrivateUsage]
@@ -16,6 +21,40 @@ from rnw.pdx import parse
 
 if TYPE_CHECKING:
     from pathlib import Path
+
+
+def test_restored_country_records_discover_the_provinces_of_their_own_holdings() -> None:
+    text = """countries = { countries = {
+        MAM = {
+            include = "expl_muslim_mediterranean"
+            discovered_provinces = { damascus_province shared_province }
+        }
+        MOR = { include = "expl_west_africa_muslim" }
+        OTHER = { discovered_areas = { elsewhere_area } }
+    } }"""
+    holdings = {
+        "MAM": ("new_capital_province", "shared_province", "new_capital_province"),
+        "MOR": ("new_fez_province",),
+    }
+    result = discover_provinces(text, holdings)
+    verify_province_discovery(result, holdings)
+    assert discover_provinces(result, holdings) == result
+    assert 'include = "expl_muslim_mediterranean"' in result
+    assert "OTHER = { discovered_areas = { elsewhere_area } }" in result
+    countries = parse(result).block("countries", "countries")
+    assert countries is not None
+    mamluks = countries.block("MAM", "discovered_provinces")
+    morocco = countries.block("MOR", "discovered_provinces")
+    assert mamluks is not None
+    assert morocco is not None
+    assert [word.value for word in mamluks.words()] == [
+        "damascus_province",
+        "shared_province",
+        "new_capital_province",
+    ]
+    assert [word.value for word in morocco.words()] == ["new_fez_province"]
+    with pytest.raises(AfricanStartError, match="MAM lacks starting discovery of new_capital"):
+        verify_province_discovery(text, holdings)
 
 
 def test_regional_start_reads_dlc_town_rights_at_their_mounted_path(tmp_path: Path) -> None:

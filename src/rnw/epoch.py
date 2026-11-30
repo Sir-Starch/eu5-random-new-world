@@ -165,6 +165,7 @@ CONTACT_SIZES: Final[int] = 65  # 1.4.0: cells beside retained land grade from i
 CLEAN_SEAS: Final[int] = (
     65  # 1.4.0: no right-angled sea tiles, the domain edge is no shore, thin closed arms are taken.
 )
+AFRICAN_HOLDING_DISCOVERY: Final[int] = 65  # 1.4.0: restored realms know their new provinces.
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -190,6 +191,7 @@ SWITCHES: Final[dict[str, int]] = {
     "DISPERSED_STATES": DISPERSED_STATES,
     "CONTACT_SIZES": CONTACT_SIZES,
     "CLEAN_SEAS": CLEAN_SEAS,
+    "AFRICAN_HOLDING_DISCOVERY": AFRICAN_HOLDING_DISCOVERY,
 }
 
 

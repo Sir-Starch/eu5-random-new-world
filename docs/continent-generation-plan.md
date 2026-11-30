@@ -236,6 +236,18 @@ templates, so holdings that move outside the known regions, areas and provinces
 can be omitted from starting discovery. This file comparison leaves the reported
 in-game visibility of all Africa unverified. [Workshop report](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331#comments)
 
+From epoch 65, the exporter adds the province of each restored African holding
+to its owner's `discovered_provinces` list and checks the resulting 1337 records.
+This applies to the Mamluks, Morocco and the optional retained realms. The
+existing discovery templates still supply wider regional knowledge. Applying
+the new writer to the seed 101 setup in memory covers all 68 Mamluk holdings
+and all 86 Moroccan holdings in Africa, with added knowledge confined to the
+provinces containing those holdings. A full epoch-65 export of the same seed
+and settings on 1.4.9 lists the Mamluks' 13 and Morocco's 25 home provinces
+explicitly. All of their retained holdings abroad are still covered by the
+effective discovery lists. These lists leave 2,230 African locations unknown to
+the Mamluks and 2,523 unknown to Morocco at the start. [V-EXEC]
+
 Vanilla setup outside an enabled footprint remains in place. The 1337 setup of
 EU5 1.4.9 build 26655995 has 1,566 countries with land. Only Morocco and the
 Mamluks own locations both in Africa and abroad. This counts all starting
