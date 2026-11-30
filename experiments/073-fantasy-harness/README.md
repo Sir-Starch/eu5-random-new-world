@@ -209,6 +209,39 @@ What this says about the harness:
   share of inland water (0.29 against 0.34). Their rows have other statistics; if a generator's
   rings or lakes go missing unnoticed, they are pooled like the picked rows.
 
+## The harness at a coarse level (phase 2)
+
+`levels.py` judges a level of a generator at its own size, 64 or 128 px, against the owner's masks
+reduced the same way: the land (level 128 or more) averaged over each level pixel's box. The box
+averages the land, not the grey picture, so the source's noise does not enter the target. Only what
+the level can hold is judged:
+- **The two whole-shape rows.** A level's mask is enlarged back to 1254 px (bicubic, clamped to 8
+  bits) and 072's `analyze` and `structure` run on it. The owner's reduced masks pass the same
+  pipeline, and the band is theirs (`register/band-<size>.json`).
+- **Whole-mask novelty** at the level's size.
+- **The whole-mask classifier** at the level's size, both sides thresholded at the land level.
+- **The regimes:** the shares of fragmented masks, scattered masks and masks with two or more
+  inland seas, against the owner's reduced masks, and how near those masks lie to a training mask.
+
+No statistic of the two rows collapses at the coarse sizes: their spread over the owner's reduced
+masks is 0.6 to 1.2 times the native one, except the pieces of 24 px or more (0.17 at 64 px, 0.42
+at 128). Reduction merges small pieces, so this statistic counts what the level holds, and the band
+is drawn from the same reduced masks.
+
+The baselines are reduced into `levels/<size>/sets/`:
+- `copy` and `noise` are phase 1's sets;
+- `coarse` is the owner's unseen masks reduced to half the level and enlarged back, so necks and
+  straits under about two level pixels are lost.
+
+**The gate of both levels is passed [V-EXEC 2026-11-30]**, with every verdict the same with any
+fold left out:
+
+| Set | 64 px: land and frame / subcontinents | novelty | classifier | 128 px: land and frame / subcontinents | novelty | classifier |
+|---|---|---|---|---|---|---|
+| `copy` | pass 0.33 / pass 0.68 | **fails** (overlap 0.999 against 0.468) | 0.51, the floor | pass 0.27 / pass 0.47 | **fails** (0.999 against 0.461) | 0.52, the floor |
+| `noise` | **fail** 14.5 / 10.0 | fails | **fails** 1.00 | **fail** 14.7 / 7.4 | fails | **fails** 1.00 |
+| `coarse` | fail 4.5 / **fail** 3.0 | fails (variety 0.49 against 0.46) | fails 1.00 | fail 4.3 / **fail** 1.3 (straits) | passes | fails 1.00 |
+
 What the detectors found in the owner's 574 masks (medians per mask, 10th to 90th percentile):
 
 - **Straits**: 58 paths per mask (30 to 97), 35,516 in all; width 32 px (19 to 52), sweep of
@@ -255,6 +288,10 @@ $P/harness.py judge copy noise detail detail2 edge
 $P/harness.py probe         # the fjord row's probes (register only)
 $P/harness.py report        # local_data/fantasy-harness/report.md and the gate
 $P/harness.py judge --register copy noise detail detail2 edge   # after a change of the register
+$P/levels.py reduce 64      # the owner's masks, copy, noise and coarse at 64 px (also 128)
+$P/levels.py floor 64       # the band of the whole-shape rows at 64 px
+$P/levels.py judge 64 copy noise coarse
+$P/levels.py report         # local_data/fantasy-harness/levels.md and each level's gate
 ```
 
 The sheets of 2026-11-30 were drawn before the grey model was kept; it was trained again by the

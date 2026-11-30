@@ -198,13 +198,16 @@ def _auc(scores: np.ndarray, labels: np.ndarray) -> float:
     return float((ranks[positives].sum() - count * (count + 1) / 2) / (count * (~positives).sum()))
 
 
-def run(test: Test, set_dir: Path, device: str) -> dict:
+def run(test: Test, set_dir: Path, device: str, real_dir: Path | None = None) -> dict:
+    """Accuracy of networks telling the set's masks from the owner's unseen ones, per fold and
+    half; the owner's masks from ``real_dir/NNNN.png`` (reduced to a coarse level) if given."""
     folds = load_folds()
     family = {entry["id"]: entry["family"] for entry in manifest()["masks"]}
     rng = np.random.default_rng(SEED)
     all_scores, all_labels = [], []
     for k, fold in enumerate(folds):
-        real = [_item(mask_path(i), 0, family[i], test, rng) for i in fold]
+        paths = [mask_path(i) if real_dir is None else real_dir / f"{i:04d}.png" for i in fold]
+        real = [_item(path, 0, family[i], test, rng) for path, i in zip(paths, fold, strict=True)]
         fake_paths = set_paths(set_dir / f"fold{k}")[: len(fold)]
         fake = [_item(path, 1, -1, test, rng) for path in fake_paths]
         real_half = _halves([item.group for item in real], rng)

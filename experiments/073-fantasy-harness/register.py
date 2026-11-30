@@ -323,20 +323,20 @@ def distance(test: np.ndarray, reference: np.ndarray) -> float:
     return float(wasserstein_distance(test, reference) / spread)
 
 
-def statistics() -> list[Stat]:
+def statistics(rows: dict[str, tuple[Stat, ...]] = ROWS) -> list[Stat]:
     seen: dict[str, Stat] = {}
-    for stats in ROWS.values():
+    for stats in rows.values():
         for stat in stats:
             seen[stat.name] = stat
     return list(seen.values())
 
 
-def _per_mask() -> list[Stat]:
-    return [stat for stat in statistics() if stat.kind != "pooled"]
+def _per_mask(rows: dict[str, tuple[Stat, ...]] = ROWS) -> list[Stat]:
+    return [stat for stat in statistics(rows) if stat.kind != "pooled"]
 
 
-def _pooled() -> list[Stat]:
-    return [stat for stat in statistics() if stat.kind == "pooled"]
+def _pooled(rows: dict[str, tuple[Stat, ...]] = ROWS) -> list[Stat]:
+    return [stat for stat in statistics(rows) if stat.kind == "pooled"]
 
 
 def _per_mask_values(masks: list[dict], name: str) -> np.ndarray:
@@ -366,14 +366,16 @@ def _pooled_band(values: np.ndarray, families: np.ndarray, rng: np.random.Genera
     return np.abs(np.log((one + floor) / (two + floor)))
 
 
-def _pooled_bands(real: list[list[dict]]) -> dict:
+def _pooled_bands(real: list[list[dict]], rows: dict[str, tuple[Stat, ...]] = ROWS) -> dict:
+    if not _pooled(rows):
+        return {}
     families = real_families()
     if [len(fold) for fold in families] != [len(fold) for fold in real]:
         message = "the owner's features and families do not match"
         raise ValueError(message)
     rng = np.random.default_rng(SEED + 70)
     result = {}
-    for stat in _pooled():
+    for stat in _pooled(rows):
         values = [_per_mask_values(fold, stat.name) for fold in real]
         everything = _pooled_band(np.concatenate(values), np.concatenate(families), rng)
         upper = float(np.percentile(everything, BAND_PERCENTILE))
@@ -396,36 +398,53 @@ def _pooled_bands(real: list[list[dict]]) -> dict:
     return result
 
 
-def _pooled_distances(test: list[list[dict]], real: list[list[dict]], folds: list[int]) -> dict:
+def _pooled_distances(
+    test: list[list[dict]],
+    real: list[list[dict]],
+    folds: list[int],
+    rows: dict[str, tuple[Stat, ...]] = ROWS,
+) -> dict:
     """``|log ratio|`` of every pooled statistic: the set's ``folds`` against the owner's."""
     result = {}
-    for stat in _pooled():
+    for stat in _pooled(rows):
         found = np.concatenate([_per_mask_values(test[k], stat.name) for k in folds])
         owner = np.concatenate([_per_mask_values(real[k], stat.name) for k in folds])
         result[stat.name] = _log_ratio(float(found.mean()), float(owner.mean()))
     return result
 
 
-def _subset_distances(test: list[dict], train: list[dict], size: int, seed: int) -> dict:
+def _subset_distances(
+    test: list[dict],
+    train: list[dict],
+    size: int,
+    seed: int,
+    rows: dict[str, tuple[Stat, ...]] = ROWS,
+) -> dict:
     rng = np.random.default_rng(seed)
-    references = {stat.name: stat_values(train, stat) for stat in _per_mask()}
-    result: dict[str, list[float]] = {stat.name: [] for stat in _per_mask()}
+    stats = _per_mask(rows)
+    references = {stat.name: stat_values(train, stat) for stat in stats}
+    result: dict[str, list[float]] = {stat.name: [] for stat in stats}
     for _ in range(SUBSETS):
         chosen = rng.choice(len(test), size=min(size, len(test)), replace=False)
         subset = [test[i] for i in chosen]
-        for stat in _per_mask():
+        for stat in stats:
             result[stat.name].append(distance(stat_values(subset, stat), references[stat.name]))
     return result
 
 
-def _draws(sets: list[list[dict]], real: list[list[dict]], seed: int) -> dict[str, np.ndarray]:
+def _draws(
+    sets: list[list[dict]],
+    real: list[list[dict]],
+    seed: int,
+    rows: dict[str, tuple[Stat, ...]] = ROWS,
+) -> dict[str, np.ndarray]:
     """Per statistic, the subset distances of a set's masks of each fold from that fold's training
     part (the owner's other folds): folds x ``SUBSETS``. The set may be the owner's own."""
-    found: dict[str, list[list[float]]] = {stat.name: [] for stat in _per_mask()}
+    found: dict[str, list[list[float]]] = {stat.name: [] for stat in _per_mask(rows)}
     for k, held in enumerate(real):
         train = [mask for j, fold in enumerate(real) if j != k for mask in fold]
         size = int(SUBSET_SHARE * len(held))
-        for name, values in _subset_distances(sets[k], train, size, seed + k).items():
+        for name, values in _subset_distances(sets[k], train, size, seed + k, rows).items():
             found[name].append(values)
     return {name: np.array(values) for name, values in found.items()}
 
@@ -439,12 +458,12 @@ def _upper(draws: np.ndarray, folds: list[int], rng: np.random.Generator) -> flo
     return float(np.percentile(medians, BAND_PERCENTILE))
 
 
-def bands(real: list[list[dict]]) -> dict:
-    """The real-vs-real band of every statistic, also without each fold."""
+def bands(real: list[list[dict]], rows: dict[str, tuple[Stat, ...]] = ROWS) -> dict:
+    """The real-vs-real band of every statistic of ``rows``, also without each fold."""
     rng = np.random.default_rng(SEED + 50)
     everything = list(range(len(real)))
     result = {}
-    for name, draws in _draws(real, real, SEED).items():
+    for name, draws in _draws(real, real, SEED, rows).items():
         upper = _upper(draws, everything, rng)
         without = [_upper(draws, [j for j in everything if j != k], rng) for k in everything]
         result[name] = {
@@ -454,11 +473,11 @@ def bands(real: list[list[dict]]) -> dict:
             "without_fold": without,
             "spread": max(abs(edge / max(upper, 1e-9) - 1) for edge in without),
         }
-    result.update(_pooled_bands(real))
+    result.update(_pooled_bands(real, rows))
     return result
 
 
-def _rows(stats: dict) -> dict:
+def _rows(stats: dict, rows: dict[str, tuple[Stat, ...]] = ROWS) -> dict:
     return {
         row: {
             "pass": all(stats[stat.name]["pass"] for stat in members),
@@ -467,41 +486,52 @@ def _rows(stats: dict) -> dict:
                 for stat in members
             ),
         }
-        for row, members in ROWS.items()
+        for row, members in rows.items()
     }
 
 
-def judge(test: list[list[dict]], real: list[list[dict]], band: dict) -> dict:
+def judge(
+    test: list[list[dict]],
+    real: list[list[dict]],
+    band: dict,
+    rows: dict[str, tuple[Stat, ...]] = ROWS,
+) -> dict:
     """The verdict on a set given per fold, against the owner's set and its band; and the verdict
-    of every row with each fold left out."""
+    of every row of ``rows`` with each fold left out."""
     per_fold = {
-        name: np.median(draws, axis=1) for name, draws in _draws(test, real, SEED + 100).items()
+        name: np.median(draws, axis=1)
+        for name, draws in _draws(test, real, SEED + 100, rows).items()
     }
     everything = list(range(len(real)))
     stats = {}
     found = {name: float(np.median(values)) for name, values in per_fold.items()}
-    found.update(_pooled_distances(test, real, everything))
+    found.update(_pooled_distances(test, real, everything, rows))
     for name, value in found.items():
         upper = band[name]["upper"]
         stats[name] = {"distance": value, "upper": upper, "pass": bool(value <= upper)}
-    rows = _rows(stats)
+    verdicts = _rows(stats, rows)
     without = []
     for k in everything:
         kept = [j for j in everything if j != k]
         found = {name: float(np.median(values[kept])) for name, values in per_fold.items()}
-        found.update(_pooled_distances(test, real, kept))
+        found.update(_pooled_distances(test, real, kept, rows))
         left = {}
         for name, value in found.items():
             upper = band[name]["without_fold"][k]
             left[name] = {"distance": value, "upper": upper, "pass": bool(value <= upper)}
-        without.append({row: found["pass"] for row, found in _rows(left).items()})
+        without.append({row: found["pass"] for row, found in _rows(left, rows).items()})
     changed = sorted(
-        {row for verdicts in without for row in verdicts if verdicts[row] != rows[row]["pass"]}
+        {row for left in without for row in left if left[row] != verdicts[row]["pass"]}
     )
-    return {"stats": stats, "rows": rows, "without_fold": without, "changed_without_fold": changed}
+    return {
+        "stats": stats,
+        "rows": verdicts,
+        "without_fold": without,
+        "changed_without_fold": changed,
+    }
 
 
-def save_band(band: dict) -> Path:
-    path = OUT / "register" / "band.json"
+def save_band(band: dict, name: str = "band") -> Path:
+    path = OUT / "register" / f"{name}.json"
     write_json(path, band)
     return path
