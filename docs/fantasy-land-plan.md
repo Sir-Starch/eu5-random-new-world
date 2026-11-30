@@ -37,9 +37,10 @@ Methods and full tables: the experiment's README (`analyze.py`, `structure.py`, 
   8, 17, 31, 46 and 55 % of the closed area is sea. The coast is 38 times the root of the area,
   its box dimension is 1.21, and land features start at about 4 px.
 - **Branching inlets.** These are sea networks narrower than 6 px with two or more branch points.
-  195 masks hold one or more, 51 hold five or more and 13 hold fifteen or more (1,008 networks).
-  The longest skeleton is 830 px; most trees are of Strahler order 2, 168 of order 3, and the
-  median fork opens 90 degrees. Thin land tendrils are rare.
+  They are rare and concentrated: 117 networks in all, 52 masks hold one or more and 7 hold five or
+  more. The longest skeleton is 838 px; most trees are of Strahler order 2 (105), a few of order 3,
+  and the median fork opens 63 degrees (33 to 152). Thin land tendrils are rare. (A first count of
+  195 masks and 1,008 networks counted branch-point pixels as forks; experiment 073 corrected it.)
 - **Regimes.** 123 masks are fragmented, 32 scattered, and 67 have two or more inland seas of 500
   px.
 - **Variety.** There are no near-duplicates: the nearest other picture overlaps 0.47 at 96 × 96,
@@ -144,10 +145,10 @@ data or labels, never a hand-made module.
 
 | Pattern | Detector | In the data | Pass |
 |---|---|---|---|
-| Straits: bend, tortuosity, width profile | midline of the sea between land pieces: length, tortuosity, turning, sweep, width along the line | 36,243 paths; median width 32 px, sweep 45 degrees | the distributions in the band |
-| Branching inlets | thin sea networks: length, tips, Strahler order, fork angles | 195 of 574 masks, 1,008 networks | prevalence and network statistics in the band |
+| Straits: bend, tortuosity, width profile | midline of the sea between land pieces: length, tortuosity, turning, sweep, width along the line | 35,516 paths; median width 32 px, sweep 47 degrees | the distributions in the band |
+| Branching inlets | thin sea networks: length, tips, Strahler order, fork angles | 117 networks in 52 masks | prevalence and network statistics in the band |
 | Land tendrils and spits | the same on land | rare | prevalence in the band |
-| Curls, spirals, hooks | coast turning at 4 and 16 px: turns of 270 and 360 degrees, how one-sided | median 17 curls and 7 spirals per mask at 16 px; inside one mask they mostly turn one way | counts and one-sidedness in the band |
+| Curls, spirals, hooks | coast turning at 4 and 16 px: turns of 270 and 360 degrees, how one-sided | median 14 curls and 4 spirals per mask at 16 px; inside one mask they mostly turn one way | counts and one-sidedness in the band |
 | Gulfs through a continent | indentation spectrum r = 8 to 128; gulfs of 3,000 px | measured | spectrum in the band |
 | Subcontinents, necks, straits between them | `structure.py` | measured | descriptor distributions in the band |
 | Rings, crescents | cycles of necks; gulfs whose rim is nearly all land | 148 rings in 79 masks; 1,706 crescent bays | rates in the band |
@@ -171,9 +172,11 @@ about?". Each answer adds rows.
     masks are to the training ones (median 0.47).
   - No 64 px patch is identical to a training patch beyond the rate between real masks.
   - Samples are no closer to each other than real masks.
-  - Three baselines prove the harness: copied training masks must fail novelty, thresholded
-    noise must fail fidelity, and unseen masks with the detail under four pixels removed must pass
-    the whole-shape rows and fail the detail rows and the classifiers (all three do).
+  - Baselines prove the harness: copied training masks must fail novelty, thresholded noise must
+    fail fidelity, unseen masks with the detail under four pixels removed must pass the whole-shape
+    rows and fail the detail rows and the classifiers, and unseen masks with only their grey edge
+    redrawn must pass every row but the edge row (all do, with any fold left out). The classifiers
+    also catch a loss under two pixels; the register names which pattern is off.
 - **The pattern register.** Every row is inside its band.
 - **The owner's blind sheet.** Per milestone, 48 samples are mixed with 48 real masks. It takes a
   few minutes of looking at pictures and needs no game session. Taste decides "beautiful"; the
@@ -214,8 +217,8 @@ about?". Each answer adds rows.
 | # | Phase | Deliverable | Gate |
 |---|---|---|---|
 | 0 | Dataset | ingest, manifest, measurements, this plan (**done 2026-11-29**) | — |
-| 1 | Harness (**done 2026-11-30**, gate passed, experiment 073) | five folds by family; 0328 removed; the grey-edge check; detectors (strait centrelines first, branch angles, curls); whole-mask and patch classifiers; novelty measures; motif sheets; the three baselines | the real-vs-real floor is stable, and each baseline fails the test it should fail |
-| 2 | Learning curve | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 574 masks; fidelity and novelty against held-out families | it decides whether 574 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
+| 1 | Harness (**done 2026-11-30**, gate passed, experiment 073) | five folds by family; 0328 removed; the grey-edge check; detectors (strait centrelines first, branch angles, curls); whole-mask and patch classifiers; novelty measures; motif sheets; the baselines | the real-vs-real floor is stable, and each baseline fails the test it should fail |
+| 2 | Learning curve | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 574 masks; fidelity and novelty against held-out families, with the harness at the level's own size (the owner's masks reduced the same way; only the whole-shape rows, whole-mask novelty and the whole-mask classifier apply there) | it decides whether 574 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
 | 3 | Whole shape | coarse levels with codes and labels | arrangement rows, whole-mask test at 128 and 256 px and novelty in their bands; the owner's sheet |
 | 4 | Detail | levels to the native 1254 px with the grey edge | patch tests, detail rows (strait bends, branching inlets, curls) and the whole-mask test at 1254 px in their bands; the owner's sheet |
 | 5 | Mixing and variants | code maps across examples, longer, wider, built from parts | each in its rows' and patch tests' bands; the owner's sheet |

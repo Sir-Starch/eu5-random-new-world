@@ -16,7 +16,7 @@ from __future__ import annotations
 import argparse
 import sys
 
-from common import OUT, fingerprint, read_json, write_json
+from common import OUT, read_json, write_json
 
 REPORT = OUT / "report"
 # What phase 1's gate asks of each baseline: which verdicts must fail and which must pass.
@@ -27,7 +27,9 @@ DETAIL_ROWS = (
     "Curls, spirals, hooks",
     "Branching inlets",
 )
-STABLE_HALVES = 0.15
+EDGE_ROW = "Edge ramp"
+# A band edge that moves more than this when one fold is left out is listed in the report.
+FAMILY_SPREAD = 0.15
 
 
 def floor() -> None:
@@ -64,7 +66,7 @@ def _classifiers(name: str, classify: object, device: str) -> dict:
     """The classifier tests of a set: from ``classify.json`` when it holds this very set."""
     cache_path = OUT / "classify.json"
     cache = read_json(cache_path) if cache_path.exists() else {}
-    key = fingerprint(OUT / "sets" / name)
+    key = classify.cache_key(name)
     if cache.get(name, {}).get("fingerprint") != key:
         cache[name] = {"fingerprint": key}
     for test in classify.TESTS:
@@ -96,6 +98,13 @@ def report() -> None:
             ratio, stat = found["worst"]
             cells.append(f"{'pass' if found['pass'] else 'FAIL'} {ratio:.2f} ({stat})")
         lines.append(f"| {row} | " + " | ".join(cells) + " |")
+    lines.append(
+        "| *verdicts changed with one fold left out* | "
+        + " | ".join(
+            ", ".join(data[name]["register"]["changed_without_fold"]) or "none" for name in sets
+        )
+        + " |"
+    )
     lines += ["", "## Novelty", ""]
     lines += ["| Set | whole median | over real max | patch near share | variety | verdict |"]
     lines += ["|---|---|---|---|---|---|"]
@@ -130,44 +139,67 @@ def report() -> None:
     sys.stdout.write("\n".join(lines) + f"\n\n-> {path}\n")
 
 
+def _stable(found: dict, rows: tuple[str, ...] | None = None) -> bool:
+    """Whether the set's verdicts on ``rows`` (all rows if None) hold with any fold left out."""
+    changed = found["register"]["changed_without_fold"]
+    return not [row for row in changed if rows is None or row in rows]
+
+
 def gate(data: dict) -> list[str]:
     band = read_json(OUT / "register" / "band.json")
-    unstable = [
-        name
-        for name, value in band.items()
-        if abs(value["halves"][0] - value["halves"][1]) > STABLE_HALVES * max(value["upper"], 1e-9)
-    ]
+    moving = sorted(
+        (
+            (value["spread"], name)
+            for name, value in band.items()
+            if value["spread"] > FAMILY_SPREAD
+        ),
+        reverse=True,
+    )
     lines = [
-        f"floor stable (band edges of two halves of the draws within {STABLE_HALVES:.0%}): "
-        + ("yes" if not unstable else f"NO: {', '.join(unstable)}")
+        f"band edges moving more than {FAMILY_SPREAD:.0%} when one fold is left out: "
+        f"{len(moving)} of {len(band)} statistics"
+        + (
+            " (" + ", ".join(f"{name} {spread:.0%}" for spread, name in moving[:8]) + ")"
+            if moving
+            else ""
+        )
     ]
-    if {"copy", "noise", "detail"} - set(data):
-        return [*lines, "baselines not all judged"]
-    copy, noise, detail = data["copy"], data["noise"], data["detail"]
+    needed = {"copy", "noise", "detail", "edge"}
+    if needed - set(data):
+        return [*lines, f"baselines not all judged: {', '.join(sorted(needed - set(data)))}"]
+    copy, noise, detail, edge = data["copy"], data["noise"], data["detail"], data["edge"]
     floor_tests = copy["classifiers"]
+    rows = copy["register"]["rows"]
+    shape_rows = tuple(row for row in rows if row != EDGE_ROW)
+
+    def passes(found: dict, test: str) -> bool:
+        return _classifier_pass(found["classifiers"][test], floor_tests[test])
+
     checks = {
         "copy fails novelty": not copy["novelty"]["pass"],
-        "copy passes every register row": all(r["pass"] for r in copy["register"]["rows"].values()),
+        "copy passes every register row": all(r["pass"] for r in rows.values()),
         "noise fails every register row": not any(
             r["pass"] for r in noise["register"]["rows"].values()
         ),
-        "noise fails every classifier": not any(
-            _classifier_pass(t, floor_tests[n]) for n, t in noise["classifiers"].items()
-        ),
+        "noise fails every classifier": not any(passes(noise, test) for test in floor_tests),
         "detail passes the whole-shape rows": all(
             detail["register"]["rows"][row]["pass"] for row in WHOLE_SHAPE_ROWS
         ),
         "detail fails the detail rows": not any(
             detail["register"]["rows"][row]["pass"] for row in DETAIL_ROWS
         ),
-        "detail fails the 64 px patch classifier": not _classifier_pass(
-            detail["classifiers"]["patch64"], floor_tests["patch64"]
-        ),
+        "detail fails the 64 px patch classifier": not passes(detail, "patch64"),
         "detail passes novelty": detail["novelty"]["pass"],
+        "edge (only the grey redrawn) passes every row but the edge row": all(
+            edge["register"]["rows"][row]["pass"] for row in shape_rows
+        ),
+        "these verdicts hold with any one fold left out": _stable(copy)
+        and _stable(noise)
+        and _stable(detail, WHOLE_SHAPE_ROWS + DETAIL_ROWS)
+        and _stable(edge, shape_rows),
     }
     lines += [f"{name}: {'yes' if ok else 'NO'}" for name, ok in checks.items()]
-    verdict = not unstable and all(checks.values())
-    lines.append(f"**gate: {'passed' if verdict else 'not passed'}**")
+    lines.append(f"**gate: {'passed' if all(checks.values()) else 'not passed'}**")
     return lines
 
 

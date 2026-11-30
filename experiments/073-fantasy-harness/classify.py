@@ -2,7 +2,9 @@
 
 For every fold *k*, the set's masks of fold *k* (label 1) and the owner's masks of fold *k*
 (label 0, prompts the set's generator never saw) are split in two halves (the owner's by prompt
-family); a network trains on one half and scores the other, then the halves swap. Every mask is
+family, the set's *n*-th mask with the owner's *n*-th, so a set made from the owner's own masks is
+never scored by a network trained on their sources); a network trains on one half and scores the
+other, then the halves swap. Every mask is
 scored once, so the pooled accuracy over the five folds rests on twice the dataset's count. A set is
 as indistinguishable as real masks are when its accuracy lies within the band of the ``copy``
 baseline: training masks of other prompts against the unseen ones, the floor of the test.
@@ -12,6 +14,11 @@ windows of 64, 128 and 256 native px centred on the coast, ``TEST_CROPS`` per ma
 averaged into the mask's. Networks are small residual-free convolution stacks with global
 pooling, trained ``EPOCHS`` epochs with random turns and mirrors (D4). They are only as strong as
 they are trained: a stronger classifier can always be added as another test.
+
+The networks see the **land** (level 128 or more, as white on black), not the grey picture: the
+owner's pictures carry a few levels of noise from their source inside land and sea and a ringing
+near the coast, which a network would learn to spot in place of the shape. The grey edge is judged
+by the register's edge row. ``VERSION`` is part of the cache key of ``classify.json``.
 """
 
 from __future__ import annotations
@@ -23,7 +30,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 import torch
-from common import OUT, box, fingerprint, load, manifest, mask_path, set_paths, write_json
+from common import OUT, box, fingerprint, land, load, manifest, mask_path, set_paths, write_json
 from folds import load_folds
 from scipy import ndimage
 from torch import nn
@@ -31,6 +38,7 @@ from torch import nn
 if TYPE_CHECKING:
     from pathlib import Path
 
+VERSION = 3
 SEED = 7313
 EPOCHS = 30
 BATCH = 16
@@ -89,15 +97,15 @@ class Item:
 
 
 def _item(path: Path, label: int, group: int, test: Test, rng: np.random.Generator) -> Item:
-    grey = load(path)
+    grey = np.where(land(load(path)), 255, 0).astype(np.uint8)
     if test.kind == "whole":
         if test.size == grey.shape[0] - 6:
             grey = grey[3:-3, 3:-3]
         else:
             grey = (box(grey, test.size) * 255).astype(np.uint8)
         return Item(np.ascontiguousarray(grey), np.zeros((0, 2), int), label, group)
-    land = grey >= 128
-    coast = np.argwhere(land ^ ndimage.binary_erosion(land))
+    inside = grey > 0
+    coast = np.argwhere(inside ^ ndimage.binary_erosion(inside))
     if len(coast) > COAST_SAMPLES:
         coast = coast[rng.choice(len(coast), COAST_SAMPLES, replace=False)]
     return Item(grey, coast, label, group)
@@ -169,21 +177,16 @@ def _score(net: Net, test: Test, items: list[Item], seed: int, device: str) -> n
 
 
 def _halves(groups: list[int], rng: np.random.Generator) -> np.ndarray:
-    """0/1 per item: whole families to one half when there are families, else random halves."""
+    """0/1 per item: whole families to one half."""
     groups_array = np.array(groups)
-    if (groups_array >= 0).all():
-        families = list(dict.fromkeys(groups))
-        rng.shuffle(families)
-        half, counts = {}, [0, 0]
-        for family in families:
-            side = int(np.argmin(counts))
-            half[family] = side
-            counts[side] += int((groups_array == family).sum())
-        return np.array([half[group] for group in groups])
-    order = rng.permutation(len(groups))
-    result = np.zeros(len(groups), dtype=int)
-    result[order[len(groups) // 2 :]] = 1
-    return result
+    families = list(dict.fromkeys(groups))
+    rng.shuffle(families)
+    half, counts = {}, [0, 0]
+    for family in families:
+        side = int(np.argmin(counts))
+        half[family] = side
+        counts[side] += int((groups_array == family).sum())
+    return np.array([half[group] for group in groups])
 
 
 def _auc(scores: np.ndarray, labels: np.ndarray) -> float:
@@ -205,7 +208,9 @@ def run(test: Test, set_dir: Path, device: str) -> dict:
         fake_paths = set_paths(set_dir / f"fold{k}")[: len(fold)]
         fake = [_item(path, 1, -1, test, rng) for path in fake_paths]
         real_half = _halves([item.group for item in real], rng)
-        fake_half = _halves([-1] * len(fake), rng)
+        # the set's n-th mask goes to the half of the owner's n-th: a set made from the owner's
+        # own masks (detail, edge) is then never judged by a network trained on their sources
+        fake_half = real_half[: len(fake)]
         for half in (0, 1):
             train = [it for it, h in zip(real, real_half, strict=True) if h != half]
             train += [it for it, h in zip(fake, fake_half, strict=True) if h != half]
@@ -229,8 +234,13 @@ def run(test: Test, set_dir: Path, device: str) -> dict:
     }
 
 
+def cache_key(name: str) -> str:
+    """The key of a set's results in ``classify.json``: its files and this module's version."""
+    return f"{fingerprint(OUT / 'sets' / name)}-v{VERSION}"
+
+
 def main() -> None:
-    names = sys.argv[1:] or ["copy", "noise", "detail"]
+    names = sys.argv[1:] or ["copy", "noise", "detail", "detail2", "edge"]
     device = "cuda" if torch.cuda.is_available() else "cpu"
     path = OUT / "classify.json"
     results = {}
@@ -239,7 +249,7 @@ def main() -> None:
 
         results = json.loads(path.read_text(encoding="utf-8"))
     for name in names:
-        key = fingerprint(OUT / "sets" / name)
+        key = cache_key(name)
         if results.get(name, {}).get("fingerprint") != key:
             results[name] = {"fingerprint": key}
         for test in TESTS:

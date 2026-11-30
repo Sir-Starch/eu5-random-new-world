@@ -68,9 +68,10 @@ lobe's radius lies between them; a prototype, thresholds not tuned) and the link
 
 **Branching inlets** [V-EXEC 2026-11-30, `branching.py` on every fourth picture; the full set by
 experiment 073's detector]: sea networks narrower than 6 px whose skeleton is 40 px or longer and
-that have two or more branch points (a dendritic fjord is a tree). Of all 574 pictures, 195 hold
-one or more, 51 hold five or more, 13 hold fifteen or more; the longest skeleton is 830 px. The same
-on land (tendrils, spits): 12 of 144 sampled pictures, none over 55 px.
+that have two or more branch points (a dendritic fjord is a tree). Of all 574 pictures, 52 hold one
+or more and 7 hold five or more, 117 networks in all; the longest skeleton is 838 px. (`branching.py`
+counts branch-point pixels, so one fork can count twice: its figures are higher.) The same on land
+(tendrils, spits): 12 of 144 sampled pictures, none over 55 px.
 
 Tails: 123 pictures are fragmented (the largest piece under half the land), 32 scattered (under a
 quarter), 67 have two or more enclosed seas of 500 px, 15 fill less than three quarters of the

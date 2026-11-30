@@ -107,4 +107,4 @@ authorization to create or install one.
 
 - [072 — Fantasy land masks](072-fantasy-landmasks/README.md): the owner's 575 fantasy-continent masks as local training data (not tracked), manifest, measurements and the decision why; the data of the [fantasy land plan](../docs/fantasy-land-plan.md).
 
-- [073 — Fantasy-mask harness](073-fantasy-harness/README.md): how a generator of fantasy masks is judged (register of detectors with real-vs-real bands, novelty, classifier two-sample tests, motif sheets) and the three baselines that pass phase 1's gate; offline, GPU.
+- [073 — Fantasy-mask harness](073-fantasy-harness/README.md): how a generator of fantasy masks is judged (register of detectors with real-vs-real bands, novelty, classifier two-sample tests, motif sheets) and the baselines that pass phase 1's gate; offline, GPU.

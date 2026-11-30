@@ -8,10 +8,21 @@ for a shift by one spread.
 **The band.** For fold *k* the reference is the training part (the other four folds) and the real
 test is fold *k* itself: masks of prompts the training part never saw. ``SUBSETS`` subsets of
 ``SUBSET_SHARE`` of fold *k* (without replacement) give the distances that real, unseen masks have
-from the training part. The band's upper edge is their ``BAND_PERCENTILE`` th percentile over all
-folds. A set to judge holds, per fold, masks of a generator trained without that fold; it is
-measured with subsets of the same size, the median over subsets and then over folds, and passes a
-statistic when that lies inside the band. A row passes when all its statistics do.
+from the training part. A set to judge holds, per fold, masks of a generator trained without that
+fold; its distance is the median over the same subsets and then the median over the folds. A
+generator never makes fold *k*'s own masks, so its distance for a fold varies as much as a fresh
+fold of new families would, not only as much as subsets of fold *k* do. The band therefore draws a
+fold and a subset of it for each of the five places of the median (with replacement), ``DRAWS``
+times; its upper edge is the ``BAND_PERCENTILE`` th percentile. With five folds of about ten
+families this says about: no farther from the training part than the farthest of the owner's own
+unseen folds. That is what five folds can resolve. A statistic passes inside the band, a row when
+all its statistics do.
+
+**Leaving a fold out.** Some patterns live in a few prompt families (most branching inlets in a
+handful of them), so a band depends on which families its folds hold. ``bands`` also builds the band
+without each fold, and ``judge`` gives the verdict of every row without each fold (the set's median
+over the other folds against that band): a verdict that changes when one fold is left out rests on
+those families, not on the set.
 """
 
 from __future__ import annotations
@@ -28,6 +39,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
 SUBSETS = 40
+DRAWS = 20000
 SUBSET_SHARE = 0.8
 BAND_PERCENTILE = 97.5
 SEED = 7307
@@ -152,16 +164,16 @@ def set_features(name: str, directory: Path) -> list[list[dict]]:
     return [features(name, set_paths(directory / f"fold{k}")) for k in range(len(load_folds()))]
 
 
-def _scalar(mask: dict, name: str) -> float:
+def scalar_value(mask: dict, name: str) -> float:
     scalars = mask["scalars"]
     if name == "centre_offset":  # how far the land's centre is from the frame's, any direction
         return float(np.hypot(scalars["centre_down"] - 0.5, scalars["centre_across"] - 0.5))
     return scalars[name]
 
 
-def _values(masks: list[dict], stat: Stat) -> np.ndarray:
+def stat_values(masks: list[dict], stat: Stat) -> np.ndarray:
     if stat.kind == "scalar":
-        return np.array([_scalar(mask, stat.name) for mask in masks], dtype=np.float64)
+        return np.array([scalar_value(mask, stat.name) for mask in masks], dtype=np.float64)
     pooled = [value for mask in masks for value in mask["items"].get(stat.name, [])]
     return np.array(pooled, dtype=np.float64)
 
@@ -175,7 +187,7 @@ def distance(test: np.ndarray, reference: np.ndarray) -> float:
     return float(wasserstein_distance(test, reference) / spread)
 
 
-def _stats() -> list[Stat]:
+def statistics() -> list[Stat]:
     seen: dict[str, Stat] = {}
     for stats in ROWS.values():
         for stat in stats:
@@ -185,67 +197,93 @@ def _stats() -> list[Stat]:
 
 def _subset_distances(test: list[dict], train: list[dict], size: int, seed: int) -> dict:
     rng = np.random.default_rng(seed)
-    references = {stat.name: _values(train, stat) for stat in _stats()}
-    result: dict[str, list[float]] = {stat.name: [] for stat in _stats()}
+    references = {stat.name: stat_values(train, stat) for stat in statistics()}
+    result: dict[str, list[float]] = {stat.name: [] for stat in statistics()}
     for _ in range(SUBSETS):
         chosen = rng.choice(len(test), size=min(size, len(test)), replace=False)
         subset = [test[i] for i in chosen]
-        for stat in _stats():
-            result[stat.name].append(distance(_values(subset, stat), references[stat.name]))
+        for stat in statistics():
+            result[stat.name].append(distance(stat_values(subset, stat), references[stat.name]))
     return result
 
 
-def bands(real: list[list[dict]]) -> dict:
-    """The real-vs-real band of every statistic, and its stability (two halves of the draws)."""
-    pooled: dict[str, list[float]] = {stat.name: [] for stat in _stats()}
-    per_fold: dict[str, list[float]] = {stat.name: [] for stat in _stats()}
+def _draws(sets: list[list[dict]], real: list[list[dict]], seed: int) -> dict[str, np.ndarray]:
+    """Per statistic, the subset distances of a set's masks of each fold from that fold's training
+    part (the owner's other folds): folds x ``SUBSETS``. The set may be the owner's own."""
+    found: dict[str, list[list[float]]] = {stat.name: [] for stat in statistics()}
     for k, held in enumerate(real):
         train = [mask for j, fold in enumerate(real) if j != k for mask in fold]
         size = int(SUBSET_SHARE * len(held))
-        found = _subset_distances(held, train, size, SEED + k)
-        for name, values in found.items():
-            pooled[name].extend(values)
-            per_fold[name].append(float(np.median(values)))
+        for name, values in _subset_distances(sets[k], train, size, seed + k).items():
+            found[name].append(values)
+    return {name: np.array(values) for name, values in found.items()}
+
+
+def _upper(draws: np.ndarray, folds: list[int], rng: np.random.Generator) -> float:
+    """The band's edge: for each of ``len(folds)`` places a fold and one of its subsets drawn with
+    replacement, their median, ``DRAWS`` times."""
+    chosen_folds = np.asarray(folds)[rng.integers(len(folds), size=(DRAWS, len(folds)))]
+    chosen_subsets = rng.integers(draws.shape[1], size=(DRAWS, len(folds)))
+    medians = np.median(draws[chosen_folds, chosen_subsets], axis=1)
+    return float(np.percentile(medians, BAND_PERCENTILE))
+
+
+def bands(real: list[list[dict]]) -> dict:
+    """The real-vs-real band of every statistic, also without each fold."""
+    rng = np.random.default_rng(SEED + 50)
+    everything = list(range(len(real)))
     result = {}
-    for name, values in pooled.items():
-        values_array = np.array(values)
-        first, second = values_array[0::2], values_array[1::2]
+    for name, draws in _draws(real, real, SEED).items():
+        upper = _upper(draws, everything, rng)
+        without = [_upper(draws, [j for j in everything if j != k], rng) for k in everything]
         result[name] = {
-            "upper": float(np.percentile(values_array, BAND_PERCENTILE)),
-            "median": float(np.median(values_array)),
-            "fold_medians": per_fold[name],
-            "halves": [
-                float(np.percentile(first, BAND_PERCENTILE)),
-                float(np.percentile(second, BAND_PERCENTILE)),
-            ],
+            "upper": upper,
+            "median": float(np.median(np.median(draws, axis=1))),
+            "fold_medians": np.median(draws, axis=1).tolist(),
+            "without_fold": without,
+            "spread": max(abs(edge / max(upper, 1e-9) - 1) for edge in without),
         }
     return result
 
 
-def judge(test: list[list[dict]], real: list[list[dict]], band: dict) -> dict:
-    """The verdict on a set given per fold, against the owner's set and its band."""
-    per_stat: dict[str, list[float]] = {stat.name: [] for stat in _stats()}
-    for k, held in enumerate(real):
-        train = [mask for j, fold in enumerate(real) if j != k for mask in fold]
-        size = int(SUBSET_SHARE * len(held))
-        found = _subset_distances(test[k], train, size, SEED + 100 + k)
-        for name, values in found.items():
-            per_stat[name].append(float(np.median(values)))
-    stats = {}
-    for name, values in per_stat.items():
-        value = float(np.median(values))
-        upper = band[name]["upper"]
-        stats[name] = {"distance": value, "upper": upper, "pass": bool(value <= upper)}
-    rows = {}
-    for row, members in ROWS.items():
-        rows[row] = {
+def _rows(stats: dict) -> dict:
+    return {
+        row: {
             "pass": all(stats[stat.name]["pass"] for stat in members),
             "worst": max(
                 (stats[stat.name]["distance"] / max(stats[stat.name]["upper"], 1e-9), stat.name)
                 for stat in members
             ),
         }
-    return {"stats": stats, "rows": rows}
+        for row, members in ROWS.items()
+    }
+
+
+def judge(test: list[list[dict]], real: list[list[dict]], band: dict) -> dict:
+    """The verdict on a set given per fold, against the owner's set and its band; and the verdict
+    of every row with each fold left out."""
+    per_fold = {
+        name: np.median(draws, axis=1) for name, draws in _draws(test, real, SEED + 100).items()
+    }
+    stats = {}
+    for name, values in per_fold.items():
+        value = float(np.median(values))
+        upper = band[name]["upper"]
+        stats[name] = {"distance": value, "upper": upper, "pass": bool(value <= upper)}
+    rows = _rows(stats)
+    without = []
+    for k in range(len(real)):
+        kept = [j for j in range(len(real)) if j != k]
+        left = {}
+        for name, values in per_fold.items():
+            value = float(np.median(values[kept]))
+            upper = band[name]["without_fold"][k]
+            left[name] = {"distance": value, "upper": upper, "pass": bool(value <= upper)}
+        without.append({row: found["pass"] for row, found in _rows(left).items()})
+    changed = sorted(
+        {row for verdicts in without for row in verdicts if verdicts[row] != rows[row]["pass"]}
+    )
+    return {"stats": stats, "rows": rows, "without_fold": without, "changed_without_fold": changed}
 
 
 def save_band(band: dict) -> Path:
