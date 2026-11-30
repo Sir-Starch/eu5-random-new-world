@@ -2484,3 +2484,23 @@ a headless Chromium on the vite server (import as a layer, move and resize, hide
 merge, Add terrain as a layer, a draft reopened, dark theme and 1080 × 700), and the Qt dialog was
 driven offscreen with the pointer and keys (move, resize by the numbers, hide, rename, drag to
 reorder, merge, drafts). Neither window was driven in the game.
+
+**Restored African holdings and starting discovery** (source `dc08869`, pending epoch 65,
+1.4.0 in development). [V-EXEC] Installed **Africa Starting Discovery**, Africa-only
+Supercontinent seed 101, in the existing Steam Proton profile for EU5 1.4.9 / build
+26655995. The exported starting records cover all 68 Mamluk and 86 Moroccan African
+holdings and their retained holdings in Asia and Iberia. The country-selection map is
+visible and campaign-wide reveal is off. The installed copy matches all 785 files,
+including the recovery receipt. The 774-file canonical manifest includes the optional
+selection cover saved in the receipt. Engine visibility remains unverified.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| Africa Starting Discovery, seed 101 | `rnw_exp_world_bs6jf4b4ui` | `1df6f79fbe6325077128c1610249c158fcd86a8a88811effc32065de7358b34f` |
+
+[V-EXEC] Updated `rnw_exp_hub` in the same profile. Both offscreen Wine self-tests
+passed and the updater verified the installed files. The previous hub is retained in
+`.rnw-hub-backups/1.4.0-1796040118586430354`. The Windows wheel SHA-256 is
+`b1a651177649086e855e73929dcc69da88607146eb15258b0b20e03419c59e16`. Locked checks
+passed with 4,069 Python and 48 Rust tests. All 22 selected installed-game checks
+passed, including byte-for-byte reproduction of the 884-file epoch-65 reference.
