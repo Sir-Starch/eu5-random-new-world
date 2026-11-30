@@ -85,7 +85,7 @@ def judge(size: int, names: list[str]) -> None:
 def sheet(size: int, name: str, count: int = 24) -> Path:
     """The set's first masks of fold 0 over the owner's unseen masks of fold 0, enlarged to 128."""
     scale = max(1, 128 // size)
-    ours = levels.set_lists(size, name)[0][:count]
+    ours = sorted((levels.set_dir(size, name) / "fold0").glob("*.png"))[:count]
     theirs = levels.real_paths(size)[0][:count]
     rows = []
     for paths in (

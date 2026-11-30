@@ -81,8 +81,15 @@ $T/train.py sample base64 all 20000   # the set base64-nall-s20k at 64 px, all f
 $C/curve.py judge 64 base64-nall-s20k
 $C/curve.py sheet 64 base64-nall-s20k # a picture of the set beside the owner's masks
 $C/curve.py report                    # local_data/fantasy-curve/curve.md
+bash experiments/074-fantasy-learning-curve/queue.sh   # all of the above in order, resumable
 ```
 
-Load: two training processes at a time on the GPU, 2 threads each (the compiler's workers
-included), and the harness's 12 workers when judging, all at `nice` 10. Models, logs and sheets are
+The whole curve runs in order with `queue.sh`, by night, since the GPU is the owner's by day.
+`touch local_data/fantasy-curve/STOP` stops it within about two minutes: a run saves its state at
+the next thousand steps. Started again, the queue skips finished folds and continues a stopped
+fold from its saved step.
+
+Load: one training process on the GPU, with 2 threads (the compiler's workers included). Two
+processes at once were no faster in total: each took 210 ms a step against 95 ms alone. Judging
+uses the harness's 12 workers. Everything runs at `nice` 10. Models, logs and sheets are
 in `local_data/fantasy-curve/`, sets in `local_data/fantasy-harness/levels/`.

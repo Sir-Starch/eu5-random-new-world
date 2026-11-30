@@ -48,6 +48,9 @@ from common import REPO, load
 from folds import load_folds
 
 MODELS = REPO / "local_data" / "fantasy-curve" / "models"
+# While this file exists, a training run saves its state at the next thousand steps and stops (exit
+# 3); started again, it continues from there. The GPU is the owner's by day.
+STOP = MODELS.parent / "STOP"
 # "200b" is the 200 training masks after the first 200: disjoint from "200", for the test of two
 # networks trained on different masks (``curve.py twins``).
 COUNTS = {"100": 100, "200": 200, "400": 400, "all": None, "200b": (200, 400)}
@@ -148,58 +151,104 @@ def model_dir(name: str, count: str, fold: int) -> Path:
     return MODELS / f"{name}-n{count}" / f"fold{fold}"
 
 
+@dataclass
+class Run:
+    """A network in training, its averaged weights, optimiser and batch generator, which can be
+    saved to and restored from ``state.pt`` to continue where it stopped."""
+
+    model: UNet
+    average: UNet
+    optimiser: torch.optim.Optimizer
+    generator: torch.Generator
+    path: Path
+
+    def save(self, step: int) -> None:
+        state = {
+            "model": self.model.state_dict(),
+            "average": self.average.state_dict(),
+            "optimiser": self.optimiser.state_dict(),
+            "generator": self.generator.get_state(),
+            "step": step,
+        }
+        torch.save(state, self.path.with_suffix(".tmp"))
+        self.path.with_suffix(".tmp").replace(self.path)
+
+    def restore(self) -> int:
+        """The first step to train: 1, after the saved one, or past ``STEPS`` when done (a state
+        without a step is a finished run of the first version)."""
+        if not self.path.exists():
+            return 1
+        state = torch.load(self.path, map_location="cuda", weights_only=True)
+        if state.get("step", STEPS) >= STEPS:
+            return STEPS + 1
+        self.model.load_state_dict(state["model"])
+        self.average.load_state_dict(state["average"])
+        self.optimiser.load_state_dict(state["optimiser"])
+        self.generator.set_state(state["generator"])
+        return state["step"] + 1
+
+
+def _data(kind: Kind, ids: list[int], device: str) -> tuple[torch.Tensor, torch.Tensor | None]:
+    data = targets([levels.real_dir(kind.size) / f"{i:04d}.png" for i in ids], device)
+    if kind.below is None:
+        return data, None
+    small = targets([levels.real_dir(kind.below) / f"{i:04d}.png" for i in ids], device)
+    return data, _enlarged(small, kind.size)
+
+
 def train(name: str, fold: int, count: str) -> None:
     kind = KINDS[name]
     device = "cuda"
     torch.set_num_threads(THREADS)
     torch.manual_seed(SEED + fold)
-    ids = training_ids(fold, COUNTS[count])
-    data = targets([levels.real_dir(kind.size) / f"{i:04d}.png" for i in ids], device)
-    below = None
-    if kind.below is not None:
-        small = targets([levels.real_dir(kind.below) / f"{i:04d}.png" for i in ids], device)
-        below = _enlarged(small, kind.size)
+    data, below = _data(kind, training_ids(fold, COUNTS[count]), device)
     torch.backends.cudnn.benchmark = True
     model = network(kind).to(device).to(memory_format=torch.channels_last)
-    average = copy.deepcopy(model).eval().requires_grad_(requires_grad=False)
-    forward = torch.compile(model)
-    optimiser = torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=0.0)
     folder = model_dir(name, count, fold)
     folder.mkdir(parents=True, exist_ok=True)
-    generator = torch.Generator(device).manual_seed(SEED + 100 * fold)
+    run = Run(
+        model,
+        copy.deepcopy(model).eval().requires_grad_(requires_grad=False),
+        torch.optim.AdamW(model.parameters(), lr=LEARNING_RATE, weight_decay=0.0),
+        torch.Generator(device).manual_seed(SEED + 100 * fold),
+        folder / "state.pt",
+    )
+    first = run.restore()
+    if first > STEPS:
+        sys.stdout.write(f"{name} fold {fold} n{count}: trained already\n")
+        return
+    forward = torch.compile(model)
     started = time.time()
-    for step in range(1, STEPS + 1):
-        x0, xt, t, noise, level = _batch(kind, data, below, generator)
-        for group in optimiser.param_groups:
+    for step in range(first, STEPS + 1):
+        x0, xt, t, noise, level = _batch(kind, data, below, run.generator)
+        for group in run.optimiser.param_groups:
             group["lr"] = LEARNING_RATE * min(1.0, step / WARMUP)
-        xt = xt.contiguous(memory_format=torch.channels_last)
         with torch.autocast(device_type="cuda", dtype=torch.bfloat16):
-            velocity = forward(xt, t, level)
+            velocity = forward(xt.contiguous(memory_format=torch.channels_last), t, level)
         loss = F.mse_loss(velocity.float(), noise - x0)
-        optimiser.zero_grad(set_to_none=True)
+        run.optimiser.zero_grad(set_to_none=True)
         loss.backward()
         torch.nn.utils.clip_grad_norm_(model.parameters(), 1.0)
-        optimiser.step()
+        run.optimiser.step()
         decay = min(EMA, (1 + step) / (10 + step))
         with torch.no_grad():
-            torch._foreach_lerp_(list(average.parameters()), list(model.parameters()), 1 - decay)
+            torch._foreach_lerp_(
+                list(run.average.parameters()), list(model.parameters()), 1 - decay
+            )
         if step % 1000 == 0:
             sys.stdout.write(
                 f"{name} fold {fold} n{count} step {step}: loss {loss.item():.4f}, "
-                f"{(time.time() - started) / step * 1000:.0f} ms/step\n"
+                f"{(time.time() - started) / (step - first + 1) * 1000:.0f} ms/step\n"
             )
             sys.stdout.flush()
         if step in CHECKPOINTS:
-            torch.save(average.state_dict(), folder / f"step{step}.pt")
-    # The whole state, so that a run can be continued past STEPS at the same constant rate.
-    torch.save(
-        {
-            "model": model.state_dict(),
-            "average": average.state_dict(),
-            "optimiser": optimiser.state_dict(),
-        },
-        folder / "state.pt",
-    )
+            torch.save(run.average.state_dict(), folder / f"step{step}.pt")
+        if step in CHECKPOINTS or step == STEPS:
+            run.save(step)
+        elif step % 1000 == 0 and STOP.exists():
+            run.save(step)
+            sys.stdout.write(f"{name} fold {fold} n{count}: stopped at step {step}\n")
+            raise SystemExit(3)
 
 
 @torch.no_grad()
