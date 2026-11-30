@@ -13,9 +13,19 @@ numbers kept under their own names. New here:
   and cut into paths. Per path: length, tortuosity (length over chord), bend (mean absolute
   turning per pixel of a centreline smoothed by ``PATH_SIGMA``), sweep (range of its direction),
   width (twice the distance to the land) and how much the width varies along it.
-* **Branching inlets**: sea narrower than ``2 * THIN_RADIUS`` px, thinned; networks of
-  ``MIN_NETWORK`` px or more with two or more branch points. Per network: tips, the Strahler order
-  of its tree from the mouth, and the angle between the two arms at every fork.
+* **Sea channels** (fjord trees, winding cracks, sea fingers): the sea's medial axis (the frame
+  padded with sea, specks filled), without the spurs that bumps of a wall grow, and only where both
+  banks are one land piece; its networks narrower than ``2 * R`` px for each R of
+  ``CHANNEL_RADII``, a network's mouth where it meets the wider axis. Per network its stem (the
+  longest path from the mouth: length, length over chord, bend, width and its variation, net
+  turning) and, with two or more branch points, its tree: tips, Strahler order, fork angles. (The
+  first version took only sea narrower than 6 px and saw the twigs of a fjord, not the fjord.)
+* **Land arms** (peninsulas, swept arms, hooks): the same networks of the land's medial axis
+  narrower than ``2 * ARM_RADIUS`` px, and how one-sided their bending is.
+* **Island chains** (arcs and trails of islands): islands joined to their neighbours across gaps up
+  to ``CHAIN_GAP`` px by a minimum spanning tree; per chain of ``MIN_CHAIN`` or more its islands,
+  straightness, net turning, how much of the turning goes one way and how well its elongated
+  islands lie along it.
 * **Curls**: the coast traced at sub-pixel level (``find_contours`` at 127.5), smoothed at two
   scales; a curl is a stretch whose direction turns by ``CURL_DEGREES`` or more within
   ``CURL_WINDOW`` sigmas; also how one-sided they are (a mirror swaps the sides, so not which).
@@ -41,10 +51,12 @@ from typing import TYPE_CHECKING
 import numpy as np
 from common import DATASET, LAND_LEVEL, d4, load
 from scipy import ndimage
+from scipy.sparse import coo_matrix
+from scipy.sparse.csgraph import connected_components, dijkstra, minimum_spanning_tree
 from scipy.spatial import cKDTree
 from scipy.stats import spearmanr
 from skimage.measure import find_contours
-from skimage.morphology import disk, skeletonize
+from skimage.morphology import skeletonize
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -55,7 +67,7 @@ import analyze
 import structure
 
 # Raised whenever a detector changes: cached features of an older version are not reused.
-VERSION = 3
+VERSION = 4
 EIGHT = np.ones((3, 3), dtype=np.uint8)
 SPECK = 24
 SIDE_PIECE = 200
@@ -66,9 +78,21 @@ STEP = 4
 # Curls are sampled every pixel: at 4 px the count at the smallest smoothing (4 px) depends on
 # where along the coast the samples fall, so on how the picture is turned.
 CURL_STEP = 1
-THIN_RADIUS = 3
-MIN_NETWORK = 40
+# Sea channels and land arms: networks of the medial axis narrower than twice these radii.
+CHANNEL_RADII = (3, 8, 20)
+ARM_RADIUS = 32
+MIN_CHANNEL = 40
+PAD = 64
+# A network bent this much from its mouth counts for the one-sidedness of a mask's networks.
+ARM_TURN = 45.0
+# Island chains: islands joined across gaps up to CHAIN_GAP px, groups of MIN_CHAIN or more; an
+# island counts for the alignment when it is this elongated (major over minor axis).
+CHAIN_GAP = 32
+MIN_CHAIN = 4
+ELONGATED = 1.5
 FORK_REACH = 12
+# Thinning is not exactly symmetric: the axis detectors run over the eight turns and mirrors.
+TURNS = True
 # Skeleton branches shorter than this that end freely are noise of the thinning, not forks.
 SPUR = 8
 CURL_SIGMAS = (4.0, 16.0)
@@ -251,9 +275,11 @@ def _heading(near: np.ndarray, here: np.ndarray) -> np.ndarray:
 
 
 def _network(  # noqa: C901, PLR0912, PLR0915 - one walk over the graph of a network
-    skeleton: np.ndarray, mouth: np.ndarray
+    skeleton: np.ndarray, mouth: np.ndarray, reach: np.ndarray | None = None
 ) -> tuple[int, int, list[float]]:
-    """(tips, Strahler order, fork angles in degrees) of one branched network, in its own box."""
+    """(tips, Strahler order, fork angles in degrees) of one branched network, in its own box. An
+    arm's heading is read over ``FORK_REACH`` px of it beyond the channel's half-width at the fork
+    (``reach``, when given): inside that the axis of a wide channel bends into the fork."""
     labels, count, junction = _chains(skeleton)
     clusters, cluster_count = ndimage.label(junction, structure=EIGHT)
     centre = ndimage.center_of_mass(junction, clusters, range(1, cluster_count + 1))
@@ -316,7 +342,13 @@ def _network(  # noqa: C901, PLR0912, PLR0915 - one walk over the graph of a net
         arms = []
         for child in children:
             pixels = chains[via[child] - 1]
-            near = pixels[np.linalg.norm(pixels - here, axis=1) <= FORK_REACH]
+            gap = np.linalg.norm(pixels - here, axis=1)
+            inner = 0.0
+            if reach is not None:
+                inner = float(reach[round(float(here[0])), round(float(here[1]))])
+            near = pixels[(gap >= inner) & (gap <= inner + FORK_REACH)]
+            if len(near) < 3:
+                near = pixels[gap <= FORK_REACH]
             if len(near) >= 3:
                 arms.append((len(pixels), _heading(near, here)))
         arms.sort(key=lambda arm: -arm[0])
@@ -327,41 +359,302 @@ def _network(  # noqa: C901, PLR0912, PLR0915 - one walk over the graph of a net
     return tips, _strahler(tree, root), angles
 
 
-def inlets(land: np.ndarray) -> tuple[dict[str, float], dict[str, list[float]]]:
-    sea = ~land
-    opened = ndimage.binary_opening(sea, disk(THIN_RADIUS))
-    thin = sea & ~opened
-    skeleton = _pruned(skeletonize(thin))
-    labels, count = ndimage.label(thin, structure=EIGHT)
+def _label_max(values: np.ndarray, labels: np.ndarray, count: int) -> np.ndarray:
+    """The largest of ``values`` in each label 1..count (``ndimage.maximum`` sorts the whole
+    picture; this reads only the labelled pixels)."""
+    found = np.full(count + 1, -np.inf)
+    inside = labels > 0
+    np.maximum.at(found, labels[inside], np.asarray(values, dtype=np.float64)[inside])
+    return found[1:]
+
+
+def _significant(skeleton: np.ndarray, reach: np.ndarray) -> np.ndarray:
+    """A medial axis without the spurs that bumps of a wall grow: a free-ended chain that leaves a
+    branch point stays when it is longer than the half-width where it leaves (``reach``, its largest
+    along it) plus ``SPUR``, so when it reaches ``SPUR`` px beyond the wall it branches from. A twig
+    of a fjord does; the lobes of a fjord's wall do not."""
+    for _ in range(3):
+        labels, count, junction = _chains(skeleton)
+        if not count or not junction.any():
+            return skeleton
+        index = np.arange(1, count + 1)
+        free_end = skeleton & (_neighbours(skeleton) == 1)
+        near_junction = ndimage.binary_dilation(junction, EIGHT)
+        lengths = ndimage.sum(labels > 0, labels, index)
+        ends = ndimage.sum(free_end, labels, index)
+        joined = _label_max(near_junction, labels, count)
+        base = _label_max(reach, labels, count)
+        spurs = index[(lengths < SPUR + base) & (ends >= 1) & (joined > 0)]
+        if not len(spurs):
+            return skeleton
+        skeleton = skeletonize(skeleton & ~np.isin(labels, spurs))
+    return skeleton
+
+
+def _without_specks(land: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The land without pieces under ``SPECK`` px, and its pieces' labels (0 for sea)."""
+    pieces, _ = ndimage.label(land, structure=EIGHT)
+    sizes = np.bincount(pieces.ravel())
+    sizes[0] = 0
+    kept = sizes[pieces] >= SPECK
+    return kept, np.where(kept, pieces, 0)
+
+
+def _sea_axis(land: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The sea's medial axis where both its banks are one land piece (gulfs, fjords, cracks; not the
+    passages between islands, nor straits, which ``straits`` measures), and the sea's half-width.
+    The frame is padded with sea, so no axis runs to it, and specks are sea."""
+    land, pieces = _without_specks(land)
+    if not land.any():
+        return np.zeros_like(land), np.full(land.shape, np.inf)
+    sea = np.pad(~land, PAD, constant_values=True)
+    reach = ndimage.distance_transform_edt(sea)
+    axis = _significant(skeletonize(sea), reach)[PAD:-PAD, PAD:-PAD]
+    reach = reach[PAD:-PAD, PAD:-PAD]
+    _, (rows, columns) = ndimage.distance_transform_edt(~land, return_indices=True)
+    owner = pieces[rows, columns]
+    change = np.zeros_like(land)
+    change[:, 1:] |= owner[:, 1:] != owner[:, :-1]
+    change[1:] |= owner[1:] != owner[:-1]
+    between = ndimage.binary_dilation(change, EIGHT, iterations=2)
+    return axis & ~between & ~land, reach
+
+
+def _land_axis(land: np.ndarray) -> tuple[np.ndarray, np.ndarray]:
+    """The land's medial axis (specks left out) and the land's half-width."""
+    land, _ = _without_specks(land)
+    padded = np.pad(land, PAD, constant_values=False)
+    reach = ndimage.distance_transform_edt(padded)
+    axis = _significant(skeletonize(padded), reach)[PAD:-PAD, PAD:-PAD]
+    return axis, reach[PAD:-PAD, PAD:-PAD]
+
+
+def _stem(pixels: np.ndarray, start: int) -> np.ndarray:
+    """The longest of the shortest paths from pixel ``start`` through an 8-connected set of pixels:
+    a network's main course from its mouth."""
+    index = {(int(r), int(c)): i for i, (r, c) in enumerate(pixels)}
+    rows, columns, weights = [], [], []
+    for i, (r, c) in enumerate(pixels):
+        for dr, dc, weight in ((0, 1, 1.0), (1, 0, 1.0), (1, 1, np.sqrt(2)), (1, -1, np.sqrt(2))):
+            j = index.get((int(r) + dr, int(c) + dc))
+            if j is not None:
+                rows += [i, j]
+                columns += [j, i]
+                weights += [weight, weight]
+    graph = coo_matrix((weights, (rows, columns)), shape=(len(pixels),) * 2).tocsr()
+    distance, previous = dijkstra(graph, indices=start, return_predecessors=True)
+    distance[~np.isfinite(distance)] = -1
+    path = [int(np.argmax(distance))]
+    while path[-1] != start and previous[path[-1]] >= 0:
+        path.append(int(previous[path[-1]]))
+    return pixels[path[::-1]]
+
+
+def _networks(
+    axis: np.ndarray, reach: np.ndarray, radius: int, kind: str
+) -> tuple[dict[str, float], dict[str, list[float]]]:
+    """The networks of ``axis`` narrower than ``2 * radius`` px, of ``MIN_CHANNEL`` px or more; a
+    network's mouth is where it meets the wider axis. Per network its stem (``_stem`` from the
+    mouth): length, length over chord, bend, width and its variation, and its net turning from the
+    mouth (signed: whether the networks of a mask bend the same way). Per network of two or more
+    branch points its tree (``_network``): tips, Strahler order, fork angles."""
+    name = f"{kind}_r{radius}"
+    narrow = axis & (reach <= radius)
+    near_wide = ndimage.binary_dilation(axis & (reach > radius), EIGHT)
+    labels, count = ndimage.label(narrow, structure=EIGHT)
     index = np.arange(1, count + 1)
-    lengths = ndimage.sum(skeleton, labels, index) if count else np.zeros(0)
-    # branch points: 8-connected groups of junction pixels (one fork can be several pixels)
-    clusters, cluster_count = ndimage.label(skeleton & (_neighbours(skeleton) >= 3), EIGHT)
-    owners = ndimage.maximum(labels, clusters, np.arange(1, cluster_count + 1))
-    forks = np.bincount(np.asarray(owners, dtype=np.int64), minlength=count + 1)[1:]
-    branched = [i for i in index if lengths[i - 1] >= MIN_NETWORK and forks[i - 1] >= 2]
+    lengths = ndimage.sum(narrow, labels, index) if count else np.zeros(0)
+    clusters, cluster_count = ndimage.label(narrow & (_neighbours(narrow) >= 3), EIGHT)
+    owners = _label_max(labels, clusters, cluster_count)
+    forks = np.bincount(owners.astype(np.int64), minlength=count + 1)[1:]
     items: dict[str, list[float]] = {
-        "inlet_length": [],
-        "inlet_tips": [],
-        "inlet_order": [],
-        "inlet_fork_angle": [],
+        f"{name}_{stat}": []
+        for stat in (
+            "length",
+            "tortuosity",
+            "bend",
+            "width",
+            "width_variation",
+            "turn",
+            "tips",
+            "order",
+            "fork_angle",
+        )
     }
+    sides = {+1: 0, -1: 0}
+    trees = 0
     boxes = ndimage.find_objects(labels)
-    near_wide = ndimage.binary_dilation(opened, EIGHT)
-    for label in branched:
-        window = boxes[label - 1]
+    for label in index[lengths >= MIN_CHANNEL]:
+        window = tuple(slice(max(s.start - 1, 0), s.stop + 1) for s in boxes[label - 1])
         own = labels[window] == label
-        tips, order, angles = _network(skeleton[window] & own, near_wide[window] & own)
-        items["inlet_length"].append(float(lengths[label - 1]))
-        items["inlet_tips"].append(float(tips))
-        items["inlet_order"].append(float(order))
-        items["inlet_fork_angle"].extend(angles)
-    long_enough = int((lengths >= MIN_NETWORK).sum())
+        pixels = np.argwhere(own)
+        mouth = near_wide[window] & own
+        target = np.argwhere(mouth).mean(axis=0) if mouth.any() else pixels[0]
+        path = _stem(pixels, int(np.argmin(np.linalg.norm(pixels - target, axis=1))))
+        length = float(np.linalg.norm(np.diff(path, axis=0), axis=1).sum())
+        if length < MIN_CHANNEL / 2:
+            continue
+        chord = float(np.linalg.norm(path[-1] - path[0]))
+        width = 2 * reach[window][path[:, 0], path[:, 1]]
+        direction = _turning(path, PATH_SIGMA)
+        items[f"{name}_length"].append(length)
+        items[f"{name}_tortuosity"].append(length / max(chord, 1.0))
+        items[f"{name}_width"].append(float(width.mean()))
+        items[f"{name}_width_variation"].append(float(width.std() / max(width.mean(), 1.0)))
+        if len(direction) > 1:
+            net = float(direction[-1] - direction[0])
+            items[f"{name}_bend"].append(float(np.abs(np.diff(direction)).sum() / length))
+            items[f"{name}_turn"].append(float(np.degrees(abs(net))))
+            if abs(net) >= np.radians(ARM_TURN):
+                sides[1 if net > 0 else -1] += 1
+        if forks[label - 1] >= 2:
+            tips, order, angles = _network(own, mouth, reach[window])
+            trees += 1
+            items[f"{name}_tips"].append(float(tips))
+            items[f"{name}_order"].append(float(order))
+            items[f"{name}_fork_angle"].extend(angles)
+    bent = sides[1] + sides[-1]
     scalars = {
-        "thin_sea_networks": float(long_enough),
-        "branched_inlets": float(len(branched)),
-        "inlet_total_length": float(sum(items["inlet_length"])),
+        f"{name}_networks": float(len(items[f"{name}_length"])),
+        f"{name}_trees": float(trees),
+        f"{name}_total_length": float(sum(items[f"{name}_length"])),
+        # how one-sided the bent networks are, whichever side (a mirror swaps the sides)
+        f"{name}_one_sided": abs(sides[1] - sides[-1]) / max(bent, 1),
     }
+    return scalars, items
+
+
+def channels(land: np.ndarray) -> tuple[dict[str, float], dict[str, list[float]]]:
+    """Sea channels inside the land at the widths of ``CHANNEL_RADII``: fjord trees and their
+    twigs, winding cracks and sea fingers (``_networks`` of the sea's axis, ``_sea_axis``)."""
+    axis, reach = _sea_axis(land)
+    scalars: dict[str, float] = {}
+    items: dict[str, list[float]] = {}
+    for radius in CHANNEL_RADII:
+        found, more = _networks(axis, reach, radius, "sea")
+        scalars.update(found)
+        items.update(more)
+    return scalars, items
+
+
+def arms(land: np.ndarray) -> tuple[dict[str, float], dict[str, list[float]]]:
+    """Land arms narrower than ``2 * ARM_RADIUS`` px: peninsulas, swept arms and hooks
+    (``_networks`` of the land's axis)."""
+    axis, reach = _land_axis(land)
+    return _networks(axis, reach, ARM_RADIUS, "land")
+
+
+def _gaps(pieces: np.ndarray) -> tuple[np.ndarray, np.ndarray, np.ndarray]:
+    """For every two land pieces that face each other across the sea (neighbours in the sea's
+    division by nearest piece), the narrowest gap between them, up to ``CHAIN_GAP``."""
+    distance, (rows, columns) = ndimage.distance_transform_edt(pieces == 0, return_indices=True)
+    owner = pieces[rows, columns]
+    first, second, gap = [], [], []
+    for a, b, da, db in (
+        (owner[:, 1:], owner[:, :-1], distance[:, 1:], distance[:, :-1]),
+        (owner[1:], owner[:-1], distance[1:], distance[:-1]),
+    ):
+        differ = a != b
+        width = (da + db)[differ]
+        close = width <= CHAIN_GAP
+        first.append(np.minimum(a[differ], b[differ])[close])
+        second.append(np.maximum(a[differ], b[differ])[close])
+        gap.append(width[close])
+    first_all, second_all, gap_all = (np.concatenate(x) for x in (first, second, gap))
+    order = np.argsort(gap_all, kind="stable")
+    key = first_all[order].astype(np.int64) * (int(pieces.max()) + 1) + second_all[order]
+    _, unique = np.unique(key, return_index=True)
+    chosen = order[unique]
+    return first_all[chosen], second_all[chosen], gap_all[chosen]
+
+
+def _axes(land: np.ndarray, pieces: np.ndarray, labels: np.ndarray) -> np.ndarray:
+    """The main axis (unit vector, rows and columns) and elongation of each piece in ``labels``."""
+    rows, columns = np.indices(land.shape, dtype=np.float64)
+    mean = [ndimage.mean(x, pieces, labels) for x in (rows, columns)]
+    second = [
+        ndimage.mean(x, pieces, labels) for x in (rows * rows, columns * columns, rows * columns)
+    ]
+    var_r = np.asarray(second[0]) - np.asarray(mean[0]) ** 2
+    var_c = np.asarray(second[1]) - np.asarray(mean[1]) ** 2
+    cov = np.asarray(second[2]) - np.asarray(mean[0]) * np.asarray(mean[1])
+    angle = 0.5 * np.arctan2(2 * cov, var_r - var_c)
+    spread = np.sqrt(((var_r - var_c) / 2) ** 2 + cov**2)
+    major = (var_r + var_c) / 2 + spread
+    minor = np.maximum((var_r + var_c) / 2 - spread, 1e-6)
+    return np.column_stack([np.cos(angle), np.sin(angle), np.sqrt(major / minor)])
+
+
+def island_chains(
+    land: np.ndarray,
+) -> tuple[dict[str, float], dict[str, list[float]]]:
+    """Island arcs and trails: islands (``SPECK`` px to ``MAINLAND_SHARE`` of the land) linked to
+    their neighbours across gaps up to ``CHAIN_GAP`` px, by the shortest links that join them (a
+    minimum spanning tree); a chain is a joined group of ``MIN_CHAIN`` or more. Per chain: its
+    islands, its course (the longest path through the tree between island centres): straightness
+    (chord over length), net turning and how much of the turning goes one way (an arc turns one
+    way, a zigzag both), and how well its elongated islands lie along it."""
+    _, pieces = _without_specks(land)
+    sizes = np.bincount(pieces.ravel())
+    sizes[0] = 0
+    labels = np.nonzero((sizes > 0) & (sizes < MAINLAND_SHARE * max(int(sizes.sum()), 1)))[0]
+    items: dict[str, list[float]] = {
+        "chain_islands": [],
+        "chain_straightness": [],
+        "chain_turn": [],
+        "chain_one_way": [],
+        "chain_alignment": [],
+    }
+    scalars = {"island_chains": 0.0, "chained_share": 0.0}
+    if len(labels) < MIN_CHAIN:
+        return scalars, items
+    index = np.full(int(pieces.max()) + 1, -1)
+    index[labels] = np.arange(len(labels))
+    first, second, gap = _gaps(pieces)
+    keep = (index[first] >= 0) & (index[second] >= 0)
+    graph = coo_matrix(
+        (gap[keep] + 0.5, (index[first[keep]], index[second[keep]])), shape=(len(labels),) * 2
+    )
+    tree = minimum_spanning_tree(graph.tocsr())
+    tree = (tree + tree.T).tocsr()
+    groups, member = connected_components(tree, directed=False)
+    centres = np.array(ndimage.center_of_mass(land, pieces, labels))
+    shape = _axes(land, pieces, labels)
+    chained = 0
+    for group in range(groups):
+        members = np.nonzero(member == group)[0]
+        if len(members) < MIN_CHAIN:
+            continue
+        chained += len(members)
+        sub = tree[members][:, members].tocoo()
+        where = centres[members]
+        span = np.linalg.norm(where[sub.row] - where[sub.col], axis=1)
+        geometric = coo_matrix((span, (sub.row, sub.col)), shape=sub.shape).tocsr()
+        end = int(np.argmax(dijkstra(geometric, indices=0)))
+        reach, previous = dijkstra(geometric, indices=end, return_predecessors=True)
+        path = [int(np.argmax(reach))]
+        while path[-1] != end:
+            path.append(int(previous[path[-1]]))
+        course = where[path]
+        steps = np.diff(course, axis=0)
+        length = float(np.linalg.norm(steps, axis=1).sum())
+        heading = np.unwrap(np.arctan2(steps[:, 0], steps[:, 1]))
+        turns = np.diff(heading)
+        items["chain_islands"].append(float(len(members)))
+        items["chain_straightness"].append(float(np.linalg.norm(course[-1] - course[0]) / length))
+        if len(turns):
+            items["chain_turn"].append(float(np.degrees(abs(turns.sum()))))
+            items["chain_one_way"].append(float(abs(turns.sum()) / max(np.abs(turns).sum(), 1e-9)))
+        for n in range(1, len(path) - 1):
+            axis_r, axis_c, elongation = shape[members[path[n]]]
+            if elongation >= ELONGATED:
+                along = course[n + 1] - course[n - 1]
+                cosine = abs(axis_r * along[0] + axis_c * along[1]) / max(
+                    np.linalg.norm(along), 1e-9
+                )
+                items["chain_alignment"].append(float(cosine))
+    scalars["island_chains"] = float(len(items["chain_islands"]))
+    scalars["chained_share"] = chained / len(labels)
     return scalars, items
 
 
@@ -564,13 +857,14 @@ def measure(path: Path) -> dict[str, dict]:
     scalars.update({name: float(value) for name, value in analyze.measure(path).items()})
     found = structure.measure(path)
     scalars.update({f"sc_{name}": float(value) for name, value in found.items()})
-    for detector in (straits, islands, inland_water, gulfs):
+    for detector in (straits, islands, inland_water, gulfs, island_chains):
         more_scalars, more_items = detector(land)
         scalars.update(more_scalars)
         items.update(more_items)
-    more_scalars, more_items = _over_turns(inlets, land)
-    scalars.update(more_scalars)
-    items.update(more_items)
+    for detector in (channels, arms):
+        more_scalars, more_items = _over_turns(detector, land) if TURNS else detector(land)
+        scalars.update(more_scalars)
+        items.update(more_items)
     more_scalars, more_items = curls(grey)
     scalars.update(more_scalars)
     items.update(more_items)

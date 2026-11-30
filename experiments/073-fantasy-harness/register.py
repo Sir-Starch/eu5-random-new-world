@@ -18,8 +18,8 @@ families this says about: no farther from the training part than the farthest of
 unseen folds. That is what five folds can resolve. A statistic passes inside the band, a row when
 all its statistics do.
 
-**Leaving a fold out.** Some patterns live in a few prompt families (most branching inlets in a
-handful of them), so a band depends on which families its folds hold. ``bands`` also builds the band
+**Leaving a fold out.** Some patterns live in a few prompt families (fjord trees in about a quarter
+of the masks), so a band depends on which families its folds hold. ``bands`` also builds the band
 without each fold, and ``judge`` gives the verdict of every row without each fold (the set's median
 over the other folds against that band): a verdict that changes when one fold is left out rests on
 those families, not on the set.
@@ -59,6 +59,7 @@ def _i(*names: str) -> tuple[Stat, ...]:
     return tuple(Stat(name, "items") for name in names)
 
 
+FJORD_ROW = "Fjord trees (branching sea inlets)"
 # The rows of the register (docs/fantasy-land-plan.md): what the owner cares about, each by the
 # statistics of its detectors.
 ROWS: dict[str, tuple[Stat, ...]] = {
@@ -90,8 +91,66 @@ ROWS: dict[str, tuple[Stat, ...]] = {
         "strait_width",
         "strait_width_variation",
     ),
-    "Branching inlets": _s("branched_inlets", "thin_sea_networks", "inlet_total_length")
-    + _i("inlet_tips", "inlet_order", "inlet_fork_angle", "inlet_length"),
+    # The four rows below hold the owner's picks on the motif sheets (``motifs.PICKS``): the
+    # geometry of a detector where one separates the motif's windows from the rest, and the
+    # share of a mask's windows in each picked group (``occupancy.py``).
+    FJORD_ROW: _s(
+        "sea_r3_trees",
+        "sea_r8_trees",
+        "sea_r20_trees",
+        "sea_r8_total_length",
+        "sea_r20_total_length",
+        "motif_256_20",
+        "motif_128_20",
+        "motif_64_17",
+    )
+    + _i(
+        "sea_r8_tips",
+        "sea_r20_tips",
+        "sea_r8_order",
+        "sea_r20_order",
+        "sea_r8_fork_angle",
+        "sea_r20_fork_angle",
+    ),
+    "Winding sea cracks and fingers": _s(
+        "sea_r8_networks",
+        "sea_r20_networks",
+        "motif_256_19",
+        "motif_256_18",
+        "motif_128_18",
+        "motif_128_10",
+        "motif_64_5",
+    )
+    + _i(
+        "sea_r8_length",
+        "sea_r8_tortuosity",
+        "sea_r8_bend",
+        "sea_r8_width_variation",
+        "sea_r20_length",
+        "sea_r20_tortuosity",
+        "sea_r20_bend",
+        "sea_r20_width",
+        "sea_r20_width_variation",
+    ),
+    "Island arcs and trails": _s(
+        "island_chains",
+        "chained_share",
+        "motif_256_7",
+        "motif_256_17",
+        "motif_128_15",
+        "motif_64_18",
+        "motif_256_4",
+    )
+    + _i("chain_islands", "chain_straightness", "chain_turn", "chain_one_way", "chain_alignment"),
+    "Swept arms and curling bays": _s(
+        "land_r32_networks",
+        "land_r32_one_sided",
+        "sea_r20_one_sided",
+        "motif_256_8",
+        "motif_256_14",
+        "motif_256_15",
+    )
+    + _i("land_r32_length", "land_r32_width", "land_r32_bend", "land_r32_turn"),
     "Land tendrils and spits": _s("thin_land", "land_width_p10"),
     "Curls, spirals, hooks": _s(
         "curls_s4", "curls_s16", "spirals_s4", "spirals_s16", "curls_s16_one_sided"
@@ -132,20 +191,38 @@ def _measure(path: Path) -> dict:
 
 
 def features(name: str, paths: list[Path]) -> list[dict]:
-    """The detectors' output for every path, cached under ``OUT/features/<name>-v<VERSION>.json``
-    by the file's bytes."""
+    """The detectors' output for every path, with the shares of the owner's picked motifs
+    (``occupancy.py``). Both are cached by the file's bytes, apart so that a change of one does not
+    recompute the other: ``OUT/features/<name>-v<VERSION>.json`` (``detectors.VERSION``) and
+    ``<name>-motifs-v<VERSION>.json`` (``occupancy.VERSION``)."""
+    import occupancy
     from detectors import VERSION
 
+    keys = [file_key(path) for path in paths]
     cache_path = OUT / "features" / f"{name}-v{VERSION}.json"
     cache = read_json(cache_path) if cache_path.exists() else {}
-    keys = [file_key(path) for path in paths]
     missing = [(key, path) for key, path in zip(keys, paths, strict=True) if key not in cache]
     if missing:
         found = parallel(_measure, [path for _, path in missing], chunksize=1)
         for (key, _), value in zip(missing, found, strict=True):
             cache[key] = value
         write_json(cache_path, cache)
-    return [cache[key] for key in keys]
+    share_path = OUT / "features" / f"{name}-motifs-v{occupancy.VERSION}.json"
+    shares = read_json(share_path) if share_path.exists() else {}
+    missing = [(key, path) for key, path in zip(keys, paths, strict=True) if key not in shares]
+    if missing:
+        import torch
+
+        device = "cuda" if torch.cuda.is_available() else "cpu"
+        found = occupancy.shares([path for _, path in missing], device)
+        for (key, _), value in zip(missing, found, strict=True):
+            shares[key] = value
+        write_json(share_path, shares)
+    result = []
+    for key in keys:
+        mask = cache[key]
+        result.append({**mask, "scalars": {**mask["scalars"], **shares[key]}})
+    return result
 
 
 def real_features() -> list[list[dict]]:

@@ -21,11 +21,14 @@ from common import OUT, read_json, write_json
 REPORT = OUT / "report"
 # What phase 1's gate asks of each baseline: which verdicts must fail and which must pass.
 WHOLE_SHAPE_ROWS = ("Whole land and frame", "Subcontinents, necks, straits between them")
+# Rows of detail under about 4 px. The fjord trees are not one: their branching lives at 4 to 35 px
+# and keeps its numbers when the detail under 4 px is lost; the lobed walls of all sea channels
+# (fjords' and cracks') are measured in the row of winding cracks.
 DETAIL_ROWS = (
     "Coast texture",
     "Land tendrils and spits",
     "Curls, spirals, hooks",
-    "Branching inlets",
+    "Winding sea cracks and fingers",
 )
 EDGE_ROW = "Edge ramp"
 # A band edge that moves more than this when one fold is left out is listed in the report.

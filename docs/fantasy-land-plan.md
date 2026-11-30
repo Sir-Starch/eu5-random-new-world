@@ -1,7 +1,7 @@
 # Fantasy land masks: a generator that learns the owner's masks and makes new ones
 
-Plan, 2026-11-29. Status (2026-11-30): **phase 1 done, its gate passed; nothing of the generator
-is built yet.** The dataset's ingest and measurements are
+Plan, 2026-11-29. Status (2026-11-30): **phase 1 done, its gate passed, with the owner's motif
+picks as four rows of the register; nothing of the generator is built yet.** The dataset's ingest and measurements are
 [experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
 generator is [experiment 073](../experiments/073-fantasy-harness/README.md).
 Evidence labels as in AGENTS: [V-GAME] the owner's observation, [V-EXEC] measured here,
@@ -36,11 +36,16 @@ Methods and full tables: the experiment's README (`analyze.py`, `structure.py`, 
 - **The coast is cut at every scale.** Closed by a disc of r = 8, 16, 32, 64 and 128 px, a median
   8, 17, 31, 46 and 55 % of the closed area is sea. The coast is 38 times the root of the area,
   its box dimension is 1.21, and land features start at about 4 px.
-- **Branching inlets.** These are sea networks narrower than 6 px with two or more branch points.
-  They are rare and concentrated: 117 networks in all, 52 masks hold one or more and 7 hold five or
-  more. The longest skeleton is 838 px; most trees are of Strahler order 2 (105), a few of order 3,
-  and the median fork opens 63 degrees (33 to 152). Thin land tendrils are rare. (A first count of
-  195 masks and 1,008 networks counted branch-point pixels as forks; experiment 073 corrected it.)
+- **Fjord trees (branching inlets).** Sea channels inside one land piece that branch two or more
+  times. Narrower than 16 px: 1,349 trees in 310 masks, 61 masks with five or more; 3 tips at the
+  median and up to 29, Strahler order 2 for most and 3 for 1,295 of 10,790 counted (over the eight
+  turns), forks opening 68 degrees (27 to 152). Narrower than 6 px only their twigs remain: 85
+  trees in 21 masks. (The first harness measured only sea narrower than 6 px and reported fjord
+  trees as rare, 117 networks in 52 masks; the owner's motif picks showed trunks up to about 35 px
+  wide, and the detector now follows the channel at 6, 16 and 40 px, experiment 073.) Thin land
+  tendrils are rare.
+- **Island chains.** 12 chains of four or more islands per mask (7 to 18), holding 71 % of the
+  islands; along a chain the elongated islands lie with its course (alignment 0.96 at the median).
 - **Regimes.** 123 masks are fragmented, 32 scattered, and 67 have two or more inland seas of 500
   px.
 - **Variety.** There are no near-duplicates: the nearest other picture overlaps 0.47 at 96 × 96,
@@ -146,7 +151,10 @@ data or labels, never a hand-made module.
 | Pattern | Detector | In the data | Pass |
 |---|---|---|---|
 | Straits: bend, tortuosity, width profile | midline of the sea between land pieces: length, tortuosity, turning, sweep, width along the line | 35,516 paths; median width 32 px, sweep 47 degrees | the distributions in the band |
-| Branching inlets | thin sea networks: length, tips, Strahler order, fork angles | 117 networks in 52 masks | prevalence and network statistics in the band |
+| Fjord trees (branching sea inlets) [owner's picks 256/20, 128/20, 64/17] | sea channels inside one land piece at 6, 16 and 40 px: trees, tips, Strahler order, fork angles; the picked motifs' shares | 1,349 trees narrower than 16 px in 310 masks | prevalence, tree statistics and shares in the band |
+| Winding sea cracks and fingers [256/19, 256/18, 128/18, 128/10, 64/5] | the stems of the same channels: length, length over chord, bend, width and its variation; the motifs' shares | 9 networks narrower than 16 px per mask | in the band |
+| Island arcs and trails [256/7, 256/17, 128/15, 64/18, 256/4] | islands joined across gaps up to 32 px: chains, straightness, net turning, one-way turning, alignment of islands; the motifs' shares | 12 chains per mask, 71 % of islands | in the band |
+| Swept arms and curling bays [256/8, 256/14, 256/15] | land arms narrower than 64 px: length, width, bend, turning, one-sidedness; the motifs' shares | 76 arms per mask | in the band |
 | Land tendrils and spits | the same on land | rare | prevalence in the band |
 | Curls, spirals, hooks | coast turning at 4 and 16 px: turns of 270 and 360 degrees, how one-sided | median 14 curls and 4 spirals per mask at 16 px; inside one mask they mostly turn one way | counts and one-sidedness in the band |
 | Gulfs through a continent | indentation spectrum r = 8 to 128; gulfs of 3,000 px | measured | spectrum in the band |
@@ -159,7 +167,13 @@ data or labels, never a hand-made module.
 
 **Motif discovery for what nobody has named.** Cluster embeddings of real patches (64, 128 and
 256 px) and show the owner one sheet per cluster with the question "is this a pattern you care
-about?". Each answer adds rows.
+about?". Each answer adds rows. The owner answered on 2026-11-30: everything on the sheets matters, many
+groups are alike; the owner picked 16 rarer groups to keep, most of all the fjord trees (256/20,
+128/20), the winding cracks (256/19) and the fjord twigs (64/17). They are the four rows marked with
+their picks above: a hand detector carries a row where it separates the group's windows from the
+rest (the channel axis narrower than 16 px does for fjord trees and cracks, AUC 0.84 to 0.92 over
+all windows), and every row carries the share of a mask's windows in each picked group, measured
+by the frozen motif model, so a generator must hold each motif as often as the owner's masks do.
 
 ## Acceptance
 

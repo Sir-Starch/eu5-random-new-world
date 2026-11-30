@@ -48,7 +48,10 @@ straits, rings), `detectors.py` adds:
 | Pattern | Detector |
 |---|---|
 | Straits: bend, tortuosity, width profile | the sea's midline between land pieces of 200 px or more (where the nearest piece changes), up to 64 px wide, thinned and cut into paths: length, length over chord, mean turning per pixel, sweep of direction, width and its variation along the path |
-| Branching inlets | sea narrower than 6 px, thinned, spurs under 8 px removed; networks of 40 px with two or more branch points: tips (without the mouth), Strahler order from the mouth, angle between the main axes of the two arms leaving each fork; averaged over the eight turns and mirrors, since thinning is not exactly symmetric |
+| Sea channels: fjord trees, winding cracks, sea fingers | the sea's medial axis (frame padded with sea, specks filled), without the spurs that bumps of a wall grow (a branch stays when it reaches 8 px beyond the wall it leaves), only where both banks are one land piece (not island passages or straits); its networks narrower than 6, 16 and 40 px (`sea_r3`, `sea_r8`, `sea_r20`), of 40 px or more, the mouth where a network meets wider sea. Per network its stem (longest path from the mouth): length, length over chord, bend, width, width variation, net turning; with two or more branch points its tree: tips (without the mouth), Strahler order, the angle between the main axes of the two arms leaving each fork, read beyond the channel's wall. Averaged over the eight turns and mirrors, since thinning is not exactly symmetric |
+| Land arms: peninsulas, swept arms, hooks | the same networks of the land's medial axis narrower than 64 px (`land_r32`), and how one-sided the bending of a mask's arms is |
+| Island arcs and trails | islands joined to neighbours across gaps up to 32 px by a minimum spanning tree; chains of 4 or more: islands, straightness of the course through their centres, net turning, share of the turning that goes one way, alignment of elongated islands with the course |
+| The owner's picked motifs | `occupancy.py`: 600 coast windows per mask and window size, given by the motif model to its nearest group; the share in each picked group (`motif_<size>_<row>`) |
 | Curls, spirals, hooks | the coast traced at sub-pixel level, smoothed at 4 and 16 px and sampled every pixel; stretches turning 270 degrees or more within 30 sigmas, the strongest first and none within 30 sigmas of a stronger one (a closed coast wraps round, so where it starts does not matter); spirals (360 or more), how one-sided they are (not which side: a mirror swaps it) |
 | Rings and crescents | gulfs filled by a closing at r = 64 px, per gulf of 3,000 px: the share of its rim that is land (a crescent's bay is nearly all land round) |
 | Islands and satellite trails | pieces from 24 px to 2 % of the land: size, distance to the nearest mainland, spacing |
@@ -56,76 +59,126 @@ straits, rings), `detectors.py` adds:
 | Edge ramp | share of grey coast pixels, and the Spearman correlation of a grey pixel with the land share of its eight neighbours |
 | Character along one coast | roughness (indentation at r = 8 and 32) per cell of a 4 × 4 grid, and its spread inside one mask |
 
+## The owner's picks (2026-11-30)
+
+On the motif sheets the owner said everything matters, many groups are alike, and picked 16 rarer
+groups to keep, marking 256/20 and 128/20 (most), 256/19 and 64/17. They are four rows of the
+register. A row carries a hand detector's geometry where its response separates the group's
+windows from all others (column AUC: the detector's amount inside each of the 17,220 windows of
+that size, the group's windows against the rest), and every row carries the share of a mask's
+windows in each of its groups (`occupancy.py`), which is what covers the groups no hand detector
+separates. The groups are the owner's as seen: the sheets' grey model, run again, put 7 or 8 of
+the 8 windows each picked row shows into one group (`motifs.py picks`), and these groups are
+measured by an encoder trained on the land only (`motifs.py model`), which finds them with the
+recall and precision of the last column.
+
+| Pick | What the windows show | Row | Detector AUC | Land model recall, precision |
+|---|---|---|---|---|
+| **256/20**, **128/20** | trees of sea channels branching into the land, trunks to about 35 px, twigs of 3 to 5 | Fjord trees | sea channels < 16 px: 0.92, 0.84 | 0.90, 0.89; 0.89, 0.90 |
+| **64/17** | the twigs of those trees | Fjord trees | 0.86 | 0.88, 0.94 |
+| **256/19** | long winding cracks 4 to 10 px wide, lobed walls | Winding sea cracks and fingers | 0.89 | 0.90, 0.89 |
+| 256/18, 128/18 | winding inlets, some forking at their heads | Winding sea cracks and fingers | 0.74, 0.90 | 0.85, 0.81; 0.93, 0.94 |
+| 128/10, 64/5 | sea fingers 8 to 20 px wide, lobed | Winding sea cracks and fingers | sea channels < 40 px: 0.80, 0.81 | 0.90, 0.84; 0.89, 0.87 |
+| 256/7, 256/17, 128/15, 64/18 | arcs and trails of islets along the swirl, hooked crescents | Island arcs and trails | islands in chains: 0.81, 0.70, 0.78, 0.75 | 0.88, 0.84; 0.87, 0.89; 0.83, 0.88; 0.79, 0.79 |
+| 256/4 | a coast breaking up into islets | Island arcs and trails | 0.76 | 0.84, 0.80 |
+| 256/8, 256/14, 256/15 | curling bays, interlocking and swept arms | Swept arms and curling bays | land arms < 64 px: 0.43, 0.77, 0.67 (curls at 4 to 32 px: 0.50 to 0.68) | 0.82, 0.81; 0.80, 0.84; 0.76, 0.81 |
+
+Branching of channels tells fjord trees from cracks only partly (forks per length, 256/20 against
+256/19: AUC 0.75): both are the same channels, more or less branched, and both rows hold them.
+
 `checks.py` checks the detectors [V-EXEC 2026-11-30]:
 
 - **Drawn shapes.** A strait winding along a sine through a block of land, 20 px wide, gives one
   path of width 19.8, mean turning 0.0090 per pixel against 0.0090 drawn, and a sweep of direction
   of 94 degrees against 93 (its length over chord 1.27 against 1.23: a thinned line steps from
-  pixel to pixel). A comb-shaped crack gives 4 tips, Strahler order 2 and forks of 90, 90 and 90
-  degrees, as drawn; a crack that forks twice gives 4 tips, order 3 and forks of 69, 61 and 60
-  degrees against 70, 60 and 60.
+  pixel to pixel). A comb-shaped crack 3 px wide gives 4 tips, Strahler order 2 and forks of 90,
+  90 and 90 degrees, as drawn; a crack that forks twice gives 4 tips, order 3 and forks of 70, 60
+  and 58 degrees against 70, 60 and 60. The same tree as a fjord narrowing from 24 px at its mouth
+  to 12 px branches and 5 px twigs gives 4 tips, order 3 and forks of 69, 63 and 61 degrees (read
+  inside the channel's width, the first fork measured 83). Twelve elongated islands along 120
+  degrees of a circle give one chain of 12, turning 108.9 degrees against 109.1, straightness
+  0.828 against 0.828, all its turning one way and every island along the course (alignment 1.00).
+  A hooked peninsula 30 px wide gives one arm 30.8 px wide turning 172 degrees against 180 (the
+  smoothing rounds its ends), 372 px long against 331 drawn (its axis starts inside the mainland,
+  where the land by the arm's root is still narrower than 64 px).
 - **Turns and mirrors.** Three masks in their eight orientations: the largest difference between
   orientations is 0.23 of a statistic's spread over the 574 masks (the box-counting dimension of
-  072, whose grid of boxes falls differently on a turned picture), 0.15 for curls and spirals and
-  under 0.12 for every other statistic. The first version of the detectors failed this: counting
-  curls from where a coast's tracing starts, counting junction pixels for forks and the thinning's
+  072, whose grid of boxes falls differently on a turned picture), 0.15 for curls and spirals, 0.13
+  for the island chains and under 0.12 for every other statistic; the sea channels and land arms
+  are averaged over the eight turns and the motif shares are drawn from all eight, so these do not
+  depend on the orientation at all. The first version of the detectors failed this: counting curls
+  from where a coast's tracing starts, counting junction pixels for forks and the thinning's
   asymmetry made branching inlets and curls vary by up to 1.5 spreads between orientations, and a
-  fork's angle was measured 15 degrees too wide. They were fixed before the results below.
+  fork's angle was measured 15 degrees too wide; motif shares drawn from one orientation varied by
+  up to one spread. All were fixed before the results below.
 
 ## Results [V-EXEC 2026-11-30]
 
-**The gate of phase 1 is passed.** Every baseline fails what it should fail and passes what it
-should pass, and these verdicts hold with any one fold left out.
+**The gate of phase 1 is passed** with the 16 rows: every baseline fails what it should fail and
+passes what it should pass, and these verdicts hold with any one fold left out.
 
-| Set | Register (13 rows; worst statistic over its band edge) | Novelty | Classifiers (accuracy; 0.5 = chance) |
+| Set | Register (16 rows; worst statistic over its band edge) | Novelty | Classifiers (accuracy; 0.5 = chance) |
 |---|---|---|---|
-| `copy`: training masks, none twice, turned or mirrored | all pass (worst 0.64) | **fails**: whole overlap 0.998; 26 % of coast windows as near a training window as real ones get in 1 % | the floor: 0.52, 0.54 whole (256, 1254 px); 0.50, 0.50, 0.50 windows (64, 128, 256 px) |
-| `noise`: fractal noise on a round mass | **all fail** (3.8 to 64 times the band) | fails (generic: overlaps everything, masks alike) | **fail**: 1.00, 1.00; 1.00, 1.00, 1.00 |
-| `detail`: unseen masks, detail under 4 px lost | whole land and subcontinents pass (0.79, 0.78); straits, inlets, tendrils, curls, fine gulfs, islands, coast texture **fail** (1.3 to 3; no branching inlet at all); rings and inland seas fail at the edge (1.03, 1.02), verdicts that change with a fold left out | passes | **fail**: 0.88, 0.95; 0.98, 0.99, 1.00 |
-| `detail2`: detail under 2 px lost (a probe) | tendrils (1.31) and curls (1.02) fail, the rest passes | passes | 0.51 at 256 px; **fail** 1.00 at 1254 px and 0.96, 0.99, 1.00 on windows |
+| `copy`: training masks, none twice, turned or mirrored | all pass (worst 0.67) | **fails**: whole overlap 0.998; 26 % of coast windows as near a training window as real ones get in 1 % | the floor: 0.52, 0.54 whole (256, 1254 px); 0.50, 0.50, 0.50 windows (64, 128, 256 px) |
+| `noise`: fractal noise on a round mass | **all fail** (3.8 to 65 times the band; island chains 21: its islands do not lie along their chains) | fails (generic: overlaps everything, masks alike) | **fail**: 1.00, 1.00; 1.00, 1.00, 1.00 |
+| `detail`: unseen masks, detail under 4 px lost | whole land and subcontinents pass (0.79, 0.78); winding cracks (5.9), swept arms (4.6), island arcs (3.1), tendrils, curls, straits, fine gulfs, islands, coast texture **fail** (1.3 to 3); fjord trees, rings and inland seas fail at the edge (1.26, 1.03, 1.02), verdicts that change with a fold left out | passes | **fail**: 0.88, 0.95; 0.98, 0.99, 1.00 |
+| `detail2`: detail under 2 px lost (a probe) | winding cracks (1.49), swept arms (1.37), tendrils (1.31), island arcs (1.11) and curls (1.02) fail, the rest passes | passes | 0.51 at 256 px; **fail** 1.00 at 1254 px and 0.96, 0.99, 1.00 on windows |
 | `edge`: the owner's unseen masks, only the grey redrawn | every row passes but the edge row (15.7) | passes | the owner's land, so chance by construction |
 
 What this says about the harness:
 
 - **The classifiers are the fine-detail gate.** They catch a loss of detail under 2 px with near
   certainty, at native size and on windows. The register is what names the pattern that is off: it
-  sees a loss under 4 px in every row of detail, and a loss under 2 px only in thin land tendrils
-  and, at the edge of its band, in curls.
+  sees a loss under 4 px in every row of detail, and a loss under 2 px in the winding cracks (the
+  lobed walls of sea channels), swept arms, island arcs, thin land tendrils and curls.
+- **Fjord trees are not fine detail.** Their branching lives at 4 to 35 px and keeps its numbers
+  when the detail under 4 px is lost (tips 0.40, order 0.79, fork angles 0.85 of the band edge); a
+  generator's fjords are judged on their trees, their share of the owner's motifs and, for the
+  lobes of their walls, the row of winding cracks. The gate's list of detail rows therefore holds
+  the cracks in place of the first version's 6 px inlets.
 - **The edge row tells the grey apart.** With the land kept exactly, a redrawn edge passes every
   other row and fails the edge row by 16 times its band: the owner's ramp (with its ringing and
   noise) is a distinct, measurable property that the finest level of a generator has to learn.
-- **The families set the band's width.** The owner's own unseen masks sit at a median of 0.55 of
-  the band's edge. Left out one at a time, folds move 49 of 71 band edges by more than 15 % (inlet
-  statistics by up to 93 %: most branching inlets are in a few families). That is the resolution of
-  574 masks in 49 families, and it is why the verdicts are also given without each fold.
+- **The families set the band's width.** The owner's own unseen masks sit at a median of 0.54 of
+  the band's edge. Left out one at a time, folds move 76 of 116 band edges by more than 15 % (fjord
+  statistics by up to 88 %: fjord trees are common in some families and absent in others). That
+  is the resolution of 574 masks in 49 families, and it is why the verdicts are also given
+  without each fold.
 - **The floor.** `copy` scores 0.54 at 1254 px: its masks come from a few training families in both
   halves of the test, so a network learns their style. A generator trained on those families
   carries the same, so `copy` is its floor.
-- Four measures were wrong in the first version and are fixed here. Counting junction pixels as
-  forks had found 1,008 branching networks in 195 masks; the real count is below. Curls depended on
-  where a coast's tracing started. Copies were drawn with repeats. And a set made from the owner's
-  masks was judged by networks trained on their sources: it scored far below chance.
+- Measures that were wrong in the first version and are fixed here: forks counted as junction
+  pixels (1,008 branching networks in 195 masks), then only sea narrower than 6 px taken for
+  channels (117 networks in 52 masks: the twigs of the fjords, not the fjords); curls depending on
+  where a coast's tracing started; copies drawn with repeats; a set made from the owner's masks
+  judged by networks trained on their sources (it scored far below chance); and motif groups
+  measured on the grey, where the network had learnt the pictures' source noise.
 
 What the detectors found in the owner's 574 masks (medians per mask, 10th to 90th percentile):
 
 - **Straits**: 58 paths per mask (30 to 97), 35,516 in all; width 32 px (19 to 52), sweep of
   direction 47 degrees (10 to 154), length over chord 1.11 (1.06 to 1.67).
-- **Branching inlets** (two or more branch points): rare and concentrated in a few families, 117
-  networks in all; 52 masks hold one or more, 7 hold five or more. Strahler order 2 for most (105),
-  3 for 4; forks open 63 degrees (33 to 152); the longest is 838 px.
+- **Fjord trees** (sea channels inside one land piece with two or more branch points): narrower
+  than 16 px, 1,349 trees in 310 masks, 61 masks with five or more, up to 29 tips; Strahler order 2
+  for most and 3 for 1,295 of 10,790 counted over the eight turns; forks open 68 degrees (27 to
+  152). Narrower than 40 px, 3,692 trees in 542 masks. Narrower than 6 px only twigs: 85 trees in
+  21 masks. The owner's fjord motifs (256/20, 128/20, 64/17) fill 5 % or more of the windows in 84
+  to 97 masks.
+- **Winding channels**: 9 sea channels narrower than 16 px per mask (2 to 21), 58 px long at the
+  median and up to 527, length over chord 1.23 (1.14 to 1.61).
 - **Curls**: at 16 px, 14 curls (9 to 19) and 4 spirals (2 to 8) per mask; at 4 px, 54 and 15.
   Inside one mask they mostly turn the same way: how one-sided they are has a median of 0.33,
   where random sides would give 0.19. The masks have a swirl.
 - **Crescents**: 1,706 bays of 3,000 px whose rim is nine tenths land.
-- **Islands**: 135 per mask (86 to 209), 81,415 in all.
+- **Islands**: 135 per mask (86 to 209), 81,415 in all. 12 chains of four or more per mask (7 to
+  18) hold 71 % of them; a chain has 6 islands (4 to 15), turns 71 degrees and its elongated
+  islands lie along it (alignment 0.96).
 - **Edge**: half the coast pixels are grey, and a grey level follows the land share of its eight
   neighbours (Spearman 0.78, 0.76 to 0.81): the ramp holds the shore's position inside the pixel,
   so the finest level of a generator is trained on the grey, not a threshold.
 
 **Motif sheets** (`motifs.py`, `local_data/fantasy-harness/motifs/scale{64,128,256}.png`): 20
-groups per window size, 8 windows from different masks each. Groups found without being named
-include branching fjords, hairline cracks, trails of islets along a current, and spiral arms. The
-owner's verdict on which groups are patterns becomes rows of the register.
+groups per window size, 8 windows from different masks each; the owner's picks are above.
 
 ## Commands
 
@@ -138,12 +191,18 @@ uv pip install --python local_data/fantasy-env/bin/python numpy scipy scikit-ima
 P="env OMP_NUM_THREADS=1 nice -n 10 local_data/fantasy-env/bin/python experiments/073-fantasy-harness"
 $P/folds.py                 # folds.json (tracked)
 $P/baselines.py             # the copy, noise, detail, detail2 and edge sets
+$P/motifs.py sheets         # motifs/scale{64,128,256}.png for the owner, and their grey model
+$P/motifs.py picks          # the owner's picked rows (motifs.PICKS) in the grey model
+$P/motifs.py model          # the land model that measures the picked groups (occupancy.py)
 $P/harness.py floor         # the owner's features and the register's band
 $P/checks.py                # the detectors on drawn shapes and turned masks
 $P/harness.py judge copy noise detail detail2 edge
 $P/harness.py report        # local_data/fantasy-harness/report.md and the gate
-$P/motifs.py                # local_data/fantasy-harness/motifs/scale{64,128,256}.png
 ```
+
+The sheets of 2026-11-30 were drawn before the grey model was kept; `motifs.py grey-model` trained
+it again, and `picks` found the owner's rows in it (7 or 8 of 8 shown windows each). Running
+`sheets` again draws new sheets whose rows the owner has not judged.
 
 Outputs stay in `local_data/fantasy-harness/` (features, sets, reports, sheets). Load: 12 worker
 processes of one thread each, the GPU for novelty, classifiers and motifs. Remove: delete
