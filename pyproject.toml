@@ -95,6 +95,7 @@ max-complexity = 12
 # The fantasy-mask harness: research scripts run by path from their own folder (sibling imports),
 # with the thresholds of its measurements, and torch's conventional names.
 "experiments/073-fantasy-harness/*.py" = ["INP001", "PLR2004", "E402", "N812", "PLC0415"]
+"experiments/074-fantasy-learning-curve/*.py" = ["INP001", "PLR2004", "E402", "N812", "PLC0415"]
 # A design script, not product code: long SVG path strings, copy in every script of the game's
 # languages, and one call to the external renderer.
 "docs/images/workshop/make_banners.py" = [
