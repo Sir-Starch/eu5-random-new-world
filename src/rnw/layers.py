@@ -52,6 +52,7 @@ def rolls_of(settings: Settings) -> dict[str, int]:
 def _land_settings(settings: NewWorldSettings) -> list[tuple[str, object]]:
     shape = cast("dict[str, object]", asdict(settings))
     _ = shape.pop("precious_permille")
+    _ = shape.pop("world_resources")
     return sorted(shape.items())
 
 

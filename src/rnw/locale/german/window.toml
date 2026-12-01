@@ -388,7 +388,7 @@ text = '''nur Code'''
 
 ["stray_name"]
 source = "652aec2b439f9cc1"
-text = "Nicht registrierte Welt"
+text = '''Nicht registrierte Welt'''
 
 ["stray_line"]
 source = "3b35f49baee714a7"
@@ -444,7 +444,7 @@ text = '''Zufällig'''
 
 ["type.random.about"]
 source = "ffef648f7e7c728b"
-text = "Einer der Welttypen, bei der Auswahl und bei jedem Druck auf die Schaltfläche Zufällig gezogen. Die Werte unter Erweitert sind die des gezogenen Typs."
+text = '''Einer der Welttypen, bei der Auswahl und bei jedem Druck auf die Schaltfläche Zufällig gezogen. Die Werte unter Erweitert sind die des gezogenen Typs.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
@@ -1064,7 +1064,7 @@ text = '''Neu erstellt'''
 
 ["repro.none"]
 source = "ff9f69a21f3ce02b"
-text = "Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihre ursprüngliche Spielversion und der genaue Modinhalt können nicht geprüft werden."
+text = '''Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihre ursprüngliche Spielversion und der genaue Modinhalt können nicht geprüft werden.'''
 
 ["repro.same_algorithm"]
 source = "66763ff6d6860af0"
@@ -1300,7 +1300,7 @@ text = '''Die erzeugten Länder dieser Welt sind verdeckt, damit Sie sie erst im
 
 ["no_atlas"]
 source = "87cac289c6484f74"
-text = "Der Atlas dieser Welt fehlt. Öffne eine Weltdatei mit ihren Karten, um ihn wiederherzustellen."
+text = '''Der Atlas dieser Welt fehlt. Öffne eine Weltdatei mit ihren Karten, um ihn wiederherzustellen.'''
 
 ["facts_hint"]
 source = "c45ebe1186c80167"
@@ -1612,7 +1612,7 @@ text = '''Die Datei konnte nicht geschrieben werden: {problem}'''
 
 ["stray_about"]
 source = "d3dcd2e05fba5145"
-text = "Der Generator konnte den Bibliothekseintrag dieses Mods nicht wiederherstellen. Im Spiel liegt er im Ordner {folder}. Seine Dateien bleiben unverändert."
+text = '''Der Generator konnte den Bibliothekseintrag dieses Mods nicht wiederherstellen. Im Spiel liegt er im Ordner {folder}. Seine Dateien bleiben unverändert.'''
 
 ["tick_unknown"]
 source = "4a3bdf3a4d535241"
@@ -1868,7 +1868,7 @@ text = '''Das Land dieser Welt ist auf einem Bild gezeichnet, das die Bibliothek
 
 ["error.check.no_record"]
 source = "28aeb84f6374f291"
-text = "Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihr ursprünglicher Modinhalt kann daher nicht geprüft werden."
+text = '''Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihr ursprünglicher Modinhalt kann daher nicht geprüft werden.'''
 
 ["error.check.bundle"]
 source = "c2284a0becacbcfe"
@@ -1904,7 +1904,7 @@ text = '''Diese Datei enthält keinen Mod. Öffnen Sie sie als Weltdatei.'''
 
 ["error.transfer.no_record"]
 source = "5b8bd7b86c53e97e"
-text = "Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihre Spieldateien können daher nicht geprüft werden."
+text = '''Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihre Spieldateien können daher nicht geprüft werden.'''
 
 ["error.transfer.have"]
 source = "3e1d33d97a5fc3cf"
@@ -2292,335 +2292,335 @@ text = '''Für Spielversion {made} erstellt; du hast {current}. Die Dateien, aus
 
 ["group.resources"]
 source = "e89b30aa1dc30a6a"
-text = "Ressourcen"
+text = '''Ressourcen'''
 
 ["group.resources.about"]
 source = "fc2206254ef4d13c"
-text = "Relative Platzierungsgewichte: 1× entspricht dem Grundspiel, 0 entfernt eine Ressource. Klima und Gelände bestimmen weiterhin die Verteilung. Mehr von einer Ressource lässt weniger Orte für andere übrig; die Produktion je Ort bleibt gleich. Ohne passende aktivierte Ressource wird die Erzeugung abgebrochen."
+text = '''Relative Platzierungsgewichte: 1× entspricht dem Grundspiel, 0 entfernt eine Ressource. Klima und Gelände bestimmen weiterhin die Verteilung. Mehr von einer Ressource lässt weniger Orte für andere übrig; die Produktion je Ort bleibt gleich. Ohne passende aktivierte Ressource wird die Erzeugung abgebrochen.'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
-text = "Alaun"
+text = '''Alaun'''
 
 ["control.resources.alum.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.amber"]
 source = "a5cccbcead7dcd65"
-text = "Bernstein"
+text = '''Bernstein'''
 
 ["control.resources.amber.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.beeswax"]
 source = "e51c1c59e4582f3c"
-text = "Bienenwachs"
+text = '''Bienenwachs'''
 
 ["control.resources.beeswax.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
-text = "Chili"
+text = '''Chili'''
 
 ["control.resources.chili.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.clay"]
 source = "05947b7bdbad0f30"
-text = "Ton"
+text = '''Ton'''
 
 ["control.resources.clay.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
-text = "Kohle"
+text = '''Kohle'''
 
 ["control.resources.coal.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.cocoa"]
 source = "527859c0ad13e24c"
-text = "Kakao"
+text = '''Kakao'''
 
 ["control.resources.cocoa.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.copper"]
 source = "d35b0efe21288fd5"
-text = "Kupfer"
+text = '''Kupfer'''
 
 ["control.resources.copper.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.cotton"]
 source = "38ba2144543153b7"
-text = "Baumwolle"
+text = '''Baumwolle'''
 
 ["control.resources.cotton.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.dyes"]
 source = "bffa19d72a210421"
-text = "Farbstoffe"
+text = '''Farbstoffe'''
 
 ["control.resources.dyes.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.fiber_crops"]
 source = "ba858395ff20a463"
-text = "Faserpflanzen"
+text = '''Faserpflanzen'''
 
 ["control.resources.fiber_crops.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.fish"]
 source = "3f3f8baad08c9ccc"
-text = "Fisch"
+text = '''Fisch'''
 
 ["control.resources.fish.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.fruit"]
 source = "779089b3f7575162"
-text = "Obst"
+text = '''Obst'''
 
 ["control.resources.fruit.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.fur"]
 source = "db0e2c9d6e0a5bcb"
-text = "Pelze"
+text = '''Pelze'''
 
 ["control.resources.fur.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.incense"]
 source = "2dd4e6b11cd3fb7e"
-text = "Weihrauch"
+text = '''Weihrauch'''
 
 ["control.resources.incense.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.iron"]
 source = "bd223c81de7e86da"
-text = "Eisen"
+text = '''Eisen'''
 
 ["control.resources.iron.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.ivory"]
 source = "f3adb67e9237d2bd"
-text = "Elfenbein"
+text = '''Elfenbein'''
 
 ["control.resources.ivory.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.lead"]
 source = "645978287991a6f4"
-text = "Blei"
+text = '''Blei'''
 
 ["control.resources.lead.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.legumes"]
 source = "e818145968d17410"
-text = "Hülsenfrüchte"
+text = '''Hülsenfrüchte'''
 
 ["control.resources.legumes.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.livestock"]
 source = "bb63d8718ecd871f"
-text = "Vieh"
+text = '''Vieh'''
 
 ["control.resources.livestock.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.lumber"]
 source = "69745f64b66161f1"
-text = "Bauholz"
+text = '''Bauholz'''
 
 ["control.resources.lumber.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.maize"]
 source = "637a42a546ae3a36"
-text = "Mais"
+text = '''Mais'''
 
 ["control.resources.maize.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.marble"]
 source = "6c6bb0a51a20223e"
-text = "Marmor"
+text = '''Marmor'''
 
 ["control.resources.marble.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.medicaments"]
 source = "ecccbad2359f1319"
-text = "Heilmittel"
+text = '''Heilmittel'''
 
 ["control.resources.medicaments.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.mercury"]
 source = "6a7367ef7970d165"
-text = "Quecksilber"
+text = '''Quecksilber'''
 
 ["control.resources.mercury.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.potato"]
 source = "c0db23fce130033e"
-text = "Kartoffeln"
+text = '''Kartoffeln'''
 
 ["control.resources.potato.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.salt"]
 source = "150fe5514030b143"
-text = "Salz"
+text = '''Salz'''
 
 ["control.resources.salt.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.saltpeter"]
 source = "5760006b9ecd457d"
-text = "Salpeter"
+text = '''Salpeter'''
 
 ["control.resources.saltpeter.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.sand"]
 source = "82855c11ae69b065"
-text = "Sand"
+text = '''Sand'''
 
 ["control.resources.sand.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
-text = "Stein"
+text = '''Stein'''
 
 ["control.resources.stone.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.tin"]
 source = "6377a61141439508"
-text = "Zinn"
+text = '''Zinn'''
 
 ["control.resources.tin.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.tobacco"]
 source = "d00a0fc156922e1b"
-text = "Tabak"
+text = '''Tabak'''
 
 ["control.resources.tobacco.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
-text = "Wild"
+text = '''Wild'''
 
 ["control.resources.wild_game.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["control.resources.wool"]
 source = "5f91efa41797d91d"
-text = "Wolle"
+text = '''Wolle'''
 
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
-text = "Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource."
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
 ["type.wall"]
 source = "e302f89b5d80c74c"
-text = "Die Mauer"
+text = '''Die Mauer'''
 
 ["type.wall.about"]
 source = "ca86859f0c629220"
-text = "Ein gerader Nord-Süd-Kontinent mit Gebirgskamm und Land auf beiden Seiten. Prozedurale Küsten können Inseln und schmale Meerengen bilden, wenn Lücken erlaubt sind."
+text = '''Ein gerader Nord-Süd-Kontinent mit Gebirgskamm und Land auf beiden Seiten. Prozedurale Küsten können Inseln und schmale Meerengen bilden, wenn Lücken erlaubt sind.'''
 
 ["group.wall"]
 source = "e302f89b5d80c74c"
-text = "Die Mauer"
+text = '''Die Mauer'''
 
 ["control.new_world.wall_width_permille"]
 source = "7587d042711fcdc6"
-text = "Breite der Mauer"
+text = '''Breite der Mauer'''
 
 ["control.new_world.wall_width_permille.about"]
 source = "ed46ede2804adb86"
-text = "Maximale Breite als Anteil des Generierungsgebiets. Die Mauer nimmt ihr Land zuerst aus dem Landanteil: Je breiter sie ist, desto weniger bleibt für die Kontinente daneben, bis nur noch einige Inseln übrig sind."
+text = '''Maximale Breite als Anteil des Generierungsgebiets. Die Mauer nimmt ihr Land zuerst aus dem Landanteil: Je breiter sie ist, desto weniger bleibt für die Kontinente daneben, bis nur noch einige Inseln übrig sind.'''
 
 ["control.new_world.wall_position_permille"]
 source = "0dd527cf2049760f"
-text = "Position der Mauer"
+text = '''Position der Mauer'''
 
 ["control.new_world.wall_position_permille.about"]
 source = "e24180840c880c30"
-text = "Position von West nach Ost. Die Mauer umgeht geschützte Inseln, die ihr im Weg liegen."
+text = '''Position von West nach Ost. Die Mauer umgeht geschützte Inseln, die ihr im Weg liegen.'''
 
 ["control.new_world.wall_coast_permille"]
 source = "8b5e30417714cb5b"
-text = "Küstengliederung"
+text = '''Küstengliederung'''
 
 ["control.new_world.wall_coast_permille.about"]
 source = "baf46134e0eb032f"
-text = "Stärke der Buchten, Inseln und Küstenvariationen im geraden Kontinentalstreifen."
+text = '''Stärke der Buchten, Inseln und Küstenvariationen im geraden Kontinentalstreifen.'''
 
 ["control.new_world.wall_ridge_permille"]
 source = "2b3a0d92299882f8"
-text = "Gebirgskamm"
+text = '''Gebirgskamm'''
 
 ["control.new_world.wall_ridge_permille.about"]
 source = "9951cccbe63b5be5"
-text = "Höhe der längs verlaufenden Gebirgskette."
+text = '''Höhe der längs verlaufenden Gebirgskette.'''
 
 ["control.new_world.wall_allow_gaps"]
 source = "e0a2ff291ed6da8a"
-text = "Lücken in der Mauer erlauben"
+text = '''Lücken in der Mauer erlauben'''
 
 ["control.new_world.wall_allow_gaps.about"]
 source = "0f6122a6366c9748"
-text = "Das Dichtefeld darf Inseln und Seewege bilden. Für einen durchgehenden Landkern deaktivieren. Landmenge, Maßstab und Küstengliederung bestimmen das Ergebnis."
+text = '''Das Dichtefeld darf Inseln und Seewege bilden. Für einen durchgehenden Landkern deaktivieren. Landmenge, Maßstab und Küstengliederung bestimmen das Ergebnis.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2804,11 +2804,11 @@ text = '''{axis}: {value}'''
 
 ["randomize_settings"]
 source = "98f6600015a0966d"
-text = 'Einstellungen neu auslosen'
+text = '''Einstellungen neu auslosen'''
 
 ["randomize_settings.about"]
 source = "d6b934034f73e359"
-text = 'Lost einen neuen Welttyp und neue erweiterte Einstellungen aus. Der Startwert bleibt gleich.'
+text = '''Lost einen neuen Welttyp und neue erweiterte Einstellungen aus. Der Startwert bleibt gleich.'''
 
 ["type.omerika"]
 source = "1c3f4a5d97195341"
@@ -3320,7 +3320,7 @@ text = '''Wähle mindestens einen Kontinent.'''
 
 ["continent.africa.asia_connection"]
 source = "a936e75dbefa2ad8"
-text = "Landverbindung nach Asien erzwingen"
+text = '''Landverbindung nach Asien erzwingen'''
 
 ["continent.africa.asia_connection.info"]
 source = "79c32474a5944dd8"
@@ -3349,9 +3349,10 @@ text = '''Manche Welten verbinden Afrika dort, wo die Straße von Gibraltar lieg
 ["continent.africa.iberia_connection.required"]
 source = "ec15b629f5350160"
 text = '''Landverbindung nach Iberien erzwingen'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
-text = "Eine Seeroute um die Welt erhalten"
+text = '''Eine Seeroute um die Welt erhalten'''
 
 ["continent.morocco"]
 source = "ead901867c258d8d"
@@ -3624,3 +3625,144 @@ text = '''Originalgröße'''
 ["editor.layers.fit"]
 source = "f02beec495b91bd0"
 text = '''In das Gebiet einpassen'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''Nichtheimische Ressourcen'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''Ressourcen, die auf diesem Kontinent im Grundspiel fehlen. Über 0× werden sie anhand weltweiter Klimazonen und Geländeformen verteilt.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''Alle Weltressourcen'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''Einzelne Ressourcen unter Erweitert'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "Lässt Ressourcen aus der gesamten Grundspielwelt in passendem Klima und Gelände auf diesem Kontinent entstehen statt nur seiner heimischen Güter.\n\nEinzelne Ressourcen, einschließlich solcher, die diesem Kontinent fehlen, lassen sich auch im Reiter ‚Erweitert‘ unter ‚Ressourcen‘ hinzufügen oder anpassen."
+
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''Kamele'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''Nelken'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''Kaffee'''
+
+["control.resources.coffee.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''Elefanten'''
+
+["control.resources.elephants.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''Pferde'''
+
+["control.resources.horses.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''Urkorn'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''Oliven'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''Pfeffer'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''Reis'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''Safran'''
+
+["control.resources.saffron.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''Seide'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''Zucker'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''Tee'''
+
+["control.resources.tea.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''Weizen'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''Wein'''
+
+["control.resources.wine.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+

@@ -121,6 +121,22 @@ CHANGE_FIELDS: Final[tuple[str, ...]] = (
     "new_world.reveal_at_start",
     "new_world.template_permille",
     "new_world.keep_geography",
+    "new_world.world_resources",
+    "resources.camels",
+    "resources.cloves",
+    "resources.coffee",
+    "resources.elephants",
+    "resources.horses",
+    "resources.millet",
+    "resources.olives",
+    "resources.pepper",
+    "resources.rice",
+    "resources.saffron",
+    "resources.silk",
+    "resources.sugar",
+    "resources.tea",
+    "resources.wheat",
+    "resources.wine",
 )
 FIELD_NUMBERS: Final[dict[str, int]] = {name: number for number, name in enumerate(CHANGE_FIELDS)}
 ALPHABET: Final[str] = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"

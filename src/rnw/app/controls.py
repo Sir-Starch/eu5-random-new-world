@@ -16,8 +16,19 @@ import math
 from dataclasses import dataclass, replace
 from typing import Final, cast
 
-from rnw.epoch import CURRENT
-from rnw.settings import RESOURCE_FIELDS, WORLD_TYPES, RegionalSettings, Settings, preset_settings
+from rnw.epoch import CURRENT, EXTRA_RESOURCES
+from rnw.settings import (
+    ALL_RESOURCE_FIELDS,
+    EXTRA_AMERICAN_RESOURCES,
+    NATIVE_REGION_RESOURCES,
+    RESOURCE_FIELDS,
+    WORLD_TYPES,
+    RegionalSettings,
+    Settings,
+    american_resources,
+    preset_settings,
+    regional_resource_default,
+)
 
 STEPS: Final[int] = 1000
 # Locations of a world, estimated from its settings (C118): those outside the New World on
@@ -68,8 +79,18 @@ class Control:
         """The field inside the section."""
         return self.key.split(".", 1)[1]
 
-    def default(self, preset: str, *, algorithm: int = CURRENT, composed: bool = False) -> int:
+    def default(
+        self,
+        preset: str,
+        *,
+        algorithm: int = CURRENT,
+        composed: bool = False,
+        world_resources: bool = False,
+    ) -> int:
         """The value of the world type ``preset``."""
+        if self.section == "resources":
+            base_resources = american_resources(world_resources=world_resources)
+            return cast("int", getattr(base_resources, self.field))
         base = preset_settings(preset, algorithm=algorithm, composed=composed)
         section = cast("object", getattr(base, self.section))
         return cast("int", getattr(section, self.field))
@@ -139,6 +160,7 @@ CONTROLS: Final[tuple[Control, ...]] = (
     Control("new_world.expand_oceans", "map", 0, 1),
     Control("new_world.reveal_at_start", "map", 0, 1),
     Control("new_world.keep_geography", "map", 0, 1),
+    Control("new_world.world_resources", "resources", 0, 1),
     Control(
         "natives.population_permille", "peoples", 250, 3000, factor=1000, decimals=2, unit="times"
     ),
@@ -166,14 +188,14 @@ CONTROLS: Final[tuple[Control, ...]] = (
     ),
     *(
         Control(f"resources.{name}", "resources", 0, 3000, factor=1000, decimals=2, unit="times")
-        for name in RESOURCE_FIELDS
+        for name in ALL_RESOURCE_FIELDS
     ),
 )
 BY_KEY: Final[dict[str, Control]] = {control.key: control for control in CONTROLS}
 GROUPS: Final[tuple[str, ...]] = ("wall", "omerika", "land", "map", "peoples", "resources")
-# The checkboxes the new-world page holds itself: the oceans and the reveal of the New World.
+# The checkboxes the new-world page holds itself: the oceans, the reveal and the resource pool.
 PAGE_OPTIONS: Final[frozenset[str]] = frozenset(
-    {"expand_oceans", "reveal_at_start", "keep_geography"}
+    {"expand_oceans", "reveal_at_start", "keep_geography", "world_resources"}
 )
 # A world that keeps the real Americas (ADR 0012) generates no land, coast, relief or resource: the
 # groups of those settings, and the quick answers about them, do not apply to it. The reveal is the
@@ -190,116 +212,65 @@ VANILLA_LOCATIONS: Final[int] = 27_312
 ADVANCED: Final[tuple[Control, ...]] = tuple(
     control for control in CONTROLS if control.field not in PAGE_OPTIONS
 )
+NATIVE_ADVANCED: Final[tuple[Control, ...]] = tuple(
+    control
+    for control in ADVANCED
+    if not (control.section == "resources" and control.field in EXTRA_AMERICAN_RESOURCES)
+)
 REGION_TYPES: Final[tuple[str, ...]] = tuple(
     preset for preset in WORLD_TYPES if preset not in {"omerika", "wall"}
 )
 # Ordinary materials present in the supported installed reference (EU5 1.4.9).
 # Precious metals already have their own control.
-REGION_RESOURCES: Final[dict[str, frozenset[str]]] = {
-    "africa": frozenset(
-        [
-            "alum",
-            "amber",
-            "beeswax",
-            "camels",
-            "clay",
-            "coal",
-            "coffee",
-            "copper",
-            "cotton",
-            "dyes",
-            "fiber_crops",
-            "fish",
-            "fruit",
-            "horses",
-            "incense",
-            "iron",
-            "ivory",
-            "lead",
-            "legumes",
-            "livestock",
-            "lumber",
-            "marble",
-            "medicaments",
-            "mercury",
-            "millet",
-            "olives",
-            "rice",
-            "saffron",
-            "salt",
-            "saltpeter",
-            "sand",
-            "stone",
-            "sugar",
-            "tin",
-            "wheat",
-            "wild_game",
-            "wine",
-            "wool",
-        ]
-    ),
-    "oceania": frozenset(
-        [
-            "beeswax",
-            "clay",
-            "coal",
-            "copper",
-            "fiber_crops",
-            "fish",
-            "fruit",
-            "iron",
-            "legumes",
-            "livestock",
-            "lumber",
-            "medicaments",
-            "millet",
-            "salt",
-            "sand",
-            "stone",
-            "sugar",
-            "wild_game",
-        ]
-    ),
-}
+REGION_RESOURCES: Final[dict[str, frozenset[str]]] = NATIVE_REGION_RESOURCES
 REGION_BY_KEY: Final[dict[str, Control]] = {
     control.key: replace(control, low=1) if control.field == "state_share_permille" else control
-    for control in (
-        *CONTROLS,
-        *(
-            Control(
-                f"resources.{name}", "resources", 0, 3000, factor=1000, decimals=2, unit="times"
-            )
-            for name in sorted(
-                {k for pool in REGION_RESOURCES.values() for k in pool} - set(RESOURCE_FIELDS)
-            )
-        ),
-    )
+    for control in CONTROLS
     if control.group not in {"wall", "omerika"}
     and control.field not in {"expand_oceans", "keep_geography"}
 }
 
 
-def regional_controls(region: str) -> tuple[Control, ...]:
-    """The applicable controls, including materials of this region's installed calibration."""
+def is_extra_resource(control: Control, *, region: str = "") -> bool:
+    """Whether ``control`` is an ordinary resource absent from the continent in vanilla EU5."""
+    if control.section != "resources":
+        return False
+    native = REGION_RESOURCES[region] if region else RESOURCE_FIELDS
+    return control.field not in native
+
+
+def regional_controls(region: str, *, algorithm: int = CURRENT) -> tuple[Control, ...]:
+    """The applicable controls for ``region`` at ``algorithm``."""
+    if algorithm >= EXTRA_RESOURCES:
+        return tuple(REGION_BY_KEY.values())
     resources = REGION_RESOURCES[region]
     return tuple(
         control
         for control in REGION_BY_KEY.values()
-        if control.section != "resources" or control.field in resources
+        if control.field != "world_resources"
+        and (control.section != "resources" or control.field in resources)
     )
 
 
 def region_value(control: Control, settings: RegionalSettings) -> int:
     """Read the same control in an independently resolved regional preset."""
     if control.section == "resources":
-        return dict(settings.resources).get(control.field, 1000)
+        default = regional_resource_default(
+            settings.key, control.field, world_resources=bool(settings.new_world.world_resources)
+        )
+        return dict(settings.resources).get(control.field, default)
     section = settings.natives if control.section == "natives" else settings.new_world
     return cast("int", getattr(section, control.field))
 
 
-def visible(control: Control, preset: str, *, keeps: bool) -> bool:
+def visible(control: Control, preset: str, *, keeps: bool, algorithm: int = CURRENT) -> bool:
     """Whether the window shows ``control`` for the world type ``preset``; ``keeps``: the world
     keeps the real Americas, which only Omerika offers."""
+    if algorithm < EXTRA_RESOURCES and (
+        control.field == "world_resources"
+        or (control.section == "resources" and control.field in EXTRA_AMERICAN_RESOURCES)
+    ):
+        return False
     if control.field == "keep_geography":
         return preset == "omerika" or keeps
     if control.group in {"wall", "omerika"} and control.group != preset:

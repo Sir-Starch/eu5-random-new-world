@@ -1790,3 +1790,40 @@ def test_sketch_and_editor_say_why_they_are_off(tmp_path: Path, fake_export: Exp
     assert controller.sketch_problem() == text("continent.choose")
     controller.game = None
     assert controller.sketch_problem() == text("ready_no_game")
+
+
+def test_total_chaos_follows_world_resources_checkbox(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    from rnw.settings import EXTRA_AMERICAN_RESOURCES  # noqa: PLC0415
+
+    controller = _controller(tmp_path, fake_export)
+    # Checkbox off: Total Chaos leaves all 15 non-native resources at 0.
+    controller.set_mode("chaos")
+    assert controller.value("new_world.world_resources") == 0
+    assert all(controller.value(f"resources.{name}") == 0 for name in EXTRA_AMERICAN_RESOURCES)
+
+    # Ticking the checkbox while in Total Chaos keeps chaos origin and randomizes the extra pool.
+    controller.set_value("new_world.world_resources", 1)
+    assert controller.value("new_world.world_resources") == 1
+    assert decode(controller.code).origin == "chaos"
+    assert any(controller.value(f"resources.{name}") != 1000 for name in EXTRA_AMERICAN_RESOURCES)
+
+    # Randomizing settings again preserves the checked box and keeps drawing extra resources.
+    controller.randomize_settings()
+    assert controller.value("new_world.world_resources") == 1
+    assert decode(controller.code).origin == "chaos"
+    assert any(controller.value(f"resources.{name}") != 1000 for name in EXTRA_AMERICAN_RESOURCES)
+
+    # Unticking clears the extra Chaos draws back to 0.
+    controller.set_value("new_world.world_resources", 0)
+    assert all(controller.value(f"resources.{name}") == 0 for name in EXTRA_AMERICAN_RESOURCES)
+    assert decode(controller.code).origin == "chaos"
+
+    # Ticking before picking Total Chaos preserves the box and scrambles the full pool.
+    controller.set_preset("continents")
+    controller.set_value("new_world.world_resources", 1)
+    controller.set_mode("chaos")
+    assert controller.value("new_world.world_resources") == 1
+    assert decode(controller.code).origin == "chaos"
+    assert any(controller.value(f"resources.{name}") != 1000 for name in EXTRA_AMERICAN_RESOURCES)

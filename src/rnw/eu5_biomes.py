@@ -25,11 +25,11 @@ import math
 import re
 from collections import Counter
 from concurrent.futures import ThreadPoolExecutor
-from dataclasses import dataclass, field, replace
+from dataclasses import asdict, dataclass, field, replace
 from fractions import Fraction
 from functools import partial
 from itertools import pairwise
-from typing import TYPE_CHECKING, Final
+from typing import TYPE_CHECKING, Final, cast
 
 import numpy as np
 
@@ -1774,6 +1774,7 @@ class MaterialRegion:
     seed: int
     weights: Mapping[str, int] = field(default_factory=dict[str, int])
     precious_permille: int = PERMILLE
+    world_resources: bool = False
 
 
 @dataclass(frozen=True, slots=True)
@@ -2157,6 +2158,7 @@ def assign_biomes(  # noqa: PLR0913 - one pass over the calibrated biome model.
     regional_resources: Mapping[str, MaterialRegion] | None = None,
     regional_wastelands: Mapping[str, WastelandRegion] | None = None,
     boundary_votes: Mapping[int, tuple[int, int]] | None = None,
+    extra_resources: bool = False,
 ) -> tuple[CellBiomes, dict[str, object]]:
     """Template attributes for every generated cell and calibration statistics.
 
@@ -2301,6 +2303,7 @@ def assign_biomes(  # noqa: PLR0913 - one pass over the calibrated biome model.
             precious_permille=precious_permille,
             resources=resources,
             pooled=pooled_resources,
+            allow_world=extra_resources,
         )
         if regional_resources is None
         else _regional_materials(
@@ -2311,6 +2314,7 @@ def assign_biomes(  # noqa: PLR0913 - one pass over the calibrated biome model.
             fields=(climate, vegetation, topography),
             regions=regional_resources,
             pooled=pooled_resources,
+            allow_world=extra_resources,
         )
     )
     result = CellBiomes(
@@ -2527,6 +2531,64 @@ def coastal_locations(game_map: Eu5Map, pairs: NDArray[np.int64]) -> NDArray[np.
     return coastal
 
 
+type WorldPool = tuple[
+    list[dict[tuple[str, ...], Counter[str]]],
+    dict[str, int],
+    frozenset[str],
+]
+
+
+def _available_materials(
+    game_map: Eu5Map, attributes: Sequence[Mapping[str, str]], mask: NDArray[np.bool_]
+) -> set[str]:
+    return {
+        attributes[i]["raw_material"]
+        for i in np.flatnonzero(mask).tolist()
+        if game_map.classes[i] is CellClass.LAND and "raw_material" in attributes[i]
+    }
+
+
+def _world_calibration(
+    game_map: Eu5Map, attributes: list[dict[str, str]], vanilla: VanillaLocations
+) -> tuple[list[dict[tuple[str, ...], Counter[str]]], dict[str, int]]:
+    all_land = np.array(
+        [
+            kind is CellClass.LAND and "raw_material" in row
+            for kind, row in zip(game_map.classes, attributes, strict=True)
+        ],
+        dtype=bool,
+    )
+    tables = _material_tables(game_map, attributes, vanilla, all_land)
+    return tables, _material_factors(tables)
+
+
+def _resolved_weights(
+    resources: MaterialWeights,
+    native: set[str],
+    world_ordinary: set[str],
+    *,
+    world_resources: bool,
+) -> tuple[MaterialWeights, frozenset[str]]:
+    if isinstance(resources, ResourceSettings):
+        raw = cast("dict[str, int]", asdict(resources))
+        extra = frozenset(
+            name
+            for name, weight in raw.items()
+            if name not in native and name not in PRECIOUS and weight > 0
+        )
+        return resources, extra
+    weights = dict(resources)
+    if world_resources:
+        for name in world_ordinary - native:
+            _ = weights.setdefault(name, PERMILLE)
+    extra = frozenset(
+        name
+        for name, weight in weights.items()
+        if name not in native and name not in PRECIOUS and weight > 0
+    )
+    return weights, extra
+
+
 def _regional_materials(  # noqa: PLR0913 - cells, the calibrated sources and each regional roll.
     game_map: Eu5Map,
     *,
@@ -2536,10 +2598,19 @@ def _regional_materials(  # noqa: PLR0913 - cells, the calibrated sources and ea
     fields: tuple[list[str], list[str], list[str]],
     regions: Mapping[str, MaterialRegion],
     pooled: bool,
+    allow_world: bool = False,
 ) -> tuple[str, ...]:
     count = len(cells.kinds)
     raw = [""] * count
     assigned = np.zeros(count, dtype=bool)
+    world_ordinary: set[str] | None = None
+    world_calib: tuple[list[dict[tuple[str, ...], Counter[str]]], dict[str, int]] | None = None
+    if allow_world:
+        world_ordinary = {
+            row["raw_material"]
+            for kind, row in zip(game_map.classes, attributes, strict=True)
+            if kind is CellClass.LAND and "raw_material" in row
+        } - PRECIOUS
     for name, region in regions.items():
         span = region.cells
         if span.step != 1 or not 0 <= span.start <= span.stop <= count:
@@ -2550,12 +2621,9 @@ def _regional_materials(  # noqa: PLR0913 - cells, the calibrated sources and ea
             message = f"Overlapping regional material cells for {name}"
             raise SettingsError(message)
         source = _continent_land(game_map, name)
-        available = {
-            attributes[i]["raw_material"]
-            for i in np.flatnonzero(source).tolist()
-            if game_map.classes[i] is CellClass.LAND and "raw_material" in attributes[i]
-        }
-        if unknown := region.weights.keys() - (available - PRECIOUS):
+        native_ordinary = _available_materials(game_map, attributes, source) - PRECIOUS
+        allowed = world_ordinary if world_ordinary is not None else native_ordinary
+        if unknown := region.weights.keys() - allowed:
             message = f"Unknown ordinary resources in {name}: {', '.join(sorted(unknown))}"
             raise SettingsError(message)
         low, high = RANGES["precious_permille"]
@@ -2565,6 +2633,17 @@ def _regional_materials(  # noqa: PLR0913 - cells, the calibrated sources and ea
         ):
             message = f"Resource weights in {name} must be integers from {low} to {high}"
             raise SettingsError(message)
+        weights, extra = _resolved_weights(
+            region.weights,
+            native_ordinary,
+            allowed,
+            world_resources=allow_world and region.world_resources,
+        )
+        global_pool: WorldPool | None = None
+        if extra and pooled:
+            if world_calib is None:
+                world_calib = _world_calibration(game_map, attributes, vanilla)
+            global_pool = (*world_calib, extra)
         raw[window] = _raw_materials(
             game_map,
             attributes=attributes,
@@ -2574,9 +2653,10 @@ def _regional_materials(  # noqa: PLR0913 - cells, the calibrated sources and ea
             fields=fields,
             seed=region.seed,
             precious_permille=region.precious_permille,
-            resources=region.weights,
+            resources=weights,
             pooled=pooled,
             selection=span,
+            global_pool=global_pool,
         )
         assigned[window] = True
     if any(
@@ -2601,6 +2681,8 @@ def _raw_materials(  # noqa: PLR0913 - raw materials depend on every template fi
     resources: MaterialWeights = RESOURCES,
     pooled: bool = False,
     selection: range | None = None,
+    allow_world: bool = False,
+    global_pool: WorldPool | None = None,
 ) -> tuple[str, ...]:
     """Draw each land cell's raw material from vanilla frequencies of similar locations.
 
@@ -2608,8 +2690,8 @@ def _raw_materials(  # noqa: PLR0913 - raw materials depend on every template fi
     same climate, vegetation, topography and coast. ``precious_permille`` weighs gold, silver,
     gems and pearls against the rest (1000: their vanilla share); ordinary materials use their
     individual ``resources`` weights. No material comes to the coast or inland that the
-    selected continent does not have there; if a cell's coastal/inland pool is empty,
-    generation fails explicitly.
+    selected continent does not have there unless enabled from the world pool (epoch 65); if a
+    cell's coastal/inland pool is empty, generation fails explicitly.
 
     Up to epoch 63 a cell takes the first class of the four that vanilla has, so a class of two
     locations decides all its cells, and fewer of them only when a weight empties it. With
@@ -2619,6 +2701,12 @@ def _raw_materials(  # noqa: PLR0913 - raw materials depend on every template fi
     """
     selected = range(len(cells.kinds)) if selection is None else selection
     if pooled:
+        if global_pool is None and allow_world:
+            native = _available_materials(game_map, attributes, source) - PRECIOUS
+            _, extra = _resolved_weights(resources, native, native, world_resources=False)
+            if extra:
+                tables, factors = _world_calibration(game_map, attributes, vanilla)
+                global_pool = (tables, factors, extra)
         return _pooled_materials(
             game_map,
             attributes=attributes,
@@ -2629,6 +2717,7 @@ def _raw_materials(  # noqa: PLR0913 - raw materials depend on every template fi
             seed=seed,
             weights=(precious_permille, resources),
             selection=selected,
+            global_pool=global_pool,
         )
     tables = [
         {key: _weighted(counter, precious_permille, resources) for key, counter in table.items()}
@@ -2779,6 +2868,7 @@ def _pooled_materials(  # noqa: PLR0913 - the same inputs as ``_raw_materials``.
     seed: int,
     weights: tuple[int, MaterialWeights],
     selection: range,
+    global_pool: WorldPool | None = None,
 ) -> tuple[str, ...]:
     """Each land cell's raw material from the pooled shares of its class (epoch 64)."""
     tables = _material_tables(game_map, attributes, vanilla, source)
@@ -2797,16 +2887,18 @@ def _pooled_materials(  # noqa: PLR0913 - the same inputs as ``_raw_materials``.
         pool = pools.get(keys[0])
         if pool is None:
             shares = _pooled(tables, keys)
-            pool = _weighted(
-                Counter(
-                    {
-                        name: share * factors.get(name, 0) // FACTOR_ONE
-                        for name, share in shares.items()
-                    }
-                ),
-                precious_permille,
-                resources,
-            )
+            counts = {
+                name: share * factors.get(name, 0) // FACTOR_ONE for name, share in shares.items()
+            }
+            if global_pool is not None:
+                g_tables, g_factors, extra_names = global_pool
+                g_shares = _pooled(g_tables, keys)
+                for name in extra_names:
+                    if (share := g_shares.get(name, 0)) and (
+                        score := share * g_factors.get(name, 0) // FACTOR_ONE
+                    ):
+                        counts[name] = score
+            pool = _weighted(Counter(counts), precious_permille, resources)
             pool = +pool
             pools[keys[0]] = pool
         if not pool:

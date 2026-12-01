@@ -388,7 +388,7 @@ text = '''só o código'''
 
 ["stray_name"]
 source = "652aec2b439f9cc1"
-text = "Mundo não registrado"
+text = '''Mundo não registrado'''
 
 ["stray_line"]
 source = "3b35f49baee714a7"
@@ -444,7 +444,7 @@ text = '''Aleatório'''
 
 ["type.random.about"]
 source = "ffef648f7e7c728b"
-text = "Um dos tipos de mundo, sorteado ao ser escolhido e a cada pressão no botão Aleatória. Os valores Avançado são os do tipo sorteado."
+text = '''Um dos tipos de mundo, sorteado ao ser escolhido e a cada pressão no botão Aleatória. Os valores Avançado são os do tipo sorteado.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
@@ -1064,7 +1064,7 @@ text = '''Recriação'''
 
 ["repro.none"]
 source = "ff9f69a21f3ce02b"
-text = "Este mundo não tem registro de reprodução. Não é possível verificar a versão original do jogo nem o conteúdo exato do mod."
+text = '''Este mundo não tem registro de reprodução. Não é possível verificar a versão original do jogo nem o conteúdo exato do mod.'''
 
 ["repro.same_algorithm"]
 source = "66763ff6d6860af0"
@@ -1300,7 +1300,7 @@ text = '''As terras geradas deste mundo estão cobertas para que você ainda pos
 
 ["no_atlas"]
 source = "87cac289c6484f74"
-text = "O atlas deste mundo está ausente. Abra um arquivo de mundo com seus mapas para restaurá-lo."
+text = '''O atlas deste mundo está ausente. Abra um arquivo de mundo com seus mapas para restaurá-lo.'''
 
 ["facts_hint"]
 source = "c45ebe1186c80167"
@@ -1612,7 +1612,7 @@ text = '''Não foi possível gravar o arquivo: {problem}'''
 
 ["stray_about"]
 source = "d3dcd2e05fba5145"
-text = "O gerador não conseguiu recuperar a entrada deste mod na biblioteca. No jogo, ele está na pasta {folder}. Seus arquivos não foram alterados."
+text = '''O gerador não conseguiu recuperar a entrada deste mod na biblioteca. No jogo, ele está na pasta {folder}. Seus arquivos não foram alterados.'''
 
 ["tick_unknown"]
 source = "4a3bdf3a4d535241"
@@ -1868,7 +1868,7 @@ text = '''A terra deste mundo está desenhada numa imagem que a biblioteca não 
 
 ["error.check.no_record"]
 source = "28aeb84f6374f291"
-text = "Este mundo não tem registro de reprodução, portanto não é possível verificar seu conteúdo original."
+text = '''Este mundo não tem registro de reprodução, portanto não é possível verificar seu conteúdo original.'''
 
 ["error.check.bundle"]
 source = "c2284a0becacbcfe"
@@ -1904,7 +1904,7 @@ text = '''Este arquivo não tem nenhum mod. Abra-o como arquivo de mundo.'''
 
 ["error.transfer.no_record"]
 source = "5b8bd7b86c53e97e"
-text = "Este mundo não tem registro de reprodução, portanto não é possível verificar os arquivos do jogo."
+text = '''Este mundo não tem registro de reprodução, portanto não é possível verificar os arquivos do jogo.'''
 
 ["error.transfer.have"]
 source = "3e1d33d97a5fc3cf"
@@ -2292,335 +2292,335 @@ text = '''Feito para a versão {made} do jogo; você tem a {current}. Comparando
 
 ["group.resources"]
 source = "e89b30aa1dc30a6a"
-text = "Recursos"
+text = '''Recursos'''
 
 ["group.resources.about"]
 source = "fc2206254ef4d13c"
-text = "Pesos relativos de distribuição: 1× usa as frequências do jogo base; 0 remove um recurso. O clima e o terreno continuam orientando a distribuição. Mais de um recurso deixa menos locais para os outros; a produção por local não muda. A geração para se nenhum recurso ativado for adequado a um local."
+text = '''Pesos relativos de distribuição: 1× usa as frequências do jogo base; 0 remove um recurso. O clima e o terreno continuam orientando a distribuição. Mais de um recurso deixa menos locais para os outros; a produção por local não muda. A geração para se nenhum recurso ativado for adequado a um local.'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
-text = "Alúmen"
+text = '''Alúmen'''
 
 ["control.resources.alum.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.amber"]
 source = "a5cccbcead7dcd65"
-text = "Âmbar"
+text = '''Âmbar'''
 
 ["control.resources.amber.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.beeswax"]
 source = "e51c1c59e4582f3c"
-text = "Cera de abelha"
+text = '''Cera de abelha'''
 
 ["control.resources.beeswax.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
-text = "Pimenta"
+text = '''Pimenta'''
 
 ["control.resources.chili.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.clay"]
 source = "05947b7bdbad0f30"
-text = "Argila"
+text = '''Argila'''
 
 ["control.resources.clay.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
-text = "Carvão"
+text = '''Carvão'''
 
 ["control.resources.coal.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.cocoa"]
 source = "527859c0ad13e24c"
-text = "Cacau"
+text = '''Cacau'''
 
 ["control.resources.cocoa.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.copper"]
 source = "d35b0efe21288fd5"
-text = "Cobre"
+text = '''Cobre'''
 
 ["control.resources.copper.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.cotton"]
 source = "38ba2144543153b7"
-text = "Algodão"
+text = '''Algodão'''
 
 ["control.resources.cotton.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.dyes"]
 source = "bffa19d72a210421"
-text = "Corantes"
+text = '''Corantes'''
 
 ["control.resources.dyes.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.fiber_crops"]
 source = "ba858395ff20a463"
-text = "Plantas fibrosas"
+text = '''Plantas fibrosas'''
 
 ["control.resources.fiber_crops.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.fish"]
 source = "3f3f8baad08c9ccc"
-text = "Peixe"
+text = '''Peixe'''
 
 ["control.resources.fish.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.fruit"]
 source = "779089b3f7575162"
-text = "Frutas"
+text = '''Frutas'''
 
 ["control.resources.fruit.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.fur"]
 source = "db0e2c9d6e0a5bcb"
-text = "Peles"
+text = '''Peles'''
 
 ["control.resources.fur.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.incense"]
 source = "2dd4e6b11cd3fb7e"
-text = "Incenso"
+text = '''Incenso'''
 
 ["control.resources.incense.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.iron"]
 source = "bd223c81de7e86da"
-text = "Ferro"
+text = '''Ferro'''
 
 ["control.resources.iron.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.ivory"]
 source = "f3adb67e9237d2bd"
-text = "Marfim"
+text = '''Marfim'''
 
 ["control.resources.ivory.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.lead"]
 source = "645978287991a6f4"
-text = "Chumbo"
+text = '''Chumbo'''
 
 ["control.resources.lead.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.legumes"]
 source = "e818145968d17410"
-text = "Leguminosas"
+text = '''Leguminosas'''
 
 ["control.resources.legumes.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.livestock"]
 source = "bb63d8718ecd871f"
-text = "Gado"
+text = '''Gado'''
 
 ["control.resources.livestock.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.lumber"]
 source = "69745f64b66161f1"
-text = "Madeira"
+text = '''Madeira'''
 
 ["control.resources.lumber.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.maize"]
 source = "637a42a546ae3a36"
-text = "Milho"
+text = '''Milho'''
 
 ["control.resources.maize.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.marble"]
 source = "6c6bb0a51a20223e"
-text = "Mármore"
+text = '''Mármore'''
 
 ["control.resources.marble.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.medicaments"]
 source = "ecccbad2359f1319"
-text = "Remédios"
+text = '''Remédios'''
 
 ["control.resources.medicaments.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.mercury"]
 source = "6a7367ef7970d165"
-text = "Mercúrio"
+text = '''Mercúrio'''
 
 ["control.resources.mercury.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.potato"]
 source = "c0db23fce130033e"
-text = "Batatas"
+text = '''Batatas'''
 
 ["control.resources.potato.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.salt"]
 source = "150fe5514030b143"
-text = "Sal"
+text = '''Sal'''
 
 ["control.resources.salt.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.saltpeter"]
 source = "5760006b9ecd457d"
-text = "Salitre"
+text = '''Salitre'''
 
 ["control.resources.saltpeter.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.sand"]
 source = "82855c11ae69b065"
-text = "Areia"
+text = '''Areia'''
 
 ["control.resources.sand.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
-text = "Pedra"
+text = '''Pedra'''
 
 ["control.resources.stone.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.tin"]
 source = "6377a61141439508"
-text = "Estanho"
+text = '''Estanho'''
 
 ["control.resources.tin.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.tobacco"]
 source = "d00a0fc156922e1b"
-text = "Tabaco"
+text = '''Tabaco'''
 
 ["control.resources.tobacco.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
-text = "Caça"
+text = '''Caça'''
 
 ["control.resources.wild_game.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["control.resources.wool"]
 source = "5f91efa41797d91d"
-text = "Lã"
+text = '''Lã'''
 
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
-text = "Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso."
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
 ["type.wall"]
 source = "e302f89b5d80c74c"
-text = "A Muralha"
+text = '''A Muralha'''
 
 ["type.wall.about"]
 source = "ca86859f0c629220"
-text = "Um continente reto de norte a sul, com uma cordilheira e terras dos dois lados. As costas procedurais podem formar ilhas e estreitos se interrupções forem permitidas."
+text = '''Um continente reto de norte a sul, com uma cordilheira e terras dos dois lados. As costas procedurais podem formar ilhas e estreitos se interrupções forem permitidas.'''
 
 ["group.wall"]
 source = "e302f89b5d80c74c"
-text = "A Muralha"
+text = '''A Muralha'''
 
 ["control.new_world.wall_width_permille"]
 source = "7587d042711fcdc6"
-text = "Largura da muralha"
+text = '''Largura da muralha'''
 
 ["control.new_world.wall_width_permille.about"]
 source = "ed46ede2804adb86"
-text = "Largura máxima como proporção da área de geração. A muralha toma a sua terra primeiro da quantidade de Terra: quanto mais larga, menos sobra para os continentes ao lado, até restarem só algumas ilhas."
+text = '''Largura máxima como proporção da área de geração. A muralha toma a sua terra primeiro da quantidade de Terra: quanto mais larga, menos sobra para os continentes ao lado, até restarem só algumas ilhas.'''
 
 ["control.new_world.wall_position_permille"]
 source = "0dd527cf2049760f"
-text = "Posição da muralha"
+text = '''Posição da muralha'''
 
 ["control.new_world.wall_position_permille.about"]
 source = "e24180840c880c30"
-text = "Posição de oeste a leste. A muralha contorna as ilhas protegidas que estiverem no caminho."
+text = '''Posição de oeste a leste. A muralha contorna as ilhas protegidas que estiverem no caminho.'''
 
 ["control.new_world.wall_coast_permille"]
 source = "8b5e30417714cb5b"
-text = "Irregularidade costeira"
+text = '''Irregularidade costeira'''
 
 ["control.new_world.wall_coast_permille.about"]
 source = "baf46134e0eb032f"
-text = "Intensidade de baías, ilhas e variações costeiras dentro da faixa reta do continente."
+text = '''Intensidade de baías, ilhas e variações costeiras dentro da faixa reta do continente.'''
 
 ["control.new_world.wall_ridge_permille"]
 source = "2b3a0d92299882f8"
-text = "Cordilheira central"
+text = '''Cordilheira central'''
 
 ["control.new_world.wall_ridge_permille.about"]
 source = "9951cccbe63b5be5"
-text = "Altura da cordilheira longitudinal."
+text = '''Altura da cordilheira longitudinal.'''
 
 ["control.new_world.wall_allow_gaps"]
 source = "e0a2ff291ed6da8a"
-text = "Permitir interrupções na muralha"
+text = '''Permitir interrupções na muralha'''
 
 ["control.new_world.wall_allow_gaps.about"]
 source = "0f6122a6366c9748"
-text = "O campo de densidade pode formar ilhas e passagens marítimas. Desative para exigir um núcleo contínuo. A quantidade de terra, a escala e as costas definem o resultado."
+text = '''O campo de densidade pode formar ilhas e passagens marítimas. Desative para exigir um núcleo contínuo. A quantidade de terra, a escala e as costas definem o resultado.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2804,11 +2804,11 @@ text = '''{axis}: {value}'''
 
 ["randomize_settings"]
 source = "98f6600015a0966d"
-text = 'Sortear configurações novamente'
+text = '''Sortear configurações novamente'''
 
 ["randomize_settings.about"]
 source = "d6b934034f73e359"
-text = 'Sorteia um novo tipo de mundo e novas configurações avançadas, mantendo a semente.'
+text = '''Sorteia um novo tipo de mundo e novas configurações avançadas, mantendo a semente.'''
 
 ["type.omerika"]
 source = "1c3f4a5d97195341"
@@ -3320,7 +3320,7 @@ text = '''Selecione pelo menos um continente.'''
 
 ["continent.africa.asia_connection"]
 source = "a936e75dbefa2ad8"
-text = "Exigir uma ligação terrestre com a Ásia"
+text = '''Exigir uma ligação terrestre com a Ásia'''
 
 ["continent.africa.asia_connection.info"]
 source = "79c32474a5944dd8"
@@ -3349,9 +3349,10 @@ text = '''Alguns mundos ligam a África à Ibéria por terra, onde fica o Estrei
 ["continent.africa.iberia_connection.required"]
 source = "ec15b629f5350160"
 text = '''Exigir a ligação terrestre com a Ibéria'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
-text = "Manter uma rota marítima ao redor do mundo"
+text = '''Manter uma rota marítima ao redor do mundo'''
 
 ["continent.morocco"]
 source = "ead901867c258d8d"
@@ -3624,3 +3625,144 @@ text = '''Tamanho original'''
 ["editor.layers.fit"]
 source = "f02beec495b91bd0"
 text = '''Ajustar à área'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''Recursos não nativos'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''Recursos ausentes neste continente no jogo base. Quando acima de 0×, são distribuídos conforme o clima e o terreno mundiais.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''Todos os recursos mundiais'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''Recursos individuais em Avançado'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "Permite que recursos de qualquer parte do jogo base apareçam neste continente nos climas e terrenos adequados, em vez de apenas os bens nativos.\n\nRecursos individuais, inclusive os ausentes neste continente, também podem ser adicionados ou ajustados na aba Avançado, em Recursos."
+
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''Camelos'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''Cravos'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''Café'''
+
+["control.resources.coffee.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''Elefantes'''
+
+["control.resources.elephants.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''Cavalos'''
+
+["control.resources.horses.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''Grãos resistentes'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''Azeitonas'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''Pimenta'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''Arroz'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''Açafrão'''
+
+["control.resources.saffron.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''Seda'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''Açúcar'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''Chá'''
+
+["control.resources.tea.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''Trigo'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''Vinho'''
+
+["control.resources.wine.about"]
+source = "315ae64b7c4b8091"
+text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
+

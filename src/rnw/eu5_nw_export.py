@@ -810,6 +810,7 @@ def _land_character(  # noqa: PLR0913 - the plan reads the map, the world, the v
         open_climate=settings.algorithm >= epoch.OPEN_CLIMATE,
         ground=sizes,
         pooled_resources=settings.algorithm >= epoch.POOLED_RESOURCES,
+        extra_resources=settings.algorithm >= epoch.EXTRA_RESOURCES,
     )
     if biomes.kinds is None:
         message = "The wasteland plan did not give the class of the land cells"
@@ -984,6 +985,7 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
             derive_seed(material_seed, "continent", name),
             resources.get(name, {}),
             parameters.precious_permille,
+            world_resources=bool(parameters.world_resources),
         )
         wasteland_regions[name] = WastelandRegion(
             cells,
@@ -1028,6 +1030,7 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
         regional_resources=resource_regions,
         regional_wastelands=wasteland_regions,
         boundary_votes=boundary_votes,
+        extra_resources=algorithm >= epoch.EXTRA_RESOURCES,
     )
     if biomes.kinds is None:
         message = "The composed wasteland plans did not classify the land cells"

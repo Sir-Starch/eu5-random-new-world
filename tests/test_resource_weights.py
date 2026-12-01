@@ -274,3 +274,145 @@ def test_material_factors_make_vanilla_classes_expect_vanilla_counts() -> None:
     assert _pooled(tables, _material_keys("t", "grasslands", "dunes", "inland")) == _pooled(
         tables, _material_keys("t", "grasslands", "nowhere", "inland")
     )
+
+
+def test_world_resources_and_individual_missing_resources_roundtrip_and_respect_epoch() -> None:
+    from rnw import epoch  # noqa: PLC0415
+    from rnw.settings import EXTRA_AMERICAN_RESOURCES  # noqa: PLC0415
+
+    plain = build_settings("continents")
+    world_pool = build_settings("continents", {"new_world": {"world_resources": 1}})
+    assert world_pool.new_world.world_resources == 1
+    assert all(getattr(world_pool.resources, name) == 1000 for name in EXTRA_AMERICAN_RESOURCES)
+    assert "resources" not in world_pool.to_json_data()
+    assert build_settings("continents", world_pool.to_json_data()) == world_pool
+    assert land_key(world_pool, 42) == land_key(plain, 42)
+
+    tweaked = build_settings(
+        "continents",
+        {"new_world": {"world_resources": 1}, "resources": {"wheat": 0, "horses": 2500}},
+    )
+    assert tweaked.resources.wheat == 0
+    assert tweaked.resources.horses == 2500
+    assert tweaked.resources.rice == 1000
+    assert build_settings("continents", tweaked.to_json_data()) == tweaked
+    encoded = worldcode.encode(
+        worldcode.new_code(
+            "continents",
+            42,
+            {"new_world": {"world_resources": 1}, "resources": {"wheat": 0, "horses": 2500}},
+        )
+    )
+    assert worldcode.format_of(encoded) == 2
+    assert worldcode.decode(encoded).settings() == tweaked
+
+    single = build_settings("continents", {"resources": {"wheat": 1500}})
+    assert single.new_world.world_resources == 0
+    assert single.resources.wheat == 1500
+    assert single.resources.horses == 0
+    assert build_settings("continents", single.to_json_data()) == single
+
+    for old_epoch in (epoch.EXTRA_RESOURCES - 1,):
+        with pytest.raises(SettingsError, match="epoch 65"):
+            _ = build_settings(
+                "continents", {"new_world": {"world_resources": 1}}, algorithm=old_epoch
+            )
+        with pytest.raises(SettingsError, match="epoch 65"):
+            _ = build_settings("continents", {"resources": {"wheat": 1000}}, algorithm=old_epoch)
+
+
+def test_added_non_native_resource_draws_from_matching_global_habitat() -> None:
+    # America has temperate grasslands maize; Old World has temperate grasslands wheat (60) and
+    # desert sand camels (60). Adding wheat to America puts wheat on temperate grasslands without
+    # adding camels to temperate grasslands, and preserves default output when disabled.
+    size = 123
+    kinds = (CellClass.SEA, *(CellClass.LAND for _ in range(size - 1)))
+    continents = ("", *("america" for _ in range(40)), *("asia" for _ in range(82)))
+    game = Eu5Map(
+        keys=tuple(f"loc_{i}" for i in range(size)),
+        colors=np.zeros((size, 3), dtype=np.int64),
+        classes=kinds,
+        ambiguous=np.zeros(size, dtype=bool),
+        continents=continents,
+        rgb=np.zeros((1, size, 3), dtype=np.uint8),
+        labels=np.arange(size, dtype=np.int32)[None, :],
+        rivers=np.zeros((1, size), dtype=np.uint8),
+        locations_chunks=(),
+        rivers_chunks=(),
+        points=(),
+        inputs=(),
+    )
+    attributes: list[dict[str, str]] = [
+        {},
+        *(
+            {
+                "raw_material": "maize",
+                "climate": "temperate",
+                "vegetation": "grasslands",
+                "topography": "flatland",
+            }
+            for _ in range(40)
+        ),
+        *(
+            {
+                "raw_material": "wheat",
+                "climate": "temperate",
+                "vegetation": "grasslands",
+                "topography": "flatland",
+            }
+            for _ in range(41)
+        ),
+        *(
+            {
+                "raw_material": "camels",
+                "climate": "arid",
+                "vegetation": "desert",
+                "topography": "flatland",
+            }
+            for _ in range(41)
+        ),
+    ]
+    vanilla = VanillaLocations(
+        points=np.zeros((size, 2), dtype=np.int64),
+        mean_height=np.zeros(size, dtype=np.int64),
+        pairs=np.zeros((0, 2), dtype=np.int64),
+    )
+    count = 2000
+    cells = Generated(
+        kinds=(*(CellClass.LAND for _ in range(count)),),
+        points=np.zeros((count, 2), dtype=np.int64),
+        mean_height=np.zeros(count, dtype=np.int64),
+        spread=np.zeros(count, dtype=np.int64),
+        edges=(),
+        coastal=np.zeros(count, dtype=bool),
+    )
+    source = np.array([c == "america" for c in continents], dtype=bool)
+    fields = (["temperate"] * count, ["grasslands"] * count, ["flatland"] * count)
+    baseline = _raw_materials(
+        game,
+        attributes=attributes,
+        vanilla=vanilla,
+        source=source,
+        cells=cells,
+        fields=fields,
+        seed=42,
+        pooled=True,
+        allow_world=True,
+    )
+    assert set(baseline) == {"maize"}
+    with_wheat = _raw_materials(
+        game,
+        attributes=attributes,
+        vanilla=vanilla,
+        source=source,
+        cells=cells,
+        fields=fields,
+        seed=42,
+        resources=replace(RESOURCES, wheat=1000),
+        pooled=True,
+        allow_world=True,
+    )
+    counts = Counter(with_wheat)
+    assert counts["maize"] > 500
+    assert counts["wheat"] > 500
+    assert counts["camels"] == 0

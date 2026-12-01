@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **World resource pool and non-native resources (epoch 65):** each generated continent
+  (America, Africa, Oceania) now has an **All world resources** switch on the World tab and a
+  collapsible **Non-native resources** section in **Advanced → Resources**. Leaving it off
+  keeps the continent's native base-game pool (0× for missing goods), turning it on enables all
+  49 ordinary base-game raw materials at 1× (which Total Chaos respects when drawing America's
+  settings), and individual missing resources (such as Alum on Oceania or Horses/Wheat in
+  America) can be added or tuned independently using worldwide matching climates and terrain.
+  Earlier epochs keep the continent-only pool unchanged.
+
 - **Starting discovery in generated Africa (epoch 65).** The Mamluks, Morocco and any
   other restored African realms start with their own new provinces explored.
 

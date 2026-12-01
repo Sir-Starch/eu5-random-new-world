@@ -876,3 +876,11 @@ def test_local_new_world_ordinary_resources_have_individual_controls() -> None:
         if place.continent == "america" and "raw_material" in attributes.get(place.key, {})
     }
     assert materials - PRECIOUS == set(RESOURCE_FIELDS)
+    from rnw.settings import ALL_RESOURCE_FIELDS  # noqa: PLC0415
+
+    all_materials = {
+        attributes[place.key]["raw_material"]
+        for place in places
+        if "raw_material" in attributes.get(place.key, {})
+    }
+    assert all_materials - PRECIOUS == set(ALL_RESOURCE_FIELDS)

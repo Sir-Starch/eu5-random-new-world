@@ -30,7 +30,7 @@ from rnw.gui.controller import NEW, Controller, Phase, Task
 from rnw.gui.text import LANGUAGE_NAMES, set_language, text
 from rnw.history_presenter import Reader
 from rnw.record import Verdict
-from rnw.settings import RESOURCE_FIELDS
+from rnw.settings import ALL_RESOURCE_FIELDS
 from tests.fakes import made_by_older_generator
 from tests.history_fixtures import divided_valley
 from tests.test_history_archive import history_atlas
@@ -1580,7 +1580,7 @@ def test_resource_sliders_save_independently_in_the_world_code_and_reset(
     window = _window(tmp_path, fake_export)
     window.customize_button.setChecked(True)
     rows = {row.control.field: row for row in window.rows if row.control.section == "resources"}
-    assert set(rows) == set(RESOURCE_FIELDS)
+    assert set(rows) == set(ALL_RESOURCE_FIELDS)
     rows["maize"].slider.setValue(0)
     rows["iron"].number.setValue(3)
     pump(lambda: window.controller.value("resources.iron") == 3000)
@@ -1664,3 +1664,32 @@ def test_classic_history_uses_common_facts_and_place_links() -> None:
         reader.name(built.names[1]) in label.text() for label in panel.card.findChildren(QLabel)
     )
     _ = panel.close()
+
+
+@pytest.mark.usefixtures("application")
+def test_classic_world_resources_switches_and_extra_boxes_follow_epoch(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    window = _window(tmp_path, fake_export)
+    try:
+        window.controller.set_experimental(on=True)
+        window.controller.set_continent("oceania", enabled=True)
+        assert not window.american_world_resources.isHidden()
+        assert window.american_extra_resources is not None
+        assert not window.american_extra_resources.isHidden()
+        _, oceania_check = window.regional_world_resources["oceania"]
+        assert not oceania_check.isHidden()
+        assert not window.regional_extra_resources["oceania"].isHidden()
+
+        window.world_resources.setChecked(True)
+        oceania_check.setChecked(True)
+        assert window.controller.value("new_world.world_resources") == 1
+        assert window.controller.region_settings("oceania").new_world.world_resources == 1
+
+        assert window.controller.set_algorithm(64) is None
+        assert window.american_world_resources.isHidden()
+        assert window.american_extra_resources.isHidden()
+        assert window.regional_world_resources["oceania"][0].isHidden()
+        assert window.regional_extra_resources["oceania"].isHidden()
+    finally:
+        _ = window.close()

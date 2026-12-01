@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 from PIL import Image
 
-from rnw import __version__, history_presenter, parallel, worldname
+from rnw import __version__, epoch, history_presenter, parallel, worldname
 from rnw import atlas as atlas_module
 from rnw.app import controls, library, quick, random_types, surroundings
 from rnw.app.gamenames import game_names
@@ -74,7 +74,9 @@ def control_name(controller: Controller, control: controls.Control) -> str:
     return atlas_module.pretty(control.field)
 
 
-def _control_info(control: controls.Control, default: int) -> dict[str, object]:
+def _control_info(
+    control: controls.Control, default: int, *, extra: bool = False
+) -> dict[str, object]:
     return {
         "key": control.key,
         "group": control.group,
@@ -86,6 +88,7 @@ def _control_info(control: controls.Control, default: int) -> dict[str, object]:
         "logarithmic": control.logarithmic,
         "advanced": control.field not in controls.PAGE_OPTIONS,
         "toggle": control.low == 0 and control.high == 1,
+        "extra": extra,
         "default": control.shown(default),
     }
 
@@ -104,7 +107,11 @@ def static(controller: Controller) -> dict[str, object]:
         "world_types": list(WORLD_TYPES),
         "groups": list(controls.GROUPS),
         "controls": [
-            _control_info(control, controller.default_value(control.key))
+            _control_info(
+                control,
+                controller.default_value(control.key),
+                extra=controls.is_extra_resource(control),
+            )
             for control in controls.CONTROLS
         ],
         "quick": [
@@ -308,7 +315,9 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
     america = continents["america"]
     keeps = america and bool(c.value("new_world.keep_geography"))
     for control in controls.CONTROLS:
-        if not america or not controls.visible(control, c.preset, keeps=keeps):
+        if not america or not controls.visible(
+            control, c.preset, keeps=keeps, algorithm=c.algorithm
+        ):
             continue
         value = c.value(control.key)
         default = c.default_value(control.key)
@@ -399,7 +408,7 @@ def _regions(
             continue
         settings = c.region_settings(name)
         defaults = c.region_settings(name, defaults=True)
-        members = controls.regional_controls(name)
+        members = controls.regional_controls(name, algorithm=c.algorithm)
         values = {
             control.key: _value_state(
                 control,
@@ -421,7 +430,11 @@ def _regions(
             "realm_names": c.african_realm_names() if name == "africa" else {},
             "controls": [
                 {
-                    **_control_info(control, controls.region_value(control, defaults)),
+                    **_control_info(
+                        control,
+                        controls.region_value(control, defaults),
+                        extra=controls.is_extra_resource(control, region=name),
+                    ),
                     "label": control_name(c, control),
                     "help": text(f"control.{control.key}.about")
                     if control.key in controls.BY_KEY
@@ -434,6 +447,8 @@ def _regions(
             "quick": {item.name: c.region_quick_level(name, item.name) for item in quick.QUICK},
             "changed": changed.get(name, 0),
             "reveal": bool(settings.new_world.reveal_at_start),
+            "world_resources": bool(settings.new_world.world_resources),
+            "has_world_resources": c.algorithm >= epoch.EXTRA_RESOURCES,
         }
     return result
 

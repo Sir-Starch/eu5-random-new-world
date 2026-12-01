@@ -620,6 +620,20 @@ STRINGS: Final[dict[str, str]] = {
         "locations for others; production per location is unchanged. Generation stops if "
         "no enabled resource suits a location."
     ),
+    "resources.missing": "Non-native resources",
+    "resources.missing.about": (
+        "Resources absent from this continent in the base game. Placed using worldwide "
+        "climates and terrain when set above 0×."
+    ),
+    "control.new_world.world_resources": "All world resources",
+    "control.new_world.world_resources.about": "Individual resources in Advanced",
+    "control.new_world.world_resources.info": (
+        "Allows resources from anywhere in the base game to appear on this continent in their "
+        "matching climates and terrain, rather than only its native goods."
+        "\n\n"
+        "Individual resources, including those absent from this continent, can also be added or "
+        "tuned on the Advanced tab under Resources."
+    ),
     "control.new_world.land_permille": "Land",
     "control.new_world.expand_oceans": "Expand generation into the oceans",
     "control.new_world.expand_oceans.about": "Recommended",
@@ -1168,17 +1182,22 @@ RESOURCE_NAMES: Final[dict[str, str]] = {
     "alum": "Alum",
     "amber": "Amber",
     "beeswax": "Beeswax",
+    "camels": "Camels",
     "chili": "Chili",
     "clay": "Clay",
+    "cloves": "Cloves",
     "coal": "Coal",
     "cocoa": "Cocoa",
+    "coffee": "Coffee",
     "copper": "Copper",
     "cotton": "Cotton",
     "dyes": "Dyes",
+    "elephants": "Elephants",
     "fiber_crops": "Fiber crops",
     "fish": "Fish",
     "fruit": "Fruit",
     "fur": "Fur",
+    "horses": "Horses",
     "incense": "Incense",
     "iron": "Iron",
     "ivory": "Ivory",
@@ -1190,14 +1209,24 @@ RESOURCE_NAMES: Final[dict[str, str]] = {
     "marble": "Marble",
     "medicaments": "Medicaments",
     "mercury": "Mercury",
+    "millet": "Sturdy grains",
+    "olives": "Olives",
+    "pepper": "Pepper",
     "potato": "Potatoes",
+    "rice": "Rice",
+    "saffron": "Saffron",
     "salt": "Salt",
     "saltpeter": "Saltpeter",
     "sand": "Sand",
+    "silk": "Silk",
     "stone": "Stone",
+    "sugar": "Sugar",
+    "tea": "Tea",
     "tin": "Tin",
     "tobacco": "Tobacco",
+    "wheat": "Wheat",
     "wild_game": "Wild game",
+    "wine": "Wine",
     "wool": "Wool",
 }
 for _resource, _label in RESOURCE_NAMES.items():

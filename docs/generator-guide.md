@@ -322,8 +322,16 @@ Climate and terrain still guide placement. These settings change resource distri
 production per location stays the same. If none of the enabled resources suits a
 location, generation stops and explains the problem.
 
-**Reset** restores one slider to 1×. **Reset all to the world type** restores the chosen
-world type's settings. Resource settings are included in the world code.
+**Reset** restores one slider to 1× (or 0× for a non-native resource when **All world resources**
+is off). **Reset all to the world type** restores the chosen world type's settings. Resource
+settings are included in the world code.
+
+To let resources that the base game lacks on a continent appear (such as Alum in Oceania or
+Horses in America), either tick **All world resources** for that continent on the World tab
+(sets all non-native materials to 1×, while still letting you adjust individual weights) or open
+**Non-native resources** inside **Advanced → Resources** to turn on only specific goods. Added
+goods are still placed according to their worldwide vanilla climates, vegetation, topography,
+and coastal/inland habitats.
 
 ### The Omerika preset
 

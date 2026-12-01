@@ -456,8 +456,14 @@ def test_resource_controls_reach_the_tauri_window_and_survive_its_actions(
     hello = cast("dict[str, dict[str, object]]", bridge.call("hello", {}))
     controls = cast("list[dict[str, object]]", hello["static"]["controls"])
     members = [row for row in controls if str(row["key"]).startswith("resources.")]
-    assert {row["key"] for row in members} == {f"resources.{name}" for name in RESOURCE_FIELDS}
+    from rnw.settings import ALL_RESOURCE_FIELDS  # noqa: PLC0415
+
+    assert {row["key"] for row in members} == {f"resources.{name}" for name in ALL_RESOURCE_FIELDS}
     assert all(row["group"] == "resources" and row["advanced"] for row in members)
+    extra = {row["key"] for row in members if row["extra"]}
+    assert extra == {
+        f"resources.{name}" for name in set(ALL_RESOURCE_FIELDS) - set(RESOURCE_FIELDS)
+    }
     _ = bridge.call("set_value", {"key": "resources.maize", "value": 0.0})
     _ = bridge.call("set_value", {"key": "resources.iron", "value": 3.0})
     settings = decode(bridge.controller.code).settings()
@@ -465,6 +471,27 @@ def test_resource_controls_reach_the_tauri_window_and_survive_its_actions(
     _ = bridge.call("reset_value", {"key": "resources.maize"})
     assert bridge.controller.value("resources.maize") == 1000
     assert bridge.controller.value("resources.iron") == 3000
+
+    # World resources toggle and regional non-native controls follow the epoch.
+    _ = bridge.call("set_continent", {"key": "oceania", "value": True})
+    _ = bridge.call("set_value", {"key": "new_world.world_resources", "value": 1})
+    _ = bridge.call(
+        "set_region_value", {"region": "oceania", "key": "new_world.world_resources", "value": 1}
+    )
+    state = cast("dict[str, dict[str, object]]", bridge.call("state", {}))
+    new_state = state["new"]
+    values = cast("dict[str, dict[str, object]]", new_state["values"])
+    assert values["new_world.world_resources"]["shown"] == 1
+    assert values["resources.wheat"]["shown"] == 1.0
+    oceania = cast("dict[str, dict[str, object]]", new_state["regions"])["oceania"]
+    assert oceania["world_resources"] is True
+    assert oceania["has_world_resources"] is True
+    assert cast("dict[str, dict[str, object]]", oceania["values"])["resources.alum"]["shown"] == 1.0
+    oceania_controls = cast("list[dict[str, object]]", oceania["controls"])
+    alum_info = next(row for row in oceania_controls if row["key"] == "resources.alum")
+    fish_info = next(row for row in oceania_controls if row["key"] == "resources.fish")
+    assert alum_info["extra"] is True
+    assert fish_info["extra"] is False
 
 
 # -- W2: the version path through the bridge ---------------------------------------------------

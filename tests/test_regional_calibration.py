@@ -190,3 +190,59 @@ def test_two_continents_can_weight_the_same_material_independently(*, pooled: bo
             regions=regions,
             pooled=pooled,
         )
+
+
+def test_regional_materials_can_draw_missing_or_world_pool_resources_when_allowed() -> None:
+    game, geometry = _map()
+    geometry = replace(geometry, pairs=np.array([1, 2, 4], dtype=np.int64))
+    count = 6
+    inland_cells = Generated(
+        kinds=(*(CellClass.LAND for _ in range(count - 1)), CellClass.SEA),
+        points=np.zeros((count, 2), dtype=np.int64),
+        mean_height=np.zeros(count, dtype=np.int64),
+        spread=np.zeros(count, dtype=np.int64),
+        edges=(),
+        coastal=np.zeros(count, dtype=bool),
+    )
+    coastal_cells = replace(inland_cells, coastal=np.array([True, True, True, True, True, False]))
+    attributes: list[dict[str, str]] = [
+        {},
+        {"raw_material": "ivory"},
+        {"raw_material": "rice"},
+        {"raw_material": "tea"},
+        {"raw_material": "rice"},
+    ]
+    fields = (["tropical"] * count, ["forest"] * count, ["flatland"] * count)
+    added = _regional_materials(
+        game,
+        attributes=attributes,
+        vanilla=geometry,
+        cells=inland_cells,
+        fields=fields,
+        regions={"oceania": MaterialRegion(range(count), 42, {"rice": 0, "tea": 1000})},
+        pooled=True,
+        allow_world=True,
+    )
+    assert set(added[:5]) == {"tea"}
+    world_pool = _regional_materials(
+        game,
+        attributes=attributes,
+        vanilla=geometry,
+        cells=coastal_cells,
+        fields=fields,
+        regions={"oceania": MaterialRegion(range(count), 42, {"rice": 0}, world_resources=True)},
+        pooled=True,
+        allow_world=True,
+    )
+    assert set(world_pool[:5]) == {"ivory"}
+    with pytest.raises(SettingsError, match="Unknown ordinary resources in oceania: imaginary"):
+        _ = _regional_materials(
+            game,
+            attributes=attributes,
+            vanilla=geometry,
+            cells=coastal_cells,
+            fields=fields,
+            regions={"oceania": MaterialRegion(range(count), 42, {"imaginary": 1000})},
+            pooled=True,
+            allow_world=True,
+        )

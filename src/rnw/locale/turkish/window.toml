@@ -388,7 +388,7 @@ text = '''yalnızca kod'''
 
 ["stray_name"]
 source = "652aec2b439f9cc1"
-text = "Kaydedilmemiş dünya"
+text = '''Kaydedilmemiş dünya'''
 
 ["stray_line"]
 source = "3b35f49baee714a7"
@@ -444,7 +444,7 @@ text = '''Rastgele'''
 
 ["type.random.about"]
 source = "ffef648f7e7c728b"
-text = "Dünya türlerinden biri; seçildiğinde ve her Rastgele basışında çekilir. Gelişmiş değerler çekilen türün değerleridir."
+text = '''Dünya türlerinden biri; seçildiğinde ve her Rastgele basışında çekilir. Gelişmiş değerler çekilen türün değerleridir.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
@@ -1064,7 +1064,7 @@ text = '''Yeniden oluşturma'''
 
 ["repro.none"]
 source = "ff9f69a21f3ce02b"
-text = "Bu dünyanın yeniden üretim kaydı yok. Özgün oyun derlemesi ve modun tam içeriği doğrulanamaz."
+text = '''Bu dünyanın yeniden üretim kaydı yok. Özgün oyun derlemesi ve modun tam içeriği doğrulanamaz.'''
 
 ["repro.same_algorithm"]
 source = "66763ff6d6860af0"
@@ -1300,7 +1300,7 @@ text = '''Bu dünyanın oluşturulan toprakları, oyunda keşfedebilesiniz diye 
 
 ["no_atlas"]
 source = "87cac289c6484f74"
-text = "Bu dünyanın atlası eksik. Atlası geri yüklemek için haritalarını içeren bir dünya dosyası açın."
+text = '''Bu dünyanın atlası eksik. Atlası geri yüklemek için haritalarını içeren bir dünya dosyası açın.'''
 
 ["facts_hint"]
 source = "c45ebe1186c80167"
@@ -1612,7 +1612,7 @@ text = '''Dosya yazılamadı: {problem}'''
 
 ["stray_about"]
 source = "d3dcd2e05fba5145"
-text = "Oluşturucu bu modun kitaplık kaydını kurtaramadı. Oyundaki klasörü {folder}. Dosyaları değiştirilmedi."
+text = '''Oluşturucu bu modun kitaplık kaydını kurtaramadı. Oyundaki klasörü {folder}. Dosyaları değiştirilmedi.'''
 
 ["tick_unknown"]
 source = "4a3bdf3a4d535241"
@@ -1868,7 +1868,7 @@ text = '''Bu dünyanın karası, kütüphanede artık bulunmayan bir resme çizi
 
 ["error.check.no_record"]
 source = "28aeb84f6374f291"
-text = "Bu dünyanın yeniden üretim kaydı olmadığından modun özgün içeriği doğrulanamaz."
+text = '''Bu dünyanın yeniden üretim kaydı olmadığından modun özgün içeriği doğrulanamaz.'''
 
 ["error.check.bundle"]
 source = "c2284a0becacbcfe"
@@ -1904,7 +1904,7 @@ text = '''Bu dosyada mod yok. Onu dünya dosyası olarak açın.'''
 
 ["error.transfer.no_record"]
 source = "5b8bd7b86c53e97e"
-text = "Bu dünyanın yeniden üretim kaydı olmadığından oyun dosyaları doğrulanamaz."
+text = '''Bu dünyanın yeniden üretim kaydı olmadığından oyun dosyaları doğrulanamaz.'''
 
 ["error.transfer.have"]
 source = "3e1d33d97a5fc3cf"
@@ -2292,335 +2292,335 @@ text = '''Oyun sürümü {made} için yapıldı; sizde {current} var. Yapıldı�
 
 ["group.resources"]
 source = "e89b30aa1dc30a6a"
-text = "Kaynaklar"
+text = '''Kaynaklar'''
 
 ["group.resources.about"]
 source = "fc2206254ef4d13c"
-text = "Göreli yerleşim ağırlıkları: 1× temel oyundaki sıklığı kullanır; 0 kaynağı kaldırır. İklim ve arazi yerleşimi belirlemeye devam eder. Bir kaynağın artması diğerlerine daha az yer bırakır; konum başına üretim değişmez. Etkin kaynaklardan hiçbiri bir konuma uygun değilse üretim durur."
+text = '''Göreli yerleşim ağırlıkları: 1× temel oyundaki sıklığı kullanır; 0 kaynağı kaldırır. İklim ve arazi yerleşimi belirlemeye devam eder. Bir kaynağın artması diğerlerine daha az yer bırakır; konum başına üretim değişmez. Etkin kaynaklardan hiçbiri bir konuma uygun değilse üretim durur.'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
-text = "Şap"
+text = '''Şap'''
 
 ["control.resources.alum.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.amber"]
 source = "a5cccbcead7dcd65"
-text = "Kehribar"
+text = '''Kehribar'''
 
 ["control.resources.amber.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.beeswax"]
 source = "e51c1c59e4582f3c"
-text = "Balmumu"
+text = '''Balmumu'''
 
 ["control.resources.beeswax.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
-text = "Acı biber"
+text = '''Acı biber'''
 
 ["control.resources.chili.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.clay"]
 source = "05947b7bdbad0f30"
-text = "Kil"
+text = '''Kil'''
 
 ["control.resources.clay.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
-text = "Kömür"
+text = '''Kömür'''
 
 ["control.resources.coal.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.cocoa"]
 source = "527859c0ad13e24c"
-text = "Kakao"
+text = '''Kakao'''
 
 ["control.resources.cocoa.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.copper"]
 source = "d35b0efe21288fd5"
-text = "Bakır"
+text = '''Bakır'''
 
 ["control.resources.copper.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.cotton"]
 source = "38ba2144543153b7"
-text = "Pamuk"
+text = '''Pamuk'''
 
 ["control.resources.cotton.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.dyes"]
 source = "bffa19d72a210421"
-text = "Boyalar"
+text = '''Boyalar'''
 
 ["control.resources.dyes.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.fiber_crops"]
 source = "ba858395ff20a463"
-text = "Lif bitkileri"
+text = '''Lif bitkileri'''
 
 ["control.resources.fiber_crops.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.fish"]
 source = "3f3f8baad08c9ccc"
-text = "Balık"
+text = '''Balık'''
 
 ["control.resources.fish.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.fruit"]
 source = "779089b3f7575162"
-text = "Meyve"
+text = '''Meyve'''
 
 ["control.resources.fruit.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.fur"]
 source = "db0e2c9d6e0a5bcb"
-text = "Kürk"
+text = '''Kürk'''
 
 ["control.resources.fur.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.incense"]
 source = "2dd4e6b11cd3fb7e"
-text = "Tütsü"
+text = '''Tütsü'''
 
 ["control.resources.incense.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.iron"]
 source = "bd223c81de7e86da"
-text = "Demir"
+text = '''Demir'''
 
 ["control.resources.iron.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.ivory"]
 source = "f3adb67e9237d2bd"
-text = "Fildişi"
+text = '''Fildişi'''
 
 ["control.resources.ivory.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.lead"]
 source = "645978287991a6f4"
-text = "Kurşun"
+text = '''Kurşun'''
 
 ["control.resources.lead.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.legumes"]
 source = "e818145968d17410"
-text = "Baklagiller"
+text = '''Baklagiller'''
 
 ["control.resources.legumes.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.livestock"]
 source = "bb63d8718ecd871f"
-text = "Çiftlik hayvanları"
+text = '''Çiftlik hayvanları'''
 
 ["control.resources.livestock.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.lumber"]
 source = "69745f64b66161f1"
-text = "Kereste"
+text = '''Kereste'''
 
 ["control.resources.lumber.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.maize"]
 source = "637a42a546ae3a36"
-text = "Mısır"
+text = '''Mısır'''
 
 ["control.resources.maize.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.marble"]
 source = "6c6bb0a51a20223e"
-text = "Mermer"
+text = '''Mermer'''
 
 ["control.resources.marble.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.medicaments"]
 source = "ecccbad2359f1319"
-text = "İlaçlar"
+text = '''İlaçlar'''
 
 ["control.resources.medicaments.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.mercury"]
 source = "6a7367ef7970d165"
-text = "Cıva"
+text = '''Cıva'''
 
 ["control.resources.mercury.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.potato"]
 source = "c0db23fce130033e"
-text = "Patates"
+text = '''Patates'''
 
 ["control.resources.potato.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.salt"]
 source = "150fe5514030b143"
-text = "Tuz"
+text = '''Tuz'''
 
 ["control.resources.salt.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.saltpeter"]
 source = "5760006b9ecd457d"
-text = "Güherçile"
+text = '''Güherçile'''
 
 ["control.resources.saltpeter.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.sand"]
 source = "82855c11ae69b065"
-text = "Kum"
+text = '''Kum'''
 
 ["control.resources.sand.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
-text = "Taş"
+text = '''Taş'''
 
 ["control.resources.stone.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.tin"]
 source = "6377a61141439508"
-text = "Kalay"
+text = '''Kalay'''
 
 ["control.resources.tin.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.tobacco"]
 source = "d00a0fc156922e1b"
-text = "Tütün"
+text = '''Tütün'''
 
 ["control.resources.tobacco.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
-text = "Av hayvanları"
+text = '''Av hayvanları'''
 
 ["control.resources.wild_game.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["control.resources.wool"]
 source = "5f91efa41797d91d"
-text = "Yün"
+text = '''Yün'''
 
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
-text = "Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır."
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
 ["type.wall"]
 source = "e302f89b5d80c74c"
-text = "Duvar"
+text = '''Duvar'''
 
 ["type.wall.about"]
 source = "ca86859f0c629220"
-text = "Dağ sırası ve yanlarında karalar bulunan düz bir kuzey-güney kıtası. Boşluklara izin verilirse prosedürel kıyılar adalar ve dar boğazlar oluşturabilir."
+text = '''Dağ sırası ve yanlarında karalar bulunan düz bir kuzey-güney kıtası. Boşluklara izin verilirse prosedürel kıyılar adalar ve dar boğazlar oluşturabilir.'''
 
 ["group.wall"]
 source = "e302f89b5d80c74c"
-text = "Duvar"
+text = '''Duvar'''
 
 ["control.new_world.wall_width_permille"]
 source = "7587d042711fcdc6"
-text = "Duvar genişliği"
+text = '''Duvar genişliği'''
 
 ["control.new_world.wall_width_permille.about"]
 source = "ed46ede2804adb86"
-text = "Üretim alanının oranı olarak azami genişlik. Duvar toprağını önce Kara miktarından alır: ne kadar genişse yanındaki kıtalara o kadar az kalır, en sonunda yalnızca birkaç ada kalır."
+text = '''Üretim alanının oranı olarak azami genişlik. Duvar toprağını önce Kara miktarından alır: ne kadar genişse yanındaki kıtalara o kadar az kalır, en sonunda yalnızca birkaç ada kalır.'''
 
 ["control.new_world.wall_position_permille"]
 source = "0dd527cf2049760f"
-text = "Duvar konumu"
+text = '''Duvar konumu'''
 
 ["control.new_world.wall_position_permille.about"]
 source = "e24180840c880c30"
-text = "Batıdan doğuya konum. Duvar, yoluna çıkan korunan adaları dolanır."
+text = '''Batıdan doğuya konum. Duvar, yoluna çıkan korunan adaları dolanır.'''
 
 ["control.new_world.wall_coast_permille"]
 source = "8b5e30417714cb5b"
-text = "Kıyı girintileri"
+text = '''Kıyı girintileri'''
 
 ["control.new_world.wall_coast_permille.about"]
 source = "baf46134e0eb032f"
-text = "Düz kıta şeridi içindeki koyların, adaların ve kıyı çeşitliliğinin belirginliği."
+text = '''Düz kıta şeridi içindeki koyların, adaların ve kıyı çeşitliliğinin belirginliği.'''
 
 ["control.new_world.wall_ridge_permille"]
 source = "2b3a0d92299882f8"
-text = "Dağ sırası"
+text = '''Dağ sırası'''
 
 ["control.new_world.wall_ridge_permille.about"]
 source = "9951cccbe63b5be5"
-text = "Boyuna uzanan dağ zincirinin yüksekliği."
+text = '''Boyuna uzanan dağ zincirinin yüksekliği.'''
 
 ["control.new_world.wall_allow_gaps"]
 source = "e0a2ff291ed6da8a"
-text = "Duvarda boşluklara izin ver"
+text = '''Duvarda boşluklara izin ver'''
 
 ["control.new_world.wall_allow_gaps.about"]
 source = "0f6122a6366c9748"
-text = "Yoğunluk alanı adalar ve deniz geçitleri oluşturabilir. Kesintisiz kara çekirdeği için kapatın. Kara miktarı, ölçek ve kıyı girintileri sonucu belirler."
+text = '''Yoğunluk alanı adalar ve deniz geçitleri oluşturabilir. Kesintisiz kara çekirdeği için kapatın. Kara miktarı, ölçek ve kıyı girintileri sonucu belirler.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2804,11 +2804,11 @@ text = '''{axis}: {value}'''
 
 ["randomize_settings"]
 source = "98f6600015a0966d"
-text = 'Ayarları yeniden rastgele seç'
+text = '''Ayarları yeniden rastgele seç'''
 
 ["randomize_settings.about"]
 source = "d6b934034f73e359"
-text = 'Tohumu koruyarak yeni bir dünya türü ve gelişmiş ayarlar seçer.'
+text = '''Tohumu koruyarak yeni bir dünya türü ve gelişmiş ayarlar seçer.'''
 
 ["type.omerika"]
 source = "1c3f4a5d97195341"
@@ -3320,7 +3320,7 @@ text = '''En az bir kıta seçin.'''
 
 ["continent.africa.asia_connection"]
 source = "a936e75dbefa2ad8"
-text = "Asya ile kara bağlantısı zorunlu olsun"
+text = '''Asya ile kara bağlantısı zorunlu olsun'''
 
 ["continent.africa.asia_connection.info"]
 source = "79c32474a5944dd8"
@@ -3349,9 +3349,10 @@ text = '''Bazı dünyalarda Afrika, Cebelitarık Boğazı’nın bulunduğu yerd
 ["continent.africa.iberia_connection.required"]
 source = "ec15b629f5350160"
 text = '''İber Yarımadası ile kara bağlantısı zorunlu olsun'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
-text = "Dünya çevresinde bir deniz rotası bırak"
+text = '''Dünya çevresinde bir deniz rotası bırak'''
 
 ["continent.morocco"]
 source = "ead901867c258d8d"
@@ -3624,3 +3625,144 @@ text = '''Özgün boyut'''
 ["editor.layers.fit"]
 source = "f02beec495b91bd0"
 text = '''Alana sığdır'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''Yerli olmayan kaynaklar'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''Temel oyunda bu kıtada bulunmayan kaynaklardır. 0× değerinin üzerine çıkarıldığında dünya genelindeki iklim ve araziye göre yerleştirilir.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''Tüm dünya kaynakları'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''Tekil kaynaklar Gelişmiş sekmesinde'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "Bu kıtaya yalnızca yerel ürünlerin değil, temel oyundaki dünyanın dört bir yanından kaynakların da uygun iklim ve arazilerde çıkmasına izin verir.\n\nBu kıtada bulunmayanlar da dahil tekil kaynaklar, Gelişmiş sekmesindeki Kaynaklar bölümünden de eklenebilir veya ayarlanabilir."
+
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''Develer'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''Karanfil'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''Kahve'''
+
+["control.resources.coffee.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''Fil'''
+
+["control.resources.elephants.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''Atlar'''
+
+["control.resources.horses.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''Dayanıklı tahıl'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''Zeytin'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''Karabiber'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''Pirinç'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''Safran'''
+
+["control.resources.saffron.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''İpek'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''Şeker'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''Çay'''
+
+["control.resources.tea.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''Buğday'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''Şarap'''
+
+["control.resources.wine.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+

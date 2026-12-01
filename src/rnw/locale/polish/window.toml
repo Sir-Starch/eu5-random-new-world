@@ -388,7 +388,7 @@ text = '''tylko kod'''
 
 ["stray_name"]
 source = "652aec2b439f9cc1"
-text = "Niezarejestrowany świat"
+text = '''Niezarejestrowany świat'''
 
 ["stray_line"]
 source = "3b35f49baee714a7"
@@ -444,7 +444,7 @@ text = '''Losowy'''
 
 ["type.random.about"]
 source = "ffef648f7e7c728b"
-text = "Jeden z typów świata, wylosowany przy wyborze i przy każdym naciśnięciu przycisku Losowe. Wartości Zaawansowane są te wylosowanego typu."
+text = '''Jeden z typów świata, wylosowany przy wyborze i przy każdym naciśnięciu przycisku Losowe. Wartości Zaawansowane są te wylosowanego typu.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
@@ -1064,7 +1064,7 @@ text = '''Odtworzenie'''
 
 ["repro.none"]
 source = "ff9f69a21f3ce02b"
-text = "Ten świat nie ma zapisu odtwarzalności. Nie można sprawdzić pierwotnej wersji gry ani dokładnej zawartości moda."
+text = '''Ten świat nie ma zapisu odtwarzalności. Nie można sprawdzić pierwotnej wersji gry ani dokładnej zawartości moda.'''
 
 ["repro.same_algorithm"]
 source = "66763ff6d6860af0"
@@ -1300,7 +1300,7 @@ text = '''Wygenerowane ziemie tego świata są zakryte, żebyś mógł je jeszcz
 
 ["no_atlas"]
 source = "87cac289c6484f74"
-text = "Brakuje atlasu tego świata. Otwórz plik świata z jego mapami, aby go przywrócić."
+text = '''Brakuje atlasu tego świata. Otwórz plik świata z jego mapami, aby go przywrócić.'''
 
 ["facts_hint"]
 source = "c45ebe1186c80167"
@@ -1612,7 +1612,7 @@ text = '''Nie udało się zapisać pliku: {problem}'''
 
 ["stray_about"]
 source = "d3dcd2e05fba5145"
-text = "Generator nie mógł odzyskać wpisu tego moda w bibliotece. W grze znajduje się w folderze {folder}. Jego pliki pozostały bez zmian."
+text = '''Generator nie mógł odzyskać wpisu tego moda w bibliotece. W grze znajduje się w folderze {folder}. Jego pliki pozostały bez zmian.'''
 
 ["tick_unknown"]
 source = "4a3bdf3a4d535241"
@@ -1868,7 +1868,7 @@ text = '''Ląd tego świata jest narysowany na obrazie, którego biblioteka już
 
 ["error.check.no_record"]
 source = "28aeb84f6374f291"
-text = "Ten świat nie ma zapisu odtwarzalności, więc nie można sprawdzić jego pierwotnej zawartości."
+text = '''Ten świat nie ma zapisu odtwarzalności, więc nie można sprawdzić jego pierwotnej zawartości.'''
 
 ["error.check.bundle"]
 source = "c2284a0becacbcfe"
@@ -1904,7 +1904,7 @@ text = '''Ten plik nie zawiera moda. Otwórz go jako plik świata.'''
 
 ["error.transfer.no_record"]
 source = "5b8bd7b86c53e97e"
-text = "Ten świat nie ma zapisu odtwarzalności, więc nie można zweryfikować jego plików gry."
+text = '''Ten świat nie ma zapisu odtwarzalności, więc nie można zweryfikować jego plików gry.'''
 
 ["error.transfer.have"]
 source = "3e1d33d97a5fc3cf"
@@ -2292,335 +2292,335 @@ text = '''Utworzony dla wersji gry {made}; masz {current}. Porównuję pliki, z 
 
 ["group.resources"]
 source = "e89b30aa1dc30a6a"
-text = "Surowce"
+text = '''Surowce'''
 
 ["group.resources.about"]
 source = "fc2206254ef4d13c"
-text = "Względne wagi rozmieszczenia: 1× odpowiada grze podstawowej, 0 usuwa surowiec. Klimat i teren nadal wpływają na rozmieszczenie. Więcej jednego surowca oznacza mniej miejsc dla pozostałych; produkcja w lokacji się nie zmienia. Generowanie zatrzyma się, jeśli żaden włączony surowiec nie pasuje do lokacji."
+text = '''Względne wagi rozmieszczenia: 1× odpowiada grze podstawowej, 0 usuwa surowiec. Klimat i teren nadal wpływają na rozmieszczenie. Więcej jednego surowca oznacza mniej miejsc dla pozostałych; produkcja w lokacji się nie zmienia. Generowanie zatrzyma się, jeśli żaden włączony surowiec nie pasuje do lokacji.'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
-text = "Ałun"
+text = '''Ałun'''
 
 ["control.resources.alum.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.amber"]
 source = "a5cccbcead7dcd65"
-text = "Bursztyn"
+text = '''Bursztyn'''
 
 ["control.resources.amber.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.beeswax"]
 source = "e51c1c59e4582f3c"
-text = "Wosk pszczeli"
+text = '''Wosk pszczeli'''
 
 ["control.resources.beeswax.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
-text = "Chili"
+text = '''Chili'''
 
 ["control.resources.chili.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.clay"]
 source = "05947b7bdbad0f30"
-text = "Glina"
+text = '''Glina'''
 
 ["control.resources.clay.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
-text = "Węgiel"
+text = '''Węgiel'''
 
 ["control.resources.coal.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.cocoa"]
 source = "527859c0ad13e24c"
-text = "Kakao"
+text = '''Kakao'''
 
 ["control.resources.cocoa.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.copper"]
 source = "d35b0efe21288fd5"
-text = "Miedź"
+text = '''Miedź'''
 
 ["control.resources.copper.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.cotton"]
 source = "38ba2144543153b7"
-text = "Bawełna"
+text = '''Bawełna'''
 
 ["control.resources.cotton.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.dyes"]
 source = "bffa19d72a210421"
-text = "Barwniki"
+text = '''Barwniki'''
 
 ["control.resources.dyes.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.fiber_crops"]
 source = "ba858395ff20a463"
-text = "Rośliny włókniste"
+text = '''Rośliny włókniste'''
 
 ["control.resources.fiber_crops.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.fish"]
 source = "3f3f8baad08c9ccc"
-text = "Ryby"
+text = '''Ryby'''
 
 ["control.resources.fish.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.fruit"]
 source = "779089b3f7575162"
-text = "Owoce"
+text = '''Owoce'''
 
 ["control.resources.fruit.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.fur"]
 source = "db0e2c9d6e0a5bcb"
-text = "Futra"
+text = '''Futra'''
 
 ["control.resources.fur.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.incense"]
 source = "2dd4e6b11cd3fb7e"
-text = "Kadzidło"
+text = '''Kadzidło'''
 
 ["control.resources.incense.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.iron"]
 source = "bd223c81de7e86da"
-text = "Żelazo"
+text = '''Żelazo'''
 
 ["control.resources.iron.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.ivory"]
 source = "f3adb67e9237d2bd"
-text = "Kość słoniowa"
+text = '''Kość słoniowa'''
 
 ["control.resources.ivory.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.lead"]
 source = "645978287991a6f4"
-text = "Ołów"
+text = '''Ołów'''
 
 ["control.resources.lead.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.legumes"]
 source = "e818145968d17410"
-text = "Rośliny strączkowe"
+text = '''Rośliny strączkowe'''
 
 ["control.resources.legumes.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.livestock"]
 source = "bb63d8718ecd871f"
-text = "Zwierzęta hodowlane"
+text = '''Zwierzęta hodowlane'''
 
 ["control.resources.livestock.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.lumber"]
 source = "69745f64b66161f1"
-text = "Drewno"
+text = '''Drewno'''
 
 ["control.resources.lumber.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.maize"]
 source = "637a42a546ae3a36"
-text = "Kukurydza"
+text = '''Kukurydza'''
 
 ["control.resources.maize.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.marble"]
 source = "6c6bb0a51a20223e"
-text = "Marmur"
+text = '''Marmur'''
 
 ["control.resources.marble.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.medicaments"]
 source = "ecccbad2359f1319"
-text = "Medykamenty"
+text = '''Medykamenty'''
 
 ["control.resources.medicaments.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.mercury"]
 source = "6a7367ef7970d165"
-text = "Rtęć"
+text = '''Rtęć'''
 
 ["control.resources.mercury.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.potato"]
 source = "c0db23fce130033e"
-text = "Ziemniaki"
+text = '''Ziemniaki'''
 
 ["control.resources.potato.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.salt"]
 source = "150fe5514030b143"
-text = "Sól"
+text = '''Sól'''
 
 ["control.resources.salt.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.saltpeter"]
 source = "5760006b9ecd457d"
-text = "Saletra"
+text = '''Saletra'''
 
 ["control.resources.saltpeter.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.sand"]
 source = "82855c11ae69b065"
-text = "Piasek"
+text = '''Piasek'''
 
 ["control.resources.sand.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
-text = "Kamień"
+text = '''Kamień'''
 
 ["control.resources.stone.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.tin"]
 source = "6377a61141439508"
-text = "Cyna"
+text = '''Cyna'''
 
 ["control.resources.tin.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.tobacco"]
 source = "d00a0fc156922e1b"
-text = "Tytoń"
+text = '''Tytoń'''
 
 ["control.resources.tobacco.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
-text = "Zwierzyna łowna"
+text = '''Zwierzyna łowna'''
 
 ["control.resources.wild_game.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["control.resources.wool"]
 source = "5f91efa41797d91d"
-text = "Wełna"
+text = '''Wełna'''
 
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
-text = "Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec."
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
 ["type.wall"]
 source = "e302f89b5d80c74c"
-text = "Mur"
+text = '''Mur'''
 
 ["type.wall.about"]
 source = "ca86859f0c629220"
-text = "Prosty kontynent z północy na południe, z pasmem górskim i lądami po bokach. Proceduralne wybrzeża mogą tworzyć wyspy i wąskie cieśniny, jeśli dozwolone są przerwy."
+text = '''Prosty kontynent z północy na południe, z pasmem górskim i lądami po bokach. Proceduralne wybrzeża mogą tworzyć wyspy i wąskie cieśniny, jeśli dozwolone są przerwy.'''
 
 ["group.wall"]
 source = "e302f89b5d80c74c"
-text = "Mur"
+text = '''Mur'''
 
 ["control.new_world.wall_width_permille"]
 source = "7587d042711fcdc6"
-text = "Szerokość muru"
+text = '''Szerokość muru'''
 
 ["control.new_world.wall_width_permille.about"]
 source = "ed46ede2804adb86"
-text = "Maksymalna szerokość jako część obszaru generowania. Mur zabiera swój ląd najpierw z ilości lądu: im jest szerszy, tym mniej zostaje dla kontynentów obok, aż do kilku wysp."
+text = '''Maksymalna szerokość jako część obszaru generowania. Mur zabiera swój ląd najpierw z ilości lądu: im jest szerszy, tym mniej zostaje dla kontynentów obok, aż do kilku wysp.'''
 
 ["control.new_world.wall_position_permille"]
 source = "0dd527cf2049760f"
-text = "Położenie muru"
+text = '''Położenie muru'''
 
 ["control.new_world.wall_position_permille.about"]
 source = "e24180840c880c30"
-text = "Położenie z zachodu na wschód. Mur omija chronione wyspy, które leżą na jego drodze."
+text = '''Położenie z zachodu na wschód. Mur omija chronione wyspy, które leżą na jego drodze.'''
 
 ["control.new_world.wall_coast_permille"]
 source = "8b5e30417714cb5b"
-text = "Urozmaicenie wybrzeży"
+text = '''Urozmaicenie wybrzeży'''
 
 ["control.new_world.wall_coast_permille.about"]
 source = "baf46134e0eb032f"
-text = "Siła zatok, wysp i zmienności wybrzeża w prostym pasie kontynentu."
+text = '''Siła zatok, wysp i zmienności wybrzeża w prostym pasie kontynentu.'''
 
 ["control.new_world.wall_ridge_permille"]
 source = "2b3a0d92299882f8"
-text = "Pasmo górskie"
+text = '''Pasmo górskie'''
 
 ["control.new_world.wall_ridge_permille.about"]
 source = "9951cccbe63b5be5"
-text = "Wysokość podłużnego łańcucha górskiego."
+text = '''Wysokość podłużnego łańcucha górskiego.'''
 
 ["control.new_world.wall_allow_gaps"]
 source = "e0a2ff291ed6da8a"
-text = "Zezwól na przerwy w murze"
+text = '''Zezwól na przerwy w murze'''
 
 ["control.new_world.wall_allow_gaps.about"]
 source = "0f6122a6366c9748"
-text = "Pole gęstości może tworzyć wyspy i szlaki morskie. Wyłącz, aby wymagać ciągłego rdzenia lądu. Ilość lądu, skala i wybrzeża kształtują wynik."
+text = '''Pole gęstości może tworzyć wyspy i szlaki morskie. Wyłącz, aby wymagać ciągłego rdzenia lądu. Ilość lądu, skala i wybrzeża kształtują wynik.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2804,11 +2804,11 @@ text = '''{axis}: {value}'''
 
 ["randomize_settings"]
 source = "98f6600015a0966d"
-text = 'Losuj ustawienia ponownie'
+text = '''Losuj ustawienia ponownie'''
 
 ["randomize_settings.about"]
 source = "d6b934034f73e359"
-text = 'Losuje nowy typ świata i ustawienia zaawansowane, zachowując ziarno.'
+text = '''Losuje nowy typ świata i ustawienia zaawansowane, zachowując ziarno.'''
 
 ["type.omerika"]
 source = "1c3f4a5d97195341"
@@ -3320,7 +3320,7 @@ text = '''Wybierz co najmniej jeden kontynent.'''
 
 ["continent.africa.asia_connection"]
 source = "a936e75dbefa2ad8"
-text = "Wymagaj połączenia lądowego z Azją"
+text = '''Wymagaj połączenia lądowego z Azją'''
 
 ["continent.africa.asia_connection.info"]
 source = "79c32474a5944dd8"
@@ -3349,9 +3349,10 @@ text = '''W niektórych światach Afryka łączy się z Iberią lądem w miejscu
 ["continent.africa.iberia_connection.required"]
 source = "ec15b629f5350160"
 text = '''Wymagaj połączenia lądowego z Iberią'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
-text = "Zachowaj szlak morski wokół świata"
+text = '''Zachowaj szlak morski wokół świata'''
 
 ["continent.morocco"]
 source = "ead901867c258d8d"
@@ -3624,3 +3625,144 @@ text = '''Rozmiar oryginalny'''
 ["editor.layers.fit"]
 source = "f02beec495b91bd0"
 text = '''Dopasuj do obszaru'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''Surowce nierodzime'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''Surowce nieobecne na tym kontynencie w grze podstawowej. Powyżej 0× są rozmieszczane według światowych klimatów i terenu.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''Wszystkie surowce świata'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''Pojedyncze surowce w Zaawansowane'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "Pozwala surowcom z całego świata gry podstawowej pojawiać się na tym kontynencie w pasujących klimatach i terenie, zamiast wyłącznie rodzimych dóbr.\n\nPojedyncze surowce, w tym brakujące na tym kontynencie, można też dodać lub dostroić na karcie Zaawansowane w sekcji Surowce."
+
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''Wielbłądy'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''Goździki'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''Kawa'''
+
+["control.resources.coffee.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''Słonie'''
+
+["control.resources.elephants.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''Konie'''
+
+["control.resources.horses.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''Wytrzymałe odmiany zbóż'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''Oliwki'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''Pieprz'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''Ryż'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''Szafran'''
+
+["control.resources.saffron.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''Jedwab'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''Cukier'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''Herbata'''
+
+["control.resources.tea.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''Pszenica'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''Wino'''
+
+["control.resources.wine.about"]
+source = "315ae64b7c4b8091"
+text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
+

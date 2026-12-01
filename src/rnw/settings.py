@@ -14,8 +14,15 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, Final, cast
 
 from rnw.african_realms import REALM_TAGS
-from rnw.epoch import CURRENT as ALGORITHM
-from rnw.epoch import DISPERSED_STATES, HABITABLE_AFRICAN_HOLDINGS, REGIONAL_LOCATION_DEFAULTS
+from rnw.epoch import (
+    CURRENT as ALGORITHM,
+)
+from rnw.epoch import (
+    DISPERSED_STATES,
+    EXTRA_RESOURCES,
+    HABITABLE_AFRICAN_HOLDINGS,
+    REGIONAL_LOCATION_DEFAULTS,
+)
 from rnw.rng import RNG_VERSION, check_seed
 
 if TYPE_CHECKING:
@@ -142,6 +149,9 @@ class NewWorldSettings:
     # generated (ADR 0012, ``rnw.vanilla_world``); every land and map setting of the New World is
     # then without effect. 0: the New World is generated.
     keep_geography: int = 0
+    # 1: non-native vanilla resources from anywhere in the world also default to 1x on this
+    # continent in their matching habitats (epoch 65). 0: only native resources by default.
+    world_resources: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -169,6 +179,27 @@ class NativeSettings:
     turbulence_permille: int = 500
 
 
+EXTRA_AMERICAN_RESOURCES: Final[frozenset[str]] = frozenset(
+    {
+        "camels",
+        "cloves",
+        "coffee",
+        "elephants",
+        "horses",
+        "millet",
+        "olives",
+        "pepper",
+        "rice",
+        "saffron",
+        "silk",
+        "sugar",
+        "tea",
+        "wheat",
+        "wine",
+    }
+)
+
+
 @dataclass(frozen=True, slots=True)
 class ResourceSettings:
     """Relative ordinary New World RGO weights, in permille of vanilla frequencies."""
@@ -176,17 +207,22 @@ class ResourceSettings:
     alum: int = 1000
     amber: int = 1000
     beeswax: int = 1000
+    camels: int = 0
     chili: int = 1000
     clay: int = 1000
+    cloves: int = 0
     coal: int = 1000
     cocoa: int = 1000
+    coffee: int = 0
     copper: int = 1000
     cotton: int = 1000
     dyes: int = 1000
+    elephants: int = 0
     fiber_crops: int = 1000
     fish: int = 1000
     fruit: int = 1000
     fur: int = 1000
+    horses: int = 0
     incense: int = 1000
     iron: int = 1000
     ivory: int = 1000
@@ -198,19 +234,109 @@ class ResourceSettings:
     marble: int = 1000
     medicaments: int = 1000
     mercury: int = 1000
+    millet: int = 0
+    olives: int = 0
+    pepper: int = 0
     potato: int = 1000
+    rice: int = 0
+    saffron: int = 0
     salt: int = 1000
     saltpeter: int = 1000
     sand: int = 1000
+    silk: int = 0
     stone: int = 1000
+    sugar: int = 0
+    tea: int = 0
     tin: int = 1000
     tobacco: int = 1000
+    wheat: int = 0
     wild_game: int = 1000
+    wine: int = 0
     wool: int = 1000
 
 
 RESOURCES: Final[ResourceSettings] = ResourceSettings()
-RESOURCE_FIELDS: Final[tuple[str, ...]] = tuple(item.name for item in fields(RESOURCES))
+ALL_RESOURCE_FIELDS: Final[tuple[str, ...]] = tuple(item.name for item in fields(RESOURCES))
+RESOURCE_FIELDS: Final[tuple[str, ...]] = tuple(
+    name for name in ALL_RESOURCE_FIELDS if name not in EXTRA_AMERICAN_RESOURCES
+)
+NATIVE_REGION_RESOURCES: Final[dict[str, frozenset[str]]] = {
+    "africa": frozenset(
+        [
+            "alum",
+            "amber",
+            "beeswax",
+            "camels",
+            "clay",
+            "coal",
+            "coffee",
+            "copper",
+            "cotton",
+            "dyes",
+            "fiber_crops",
+            "fish",
+            "fruit",
+            "horses",
+            "incense",
+            "iron",
+            "ivory",
+            "lead",
+            "legumes",
+            "livestock",
+            "lumber",
+            "marble",
+            "medicaments",
+            "mercury",
+            "millet",
+            "olives",
+            "rice",
+            "saffron",
+            "salt",
+            "saltpeter",
+            "sand",
+            "stone",
+            "sugar",
+            "tin",
+            "wheat",
+            "wild_game",
+            "wine",
+            "wool",
+        ]
+    ),
+    "oceania": frozenset(
+        [
+            "beeswax",
+            "clay",
+            "coal",
+            "copper",
+            "fiber_crops",
+            "fish",
+            "fruit",
+            "iron",
+            "legumes",
+            "livestock",
+            "lumber",
+            "medicaments",
+            "millet",
+            "salt",
+            "sand",
+            "stone",
+            "sugar",
+            "wild_game",
+        ]
+    ),
+}
+_WORLD_EXTRA_DEFAULTS: Final[dict[str, int]] = dict.fromkeys(EXTRA_AMERICAN_RESOURCES, 1000)
+
+
+def american_resources(*, world_resources: bool = False) -> ResourceSettings:
+    """Default ordinary resource weights for America, with or without the world resource pool."""
+    return replace(RESOURCES, **_WORLD_EXTRA_DEFAULTS) if world_resources else RESOURCES
+
+
+def regional_resource_default(region: str, name: str, *, world_resources: bool = False) -> int:
+    """Default ordinary resource weight for ``region``."""
+    return 1000 if world_resources or name in NATIVE_REGION_RESOURCES[region] else 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -294,9 +420,12 @@ class RegionalSettings:
     keep: tuple[str, ...] = ()
 
     def document(self) -> dict[str, object]:
+        world = asdict(self.new_world)
+        if world["world_resources"] == 0:
+            del world["world_resources"]
         data: dict[str, object] = {
             "preset": self.preset,
-            "new_world": asdict(self.new_world),
+            "new_world": world,
             "natives": asdict(self.natives),
         }
         if self.mask != MASK:
@@ -378,6 +507,7 @@ class Settings:
             "reveal_at_start": 0,
             "template_permille": 0,
             "keep_geography": 0,
+            "world_resources": 0,
         }
         for key in (
             "landform",
@@ -390,6 +520,7 @@ class Settings:
             "reveal_at_start",
             "template_permille",
             "keep_geography",
+            "world_resources",
         ):
             if world[key] == defaults[key]:
                 del world[key]
@@ -397,8 +528,16 @@ class Settings:
             del data["rolls"]
         if self.mask == MASK:
             del data["mask"]
-        if self.resources == RESOURCES:
+        expected_resources = american_resources(
+            world_resources=bool(self.new_world.world_resources)
+        )
+        if self.resources == expected_resources:
             del data["resources"]
+        else:
+            resource_data = cast("dict[str, int]", data["resources"])
+            for name in EXTRA_AMERICAN_RESOURCES:
+                if resource_data[name] == getattr(expected_resources, name):
+                    del resource_data[name]
         # Default worlds keep the settings document they had before this control existed.
         natives = cast("dict[str, object]", data["natives"])
         if natives["peasant_peak_permille"] == NATIVES.peasant_peak_permille:
@@ -447,6 +586,7 @@ RANGES: Final[dict[str, tuple[int, int]]] = {
     "reveal_at_start": (0, 1),
     "template_permille": (0, 1000),
     "keep_geography": (0, 1),
+    "world_resources": (0, 1),
     "population_permille": (0, 5000),
     "hearths_per_10k": (0, 100),
     "hearth_reach_steps": (1, 100),
@@ -464,7 +604,7 @@ RANGES: Final[dict[str, tuple[int, int]]] = {
     "resources": (0, 65_535),
     "peoples": (0, 65_535),
     "id": (0, (1 << 48) - 1),
-    **dict.fromkeys(RESOURCE_FIELDS, (0, 5000)),
+    **dict.fromkeys(ALL_RESOURCE_FIELDS, (0, 5000)),
 }
 PRESETS: Final[dict[str, Settings]] = {
     "continents": Settings(
@@ -788,11 +928,17 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
     if land.expand_oceans or land.landform or land.template_permille or land.keep_geography:
         message = f"The selected geography options apply only to America, not {key}"
         raise SettingsError(message)
+    if land.world_resources and algorithm < EXTRA_RESOURCES:
+        message = (
+            f"Adding missing world resources needs algorithm epoch {EXTRA_RESOURCES} or later, "
+            f"not {algorithm}"
+        )
+        raise SettingsError(message)
     weights = fields_.get("resources", {})
     if not isinstance(weights, dict):
         message = f"{key} resource settings must be an object"
         raise SettingsError(message)
-    resources = _resource_weights(key, cast("dict[object, object]", weights))
+    resources = _resource_weights(key, cast("dict[object, object]", weights), algorithm=algorithm)
     morocco = (
         _morocco_policy(fields_.get("morocco", DEFAULT_MOROCCO_POLICY)) if key == "africa" else None
     )
@@ -835,12 +981,28 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
     )
 
 
-def _resource_weights(region: str, data: dict[object, object]) -> tuple[tuple[str, int], ...]:
+def _resource_weights(
+    region: str, data: dict[object, object], *, algorithm: int = ALGORITHM
+) -> tuple[tuple[str, int], ...]:
     weights: dict[str, int] = {}
     low, high = RANGES["precious_permille"]
+    allowed = (
+        set(ALL_RESOURCE_FIELDS)
+        if algorithm >= EXTRA_RESOURCES
+        else set(NATIVE_REGION_RESOURCES[region])
+    )
     for name, value in data.items():
         if not isinstance(name, str) or not name or not name.replace("_", "").isalnum():
             message = f"Invalid resource name in {region}: {name}"
+            raise SettingsError(message)
+        if name not in allowed:
+            if name in ALL_RESOURCE_FIELDS:
+                message = (
+                    f"Adding {name} in {region} needs algorithm epoch {EXTRA_RESOURCES} or later, "
+                    f"not {algorithm}"
+                )
+            else:
+                message = f"Unknown resource in {region}: {name}"
             raise SettingsError(message)
         if type(value) is not int or not low <= value <= high:
             message = (
@@ -979,16 +1141,45 @@ def build_settings(
     if synthetic.old_world_columns * 2 > synthetic.width:
         message = "Setting old_world_columns must leave at least half of the canvas"
         raise SettingsError(message)
+    new_world = _merge(base.new_world, "new_world", data.get("new_world", {}))
+    if new_world.world_resources and algorithm < EXTRA_RESOURCES:
+        message = (
+            f"Adding missing world resources needs algorithm epoch {EXTRA_RESOURCES} or later, "
+            f"not {algorithm}"
+        )
+        raise SettingsError(message)
+    resource_overrides = data.get("resources", {})
+    resources = _merge(
+        american_resources(world_resources=bool(new_world.world_resources)),
+        "resources",
+        resource_overrides,
+    )
+    if (
+        isinstance(resource_overrides, dict)
+        and algorithm < EXTRA_RESOURCES
+        and (
+            extra_used := sorted(
+                name
+                for name in EXTRA_AMERICAN_RESOURCES
+                if name in cast("dict[str, object]", resource_overrides)
+            )
+        )
+    ):
+        message = (
+            f"Adding non-native resources ({', '.join(extra_used)}) needs algorithm epoch "
+            f"{EXTRA_RESOURCES} or later, not {algorithm}"
+        )
+        raise SettingsError(message)
     resolved = Settings(
         preset=name,
         synthetic=synthetic,
         geography=_merge(base.geography, "geography", data.get("geography", {})),
         coast=_merge(base.coast, "coast", data.get("coast", {})),
-        new_world=_merge(base.new_world, "new_world", data.get("new_world", {})),
+        new_world=new_world,
         natives=_merge(base.natives, "natives", data.get("natives", {})),
         rolls=_merge(base.rolls, "rolls", data.get("rolls", {})),
         mask=_merge(base.mask, "mask", data.get("mask", {})),
-        resources=_merge(base.resources, "resources", data.get("resources", {})),
+        resources=resources,
         continents=continents,
         algorithm=algorithm,
     )

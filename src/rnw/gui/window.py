@@ -65,7 +65,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from rnw import __version__, parallel, worldfile, worldname
+from rnw import __version__, epoch, parallel, worldfile, worldname
 from rnw import atlas as atlas_module
 from rnw.african_realms import REALMS
 from rnw.app import controls, diagnostics, discovery, random_types
@@ -684,6 +684,9 @@ class MainWindow(QMainWindow):
         self.quick_rows: list[_QuickRow] = []
         # Each other continent's questions: the group, shown while the continent is on, and rows.
         self.regional_quick: dict[str, tuple[QGroupBox, list[_QuickRow]]] = {}
+        self.regional_world_resources: dict[str, tuple[QWidget, QCheckBox]] = {}
+        self.regional_extra_resources: dict[str, QWidget] = {}
+        self.american_extra_resources: QWidget | None = None
         self.setWindowTitle(TITLE)
         self.setAcceptDrops(True)
         self._build()
@@ -907,19 +910,15 @@ class MainWindow(QMainWindow):
         ocean_note.addWidget(self.ocean_help, 0, Qt.AlignmentFlag.AlignVCenter)
         ocean_note.addStretch(1)
         layout.addLayout(ocean_note)
-        # The stored preference says "shown"; the box says "covered", so it is inverted.
-        self.lobby_cover: QCheckBox = QCheckBox(text("lobby_cover"))
-        self.lobby_cover.setChecked(not self.controller.preferences.show_new_world)
-        self.visibility_box: QGroupBox = QGroupBox(text("visibility"))
-        visibility = self.visibility_box
-        visibility_layout = QVBoxLayout(visibility)
-        visibility_layout.addWidget(self.lobby_cover)
-        hint = QLabel(text("lobby_cover_hint"))
-        hint.setWordWrap(True)
-        visibility_layout.addWidget(hint)
-        layout.insertWidget(1, visibility)
+        layout.insertWidget(1, self._visibility_group())
         # Below the group, so that at the smallest window the page's other options stay in view
         # and this one is a scroll away.
+        self.american_world_resources: QWidget
+        self.world_resources: QCheckBox
+        self.american_world_resources, self.world_resources = self._world_checkbox_row(
+            "new_world.world_resources", self._world_resources_toggled
+        )
+        layout.addWidget(self.american_world_resources)
         self.american_reveal: QWidget = QWidget()
         self.american_reveal.setLayout(self._reveal_row())
         layout.addWidget(self.american_reveal)
@@ -931,6 +930,18 @@ class MainWindow(QMainWindow):
             layout.addWidget(box)
         layout.addStretch(1)
         return world
+
+    def _visibility_group(self) -> QGroupBox:
+        # The stored preference says "shown"; the box says "covered", so it is inverted.
+        self.lobby_cover: QCheckBox = QCheckBox(text("lobby_cover"))
+        self.lobby_cover.setChecked(not self.controller.preferences.show_new_world)
+        self.visibility_box: QGroupBox = QGroupBox(text("visibility"))
+        visibility_layout = QVBoxLayout(self.visibility_box)
+        visibility_layout.addWidget(self.lobby_cover)
+        hint = QLabel(text("lobby_cover_hint"))
+        hint.setWordWrap(True)
+        visibility_layout.addWidget(hint)
+        return self.visibility_box
 
     def _continents(self) -> QGroupBox:
         group = QGroupBox(text("continent.title"))
@@ -1090,17 +1101,17 @@ class MainWindow(QMainWindow):
         rows: list[_ControlRow] = []
         for group in controls.GROUPS:
             members = [
-                control for control in controls.regional_controls(region) if control.group == group
+                control
+                for control in controls.regional_controls(region)
+                if control.group == group and control.field != "world_resources"
             ]
             if not members:
                 continue
             box = QGroupBox(text(f"group.{group}"))
-            grid = QGridLayout(box)
-            grid.setColumnStretch(1, 1)
-            for row, control in enumerate(members):
-                line = _ControlRow(control, self, region=region)
-                line.place(grid, row)
-                rows.append(line)
+            group_rows, extra_holder = self._populate_group(box, members, region=region)
+            rows.extend(group_rows)
+            if extra_holder is not None:
+                self.regional_extra_resources[region] = extra_holder
             sections.addWidget(box)
         _ = toggle.toggled.connect(details.setVisible)
         layout.addWidget(details)
@@ -1303,6 +1314,14 @@ class MainWindow(QMainWindow):
             line = _QuickRow(setting, self, region=region)
             line.place(grid, row)
             rows.append(line)
+        if region:
+
+            def toggled(checked: bool, key: str = region) -> None:  # noqa: FBT001 - Qt signal
+                self.controller.set_region_value(key, "new_world.world_resources", int(checked))
+
+            row_widget, check = self._world_checkbox_row("new_world.world_resources", toggled)
+            self.regional_world_resources[region] = row_widget, check
+            grid.addWidget(row_widget, len(quick_settings.QUICK) + 1, 0, 1, 2)
         grid.setColumnStretch(1, 1)
         return box, rows
 
@@ -1383,18 +1402,11 @@ class MainWindow(QMainWindow):
         for group in controls.GROUPS:
             section = QGroupBox(text(f"group.{group}"))
             self.control_sections[group] = section
-            grid = QGridLayout(section)
-            grid.setColumnStretch(1, 1)
-            offset = 0
-            if group == "resources":
-                explanation = QLabel(text("group.resources.about"))
-                explanation.setWordWrap(True)
-                grid.addWidget(explanation, 0, 0, 1, 4)
-                offset = 1
-            for row, control in enumerate(c for c in controls.ADVANCED if c.group == group):
-                line = _ControlRow(control, self)
-                line.place(grid, row + offset)
-                self.rows.append(line)
+            members = [control for control in controls.ADVANCED if control.group == group]
+            group_rows, extra_holder = self._populate_group(section, members)
+            self.rows.extend(group_rows)
+            if extra_holder is not None:
+                self.american_extra_resources = extra_holder
             box.addWidget(section)
         self.reset_all = QPushButton(text("reset_all"))
         _ = self.reset_all.clicked.connect(self.controller.reset_values)
@@ -1403,6 +1415,60 @@ class MainWindow(QMainWindow):
         layout.addWidget(self.customize_box)
         _ = self.customize_button.toggled.connect(self._toggle_customize)
         return holder
+
+    def _populate_group(
+        self, box: QGroupBox, members: list[controls.Control], *, region: str = ""
+    ) -> tuple[list[_ControlRow], QWidget | None]:
+        grid = QGridLayout(box)
+        grid.setColumnStretch(1, 1)
+        offset = 0
+        if box.title() == text("group.resources"):
+            explanation = QLabel(text("group.resources.about"))
+            explanation.setWordWrap(True)
+            grid.addWidget(explanation, 0, 0, 1, 4)
+            offset = 1
+        native = [c for c in members if not controls.is_extra_resource(c, region=region)]
+        extra = [c for c in members if controls.is_extra_resource(c, region=region)]
+        rows: list[_ControlRow] = []
+        for row, control in enumerate(native):
+            line = _ControlRow(control, self, region=region)
+            line.place(grid, row + offset)
+            rows.append(line)
+        extra_holder: QWidget | None = None
+        if extra:
+            extra_holder = QWidget()
+            extra_layout = QVBoxLayout(extra_holder)
+            extra_layout.setContentsMargins(0, 6, 0, 0)
+            toggle = QToolButton()
+            toggle.setText(text("resources.missing"))
+            toggle.setCheckable(True)
+            toggle.setToolButtonStyle(Qt.ToolButtonStyle.ToolButtonTextBesideIcon)
+            toggle.setArrowType(Qt.ArrowType.RightArrow)
+            extra_layout.addWidget(toggle, alignment=Qt.AlignmentFlag.AlignLeft)
+            details = QWidget()
+            details.hide()
+            details_layout = QVBoxLayout(details)
+            details_layout.setContentsMargins(0, 0, 0, 0)
+            about = QLabel(text("resources.missing.about"))
+            about.setWordWrap(True)
+            about.setStyleSheet(MUTED)
+            details_layout.addWidget(about)
+            extra_grid = QGridLayout()
+            extra_grid.setColumnStretch(1, 1)
+            for row, control in enumerate(extra):
+                line = _ControlRow(control, self, region=region)
+                line.place(extra_grid, row)
+                rows.append(line)
+            details_layout.addLayout(extra_grid)
+
+            def toggled(checked: bool) -> None:  # noqa: FBT001 - Qt toggle signal
+                details.setVisible(checked)
+                toggle.setArrowType(Qt.ArrowType.DownArrow if checked else Qt.ArrowType.RightArrow)
+
+            _ = toggle.toggled.connect(toggled)
+            extra_layout.addWidget(details)
+            grid.addWidget(extra_holder, offset + len(native), 0, 1, 4)
+        return rows, extra_holder
 
     def _world_page(self) -> QWidget:
         page = QWidget()
@@ -1966,6 +2032,31 @@ class MainWindow(QMainWindow):
         keep_row.addStretch(1)
         return keep_row
 
+    def _world_checkbox_row(
+        self, key: str, slot: Callable[[bool], None]
+    ) -> tuple[QWidget, QCheckBox]:
+        """A World-tab checkbox with its short hint and an ⓘ tooltip."""
+        holder = QWidget()
+        check = QCheckBox(text(f"control.{key}"))
+        tip = _wrapped_tip(text(f"control.{key}.info"))
+        check.setToolTip(tip)
+        _ = check.toggled.connect(slot)
+        hint = QLabel(text(f"control.{key}.about"))
+        hint.setStyleSheet(MUTED)
+        hint.setToolTip(tip)
+        help_mark = QLabel("ⓘ")
+        help_mark.setCursor(Qt.CursorShape.PointingHandCursor)
+        help_mark.setStyleSheet(MUTED)
+        help_mark.setToolTip(tip)
+        row = QHBoxLayout(holder)
+        row.setContentsMargins(0, 0, 0, 0)
+        row.setSpacing(6)
+        row.addWidget(check)
+        row.addWidget(hint)
+        row.addWidget(help_mark, 0, Qt.AlignmentFlag.AlignVCenter)
+        row.addStretch(1)
+        return holder, check
+
     def _reveal_row(self) -> QHBoxLayout:
         """The checkbox that reveals the New World at the campaign start, its hint and an ⓘ mark."""
         self.reveal_at_start: QCheckBox = QCheckBox(text("control.new_world.reveal_at_start"))
@@ -1997,6 +2088,9 @@ class MainWindow(QMainWindow):
 
     def _reveal_toggled(self, checked: bool) -> None:  # noqa: FBT001 - Qt checkbox
         self.controller.set_value("new_world.reveal_at_start", int(checked))
+
+    def _world_resources_toggled(self, checked: bool) -> None:  # noqa: FBT001 - Qt checkbox
+        self.controller.set_value("new_world.world_resources", int(checked))
 
     def _refresh_estimate(self, controller: Controller) -> None:
         try:
@@ -2055,6 +2149,13 @@ class MainWindow(QMainWindow):
         _ = self.reveal_at_start.blockSignals(False)  # noqa: FBT003 - Qt synchronization
         self.reveal_at_start.setEnabled(not busy)
         self.american_reveal.setVisible(america)
+        _ = self.world_resources.blockSignals(True)  # noqa: FBT003 - Qt synchronization
+        self.world_resources.setChecked(bool(self.controller.value("new_world.world_resources")))
+        _ = self.world_resources.blockSignals(False)  # noqa: FBT003 - Qt synchronization
+        self.world_resources.setEnabled(not busy)
+        self.american_world_resources.setVisible(
+            america and not keeps and self.controller.algorithm >= epoch.EXTRA_RESOURCES
+        )
 
     def _refresh_african_options(
         self, settings: RegionalSettings, *, enabled: bool, busy: bool
@@ -2136,11 +2237,22 @@ class MainWindow(QMainWindow):
                     self.controller.region_quick_level(name, quick_row.quick.name),
                     enabled=not busy,
                 )
+            if name in self.regional_world_resources:
+                pool_row, pool_check = self.regional_world_resources[name]
+                _ = pool_check.blockSignals(True)  # noqa: FBT003 - Qt synchronization
+                pool_check.setChecked(bool(settings.new_world.world_resources))
+                _ = pool_check.blockSignals(False)  # noqa: FBT003 - Qt synchronization
+                pool_check.setEnabled(not busy)
+                pool_row.setVisible(self.controller.algorithm >= epoch.EXTRA_RESOURCES)
             page = self.regional_pages[name]
             if enabled and name not in self.regional_controls:
                 section, rows = self._regional_advanced(name)
                 page.addWidget(section)
                 self.regional_controls[name] = section, rows
+            if name in self.regional_extra_resources:
+                self.regional_extra_resources[name].setVisible(
+                    self.controller.algorithm >= epoch.EXTRA_RESOURCES
+                )
             parent = page.parentWidget()
             if parent is not None:
                 parent.setVisible(enabled)
@@ -2178,11 +2290,15 @@ class MainWindow(QMainWindow):
         for group, section in self.control_sections.items():
             section.setVisible(
                 any(
-                    controls.visible(control, controller.preset, keeps=keeps)
+                    controls.visible(
+                        control, controller.preset, keeps=keeps, algorithm=controller.algorithm
+                    )
                     for control in controls.ADVANCED
                     if control.group == group
                 )
             )
+        if self.american_extra_resources is not None:
+            self.american_extra_resources.setVisible(controller.algorithm >= epoch.EXTRA_RESOURCES)
         for row in self.rows:
             key = row.control.key
             row.refresh(controller.value(key), changed=key in controller.changes, enabled=not busy)

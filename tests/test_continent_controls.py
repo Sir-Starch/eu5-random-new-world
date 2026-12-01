@@ -62,6 +62,7 @@ def test_continent_presets_and_overrides_travel_independently(tmp_path: Path) ->
     controller.set_asia_connection(required=True)
     controller.set_region_value("oceania", "natives.state_share_permille", 24)
     controller.set_region_value("oceania", "resources.coffee", 1500)
+    controller.set_region_value("oceania", "resources.imaginary", 1500)
     controller.set_continent("america", enabled=False)
     restored = Controller(data=tmp_path)
     assert restored.use_code(controller.code) is None
@@ -74,7 +75,7 @@ def test_continent_presets_and_overrides_travel_independently(tmp_path: Path) ->
     assert africa.require_asia_connection
     assert not oceania.require_asia_connection
     assert oceania.natives.state_share_permille == 24
-    assert oceania.resources == ()
+    assert oceania.resources == (("coffee", 1500),)
     assert not restored.continent_selection()["america"]
     assert "wall" not in controls.REGION_TYPES
     assert "omerika" not in controls.REGION_TYPES
@@ -333,3 +334,55 @@ def test_the_realms_are_named_as_the_game_names_them_in_the_windows_language(
         }
     finally:
         window.set_language("english")
+
+
+def test_world_resources_pool_switch_and_missing_overrides_across_continents(
+    tmp_path: Path,
+) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_experimental(on=True)
+    controller.set_continent("oceania", enabled=True)
+    # World pool is a World-tab choice (not counted as Advanced), turning missing resources to 1x.
+    controller.set_value("new_world.world_resources", 1)
+    assert controller.value("resources.wheat") == 1000
+    assert controller.default_value("resources.wheat") == 1000
+    assert controller.changed_values() == {"america": 0, "oceania": 0}
+
+    controller.set_region_value("oceania", "new_world.world_resources", 1)
+    assert controller.region_settings("oceania").new_world.world_resources == 1
+    assert (
+        controls.region_value(
+            controls.REGION_BY_KEY["resources.alum"], controller.region_settings("oceania")
+        )
+        == 1000
+    )
+    assert controller.changed_values() == {"america": 0, "oceania": 0}
+
+    # Tweaking an individual resource counts as 1 change; reset_values preserves the World-tab box.
+    controller.set_region_value("oceania", "resources.alum", 2500)
+    controller.set_value("resources.wheat", 0)
+    assert controller.changed_values() == {"america": 1, "oceania": 1}
+    restored = Controller(data=tmp_path)
+    assert restored.use_code(controller.code) is None
+    assert restored.value("new_world.world_resources") == 1
+    assert restored.value("resources.wheat") == 0
+    assert restored.region_settings("oceania").new_world.world_resources == 1
+    assert restored.region_settings("oceania").resources == (("alum", 2500),)
+
+    controller.reset_values()
+    assert controller.value("new_world.world_resources") == 1
+    assert controller.value("resources.wheat") == 1000
+    assert controller.region_settings("oceania").new_world.world_resources == 1
+    assert controller.region_settings("oceania").resources == ()
+    assert controller.changed_values() == {"america": 0, "oceania": 0}
+
+    # Dropping back to epoch 64 strips non-native resource settings cleanly.
+    controller.set_value("resources.wheat", 2000)
+    controller.set_region_value("oceania", "resources.alum", 1500)
+    assert controller.set_algorithm(64) is None
+    assert controller.value("new_world.world_resources") == 0
+    assert controller.value("resources.wheat") == 0
+    assert controller.region_settings("oceania").new_world.world_resources == 0
+    assert controller.region_settings("oceania").resources == ()
+    controller.set_region_value("oceania", "resources.coffee", 1500)
+    assert controller.region_settings("oceania").resources == ()

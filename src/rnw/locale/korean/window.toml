@@ -388,7 +388,7 @@ text = '''코드만'''
 
 ["stray_name"]
 source = "652aec2b439f9cc1"
-text = "등록되지 않은 세계"
+text = '''등록되지 않은 세계'''
 
 ["stray_line"]
 source = "3b35f49baee714a7"
@@ -444,7 +444,7 @@ text = '''무작위'''
 
 ["type.random.about"]
 source = "ffef648f7e7c728b"
-text = "여러 세계 유형 중 하나를 고를 때와 무작위 버튼을 누를 때마다 무작위로 뽑습니다. 고급 값은 뽑힌 유형의 값입니다."
+text = '''여러 세계 유형 중 하나를 고를 때와 무작위 버튼을 누를 때마다 무작위로 뽑습니다. 고급 값은 뽑힌 유형의 값입니다.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
@@ -1064,7 +1064,7 @@ text = '''재현'''
 
 ["repro.none"]
 source = "ff9f69a21f3ce02b"
-text = "이 세계에는 재현 기록이 없습니다. 원래 게임 빌드와 모드의 정확한 내용을 검증할 수 없습니다."
+text = '''이 세계에는 재현 기록이 없습니다. 원래 게임 빌드와 모드의 정확한 내용을 검증할 수 없습니다.'''
 
 ["repro.same_algorithm"]
 source = "66763ff6d6860af0"
@@ -1300,7 +1300,7 @@ text = '''이 월드의 생성된 땅은 게임 속에서 만날 수 있도록 �
 
 ["no_atlas"]
 source = "87cac289c6484f74"
-text = "이 세계의 지도책이 없습니다. 지도가 포함된 세계 파일을 열어 복구하세요."
+text = '''이 세계의 지도책이 없습니다. 지도가 포함된 세계 파일을 열어 복구하세요.'''
 
 ["facts_hint"]
 source = "c45ebe1186c80167"
@@ -1612,7 +1612,7 @@ text = '''파일을 쓸 수 없습니다: {problem}'''
 
 ["stray_about"]
 source = "d3dcd2e05fba5145"
-text = "이 모드의 라이브러리 항목을 복구하지 못했습니다. 게임 내 폴더는 {folder}입니다. 파일은 변경되지 않았습니다."
+text = '''이 모드의 라이브러리 항목을 복구하지 못했습니다. 게임 내 폴더는 {folder}입니다. 파일은 변경되지 않았습니다.'''
 
 ["tick_unknown"]
 source = "4a3bdf3a4d535241"
@@ -1868,7 +1868,7 @@ text = '''이 월드의 땅은 라이브러리에 더 이상 없는 그림에 �
 
 ["error.check.no_record"]
 source = "28aeb84f6374f291"
-text = "이 세계에는 재현 기록이 없어 원래 모드의 내용을 검증할 수 없습니다."
+text = '''이 세계에는 재현 기록이 없어 원래 모드의 내용을 검증할 수 없습니다.'''
 
 ["error.check.bundle"]
 source = "c2284a0becacbcfe"
@@ -1904,7 +1904,7 @@ text = '''이 파일에는 모드가 없습니다. 월드 파일로 여세요.''
 
 ["error.transfer.no_record"]
 source = "5b8bd7b86c53e97e"
-text = "이 세계에는 재현 기록이 없어 게임 파일을 검증할 수 없습니다."
+text = '''이 세계에는 재현 기록이 없어 게임 파일을 검증할 수 없습니다.'''
 
 ["error.transfer.have"]
 source = "3e1d33d97a5fc3cf"
@@ -2292,335 +2292,335 @@ text = '''게임 빌드 {made}용으로 만들어졌습니다. 현재 빌드는 
 
 ["group.resources"]
 source = "e89b30aa1dc30a6a"
-text = "자원"
+text = '''자원'''
 
 ["group.resources.about"]
 source = "fc2206254ef4d13c"
-text = "상대적인 배치 가중치입니다. 1×는 기본 게임의 빈도를 사용하고 0은 자원을 제외합니다. 기후와 지형도 계속 배치에 영향을 줍니다. 한 자원을 늘리면 다른 자원이 차지할 장소가 줄지만 장소별 생산량은 바뀌지 않습니다. 활성화된 자원 중 장소에 적합한 것이 없으면 생성이 중단됩니다."
+text = '''상대적인 배치 가중치입니다. 1×는 기본 게임의 빈도를 사용하고 0은 자원을 제외합니다. 기후와 지형도 계속 배치에 영향을 줍니다. 한 자원을 늘리면 다른 자원이 차지할 장소가 줄지만 장소별 생산량은 바뀌지 않습니다. 활성화된 자원 중 장소에 적합한 것이 없으면 생성이 중단됩니다.'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
-text = "명반"
+text = '''명반'''
 
 ["control.resources.alum.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.amber"]
 source = "a5cccbcead7dcd65"
-text = "호박"
+text = '''호박'''
 
 ["control.resources.amber.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.beeswax"]
 source = "e51c1c59e4582f3c"
-text = "밀랍"
+text = '''밀랍'''
 
 ["control.resources.beeswax.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
-text = "고추"
+text = '''고추'''
 
 ["control.resources.chili.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.clay"]
 source = "05947b7bdbad0f30"
-text = "점토"
+text = '''점토'''
 
 ["control.resources.clay.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
-text = "석탄"
+text = '''석탄'''
 
 ["control.resources.coal.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.cocoa"]
 source = "527859c0ad13e24c"
-text = "코코아"
+text = '''코코아'''
 
 ["control.resources.cocoa.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.copper"]
 source = "d35b0efe21288fd5"
-text = "구리"
+text = '''구리'''
 
 ["control.resources.copper.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.cotton"]
 source = "38ba2144543153b7"
-text = "목화"
+text = '''목화'''
 
 ["control.resources.cotton.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.dyes"]
 source = "bffa19d72a210421"
-text = "염료"
+text = '''염료'''
 
 ["control.resources.dyes.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.fiber_crops"]
 source = "ba858395ff20a463"
-text = "섬유 작물"
+text = '''섬유 작물'''
 
 ["control.resources.fiber_crops.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.fish"]
 source = "3f3f8baad08c9ccc"
-text = "생선"
+text = '''생선'''
 
 ["control.resources.fish.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.fruit"]
 source = "779089b3f7575162"
-text = "과일"
+text = '''과일'''
 
 ["control.resources.fruit.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.fur"]
 source = "db0e2c9d6e0a5bcb"
-text = "모피"
+text = '''모피'''
 
 ["control.resources.fur.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.incense"]
 source = "2dd4e6b11cd3fb7e"
-text = "향료"
+text = '''향료'''
 
 ["control.resources.incense.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.iron"]
 source = "bd223c81de7e86da"
-text = "철"
+text = '''철'''
 
 ["control.resources.iron.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.ivory"]
 source = "f3adb67e9237d2bd"
-text = "상아"
+text = '''상아'''
 
 ["control.resources.ivory.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.lead"]
 source = "645978287991a6f4"
-text = "납"
+text = '''납'''
 
 ["control.resources.lead.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.legumes"]
 source = "e818145968d17410"
-text = "콩류"
+text = '''콩류'''
 
 ["control.resources.legumes.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.livestock"]
 source = "bb63d8718ecd871f"
-text = "가축"
+text = '''가축'''
 
 ["control.resources.livestock.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.lumber"]
 source = "69745f64b66161f1"
-text = "목재"
+text = '''목재'''
 
 ["control.resources.lumber.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.maize"]
 source = "637a42a546ae3a36"
-text = "옥수수"
+text = '''옥수수'''
 
 ["control.resources.maize.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.marble"]
 source = "6c6bb0a51a20223e"
-text = "대리석"
+text = '''대리석'''
 
 ["control.resources.marble.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.medicaments"]
 source = "ecccbad2359f1319"
-text = "약재"
+text = '''약재'''
 
 ["control.resources.medicaments.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.mercury"]
 source = "6a7367ef7970d165"
-text = "수은"
+text = '''수은'''
 
 ["control.resources.mercury.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.potato"]
 source = "c0db23fce130033e"
-text = "감자"
+text = '''감자'''
 
 ["control.resources.potato.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.salt"]
 source = "150fe5514030b143"
-text = "소금"
+text = '''소금'''
 
 ["control.resources.salt.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.saltpeter"]
 source = "5760006b9ecd457d"
-text = "초석"
+text = '''초석'''
 
 ["control.resources.saltpeter.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.sand"]
 source = "82855c11ae69b065"
-text = "모래"
+text = '''모래'''
 
 ["control.resources.sand.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
-text = "석재"
+text = '''석재'''
 
 ["control.resources.stone.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.tin"]
 source = "6377a61141439508"
-text = "주석"
+text = '''주석'''
 
 ["control.resources.tin.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.tobacco"]
 source = "d00a0fc156922e1b"
-text = "담배"
+text = '''담배'''
 
 ["control.resources.tobacco.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
-text = "사냥감"
+text = '''사냥감'''
 
 ["control.resources.wild_game.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["control.resources.wool"]
 source = "5f91efa41797d91d"
-text = "양모"
+text = '''양모'''
 
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
-text = "기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다."
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
 ["type.wall"]
 source = "e302f89b5d80c74c"
-text = "장벽"
+text = '''장벽'''
 
 ["type.wall.about"]
 source = "ca86859f0c629220"
-text = "산맥과 양옆의 육지가 있는 곧은 남북 대륙입니다. 단절을 허용하면 절차적 해안에서 섬과 좁은 해협이 생길 수 있습니다."
+text = '''산맥과 양옆의 육지가 있는 곧은 남북 대륙입니다. 단절을 허용하면 절차적 해안에서 섬과 좁은 해협이 생길 수 있습니다.'''
 
 ["group.wall"]
 source = "e302f89b5d80c74c"
-text = "장벽"
+text = '''장벽'''
 
 ["control.new_world.wall_width_permille"]
 source = "7587d042711fcdc6"
-text = "장벽 너비"
+text = '''장벽 너비'''
 
 ["control.new_world.wall_width_permille.about"]
 source = "ed46ede2804adb86"
-text = "생성 영역 대비 최대 너비 비율입니다. 장벽이 육지 양에서 먼저 자기 몫을 가져가므로, 너비가 넓을수록 옆 대륙에 남는 땅이 줄어 마지막에는 섬 몇 개만 남습니다."
+text = '''생성 영역 대비 최대 너비 비율입니다. 장벽이 육지 양에서 먼저 자기 몫을 가져가므로, 너비가 넓을수록 옆 대륙에 남는 땅이 줄어 마지막에는 섬 몇 개만 남습니다.'''
 
 ["control.new_world.wall_position_permille"]
 source = "0dd527cf2049760f"
-text = "장벽 위치"
+text = '''장벽 위치'''
 
 ["control.new_world.wall_position_permille.about"]
 source = "e24180840c880c30"
-text = "서쪽에서 동쪽으로의 위치입니다. 장벽은 길을 막는 보호 대상 섬을 돌아 지나갑니다."
+text = '''서쪽에서 동쪽으로의 위치입니다. 장벽은 길을 막는 보호 대상 섬을 돌아 지나갑니다.'''
 
 ["control.new_world.wall_coast_permille"]
 source = "8b5e30417714cb5b"
-text = "해안 굴곡"
+text = '''해안 굴곡'''
 
 ["control.new_world.wall_coast_permille.about"]
 source = "baf46134e0eb032f"
-text = "곧은 대륙 띠 안에서 만, 섬, 해안 변화가 나타나는 정도입니다."
+text = '''곧은 대륙 띠 안에서 만, 섬, 해안 변화가 나타나는 정도입니다.'''
 
 ["control.new_world.wall_ridge_permille"]
 source = "2b3a0d92299882f8"
-text = "중앙 산맥"
+text = '''중앙 산맥'''
 
 ["control.new_world.wall_ridge_permille.about"]
 source = "9951cccbe63b5be5"
-text = "세로로 이어지는 산맥의 높이입니다."
+text = '''세로로 이어지는 산맥의 높이입니다.'''
 
 ["control.new_world.wall_allow_gaps"]
 source = "e0a2ff291ed6da8a"
-text = "장벽 단절 허용"
+text = '''장벽 단절 허용'''
 
 ["control.new_world.wall_allow_gaps.about"]
 source = "0f6122a6366c9748"
-text = "밀도장이 섬과 바닷길을 만들도록 허용합니다. 끄면 육지 중심부가 이어집니다. 육지량, 규모, 해안 굴곡이 결과를 결정합니다."
+text = '''밀도장이 섬과 바닷길을 만들도록 허용합니다. 끄면 육지 중심부가 이어집니다. 육지량, 규모, 해안 굴곡이 결과를 결정합니다.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2804,11 +2804,11 @@ text = '''{axis}: {value}'''
 
 ["randomize_settings"]
 source = "98f6600015a0966d"
-text = '설정 다시 무작위 선택'
+text = '''설정 다시 무작위 선택'''
 
 ["randomize_settings.about"]
 source = "d6b934034f73e359"
-text = '시드는 유지하고 세계 유형과 고급 설정을 다시 무작위로 선택합니다.'
+text = '''시드는 유지하고 세계 유형과 고급 설정을 다시 무작위로 선택합니다.'''
 
 ["type.omerika"]
 source = "1c3f4a5d97195341"
@@ -3320,7 +3320,7 @@ text = '''대륙을 하나 이상 선택하세요.'''
 
 ["continent.africa.asia_connection"]
 source = "a936e75dbefa2ad8"
-text = "아시아와의 육상 연결 필수"
+text = '''아시아와의 육상 연결 필수'''
 
 ["continent.africa.asia_connection.info"]
 source = "79c32474a5944dd8"
@@ -3349,9 +3349,10 @@ text = '''일부 세계에서는 지브롤터 해협이 있던 자리에서 아�
 ["continent.africa.iberia_connection.required"]
 source = "ec15b629f5350160"
 text = '''이베리아와의 육상 연결 필수'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
-text = "세계 일주 항로 유지"
+text = '''세계 일주 항로 유지'''
 
 ["continent.morocco"]
 source = "ead901867c258d8d"
@@ -3624,3 +3625,144 @@ text = '''원래 크기'''
 ["editor.layers.fit"]
 source = "f02beec495b91bd0"
 text = '''영역에 맞추기'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''비고유 자원'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''기본 게임에서 이 대륙에 없는 자원입니다. 0×보다 높이면 전 세계의 기후와 지형 기준에 따라 배치됩니다.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''전 세계 모든 자원'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''개별 자원은 고급 탭에서 설정'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "이 대륙 고유의 자원뿐만 아니라 기본 게임의 전 세계 자원이 알맞은 기후와 지형에 맞춰 등장할 수 있게 합니다.\n\n이 대륙에 없는 자원을 포함해 개별 자원을 ‘고급’ 탭의 ‘자원’에서 추가하거나 조정할 수도 있습니다."
+
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''낙타'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''정향'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''커피'''
+
+["control.resources.coffee.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''코끼리'''
+
+["control.resources.elephants.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''말'''
+
+["control.resources.horses.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''잡곡'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''올리브'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''후추'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''쌀'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''사프란'''
+
+["control.resources.saffron.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''비단'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''설탕'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''차'''
+
+["control.resources.tea.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''밀'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''와인'''
+
+["control.resources.wine.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+

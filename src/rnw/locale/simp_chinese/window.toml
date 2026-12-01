@@ -388,7 +388,7 @@ text = '''仅代码'''
 
 ["stray_name"]
 source = "652aec2b439f9cc1"
-text = "未登记的世界"
+text = '''未登记的世界'''
 
 ["stray_line"]
 source = "3b35f49baee714a7"
@@ -444,7 +444,7 @@ text = '''随机'''
 
 ["type.random.about"]
 source = "ffef648f7e7c728b"
-text = "从各种世界类型中随机抽取一种，选择时及每次点击“随机”时重新抽取。高级设置取抽中类型的值。"
+text = '''从各种世界类型中随机抽取一种，选择时及每次点击“随机”时重新抽取。高级设置取抽中类型的值。'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
@@ -1064,7 +1064,7 @@ text = '''重新生成'''
 
 ["repro.none"]
 source = "ff9f69a21f3ce02b"
-text = "此世界没有复现记录，无法验证原始游戏版本和模组的确切内容。"
+text = '''此世界没有复现记录，无法验证原始游戏版本和模组的确切内容。'''
 
 ["repro.same_algorithm"]
 source = "66763ff6d6860af0"
@@ -1300,7 +1300,7 @@ text = '''这个世界生成的土地被遮盖着，好让你在游戏中再去�
 
 ["no_atlas"]
 source = "87cac289c6484f74"
-text = "此世界的地图集缺失。请打开包含其地图的世界文件以恢复地图集。"
+text = '''此世界的地图集缺失。请打开包含其地图的世界文件以恢复地图集。'''
 
 ["facts_hint"]
 source = "c45ebe1186c80167"
@@ -1612,7 +1612,7 @@ text = '''无法写入文件：{problem}'''
 
 ["stray_about"]
 source = "d3dcd2e05fba5145"
-text = "生成器未能恢复此模组的库记录。它在游戏中的文件夹为 {folder}。其文件未被更改。"
+text = '''生成器未能恢复此模组的库记录。它在游戏中的文件夹为 {folder}。其文件未被更改。'''
 
 ["tick_unknown"]
 source = "4a3bdf3a4d535241"
@@ -1868,7 +1868,7 @@ text = '''这个世界的陆地绘制在一张库中已不存在的图片上。�
 
 ["error.check.no_record"]
 source = "28aeb84f6374f291"
-text = "此世界没有复现记录，因此无法验证模组的原始内容。"
+text = '''此世界没有复现记录，因此无法验证模组的原始内容。'''
 
 ["error.check.bundle"]
 source = "c2284a0becacbcfe"
@@ -1904,7 +1904,7 @@ text = '''此文件中没有模组。请把它作为世界文件打开。'''
 
 ["error.transfer.no_record"]
 source = "5b8bd7b86c53e97e"
-text = "此世界没有复现记录，因此无法验证其游戏文件。"
+text = '''此世界没有复现记录，因此无法验证其游戏文件。'''
 
 ["error.transfer.have"]
 source = "3e1d33d97a5fc3cf"
@@ -2292,335 +2292,335 @@ text = '''为游戏版本 {made} 制作；你的版本是 {current}。正在将�
 
 ["group.resources"]
 source = "e89b30aa1dc30a6a"
-text = "资源"
+text = '''资源'''
 
 ["group.resources.about"]
 source = "fc2206254ef4d13c"
-text = "相对分布权重：1×使用原版频率，0移除该资源。气候和地形仍会影响分布。增加一种资源会减少其他资源可占据的地点，但不改变每个地点的产量。如果某个地点没有适合的已启用资源，生成将停止。"
+text = '''相对分布权重：1×使用原版频率，0移除该资源。气候和地形仍会影响分布。增加一种资源会减少其他资源可占据的地点，但不改变每个地点的产量。如果某个地点没有适合的已启用资源，生成将停止。'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
-text = "明矾"
+text = '''明矾'''
 
 ["control.resources.alum.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.amber"]
 source = "a5cccbcead7dcd65"
-text = "琥珀"
+text = '''琥珀'''
 
 ["control.resources.amber.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.beeswax"]
 source = "e51c1c59e4582f3c"
-text = "蜂蜡"
+text = '''蜂蜡'''
 
 ["control.resources.beeswax.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
-text = "辣椒"
+text = '''辣椒'''
 
 ["control.resources.chili.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.clay"]
 source = "05947b7bdbad0f30"
-text = "黏土"
+text = '''黏土'''
 
 ["control.resources.clay.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
-text = "煤炭"
+text = '''煤炭'''
 
 ["control.resources.coal.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.cocoa"]
 source = "527859c0ad13e24c"
-text = "可可"
+text = '''可可'''
 
 ["control.resources.cocoa.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.copper"]
 source = "d35b0efe21288fd5"
-text = "铜"
+text = '''铜'''
 
 ["control.resources.copper.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.cotton"]
 source = "38ba2144543153b7"
-text = "棉花"
+text = '''棉花'''
 
 ["control.resources.cotton.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.dyes"]
 source = "bffa19d72a210421"
-text = "染料"
+text = '''染料'''
 
 ["control.resources.dyes.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.fiber_crops"]
 source = "ba858395ff20a463"
-text = "纤维作物"
+text = '''纤维作物'''
 
 ["control.resources.fiber_crops.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.fish"]
 source = "3f3f8baad08c9ccc"
-text = "鱼"
+text = '''鱼'''
 
 ["control.resources.fish.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.fruit"]
 source = "779089b3f7575162"
-text = "水果"
+text = '''水果'''
 
 ["control.resources.fruit.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.fur"]
 source = "db0e2c9d6e0a5bcb"
-text = "毛皮"
+text = '''毛皮'''
 
 ["control.resources.fur.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.incense"]
 source = "2dd4e6b11cd3fb7e"
-text = "熏香"
+text = '''熏香'''
 
 ["control.resources.incense.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.iron"]
 source = "bd223c81de7e86da"
-text = "铁"
+text = '''铁'''
 
 ["control.resources.iron.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.ivory"]
 source = "f3adb67e9237d2bd"
-text = "象牙"
+text = '''象牙'''
 
 ["control.resources.ivory.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.lead"]
 source = "645978287991a6f4"
-text = "铅"
+text = '''铅'''
 
 ["control.resources.lead.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.legumes"]
 source = "e818145968d17410"
-text = "豆类"
+text = '''豆类'''
 
 ["control.resources.legumes.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.livestock"]
 source = "bb63d8718ecd871f"
-text = "牲畜"
+text = '''牲畜'''
 
 ["control.resources.livestock.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.lumber"]
 source = "69745f64b66161f1"
-text = "木材"
+text = '''木材'''
 
 ["control.resources.lumber.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.maize"]
 source = "637a42a546ae3a36"
-text = "玉米"
+text = '''玉米'''
 
 ["control.resources.maize.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.marble"]
 source = "6c6bb0a51a20223e"
-text = "大理石"
+text = '''大理石'''
 
 ["control.resources.marble.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.medicaments"]
 source = "ecccbad2359f1319"
-text = "药材"
+text = '''药材'''
 
 ["control.resources.medicaments.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.mercury"]
 source = "6a7367ef7970d165"
-text = "汞"
+text = '''汞'''
 
 ["control.resources.mercury.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.potato"]
 source = "c0db23fce130033e"
-text = "马铃薯"
+text = '''马铃薯'''
 
 ["control.resources.potato.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.salt"]
 source = "150fe5514030b143"
-text = "盐"
+text = '''盐'''
 
 ["control.resources.salt.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.saltpeter"]
 source = "5760006b9ecd457d"
-text = "硝石"
+text = '''硝石'''
 
 ["control.resources.saltpeter.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.sand"]
 source = "82855c11ae69b065"
-text = "沙"
+text = '''沙'''
 
 ["control.resources.sand.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
-text = "石料"
+text = '''石料'''
 
 ["control.resources.stone.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.tin"]
 source = "6377a61141439508"
-text = "锡"
+text = '''锡'''
 
 ["control.resources.tin.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.tobacco"]
 source = "d00a0fc156922e1b"
-text = "烟草"
+text = '''烟草'''
 
 ["control.resources.tobacco.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
-text = "野味"
+text = '''野味'''
 
 ["control.resources.wild_game.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["control.resources.wool"]
 source = "5f91efa41797d91d"
-text = "羊毛"
+text = '''羊毛'''
 
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
-text = "相对于原版的分布权重。设为0可移除此资源。"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
 ["type.wall"]
 source = "e302f89b5d80c74c"
-text = "高墙"
+text = '''高墙'''
 
 ["type.wall.about"]
 source = "ca86859f0c629220"
-text = "笔直南北延伸的大陆，带有山脉和两侧陆地。允许断裂时，程序生成的海岸可能形成岛屿和狭窄海峡。"
+text = '''笔直南北延伸的大陆，带有山脉和两侧陆地。允许断裂时，程序生成的海岸可能形成岛屿和狭窄海峡。'''
 
 ["group.wall"]
 source = "e302f89b5d80c74c"
-text = "高墙"
+text = '''高墙'''
 
 ["control.new_world.wall_width_permille"]
 source = "7587d042711fcdc6"
-text = "高墙宽度"
+text = '''高墙宽度'''
 
 ["control.new_world.wall_width_permille.about"]
 source = "ed46ede2804adb86"
-text = "最大宽度占生成区域的比例。高墙先从陆地总量中分得自己的陆地：越宽，留给两侧大陆的就越少，最宽时只剩几座岛屿。"
+text = '''最大宽度占生成区域的比例。高墙先从陆地总量中分得自己的陆地：越宽，留给两侧大陆的就越少，最宽时只剩几座岛屿。'''
 
 ["control.new_world.wall_position_permille"]
 source = "0dd527cf2049760f"
-text = "高墙位置"
+text = '''高墙位置'''
 
 ["control.new_world.wall_position_permille.about"]
 source = "e24180840c880c30"
-text = "从西到东的位置。高墙会绕开挡路的受保护岛屿。"
+text = '''从西到东的位置。高墙会绕开挡路的受保护岛屿。'''
 
 ["control.new_world.wall_coast_permille"]
 source = "8b5e30417714cb5b"
-text = "海岸曲折度"
+text = '''海岸曲折度'''
 
 ["control.new_world.wall_coast_permille.about"]
 source = "baf46134e0eb032f"
-text = "笔直大陆带内海湾、岛屿和海岸变化的强度。"
+text = '''笔直大陆带内海湾、岛屿和海岸变化的强度。'''
 
 ["control.new_world.wall_ridge_permille"]
 source = "2b3a0d92299882f8"
-text = "纵向山脉"
+text = '''纵向山脉'''
 
 ["control.new_world.wall_ridge_permille.about"]
 source = "9951cccbe63b5be5"
-text = "纵向山脉的高度。"
+text = '''纵向山脉的高度。'''
 
 ["control.new_world.wall_allow_gaps"]
 source = "e0a2ff291ed6da8a"
-text = "允许高墙断裂"
+text = '''允许高墙断裂'''
 
 ["control.new_world.wall_allow_gaps.about"]
 source = "0f6122a6366c9748"
-text = "允许密度场形成岛屿和海上通道。关闭后确保陆地核心连续。陆地量、尺度和海岸曲折度共同决定结果。"
+text = '''允许密度场形成岛屿和海上通道。关闭后确保陆地核心连续。陆地量、尺度和海岸曲折度共同决定结果。'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2804,11 +2804,11 @@ text = '''{axis}：{value}'''
 
 ["randomize_settings"]
 source = "98f6600015a0966d"
-text = '重新随机设置'
+text = '''重新随机设置'''
 
 ["randomize_settings.about"]
 source = "d6b934034f73e359"
-text = '保留种子，重新随机选择世界类型和高级设置。'
+text = '''保留种子，重新随机选择世界类型和高级设置。'''
 
 ["type.omerika"]
 source = "1c3f4a5d97195341"
@@ -3320,7 +3320,7 @@ text = '''请至少选择一个大洲。'''
 
 ["continent.africa.asia_connection"]
 source = "a936e75dbefa2ad8"
-text = "必须与亚洲陆路相连"
+text = '''必须与亚洲陆路相连'''
 
 ["continent.africa.asia_connection.info"]
 source = "79c32474a5944dd8"
@@ -3349,9 +3349,10 @@ text = '''在某些世界中，非洲会在直布罗陀海峡所在之处与伊�
 ["continent.africa.iberia_connection.required"]
 source = "ec15b629f5350160"
 text = '''必须与伊比利亚陆路相连'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
-text = "保留环球航行路线"
+text = '''保留环球航行路线'''
 
 ["continent.morocco"]
 source = "ead901867c258d8d"
@@ -3624,3 +3625,144 @@ text = '''原始大小'''
 ["editor.layers.fit"]
 source = "f02beec495b91bd0"
 text = '''适应区域'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''非本地资源'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''原版中该大洲不存在的资源。设为高于 0× 时，将按全球气候与地形规律分布。'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''全部世界资源'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''可在「高级」中调整单项资源'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "允许原版世界各地的资源按相匹配的气候与地形出现在该大洲，而不限于本地原有物产。\n\n包括该大洲原本没有的资源在内，也可在「高级」标签页的「资源」中单独添加或调节。"
+
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''骆驼'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''丁香'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''咖啡'''
+
+["control.resources.coffee.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''大象'''
+
+["control.resources.elephants.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''马匹'''
+
+["control.resources.horses.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''杂谷'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''橄榄'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''胡椒'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''稻米'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''藏红花'''
+
+["control.resources.saffron.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''丝绸'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''糖'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''茶叶'''
+
+["control.resources.tea.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''小麦'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''葡萄酒'''
+
+["control.resources.wine.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+

@@ -79,7 +79,9 @@ from rnw.progress import Cancelled, Progress, Update, active
 from rnw.record import Verdict, verdict
 from rnw.settings import (
     AMERICA,
+    EXTRA_AMERICAN_RESOURCES,
     IBERIA_CONNECTIONS,
+    NATIVE_REGION_RESOURCES,
     PRESETS,
     REGIONAL_PRESETS,
     WORLD_TYPES,
@@ -88,6 +90,7 @@ from rnw.settings import (
     SettingsError,
     build_settings,
     drawn_ids,
+    regional_resource_default,
 )
 from rnw.wording import render
 
@@ -118,7 +121,7 @@ REPRODUCTION: Final[dict[Verdict, str]] = {
 
 
 # A continent's settings in its ``new_world`` that the World tab holds, not the Advanced tab.
-REGION_KEPT: Final[frozenset[str]] = frozenset({"reveal_at_start"})
+REGION_KEPT: Final[frozenset[str]] = frozenset({"reveal_at_start", "world_resources"})
 
 
 @dataclass(frozen=True, slots=True)
@@ -461,7 +464,18 @@ class Controller:
         """Resolved controls of a regional preset, with defaults even when switched off."""
         raw = self._continent_document().get(key, True)
         if defaults and isinstance(raw, dict):
-            raw = {"preset": cast("dict[str, object]", raw).get("preset", REGIONAL_PRESETS[key][0])}
+            current = cast("dict[str, object]", raw)
+            world = current.get("new_world")
+            kept_world = (
+                {"world_resources": 1}
+                if isinstance(world, dict)
+                and cast("dict[str, object]", world).get("world_resources")
+                and self.algorithm >= epoch.EXTRA_RESOURCES
+                else None
+            )
+            raw = {"preset": current.get("preset", REGIONAL_PRESETS[key][0])}
+            if kept_world is not None:
+                raw["new_world"] = kept_world
         return build_settings(
             self.preset,
             {"continents": {key: raw if raw is not False else True}},
@@ -501,7 +515,13 @@ class Controller:
 
     def _region_kept(self, key: str) -> dict[str, object]:
         """The continent's own settings that its type and the Advanced tab leave alone."""
-        return {"reveal_at_start": 1} if self.region_settings(key).new_world.reveal_at_start else {}
+        world = self.region_settings(key).new_world
+        kept: dict[str, object] = {}
+        if world.reveal_at_start:
+            kept["reveal_at_start"] = 1
+        if world.world_resources and self.algorithm >= epoch.EXTRA_RESOURCES:
+            kept["world_resources"] = 1
+        return kept
 
     def _region_customised(self, key: str) -> bool:
         configured = self._continent_document().get(key)
@@ -527,7 +547,7 @@ class Controller:
             settings, defaults = self.region_settings(key), self.region_settings(key, defaults=True)
             found[key] = sum(
                 1
-                for control in controls.regional_controls(key)
+                for control in controls.regional_controls(key, algorithm=self.algorithm)
                 if control.field not in controls.PAGE_OPTIONS
                 and controls.region_value(control, settings)
                 != controls.region_value(control, defaults)
@@ -600,7 +620,7 @@ class Controller:
         if (
             region not in REGIONAL_PRESETS
             or control is None
-            or control not in controls.regional_controls(region)
+            or control not in controls.regional_controls(region, algorithm=self.algorithm)
         ):
             return
         raw = self._continent_document().get(region)
@@ -608,11 +628,35 @@ class Controller:
             cast("dict[str, object]", raw).get(control.section) if isinstance(raw, dict) else None
         )
         section = dict(cast("dict[str, object]", previous)) if isinstance(previous, dict) else {}
+        if key == "new_world.world_resources":
+            enabled = bool(number) and self.algorithm >= epoch.EXTRA_RESOURCES
+            if enabled:
+                section[control.field] = 1
+            else:
+                _ = section.pop(control.field, None)
+            updates: dict[str, object] = {control.section: section or None}
+            prev_resources = (
+                cast("dict[str, object]", raw).get("resources") if isinstance(raw, dict) else None
+            )
+            if isinstance(prev_resources, dict):
+                cleaned = {
+                    res_key: val
+                    for res_key, val in cast("dict[str, int]", prev_resources).items()
+                    if val != regional_resource_default(region, res_key, world_resources=enabled)
+                }
+                updates["resources"] = cleaned or None
+            self._edit_region(region, updates)
+            return
+        defaults = self.region_settings(region, defaults=True)
         if number is None:
             _ = section.pop(control.field, None)
         else:
-            section[control.field] = min(control.high, max(control.low, number))
-        self._edit_region(region, {control.section: section})
+            clamped = min(control.high, max(control.low, number))
+            if clamped == controls.region_value(control, defaults):
+                _ = section.pop(control.field, None)
+            else:
+                section[control.field] = clamped
+        self._edit_region(region, {control.section: section or None})
 
     def region_quick_level(self, region: str, name: str) -> str | None:
         """The level of a quick setting that a continent's controls hold now; None: a custom mix."""
@@ -677,9 +721,18 @@ class Controller:
     def _draw(self) -> None:
         """Draw the world type, and for Total Chaos the Advanced values, of the random mode."""
         if self.mode is not None:
-            self.preset, self.changes = random_types.draw(
-                self.mode, algorithm=self.algorithm, composed=self._composed()
+            world_resources = (
+                bool(self.changes.get("new_world.world_resources", 0))
+                and self.algorithm >= epoch.EXTRA_RESOURCES
             )
+            self.preset, self.changes = random_types.draw(
+                self.mode,
+                algorithm=self.algorithm,
+                composed=self._composed(),
+                world_resources=world_resources,
+            )
+            if world_resources:
+                self.changes["new_world.world_resources"] = 1
             self.origin = "chaos" if self.mode == random_types.CHAOS else ""
 
     def randomize_settings(self) -> None:
@@ -762,6 +815,7 @@ class Controller:
             notices.append(text("epoch.followed", release=code.generator, epoch=self.algorithm))
         else:
             notices.append(text("other_version", made=code.generator, current=__version__))
+        self.changes = dict(shown)
         self.changes = {
             key: number for key, number in shown.items() if number != self.default_value(key)
         }
@@ -784,14 +838,54 @@ class Controller:
 
     def default_value(self, key: str) -> int:
         """The world type's value for the chosen algorithm epoch."""
-        return controls.BY_KEY[key].default(
-            self.preset, algorithm=self.algorithm, composed=self._composed()
+        world_resources = (
+            bool(self.changes.get("new_world.world_resources", 0))
+            and self.algorithm >= epoch.EXTRA_RESOURCES
         )
+        return controls.BY_KEY[key].default(
+            self.preset,
+            algorithm=self.algorithm,
+            composed=self._composed(),
+            world_resources=world_resources,
+        )
+
+    def _set_world_resources(self, number: int) -> None:
+        if number and self.algorithm < epoch.EXTRA_RESOURCES:
+            return
+        changed = number != self.value("new_world.world_resources")
+        if number:
+            self.changes["new_world.world_resources"] = 1
+        else:
+            _ = self.changes.pop("new_world.world_resources", None)
+        if changed:
+            if self.mode == random_types.CHAOS and self.origin == "chaos":
+                for name in EXTRA_AMERICAN_RESOURCES:
+                    _ = self.changes.pop(f"resources.{name}", None)
+                if number:
+                    self.changes.update(
+                        random_types.draw_extra_resources(
+                            self.preset,
+                            algorithm=self.algorithm,
+                            composed=self._composed(),
+                        )
+                    )
+            else:
+                self._custom_origin()
+                for name in EXTRA_AMERICAN_RESOURCES:
+                    res_key = f"resources.{name}"
+                    if res_key in self.changes and self.changes[res_key] == self.default_value(
+                        res_key
+                    ):
+                        _ = self.changes.pop(res_key, None)
+        self._changed()
 
     def set_value(self, key: str, number: int) -> None:
         """Change one setting, kept inside its playable range."""
         control = controls.BY_KEY[key]
         number = min(control.high, max(control.low, number))
+        if key == "new_world.world_resources":
+            self._set_world_resources(number)
+            return
         if number != self.value(key):
             self._custom_origin()
         if number == self.default_value(key):
@@ -913,8 +1007,36 @@ class Controller:
             self.algorithm = number
             if number < epoch.HABITABLE_AFRICAN_HOLDINGS and self._african_realms_chosen():
                 self._edit_region("africa", {"keep": None})  # the epoch has no African realms
+            if number < epoch.EXTRA_RESOURCES:
+                _ = self.changes.pop("new_world.world_resources", None)
+                for name in EXTRA_AMERICAN_RESOURCES:
+                    _ = self.changes.pop(f"resources.{name}", None)
+                for region in REGIONAL_PRESETS:
+                    self._drop_extra_resources(region)
             self._changed()
         return None
+
+    def _drop_extra_resources(self, region: str) -> None:
+        raw = self._continent_document().get(region)
+        if not isinstance(raw, dict):
+            return
+        entry = cast("dict[str, object]", raw)
+        updates: dict[str, object] = {}
+        world = entry.get("new_world")
+        if isinstance(world, dict) and "world_resources" in world:
+            kept_world = {
+                k: v for k, v in cast("dict[str, object]", world).items() if k != "world_resources"
+            }
+            updates["new_world"] = kept_world or None
+        resources = entry.get("resources")
+        if isinstance(resources, dict):
+            native = NATIVE_REGION_RESOURCES[region]
+            kept_res = {
+                k: v for k, v in cast("dict[str, object]", resources).items() if k in native
+            }
+            updates["resources"] = kept_res or None
+        if updates:
+            self._edit_region(region, updates)
 
     def _in_epoch(self, code: WorldCode, number: int | None = None) -> WorldCode:
         """``code`` stamped as the release that made epoch ``number`` (by default the chosen one)
