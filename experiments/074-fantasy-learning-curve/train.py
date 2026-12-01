@@ -39,7 +39,7 @@ import torch
 import torch.nn.functional as F
 from net import UNet
 from PIL import Image
-from subsets import training_ids
+from subsets import Upto, training_ids
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "073-fantasy-harness"))
@@ -52,8 +52,16 @@ MODELS = REPO / "local_data" / "fantasy-curve" / "models"
 # 3); started again, it continues from there. The GPU is the owner's by day.
 STOP = MODELS.parent / "STOP"
 # "200b" is the 200 training masks after the first 200: disjoint from "200", for the test of two
-# networks trained on different masks (``curve.py twins``).
-COUNTS = {"100": 100, "200": 200, "400": 400, "all": None, "200b": (200, 400)}
+# networks trained on different masks (``curve.py twins``). "all" is the whole training part of the
+# owner's first batch (574 masks); "plus" adds the second batch of 46, mostly fragmented masks.
+COUNTS = {
+    "100": 100,
+    "200": 200,
+    "400": 400,
+    "all": Upto(1),
+    "200b": (200, 400),
+    "plus": Upto(2),
+}
 SEED = 7402
 LEARNING_RATE = 2e-4
 WARMUP = 1000

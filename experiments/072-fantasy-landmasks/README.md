@@ -4,9 +4,10 @@
 
 ## What it is
 
-574 black-and-white pictures of fantasy continents (white land, black sea), 1254 × 1254, made by
-the owner with an image generator on 2026-11-29, about ten per prompt, from 49 prompt wordings
-(`families` in `manifest.json`; the file names carry the first 80 characters of each prompt). They
+620 black-and-white pictures of fantasy continents (white land, black sea), 1254 × 1254, made by
+the owner with an image generator, about ten per prompt, in two batches: 574 from 49 prompt
+wordings on 2026-11-29 and 46 mostly fragmented ones from 5 on 2026-12-02 (`batches` and
+`families` in `manifest.json`; the file names carry the first 80 characters of each prompt). They
 are the training and evaluation data for a generator that learns to make masks of their kind
 ([plan](../../docs/fantasy-land-plan.md)).
 
@@ -79,6 +80,31 @@ frame, 7 touch it, 15 are under 20 % land and 10 over 45 %. Picture **0328**, a 
 small lands in one frame (not one continent), is removed on the owner's word (2026-11-30):
 `ingest.py` skips it by its hash and lists it under `excluded` in the manifest; 574 pictures remain.
 
+## The second batch (2026-12-02)
+
+The 64 px learning curve found fragmented masks thin in what a generator makes
+([074](../074-fantasy-learning-curve/README.md)), and the owner made 46 more of them. They are
+pictures 0001–0047 of that day's folder (there is no 0041), ids **1001–1047** in the set, from 5
+prompts with 10, 10, 10, 10 and 6 pictures [V-EXEC 2026-12-02]:
+
+- Two of the prompts start with the same 80 characters as families 3 and 29 of the first batch.
+  Their masks are no nearer to those families than to the others: 10th and 19th nearest of 49 by
+  the mean overlap at 64 px. They are new families (49–53), as every prompt of a new batch is.
+- The largest piece holds under half the land in all 46. Measured as the harness measures at
+  64 px, 45 are fragmented and **29 scattered** (the largest piece under a quarter of the land).
+  The first batch has 69 and 4 of 574 at that size, so this is also the first real number of
+  scattered masks.
+- Land 0.22–0.46 (median 0.36), none touches the frame, median margin 22 px.
+- Kinds: rings of land round an inner sea (0001–0008, 0017, 0046), archipelagos that fill the frame
+  (0009–0012, 0031–0036), massifs split by cracks (0013–0016, 0040–0047), chains and arcs (0018–0030,
+  0037–0039).
+- No picture copies the first batch: its best overlap with a first-batch mask at 64 px is 0.56 at
+  most, where the first batch's own nearest pairs reach 0.66. Within a prompt the pictures look
+  alike (nearest of the batch up to 0.58, against a median 0.48 in the first batch). For the folds
+  they count as 5 families, not 46 independent shapes.
+
+The tables above describe the first batch; the harness measures both.
+
 Reading: a picture is a **cluster of lobes** (ten, none dominant) joined by necks and straits, so the
 data for the large forms is thousands of parts, not 574 pictures. The **coast is real, native detail** (crisp edge, features from about 4 px, 1.2
 dimension, 38 × the root of the area) cut at every scale, from capes to gulfs through a whole
@@ -91,7 +117,7 @@ near-duplicates at 96 × 96.
 ## Commands
 
 ```sh
-uv run python experiments/072-fantasy-landmasks/ingest.py ingest --source DIR   # copy + manifest
+uv run python experiments/072-fantasy-landmasks/ingest.py ingest --source DIR1 --source DIR2   # copy + manifest, batches in order
 uv run python experiments/072-fantasy-landmasks/ingest.py verify                # copy against manifest
 uv run --with scipy python experiments/072-fantasy-landmasks/analyze.py         # table above, stats.json
 uv run --with scipy --with scikit-image python experiments/072-fantasy-landmasks/structure.py  # structure.json

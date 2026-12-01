@@ -1,17 +1,21 @@
 """Ingest the fantasy land-mask dataset into ``local_data/fantasy-masks`` and write its manifest.
 
 The dataset is the owner's: black-and-white pictures of fantasy continents (white land, black
-sea), 1254 x 1254, made with an image generator on 2026-11-29, about ten per prompt. The pictures
-are not tracked in git (they stay in ``local_data/``, see ``README.md``); this script makes the copy
-reproducible and checkable from the manifest, which is tracked.
+sea), 1254 x 1254, made with an image generator, about ten per prompt, in batches: one folder of
+pictures per day the owner made them (2026-11-29, 2026-12-02). The pictures are not tracked in git
+(they stay in ``local_data/``, see ``README.md``); this script makes the copy reproducible and
+checkable from the manifest, which is tracked.
 
-    uv run python experiments/072-fantasy-landmasks/ingest.py ingest --source DIR
+    uv run python experiments/072-fantasy-landmasks/ingest.py ingest --source DIR1 --source DIR2
     uv run python experiments/072-fantasy-landmasks/ingest.py verify
 
-``ingest`` reads every picture of ``DIR`` but the ``EXCLUDED`` ones, checks that its three colour
-channels are equal (the pictures are greys saved as RGB), writes the grey as a one-channel PNG named
-by its id and records the hashes. Nothing is thresholded: the grey ramp at a coast is kept.
-``verify`` reads the copies again and compares their pixels with the manifest.
+``ingest`` reads the batches in the order given, every picture of each but the ``EXCLUDED`` ones,
+checks that its three colour channels are equal (the pictures are greys saved as RGB), writes the
+grey as a one-channel PNG named by its id and records the hashes. Nothing is thresholded: the grey
+ramp at a coast is kept. A picture's id is its number in its folder plus ``BATCH_STRIDE`` times
+the batch's place (0001 of the second batch is 1001). A family is one prompt of one batch: the file
+names keep only the prompt's first 80 characters, and two batches' prompts that start alike are
+not the same prompt. ``verify`` reads the copies again and compares their pixels with the manifest.
 """
 
 from __future__ import annotations
@@ -37,6 +41,7 @@ LAND_LEVEL = 128
 # differ by more than ``MAX_MEAN_SPREAD`` on average is a coloured one and is refused.
 MAX_MEAN_SPREAD = 3.0
 NAME = re.compile(r"^(\d{4})-(.*)\.png$")
+BATCH_STRIDE = 1000
 # Source pictures left out of the set, by the SHA-256 of the original file, with the reason.
 EXCLUDED = {
     "0c9bf3f3f127cb3fee39ffbbc53a6d585526115c58edd63a0462eac054080e51": (
@@ -67,62 +72,73 @@ def _grey(path: Path) -> tuple[np.ndarray, int]:
     return grey, int(spread.max())
 
 
-def ingest(source: Path, dest: Path, manifest_path: Path) -> None:
-    files = sorted(path for path in source.iterdir() if path.suffix == ".png")
-    if not files:
-        message = f"no pictures in {source}"
-        raise SystemExit(message)
+def ingest(sources: list[Path], dest: Path, manifest_path: Path) -> None:
     masks = dest / "masks"
     masks.mkdir(parents=True, exist_ok=True)
-    families: dict[str, int] = {}
+    families: dict[tuple[int, str], int] = {}
     entries = []
     excluded = []
-    for path in files:
-        digest = _sha256(path.read_bytes())
-        if digest in EXCLUDED:
-            excluded.append({"original": path.name, "original_sha256": digest})
-            excluded[-1]["reason"] = EXCLUDED[digest]
-            continue
-        found = NAME.match(path.name)
-        if found is None:
-            message = f"unexpected file name {path.name!r}"
+    batches = []
+    for batch, source in enumerate(sources, start=1):
+        files = sorted(path for path in source.iterdir() if path.suffix == ".png")
+        if not files:
+            message = f"no pictures in {source}"
             raise SystemExit(message)
-        number, prompt = int(found.group(1)), found.group(2)
-        grey, spread = _grey(path)
-        target = masks / f"{number:04d}.png"
-        Image.fromarray(grey, mode="L").save(target, optimize=True)
-        with Image.open(target) as written:
-            if not np.array_equal(np.asarray(written), grey):
-                message = f"{target.name} does not read back as {path.name}"
+        before = len(entries)
+        for path in files:
+            digest = _sha256(path.read_bytes())
+            if digest in EXCLUDED:
+                excluded.append({"original": path.name, "original_sha256": digest})
+                excluded[-1]["reason"] = EXCLUDED[digest]
+                continue
+            found = NAME.match(path.name)
+            if found is None or not 0 < int(found.group(1)) < BATCH_STRIDE:
+                message = f"unexpected file name {path.name!r}"
                 raise SystemExit(message)
-        family = families.setdefault(prompt, len(families))
-        entries.append(
-            {
-                "id": number,
-                "original": path.name,
-                "family": family,
-                "original_sha256": digest,
-                "pixels_sha256": _sha256(grey.tobytes()),
-                "channel_spread": spread,
-                "land_permille": int((grey >= LAND_LEVEL).sum() * 1000 // grey.size),
-            }
-        )
-    ids = [entry["id"] for entry in entries]
-    if len(set(ids)) != len(ids):
-        message = "two pictures share an id"
-        raise SystemExit(message)
+            number, prompt = (batch - 1) * BATCH_STRIDE + int(found.group(1)), found.group(2)
+            grey, spread = _grey(path)
+            target = masks / f"{number:04d}.png"
+            Image.fromarray(grey, mode="L").save(target, optimize=True)
+            with Image.open(target) as written:
+                if not np.array_equal(np.asarray(written), grey):
+                    message = f"{target.name} does not read back as {path.name}"
+                    raise SystemExit(message)
+            family = families.setdefault((batch, prompt), len(families))
+            entries.append(
+                {
+                    "id": number,
+                    "batch": batch,
+                    "original": path.name,
+                    "family": family,
+                    "original_sha256": digest,
+                    "pixels_sha256": _sha256(grey.tobytes()),
+                    "channel_spread": spread,
+                    "land_permille": int((grey >= LAND_LEVEL).sum() * 1000 // grey.size),
+                }
+            )
+        batches.append({"batch": batch, "label": source.name, "masks": len(entries) - before})
+    for key in ("id", "original_sha256"):
+        values = [entry[key] for entry in entries]
+        if len(set(values)) != len(values):
+            message = f"two pictures share an {key}"
+            raise SystemExit(message)
     manifest = {
         "about": "Fantasy land masks (white land, black sea), 1254 square, one grey channel.",
         "side": EXPECTED_SIDE,
         "land_level": LAND_LEVEL,
-        "families": [prompt for prompt in families],  # noqa: C416 - kept in first-seen order
+        "batches": batches,
+        # One prompt of one batch each, in first-seen order; the masks name theirs by its place.
+        "families": [prompt for _, prompt in families],
         "masks": entries,
         "excluded": excluded,
     }
     manifest_path.write_text(
         json.dumps(manifest, indent=1, ensure_ascii=False) + "\n", encoding="utf-8"
     )
-    sys.stdout.write(f"{len(entries)} masks, {len(families)} prompt families -> {masks}\n")
+    sys.stdout.write(
+        f"{len(entries)} masks in {len(batches)} batches, {len(families)} prompt families -> "
+        f"{masks}\n"
+    )
 
 
 def verify(dest: Path, manifest_path: Path) -> None:
@@ -153,7 +169,13 @@ def main() -> None:
         command.add_argument("--dest", type=Path, default=DEFAULT_DEST)
         command.add_argument("--manifest", type=Path, default=DEFAULT_MANIFEST)
         if name == "ingest":
-            command.add_argument("--source", type=Path, required=True)
+            command.add_argument(
+                "--source",
+                type=Path,
+                action="append",
+                required=True,
+                help="one per batch, in order",
+            )
     arguments = parser.parse_args()
     if arguments.command == "ingest":
         ingest(arguments.source, arguments.dest, arguments.manifest)

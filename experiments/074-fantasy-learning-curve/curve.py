@@ -25,7 +25,7 @@ from pathlib import Path
 
 import numpy as np
 from PIL import Image
-from subsets import training_ids
+from subsets import Upto, training_ids
 from train import COUNTS
 
 HERE = Path(__file__).resolve().parent
@@ -99,7 +99,7 @@ def genuine(size: int) -> dict:
 
     unseen = levels.real_paths(size)
     result = {}
-    for count in ("100", "200", "400", "all"):
+    for count in ("100", "200", "400", "all", "plus"):
         apart, real = [], []
         for k in range(len(load_folds())):
             ids = training_ids(k, COUNTS[count])
@@ -167,7 +167,10 @@ def _order(name: str) -> tuple:
     if match is None:
         return (name, 0, 0)
     count = COUNTS[match["count"]]
-    size = 10_000 if count is None else count[1] - count[0] if isinstance(count, tuple) else count
+    if isinstance(count, Upto):
+        size = 10_000 + count.batch
+    else:
+        size = count[1] - count[0] if isinstance(count, tuple) else count
     return (match["kind"], size, int(match["step"]))
 
 

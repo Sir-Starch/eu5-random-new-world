@@ -2,6 +2,18 @@
  "about": "Fantasy land masks (white land, black sea), 1254 square, one grey channel.",
  "side": 1254,
  "land_level": 128,
+ "batches": [
+  {
+   "batch": 1,
+   "label": "2026-11-29",
+   "masks": 574
+  },
+  {
+   "batch": 2,
+   "label": "2026-12-02",
+   "masks": 46
+  }
+ ],
  "families": [
   "Generate 10 separate high-resolution square images of the most breathtaking, ima",
   "Generate 10 separate high-resolution square binary landmass masks of wildly imag",
@@ -51,11 +63,17 @@
   "Generate 10 separate high-resolution square landmass masks of geographically bel",
   "Generate 10 separate high-resolution square binary landmass masks of magnificent",
   "Generate 10 separate high-resolution square images, each depicting a completely",
-  "сгенерируй черно-белую маску (белая земля, черный фон) для какого-то невероятно"
+  "сгенерируй черно-белую маску (белая земля, черный фон) для какого-то невероятно",
+  "Generate 10 independent high-resolution square binary masks of magnificent fanta",
+  "Generate 10 independent high-resolution square binary masks of extraordinarily b",
+  "Generate 10 separate high-resolution square binary masks of spectacular fantasy",
+  "Generate 10 independent high-resolution square binary masks of extraordinary fan",
+  "Generate 10 separate high-resolution square binary masks of breathtaking fantasy"
  ],
  "masks": [
   {
    "id": 1,
+   "batch": 1,
    "original": "0001-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "df14b2d472ec3136c60bacd879957079f6ffd5603bdbe9162b37ec90be159b7c",
@@ -65,6 +83,7 @@
   },
   {
    "id": 2,
+   "batch": 1,
    "original": "0002-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "23af600ef5d9998ac72e8d6c4a97039aa3a2d81dcebcfdd9a0f861574aad8b0b",
@@ -74,6 +93,7 @@
   },
   {
    "id": 3,
+   "batch": 1,
    "original": "0003-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "377b6bc527022f9ae6f6b94da037429038d262f36e08c6abb9196578af02692a",
@@ -83,6 +103,7 @@
   },
   {
    "id": 4,
+   "batch": 1,
    "original": "0004-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "c9ab3a7fee14a2925c27afe04eeee9e698b59dfb6e44ff4958f41e6deef4165c",
@@ -92,6 +113,7 @@
   },
   {
    "id": 5,
+   "batch": 1,
    "original": "0005-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "15846bb1fd537f988cf91444b32888c03f10d78dbcb2920b7e9cfa7308ddeeee",
@@ -101,6 +123,7 @@
   },
   {
    "id": 6,
+   "batch": 1,
    "original": "0006-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "32d52c12ac7121e7624526bc4bb41c6eaca3bf6b3d8cdbf01d0eb77d68645e39",
@@ -110,6 +133,7 @@
   },
   {
    "id": 7,
+   "batch": 1,
    "original": "0007-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "4c2ec616b2a6a4f2629a4d27bbcc95be31006edf2f1df70d767b4c60f02d063c",
@@ -119,6 +143,7 @@
   },
   {
    "id": 8,
+   "batch": 1,
    "original": "0008-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "d54169be3171082d0fd540de3cfed35bf0842bebcb277ecec3556af16a99027a",
@@ -128,6 +153,7 @@
   },
   {
    "id": 9,
+   "batch": 1,
    "original": "0009-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "cabcfc535ead83cd04802f8419100dfff415e7c072bbc3b3415232ebb1a4b582",
@@ -137,6 +163,7 @@
   },
   {
    "id": 10,
+   "batch": 1,
    "original": "0010-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "577dedf37d55a85187ceb1744675dbe23663164dd885d16b472a97aa32677a60",
@@ -146,6 +173,7 @@
   },
   {
    "id": 11,
+   "batch": 1,
    "original": "0011-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "a736c218dff652706ddd98d89a1d189dc58fa03203917906dd8f3501d8b74a77",
@@ -155,6 +183,7 @@
   },
   {
    "id": 12,
+   "batch": 1,
    "original": "0012-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "e4bf5095153b2a1e1e24be026652920ebb7d86e02c912f4ea9f04bdd642c1c9b",
@@ -164,6 +193,7 @@
   },
   {
    "id": 13,
+   "batch": 1,
    "original": "0013-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "ac52e996ccb70ff2cbd1c002560a3195d78a5b811ebcc5ec569eafd771d5060b",
@@ -173,6 +203,7 @@
   },
   {
    "id": 14,
+   "batch": 1,
    "original": "0014-Generate 10 separate high-resolution square images of the most breathtaking, ima.png",
    "family": 0,
    "original_sha256": "e585fb1d78b9141044a203480643ee258062f11ef07543dca89fa1b14d935db2",
@@ -182,6 +213,7 @@
   },
   {
    "id": 15,
+   "batch": 1,
    "original": "0015-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "adfb2b7ee9267d87d8d27752c4cfec1a5aba509d44e6b89c5ae09fab134ef199",
@@ -191,6 +223,7 @@
   },
   {
    "id": 16,
+   "batch": 1,
    "original": "0016-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "a5a920570d47d23e70466e605c121dc149ea6149363d16f5832d727054d21b7a",
@@ -200,6 +233,7 @@
   },
   {
    "id": 17,
+   "batch": 1,
    "original": "0017-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "91287515fbebb887f5a940f11d76b51d8e42f9a634caac3105f28056648e6331",
@@ -209,6 +243,7 @@
   },
   {
    "id": 18,
+   "batch": 1,
    "original": "0018-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "8eadd482f46d68f3a116f600cfcb470e9fcdbbe3c254984ca8d9ab8f78e58784",
@@ -218,6 +253,7 @@
   },
   {
    "id": 19,
+   "batch": 1,
    "original": "0019-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "2e6295c81105862b022c6f961c9b29e1e498aafdf84d265577feb7e324fad818",
@@ -227,6 +263,7 @@
   },
   {
    "id": 20,
+   "batch": 1,
    "original": "0020-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "372b43504158ecc0f3c31294918f12eed51c5dac9ee6b275847f2b82c664addf",
@@ -236,6 +273,7 @@
   },
   {
    "id": 21,
+   "batch": 1,
    "original": "0021-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "904642de6a8d57660b78f0cded935650e67b31f63a8fe41bc9e1532a314781f9",
@@ -245,6 +283,7 @@
   },
   {
    "id": 22,
+   "batch": 1,
    "original": "0022-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "5d38664beefe0e7a6a96caf2e9d290e4507115c19dddb5a4eb2df177404a8878",
@@ -254,6 +293,7 @@
   },
   {
    "id": 23,
+   "batch": 1,
    "original": "0023-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "3fed92f42fbf359e2e3b20e2877219ce946aeab4eabda60e331ceec6436b2f41",
@@ -263,6 +303,7 @@
   },
   {
    "id": 24,
+   "batch": 1,
    "original": "0024-Generate 10 separate high-resolution square binary landmass masks of wildly imag.png",
    "family": 1,
    "original_sha256": "8d4bf30ff92b38b4f8a26eed00ea535cc5f0812ee59a67e01eeac23e9fbaa2de",
@@ -272,6 +313,7 @@
   },
   {
    "id": 25,
+   "batch": 1,
    "original": "0025-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "08be2f21e7ba48e8ab62bf24da39f654465dbae38b8cedb2f8634eaaa7b84701",
@@ -281,6 +323,7 @@
   },
   {
    "id": 26,
+   "batch": 1,
    "original": "0026-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "d43001cdb4aa903094a669a852174845b8293cb4d28cd3e68b2d2a37c47cbe69",
@@ -290,6 +333,7 @@
   },
   {
    "id": 27,
+   "batch": 1,
    "original": "0027-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "86f4be6be72e9309b0c90ce6771fef62fb418eb52dae251edb93eff6f4452bce",
@@ -299,6 +343,7 @@
   },
   {
    "id": 28,
+   "batch": 1,
    "original": "0028-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "57f5d6b54974939ddc9d33305c9b4156e3eada703423afa9134d3cf78aff271b",
@@ -308,6 +353,7 @@
   },
   {
    "id": 29,
+   "batch": 1,
    "original": "0029-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "b19121a3a789c56143d9568c07345189ff07774b0fc832e05fb09ee99a6318f9",
@@ -317,6 +363,7 @@
   },
   {
    "id": 30,
+   "batch": 1,
    "original": "0030-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "6e763f99d9be61e6adc6010b49b4bb8bc2f0db506d58cb60c6ee57abfcb6215f",
@@ -326,6 +373,7 @@
   },
   {
    "id": 31,
+   "batch": 1,
    "original": "0031-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "d5be4c5c8555f2d7e6a0a33f0feaeeebf3208ad96241a8dc31c660f34ade3d41",
@@ -335,6 +383,7 @@
   },
   {
    "id": 32,
+   "batch": 1,
    "original": "0032-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "9ad6c3cdf5cf766b2f37365987903fc1a17b77701cfbc4bf817f4131249cf384",
@@ -344,6 +393,7 @@
   },
   {
    "id": 33,
+   "batch": 1,
    "original": "0033-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "095dbd4c0527ff0996f8ee7b6e52c1c480fcc0cc98771edb54ebe35b71604b34",
@@ -353,6 +403,7 @@
   },
   {
    "id": 34,
+   "batch": 1,
    "original": "0034-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "03b06989eee883faba6b3ca8ae07764327d140e872d5c0230de7804b9fd7a0f2",
@@ -362,6 +413,7 @@
   },
   {
    "id": 35,
+   "batch": 1,
    "original": "0035-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "5844cc38b315d3016620418c1147eb21f6f8d759765c7720957e700c0b8d95f7",
@@ -371,6 +423,7 @@
   },
   {
    "id": 36,
+   "batch": 1,
    "original": "0036-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "84680fceb43489c935354494e970f2270aecdce88ffc28c4ed9360149c26fb41",
@@ -380,6 +433,7 @@
   },
   {
    "id": 37,
+   "batch": 1,
    "original": "0037-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "dfda581e17588db0c4c6f67c97bba395367d4a929afee86c28d4c8dbae487a0d",
@@ -389,6 +443,7 @@
   },
   {
    "id": 38,
+   "batch": 1,
    "original": "0038-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "8cb0a19e9339677e2ac54793d8216b3c35c51d631c21abd70ee59fb3af1ffc80",
@@ -398,6 +453,7 @@
   },
   {
    "id": 39,
+   "batch": 1,
    "original": "0039-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "94b4ec224750c9b14976b50085c2565615a6f1aa38088eaf9154753125c7d33f",
@@ -407,6 +463,7 @@
   },
   {
    "id": 40,
+   "batch": 1,
    "original": "0040-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "929ab3aaca528ea0283b4f0f4123a47a61a5019af25d2a4be1562e741f3c1d0b",
@@ -416,6 +473,7 @@
   },
   {
    "id": 41,
+   "batch": 1,
    "original": "0041-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "c4f90fffbdbe00d6cb5283c789c8658418c1af1d4f0ce96a311b5693b5d121f9",
@@ -425,6 +483,7 @@
   },
   {
    "id": 42,
+   "batch": 1,
    "original": "0042-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "e9ac162e59311cd08d7b7424cb359cf038a090787fa838627d0afe1a4df4703c",
@@ -434,6 +493,7 @@
   },
   {
    "id": 43,
+   "batch": 1,
    "original": "0043-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "e2efa0c9e79352ecd47ee5f46c8d980c10473e4e3c985d1a78ffc5ac00b1b828",
@@ -443,6 +503,7 @@
   },
   {
    "id": 44,
+   "batch": 1,
    "original": "0044-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "eea4eef9c68f17434d6d1d177e0cd6d0c4e4861755fcdff393172d88d8e5abac",
@@ -452,6 +513,7 @@
   },
   {
    "id": 45,
+   "batch": 1,
    "original": "0045-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "834e76fd77e637c01e26006619b41305c85d5066d05cf4370787ee326867cd22",
@@ -461,6 +523,7 @@
   },
   {
    "id": 46,
+   "batch": 1,
    "original": "0046-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "5244e366aedbc54e60751839ba4ca8edc2c2e76e2df5b80ca846e9cc764634ac",
@@ -470,6 +533,7 @@
   },
   {
    "id": 47,
+   "batch": 1,
    "original": "0047-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "98a4ae1dd8b992aab6a580d6d96a6967d1c0bf00c3cdcdb61bc938331b6f3e7d",
@@ -479,6 +543,7 @@
   },
   {
    "id": 48,
+   "batch": 1,
    "original": "0048-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "72b9be15b65569cb78a4e29aaa7626a266bfa43061e0db958b9b91a1d42bf558",
@@ -488,6 +553,7 @@
   },
   {
    "id": 49,
+   "batch": 1,
    "original": "0049-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "8224d2670aec41a287b893be640a26d57c0a80c99290ca5816d4a09a69b44f45",
@@ -497,6 +563,7 @@
   },
   {
    "id": 50,
+   "batch": 1,
    "original": "0050-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "79031e060008afc317f42093f182e8f26cb7cf6cb9a485ee00d8e3100c5e4d7e",
@@ -506,6 +573,7 @@
   },
   {
    "id": 51,
+   "batch": 1,
    "original": "0051-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "ec3efd0f0511f8140cf29a281dbe75a7186dabdd8dcb63af5d177864f2c63b62",
@@ -515,6 +583,7 @@
   },
   {
    "id": 52,
+   "batch": 1,
    "original": "0052-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "af90e3d2c602328088f47a3771d38aed8638f358e2b8de32e528f9795337d1fa",
@@ -524,6 +593,7 @@
   },
   {
    "id": 53,
+   "batch": 1,
    "original": "0053-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "53343d99b3233ad824b3c95af2e9e76b086965ea04376f4e6b98d9d4e7c77621",
@@ -533,6 +603,7 @@
   },
   {
    "id": 54,
+   "batch": 1,
    "original": "0054-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "41494f762abcf3bb7bafc51e831e3c8dccda429c37444d85cd9716551e1680ed",
@@ -542,6 +613,7 @@
   },
   {
    "id": 55,
+   "batch": 1,
    "original": "0055-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "e938ad934cc209dd26d5eb8a760955c5a3d0bc4bb4ca7dd08228020c480731f2",
@@ -551,6 +623,7 @@
   },
   {
    "id": 56,
+   "batch": 1,
    "original": "0056-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "d7430dbb99c3f04d3f9ff86bef5ec23e6a9d8c4c3488b0733ec9109f3de32e42",
@@ -560,6 +633,7 @@
   },
   {
    "id": 57,
+   "batch": 1,
    "original": "0057-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "786279d33bb96e5914d73a122cb577420fbcb5ca02f5587d284f7d648fe3d6f7",
@@ -569,6 +643,7 @@
   },
   {
    "id": 58,
+   "batch": 1,
    "original": "0058-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "29fcf0c0e22d7f27897d2c8b142871780c99344fb5052c8e036d8aeb77ef1273",
@@ -578,6 +653,7 @@
   },
   {
    "id": 59,
+   "batch": 1,
    "original": "0059-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "fa6455645289fb37fcacb89acbd5d7b09085769a44b67804ee125e1058f30277",
@@ -587,6 +663,7 @@
   },
   {
    "id": 60,
+   "batch": 1,
    "original": "0060-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "5d9f008ec85f691bcfe1021c960f08351c0afba98214ac05d3b6308e32b74ff4",
@@ -596,6 +673,7 @@
   },
   {
    "id": 61,
+   "batch": 1,
    "original": "0061-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "a385d20f6f38a650ab41091542d08661f33052df8964a21fad4e8b049fc3cc59",
@@ -605,6 +683,7 @@
   },
   {
    "id": 62,
+   "batch": 1,
    "original": "0062-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "60f1b0c664411ba63439f9760e293167d2c0eeab5f66f15ea0cc798d3b27afad",
@@ -614,6 +693,7 @@
   },
   {
    "id": 63,
+   "batch": 1,
    "original": "0063-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "910faf12e29392ccecb5f18dbb6c7c1c410e2518eb91611c1b427fc7463abc28",
@@ -623,6 +703,7 @@
   },
   {
    "id": 64,
+   "batch": 1,
    "original": "0064-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "5bca4fe076a6877ea8e046d256d940136d5eb7659874c598e22be73ab964623a",
@@ -632,6 +713,7 @@
   },
   {
    "id": 65,
+   "batch": 1,
    "original": "0065-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "14b183547261c1af82f0dda4aa017622b34c382f0921e8d1d393157071687650",
@@ -641,6 +723,7 @@
   },
   {
    "id": 66,
+   "batch": 1,
    "original": "0066-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "61a6d316f66459e9b92a5adc546c7d784bdf595462d97866b76604f3885bb84b",
@@ -650,6 +733,7 @@
   },
   {
    "id": 67,
+   "batch": 1,
    "original": "0067-Generate 10 independent high-resolution square binary masks of majestic fantasy.png",
    "family": 6,
    "original_sha256": "e6ba6bf2b99d9885d6a139c32c54e34becf95c1bdc23b01767f1eadc9883f58b",
@@ -659,6 +743,7 @@
   },
   {
    "id": 68,
+   "batch": 1,
    "original": "0068-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
    "family": 3,
    "original_sha256": "24012a5051742241cac97beda7dc2b100a5d733aa98ad314ac505edf4b4f12e1",
@@ -668,6 +753,7 @@
   },
   {
    "id": 69,
+   "batch": 1,
    "original": "0069-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "b831281c011fd4653ac5c83fb41cc568c33fcdb0624a7fbda53ae13e8efcaf73",
@@ -677,6 +763,7 @@
   },
   {
    "id": 70,
+   "batch": 1,
    "original": "0070-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "dd4e68f0a40a6d5eae5931e8cefa00ab0cf31ec12d7eb10dd77dee9ce7085b4e",
@@ -686,6 +773,7 @@
   },
   {
    "id": 71,
+   "batch": 1,
    "original": "0071-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "306df8b1c4d9cb9a8607946a4543a055d2464ea147962e6fce2f1fd4432a52a6",
@@ -695,6 +783,7 @@
   },
   {
    "id": 72,
+   "batch": 1,
    "original": "0072-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "f10f86e583fc7bcde020c1103f62a0b7c02dd646f8ac6ad11a75ec01359121e4",
@@ -704,6 +793,7 @@
   },
   {
    "id": 73,
+   "batch": 1,
    "original": "0073-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "3479dc2218460fa0533f047c8cc27e856fffe780c7d385631970a3670b66b5b4",
@@ -713,6 +803,7 @@
   },
   {
    "id": 74,
+   "batch": 1,
    "original": "0074-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "112f6c66cca64312e3908045e92cdae7e48b1b1d1ddb3f1a9050c282eb288cba",
@@ -722,6 +813,7 @@
   },
   {
    "id": 75,
+   "batch": 1,
    "original": "0075-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "beadcbe74471d6114a0e24a97f95dfd3c4ff61a4f54687ff2be4eaa05d7cacee",
@@ -731,6 +823,7 @@
   },
   {
    "id": 76,
+   "batch": 1,
    "original": "0076-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "94e3e644da846dcf67b79c0c4a0895d0a73fcdf2e2e9e03a9e89e8e2b627eba0",
@@ -740,6 +833,7 @@
   },
   {
    "id": 77,
+   "batch": 1,
    "original": "0077-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "f8acccf2c2890d3a32092f912b7ac9e7d782d65a37277196d1f8862c576d9d00",
@@ -749,6 +843,7 @@
   },
   {
    "id": 78,
+   "batch": 1,
    "original": "0078-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "91a6ebdb3bac72ea95c3223967a06acb9f39a1573346366802d684e4917a1388",
@@ -758,6 +853,7 @@
   },
   {
    "id": 79,
+   "batch": 1,
    "original": "0079-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "61aee7cec24eb63b57d6640d8a1e39f24c6bbac292dcea7324db4b171d399d4f",
@@ -767,6 +863,7 @@
   },
   {
    "id": 80,
+   "batch": 1,
    "original": "0080-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "fee39c283c8f3d6823eb7a18aff55bb75a4b27a9036329ed47159d5e04880a4b",
@@ -776,6 +873,7 @@
   },
   {
    "id": 81,
+   "batch": 1,
    "original": "0081-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "c03efc79816a12d1a13972ef624b86e234aac394eda0f7808fcee133f07f77c7",
@@ -785,6 +883,7 @@
   },
   {
    "id": 82,
+   "batch": 1,
    "original": "0082-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "6206aa997316bbb07bdfc1dd8b03652ecfeff34999be2b2884bacff9e591b962",
@@ -794,6 +893,7 @@
   },
   {
    "id": 83,
+   "batch": 1,
    "original": "0083-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "db818620d0f7fb25c35c1a8851bbfd6c340f8671428b263ba5f0e083f959dd6e",
@@ -803,6 +903,7 @@
   },
   {
    "id": 84,
+   "batch": 1,
    "original": "0084-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "5ed0079f83ab57e42cf5b27387dec25ef1ec15ac0efb564f85bab15280910221",
@@ -812,6 +913,7 @@
   },
   {
    "id": 85,
+   "batch": 1,
    "original": "0085-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "50cb259b983c35c0357d8a45da2b426fbc08fd2d9eada18abc2fd6ffb7cd2eed",
@@ -821,6 +923,7 @@
   },
   {
    "id": 86,
+   "batch": 1,
    "original": "0086-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "759c8745f20f6050509a18732d0c591785fcd155408cdcf10741f1c86c67def0",
@@ -830,6 +933,7 @@
   },
   {
    "id": 87,
+   "batch": 1,
    "original": "0087-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "b846b3422c3fb67ab1a01f686d2cf2a104cf5edb744ed0c6ea74b3c8f278e189",
@@ -839,6 +943,7 @@
   },
   {
    "id": 88,
+   "batch": 1,
    "original": "0088-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "73ac1896d59adc1189ca4e199ee7960eb9d2e4654a1c81cfcd32edc50fc8383f",
@@ -848,6 +953,7 @@
   },
   {
    "id": 89,
+   "batch": 1,
    "original": "0089-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "aa5994d5dd4ee74c3067128bea0d0a9a33689b361df33bd36cd747a95b3f66e3",
@@ -857,6 +963,7 @@
   },
   {
    "id": 90,
+   "batch": 1,
    "original": "0090-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "0fda36cab1424559372086200db31d0ff8768cefd33fdb84fc9afc9a9806d2be",
@@ -866,6 +973,7 @@
   },
   {
    "id": 91,
+   "batch": 1,
    "original": "0091-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "53220d1478ac9c1ddba748e022d54bbd264c22185227d277a9e4954cb08e9e43",
@@ -875,6 +983,7 @@
   },
   {
    "id": 92,
+   "batch": 1,
    "original": "0092-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "a37d1a62a17e64a81d626e0069f861d802d3a3baae5d09f8cfb9dbfb8fac194a",
@@ -884,6 +993,7 @@
   },
   {
    "id": 93,
+   "batch": 1,
    "original": "0093-Generate 10 independent high-resolution square binary masks of enormous fantasy.png",
    "family": 4,
    "original_sha256": "effa13dfcd6d80b88235fc4ccd1abbd8419f50e4f88f196ed6b7fa49d0eea2a0",
@@ -893,6 +1003,7 @@
   },
   {
    "id": 94,
+   "batch": 1,
    "original": "0094-Generate 10 separate high-resolution square images of extraordinarily beautiful.png",
    "family": 5,
    "original_sha256": "d60cdcd5eaba4ef020d9933509de7235cd2cb9bee0a9bbc17b7f45e3b1f56a58",
@@ -902,6 +1013,7 @@
   },
   {
    "id": 95,
+   "batch": 1,
    "original": "0095-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "ccb025f8b58fc01f1e687bb87d1cff3cdc57b3a3abc0c9df03a9a4a182996b48",
@@ -911,6 +1023,7 @@
   },
   {
    "id": 96,
+   "batch": 1,
    "original": "0096-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "550ca16df47c47fbef2a06959fb1d0f5d80ed28d2f7265f9123121dfccffe05c",
@@ -920,6 +1033,7 @@
   },
   {
    "id": 97,
+   "batch": 1,
    "original": "0097-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "e04ff0c34de3fc0e2924365655ce4bf9924353d9842ac17b100b1b36e781b9ef",
@@ -929,6 +1043,7 @@
   },
   {
    "id": 98,
+   "batch": 1,
    "original": "0098-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "81dbb1b5fff7d026570a39858e9d64d433a80ad2cf2a9cff93ec636332032dd5",
@@ -938,6 +1053,7 @@
   },
   {
    "id": 99,
+   "batch": 1,
    "original": "0099-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "8f371330380eff45ef8131a46307dd38008792e7b101fc56af124bcb98c4d55f",
@@ -947,6 +1063,7 @@
   },
   {
    "id": 100,
+   "batch": 1,
    "original": "0100-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "c9311d913340fbe0794d09bc0244c8e33f45bdc50ff71c4f6366d92b1b56da47",
@@ -956,6 +1073,7 @@
   },
   {
    "id": 101,
+   "batch": 1,
    "original": "0101-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "71d59097ace864e03a0e1d38a3389c4101b8df8ccdf0b67d6f57d4560533c651",
@@ -965,6 +1083,7 @@
   },
   {
    "id": 102,
+   "batch": 1,
    "original": "0102-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "356fb1044052282d90494120018de99e06f744c7b4726fce935cd7eecbcbef72",
@@ -974,6 +1093,7 @@
   },
   {
    "id": 103,
+   "batch": 1,
    "original": "0103-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "4ae694f4dec97bd57ec4d6c9ac1e5c56268c3fdab9183b2612e7f82f9f140cc2",
@@ -983,6 +1103,7 @@
   },
   {
    "id": 104,
+   "batch": 1,
    "original": "0104-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "5e95bf712c404f1cbbce35ce328497b5cccdc7447887a75cbb0ef5893ce1c610",
@@ -992,6 +1113,7 @@
   },
   {
    "id": 105,
+   "batch": 1,
    "original": "0105-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "b0cbc5d6c5b10ba80e940e54a08a4dead3bb7bc3dfceffb81cc9cb137ca7b52f",
@@ -1001,6 +1123,7 @@
   },
   {
    "id": 106,
+   "batch": 1,
    "original": "0106-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "a7fe69c48b7cc38057ebfa4eb88ab4b4ea02e8599fc83c9dd5416e893e8825ed",
@@ -1010,6 +1133,7 @@
   },
   {
    "id": 107,
+   "batch": 1,
    "original": "0107-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "cd35fa757d17ad042d230aa5b2ef6b404b8d41b49402872bea4a3fb65486d820",
@@ -1019,6 +1143,7 @@
   },
   {
    "id": 108,
+   "batch": 1,
    "original": "0108-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "b8626d6a615c734b1d3673e6d8edcedb3113f7f52719505e8a292e67ba1e75fb",
@@ -1028,6 +1153,7 @@
   },
   {
    "id": 109,
+   "batch": 1,
    "original": "0109-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "119dd8f5e49ce1f4bc7755e4dd36667403a249e6a9d262c951cdd804d6976e03",
@@ -1037,6 +1163,7 @@
   },
   {
    "id": 110,
+   "batch": 1,
    "original": "0110-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "752317ac3535a8a450daad95192d6ef29a4060e501b98ed4775027cc44f63e52",
@@ -1046,6 +1173,7 @@
   },
   {
    "id": 111,
+   "batch": 1,
    "original": "0111-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "ead5aef91c12c01b820151531949ecc4b565691150af939502c23da3527ef8b8",
@@ -1055,6 +1183,7 @@
   },
   {
    "id": 112,
+   "batch": 1,
    "original": "0112-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "a23adf4d13af669677f9d3802bcc0c9d8c1e39f4683468614dbc18769c6c3ad8",
@@ -1064,6 +1193,7 @@
   },
   {
    "id": 113,
+   "batch": 1,
    "original": "0113-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "5f06de0cdef288f33f52da487103e387d34d7b18edb0d98832c1eca399585350",
@@ -1073,6 +1203,7 @@
   },
   {
    "id": 114,
+   "batch": 1,
    "original": "0114-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "66aa5c72a9974d4733d6370abffcf53a7ad9609a079b99b18a16f139915d1da8",
@@ -1082,6 +1213,7 @@
   },
   {
    "id": 115,
+   "batch": 1,
    "original": "0115-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "c6367e7efc3789e1c1ce83f3b223749b73650a05c9354c772e5e7e4fc342850d",
@@ -1091,6 +1223,7 @@
   },
   {
    "id": 116,
+   "batch": 1,
    "original": "0116-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "6103bff711972fbed75ef68943f05e2698989abf75739d003c400b144d70484f",
@@ -1100,6 +1233,7 @@
   },
   {
    "id": 117,
+   "batch": 1,
    "original": "0117-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "9b0f6681b8c91e344a1f256151dc8b0bf7a9a8748c8e8898b1da433cf742a487",
@@ -1109,6 +1243,7 @@
   },
   {
    "id": 118,
+   "batch": 1,
    "original": "0118-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "05eb5a8a8ace1098034b2cc3200a3f0078aa643a97eb10104c30e92d98fbb173",
@@ -1118,6 +1253,7 @@
   },
   {
    "id": 119,
+   "batch": 1,
    "original": "0119-Generate 10 separate high-resolution square binary masks of extraordinary fantas.png",
    "family": 9,
    "original_sha256": "33e592d3d252a0aff1883c1eb448c860aa2c62a4b81a6aac68b64e41b6a7413d",
@@ -1127,6 +1263,7 @@
   },
   {
    "id": 120,
+   "batch": 1,
    "original": "0120-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "0c02386987a39bf034c515c5a51befdf24c8d8fb7cdb783dd4521516e3082300",
@@ -1136,6 +1273,7 @@
   },
   {
    "id": 121,
+   "batch": 1,
    "original": "0121-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "dc5f99dcfc4e4eeeb06276e6bf3d6b53f53896d041f5a1aa09681934061987cc",
@@ -1145,6 +1283,7 @@
   },
   {
    "id": 122,
+   "batch": 1,
    "original": "0122-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "0551e8814a75ca49d0f836daf08776bb16dc5cf005a2068714a7d21c8eaf012d",
@@ -1154,6 +1293,7 @@
   },
   {
    "id": 123,
+   "batch": 1,
    "original": "0123-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "35896623b9429e9b8b6ab9c55122a1aef3f38b61335b880733ef9af1e88dbdc1",
@@ -1163,6 +1303,7 @@
   },
   {
    "id": 124,
+   "batch": 1,
    "original": "0124-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "01e1cfac0dd189138e20522c152ec29fe7689062bc9a0d4c0a06daaee301a96a",
@@ -1172,6 +1313,7 @@
   },
   {
    "id": 125,
+   "batch": 1,
    "original": "0125-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "0c1c7a00fe2a2ac83811ccc0ab860989bc295a6b146893b8f925adee9a671087",
@@ -1181,6 +1323,7 @@
   },
   {
    "id": 126,
+   "batch": 1,
    "original": "0126-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "9727fa88e58dd8644b7489cd50f9f84ef12dd881549d3320d9fcc8904b0a50e1",
@@ -1190,6 +1333,7 @@
   },
   {
    "id": 127,
+   "batch": 1,
    "original": "0127-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "2bbc0cf75829be5e1d112a9e8de4b9de9d12c41070dc8fadba92416049cf8294",
@@ -1199,6 +1343,7 @@
   },
   {
    "id": 128,
+   "batch": 1,
    "original": "0128-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "50610a9984d721baa97948c7fba7c7baa439d7bd76bb130563ce8b153e130628",
@@ -1208,6 +1353,7 @@
   },
   {
    "id": 129,
+   "batch": 1,
    "original": "0129-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "241bd924dcfe64d2fdef9811fcc4f03d054713b8b5fa2737e4a2fa2a0d6a4c64",
@@ -1217,6 +1363,7 @@
   },
   {
    "id": 130,
+   "batch": 1,
    "original": "0130-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "5da06ea48aeea7ad8f0c6b0340a88768118bb9430e954987532da76c5e47f896",
@@ -1226,6 +1373,7 @@
   },
   {
    "id": 131,
+   "batch": 1,
    "original": "0131-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "f2f1709e6f409455b16bba907a5e1ed3ac9f5436f692345b4d22d9eab2917f54",
@@ -1235,6 +1383,7 @@
   },
   {
    "id": 132,
+   "batch": 1,
    "original": "0132-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "ea338700b759921f2ff3c78b585f854b95513e3951af90ac4c6ebf0adc741624",
@@ -1244,6 +1393,7 @@
   },
   {
    "id": 133,
+   "batch": 1,
    "original": "0133-Generate 10 separate high-resolution square binary masks of breathtaking otherwo.png",
    "family": 7,
    "original_sha256": "1365c80724624d5538933210e7cfa47266feeaa8536adca807c0797180c86f95",
@@ -1253,6 +1403,7 @@
   },
   {
    "id": 134,
+   "batch": 1,
    "original": "0134-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "4fefe26980f53e93002f81266c1aea3f2bf4a2121e264c49c3f8af346912ab7c",
@@ -1262,6 +1413,7 @@
   },
   {
    "id": 135,
+   "batch": 1,
    "original": "0135-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "76ce9ae52c91523bead5b6a88087f689322a9e3561fb9a9735f556e82cbe9883",
@@ -1271,6 +1423,7 @@
   },
   {
    "id": 136,
+   "batch": 1,
    "original": "0136-Generate 10 independent high-resolution square images of dramatic fantasy contin.png",
    "family": 8,
    "original_sha256": "26f2a2da5695914b7bd5c0f6dc71a9361e477f5fa3ce07c1457f33deb9ec8ac9",
@@ -1280,6 +1433,7 @@
   },
   {
    "id": 137,
+   "batch": 1,
    "original": "0137-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "d7a8d6ee8243c07160c6e1759fa2a3e333787c2eca5e920abd55b77246639d20",
@@ -1289,6 +1443,7 @@
   },
   {
    "id": 138,
+   "batch": 1,
    "original": "0138-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "e8e2a32ca652fff0d22ba71ea77e6d965e0c33eb42b046c13898e0a9afe15f1d",
@@ -1298,6 +1453,7 @@
   },
   {
    "id": 139,
+   "batch": 1,
    "original": "0139-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "d6db71f55cb8eeb03a1e93ee766d6a5fa2d5fec4a5e3458a3691844d2ddefc95",
@@ -1307,6 +1463,7 @@
   },
   {
    "id": 140,
+   "batch": 1,
    "original": "0140-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "81eeb7ac6050b835f0fda758f9a994dfd1c2f9a61d004e07eaf2be16756878a7",
@@ -1316,6 +1473,7 @@
   },
   {
    "id": 141,
+   "batch": 1,
    "original": "0141-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "d404e230ac3b1e7e1c11ea8a47e8e386094a269eefdbddf867d210b901bc0314",
@@ -1325,6 +1483,7 @@
   },
   {
    "id": 142,
+   "batch": 1,
    "original": "0142-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "d57fd88311cf948972cafb2e6daf48aac82ac469415ff7ad569ed2423c063447",
@@ -1334,6 +1493,7 @@
   },
   {
    "id": 143,
+   "batch": 1,
    "original": "0143-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "c7899e7f9040c6a3d2028d318501923a1a1ae95ab426e41e3c31abf1afc03084",
@@ -1343,6 +1503,7 @@
   },
   {
    "id": 144,
+   "batch": 1,
    "original": "0144-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "a34fc56271957fc97782e44f4ea56bc5a3024d285b94c82db36b0164c237d23c",
@@ -1352,6 +1513,7 @@
   },
   {
    "id": 145,
+   "batch": 1,
    "original": "0145-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "f06c882fb4ffc0cc19ab472868e8afdf508f3bfb61bb250a76fa60f72f27e509",
@@ -1361,6 +1523,7 @@
   },
   {
    "id": 146,
+   "batch": 1,
    "original": "0146-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "327507a55351997f73941465e75c6c5ec119dd479920699460cda7f7cf558f5c",
@@ -1370,6 +1533,7 @@
   },
   {
    "id": 147,
+   "batch": 1,
    "original": "0147-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "5af8a4f51ea8071e1240533635282875d095cf22bad3c85421e20f4e08fade13",
@@ -1379,6 +1543,7 @@
   },
   {
    "id": 148,
+   "batch": 1,
    "original": "0148-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "2b8628aab28fd2a935d673c736ce52246e649647248fbaa1c97efefc2df9edc9",
@@ -1388,6 +1553,7 @@
   },
   {
    "id": 149,
+   "batch": 1,
    "original": "0149-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "bafd49e1eecfb50e45e13ccc47be9448854213fcff1cb2a1decb3aa0603dd6ba",
@@ -1397,6 +1563,7 @@
   },
   {
    "id": 150,
+   "batch": 1,
    "original": "0150-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "4e6c0ebec857476057abed7d336020d1d8ffb0b517343062a1729a73bcf79365",
@@ -1406,6 +1573,7 @@
   },
   {
    "id": 151,
+   "batch": 1,
    "original": "0151-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "e0488fcb960f2e29b1739a15ab1c657a6fc7099543e841e999609d4ca7cd5353",
@@ -1415,6 +1583,7 @@
   },
   {
    "id": 152,
+   "batch": 1,
    "original": "0152-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "ec55d5857e9b4f584a035cc1c8b3d3cef2286eaf6b1535bc26cfd31562df4bc8",
@@ -1424,6 +1593,7 @@
   },
   {
    "id": 153,
+   "batch": 1,
    "original": "0153-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "9e75a73ea6287133d25099926e209932dc512fdab392f2eb942ae57c199521db",
@@ -1433,6 +1603,7 @@
   },
   {
    "id": 154,
+   "batch": 1,
    "original": "0154-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "a07495972de823f4616f50e694eae7936a8984458302f3403cd040409f11e7b2",
@@ -1442,6 +1613,7 @@
   },
   {
    "id": 155,
+   "batch": 1,
    "original": "0155-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "eb5956ae7d5180678d597646b63af10295370837ba70a3c1db704443e5705429",
@@ -1451,6 +1623,7 @@
   },
   {
    "id": 156,
+   "batch": 1,
    "original": "0156-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "0e13904fba908bc3a28d160caa4b1767ef8ed7d3d8874f5883828f368c65dee8",
@@ -1460,6 +1633,7 @@
   },
   {
    "id": 157,
+   "batch": 1,
    "original": "0157-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "4ade2a0a7dfef14c4c2f4f7aeae2f026b31e6c832556f8bc54a492505417445a",
@@ -1469,6 +1643,7 @@
   },
   {
    "id": 158,
+   "batch": 1,
    "original": "0158-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "630a25d29b3f3e7fb874d59f301594300c1052b137c3d7991a755302a7898c71",
@@ -1478,6 +1653,7 @@
   },
   {
    "id": 159,
+   "batch": 1,
    "original": "0159-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "aada52c954ebec0ec72e7f0bea4fafa7eb7e0b19363a85c2c4cb10c8989b7f0b",
@@ -1487,6 +1663,7 @@
   },
   {
    "id": 160,
+   "batch": 1,
    "original": "0160-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "732735a09251dcefbcae9f7cb01eae708e9b1a6965c4d1847dd90fcea112bf3c",
@@ -1496,6 +1673,7 @@
   },
   {
    "id": 161,
+   "batch": 1,
    "original": "0161-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "1f4500a4805517969d3a6b89002884a685ffbbc278b8060edd761f58729a777e",
@@ -1505,6 +1683,7 @@
   },
   {
    "id": 162,
+   "batch": 1,
    "original": "0162-Generate 10 independent high-resolution square images of beautiful fantasy conti.png",
    "family": 11,
    "original_sha256": "1acf36b230261a81dd7b1c1a14b0e75b19a9ecb263e46d0a4411f209e2a9b2b0",
@@ -1514,6 +1693,7 @@
   },
   {
    "id": 163,
+   "batch": 1,
    "original": "0163-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "b92ceb683ec71e5f3ab8c71424b72b4bd3f9c8a9d193001b0cf9a1022bd69c43",
@@ -1523,6 +1703,7 @@
   },
   {
    "id": 164,
+   "batch": 1,
    "original": "0164-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "851e2375a9f90f84558c654eb01fbe666256a512b6607510a1dd82b3087b299c",
@@ -1532,6 +1713,7 @@
   },
   {
    "id": 165,
+   "batch": 1,
    "original": "0165-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "69e3aaab1863e2bfb1e06b53c6153a4084d79bc9ac5d03128790140f21c2519c",
@@ -1541,6 +1723,7 @@
   },
   {
    "id": 166,
+   "batch": 1,
    "original": "0166-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "d94a5293830306a92458f2d11892af46cc053da357ddd578aaffbaceb4047b77",
@@ -1550,6 +1733,7 @@
   },
   {
    "id": 167,
+   "batch": 1,
    "original": "0167-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "b28143c44884fa6d145982e9d69cf71e85d49de363203eadd69a8f0c2e8e8d02",
@@ -1559,6 +1743,7 @@
   },
   {
    "id": 168,
+   "batch": 1,
    "original": "0168-Generate 10 separate high-resolution square binary masks of ocean-dominated fant.png",
    "family": 12,
    "original_sha256": "f23c12e2b758e05730878e787a4081492e27704697232a0605443187e3e949e6",
@@ -1568,6 +1753,7 @@
   },
   {
    "id": 169,
+   "batch": 1,
    "original": "0169-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "fe9df31af5e1966bfed647d9fd2793120981f52a05ecc70602a1e3600399d78f",
@@ -1577,6 +1763,7 @@
   },
   {
    "id": 170,
+   "batch": 1,
    "original": "0170-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "6c9fa5f645a7f4d3ca51245ce402e2f8bb292e99620f4c61edd0e913e0966dcf",
@@ -1586,6 +1773,7 @@
   },
   {
    "id": 171,
+   "batch": 1,
    "original": "0171-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "ea5b747f35e9d83864504f04e9cf64fbd516ea25f74ce92827e97e0bf26efb68",
@@ -1595,6 +1783,7 @@
   },
   {
    "id": 172,
+   "batch": 1,
    "original": "0172-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "5c738a487872f1b15ec5ddb5619332c67d442949357b57c2deb7e45b8c1de729",
@@ -1604,6 +1793,7 @@
   },
   {
    "id": 173,
+   "batch": 1,
    "original": "0173-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "c672425e0edd5a5780f8e163171cb5765291c92f01facf67b2108292b27b9405",
@@ -1613,6 +1803,7 @@
   },
   {
    "id": 174,
+   "batch": 1,
    "original": "0174-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "aa26746e8543d334b0dd213f10792678a4ec82c858165ee2f3042f65cc7e6675",
@@ -1622,6 +1813,7 @@
   },
   {
    "id": 175,
+   "batch": 1,
    "original": "0175-Generate 10 independent high-resolution square images of extraordinary fantasy c.png",
    "family": 2,
    "original_sha256": "9b01221d0aa60d97fb9c6e2888f85e9ac3e72930ba0ba83e933df839f9fe17f8",
@@ -1631,6 +1823,7 @@
   },
   {
    "id": 176,
+   "batch": 1,
    "original": "0176-Generate 10 separate high-resolution square binary masks of magnificent fantasy.png",
    "family": 10,
    "original_sha256": "bdff3827c2efeb71c3af7e8a832d9cb0e9f85e9b5c0f8fc7d0dad10d58607ade",
@@ -1640,6 +1833,7 @@
   },
   {
    "id": 177,
+   "batch": 1,
    "original": "0177-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "f19b3a7f36763736420aa3d8751b6e5a1867ba6f79a9c04fad39d4a68d2085d1",
@@ -1649,6 +1843,7 @@
   },
   {
    "id": 178,
+   "batch": 1,
    "original": "0178-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "c05327827038bd2c80886ad12fec043b9585822f2832daedc9c5ad54c1d86ce8",
@@ -1658,6 +1853,7 @@
   },
   {
    "id": 179,
+   "batch": 1,
    "original": "0179-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "2d57b7432e291e42fdb67719bd9835cf294cfe94e399a33a6b002c6d7142c338",
@@ -1667,6 +1863,7 @@
   },
   {
    "id": 180,
+   "batch": 1,
    "original": "0180-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "b604f576412f351d56f2f57da9519abc19246328963fb2390f6cd5e20c6348f7",
@@ -1676,6 +1873,7 @@
   },
   {
    "id": 181,
+   "batch": 1,
    "original": "0181-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "ece0006b9e1184fdfc9725f8e9083af66aa718b19d1c1c7f2dc8375ba897b14a",
@@ -1685,6 +1883,7 @@
   },
   {
    "id": 182,
+   "batch": 1,
    "original": "0182-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "e7b3e7d11a025d30b46aadb87242978f3293760ed6d146516e640c64abe30916",
@@ -1694,6 +1893,7 @@
   },
   {
    "id": 183,
+   "batch": 1,
    "original": "0183-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "4ffc8817fdefc00d93f39537db4cbbf91a273047e4f31c3fefd9227424922cba",
@@ -1703,6 +1903,7 @@
   },
   {
    "id": 184,
+   "batch": 1,
    "original": "0184-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "e0e5871e5544108546d97f1d1231206a9613d46518487cf8dc1c155692127fbd",
@@ -1712,6 +1913,7 @@
   },
   {
    "id": 185,
+   "batch": 1,
    "original": "0185-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "57eaa9ffb11fa5334a2bd69080ebd771a058ddb7added21020c3d1a8a00d7eec",
@@ -1721,6 +1923,7 @@
   },
   {
    "id": 186,
+   "batch": 1,
    "original": "0186-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "b9f0516ca3c6615b6180749a1ef00cf2920ff3ea9ed62971fe67c6a22b715a25",
@@ -1730,6 +1933,7 @@
   },
   {
    "id": 187,
+   "batch": 1,
    "original": "0187-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "aa30c4ba2122b072f94847ca16a9d97938b2f0efa39a8d23c54c2026e7ffb452",
@@ -1739,6 +1943,7 @@
   },
   {
    "id": 188,
+   "batch": 1,
    "original": "0188-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "37d99409da134ae05bc348a14e68cda6b746a7ccffdcb96a36cd97bcbd74afbe",
@@ -1748,6 +1953,7 @@
   },
   {
    "id": 189,
+   "batch": 1,
    "original": "0189-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "b662ca652928b9e8d05ede043c0c239328b908965b19cf33a5244644d84317ec",
@@ -1757,6 +1963,7 @@
   },
   {
    "id": 190,
+   "batch": 1,
    "original": "0190-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "6d84bfe9378262b2d299db16518f0cc70a34a056cba978f9c90dab498efef020",
@@ -1766,6 +1973,7 @@
   },
   {
    "id": 191,
+   "batch": 1,
    "original": "0191-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "f3121ca80b1217eccbde358ba147fe5bf419ffc9cce83dc88d2add29d07cf26e",
@@ -1775,6 +1983,7 @@
   },
   {
    "id": 192,
+   "batch": 1,
    "original": "0192-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "f6675c3494c4cbd5fedf2b4fa355278bc5988c6e41107d8d0a6ec4a6ed72ec32",
@@ -1784,6 +1993,7 @@
   },
   {
    "id": 193,
+   "batch": 1,
    "original": "0193-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "0aebabd8c9ea5afda4b990344f5956d9ccf9b2ce6fa0fd9f2466e51ad0baa188",
@@ -1793,6 +2003,7 @@
   },
   {
    "id": 194,
+   "batch": 1,
    "original": "0194-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "41fadc8dd34efe6a7b422e840348f2cae276b42de821999d043240f1c9ed885e",
@@ -1802,6 +2013,7 @@
   },
   {
    "id": 195,
+   "batch": 1,
    "original": "0195-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "21d0f6d1d63cd96dca39ded71bfb94eeb7815b9b7b14a53fa9db6c31c0a901c1",
@@ -1811,6 +2023,7 @@
   },
   {
    "id": 196,
+   "batch": 1,
    "original": "0196-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "b1b44454ff21251e08f3f4e0dbb271e2fbab29a44de1596156298123f6c3face",
@@ -1820,6 +2033,7 @@
   },
   {
    "id": 197,
+   "batch": 1,
    "original": "0197-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "fb6cb71909fe2a2f2b66e92a823febef4af834204c9ab2f2174b323b9fd11d0f",
@@ -1829,6 +2043,7 @@
   },
   {
    "id": 198,
+   "batch": 1,
    "original": "0198-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "0414551718dffd68c1a3fe147e3800b6e7a8e02359ce643344252a58c418bf74",
@@ -1838,6 +2053,7 @@
   },
   {
    "id": 199,
+   "batch": 1,
    "original": "0199-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "6a05646667b5e7b2f10cf765a11881c402efc057d22bb42eace797ba983004bf",
@@ -1847,6 +2063,7 @@
   },
   {
    "id": 200,
+   "batch": 1,
    "original": "0200-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "0fc038a99212b2db8c7a155fb4c943393b7658b783415d936c3db7c4075d2a30",
@@ -1856,6 +2073,7 @@
   },
   {
    "id": 201,
+   "batch": 1,
    "original": "0201-Generate 10 separate high-resolution square landmass masks of extraordinary fant.png",
    "family": 14,
    "original_sha256": "0e629cda6ba40ba92a532f1ac7eca4c2ba998659e2d5218ce1be7f6d61e63cbf",
@@ -1865,6 +2083,7 @@
   },
   {
    "id": 202,
+   "batch": 1,
    "original": "0202-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "64aa4743b58b70fee37ca4ec275bffd8b772dea3f41f5c6417c527a30ab12dcc",
@@ -1874,6 +2093,7 @@
   },
   {
    "id": 203,
+   "batch": 1,
    "original": "0203-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "8cdfb6ba0ac4515dcd3c6fc7ada9db7bad9b6d4ad9662ce3266b0bc6d835e517",
@@ -1883,6 +2103,7 @@
   },
   {
    "id": 204,
+   "batch": 1,
    "original": "0204-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "4360e7275bbc0d0ceb0a72ebd3ed769e2de6e82757bb5b506ffd4a08459630cf",
@@ -1892,6 +2113,7 @@
   },
   {
    "id": 205,
+   "batch": 1,
    "original": "0205-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "19557f3682b9fc4e46945777f396af446077eabc157e54a4d0e85a2f43c0aef1",
@@ -1901,6 +2123,7 @@
   },
   {
    "id": 206,
+   "batch": 1,
    "original": "0206-Generate 10 independent high-resolution square binary masks of fantasy continent.png",
    "family": 13,
    "original_sha256": "56ea0a951db798cb523a7eeee87c997dd8a4b928add1abd1555db4ddfaf67aa1",
@@ -1910,6 +2133,7 @@
   },
   {
    "id": 207,
+   "batch": 1,
    "original": "0207-Generate 10 separate high-resolution square binary masks of beautiful fantasy wo.png",
    "family": 16,
    "original_sha256": "b74512477ab563ad6bfeb88223b246c8c8400f51842130f34918f6004dab1faa",
@@ -1919,6 +2143,7 @@
   },
   {
    "id": 208,
+   "batch": 1,
    "original": "0208-Generate 10 independent high-resolution square images of magnificent fantasy wor.png",
    "family": 17,
    "original_sha256": "515ac768899a4798aea127b5856e44c57292055d441cde98a6371021edf94d49",
@@ -1928,6 +2153,7 @@
   },
   {
    "id": 209,
+   "batch": 1,
    "original": "0209-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "78b1e878dcb3415de4a6f641e63da4bde7b2535d331c156ebee2838d54cb824b",
@@ -1937,6 +2163,7 @@
   },
   {
    "id": 210,
+   "batch": 1,
    "original": "0210-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "824f78efbc018976554fb1e304c2721ae146adef74fbb30e455790d4adf8b6c4",
@@ -1946,6 +2173,7 @@
   },
   {
    "id": 211,
+   "batch": 1,
    "original": "0211-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "d3556c0f5604bbba3ddaeeaddb4e9e63e4f51430c360664674b4bf8bd6b3435e",
@@ -1955,6 +2183,7 @@
   },
   {
    "id": 212,
+   "batch": 1,
    "original": "0212-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "1198feb887f37e48abf61ca35d5ff0a7e68740998c0e7bf8808e9b5062b8fa4c",
@@ -1964,6 +2193,7 @@
   },
   {
    "id": 213,
+   "batch": 1,
    "original": "0213-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "df468088b7b865135a2eae4ed17989855b38d436acba433576cd656d681525da",
@@ -1973,6 +2203,7 @@
   },
   {
    "id": 214,
+   "batch": 1,
    "original": "0214-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "ee7bbff34fc202e4b3253959bb6a402c42a4c77a2851744cebe06d735ae87c07",
@@ -1982,6 +2213,7 @@
   },
   {
    "id": 215,
+   "batch": 1,
    "original": "0215-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "45a5fadb845b88861ce6c70c5647b18a8355da8d0e8f4ffedab5c755ae00cf51",
@@ -1991,6 +2223,7 @@
   },
   {
    "id": 216,
+   "batch": 1,
    "original": "0216-Generate 10 separate high-resolution square binary masks of beautiful fantasy wo.png",
    "family": 16,
    "original_sha256": "18a35ed54d358565ae2bf099579bd348d28acd3ad46f1132d1fb9142d3bc35f6",
@@ -2000,6 +2233,7 @@
   },
   {
    "id": 217,
+   "batch": 1,
    "original": "0217-Generate 10 separate high-resolution square binary masks of beautiful fantasy wo.png",
    "family": 16,
    "original_sha256": "3c221c8f8077742b7ccb873f95e27ac0a44e229ae7a59304bb4f970c18ae3ddc",
@@ -2009,6 +2243,7 @@
   },
   {
    "id": 218,
+   "batch": 1,
    "original": "0218-Generate 10 separate high-resolution square binary masks of beautiful fantasy wo.png",
    "family": 16,
    "original_sha256": "71971170a9080d694f1bc27542763bf282babf62afcc84b7aec86cd8c7fbda36",
@@ -2018,6 +2253,7 @@
   },
   {
    "id": 219,
+   "batch": 1,
    "original": "0219-Generate 10 separate high-resolution square binary masks of beautiful fantasy wo.png",
    "family": 16,
    "original_sha256": "085adace7e7e0f1e1f9b0df42d5d87b266a8a3a7c5af338090949626193b5880",
@@ -2027,6 +2263,7 @@
   },
   {
    "id": 220,
+   "batch": 1,
    "original": "0220-Generate 10 independent high-resolution square images of magnificent fantasy wor.png",
    "family": 17,
    "original_sha256": "e6580a33dc1061e513453acb28168d6fc6abecc9f76531f5fc6dad623566331e",
@@ -2036,6 +2273,7 @@
   },
   {
    "id": 221,
+   "batch": 1,
    "original": "0221-Generate 10 separate high-resolution square binary masks of beautiful fantasy wo.png",
    "family": 16,
    "original_sha256": "a13bb295be41c1a330dc8ffd31b10d0d445cddb920168b5cd2dfff9d41bd6f54",
@@ -2045,6 +2283,7 @@
   },
   {
    "id": 222,
+   "batch": 1,
    "original": "0222-Generate 10 separate high-resolution square binary masks of beautiful fantasy wo.png",
    "family": 16,
    "original_sha256": "2b6afa8f8d786a0b6efaa674ae5e56465c471db34d016207d154b2eae9739971",
@@ -2054,6 +2293,7 @@
   },
   {
    "id": 223,
+   "batch": 1,
    "original": "0223-Generate 10 independent high-resolution square images of magnificent fantasy wor.png",
    "family": 17,
    "original_sha256": "56bad6280741211ac0cffa1bb8766e2f34b87cf3fdc1c33dcb2b34f4fa3f2ac5",
@@ -2063,6 +2303,7 @@
   },
   {
    "id": 224,
+   "batch": 1,
    "original": "0224-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "c42834416aa202220a755b083950371403ea2f719702bdf2d79bd3ebfa87042d",
@@ -2072,6 +2313,7 @@
   },
   {
    "id": 225,
+   "batch": 1,
    "original": "0225-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "60e2586809a0a7da191144a5cc19ac056387305d5827fda4e6d25a1d13777eb9",
@@ -2081,6 +2323,7 @@
   },
   {
    "id": 226,
+   "batch": 1,
    "original": "0226-Generate 10 independent high-resolution square images of spectacular fantasy wor.png",
    "family": 15,
    "original_sha256": "bc6a419780279b54f4917e7adee89f733f8f7e7261ee58079a48f8ceb46fd87f",
@@ -2090,6 +2333,7 @@
   },
   {
    "id": 227,
+   "batch": 1,
    "original": "0227-Generate 10 independent high-resolution square images of magnificent fantasy wor.png",
    "family": 17,
    "original_sha256": "71ba160c338201130f5212d36334ad6a05b395896e7b92cacd11cecc58cdf642",
@@ -2099,6 +2343,7 @@
   },
   {
    "id": 228,
+   "batch": 1,
    "original": "0228-Generate 10 independent high-resolution square images of magnificent fantasy wor.png",
    "family": 17,
    "original_sha256": "0ca0deff3230f548175fea02291e4a3ceb696346211c3216a4ae03ba9efa0a63",
@@ -2108,6 +2353,7 @@
   },
   {
    "id": 229,
+   "batch": 1,
    "original": "0229-Generate 10 independent high-resolution square images of magnificent fantasy wor.png",
    "family": 17,
    "original_sha256": "8e391cca0f59bc53cef0756f54b03bea8553841c054364ee47acbd1b32f36eb6",
@@ -2117,6 +2363,7 @@
   },
   {
    "id": 230,
+   "batch": 1,
    "original": "0230-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "971f049c6b7b8931b0f7a11852135204e1cfbdf410a56bff3e6fe536a2b98504",
@@ -2126,6 +2373,7 @@
   },
   {
    "id": 231,
+   "batch": 1,
    "original": "0231-Generate 10 independent high-resolution square images of magnificent fantasy wor.png",
    "family": 17,
    "original_sha256": "8958c3992526c6eb7826655d1c89a884356b031a419baf027479ec281ea5f0dc",
@@ -2135,6 +2383,7 @@
   },
   {
    "id": 232,
+   "batch": 1,
    "original": "0232-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "055a4af818860073618a878c4d1eec4b2272438763737ea5cad374a5543f8b6c",
@@ -2144,6 +2393,7 @@
   },
   {
    "id": 233,
+   "batch": 1,
    "original": "0233-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "33532ee7e36259549891f1a9dd672838425a43099031533e6eef3fdc77532e32",
@@ -2153,6 +2403,7 @@
   },
   {
    "id": 234,
+   "batch": 1,
    "original": "0234-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "69407b67aa7f0eaa2702777564de93f44b89b7ef8b0a7ca1f4b083a9afbdc63f",
@@ -2162,6 +2413,7 @@
   },
   {
    "id": 235,
+   "batch": 1,
    "original": "0235-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "c14ad87dd3304d8c23820389167b11bc33ff08643c730134a2963b9a10c11fba",
@@ -2171,6 +2423,7 @@
   },
   {
    "id": 236,
+   "batch": 1,
    "original": "0236-Generate 10 separate high-resolution square binary masks of ancient fantasy cont.png",
    "family": 18,
    "original_sha256": "7e6f17f0824311592c8ab8943c9b21b5ad90e689454d41132922f1219b9f2db6",
@@ -2180,6 +2433,7 @@
   },
   {
    "id": 237,
+   "batch": 1,
    "original": "0237-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "a013828803f8241eb170a7a962582720b1360bb56cd42c7b795f8e0642fc6037",
@@ -2189,6 +2443,7 @@
   },
   {
    "id": 238,
+   "batch": 1,
    "original": "0238-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "297cb9de7b81bcf3c0a59f141491463b4de1d4f72e6215c3d9d8b718efbf38d4",
@@ -2198,6 +2453,7 @@
   },
   {
    "id": 239,
+   "batch": 1,
    "original": "0239-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "921bd49e8c936c1973eca15abefd41700678bdbfe0dd212b840eea7ff9826a0e",
@@ -2207,6 +2463,7 @@
   },
   {
    "id": 240,
+   "batch": 1,
    "original": "0240-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "e36be062c85b1551c27c29928e8e6fe0c1460cd42f3eef129a2095124132b819",
@@ -2216,6 +2473,7 @@
   },
   {
    "id": 241,
+   "batch": 1,
    "original": "0241-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "5d58327571c446a9ae4615a5f7fbb7d0b4f2b72b370b944dc8d41c853cbd866d",
@@ -2225,6 +2483,7 @@
   },
   {
    "id": 242,
+   "batch": 1,
    "original": "0242-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "756a6763cd379c75faa0bd08f4a6ac3656b3a45c1c24ac2d90a64bc998e855ac",
@@ -2234,6 +2493,7 @@
   },
   {
    "id": 243,
+   "batch": 1,
    "original": "0243-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "d730ba5c22acd1ffb6ec2dd457da19e5dad413696cfe5272560e75a3292d969d",
@@ -2243,6 +2503,7 @@
   },
   {
    "id": 244,
+   "batch": 1,
    "original": "0244-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "d7139c2209db6dcae2ef53cfe52e03ae48d75d22d7c51f622a770f2e710744bc",
@@ -2252,6 +2513,7 @@
   },
   {
    "id": 245,
+   "batch": 1,
    "original": "0245-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "3a87215fd875a637a9619c0b81a1836cc5e6db35f9fefb8b41b7867fc69246b5",
@@ -2261,6 +2523,7 @@
   },
   {
    "id": 246,
+   "batch": 1,
    "original": "0246-Generate 10 independent high-resolution square binary landmass masks of original.png",
    "family": 19,
    "original_sha256": "4cc1af75ecd19b61372bdfe3515ea20f764f522fe8ae2c6e366aafc508cc2eec",
@@ -2270,6 +2533,7 @@
   },
   {
    "id": 247,
+   "batch": 1,
    "original": "0247-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "2c46cf5403750b986051c2efcf83e49b176c84c397f5e9221bf19cb6bea850f0",
@@ -2279,6 +2543,7 @@
   },
   {
    "id": 248,
+   "batch": 1,
    "original": "0248-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "e27fe59e2f0ae6506c8cdd6c572994883f8d205c420093ae8b5c7478b20a3b64",
@@ -2288,6 +2553,7 @@
   },
   {
    "id": 249,
+   "batch": 1,
    "original": "0249-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "27a39da35392378f91e49771d1e5f5a1fffdcb32a501aa9f82a99d28c08a0260",
@@ -2297,6 +2563,7 @@
   },
   {
    "id": 250,
+   "batch": 1,
    "original": "0250-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "f8498d98119a9bbfe73b79c51a401c32e775727d28e2a161eb73efb486460829",
@@ -2306,6 +2573,7 @@
   },
   {
    "id": 251,
+   "batch": 1,
    "original": "0251-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "46d8b718048f4946ca93caed05aab1a91897aaad6c34c4a16e28f93febe05655",
@@ -2315,6 +2583,7 @@
   },
   {
    "id": 252,
+   "batch": 1,
    "original": "0252-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "568562f4e65f021623029c996125f3b36fdc88da5a98dfd14011d281d5848f53",
@@ -2324,6 +2593,7 @@
   },
   {
    "id": 253,
+   "batch": 1,
    "original": "0253-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "77ad835cdb7222f8a67569d8ef1cb8328890cf821f552522e14934e8aae69c25",
@@ -2333,6 +2603,7 @@
   },
   {
    "id": 254,
+   "batch": 1,
    "original": "0254-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "34b409c711ffe466b948393c36ec8d384d0564798021be07814da329775ad303",
@@ -2342,6 +2613,7 @@
   },
   {
    "id": 255,
+   "batch": 1,
    "original": "0255-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "167bd260a293d14d40cf56166aafaad1b5c554c6a96a4ae9faec89c8f2e6d065",
@@ -2351,6 +2623,7 @@
   },
   {
    "id": 256,
+   "batch": 1,
    "original": "0256-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "f47d225e9e3969df57be4246379fb97dd9b7bb92029b5e87c9360eda1115fc40",
@@ -2360,6 +2633,7 @@
   },
   {
    "id": 257,
+   "batch": 1,
    "original": "0257-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "f6c2441354d7f03c1ff592845721a6a1c82cb1e80a041df1051596cd7898520b",
@@ -2369,6 +2643,7 @@
   },
   {
    "id": 258,
+   "batch": 1,
    "original": "0258-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "c9c17cb43b0044abd5b3d2a650f6cfe1a2397fd1fac5db084866e318505e3d43",
@@ -2378,6 +2653,7 @@
   },
   {
    "id": 259,
+   "batch": 1,
    "original": "0259-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "517138dbfc0de88d8ce3c0c3bbe78591379c59c38ccdd75c9c50b489a2419386",
@@ -2387,6 +2663,7 @@
   },
   {
    "id": 260,
+   "batch": 1,
    "original": "0260-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "9a39d134db0e8e88b31395b804c7dcf3c51c5b4f86bfe1b96cbacf1bd00558e0",
@@ -2396,6 +2673,7 @@
   },
   {
    "id": 261,
+   "batch": 1,
    "original": "0261-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "6c9276c580429981ee11969ef85e4aa8c0c31c37931144c16b5992d636586972",
@@ -2405,6 +2683,7 @@
   },
   {
    "id": 262,
+   "batch": 1,
    "original": "0262-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "ff5f50061613ceab43d4acb10ff5fe07f20f9079dfc77705e13be9fbb0062883",
@@ -2414,6 +2693,7 @@
   },
   {
    "id": 263,
+   "batch": 1,
    "original": "0263-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "060db0bef4290c8f82b3162fced14a60fc5106d0bac59673662718ec1235a4b8",
@@ -2423,6 +2703,7 @@
   },
   {
    "id": 264,
+   "batch": 1,
    "original": "0264-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "6cf94db16afc1c001b2400d0591a59545125544cfb03aaaa407b5b16f13a0d76",
@@ -2432,6 +2713,7 @@
   },
   {
    "id": 265,
+   "batch": 1,
    "original": "0265-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "9fe979b5b770e643f0341674ac6eb7becfaa8fb9f9e6ce6d6e8b5f01f686ad97",
@@ -2441,6 +2723,7 @@
   },
   {
    "id": 266,
+   "batch": 1,
    "original": "0266-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "980cbc23af89a54f5b6fee6347633fc05b800ee6eb42a9755495a69b70a15870",
@@ -2450,6 +2733,7 @@
   },
   {
    "id": 267,
+   "batch": 1,
    "original": "0267-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "00e29897759c9d2196a7f6973fa02362992854ab10b7f7381d2302f88c00dd8a",
@@ -2459,6 +2743,7 @@
   },
   {
    "id": 268,
+   "batch": 1,
    "original": "0268-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "49f03658eea9e4a62bc9175972a145bbed7e8f03a1c233c95b2e0507ef0dc1ce",
@@ -2468,6 +2753,7 @@
   },
   {
    "id": 269,
+   "batch": 1,
    "original": "0269-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "428bca05f0e037ff5e50104dd4692fafee750b32c35ea859222f569774a19a87",
@@ -2477,6 +2763,7 @@
   },
   {
    "id": 270,
+   "batch": 1,
    "original": "0270-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "9d5f75ec8931c40ea9151f15b77c860d66535c164e59bc3f05d35815f261636a",
@@ -2486,6 +2773,7 @@
   },
   {
    "id": 271,
+   "batch": 1,
    "original": "0271-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "8c5e1e65bce0df1ad43de49610c4f8b7b0ec0f267a4336432d83dd075bd153dd",
@@ -2495,6 +2783,7 @@
   },
   {
    "id": 272,
+   "batch": 1,
    "original": "0272-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "d86caac7a8ffb3643fe4f506071fee0ad66879454433deb9d20e5aaadd338081",
@@ -2504,6 +2793,7 @@
   },
   {
    "id": 273,
+   "batch": 1,
    "original": "0273-Generate 10 independent high-resolution square binary masks of extraordinarily i.png",
    "family": 20,
    "original_sha256": "0c0f016ce946e9dd8a86309b018cffb9f63366b5775cc33786b59d8888476886",
@@ -2513,6 +2803,7 @@
   },
   {
    "id": 274,
+   "batch": 1,
    "original": "0274-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "1c0eddce31f5f85f837d1476800d42b8d706b9f961a621e474edeb9682824fe8",
@@ -2522,6 +2813,7 @@
   },
   {
    "id": 275,
+   "batch": 1,
    "original": "0275-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "ebd504d78de0240b271f5b7a67c1f9f2db1d2a9429ef6f38b63bf27d07998bae",
@@ -2531,6 +2823,7 @@
   },
   {
    "id": 276,
+   "batch": 1,
    "original": "0276-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "ff57a8df6ff56d49a5aab6cd7d7ddf935d04e46385d46bbbffa1618791621632",
@@ -2540,6 +2833,7 @@
   },
   {
    "id": 277,
+   "batch": 1,
    "original": "0277-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "17fff1a5566bcb87023d5d65a2954e56d8638e5d4d2c35ac04f25471dcc2d70b",
@@ -2549,6 +2843,7 @@
   },
   {
    "id": 278,
+   "batch": 1,
    "original": "0278-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "451edd662e59d7a68cc52fe471446581d5889bf15aaa3ce960ef9fd8ecdc0bc2",
@@ -2558,6 +2853,7 @@
   },
   {
    "id": 279,
+   "batch": 1,
    "original": "0279-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "a0fcf6dc8d0cc7cf1b32f4905feb6344d1d0e1dfbdff63adb5a80e79bb492a73",
@@ -2567,6 +2863,7 @@
   },
   {
    "id": 280,
+   "batch": 1,
    "original": "0280-Generate 10 separate high-resolution square landmass masks of magnificent fantas.png",
    "family": 22,
    "original_sha256": "3459a9532825f9c6b37716997c5b15898bc2de9771e8433f7d2892083898bdf2",
@@ -2576,6 +2873,7 @@
   },
   {
    "id": 281,
+   "batch": 1,
    "original": "0281-Generate 10 independent high-resolution square images of enormous fantasy contin.png",
    "family": 23,
    "original_sha256": "ebf046cf755091c5674b857b4c4323a95967a1969d07c92ac4f7a4b33a70fe3e",
@@ -2585,6 +2883,7 @@
   },
   {
    "id": 282,
+   "batch": 1,
    "original": "0282-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "a987123265857b59f90b30b024fa727736e4b425cd438f6ce800ca71e8ec3336",
@@ -2594,6 +2893,7 @@
   },
   {
    "id": 283,
+   "batch": 1,
    "original": "0283-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "6c8117b82e429230d7b8cb268cd5ff139c932602c3f740afcf2fb79b83bcaded",
@@ -2603,6 +2903,7 @@
   },
   {
    "id": 284,
+   "batch": 1,
    "original": "0284-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "28f984c03c35a3ea5780ea3e28096cce8399f5b1107ac4a8b9b04953185d27b2",
@@ -2612,6 +2913,7 @@
   },
   {
    "id": 285,
+   "batch": 1,
    "original": "0285-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "5982fcb1f1bf5678c28abcfc99b5181ef961ba10b278974d588e2798a7dcfdbb",
@@ -2621,6 +2923,7 @@
   },
   {
    "id": 286,
+   "batch": 1,
    "original": "0286-Generate 10 separate high-resolution square images of magnificent fantasy contin.png",
    "family": 21,
    "original_sha256": "ae58059b80261dac42a38808c111ecf232e09c6aca0dad5689108322503230ea",
@@ -2630,6 +2933,7 @@
   },
   {
    "id": 290,
+   "batch": 1,
    "original": "0290-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "03794699e2be0a9a3099b42173a4a07295031bfdf38902923e581b6d72e0fdce",
@@ -2639,6 +2943,7 @@
   },
   {
    "id": 291,
+   "batch": 1,
    "original": "0291-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "51cc389db94093e5aa0ecd3655bf91e4db062e3ba7ae2e2680cb1f3b60cbe589",
@@ -2648,6 +2953,7 @@
   },
   {
    "id": 292,
+   "batch": 1,
    "original": "0292-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "0cd541cc09923aae6f2c39e6bf34a5f5fbcbee5c220864fa70b7128f0cb738ee",
@@ -2657,6 +2963,7 @@
   },
   {
    "id": 293,
+   "batch": 1,
    "original": "0293-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "e421cc88b3206da20f0cfaca243c51813a3af4ace32951f484788c7a674c3cd1",
@@ -2666,6 +2973,7 @@
   },
   {
    "id": 294,
+   "batch": 1,
    "original": "0294-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "f90fdb644f33b506c5b5a42cc8cf4591ee5c04d175da9fbc21341747cbc5f245",
@@ -2675,6 +2983,7 @@
   },
   {
    "id": 295,
+   "batch": 1,
    "original": "0295-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "5443bf7e02af13448a5e1450707cef1803f8a13936358a14069635c4ec40ba18",
@@ -2684,6 +2993,7 @@
   },
   {
    "id": 296,
+   "batch": 1,
    "original": "0296-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "6306bf18c53563888308da829223febb2a9da594b5fbf61de6d24fea98b8b598",
@@ -2693,6 +3003,7 @@
   },
   {
    "id": 297,
+   "batch": 1,
    "original": "0297-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "2636f21359613dbe7651f48329a4d5e5df404ed3b563115dd0fced037665d9bb",
@@ -2702,6 +3013,7 @@
   },
   {
    "id": 298,
+   "batch": 1,
    "original": "0298-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "f0615779e6e203920666c95a8442e87863c95a4af7875e69c3cad0aad29a94f4",
@@ -2711,6 +3023,7 @@
   },
   {
    "id": 299,
+   "batch": 1,
    "original": "0299-Generate 10 separate high-resolution square binary masks of strategically fascin.png",
    "family": 24,
    "original_sha256": "13663c66ae4b2e6cb9a292d7959bc94e4237e8c8afa3d04342fcf189d95ae85c",
@@ -2720,6 +3033,7 @@
   },
   {
    "id": 300,
+   "batch": 1,
    "original": "0300-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "d198ad29f4729c37b550f4d8690d634d76be338e7fe124156008555fd2cde05a",
@@ -2729,6 +3043,7 @@
   },
   {
    "id": 301,
+   "batch": 1,
    "original": "0301-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "5909ded22342f416b1f120536774ef2f95c599059ee35b7976d478300858cb10",
@@ -2738,6 +3053,7 @@
   },
   {
    "id": 302,
+   "batch": 1,
    "original": "0302-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "b703d048632eccfedb17085b1d1dee46f4c7ffc480c1e012437b566d41410792",
@@ -2747,6 +3063,7 @@
   },
   {
    "id": 303,
+   "batch": 1,
    "original": "0303-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "55915b1d0793cfb34f41e3c53084f067d8421107ccada1e48844910954a1b02c",
@@ -2756,6 +3073,7 @@
   },
   {
    "id": 304,
+   "batch": 1,
    "original": "0304-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "892c0bf6a8ca36140a94a857f6a2b4e71a2dceecb57158b747452dfd15d4a07c",
@@ -2765,6 +3083,7 @@
   },
   {
    "id": 305,
+   "batch": 1,
    "original": "0305-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "6e369838d02c440ba414eac7c16d8fc8cff520553da644d68ebbaa9f70626770",
@@ -2774,6 +3093,7 @@
   },
   {
    "id": 306,
+   "batch": 1,
    "original": "0306-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "02261e15f7c7e62b2499a6184e5d447acf5ff5467dc35a8f160f6e720eeea961",
@@ -2783,6 +3103,7 @@
   },
   {
    "id": 307,
+   "batch": 1,
    "original": "0307-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "00362f7931d9dbe09c3870bb78bdb3fe19796b02d550bd9c981a5f661acccf16",
@@ -2792,6 +3113,7 @@
   },
   {
    "id": 308,
+   "batch": 1,
    "original": "0308-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "bf1ec33d0ba7a9ac93736b019ec6f9a521e05f775e25de5511aa204b005786e8",
@@ -2801,6 +3123,7 @@
   },
   {
    "id": 309,
+   "batch": 1,
    "original": "0309-Generate 10 separate high-resolution square images of original fantasy continent.png",
    "family": 25,
    "original_sha256": "c9ed47a052e7286ee0080cbc4982ed0cf533cd2506350639e0bf486c74e38a35",
@@ -2810,6 +3133,7 @@
   },
   {
    "id": 310,
+   "batch": 1,
    "original": "0310-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "27238cafc2a022d8ec01ceb1077c50dcee2d4cba8c9e4703c96137bdb49f78c6",
@@ -2819,6 +3143,7 @@
   },
   {
    "id": 311,
+   "batch": 1,
    "original": "0311-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "00e3812901eeb73b8e8b0deacb05d6324fe42606af0cf6356ce94faef5daca99",
@@ -2828,6 +3153,7 @@
   },
   {
    "id": 312,
+   "batch": 1,
    "original": "0312-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "cabfe0734e2186e1b49d97780a928d86eab17f95f4726b3130dff2cffabdecfc",
@@ -2837,6 +3163,7 @@
   },
   {
    "id": 313,
+   "batch": 1,
    "original": "0313-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "978662a256966eac6bcb74bbe6d6b078ac24ca2f4e0b1f3ab0ff3ea487df17cb",
@@ -2846,6 +3173,7 @@
   },
   {
    "id": 314,
+   "batch": 1,
    "original": "0314-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "c70e5e19a9471cf72ef72b82ab095394aee4930f4bf3f771f9fbfd47b124b21b",
@@ -2855,6 +3183,7 @@
   },
   {
    "id": 315,
+   "batch": 1,
    "original": "0315-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "4b607a1027b9c2b7eeeda0c39c8944b491055c44ad7e0dda9ed6336b050f5fc4",
@@ -2864,6 +3193,7 @@
   },
   {
    "id": 316,
+   "batch": 1,
    "original": "0316-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "a0325543d82396788684d70e35acd85f766e5dc8bc45c3b0fefd82d0fef52323",
@@ -2873,6 +3203,7 @@
   },
   {
    "id": 317,
+   "batch": 1,
    "original": "0317-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "c6401a00829f51ff0b3e0617cfe6f7629198513cac99bdfdc6e5443794240100",
@@ -2882,6 +3213,7 @@
   },
   {
    "id": 318,
+   "batch": 1,
    "original": "0318-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "b1b1c08a78ccd797b6c8a28b6eec2d8ed722a9e66620048eaa48b92deb17ead9",
@@ -2891,6 +3223,7 @@
   },
   {
    "id": 319,
+   "batch": 1,
    "original": "0319-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "f5c81d93ffedf98ccc0eb032f30cb47c3f5530832951bae2853d81a5ad092262",
@@ -2900,6 +3233,7 @@
   },
   {
    "id": 320,
+   "batch": 1,
    "original": "0320-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "b4d552b2e7e6d7c5d4a0850584d4698ca4cddce3c0f9e5258ae0d73edfd830a5",
@@ -2909,6 +3243,7 @@
   },
   {
    "id": 321,
+   "batch": 1,
    "original": "0321-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "cf7f6141f9a40c43317dfff61223d958f4a1ba705590778f56809f060c0be5d6",
@@ -2918,6 +3253,7 @@
   },
   {
    "id": 322,
+   "batch": 1,
    "original": "0322-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "512d3e4e1c03b851c91144589c4695c7fc6689f1b6ae35699ef03f05914e7895",
@@ -2927,6 +3263,7 @@
   },
   {
    "id": 323,
+   "batch": 1,
    "original": "0323-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "fe06d1efecc92721496641968bd559fb40ba46707f7f0e48c4c0aa57dd4a64aa",
@@ -2936,6 +3273,7 @@
   },
   {
    "id": 324,
+   "batch": 1,
    "original": "0324-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "f8eeb4a415e222bdb79f19ddbc333748cb31b372e160c44af32e4203ae8125e9",
@@ -2945,6 +3283,7 @@
   },
   {
    "id": 325,
+   "batch": 1,
    "original": "0325-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "babeb5217dd77a846e2c097b14dbcd77089ba81828f1d1dc5179c39bdb6bc04c",
@@ -2954,6 +3293,7 @@
   },
   {
    "id": 326,
+   "batch": 1,
    "original": "0326-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "fb8c9ed86ab168270c2b5662a3ad1c8490a9dccbe32d03dd35ac28ca6de3fa30",
@@ -2963,6 +3303,7 @@
   },
   {
    "id": 327,
+   "batch": 1,
    "original": "0327-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "faebab669acaf3be16ae4e2e9e7ad15343ad6ba6715c3045b522ccbfca459404",
@@ -2972,6 +3313,7 @@
   },
   {
    "id": 329,
+   "batch": 1,
    "original": "0329-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "31611620444f48478c9c259b7dda2982865711aa7f7f30a6516f9724ae7ddabe",
@@ -2981,6 +3323,7 @@
   },
   {
    "id": 330,
+   "batch": 1,
    "original": "0330-Generate 10 independent high-resolution square binary landmass masks of irregula.png",
    "family": 26,
    "original_sha256": "99f07c0b598a923d125c8e2786335e67339d5c659dc95526a2ffbe88fdab4060",
@@ -2990,6 +3333,7 @@
   },
   {
    "id": 331,
+   "batch": 1,
    "original": "0331-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "7367a53ebbb8421587cd5d61bd5211311b397341c58000bd3f942d2a31113a4a",
@@ -2999,6 +3343,7 @@
   },
   {
    "id": 332,
+   "batch": 1,
    "original": "0332-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "de96db51f5a7b3c24823e9615eb4435f3e3bbe3c90cae1c5c98ab57d490c2de5",
@@ -3008,6 +3353,7 @@
   },
   {
    "id": 333,
+   "batch": 1,
    "original": "0333-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "4c1e49175ee6c4b5cc35bf8e0613d0dc8885c02b1bd2be2ee9c6a7756a8b5676",
@@ -3017,6 +3363,7 @@
   },
   {
    "id": 334,
+   "batch": 1,
    "original": "0334-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "2291c53298e629d59256fc96457002eba683233c6c2d363faf4012a622e239fb",
@@ -3026,6 +3373,7 @@
   },
   {
    "id": 335,
+   "batch": 1,
    "original": "0335-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "061e17bd5099a478852e72bd743cb2c6e6083f14a471831551797682dd6f5d0e",
@@ -3035,6 +3383,7 @@
   },
   {
    "id": 336,
+   "batch": 1,
    "original": "0336-Generate 10 separate high-resolution square binary masks of beautiful fantasy co.png",
    "family": 28,
    "original_sha256": "2dce4a5807e318a912de9218d74e31f1229ea242551a496b810d4cb0d69f56e1",
@@ -3044,6 +3393,7 @@
   },
   {
    "id": 337,
+   "batch": 1,
    "original": "0337-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "d68cf81701d8e6788a2e149b531ad26c1be27f558dab437e818625043454c263",
@@ -3053,6 +3403,7 @@
   },
   {
    "id": 338,
+   "batch": 1,
    "original": "0338-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "f9236ede00d7b786e21bba049eaab44848a247c33a50915a036f1f421517e96c",
@@ -3062,6 +3413,7 @@
   },
   {
    "id": 339,
+   "batch": 1,
    "original": "0339-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "1c8a48f094e7409d071b5fe65de7718b86839b3705f9448defef86c6584d32a5",
@@ -3071,6 +3423,7 @@
   },
   {
    "id": 340,
+   "batch": 1,
    "original": "0340-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "12e292557893efac79af6778c75d6220652c2e65207c94263017d5f27e09a5db",
@@ -3080,6 +3433,7 @@
   },
   {
    "id": 341,
+   "batch": 1,
    "original": "0341-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "8ce989f33dd0bfd20d969e42bb836edde1019b55fa6b038ace8cdb10210423e7",
@@ -3089,6 +3443,7 @@
   },
   {
    "id": 342,
+   "batch": 1,
    "original": "0342-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "c103df3ba4f2a5c714e462800588ed44ff51d70be0f3cfef36743b9372684bbb",
@@ -3098,6 +3453,7 @@
   },
   {
    "id": 343,
+   "batch": 1,
    "original": "0343-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "15e47792d63600d90145c2ddda66479a434cae7cb9ef29f11e059f65c57c094e",
@@ -3107,6 +3463,7 @@
   },
   {
    "id": 344,
+   "batch": 1,
    "original": "0344-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "495a1428807aa0ff6fa73d4227ff434e36688b12247efb2e3a373247f1823fb5",
@@ -3116,6 +3473,7 @@
   },
   {
    "id": 345,
+   "batch": 1,
    "original": "0345-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "b82577c8f736e46dc9ca4738d27ca5546c47b84aeb8a8c8f806683659a37e2cb",
@@ -3125,6 +3483,7 @@
   },
   {
    "id": 346,
+   "batch": 1,
    "original": "0346-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "c539765691fab4adb9aafd9d9891c958b5bf08eb80789d3f953d9f6f02d67279",
@@ -3134,6 +3493,7 @@
   },
   {
    "id": 347,
+   "batch": 1,
    "original": "0347-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "088c169f87f5222386768ad333541f7ec1d46c4fd5e10ce7a547b06b4124303f",
@@ -3143,6 +3503,7 @@
   },
   {
    "id": 348,
+   "batch": 1,
    "original": "0348-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "7ef26c6c5abb0c2dd700fa0d5b53e2365f49fdfc3e85f4a5f18a2e83964262cc",
@@ -3152,6 +3513,7 @@
   },
   {
    "id": 349,
+   "batch": 1,
    "original": "0349-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "eecd32dd9050d76630559ad25a584006ed9aaa69c7d310b900bc9ab68590f9a4",
@@ -3161,6 +3523,7 @@
   },
   {
    "id": 350,
+   "batch": 1,
    "original": "0350-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "47e8c390f35ef81369ec825bd4861a7786043ddf2b3eb2fd3e65537b96306cde",
@@ -3170,6 +3533,7 @@
   },
   {
    "id": 351,
+   "batch": 1,
    "original": "0351-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "a709e8b2cfa20a5c1907790a8998ff593e584521be763a1c22bd938c38134e26",
@@ -3179,6 +3543,7 @@
   },
   {
    "id": 352,
+   "batch": 1,
    "original": "0352-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "9acf50195c2f3fdc31276a19a2854bcd9455cedbec6ccd8115b556b974184d56",
@@ -3188,6 +3553,7 @@
   },
   {
    "id": 353,
+   "batch": 1,
    "original": "0353-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
    "family": 29,
    "original_sha256": "0b0a76e855567138d7bca76190315f6f367fb899c887b48af592fffbbe795c39",
@@ -3197,6 +3563,7 @@
   },
   {
    "id": 354,
+   "batch": 1,
    "original": "0354-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "7a525c3ffb5833a2c6cdb2226025240618d929e3ef8bae270cd077383c45347a",
@@ -3206,6 +3573,7 @@
   },
   {
    "id": 355,
+   "batch": 1,
    "original": "0355-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "7c9f04e00e89f9b4912c226dc4b9f92bc0d037d8ad861c2931e969fb6986fd8b",
@@ -3215,6 +3583,7 @@
   },
   {
    "id": 356,
+   "batch": 1,
    "original": "0356-Generate 10 separate high-resolution square images of dramatic fantasy continent.png",
    "family": 30,
    "original_sha256": "e9c5d66e320e5c9055048042ac560805dbee282de74e136e0da8018662b830c4",
@@ -3224,6 +3593,7 @@
   },
   {
    "id": 357,
+   "batch": 1,
    "original": "0357-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "3ad19d83e05658c77aae05087d829427ed0b1461852131f66a554540a17ab21a",
@@ -3233,6 +3603,7 @@
   },
   {
    "id": 358,
+   "batch": 1,
    "original": "0358-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "46a3c4a53f098a1be48a22b8f8c1f0d1f8ec99cdb873ea1589130886e530786f",
@@ -3242,6 +3613,7 @@
   },
   {
    "id": 359,
+   "batch": 1,
    "original": "0359-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "c8a622f38639421de0aec86afd5cd3ec956419cfac515f6e7a7e209cf2490d4e",
@@ -3251,6 +3623,7 @@
   },
   {
    "id": 360,
+   "batch": 1,
    "original": "0360-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "ab8e7980d0c8d117bb7c5a1f1e776f61bad857ef32c48aa8423a8ccaaec53b2f",
@@ -3260,6 +3633,7 @@
   },
   {
    "id": 361,
+   "batch": 1,
    "original": "0361-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "e6b2d1a51528ad83b5d6c916762b485ba60d60c6694d9d671c05fcd7efb2f763",
@@ -3269,6 +3643,7 @@
   },
   {
    "id": 362,
+   "batch": 1,
    "original": "0362-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "d68ad0b7f15c16abe2bc55a218722bf89c607fd5c10adf460e49de02534603f7",
@@ -3278,6 +3653,7 @@
   },
   {
    "id": 363,
+   "batch": 1,
    "original": "0363-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "e93c80128bab6d4ff6df47b646fdcabed143b663a9866a27f3bed16ed70bc5ef",
@@ -3287,6 +3663,7 @@
   },
   {
    "id": 364,
+   "batch": 1,
    "original": "0364-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "bc4b2e77ddd963e64df7b27d5119e354178f1acfb24a86d3ebb7c9d2ae9370de",
@@ -3296,6 +3673,7 @@
   },
   {
    "id": 365,
+   "batch": 1,
    "original": "0365-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "d41a1782c7aaadc5ea9adfea6a91f110e0c9c257c8116b0afa9a645ee344baac",
@@ -3305,6 +3683,7 @@
   },
   {
    "id": 366,
+   "batch": 1,
    "original": "0366-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "8e733a31c1fd82e9d7596f2619f6100811aab9305cd45fc69a9a28545c2191d9",
@@ -3314,6 +3693,7 @@
   },
   {
    "id": 367,
+   "batch": 1,
    "original": "0367-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "2e565eb992633a61239e311b10f0da8ceb620a2e56ab8077dceb76b985e93a5e",
@@ -3323,6 +3703,7 @@
   },
   {
    "id": 368,
+   "batch": 1,
    "original": "0368-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "e0270e7e30828adfd0b64a9de8ddd78b9439e97515eb4717b252c5663b37727a",
@@ -3332,6 +3713,7 @@
   },
   {
    "id": 369,
+   "batch": 1,
    "original": "0369-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "2cb5339225dd509fc08b3b33e30dc8c3a4c32d591ef67d88a8e1550f99a455d2",
@@ -3341,6 +3723,7 @@
   },
   {
    "id": 370,
+   "batch": 1,
    "original": "0370-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "7c36fc678de52932779492ed5cf3143f2cf46285632f1f4e8f9c51aaa2a5cfd1",
@@ -3350,6 +3733,7 @@
   },
   {
    "id": 371,
+   "batch": 1,
    "original": "0371-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "127c7e03712aba912f9afd3efcc3bada7841500414a36a4dddefda0f44aad8a7",
@@ -3359,6 +3743,7 @@
   },
   {
    "id": 372,
+   "batch": 1,
    "original": "0372-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "3272d4d413025adbe84a3eadb13da6d37912091967589fc783f4d83c02265fc7",
@@ -3368,6 +3753,7 @@
   },
   {
    "id": 373,
+   "batch": 1,
    "original": "0373-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "4a985cdc580d2f5459cbf44160ff18d03d9666d009593152b965c486077800e7",
@@ -3377,6 +3763,7 @@
   },
   {
    "id": 374,
+   "batch": 1,
    "original": "0374-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "4c63b7737a305a35b46afb4229d7e295dbde76a76b8db5b79cb0796d71c5d714",
@@ -3386,6 +3773,7 @@
   },
   {
    "id": 375,
+   "batch": 1,
    "original": "0375-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "a221c7cb9fc29dd274b8ff58e3086237a8f73cf9e239405b1e667cd21065424c",
@@ -3395,6 +3783,7 @@
   },
   {
    "id": 376,
+   "batch": 1,
    "original": "0376-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "8296a4e2da763bbaccda4fe8d60952b6b23d84550b2602c305e9fe830382b08b",
@@ -3404,6 +3793,7 @@
   },
   {
    "id": 377,
+   "batch": 1,
    "original": "0377-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "5e84350b5ea80589a858f2e37990266a36a10edab305f6e5e82cc15f573ae574",
@@ -3413,6 +3803,7 @@
   },
   {
    "id": 378,
+   "batch": 1,
    "original": "0378-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "626be486617085bc9d0f47c6c44bfb105372dfefc431409aee492a76c12f8838",
@@ -3422,6 +3813,7 @@
   },
   {
    "id": 379,
+   "batch": 1,
    "original": "0379-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "8dc3f5a036db507bd89c6a2a4cb79d658128af4e19ba99ed644da9741f40de94",
@@ -3431,6 +3823,7 @@
   },
   {
    "id": 380,
+   "batch": 1,
    "original": "0380-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "47b5a35a9c9d8fa979050c5f69e5f425c06d8e4951c516b8b43cc4d29ecc073b",
@@ -3440,6 +3833,7 @@
   },
   {
    "id": 381,
+   "batch": 1,
    "original": "0381-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "6c0cae5e4c62d6537de510e1a365389c5f0a35a5d08b1666d9f5fc2551623e92",
@@ -3449,6 +3843,7 @@
   },
   {
    "id": 382,
+   "batch": 1,
    "original": "0382-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "f6a77c8b5864cd2382832db8ebb48b33213d565fa7b6ec90ff62bb92269b6b74",
@@ -3458,6 +3853,7 @@
   },
   {
    "id": 383,
+   "batch": 1,
    "original": "0383-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "7b2a58fe70377fdc27c9279314a06e07a8ca95afbdd9405c5e7663a5700c5778",
@@ -3467,6 +3863,7 @@
   },
   {
    "id": 384,
+   "batch": 1,
    "original": "0384-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "dfbaf1dc39ffe2e41a05f3042232c68b7faaebdf03bbcd5edb312074b98ad8dc",
@@ -3476,6 +3873,7 @@
   },
   {
    "id": 385,
+   "batch": 1,
    "original": "0385-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "71316d9df805c5f5c3cc61036a4a706c83ca2c0ca7356d4147ef213d91a88720",
@@ -3485,6 +3883,7 @@
   },
   {
    "id": 386,
+   "batch": 1,
    "original": "0386-Generate 10 separate high-resolution square masks of magnificent fantasy contine.png",
    "family": 31,
    "original_sha256": "702c0bb14e032c6446b6260dc7d01d2b3ea2f4274bc0d5cfa0c000f8816dec93",
@@ -3494,6 +3893,7 @@
   },
   {
    "id": 387,
+   "batch": 1,
    "original": "0387-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "2cfb459fba5bdc2b11ce99266ceb52a47c68b29cb6cb52cd3f6ce8b37faa361f",
@@ -3503,6 +3903,7 @@
   },
   {
    "id": 388,
+   "batch": 1,
    "original": "0388-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "6523bb4ed0a85ca4ce2ace7fda5d68b1d88b32a4953688ca029da19da882de2d",
@@ -3512,6 +3913,7 @@
   },
   {
    "id": 389,
+   "batch": 1,
    "original": "0389-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "33471f243b2d8ba6ddbc5f7a30f088d4d84dbaf09cb3c79e2476262773b2f435",
@@ -3521,6 +3923,7 @@
   },
   {
    "id": 390,
+   "batch": 1,
    "original": "0390-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "92a9aaae5a8588224e1ee96fb4fa4ffd62ebd05c301d1299ae49c2e2248aa834",
@@ -3530,6 +3933,7 @@
   },
   {
    "id": 391,
+   "batch": 1,
    "original": "0391-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "594fe08bc33135c2cb68056b53bd43f41894b699b7c657fa6f93dd4fb88176c0",
@@ -3539,6 +3943,7 @@
   },
   {
    "id": 392,
+   "batch": 1,
    "original": "0392-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "f72c555789b99fa670a98816752dd7e7a79b39aa50684c6d0a827bc3e5acf35b",
@@ -3548,6 +3953,7 @@
   },
   {
    "id": 393,
+   "batch": 1,
    "original": "0393-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "0cdfd284ff53e536e250bacd33c12dcad69c511598a3e7c54ab530eff28d08b4",
@@ -3557,6 +3963,7 @@
   },
   {
    "id": 394,
+   "batch": 1,
    "original": "0394-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "1b48a0074f2b5e0572ef0986dd6e8b6c275ede1e0e687d9771259e09f81dfdf1",
@@ -3566,6 +3973,7 @@
   },
   {
    "id": 395,
+   "batch": 1,
    "original": "0395-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "28b430011d31efb0e3d3831e17dcc6c661e64774775c88846fa177168924feb1",
@@ -3575,6 +3983,7 @@
   },
   {
    "id": 396,
+   "batch": 1,
    "original": "0396-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "d49b7ef1eb2a84ecf284b33b19eee784d9413ef256cfcc9aca4e55646621aeac",
@@ -3584,6 +3993,7 @@
   },
   {
    "id": 397,
+   "batch": 1,
    "original": "0397-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "f1f601479b2192a9e4582a23ada72a8a5a1916a16cb658326d8ff60c06fdd8d8",
@@ -3593,6 +4003,7 @@
   },
   {
    "id": 398,
+   "batch": 1,
    "original": "0398-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "b60db67a4fa7a13f1745439851f1f3aa16e3f4240938ea083b303152f9116f3c",
@@ -3602,6 +4013,7 @@
   },
   {
    "id": 399,
+   "batch": 1,
    "original": "0399-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "5754330f2d2eec04e86f6ed13be85a3bb65f1af1d07feb7a7e6d1955e59e3667",
@@ -3611,6 +4023,7 @@
   },
   {
    "id": 400,
+   "batch": 1,
    "original": "0400-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "df7aac8c9ca0ff1a1185361d80eeddd290f1f336551072ab19ced06554e87fc5",
@@ -3620,6 +4033,7 @@
   },
   {
    "id": 401,
+   "batch": 1,
    "original": "0401-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "485d78b2e862a924a3f9ffba5c784f418effdfcd273b5897bb8406651631ed1c",
@@ -3629,6 +4043,7 @@
   },
   {
    "id": 402,
+   "batch": 1,
    "original": "0402-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "e62c5f09cb9bdff8b5dfe63666acf7bd12532cf66ce9df1e90111415ca0a6630",
@@ -3638,6 +4053,7 @@
   },
   {
    "id": 403,
+   "batch": 1,
    "original": "0403-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "7a4cdd90f779f9dbc2d0ceb0a1fecc5dcf52ff64e4c9051cf25d7d64b95d0c97",
@@ -3647,6 +4063,7 @@
   },
   {
    "id": 404,
+   "batch": 1,
    "original": "0404-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "8d117693eb0e6ae3007c3832153b56b8132c209522b2a7c22710444e47ba17af",
@@ -3656,6 +4073,7 @@
   },
   {
    "id": 405,
+   "batch": 1,
    "original": "0405-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "be076ad919cce55e6e3bf3bd20584a96ba2834729334aa0e5c93866a13289c2d",
@@ -3665,6 +4083,7 @@
   },
   {
    "id": 406,
+   "batch": 1,
    "original": "0406-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "65f560c8710fe8f7ec55e633b99758dc47131a974a44518d3525af740d68f781",
@@ -3674,6 +4093,7 @@
   },
   {
    "id": 407,
+   "batch": 1,
    "original": "0407-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "16ad6fe9586140f9e54be9a53fdb45fe6a024d463ab4a771d5a4f72c10cce9da",
@@ -3683,6 +4103,7 @@
   },
   {
    "id": 408,
+   "batch": 1,
    "original": "0408-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "3322594b8f2c69312d051201402ba50e957850adb5cbe2c07408035100a48543",
@@ -3692,6 +4113,7 @@
   },
   {
    "id": 409,
+   "batch": 1,
    "original": "0409-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "7017a2223d2ed906441946de35f5d7ac3fb1776ce0a3f8604da2bdd7d4c82cff",
@@ -3701,6 +4123,7 @@
   },
   {
    "id": 410,
+   "batch": 1,
    "original": "0410-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "e5e7b054a23b827553c8909385b957a0156f24ae8e82f397b3e178c41ad58e76",
@@ -3710,6 +4133,7 @@
   },
   {
    "id": 411,
+   "batch": 1,
    "original": "0411-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "fdf4961e4af284dbdb3b75374829118389ee78c2fbfc91fe26159668d7c141cf",
@@ -3719,6 +4143,7 @@
   },
   {
    "id": 412,
+   "batch": 1,
    "original": "0412-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "b78f2dc6425b055066cd8d00c92dce8fb9617ff2ef3b312d334815a87ac19eb4",
@@ -3728,6 +4153,7 @@
   },
   {
    "id": 413,
+   "batch": 1,
    "original": "0413-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "f91ecc2b6e61f9f1176b5f3035c3ddc24a9018fbad77e3a2d1a39e095215a341",
@@ -3737,6 +4163,7 @@
   },
   {
    "id": 414,
+   "batch": 1,
    "original": "0414-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "ba3bdeaacd18c50715466f2ba06ff9404de742f92e65b86a5129b984cc910d53",
@@ -3746,6 +4173,7 @@
   },
   {
    "id": 415,
+   "batch": 1,
    "original": "0415-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "8c6fa06d47e435352533757f3ad590871df7a6f639cc6a59a775b19d5e95109b",
@@ -3755,6 +4183,7 @@
   },
   {
    "id": 416,
+   "batch": 1,
    "original": "0416-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "66e12e49b2de0c6bb85eda552fd7e71a7b1786e31f37a4a86bc6b1c815b21586",
@@ -3764,6 +4193,7 @@
   },
   {
    "id": 417,
+   "batch": 1,
    "original": "0417-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "f02f59e1025119ed5d6f9d13cae985076023fabbaaca9b58ea55ecd0498656c7",
@@ -3773,6 +4203,7 @@
   },
   {
    "id": 418,
+   "batch": 1,
    "original": "0418-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "208a1841894b127dfee32b8684dffba4a56e9dcf6a2213910cfb32ad20de51fa",
@@ -3782,6 +4213,7 @@
   },
   {
    "id": 419,
+   "batch": 1,
    "original": "0419-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "7c448792b51315ca7590ad98bb3a6d311608a67c990b7fa401cb3f7ac8561156",
@@ -3791,6 +4223,7 @@
   },
   {
    "id": 420,
+   "batch": 1,
    "original": "0420-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "9eb38456af1a09a7c9e2d5a39eb892ff8a563c53ed6c118ce7e737443beb8b62",
@@ -3800,6 +4233,7 @@
   },
   {
    "id": 421,
+   "batch": 1,
    "original": "0421-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "36d18333862f110c0c201ad3a28601ff01cda5f8197dc5415d923c54ef010839",
@@ -3809,6 +4243,7 @@
   },
   {
    "id": 422,
+   "batch": 1,
    "original": "0422-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "9fc6dc507e5e6514fab65d6b81f3035f60e04b3e8a685d7fa79524d6d9dc5167",
@@ -3818,6 +4253,7 @@
   },
   {
    "id": 423,
+   "batch": 1,
    "original": "0423-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "2fb921f8147a0d06c03b1d79a9afc321c5938b3e62e54b498996f23b5018c2bd",
@@ -3827,6 +4263,7 @@
   },
   {
    "id": 424,
+   "batch": 1,
    "original": "0424-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "51438229f7f71b47d7fcc202c16813661178423ab4afe2a6d9c522af2ad7d081",
@@ -3836,6 +4273,7 @@
   },
   {
    "id": 425,
+   "batch": 1,
    "original": "0425-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "80cfce46f33bcbe098b252ff7d011b65a745638006c39c629bbaa5e8e8aec2e4",
@@ -3845,6 +4283,7 @@
   },
   {
    "id": 426,
+   "batch": 1,
    "original": "0426-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "2026abf17c381a192fe0fd2b3994397c955d3ed4630c0d58a4254a931187586d",
@@ -3854,6 +4293,7 @@
   },
   {
    "id": 427,
+   "batch": 1,
    "original": "0427-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "3f6ccf570ff88eec8eefe7a6c2f13228c0ceb40d3bedfbea42f407cf4b37e868",
@@ -3863,6 +4303,7 @@
   },
   {
    "id": 428,
+   "batch": 1,
    "original": "0428-Generate 10 independent high-resolution square images of exceptionally beautiful.png",
    "family": 32,
    "original_sha256": "17c4c0d4e6fc12a342a17100fc7c7ab94ea9196a61cfca9945aff3243d4f31e5",
@@ -3872,6 +4313,7 @@
   },
   {
    "id": 429,
+   "batch": 1,
    "original": "0429-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "59ba77d7dc6ac4b2fcababfe967be9f58c47c0f71738786a1bd8e62d848b326f",
@@ -3881,6 +4323,7 @@
   },
   {
    "id": 430,
+   "batch": 1,
    "original": "0430-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "f37c5fb63ed49098371b7e8ed45ed79beebdb0986d68736d95c997b85ed02788",
@@ -3890,6 +4333,7 @@
   },
   {
    "id": 431,
+   "batch": 1,
    "original": "0431-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "19d9793471e690413586ce5cf6513a5484c98d87768e69623ce14cdbc7715480",
@@ -3899,6 +4343,7 @@
   },
   {
    "id": 432,
+   "batch": 1,
    "original": "0432-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "09ae1bca0ac0cc7ac8c2739e458b0a8644a3e9cba319e15bf194d27cdfc02274",
@@ -3908,6 +4353,7 @@
   },
   {
    "id": 433,
+   "batch": 1,
    "original": "0433-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "cf0f4f87506a28f219fb50d94e38fe6243b175a8a2a604f067e2ab6142969bd2",
@@ -3917,6 +4363,7 @@
   },
   {
    "id": 434,
+   "batch": 1,
    "original": "0434-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "31bdceaaa5b5eb4514e56f8a556e854745c6692e1b1ce0c9acd3e3b3bd2167c5",
@@ -3926,6 +4373,7 @@
   },
   {
    "id": 435,
+   "batch": 1,
    "original": "0435-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "a6a25a988018aeb7db8f154230de6c13f639a903f7605bdaba275f424f53ad75",
@@ -3935,6 +4383,7 @@
   },
   {
    "id": 436,
+   "batch": 1,
    "original": "0436-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "cf6e56655b450d4fb013ad625e8984bc6bf0ebf8f96638f4a9fc19d917f4d507",
@@ -3944,6 +4393,7 @@
   },
   {
    "id": 437,
+   "batch": 1,
    "original": "0437-Generate 10 separate high-resolution square binary landmass masks of otherworldl.png",
    "family": 33,
    "original_sha256": "36c44dfaef8c5ed8cd41703911bb0091bdb40757c2611fa03695d36040abec10",
@@ -3953,6 +4403,7 @@
   },
   {
    "id": 438,
+   "batch": 1,
    "original": "0438-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "01ebb869cbfa89346cd800efee5832c3185b0ee4742bba8320ec018b78574f3e",
@@ -3962,6 +4413,7 @@
   },
   {
    "id": 439,
+   "batch": 1,
    "original": "0439-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "39c4e3166f0ba7c8e804f1c6e816a39d6b9f9953c3f8e7c0424711a3d7d89551",
@@ -3971,6 +4423,7 @@
   },
   {
    "id": 440,
+   "batch": 1,
    "original": "0440-Generate 10 independent high-resolution square binary masks of fantastical conti.png",
    "family": 27,
    "original_sha256": "4310702936e51bfb71d333e1da41311594580b9ed3f2e785b1e4f1c3213791ba",
@@ -3980,6 +4433,7 @@
   },
   {
    "id": 441,
+   "batch": 1,
    "original": "0441-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "66fcfb6da0c0efa58ebe58f0f2d87c2482b1e1d04f28b364b2ec9993fdb72cb1",
@@ -3989,6 +4443,7 @@
   },
   {
    "id": 442,
+   "batch": 1,
    "original": "0442-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "117e59bca2546ff7ddbbc42a7cc68c2b5d8263298ba9cffd3d58e205b88d3346",
@@ -3998,6 +4453,7 @@
   },
   {
    "id": 443,
+   "batch": 1,
    "original": "0443-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "e8756c58273b0aacbf7ac342b314198295327080c279a74288a27449e4e26a3c",
@@ -4007,6 +4463,7 @@
   },
   {
    "id": 444,
+   "batch": 1,
    "original": "0444-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "1af87226e96273e4a7d300a206d21a98ba4a795e4cd6089a6c01af8356b42d22",
@@ -4016,6 +4473,7 @@
   },
   {
    "id": 445,
+   "batch": 1,
    "original": "0445-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "9a29062225cd640cc4da9b54f42eac90cad61c5abc4edf02ffdc0b54dd4f6e82",
@@ -4025,6 +4483,7 @@
   },
   {
    "id": 446,
+   "batch": 1,
    "original": "0446-Generate 10 separate high-resolution square images of elongated serpentine fanta.png",
    "family": 34,
    "original_sha256": "52ce08e0eb75da0bfb00054904ab55453c7154003379c0e32439e37fd820c975",
@@ -4034,6 +4493,7 @@
   },
   {
    "id": 447,
+   "batch": 1,
    "original": "0447-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "724a48873a47f6284d310d3cce92ee2312f91ce40a964c81d77ee7464fb4d9e1",
@@ -4043,6 +4503,7 @@
   },
   {
    "id": 448,
+   "batch": 1,
    "original": "0448-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "ae9d54aafdac9d8d2562b7849b9f5494f5e02ef1de9a89be48e06f883e08b30b",
@@ -4052,6 +4513,7 @@
   },
   {
    "id": 449,
+   "batch": 1,
    "original": "0449-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "23a63c9af5a70ebebc220a22f992086e77798b75c1df4e017f2baa349ac4fb06",
@@ -4061,6 +4523,7 @@
   },
   {
    "id": 450,
+   "batch": 1,
    "original": "0450-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "95379d8d0286f124b14ce296ce4d87ab1d2284cb76981754d42f3cf54928ad6f",
@@ -4070,6 +4533,7 @@
   },
   {
    "id": 451,
+   "batch": 1,
    "original": "0451-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "2a7ea90a18085d8b91d535f87e570b51f655fdba61d7a455c1946a52a8bf989d",
@@ -4079,6 +4543,7 @@
   },
   {
    "id": 452,
+   "batch": 1,
    "original": "0452-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "f52e17d711465eb78eaeaa0bb0376ff27414125c41c40c6167ca3effe0421d5c",
@@ -4088,6 +4553,7 @@
   },
   {
    "id": 453,
+   "batch": 1,
    "original": "0453-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "24177d32f40fec5f81813eb22be643dd4ea66b8c8dca6d61fc42681a77557d11",
@@ -4097,6 +4563,7 @@
   },
   {
    "id": 454,
+   "batch": 1,
    "original": "0454-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "830ad1f9762165aa7106cc79da623fe34690183db10fe58d7f2dd7bc992fdfcd",
@@ -4106,6 +4573,7 @@
   },
   {
    "id": 455,
+   "batch": 1,
    "original": "0455-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "f86e68f06ab0478fe4a98048cb7093850a54a459ae2e179a47b49d2343c8207a",
@@ -4115,6 +4583,7 @@
   },
   {
    "id": 456,
+   "batch": 1,
    "original": "0456-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "a8a78ec699463e9362e9cc3fb4beaf00d80898fa4b92e89fea84d249c4d45f75",
@@ -4124,6 +4593,7 @@
   },
   {
    "id": 457,
+   "batch": 1,
    "original": "0457-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "a7fe2418a8f163f8ca7a4665d0fb98242eefff62b64e8e8d31bdf84af4e13357",
@@ -4133,6 +4603,7 @@
   },
   {
    "id": 458,
+   "batch": 1,
    "original": "0458-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "0ae2b376fb9aed7004d0c2e283370d57c72d77172cae756275a9a4c30a79f50f",
@@ -4142,6 +4613,7 @@
   },
   {
    "id": 459,
+   "batch": 1,
    "original": "0459-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "4f51861833a1eac0d1699eb61520e52b7d331af35d14f2133c635c09ba5ab75e",
@@ -4151,6 +4623,7 @@
   },
   {
    "id": 460,
+   "batch": 1,
    "original": "0460-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "b88f6fdd42fc8c102152793f828db0677ccfa6589e9d089e12631242ea89e4ac",
@@ -4160,6 +4633,7 @@
   },
   {
    "id": 461,
+   "batch": 1,
    "original": "0461-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "915f7af121896130855dfc1fd9b1fd50920836aa6dde4fb73594e61e0817ee9f",
@@ -4169,6 +4643,7 @@
   },
   {
    "id": 462,
+   "batch": 1,
    "original": "0462-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "c2e08abc9d58ef18ff7cf295a3748a9f09f5a0ca5f7f51581d36784dfb2ef27c",
@@ -4178,6 +4653,7 @@
   },
   {
    "id": 463,
+   "batch": 1,
    "original": "0463-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "c40577b3ab29d1670e77fa93ec85240ae2a19d4d8f4afa0575ab6d8dd82657f2",
@@ -4187,6 +4663,7 @@
   },
   {
    "id": 464,
+   "batch": 1,
    "original": "0464-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "ff618dbb47844029fe3b57cba42af5082499df96076283107c2d01a57a0a7881",
@@ -4196,6 +4673,7 @@
   },
   {
    "id": 465,
+   "batch": 1,
    "original": "0465-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "50a887b786788178810cbf82f58e7a34c828607050bda916c12ff52a4247a9f9",
@@ -4205,6 +4683,7 @@
   },
   {
    "id": 466,
+   "batch": 1,
    "original": "0466-Generate 10 separate high-resolution square images of magnificent fantasy isekai.png",
    "family": 37,
    "original_sha256": "c70d7e00c191fa015c6f444715f07e904e3a9fcc056893110122203ba30fa3b6",
@@ -4214,6 +4693,7 @@
   },
   {
    "id": 467,
+   "batch": 1,
    "original": "0467-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "ce1d084ebb0866c9aab480e9aef85d24964c408156419fe41c01039bfc9a58f6",
@@ -4223,6 +4703,7 @@
   },
   {
    "id": 468,
+   "batch": 1,
    "original": "0468-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "e9ebca9128f668c9ae23b72958ad9063f0d33e7f576e58dc2006fc5f7dbd0bec",
@@ -4232,6 +4713,7 @@
   },
   {
    "id": 469,
+   "batch": 1,
    "original": "0469-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "f74756a554506c4143686fdfe36bbd22f0fa9ecf6679c172224b51b2892f56bf",
@@ -4241,6 +4723,7 @@
   },
   {
    "id": 470,
+   "batch": 1,
    "original": "0470-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "a5d7a930015ee07f16b3f9cb7e775419d200ba5cad71aceba425d59ef19ecef5",
@@ -4250,6 +4733,7 @@
   },
   {
    "id": 471,
+   "batch": 1,
    "original": "0471-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "bcf9f47e59b4bf281733bb6251a6ef5437c8659592aef2f1a98e5ddaef685448",
@@ -4259,6 +4743,7 @@
   },
   {
    "id": 472,
+   "batch": 1,
    "original": "0472-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "60d64d684146a70167e0bd3753a00c43c863167b1cce186b2b0cb1edffac6f79",
@@ -4268,6 +4753,7 @@
   },
   {
    "id": 473,
+   "batch": 1,
    "original": "0473-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "2a723537e9e4cff31254884b2fe334536c2c454626e31fb1bd42707136ff1672",
@@ -4277,6 +4763,7 @@
   },
   {
    "id": 474,
+   "batch": 1,
    "original": "0474-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "6068cfdb48a14350a04e455a22fd020cb4f4544a0fa092753bfe033f1464bf1b",
@@ -4286,6 +4773,7 @@
   },
   {
    "id": 475,
+   "batch": 1,
    "original": "0475-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "6e29a9939d9179c8111c1bf143f094af5edf076b85e67dd840aeb4e991d32485",
@@ -4295,6 +4783,7 @@
   },
   {
    "id": 476,
+   "batch": 1,
    "original": "0476-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "45d6a0e9cd25296d4a75e9fab257e2f1531ef8e6e8188020407c3a7820c9afd6",
@@ -4304,6 +4793,7 @@
   },
   {
    "id": 477,
+   "batch": 1,
    "original": "0477-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "5779ca7e2484d41e300a45c927792e3d4a66e842d811940016ff510564fa2faa",
@@ -4313,6 +4803,7 @@
   },
   {
    "id": 478,
+   "batch": 1,
    "original": "0478-Generate 10 separate high-resolution square images of world-class fantasy cartog.png",
    "family": 38,
    "original_sha256": "e05c2643e62deeb6b3c3f157f73fb9c49760301a43550b49f2f5a84664920d91",
@@ -4322,6 +4813,7 @@
   },
   {
    "id": 479,
+   "batch": 1,
    "original": "0479-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "314c7fb6821d8804de31b1f41a71ff282ccd7662c7cb49114126b599fa3f42f2",
@@ -4331,6 +4823,7 @@
   },
   {
    "id": 480,
+   "batch": 1,
    "original": "0480-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "603aa7cf695304639bc3ed67504bd0d2194d35d19091eeb29e0aa0f38c9d826a",
@@ -4340,6 +4833,7 @@
   },
   {
    "id": 481,
+   "batch": 1,
    "original": "0481-Generate 10 separate high-resolution square binary masks of enormous crescent-sh.png",
    "family": 35,
    "original_sha256": "fa28b17c8748eae2743b04a4970694db2bec170c334554da4ca7ae902cc702fb",
@@ -4349,6 +4843,7 @@
   },
   {
    "id": 482,
+   "batch": 1,
    "original": "0482-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "2c7263298412bdef9ccd081eafdf265fe45544d61c422d77685fcfc9dc9149af",
@@ -4358,6 +4853,7 @@
   },
   {
    "id": 483,
+   "batch": 1,
    "original": "0483-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "23d33861accfbfbd4cb914524d29830cddb0ae8da1196736ba6b22b311f08790",
@@ -4367,6 +4863,7 @@
   },
   {
    "id": 484,
+   "batch": 1,
    "original": "0484-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "08e72d3b112e1323cc476b1af6b182423076cf1bdfa2d3d32f665dcfa8c84304",
@@ -4376,6 +4873,7 @@
   },
   {
    "id": 485,
+   "batch": 1,
    "original": "0485-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "ef205b6202a928346972b7fcd262e87cda82ee766b8c2845d3f6ddf8316d5d1c",
@@ -4385,6 +4883,7 @@
   },
   {
    "id": 486,
+   "batch": 1,
    "original": "0486-Generate 10 independent high-resolution square binary landmass masks of spectacu.png",
    "family": 36,
    "original_sha256": "18bc1f2ef3f2734378d9c80bb032b3a41ed94087d210862147b808e38518be12",
@@ -4394,6 +4893,7 @@
   },
   {
    "id": 487,
+   "batch": 1,
    "original": "0487-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "1f9fb8cccb8bdec0ca630827c697e740e4c1d92ed82d080a15f15b8e9b8d100f",
@@ -4403,6 +4903,7 @@
   },
   {
    "id": 488,
+   "batch": 1,
    "original": "0488-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "36603db9b12ffbc686b031c8744bcb70046b0a2905d71c5bbc19034707c2d281",
@@ -4412,6 +4913,7 @@
   },
   {
    "id": 489,
+   "batch": 1,
    "original": "0489-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "9904e20f3f3c415afea8540a3e95afec4bdd62e24a7d85db3fd7fc6448450177",
@@ -4421,6 +4923,7 @@
   },
   {
    "id": 490,
+   "batch": 1,
    "original": "0490-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "397b9cf3951af826e65b7498003653707dfb6b40134150b91d04fbc45fe07086",
@@ -4430,6 +4933,7 @@
   },
   {
    "id": 491,
+   "batch": 1,
    "original": "0491-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "50e5df7c94fc36a73b23da8f930976b9fa7db67a834c1511cc04d706a088eabc",
@@ -4439,6 +4943,7 @@
   },
   {
    "id": 492,
+   "batch": 1,
    "original": "0492-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "f63fb123e9a1785ebb74e1003310a84826fa23159fbe86ac96ea1b384804e507",
@@ -4448,6 +4953,7 @@
   },
   {
    "id": 493,
+   "batch": 1,
    "original": "0493-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "f5711ceba15bde69f72e87f7e30076f7675f59e3b0b19d0b1111c9809f587a65",
@@ -4457,6 +4963,7 @@
   },
   {
    "id": 494,
+   "batch": 1,
    "original": "0494-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "2c27f20f8f169a27147fdea4061059bb881d90c6b5feef26d4d7341da33cb625",
@@ -4466,6 +4973,7 @@
   },
   {
    "id": 495,
+   "batch": 1,
    "original": "0495-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "3dbfee4ef75f3838b3cc81176750773154da5298cffef1fb20baf3e7e4f6b0fb",
@@ -4475,6 +4983,7 @@
   },
   {
    "id": 496,
+   "batch": 1,
    "original": "0496-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "0ad811889525b55f73a0afcb5a065d78f8984a9e1130a64647c4e4e07aba7652",
@@ -4484,6 +4993,7 @@
   },
   {
    "id": 497,
+   "batch": 1,
    "original": "0497-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "abc63e89e7b721e45c8d16cc10a1c0c6f40bd0a5790f20604a1fc59f92efa869",
@@ -4493,6 +5003,7 @@
   },
   {
    "id": 498,
+   "batch": 1,
    "original": "0498-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "044d846091eb2a035952ea71266b25b707b3b4c538f5f51748de137150cfd1d5",
@@ -4502,6 +5013,7 @@
   },
   {
    "id": 499,
+   "batch": 1,
    "original": "0499-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "454d8398ff923a6d152455068487fb27f729566affbe9dcba655dc9d75c42124",
@@ -4511,6 +5023,7 @@
   },
   {
    "id": 500,
+   "batch": 1,
    "original": "0500-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "f3a296ab2589a9b6361907e6cb3cd722797a617a832dd4e07e17bd615645399a",
@@ -4520,6 +5033,7 @@
   },
   {
    "id": 501,
+   "batch": 1,
    "original": "0501-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "61da4f7bfd23381a089b5788e200e93807996179f52718baaf932a5b6f6abd8f",
@@ -4529,6 +5043,7 @@
   },
   {
    "id": 502,
+   "batch": 1,
    "original": "0502-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "ff3378ce7cc301a2fc5e2cf495e136ed79ce364e5c7fdb596b562165b02e564a",
@@ -4538,6 +5053,7 @@
   },
   {
    "id": 503,
+   "batch": 1,
    "original": "0503-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "bbe592360235ffa4ffb76133cbb2ff844a4abcfb5ac9fdbe1894c773200ce061",
@@ -4547,6 +5063,7 @@
   },
   {
    "id": 504,
+   "batch": 1,
    "original": "0504-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "9e3d4ac9f4da8082b25b8a4099e42de061a68c0f88cf8fb711f1f715caf54868",
@@ -4556,6 +5073,7 @@
   },
   {
    "id": 505,
+   "batch": 1,
    "original": "0505-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "7486cbcc19e79804b76b225a28ac221d7e770aa15ad98c9ec607e95347dc7ac0",
@@ -4565,6 +5083,7 @@
   },
   {
    "id": 506,
+   "batch": 1,
    "original": "0506-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "77e1c6013aed1df9bb683db9cdeea99f602c05613ec7f6402211ab44a3768b35",
@@ -4574,6 +5093,7 @@
   },
   {
    "id": 507,
+   "batch": 1,
    "original": "0507-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "804fec929488ebe7ea25bfea611f19558951eb236f16bfb4665cc4c5c4d0df1c",
@@ -4583,6 +5103,7 @@
   },
   {
    "id": 508,
+   "batch": 1,
    "original": "0508-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "9b1e7d9c67e38b336407f7f408d7f21dd308d5890f5bb55595db89fe154b6de4",
@@ -4592,6 +5113,7 @@
   },
   {
    "id": 509,
+   "batch": 1,
    "original": "0509-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "e2634e954b0608fbc00f21c04bfbedc447a6ba2e9945385466c0de764f255851",
@@ -4601,6 +5123,7 @@
   },
   {
    "id": 510,
+   "batch": 1,
    "original": "0510-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "c0af0aeb6d71dd72bb72e04c8a0d3a940027115656dc4de24f99c5a853ac0702",
@@ -4610,6 +5133,7 @@
   },
   {
    "id": 511,
+   "batch": 1,
    "original": "0511-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "07c7117a305aa0cd2fe748c3c863c70a69a4a70b94fee178d02117ece40ea810",
@@ -4619,6 +5143,7 @@
   },
   {
    "id": 512,
+   "batch": 1,
    "original": "0512-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "78beffce8b08b7b1340b3afc95fd5dd5e3acabec9531dce245f19e5c27d79728",
@@ -4628,6 +5153,7 @@
   },
   {
    "id": 513,
+   "batch": 1,
    "original": "0513-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "6e17ad9a08d66890e44b55343b43ab7941a7e4821a8906707d30ff2410f6fb1d",
@@ -4637,6 +5163,7 @@
   },
   {
    "id": 514,
+   "batch": 1,
    "original": "0514-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "aed617213f58a0f25868884d75caa54397c9fe71ab02dd338b3122a33f532841",
@@ -4646,6 +5173,7 @@
   },
   {
    "id": 515,
+   "batch": 1,
    "original": "0515-Generate 10 independent high-resolution square images of aesthetically harmoniou.png",
    "family": 42,
    "original_sha256": "14df77bc8aec6aace1acab3b896ff6b30dee402e495d01c10fbfde79e7e9343e",
@@ -4655,6 +5183,7 @@
   },
   {
    "id": 516,
+   "batch": 1,
    "original": "0516-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "09474e259b4a89b62e10d4e63813e8a3096e51dbd6aa9fd6059c1c6229f58438",
@@ -4664,6 +5193,7 @@
   },
   {
    "id": 517,
+   "batch": 1,
    "original": "0517-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "9e278d8e9b6c0e140287dc78a8d98df3c13ec3e62b23224219f8dddabb7c6161",
@@ -4673,6 +5203,7 @@
   },
   {
    "id": 518,
+   "batch": 1,
    "original": "0518-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "4e38e08041864a8bf7e4e6936dc6963f04bda153cec7f4de3e1a8e0626a7536f",
@@ -4682,6 +5213,7 @@
   },
   {
    "id": 519,
+   "batch": 1,
    "original": "0519-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "c59f7515969fc419d23dbee0e7e652bf42737914dbd2922179a6b590e6980124",
@@ -4691,6 +5223,7 @@
   },
   {
    "id": 520,
+   "batch": 1,
    "original": "0520-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "d65ad3e3ef1a262d3a3ba9c6bb885a124e52b72103fa492f2e9e50c80656b033",
@@ -4700,6 +5233,7 @@
   },
   {
    "id": 521,
+   "batch": 1,
    "original": "0521-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "b0be5cb53da22f2d6bf015d6bd6911cc0f1383decfa16f70579c7b1d51dd525f",
@@ -4709,6 +5243,7 @@
   },
   {
    "id": 522,
+   "batch": 1,
    "original": "0522-Generate 10 independent high-resolution square binary masks of spectacular asymm.png",
    "family": 40,
    "original_sha256": "6a3fb0299fe0d38fb3677770f47e3232e5bd428d68ee547761353e22d4223971",
@@ -4718,6 +5253,7 @@
   },
   {
    "id": 523,
+   "batch": 1,
    "original": "0523-Generate 10 separate high-resolution square binary landmass masks of extraordina.png",
    "family": 39,
    "original_sha256": "654b21f0d1523e08aaea4feaa35a05d8c4dfed44dc83e7c81bb795389e35d547",
@@ -4727,6 +5263,7 @@
   },
   {
    "id": 524,
+   "batch": 1,
    "original": "0524-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "4956a77b0d75957b2c2bbeda6d5a45ab850de3b831fd71e7b5b7a4df6f8f8389",
@@ -4736,6 +5273,7 @@
   },
   {
    "id": 525,
+   "batch": 1,
    "original": "0525-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "8e6827f546235eae33ffd727976b60290817412a0c751dfdc61eae4b25918751",
@@ -4745,6 +5283,7 @@
   },
   {
    "id": 526,
+   "batch": 1,
    "original": "0526-Generate 10 separate high-resolution square fantasy continent masks, deliberatel.png",
    "family": 41,
    "original_sha256": "584072c57f9e45db3a1259bacf15e1ba47f77b37f9dc744949078109e7e370a3",
@@ -4754,6 +5293,7 @@
   },
   {
    "id": 527,
+   "batch": 1,
    "original": "0527-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "f7baad8b6b1ebdc3fdd9cc6705d6ba8cfcf4ac1001f6040df8b1821b4c338619",
@@ -4763,6 +5303,7 @@
   },
   {
    "id": 528,
+   "batch": 1,
    "original": "0528-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "693d0d79cb64d90e4ea09be5210cf627f4fb3541a5e76624eeaf2dcede08d599",
@@ -4772,6 +5313,7 @@
   },
   {
    "id": 529,
+   "batch": 1,
    "original": "0529-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "070af2dbba6a79142939bfa6bfd05cecd1338b096798d19cbd2a33ddefa0c023",
@@ -4781,6 +5323,7 @@
   },
   {
    "id": 530,
+   "batch": 1,
    "original": "0530-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "7c68580c071992f5916398339a2af15d11394e39500eaecd4c520eacb25be790",
@@ -4790,6 +5333,7 @@
   },
   {
    "id": 531,
+   "batch": 1,
    "original": "0531-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "0f1e237a64bf2cd1d4b82c477c81c45e24a4b9bdcd3de532516f277860ae9628",
@@ -4799,6 +5343,7 @@
   },
   {
    "id": 532,
+   "batch": 1,
    "original": "0532-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "1121144c7012b93e129aaeb2cd0a62a1831ccfc4b25d549098baabbc14aafb4b",
@@ -4808,6 +5353,7 @@
   },
   {
    "id": 533,
+   "batch": 1,
    "original": "0533-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "0eea9b951e5de12afdd1d479246382fed78de56b581c8a84b3f3b606f070793d",
@@ -4817,6 +5363,7 @@
   },
   {
    "id": 534,
+   "batch": 1,
    "original": "0534-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "0d0670ecad2f8e3b162b18e1946d7a5d3e1905c4bcf4d3ec8bbad25ce3769de2",
@@ -4826,6 +5373,7 @@
   },
   {
    "id": 535,
+   "batch": 1,
    "original": "0535-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "4be72e9938d734a51ede56f1c44528945bcd486cfa3f1172cdaa80e5eb581d6d",
@@ -4835,6 +5383,7 @@
   },
   {
    "id": 536,
+   "batch": 1,
    "original": "0536-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "909f72d6b62dbd86b694880be4600674805b361556f915674f1a5faf872d2830",
@@ -4844,6 +5393,7 @@
   },
   {
    "id": 537,
+   "batch": 1,
    "original": "0537-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "6d8088e1f4d3c795b4a918ffe02000260f54d5c4aeb8936e3c3f2394fbaef26f",
@@ -4853,6 +5403,7 @@
   },
   {
    "id": 538,
+   "batch": 1,
    "original": "0538-Generate 10 separate high-resolution square landmass masks of geographically bel.png",
    "family": 45,
    "original_sha256": "d0f6e29b7d2b8962d5bad5224ecdcfe29b2e7701011b452ca79962777691fd09",
@@ -4862,6 +5413,7 @@
   },
   {
    "id": 539,
+   "batch": 1,
    "original": "0539-Generate 10 separate high-resolution square landmass masks of geographically bel.png",
    "family": 45,
    "original_sha256": "4cd164dced781c92fa117d10634b05bc24614c5ae98f038ceadc21e3cf22e277",
@@ -4871,6 +5423,7 @@
   },
   {
    "id": 540,
+   "batch": 1,
    "original": "0540-Generate 10 separate high-resolution square landmass masks of geographically bel.png",
    "family": 45,
    "original_sha256": "ef10ea5d498e8527cd40366b0d23eb041dd68e080ada65e90894b456cb7f98be",
@@ -4880,6 +5433,7 @@
   },
   {
    "id": 541,
+   "batch": 1,
    "original": "0541-Generate 10 separate high-resolution square landmass masks of geographically bel.png",
    "family": 45,
    "original_sha256": "673a7ff363d35b2e535456c6d1e1d57f8d4bead149c28c4793b0d5f46fed0e10",
@@ -4889,6 +5443,7 @@
   },
   {
    "id": 542,
+   "batch": 1,
    "original": "0542-Generate 10 separate high-resolution square landmass masks of geographically bel.png",
    "family": 45,
    "original_sha256": "eb523bbee5a769da80e439c91e801d9e8514080e1a58810efb5f9a6494073dcc",
@@ -4898,6 +5453,7 @@
   },
   {
    "id": 543,
+   "batch": 1,
    "original": "0543-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "01ad7e4066e1c03ba024231934fc3314787ddf1db2b8b143b9ac53ac578603ce",
@@ -4907,6 +5463,7 @@
   },
   {
    "id": 544,
+   "batch": 1,
    "original": "0544-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "6d95d903f48410db10d3ee1eb65021127b8a14e2cc268c1528d2bf686beb5362",
@@ -4916,6 +5473,7 @@
   },
   {
    "id": 545,
+   "batch": 1,
    "original": "0545-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "722999c0d146450a0ce11b2d142c821833a48644a3baee160723fbb450c995ac",
@@ -4925,6 +5483,7 @@
   },
   {
    "id": 546,
+   "batch": 1,
    "original": "0546-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "5cad2f4ea9cfee724fb23b4879ebbd5dd47d21170c960292523e6183a8e54727",
@@ -4934,6 +5493,7 @@
   },
   {
    "id": 547,
+   "batch": 1,
    "original": "0547-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "4e7dc586da20bd9cc9589d0e5766187ab7c9dbe12de12fe5b177e0049d463eb7",
@@ -4943,6 +5503,7 @@
   },
   {
    "id": 548,
+   "batch": 1,
    "original": "0548-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "4ab470e6a6dee1da2797203007f4bed89a2c961939bb6e00e2104c5096771274",
@@ -4952,6 +5513,7 @@
   },
   {
    "id": 549,
+   "batch": 1,
    "original": "0549-Generate 10 separate high-resolution square landmass masks of geographically bel.png",
    "family": 45,
    "original_sha256": "e2987719b33c4a655d65c96c2d9bc0caeb0a78962f9dc3062389abd0c48e8713",
@@ -4961,6 +5523,7 @@
   },
   {
    "id": 550,
+   "batch": 1,
    "original": "0550-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "bb47c1560dd1ba7aeaef4411d9555364c8690f9c1214c1c17c9b42a95ed7d6f7",
@@ -4970,6 +5533,7 @@
   },
   {
    "id": 551,
+   "batch": 1,
    "original": "0551-Generate 10 separate square high-resolution binary masks of original fantasy con.png",
    "family": 43,
    "original_sha256": "27d3907e8fca2e098d955edd0f2b6e9d2d2c2ecb0a65a8e60b1312f93ef00840",
@@ -4979,6 +5543,7 @@
   },
   {
    "id": 552,
+   "batch": 1,
    "original": "0552-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "c92cfc2592fb8b2d8f512238024fe2fa170481f6db1bce5124daf13029f6bc94",
@@ -4988,6 +5553,7 @@
   },
   {
    "id": 553,
+   "batch": 1,
    "original": "0553-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "f83fcd709827ba79db92a796b5959942b1d453e659a4bbd2362389e58596e175",
@@ -4997,6 +5563,7 @@
   },
   {
    "id": 554,
+   "batch": 1,
    "original": "0554-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "1d96cba9c72b20237ee8931477aadc9ef3e0dec31689db7aa4f0fe957a2dcefe",
@@ -5006,6 +5573,7 @@
   },
   {
    "id": 555,
+   "batch": 1,
    "original": "0555-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "71455e4f1e7b029d35a5295fe9310cd33f738350548504014e5e6e8957a95fcf",
@@ -5015,6 +5583,7 @@
   },
   {
    "id": 556,
+   "batch": 1,
    "original": "0556-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "e9a78e41f27f23af96bec48f28edbdc8b9e5402c2d42c284d4150755f67b834b",
@@ -5024,6 +5593,7 @@
   },
   {
    "id": 557,
+   "batch": 1,
    "original": "0557-Generate 10 independent high-resolution square images of exceptionally elegant f.png",
    "family": 44,
    "original_sha256": "31f2599c968fc7bb6b3221fa318590edbf7bfc07325263d64373f5688f5684f9",
@@ -5033,6 +5603,7 @@
   },
   {
    "id": 558,
+   "batch": 1,
    "original": "0558-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "f90ab6d649b8a7c134d9111cd62077556743f15eb0c6133876c85e4487c60625",
@@ -5042,6 +5613,7 @@
   },
   {
    "id": 559,
+   "batch": 1,
    "original": "0559-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "eb23406d481bc36e63eb01b655510459778bcfd42d524a0a7c309d8bdf30b98b",
@@ -5051,6 +5623,7 @@
   },
   {
    "id": 560,
+   "batch": 1,
    "original": "0560-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "69720b2d5f95a0296662f1328cda2f857b5c2c14940d2fef1d2c031d8e1ac9a9",
@@ -5060,6 +5633,7 @@
   },
   {
    "id": 561,
+   "batch": 1,
    "original": "0561-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "4826839212d135a3c00a527d86dbeac4c59ba8d59162fd829bb763ff26fcc93a",
@@ -5069,6 +5643,7 @@
   },
   {
    "id": 562,
+   "batch": 1,
    "original": "0562-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "11d43be7f3e1187fa2e1b6aa14ed56dc9e26e51206869a2ec011d3dcd4bb0bfb",
@@ -5078,6 +5653,7 @@
   },
   {
    "id": 563,
+   "batch": 1,
    "original": "0563-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "dfa621b6a4e7d0d9c423e47920f4d8de9df0f495767534d842417eb9f9ce3c21",
@@ -5087,6 +5663,7 @@
   },
   {
    "id": 564,
+   "batch": 1,
    "original": "0564-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "31ce5ee1a3d63d32b125e72d029bc3ce8580b89f1496a0f474917a595cf1ee1f",
@@ -5096,6 +5673,7 @@
   },
   {
    "id": 565,
+   "batch": 1,
    "original": "0565-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "8535275c209111eefdaa23cd0b60306dae02c08aa45bccbbac42ca2dec78620d",
@@ -5105,6 +5683,7 @@
   },
   {
    "id": 566,
+   "batch": 1,
    "original": "0566-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "0d896528df5f2a5e35b4b093c50c44586d3e8883cbe37f46011a28221961c003",
@@ -5114,6 +5693,7 @@
   },
   {
    "id": 567,
+   "batch": 1,
    "original": "0567-Generate 10 separate high-resolution square binary landmass masks of magnificent.png",
    "family": 46,
    "original_sha256": "e3ea7d963ead202857381abe43bf76bfdc709e3a6b136d49a93988f39719dce6",
@@ -5123,6 +5703,7 @@
   },
   {
    "id": 568,
+   "batch": 1,
    "original": "0568-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "ae4fb007ca8295381feebf2f263f7a6e3a8aca9544455341bd55ec30f8d44981",
@@ -5132,6 +5713,7 @@
   },
   {
    "id": 569,
+   "batch": 1,
    "original": "0569-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "62192adf6d6ea5d163266bcfe935aa62bfac13b294440e7c67a6c181d94f575b",
@@ -5141,6 +5723,7 @@
   },
   {
    "id": 570,
+   "batch": 1,
    "original": "0570-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "34290ad06fff824e8c60c1790355d5829920d53f604c76e0eb5d8b7a5022a616",
@@ -5150,6 +5733,7 @@
   },
   {
    "id": 571,
+   "batch": 1,
    "original": "0571-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "7ddad6d6c84ac726b1b3a7f9de4cce552ed6e854dec84610d65a70d56b0a4620",
@@ -5159,6 +5743,7 @@
   },
   {
    "id": 572,
+   "batch": 1,
    "original": "0572-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "bc98783754692eeef51091d43a739d44826b8af0a6c70706b368edffe1ba8622",
@@ -5168,6 +5753,7 @@
   },
   {
    "id": 573,
+   "batch": 1,
    "original": "0573-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "52f18e7abce82712230caf63566bd71e7d9a0663450f802b1a06a572e6d454c9",
@@ -5177,6 +5763,7 @@
   },
   {
    "id": 574,
+   "batch": 1,
    "original": "0574-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "f3723c2eaad0e97a55751aeb6b91f881362ca8b2dc7121d6e4ddcca02e562707",
@@ -5186,6 +5773,7 @@
   },
   {
    "id": 575,
+   "batch": 1,
    "original": "0575-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "e37900aee70e6ea36bd98030bca61c3dd48b16aa734e0a55d12b7cb7ea6f1251",
@@ -5195,6 +5783,7 @@
   },
   {
    "id": 576,
+   "batch": 1,
    "original": "0576-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "dcb34a7e73d7d9045d5d37861a83635edb674cfd8d6f51f855cb55912c3aa339",
@@ -5204,6 +5793,7 @@
   },
   {
    "id": 577,
+   "batch": 1,
    "original": "0577-Generate 10 separate high-resolution square images, each depicting a completely.png",
    "family": 47,
    "original_sha256": "30f93aa313e53555a7482cec1676d75d8d710bb9964a8c36a2553e03a681dceb",
@@ -5213,12 +5803,473 @@
   },
   {
    "id": 578,
+   "batch": 1,
    "original": "0578-сгенерируй черно-белую маску (белая земля, черный фон) для какого-то невероятно.png",
    "family": 48,
    "original_sha256": "5f29f41bbb70479810a7dc744249734e190fdf1b9b2179ad146ba7a1211c2017",
    "pixels_sha256": "3f57fbc33b983cf46bd4e54afaf59c1d6c749c9270105e8f5caf9ceced0a2825",
    "channel_spread": 11,
    "land_permille": 398
+  },
+  {
+   "id": 1001,
+   "batch": 2,
+   "original": "0001-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "a5570fbb9083f2605dd51035b2a86345362fc5ffc4fb7f1e50578cc63bdcd7fc",
+   "pixels_sha256": "bed3926b84c19363179139b0a4bfee3a975be13db11b2ca1ebd1aba2e06e68b5",
+   "channel_spread": 12,
+   "land_permille": 286
+  },
+  {
+   "id": 1002,
+   "batch": 2,
+   "original": "0002-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "57f7428334dec243be4e0b60489860a75665b50241cf039f40ac7bbff2732892",
+   "pixels_sha256": "48a2310a53804cf50eda830314b07fd93e1281beb05b7bac95d24914099a7950",
+   "channel_spread": 12,
+   "land_permille": 325
+  },
+  {
+   "id": 1003,
+   "batch": 2,
+   "original": "0003-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "034c2149df5a3e732fc7de4005720e02b62fbff421fc0f222a93719a1d228556",
+   "pixels_sha256": "05ed5ea4e505a61c4bbdefcc9cb4d15f901b2170b25baf23c9b0be51212f75ad",
+   "channel_spread": 12,
+   "land_permille": 286
+  },
+  {
+   "id": 1004,
+   "batch": 2,
+   "original": "0004-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "58a21a844cd59c7b60646eba3dfc4c8bff053d36292b21ee3089075ee0f12a11",
+   "pixels_sha256": "ed18076d3c60b540195beca0e4603c0fdf61e094de13e716106bb1a04f93dea2",
+   "channel_spread": 12,
+   "land_permille": 296
+  },
+  {
+   "id": 1005,
+   "batch": 2,
+   "original": "0005-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "58ba0f79a14c86112be758c448e5c4a9b013a23350e47f85af9d606e64db952c",
+   "pixels_sha256": "2b7cc521c002c0ce56c8b57f5f0ef873e09a045e60b30e906dc5f76a38da549f",
+   "channel_spread": 13,
+   "land_permille": 304
+  },
+  {
+   "id": 1006,
+   "batch": 2,
+   "original": "0006-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "f76fc95888a253beaa02aa6bf868058372b55b13efd9c9542824f01519c266cc",
+   "pixels_sha256": "9748f525c6d605950c0389e9655568ec84080267b7988a12383fa3539d8e3150",
+   "channel_spread": 12,
+   "land_permille": 279
+  },
+  {
+   "id": 1007,
+   "batch": 2,
+   "original": "0007-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "9b4d0cd0460501124c36ea7ab28a6029cf8bd0d269b03e8426261fb972cff59e",
+   "pixels_sha256": "870037312d51de421b6a54a16b82664e3c0d28104966fa47ea9e97222f3a95ec",
+   "channel_spread": 12,
+   "land_permille": 305
+  },
+  {
+   "id": 1008,
+   "batch": 2,
+   "original": "0008-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "9f824c1b98be7c896cb2feaae0edd96a62979d21239efadd4e71611030c6710c",
+   "pixels_sha256": "027c99dcc3a4b550eaaf29764704d0d4dcc4393ce67f1be1f2e4bae64e8e42df",
+   "channel_spread": 12,
+   "land_permille": 289
+  },
+  {
+   "id": 1009,
+   "batch": 2,
+   "original": "0009-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "b3ec47d06988b81cd1189ce1ae9f53f45ecce1d08e1ac786369a17e2de9e6f23",
+   "pixels_sha256": "7a2278721027ef0c286b5fe8e8b600163dd840f4c1a65a49711297c7fb1c1af4",
+   "channel_spread": 14,
+   "land_permille": 405
+  },
+  {
+   "id": 1010,
+   "batch": 2,
+   "original": "0010-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "2cc744a39cc73db06b2fed5ba7a6b3d75219450efd4c31de34ec05a9cf2a0864",
+   "pixels_sha256": "f79ed1f33b1517ab0f1da20cf163c528699605a122943176c385defc6ba46f1f",
+   "channel_spread": 11,
+   "land_permille": 336
+  },
+  {
+   "id": 1011,
+   "batch": 2,
+   "original": "0011-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "88e31091ee132b4cbf5e2b864bed509fa676c5bb69e65d5a2e3010de52261c2a",
+   "pixels_sha256": "c1b8a90bb75ef12a33ca57d108be32c019d42aecb6f744b14bef6f7c49dbe27e",
+   "channel_spread": 12,
+   "land_permille": 330
+  },
+  {
+   "id": 1012,
+   "batch": 2,
+   "original": "0012-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "8ba386d7f77673b84cb64d85e0172ab8441329f900067dfe5cd494f119d0af0f",
+   "pixels_sha256": "da992a9652398a444e93cfbfcd052c258452e1946bec16c86b94dd7118455d1a",
+   "channel_spread": 13,
+   "land_permille": 376
+  },
+  {
+   "id": 1013,
+   "batch": 2,
+   "original": "0013-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "07736b38ab334b2f1c3a3e7aa5788c887c9c0aa1382b75f5c89a6e6a01ae70ab",
+   "pixels_sha256": "79d546470b13392abbf05e1e39f5db7552f307b3db73d43ae39d5715ed962ca9",
+   "channel_spread": 13,
+   "land_permille": 460
+  },
+  {
+   "id": 1014,
+   "batch": 2,
+   "original": "0014-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "9643d6ac45397bbff199c041bd4cd9865a25c91f251d9dcba28e986da60468da",
+   "pixels_sha256": "c0c2fa8642ba923500c68167003011aeec748713315988c596c10a35ba68bb82",
+   "channel_spread": 12,
+   "land_permille": 442
+  },
+  {
+   "id": 1015,
+   "batch": 2,
+   "original": "0015-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "395e9862c8d44c0e675cd49d9338e8826763ce5650d260224f9517ba83362fa3",
+   "pixels_sha256": "acf890074ca5550a8f788c1c0e1ed96864ff38ecf7d042a066a970505db31bf6",
+   "channel_spread": 12,
+   "land_permille": 429
+  },
+  {
+   "id": 1016,
+   "batch": 2,
+   "original": "0016-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "02450791087843c8299089271a34178c11fcdb499e6a120df33d7e8eeb57929c",
+   "pixels_sha256": "026de3fd17f8fa77cd76e91234d281f733b3f983dd9200588b591f7aab48aca0",
+   "channel_spread": 12,
+   "land_permille": 443
+  },
+  {
+   "id": 1017,
+   "batch": 2,
+   "original": "0017-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "2fe03b89ff9bbd0007fe62e0c57dd234bb3d94269234953d1e2c5be34ed88a5d",
+   "pixels_sha256": "f2ab8d6a32c90a15f2745099e1dfc849c6ffdd7d07b096c894c265cca8890c87",
+   "channel_spread": 17,
+   "land_permille": 304
+  },
+  {
+   "id": 1018,
+   "batch": 2,
+   "original": "0018-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "765aadb823c0f4d13d0f55d2763f52a75891cae19ce9a402dacfa3455261c3af",
+   "pixels_sha256": "57a2da8dc0b164428bdb304503ef82042615522e664a4081567a7bd608353c41",
+   "channel_spread": 12,
+   "land_permille": 414
+  },
+  {
+   "id": 1019,
+   "batch": 2,
+   "original": "0019-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "f46116f546cb7e18515707d583affb34a35ef2c53e22b2d618b49ef7a16630f4",
+   "pixels_sha256": "f8035f9bba391141d9e063be7a0e81f713d47f8007d6eba618a682eade8ca85b",
+   "channel_spread": 13,
+   "land_permille": 452
+  },
+  {
+   "id": 1020,
+   "batch": 2,
+   "original": "0020-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "eb814b6fda6b8e816d69004eedfe487c5499980f1b803f4a19a4415fdc5d1c56",
+   "pixels_sha256": "b1b9a7d73ada6d3a49508ef9a8921f6b3c4ee19d65403af474e577771ba60480",
+   "channel_spread": 12,
+   "land_permille": 349
+  },
+  {
+   "id": 1021,
+   "batch": 2,
+   "original": "0021-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "c47be89be3d7d98454453015595474791613a8c6333acead7915a9541660c2e8",
+   "pixels_sha256": "862781f920cbda1bb18dc627890ce3c77b882e81f7e5c203ccb71d053b5fda7f",
+   "channel_spread": 13,
+   "land_permille": 419
+  },
+  {
+   "id": 1022,
+   "batch": 2,
+   "original": "0022-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "b81188a24709dccc94fbd9128b6f0e0db6cb84d2f07a886d94150c6dd9d3a2a5",
+   "pixels_sha256": "9a2d47d3d40a32a059d11c39ffb50620b88b501917a157c3aa9a8e64a01bb4a1",
+   "channel_spread": 14,
+   "land_permille": 397
+  },
+  {
+   "id": 1023,
+   "batch": 2,
+   "original": "0023-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "734b28ca7a399c23389b97e9849248b6cf0713f8082d59402dc2a7f052f8641b",
+   "pixels_sha256": "f47253dbd345e43bf39978e2692a272bb4e9f18d82aceaa1ecd5755ae0a6daa7",
+   "channel_spread": 12,
+   "land_permille": 319
+  },
+  {
+   "id": 1024,
+   "batch": 2,
+   "original": "0024-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "aaf170afaa473c53f618c87c926908753580a167e4b1321a00e4aac1be7468e7",
+   "pixels_sha256": "6d20c1f8c7ee85ac2e522a329afc16bd7fbbaa93b3845bf4477f6a043c6f1c93",
+   "channel_spread": 12,
+   "land_permille": 380
+  },
+  {
+   "id": 1025,
+   "batch": 2,
+   "original": "0025-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "f0a674e296d86dfcf1719aa15146c60d27da2c17384b16a7ba62e6288c11f417",
+   "pixels_sha256": "6fc7ae57be82cc07a11739d6688addd91f6f1b74d6b581e712f8dc8caa42f1d3",
+   "channel_spread": 12,
+   "land_permille": 362
+  },
+  {
+   "id": 1026,
+   "batch": 2,
+   "original": "0026-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "c58edc6192cdfe62c2fb97212d418d83a0b49dc59e451f2a3e029c4d96993b20",
+   "pixels_sha256": "0a11cd4d479863c9f0e22982929cfca9cd2613227df8d9fed168674fcb9d6624",
+   "channel_spread": 11,
+   "land_permille": 342
+  },
+  {
+   "id": 1027,
+   "batch": 2,
+   "original": "0027-Generate 10 independent high-resolution square binary masks of extraordinary fan.png",
+   "family": 52,
+   "original_sha256": "9f4a87cc91d8a41182cf7c0f325d597cc14a949082f8154abf753d520e947aec",
+   "pixels_sha256": "54ad7d45dcebeed2106c3ac0eb563a43362ee1c270ce1ef8df684515b67d2a3b",
+   "channel_spread": 12,
+   "land_permille": 368
+  },
+  {
+   "id": 1028,
+   "batch": 2,
+   "original": "0028-Generate 10 separate high-resolution square binary masks of breathtaking fantasy.png",
+   "family": 53,
+   "original_sha256": "744fa6916d4ce0a8e8a7e1c6f516e05ee6dc6d92930fa383f0f3e9970d3dc93d",
+   "pixels_sha256": "59ad1cc3be052259fc5edf0e70cc948cde69ba26db47b689efe6d3724ab2b7a8",
+   "channel_spread": 12,
+   "land_permille": 355
+  },
+  {
+   "id": 1029,
+   "batch": 2,
+   "original": "0029-Generate 10 separate high-resolution square binary masks of breathtaking fantasy.png",
+   "family": 53,
+   "original_sha256": "75a325b243641d727b178890662f4f742ad76064d2a080cd399de45720da7588",
+   "pixels_sha256": "78706ece20f606db1214247e895aa57bbbaf8952ea90fb65caa0919fbb8aca6b",
+   "channel_spread": 15,
+   "land_permille": 273
+  },
+  {
+   "id": 1030,
+   "batch": 2,
+   "original": "0030-Generate 10 separate high-resolution square binary masks of breathtaking fantasy.png",
+   "family": 53,
+   "original_sha256": "509b31d5efcf651ec5fdef86383f7490284c4e0a6726e4bc7ec6d5444f76bffa",
+   "pixels_sha256": "b7a1c8d8072f678f9b3886494e4e0a6696cf24e63336871a82854cb6517a4ea3",
+   "channel_spread": 15,
+   "land_permille": 226
+  },
+  {
+   "id": 1031,
+   "batch": 2,
+   "original": "0031-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "e99e31b3168019a5a8ba06dc4b5acfec42dcc9ad3a759e67545dfc492bb6c30d",
+   "pixels_sha256": "2db1efd417f29e9defe784c18c7c01bf13fb4647e8465028ceca48c4889fef9d",
+   "channel_spread": 12,
+   "land_permille": 372
+  },
+  {
+   "id": 1032,
+   "batch": 2,
+   "original": "0032-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "d944a1fa100964af8f9fac36647155087cc7f340db808a2edc6211dcfbbb79cf",
+   "pixels_sha256": "5c391ecd5f0fdd914eb333236c02134791aea6d85d69becaf7093b7f1836fdd8",
+   "channel_spread": 12,
+   "land_permille": 377
+  },
+  {
+   "id": 1033,
+   "batch": 2,
+   "original": "0033-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "505abfe2e9b17ce54005829413a4d58cbdc4e963e171c403124780db5651c304",
+   "pixels_sha256": "c734d245a1e32d2724b5d1564bf20427c7d82fdc345bac9d612d85cd12aadf7f",
+   "channel_spread": 12,
+   "land_permille": 377
+  },
+  {
+   "id": 1034,
+   "batch": 2,
+   "original": "0034-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "8ffdbd12308101854ef83577588458cc2a75891b8e17a70a861865bea2a8ce7e",
+   "pixels_sha256": "4e5bef4bea3fa181f07087cdb38f7fa6517b36fd0d3513c06e9782705bd4a2bd",
+   "channel_spread": 12,
+   "land_permille": 352
+  },
+  {
+   "id": 1035,
+   "batch": 2,
+   "original": "0035-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "0bcfbbe1b4935b83be5e83d99cf9af9c108498a7449de89f15d313d2d8343439",
+   "pixels_sha256": "4f1e6f53b9f87662fdd0f400b4f7629ab342d309aeff3ddbd679224caf3a5716",
+   "channel_spread": 12,
+   "land_permille": 367
+  },
+  {
+   "id": 1036,
+   "batch": 2,
+   "original": "0036-Generate 10 independent high-resolution square binary masks of extraordinarily b.png",
+   "family": 50,
+   "original_sha256": "914d7803b1f47b750abb5182ef78bc9d2ee6ef522a4eed4c1cd1879388cf433c",
+   "pixels_sha256": "5e36f3649830ffc506a62d50306915496707eac26c94049d76c991c97f703d07",
+   "channel_spread": 12,
+   "land_permille": 348
+  },
+  {
+   "id": 1037,
+   "batch": 2,
+   "original": "0037-Generate 10 separate high-resolution square binary masks of breathtaking fantasy.png",
+   "family": 53,
+   "original_sha256": "5d877ee186c0f86fdbe37209bde630fa69e066b946bc1805b2d7ac618e434bc8",
+   "pixels_sha256": "72f625d90c3d93f7ebccf22b02fb205debfa765f3b7c5de602c92f239419928d",
+   "channel_spread": 12,
+   "land_permille": 309
+  },
+  {
+   "id": 1038,
+   "batch": 2,
+   "original": "0038-Generate 10 separate high-resolution square binary masks of breathtaking fantasy.png",
+   "family": 53,
+   "original_sha256": "21671d6104be0c97606e44a95a2559e71ea0a98009467f7c9b2a8457d7876023",
+   "pixels_sha256": "b4ee29331998b359f1e67578661f7ff4f305dd47a35696dfe7307a53de2b29c0",
+   "channel_spread": 13,
+   "land_permille": 247
+  },
+  {
+   "id": 1039,
+   "batch": 2,
+   "original": "0039-Generate 10 separate high-resolution square binary masks of breathtaking fantasy.png",
+   "family": 53,
+   "original_sha256": "c839458b2c1c4618f4f27dab215b443204e453b45733a4c8d38730429edcbe60",
+   "pixels_sha256": "cc8d60a3a0489d3c4cc28d04119980c0e294e29aee4ffabd26c27f62e09e3451",
+   "channel_spread": 11,
+   "land_permille": 330
+  },
+  {
+   "id": 1040,
+   "batch": 2,
+   "original": "0040-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "6c826ed3e56d8c6015413172c23462de21aeb9df229d4b8355099a2cdab01901",
+   "pixels_sha256": "338f2037b18344e0a4f27ab4ac031e9e2773a18acf17811953d3d011d316d410",
+   "channel_spread": 11,
+   "land_permille": 419
+  },
+  {
+   "id": 1042,
+   "batch": 2,
+   "original": "0042-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "4d99c2246820a8bafb34577fe3214492dd83c1f413646a86ab488b6ae2592adb",
+   "pixels_sha256": "e17e017d04b60b925e7e9e87da31269bd3dbe5320bbc8f01486c8610c95fe873",
+   "channel_spread": 12,
+   "land_permille": 424
+  },
+  {
+   "id": 1043,
+   "batch": 2,
+   "original": "0043-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "089256d4d9eba038c2b7d974180794418fd0948c3ade03a675e313463d512831",
+   "pixels_sha256": "4d85cc65fa3b8b427a6ed56d29c332301c592777a0c7ea9123c16b7dd2ec983a",
+   "channel_spread": 13,
+   "land_permille": 406
+  },
+  {
+   "id": 1044,
+   "batch": 2,
+   "original": "0044-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "24cc4585dd96466ec80e01b4ebc54c694261f1c07fb0cb3fb41f9bcc40d3fdff",
+   "pixels_sha256": "148fdd8c2fc645dda439fc0e858f9f8996edc390d5848ae4b38b289a51d2dde7",
+   "channel_spread": 14,
+   "land_permille": 442
+  },
+  {
+   "id": 1045,
+   "batch": 2,
+   "original": "0045-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "5aee57ddd017a6f8666b6a2ded1b6d9239a673461de0f5619abf91008c856d44",
+   "pixels_sha256": "1a886ea25a882df59f2078777559b93cf40838cb2c8354ae5ecfbf9bbcfff736",
+   "channel_spread": 13,
+   "land_permille": 415
+  },
+  {
+   "id": 1046,
+   "batch": 2,
+   "original": "0046-Generate 10 independent high-resolution square binary masks of magnificent fanta.png",
+   "family": 49,
+   "original_sha256": "3d0b7c97831cfff51324694f37f13177cc6c6a575d9b7210e3b6beacbb4add06",
+   "pixels_sha256": "366eaf6cce9bd1ea7f5bced5ea37b2028be695d2e52a80c188764b8be9bfd6e7",
+   "channel_spread": 12,
+   "land_permille": 220
+  },
+  {
+   "id": 1047,
+   "batch": 2,
+   "original": "0047-Generate 10 separate high-resolution square binary masks of spectacular fantasy.png",
+   "family": 51,
+   "original_sha256": "dd23d5577904bc92a54e1aafb59a0a93d4d0cf3bfc954dbe93eabd63dbc65162",
+   "pixels_sha256": "9098eda35bdaa6c2594b8f33dfd97894cba02dc2d92042045aab77157a5a63e7",
+   "channel_spread": 13,
+   "land_permille": 428
   }
  ],
  "excluded": [
