@@ -1,11 +1,15 @@
 # Fantasy land masks: a generator that learns the owner's masks and makes new ones
 
-Plan, 2026-11-29. Status (2026-11-30): **phase 1 done, its gate passed, with the owner's motif
+Plan, 2026-11-29. Status (2026-12-01): **phase 1 done, its gate passed, with the owner's motif
 picks as four rows of the register and the fjord row checked by three probes. Phase 2 started on
-the owner's go: the harness at the coarse levels' size passes its gate, and the learning curve
-([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) runs by night.** The
-dataset's ingest and measurements are
-[experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
+the owner's go, and the harness at the coarse levels' size passes its gate. The 64 px learning
+curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) has run:**
+- **From 400 masks up, the level sits at the pass line on every measure.** Rule 1 is not met, and
+  the training step moves the measures more than the count does.
+- **Fragmented masks are thin.**
+- **The twins test, the 128 px cascade and the latent arm run next, by night.**
+
+The dataset's ingest and measurements are [experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
 generator is [experiment 073](../experiments/073-fantasy-harness/README.md).
 Evidence labels as in AGENTS: [V-GAME] the owner's observation, [V-EXEC] measured here,
 [INFERRED] a premise, [UNKNOWN] not yet measured.

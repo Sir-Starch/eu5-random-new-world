@@ -66,9 +66,92 @@ The judge is [experiment 073](../073-fantasy-harness/README.md)'s harness at the
    training mask than the owner's unseen masks of that regime do. The masks to add are of the
    thin regimes.
 
-## Results
+## Results: 64 px (2026-12-01)
 
-Pending.
+The whole 64 px curve ran in one night with `queue.sh`: 20 networks and 12 sets [V-EXEC].
+
+How to read the table:
+- The row columns are each row's worst ratio to its band edge; 1 or less passes.
+- `*` marks a row whose verdict changes when one fold is left out.
+- *Copies* is the share of masks that lie nearer to their own network's training masks than any
+  unseen owner's mask does. The limit is 2 %.
+- The classifier passes when it scores at or below the upper end of the `copy` floor, 0.539.
+- *Fragmented* is the number of masks whose largest land holds less than half the land. The owner
+  has 69 of 574.
+
+| Count | Step | Land and frame | Subcontinents | Copies | Classifier | Fragmented |
+|---|---|---|---|---|---|---|
+| 100 | 5k | 1.85 | 4.24 | 27.5 % | 0.875 | 20 |
+| 100 | 10k | 2.30 | 4.66 | 64.1 % | 0.803 | 17 |
+| 100 | 20k | 1.71 | 2.68 | 83.8 % | 0.652 | 34 |
+| 200 | 5k | 0.74 | 1.45 | 3.3 % | 0.551 | 38 |
+| 200 | 10k | 1.38 | 3.05 | 17.4 % | 0.835 | 27 |
+| 200 | 20k | 2.78 | 4.84 | 38.7 % | 0.841 | 21 |
+| 400 | 5k | 0.63* | 0.79* | 1.7 % | 0.532 | 44 |
+| 400 | 10k | 0.57 | 1.16 | 4.0 % | 0.522 | 40 |
+| 400 | 20k | 0.87* | 2.04 | 11.3 % | 0.693 | 38 |
+| all | 5k | 0.70* | 1.05* | 2.3 % | 0.543 | 40 |
+| all | 10k | 0.47* | 0.71 | 3.7 % | 0.537 | 45 |
+| all | 20k | 0.87* | 1.64 | 9.1 % | 0.613 | 35 |
+
+The full table is in `local_data/fantasy-curve/curve.md`, the reports are in
+`local_data/fantasy-harness/levels/64/report/`.
+
+**Genuine masks against the copy line** (`curve.py genuine 64`).
+- The folds hold out whole prompt families, so the unseen masks that draw the copy line belong to
+  other families.
+- Each owner's training mask was taken against the rest of its training part, as a genuine new
+  mask of a known family would be.
+- These masks lie above the line in 0.6 %, 1.9 %, 2.2 % and 2.1 % of cases at 100, 200, 400 and
+  all masks.
+- The 2 % limit is therefore what genuine new masks reach, not a level that only copies cross
+  [V-EXEC].
+
+**The decision rule, applied as written.** The judged step is 10k, the step at which the top point
+passes the most conditions.
+
+1. **Enough for whole shapes: not met.** No step of the full part passes every condition.
+   - At 10k, both rows and the classifier pass. But copies are 3.7 %: 21 masks against the 12 that
+     genuine masks would give, about 2.6 binomial spreads. The land row also changes with a fold
+     left out.
+   - At 5k, copies are at the genuine level (2.3 %), but the subcontinent row (1.05) and the
+     classifier (0.543) fall just short.
+   - At 20k, every measure is worse.
+   - The 400 point gives the same picture.
+   - Most of these verdicts lie within noise. 2 % of 574 is 11.5 masks with a spread of about 3.4,
+     and the classifier's interval is ±0.029. "400 passes at 5k and all does not" is not a finding.
+2. **Copies.** At 10k they fall from 64 % to 17 % to 4.0 % from 100 to 200 to 400 masks, then to
+   3.7 % at the full part. The number of masks needed cannot be read from this trend:
+   - 400 to about 460 masks is a fifth of a doubling, and the curve flattens there.
+   - A log-linear fit through 200 and 400 would cross 2 % at about 450 masks, which the full point
+     contradicts.
+   - A fit through 400 and the full part would cross at about 900. But its drop (0.35 points) is
+     smaller than the spread of either point (about 0.8).
+3. **Fidelity** passes at 10k at the full part: both rows and the classifier.
+4. **Which kinds.**
+   - Fragmented masks are thin: 35–45 at the 400 and full points at every step, against the
+     owner's 69 (a spread of about 8, so 3 spreads short). Their overlap with the nearest training
+     mask (median 0.41–0.45) is not higher than the owner's (0.44): the share is short, the masks
+     are not copied.
+   - Two inland seas are over-produced: 196–271 against 172. This is a fault of fidelity, not a
+     thin regime.
+   - Scattered masks are too few to judge: the owner has 4.
+
+**The step matters more than the count.** At every count, copies grow from 5k to 20k steps: 3 to 4
+times at the full part. The classifier and the subcontinent row also get worse, not better. The
+network distorts the masks as it begins to recall them.
+
+**Reading** [INFERRED].
+- From 400 masks up, the 64 px level sits at the pass line on every measure. Between 5k and 10k
+  steps, the trade between fidelity and recall crosses that line.
+- Above 400 the count no longer moves the measures beyond their noise; the step does. More masks
+  are therefore not shown to be the next lever at this level. How the network trains is.
+- The twins test (200 against the disjoint 200b) tells learning from recall directly and comes
+  next, with the 128 px cascade and the latent arm.
+- The one finding about the data is the thin fragmented regime. If masks are added, they should be
+  fragmented ones, with the largest land under half of all land. How many cannot be read from this
+  curve.
+- The final model trains on all 574 masks, a quarter more than the top point.
 
 ## Commands
 
@@ -80,6 +163,7 @@ $T/train.py train base64 FOLD all     # per fold 0..4 and count 100, 200, 400, a
 $T/train.py sample base64 all 20000   # the set base64-nall-s20k at 64 px, all folds
 $C/curve.py judge 64 base64-nall-s20k
 $C/curve.py sheet 64 base64-nall-s20k # a picture of the set beside the owner's masks
+$C/curve.py genuine 64                # where genuine masks of known families lie against the line
 $C/curve.py report                    # local_data/fantasy-curve/curve.md
 bash experiments/074-fantasy-learning-curve/queue.sh   # all of the above in order, resumable
 ```

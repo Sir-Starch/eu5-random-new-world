@@ -4,6 +4,7 @@
        experiments/074-fantasy-learning-curve/curve.py"
     $C judge SIZE NAME...    # the level harness (073 levels.py) and the memorisation check
     $C sheet SIZE NAME       # a picture of the set's first masks beside the owner's, to look at
+    $C genuine SIZE          # where genuine new masks of known families lie against the copy line
     $C report                # local_data/fantasy-curve/curve.md
 
 A set is named ``<kind>-n<count>-s<step>k`` (``train.py``). Besides the level harness's verdicts
@@ -66,6 +67,60 @@ def memorisation(size: int, name: str) -> dict:
         "over_0_8": float((found_all > NEAR).mean()),
         "real_over_0_8": float((real_all > NEAR).mean()),
     }
+
+
+def _apart(masks: np.ndarray) -> np.ndarray:
+    """Best overlap of each mask with any other of ``masks`` over the eight turns and mirrors,
+    itself excluded in every turn (a nearly symmetric mask would find itself turned), on the CPU."""
+    import torch
+    from common import d4
+
+    ref = torch.from_numpy(masks.reshape(len(masks), -1)).float()
+    area = ref.sum(dim=1)
+    best = torch.zeros(len(masks))
+    for index in range(8):
+        turned = np.stack([d4(mask, index) for mask in masks]).reshape(len(masks), -1)
+        query = torch.from_numpy(np.ascontiguousarray(turned)).float()
+        inter = query @ ref.T
+        iou = inter / (query.sum(dim=1, keepdim=True) + area[None] - inter).clamp(min=1)
+        iou.fill_diagonal_(0)
+        best = torch.maximum(best, iou.max(dim=1).values)
+    return best.numpy()
+
+
+def genuine(size: int) -> dict:
+    """Where a genuine new mask of a known family lies against the copy line of ``memorisation``.
+
+    The folds hold out whole prompt families, so the unseen masks that draw the line are of other
+    families. Here each owner's mask of a training subset is taken against the rest of it, as a
+    new mask of one of its families would be; the share above the line is what a generator that
+    makes new masks of the training families, and copies none, would show."""
+    from novelty import _overlaps
+
+    unseen = levels.real_paths(size)
+    result = {}
+    for count in ("100", "200", "400", "all"):
+        apart, real = [], []
+        for k in range(len(load_folds())):
+            ids = training_ids(k, COUNTS[count])
+            train = _stack([levels.real_dir(size) / f"{i:04d}.png" for i in ids])
+            apart.append(_apart(train))
+            real.append(_overlaps(_stack(unseen[k]), train))
+        apart_all, real_all = np.concatenate(apart), np.concatenate(real)
+        result[count] = {
+            "line": float(real_all.max()),
+            "median": float(np.median(apart_all)),
+            "real_median": float(np.median(real_all)),
+            "over_line": float((apart_all > real_all.max()).mean()),
+            "masks": len(apart_all),
+        }
+        entry = result[count]
+        sys.stdout.write(
+            f"n{count}: owner's training masks apart {entry['median']:.3f} "
+            f"(unseen {entry['real_median']:.3f}), over the line {entry['over_line']:.1%}\n"
+        )
+    write_json(CURVE / f"genuine-{size}.json", result)
+    return result
 
 
 def judge(size: int, names: list[str]) -> None:
@@ -213,10 +268,14 @@ def main() -> None:
     twinned.add_argument("size", type=int, choices=levels.LEVELS)
     twinned.add_argument("first")
     twinned.add_argument("second")
+    genuined = commands.add_parser("genuine")
+    genuined.add_argument("size", type=int, choices=levels.LEVELS)
     commands.add_parser("report")
     arguments = parser.parse_args()
     if arguments.command == "judge":
         judge(arguments.size, arguments.names)
+    elif arguments.command == "genuine":
+        genuine(arguments.size)
     elif arguments.command == "sheet":
         sheet(arguments.size, arguments.name)
     elif arguments.command == "twins":
