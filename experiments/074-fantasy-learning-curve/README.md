@@ -117,9 +117,12 @@ passes the most conditions.
    - At 5k, copies are at the genuine level (2.3 %), but the subcontinent row (1.05) and the
      classifier (0.543) fall just short.
    - At 20k, every measure is worse.
-   - The 400 point gives the same picture.
-   - Most of these verdicts lie within noise. 2 % of 574 is 11.5 masks with a spread of about 3.4,
-     and the classifier's interval is ±0.029. "400 passes at 5k and all does not" is not a finding.
+   - The 400 point does not give the same verdicts, which the rule also requires. At 10k its
+     subcontinent row fails (1.16) where the full part's passes (0.71). Both verdicts hold with any
+     fold left out.
+   - Most of the other verdicts lie within noise. 2 % of 574 is 11.5 masks with a spread of about
+     3.4, and the classifier's interval is ±0.029. "400 passes at 5k and all does not" is not a
+     finding.
 2. **Copies.** At 10k they fall from 64 % to 17 % to 4.0 % from 100 to 200 to 400 masks, then to
    3.7 % at the full part. The number of masks needed cannot be read from this trend:
    - 400 to about 460 masks is a fifth of a doubling, and the curve flattens there.
@@ -127,7 +130,8 @@ passes the most conditions.
      contradicts.
    - A fit through 400 and the full part would cross at about 900. But its drop (0.35 points) is
      smaller than the spread of either point (about 0.8).
-3. **Fidelity** passes at 10k at the full part: both rows and the classifier.
+3. **Fidelity** passes at 10k at the full part: both rows and the classifier. Above 400 masks it
+   still improves with the count: the subcontinent row goes from 1.16 to 0.71.
 4. **Which kinds.**
    - Fragmented masks are thin: 35–45 at the 400 and full points at every step, against the
      owner's 69 (a spread of about 8, so 3 spreads short). Their overlap with the nearest training
@@ -144,8 +148,12 @@ network distorts the masks as it begins to recall them.
 **Reading** [INFERRED].
 - From 400 masks up, the 64 px level sits at the pass line on every measure. Between 5k and 10k
   steps, the trade between fidelity and recall crosses that line.
-- Above 400 the count no longer moves the measures beyond their noise; the step does. More masks
-  are therefore not shown to be the next lever at this level. How the network trains is.
+- Both levers move the level:
+  - The step drives the copies: 3 to 4 times more from 5k to 20k.
+  - Above 400 masks, the count no longer moves the copies or the classifier beyond their noise,
+    but it still improves the subcontinent row across the line.
+  - This run tested no change of training. So neither a number of new masks nor a training fix is
+    established.
 - The twins test (200 against the disjoint 200b) tells learning from recall directly and comes
   next, with the 128 px cascade and the latent arm.
 - The one finding about the data is the thin fragmented regime. If masks are added, they should be

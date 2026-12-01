@@ -4,8 +4,9 @@ Plan, 2026-11-29. Status (2026-12-01): **phase 1 done, its gate passed, with the
 picks as four rows of the register and the fjord row checked by three probes. Phase 2 started on
 the owner's go, and the harness at the coarse levels' size passes its gate. The 64 px learning
 curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) has run:**
-- **From 400 masks up, the level sits at the pass line on every measure.** Rule 1 is not met, and
-  the training step moves the measures more than the count does.
+- **From 400 masks up, the level sits at the pass line on every measure.** Rule 1 is not met.
+  The step drives the copies; above 400 the count still improves the subcontinents. How many
+  masks would be needed cannot be read.
 - **Fragmented masks are thin.**
 - **The twins test, the 128 px cascade and the latent arm run next, by night.**
 
