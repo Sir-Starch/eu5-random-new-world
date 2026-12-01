@@ -236,6 +236,30 @@ def _marriage_exclusions(policy: Block) -> tuple[str, ...]:
     raise ArchetypeError(message)
 
 
+def _foreign_government_template(
+    block: Block, templates: Mapping[str, str], expected_type: str | None
+) -> bool:
+    """Whether ``block`` sets no laws of its own and only inherits a different government type's."""
+    if expected_type is None:
+        return False
+    own = block.block("government")
+    if own is not None and own.block("laws") is not None:
+        return False
+    for name in _includes(block):
+        if name not in templates:
+            continue
+        inherited = parse(templates[name]).block("government")
+        kind = inherited.first("type") if inherited is not None else None
+        if (
+            inherited is not None
+            and inherited.block("laws") is not None
+            and kind is not None
+            and kind.value != expected_type
+        ):
+            return True
+    return False
+
+
 def theocracy_institutions(  # noqa: PLR0913 - binds the installed institutional definitions.
     setup_text: str,
     templates: Mapping[str, str],
@@ -253,13 +277,16 @@ def theocracy_institutions(  # noqa: PLR0913 - binds the installed institutional
     Unknown compatibility conditions stop generation rather than being guessed.
     """
     holder = parse(setup_text).block("countries", "countries")
+    expected_type = dict(government).get("type")
     required = ("marriage_law", "heir_religion_law")
     choices: set[tuple[tuple[str, str], ...]] = set()
     for entry in holder.entries if holder is not None else []:
-        if not isinstance(entry.value, Block):
+        if not isinstance(entry.value, Block) or entry.value.first("type") is not None:
             continue
         fields = _fields(entry.value.block("government"))
         if any(fields.get(key) != value for key, value in government):
+            continue
+        if _foreign_government_template(entry.value, templates, expected_type):
             continue
         laws, _ = _institutions(entry.value, templates)
         if any(key not in laws for key in required):

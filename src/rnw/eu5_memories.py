@@ -29,6 +29,7 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
 from rnw.content import RESTORATION
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.game_texts import Bound, Text
 from rnw.history_model import Action, Factor
 from rnw.memory_texts import (
@@ -53,7 +54,6 @@ from rnw.rng import derive_seed
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-    from pathlib import Path
 
     from rnw.content import ContentPlan, Fallen, Formation
     from rnw.eu5_start import FinalStartPlan
@@ -98,9 +98,11 @@ def _family(action: Action, factor: Factor, place: str) -> str:
     return ""
 
 
-def _window(seed: int, family: str, bearer: str) -> tuple[int, int, int]:
+def _window(
+    seed: int, family: str, bearer: str, *, first_year: int = FIRST_YEAR
+) -> tuple[int, int, int]:
     draw = derive_seed(seed, "memory", family, bearer)
-    start = FIRST_YEAR + draw % SPREAD
+    start = first_year + draw % SPREAD
     return start, start + WINDOW, CHANCES[(draw >> 16) % len(CHANCES)]
 
 
@@ -121,6 +123,7 @@ def select(
     histories = [source.history for source in regional or (plan,) if source.history is not None]
     if not histories:
         return ()
+    first_year = max(history.end_year for history in histories) + 1
     events = {event.key: event for history in histories for event in history.events}
     if len(events) != sum(len(history.events) for history in histories):
         message = "Regional history events must have distinct identities"
@@ -136,7 +139,7 @@ def select(
         family = _family(opinion.action, opinion.factor, place)
         if not family or (place and place not in plan.names):
             continue
-        start, until, chance = _window(seed, family, opinion.first)
+        start, until, chance = _window(seed, family, opinion.first, first_year=first_year)
         memory = Memory(
             family,
             opinion.first,
@@ -158,7 +161,7 @@ def select(
             continue
         realm = realms[formation.basis]
         for heir in formation.states:
-            start, until, chance = _window(seed, HEIR, heir)
+            start, until, chance = _window(seed, HEIR, heir, first_year=first_year)
             found.append(
                 Memory(
                     HEIR,
@@ -176,13 +179,14 @@ def select(
     return tuple(found)
 
 
-def check_installation(game_dir: Path) -> None:
+def check_installation(game_dir: GameSource) -> None:
     """Raise unless the vanilla biases and values the events name are defined."""
+    overlay = from_game(game_dir)
     defined = {
         line.split("=")[0].strip()
         for directory in (BIASES_DIR, VALUES_DIR)
-        for path in sorted((game_dir / directory).glob("*.txt"))
-        for line in path.read_text(encoding="utf-8-sig").splitlines()
+        for text in overlay.dir_texts(directory, "*.txt").values()
+        for line in text.splitlines()
         if "=" in line
     }
     for needed in (RECOGNIZED, REFUSED, *VALUES):

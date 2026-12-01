@@ -51,7 +51,7 @@ lead = "The default settings are enough for a first campaign. Everything else on
 "4_text" = "In {game:mods_dlcs}, tick your new world, for example **RNW: Small continents 7K3Q**, click {game:apply} and start a new 1337 campaign."
 "4_note" = "Leave **Random New World (RNW)** itself unticked: it only holds the generator. Your world mod contains everything the campaign needs."
 ready_title = "Just want to play?"
-ready_text = "Subscribe to a ready-made world. No generator needed: [The Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151), a mountain barrier to cross, or [Seas & Islands](https://steamcommunity.com/sharedfiles/filedetails/?id=3836463904), a sea of islands to sail."
+ready_text = "Subscribe to a ready-made world. No generator needed: [The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740), a winding landmass split by deep channels."
 
 [rules]
 title = "Before you play"
@@ -127,6 +127,8 @@ pillars = "Across the Pillars"
 pillars_text = "Supported and optional. New World expeditions and treasure fleets use the generated map."
 refined = "Refined Colonization"
 refined_text = "Compatible. Load order: Refined Colonization first, then your world mod."
+just_goods = "Just Goods"
+just_goods_text = "Compatible ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314))."
 multiplayer = "Multiplayer"
 multiplayer_text = "Supported and tested by the community. Every player needs the same game version, world mod and other mods."
 ironman = "Ironman and achievements"

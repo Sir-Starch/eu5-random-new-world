@@ -29,6 +29,7 @@ from rnw import (
     eu5_history_text,
     inputs,
     landcache,
+    scenarios,
     text_references,
     wording,
     worldname,
@@ -99,12 +100,14 @@ from rnw.settings import canonical_json, run_spec, spec_digest
 from rnw.vanilla_world import VanillaWorld, build
 
 if TYPE_CHECKING:
+    from collections.abc import Mapping
     from pathlib import Path
 
     from numpy.typing import NDArray
 
     from rnw.eu5_map import Eu5Map
     from rnw.eu5_newworld import Plan
+    from rnw.eu5_overlay import GameSource, Overlay
     from rnw.eu5_start import FinalStartPlan
     from rnw.geography import Location
     from rnw.progress import Progress
@@ -128,15 +131,24 @@ def export_vanilla_world(  # noqa: PLR0913 - the CLI contract names each input.
     world_code: str | None = None,
     world_label: Label | None = None,
     cache_dir: Path | None = None,
+    profile: Path | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
 ) -> dict[str, object]:
     """Generate, validate and stage one societies-only mod bundle; return its report."""
-    check_new_output(output, MOD_NAME, game_dir, replace=replace)
+    overlay = nw.resolve_scenario_overlay(
+        game_dir, settings, profile=profile, scenario_mods=scenario_mods
+    )
+    check_new_output(output, MOD_NAME, overlay.game_dir, replace=replace)
     if check_memory:
         require_memory(nw.EXPORT_MEMORY, "The export on the vanilla Americas")
-    with active(progress), collector_paused(), inputs.recording(game_dir) as recorder:
+    with (
+        active(progress),
+        collector_paused(),
+        inputs.recording(overlay.game_dir, extra_roots=overlay.extra_roots() or None) as recorder,
+    ):
         return _export(
             recorder,
-            game_dir,
+            overlay,
             output,
             seed=seed,
             settings=settings,
@@ -172,13 +184,13 @@ def _reference_names(vanilla: VanillaWorld, texts: set[str]) -> dict[str, wordin
     return {key: wording.reference(key) for key in sorted(_named_keys(vanilla) & texts)}
 
 
-def _word_names(game_dir: Path, vanilla: VanillaWorld) -> dict[str, wording.Name]:
+def _word_names(game_dir: GameSource, vanilla: VanillaWorld) -> dict[str, wording.Name]:
     """The same names as plain English words, for the formations that are named after a place."""
     found = game_names(game_dir, "english", frozenset(_named_keys(vanilla)))
     return dict(sorted(found.items()))
 
 
-def _docks(game_dir: Path, vanilla: VanillaWorld, height: int) -> dict[int, tuple[int, int]]:
+def _docks(game_dir: GameSource, vanilla: VanillaWorld, height: int) -> dict[int, tuple[int, int]]:
     """The dock of each land cell that the game gives a port: (row, column) on the map."""
     ports = read_ports(nw._read(game_dir, PORTS))
     positions: dict[int, tuple[int, int]] = {}
@@ -234,7 +246,7 @@ def _plan_development(  # noqa: PLR0913 - development reads the calibration, map
 
 
 def _society_texts(  # noqa: PLR0913 - every rewritten society file needs the shared plan.
-    game_dir: Path,
+    game_dir: GameSource,
     *,
     vanilla: VanillaWorld,
     natives: FinalStartPlan,
@@ -260,9 +272,8 @@ def _society_texts(  # noqa: PLR0913 - every rewritten society file needs the sh
         cell.key for cell in plan.cells if cell.kind in {CellClass.LAND, CellClass.WASTELAND}
     ]
     sources = nw._setup_paths(game_dir, regional=False)
-    setup = prune_setup(
-        nw._setup_texts(sources), gone, {k: written_pops.get(k, []) for k in holders}
-    )
+    installed_setup = nw._setup_texts(game_dir, sources)
+    setup = prune_setup(installed_setup, gone, {k: written_pops.get(k, []) for k in holders})
     towns = plan_towns(game_dir, natives.ranks, development.initial, natives.population)
     ai_decisions = nw._ai_assignment_records(game_dir, natives, world, plan)
     ai_records = ai_assignments(ai_decisions)
@@ -273,6 +284,7 @@ def _society_texts(  # noqa: PLR0913 - every rewritten society file needs the sh
             city_lines(towns.ranks),
             building_lines(development.villages),
         ),
+        "08_institutions.txt": ("",),
         "03_markets.txt": (market_lines(natives.markets),),
         "09_roads.txt": (road_lines(natives.roads),),
         "12_diplomacy.txt": (
@@ -293,11 +305,10 @@ def _society_texts(  # noqa: PLR0913 - every rewritten society file needs the sh
             setup_text = drop_block_entries(setup_text, ("development",), american)
         setup_text = nw._insert_setup_additions(name, setup_text, additions, ai_records)
         if name == "12_diplomacy.txt" and natives.history is not None:
-            verify_diplomacy(
-                natives, setup_text, nw._read(game_dir, relative), gone | setup.removed_ids
-            )
-        if setup_text != nw._read(game_dir, relative):
-            outputs[nw._mod_path(relative)] = nw._encode(game_dir, relative, setup_text)
+            verify_diplomacy(natives, setup_text, installed_setup[name], gone | setup.removed_ids)
+        if setup_text != installed_setup[name]:
+            bom = sources[name].read_bytes().startswith(b"\xef\xbb\xbf")
+            outputs[nw._mod_path(relative)] = setup_text.encode("utf-8-sig" if bom else "utf-8")
     outputs.update(nw.country_definition_outputs(game_dir, setup.removed_ids))
     outputs.update(towns.files())
     outputs[DEFINITION_FILE] = country_definitions(natives.countries)
@@ -326,7 +337,7 @@ def _society_texts(  # noqa: PLR0913 - every rewritten society file needs the sh
 
 def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export.
     recorder: inputs.InputRecorder,
-    game_dir: Path,
+    overlay: Overlay,
     output: Path,
     *,
     seed: int,
@@ -339,6 +350,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
 ) -> dict[str, object]:
     _ = configure()
     skip_stages(*SKIPPED)
+    game_dir = overlay.game_dir
     digest, build_label, accepted = resolve_build(game_dir, accept_build)
     spec = run_spec(seed, settings)
     peoples_seed = layer_seed(seed, PEOPLES, settings.rolls.peoples)
@@ -367,7 +379,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
             cache_dir, game_map, settings.new_world.ocean_band_px, expanded=False
         ),
     )
-    attributes = template_attributes(nw._read(game_dir, nw.TEMPLATES))
+    attributes = template_attributes(nw._read(overlay, nw.TEMPLATES))
     height, width = (int(size) for size in game_map.labels.shape)
     store = ShiftedStore(game_dir, (height, width), moved_pixels_of(canvas))
     heights = store.world_heights()
@@ -376,13 +388,13 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
     )
     plan = vanilla.plan
     del store
-    calibration = nw.calibrate_development(game_dir, game_map, hierarchy)
+    calibration = nw.calibrate_development(overlay, game_map, hierarchy)
     geometry = vanilla_geometry(game_map, canvas, hierarchy)
     calibrated = run_stage(
         "vanilla natives",
-        lambda: vanilla_natives(game_dir, game_map, geometry, attributes, hierarchy),
+        lambda: vanilla_natives(overlay, game_map, geometry, attributes, hierarchy),
     )
-    texts_known = nw.vanilla_localization_keys(game_dir)
+    texts_known = nw.vanilla_localization_keys(overlay)
     loc_keys = KeySpace(key_hashes(texts_known) | nw.static_hashes())
     natives = run_stage(
         "natives",
@@ -395,6 +407,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
             settings=settings.natives,
             seed=peoples_seed,
             loc_keys=loc_keys,
+            end_year=overlay.start_year,
         ),
     )
     # Places keep the game's names: every name the generator drew is the game's own text.
@@ -406,7 +419,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
         game_map=game_map,
         vanilla=vanilla,
         natives=natives,
-        docks=_docks(game_dir, vanilla, height),
+        docks=_docks(overlay, vanilla, height),
         rivers=crop_rivers,
     )
     atlas_json, atlas_png = run_stage(
@@ -428,7 +441,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
     texts, text_stats = run_stage(
         "texts",
         lambda: _society_texts(
-            game_dir,
+            overlay,
             vanilla=vanilla,
             natives=natives,
             development=development,
@@ -438,11 +451,11 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
         ),
     )
     # A formation is named after a place by its word, which a reference to a text is not.
-    spoken = replace(natives, names=_word_names(game_dir, vanilla))
+    spoken = replace(natives, names=_word_names(overlay, vanilla))
     written = run_stage(
         "stories",
         lambda: nw._story_outputs(
-            game_dir,
+            overlay,
             plan=plan,
             world=vanilla.world,
             natives=spoken,
@@ -468,9 +481,9 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
     text_checks.update(
         _verify_development(texts, plan, natives, development, calibration, american)
     )
-    removed_tags = nw._defined_tags(game_dir, {}) - nw._defined_tags(game_dir, texts)
+    removed_tags = nw._defined_tags(overlay, {}) - nw._defined_tags(overlay, texts)
     originals = {
-        name: nw._read(game_dir, f"{nw.SETUP_DIR}/{name}")
+        name: nw._read(overlay, f"{nw.SETUP_DIR}/{name}")
         for name in ("09_roads.txt", "18_opinions.txt")
     }
     text_checks.update(
@@ -484,7 +497,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
             natives,
             plan,
             calibrated,
-            {name: nw._read(game_dir, f"{nw.SETUP_DIR}/{name}") for name in nw.ARCHETYPE_FILES},
+            {name: nw._read(overlay, f"{nw.SETUP_DIR}/{name}") for name in nw.ARCHETYPE_FILES},
             american | removed_tags,
         )
     )
@@ -495,10 +508,10 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
     nowhere = GeographicRemap({}, {}, {})
     seat = GeographicRemap({TENOCHTITLAN: TENOCHTITLAN}, {}, {})
     sites = GeographicRemap({key: key for key in natives.holy_sites}, {}, {})
-    rewrite = run_stage("script remap", lambda: remap_scripts(game_dir, nowhere, removed_tags))
+    rewrite = run_stage("script remap", lambda: remap_scripts(overlay, nowhere, removed_tags))
     try:
         checked = check_decisions(
-            game_dir,
+            overlay,
             events=[event for found in rewrite.retired.values() for event in found],
             modifiers=list(rewrite.modifiers),
             removed_tags=removed_tags,
@@ -507,17 +520,17 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
         raise nw.NewWorldExportError(str(error)) from error
     text_checks.update(checked.stats())
     scripts = rewrite.outputs
-    scripts.update(holy_site_outputs(game_dir, sites, natives.holy_sites))
+    scripts.update(holy_site_outputs(overlay, sites, natives.holy_sites))
     unchanged = [
         path
         for path, data in scripts.items()
-        if (game_dir / "game" / path).is_file() and (game_dir / "game" / path).read_bytes() == data
+        if overlay.is_file(f"game/{path}") and overlay.read_bytes(f"game/{path}") == data
     ]
     for path in unchanged:
         del scripts[path]
     try:
         text_stats["content"] = carry_out(
-            game_dir,
+            overlay,
             scripts,
             checked,
             cohort_places(natives.pops),
@@ -533,14 +546,14 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
             algorithm=settings.algorithm,
         )
         text_stats["script_outcomes"] = check_outcomes(
-            game_dir, scripts, checked, _present_keys(hierarchy)
+            overlay, scripts, checked, _present_keys(hierarchy)
         )
     except (ValueError, ContentError) as error:
         raise nw.NewWorldExportError(str(error)) from error
     texts.update(scripts)
     checkpoint()
-    text_checks.update(nw.verify_country_tags(game_dir, texts))
-    text_checks.update(nw.verify_localization(texts, vanilla_hashes, game_dir=game_dir))
+    text_checks.update(nw.verify_country_tags(overlay, texts))
+    text_checks.update(nw.verify_localization(texts, vanilla_hashes, game_dir=overlay))
     try:
         text_checks.update(text_references.verify(texts, vanilla_hashes))
     except text_references.TextReferenceError as error:
@@ -567,7 +580,9 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
         ]
         files.append(
             write_bytes(
-                stage, f"{name}/.metadata/metadata.json", _metadata(name, named.title, world_code)
+                stage,
+                f"{name}/.metadata/metadata.json",
+                _metadata(name, named.title, world_code, scenario=settings.new_world.scenario),
             )
         )
         files.append(
@@ -589,7 +604,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
         record, inputs_record = nw._reproducibility(
             stage,
             recorder,
-            game_dir,
+            overlay,
             files,
             mod=name,
             seed=seed,
@@ -697,19 +712,29 @@ def _verify_development(  # noqa: PLR0913, PLR0917 - every development record is
     return {"development_entries": len(found), "market_villages": len(villages)}
 
 
-def _metadata(name: str, title: str, world_code: str | None) -> bytes:
+def _metadata(
+    name: str, title: str, world_code: str | None, *, scenario: int = scenarios.VANILLA_CODE
+) -> bytes:
     """The mod's metadata: native societies on the original map, and how to make them again."""
     code = f" World code: {world_code}." if world_code else ""
+    if scenario == scenarios.VANILLA_CODE:
+        description = (
+            "Generated native societies on the original Americas, made with Random New World "
+            f"Generator.{code} Play this on its own; get the generator on Steam Workshop to "
+            "create your own worlds."
+        )
+    else:
+        spec = scenarios.spec_of(scenario)
+        description = (
+            f"Generated native societies on the original Americas for {spec.title}, made with "
+            f"Random New World Generator.{code} Enable after {spec.title} in your playset."
+        )
     payload: dict[str, object] = {
         "name": title,
         "id": name,
         "version": __version__,
         "supported_game_version": nw.SUPPORTED_GAME,
-        "short_description": (
-            "Generated native societies on the original Americas, made with Random New World "
-            f"Generator.{code} Play this on its own; get the generator on Steam Workshop to "
-            "create your own worlds."
-        ),
+        "short_description": description,
         "tags": ["Map"],
         "picture": "thumbnail.png",
         "relationships": [],

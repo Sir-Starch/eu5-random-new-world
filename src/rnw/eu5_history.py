@@ -17,6 +17,7 @@ from rnw.eu5_start import PopCohort
 from rnw.history_checks import require, unique
 from rnw.history_engine import create
 from rnw.history_model import (
+    END,
     PERMILLE,
     Authority,
     Cohort,
@@ -350,12 +351,13 @@ def _foundings(
     return tuple(sorted(found, key=lambda founding: founding.key))
 
 
-def bootstrap_history(
+def bootstrap_history(  # noqa: PLR0913 - inputs, seed, limits and simulation horizon.
     inputs: BootstrapInputs,
     *,
     seed: int,
     empire_permille: int,
     turbulence: int = 500,
+    end_year: int = END,
     checkpoint: Callable[[], None] = _checkpoint,
 ) -> HistoryBootstrap:
     """Construct causal roots for every inhabitant, with no 1337 outcome preassigned.
@@ -411,6 +413,7 @@ def bootstrap_history(
         seed=seed,
         empire_permille=empire_permille,
         turbulence=turbulence,
+        end_year=end_year,
         checkpoint=checkpoint,
     )
     calibrated = int(societies.population.sum())

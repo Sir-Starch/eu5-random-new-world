@@ -6,7 +6,7 @@ from collections import defaultdict
 from typing import TYPE_CHECKING
 
 from rnw.content import RANK_LEVELS, Fallen, HistoricalFacts
-from rnw.history_model import END, Action, Factor, HistoryError, Outcome
+from rnw.history_model import Action, Factor, HistoryError, Outcome
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
@@ -57,7 +57,7 @@ def facts(plan: FinalStartPlan) -> HistoricalFacts | None:
             memory.first in tags
             and memory.second in tags
             and memory.factor in {Factor.TRUST, Factor.AFFINITY}
-            and memory.at(END) > 0
+            and memory.at(history.end_year) > 0
         ):
             if memory.cause not in events:
                 message = "Story memory has a missing historical cause"

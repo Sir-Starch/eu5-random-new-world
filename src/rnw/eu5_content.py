@@ -30,6 +30,7 @@ from typing import TYPE_CHECKING, Final
 from rnw.content_decisions import Decision
 from rnw.epoch import CURRENT, FORMABLE_REBINDING
 from rnw.eu5_canvas import NEW_WORLD
+from rnw.eu5_overlay import GameSource, Overlay, from_game
 from rnw.eu5_remap import script_files
 from rnw.pdx import Block, Edits, Entry, PdxSyntaxError, line_span, parse
 
@@ -187,22 +188,37 @@ def _decode(raw: bytes) -> tuple[str, str]:
 class Scripts:
     """The script files being written: a mod copy where there is one, else the game's file."""
 
-    def __init__(self, files: Mapping[str, Path], outputs: Mapping[str, bytes]) -> None:
+    def __init__(
+        self,
+        files: Mapping[str, Path],
+        outputs: Mapping[str, bytes],
+        *,
+        overlay: Overlay | None = None,
+    ) -> None:
         self._files: Mapping[str, Path] = files
+        self._overlay: Overlay | None = overlay
         self._text: dict[str, tuple[str, str]] = {
             relative: _decode(data) for relative, data in outputs.items() if relative in files
         }
         self._dirty: set[str] = set()
 
+    def _source_text(self, relative: str) -> tuple[str, str]:
+        path = self._files[relative]
+        raw = path.read_bytes()
+        bom = "\ufeff" if raw.startswith(b"\xef\xbb\xbf") else ""
+        if self._overlay is not None:
+            return self._overlay.read_layer_aware(path, f"game/{relative}"), bom
+        return raw.decode("utf-8-sig"), bom
+
     def read(self, relative: str) -> str:
         """The current text of one script file."""
         if relative not in self._text:
-            self._text[relative] = _decode(self._files[relative].read_bytes())
+            self._text[relative] = self._source_text(relative)
         return self._text[relative][0]
 
     def original(self, relative: str) -> str:
         """The text the game ships for one script file."""
-        return _decode(self._files[relative].read_bytes())[0]
+        return self._source_text(relative)[0]
 
     def write(self, relative: str, text: str) -> None:
         """Replace the text of one script file."""
@@ -344,11 +360,12 @@ def cohort_places(pops: Mapping[str, Sequence[PopCohort]]) -> list[Place]:
     return found
 
 
-def culture_traits(game_dir: Path) -> dict[str, tuple[str, frozenset[str]]]:
+def culture_traits(game_dir: GameSource) -> dict[str, tuple[str, frozenset[str]]]:
     """Language and culture groups of every vanilla culture, from ``common/cultures``."""
+    overlay = from_game(game_dir)
     traits: dict[str, tuple[str, frozenset[str]]] = {}
-    for path in sorted((game_dir / "game/in_game/common/cultures").glob("*.txt")):
-        for entry in parse(path.read_text(encoding="utf-8-sig")).entries:
+    for text in overlay.dir_texts("game/in_game/common/cultures", "*.txt").values():
+        for entry in parse(text).entries:
             if entry.key is None or not isinstance(entry.value, Block):
                 continue
             language = entry.value.first("language")
@@ -813,7 +830,7 @@ def _scale_decisions(
 
 
 def carry_out(  # noqa: PLR0913, PLR0917 - the decisions need the scripts, the world and the remap.
-    game_dir: Path,
+    game_dir: GameSource,
     scripts: dict[str, bytes],
     checked: Checked,
     candidates: Sequence[Place],
@@ -832,8 +849,9 @@ def carry_out(  # noqa: PLR0913, PLR0917 - the decisions need the scripts, the w
     Neutralizations close their gates; rebinds read the final plan's population facts.
     The result names what each rebound formable was bound to, so the report shows it.
     """
-    store = Scripts(script_files(game_dir), scripts)
-    basis = Basis(candidates, culture_traits(game_dir), hierarchy, continents or {}, algorithm)
+    overlay = from_game(game_dir)
+    store = Scripts(script_files(overlay), scripts, overlay=overlay)
+    basis = Basis(candidates, culture_traits(overlay), hierarchy, continents or {}, algorithm)
     american_start = american_geography if american_societies is None else american_societies
     rebound: dict[str, list[str]] = {}
     seat_file = ""

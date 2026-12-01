@@ -13,12 +13,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.eu5_start import PopCohort
 from rnw.pdx import Block, parse
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Mapping, Sequence
-    from pathlib import Path
 
 PERMILLE: Final[int] = 1000
 # Pop types that farm or trade; a location of tribesmen alone is not settled.
@@ -218,13 +218,14 @@ def parse_capacity_rules(
     return rules
 
 
-def read_capacity_rules(game_dir: Path) -> CapacityRules:
+def read_capacity_rules(game_dir: GameSource) -> CapacityRules:
     """Read terrain and rank ``local_population_capacity`` definitions from an installation."""
+    overlay = from_game(game_dir)
     return parse_capacity_rules(
-        vegetation_text=(game_dir / VEGETATION_FILE).read_text(encoding="utf-8-sig"),
-        topography_text=(game_dir / TOPOGRAPHY_FILE).read_text(encoding="utf-8-sig"),
-        climate_text=(game_dir / CLIMATE_FILE).read_text(encoding="utf-8-sig"),
-        ranks_text=(game_dir / RANKS_FILE).read_text(encoding="utf-8-sig"),
+        vegetation_text=overlay.read_text(VEGETATION_FILE),
+        topography_text=overlay.read_text(TOPOGRAPHY_FILE),
+        climate_text=overlay.read_text(CLIMATE_FILE),
+        ranks_text=overlay.read_text(RANKS_FILE),
     )
 
 

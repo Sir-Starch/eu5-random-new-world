@@ -23,11 +23,11 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
 from rnw import wording
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.wording import Phrase
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-    from pathlib import Path
 
     from rnw.wording import Name
 
@@ -87,12 +87,13 @@ def entry_id(tradition: Tradition, region: str) -> str:
     return f"rnw_{tradition.name}_{region}_scripted_country_name"
 
 
-def check_installation(game_dir: Path) -> None:
+def check_installation(game_dir: GameSource) -> None:
     """Raise unless every language and culture group the traditions lean on is defined."""
+    overlay = from_game(game_dir)
     text = "\n".join(
-        path.read_text(encoding="utf-8-sig")
+        text
         for directory in (LANGUAGES_DIR, GROUPS_DIR)
-        for path in sorted((game_dir / directory).glob("*.txt"))
+        for text in overlay.dir_texts(directory, "*.txt").values()
     )
     defined = {line.split("=")[0].strip() for line in text.splitlines() if "=" in line}
     for tradition in TRADITIONS:

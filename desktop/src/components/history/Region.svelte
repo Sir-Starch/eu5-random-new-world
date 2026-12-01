@@ -26,7 +26,11 @@
       <li class="hx-aim" class:done={aim.realized}>
         <span class="state"><Icon name={aim.realized ? "check" : "circle"} size={14} /></span>
         <span>{aim.label} — <PlaceLink name={aim.name} onclick={() => onplace(aim.place)} /></span>
-        <span class="status">{t(aim.realized ? "history.fulfilled" : "history.unfulfilled")}</span>
+        <span class="status">
+          {region.year && region.year !== 1337
+            ? t(aim.realized ? "history.fulfilled.year" : "history.unfulfilled.year", { year: String(region.year) })
+            : t(aim.realized ? "history.fulfilled" : "history.unfulfilled")}
+        </span>
       </li>
     {/each}
   </ul>

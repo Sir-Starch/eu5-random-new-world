@@ -13,11 +13,13 @@ from dataclasses import asdict, dataclass, fields, replace
 from enum import StrEnum
 from typing import TYPE_CHECKING, Final, cast
 
+from rnw import scenarios
 from rnw.african_realms import REALM_TAGS
 from rnw.epoch import (
     CURRENT as ALGORITHM,
 )
 from rnw.epoch import (
+    DAWN_OF_DISCOVERY,
     DISPERSED_STATES,
     EXTRA_RESOURCES,
     HABITABLE_AFRICAN_HOLDINGS,
@@ -152,6 +154,8 @@ class NewWorldSettings:
     # 1: non-native vanilla resources from anywhere in the world also default to 1x on this
     # continent in their matching habitats (epoch 65). 0: only native resources by default.
     world_resources: int = 0
+    # 0: vanilla 1337 start; 1: 1444 - The Dawn of Discovery (epoch 65).
+    scenario: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -423,6 +427,8 @@ class RegionalSettings:
         world = asdict(self.new_world)
         if world["world_resources"] == 0:
             del world["world_resources"]
+        if world["scenario"] == 0:
+            del world["scenario"]
         data: dict[str, object] = {
             "preset": self.preset,
             "new_world": world,
@@ -508,6 +514,7 @@ class Settings:
             "template_permille": 0,
             "keep_geography": 0,
             "world_resources": 0,
+            "scenario": 0,
         }
         for key in (
             "landform",
@@ -521,6 +528,7 @@ class Settings:
             "template_permille",
             "keep_geography",
             "world_resources",
+            "scenario",
         ):
             if world[key] == defaults[key]:
                 del world[key]
@@ -587,6 +595,7 @@ RANGES: Final[dict[str, tuple[int, int]]] = {
     "template_permille": (0, 1000),
     "keep_geography": (0, 1),
     "world_resources": (0, 1),
+    "scenario": (scenarios.VANILLA_CODE, max(scenarios.BY_CODE)),
     "population_permille": (0, 5000),
     "hearths_per_10k": (0, 100),
     "hearth_reach_steps": (1, 100),
@@ -925,7 +934,13 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
         f"{key} geography",
         fields_.get("new_world", {}),
     )
-    if land.expand_oceans or land.landform or land.template_permille or land.keep_geography:
+    if (
+        land.expand_oceans
+        or land.landform
+        or land.template_permille
+        or land.keep_geography
+        or land.scenario
+    ):
         message = f"The selected geography options apply only to America, not {key}"
         raise SettingsError(message)
     if land.world_resources and algorithm < EXTRA_RESOURCES:
@@ -1148,6 +1163,12 @@ def build_settings(
             f"not {algorithm}"
         )
         raise SettingsError(message)
+    if new_world.scenario and algorithm < DAWN_OF_DISCOVERY:
+        message = (
+            f"Scenario compatibility requires algorithm epoch {DAWN_OF_DISCOVERY} or later, "
+            f"not {algorithm}"
+        )
+        raise SettingsError(message)
     resource_overrides = data.get("resources", {})
     resources = _merge(
         american_resources(world_resources=bool(new_world.world_resources)),
@@ -1184,6 +1205,11 @@ def build_settings(
         algorithm=algorithm,
     )
 
+    _validate_resolved_settings(resolved)
+    return resolved
+
+
+def _validate_resolved_settings(resolved: Settings) -> None:
     if resolved.new_world.landform and resolved.mask.id:
         message = "The Wall cannot be combined with a drawn land mask"
         raise SettingsError(message)
@@ -1196,7 +1222,15 @@ def build_settings(
     if resolved.new_world.keep_geography and (resolved.mask.id or resolved.new_world.landform):
         message = "The real Americas cannot be combined with a drawn land mask or The Wall"
         raise SettingsError(message)
-    return resolved
+    if resolved.new_world.scenario and (
+        not resolved.continents.america or resolved.continents.regions
+    ):
+        spec = scenarios.spec_of(resolved.new_world.scenario)
+        message = (
+            f"{spec.title} currently supports America (generated or kept) "
+            "without generated Africa or Oceania"
+        )
+        raise SettingsError(message)
 
 
 def load_settings(preset: str, path: Path | None) -> Settings:

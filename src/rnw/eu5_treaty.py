@@ -17,6 +17,7 @@ from collections import defaultdict
 from dataclasses import dataclass
 from typing import TYPE_CHECKING
 
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.game_texts import Text, localize
 from rnw.geography import parse_locations
 from rnw.languages import official_languages
@@ -25,7 +26,6 @@ from rnw.pdx import Block, Edits, Entry, parse
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
-    from pathlib import Path
 
     from rnw.eu5_canvas import Canvas
     from rnw.eu5_map import Eu5Map
@@ -234,24 +234,25 @@ def replace_distribution(text: str) -> str:
     return edits.apply(text)
 
 
-def adapt(game_dir: Path, outputs: dict[str, bytes], axis: Longitudes) -> dict[str, int]:
+def adapt(game_dir: GameSource, outputs: dict[str, bytes], axis: Longitudes) -> dict[str, int]:
     """Build the world's treaty scripts from installed/remapped sources, once."""
+    overlay = from_game(game_dir)
     for path, count in ((SITUATION, 4), (EVENTS, 4), (ACTIONS, 4)):
         source = outputs.get(path)
         text = (
             source.decode("utf-8-sig")
             if source is not None
-            else (game_dir / "game" / path).read_bytes().decode("utf-8-sig")
+            else overlay.read_bytes(f"game/{path}").decode("utf-8-sig")
         )
         outputs[path] = replace_comparisons(text, count).encode("utf-8-sig")
     source = outputs.get(EFFECTS)
     text = (
         source.decode("utf-8-sig")
         if source is not None
-        else (game_dir / "game" / EFFECTS).read_bytes().decode("utf-8-sig")
+        else overlay.read_bytes(f"game/{EFFECTS}").decode("utf-8-sig")
     )
     outputs[EFFECTS] = replace_distribution(text).encode("utf-8-sig")
-    outputs.update(metadata(axis, official_languages(game_dir)))
+    outputs.update(metadata(axis, official_languages(overlay)))
     return {
         "location_coordinates": len(axis.locations),
         "province_coordinates": len(axis.provinces),

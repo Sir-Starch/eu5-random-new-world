@@ -19,12 +19,12 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.pdx import Block, parse
 from rnw.rng import derive_seed, hash_point
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-    from pathlib import Path
 
 BASE_VALUES: Final[str] = (
     "game/main_menu/common/static_modifiers/location_historical_base_values.txt"
@@ -139,9 +139,9 @@ def choose(cells: Cells, seed: int, specs: Sequence[Spec] = SPECS) -> dict[int, 
     return taken
 
 
-def payloads(game_dir: Path, specs: Sequence[Spec] = SPECS) -> dict[str, str]:
+def payloads(game_dir: GameSource, specs: Sequence[Spec] = SPECS) -> dict[str, str]:
     """The effect lines of each vanilla historical base value the places copy."""
-    text = (game_dir / BASE_VALUES).read_text(encoding="utf-8-sig")
+    text = from_game(game_dir).read_text(BASE_VALUES)
     entries = {
         entry.key: entry.value
         for entry in parse(text).entries

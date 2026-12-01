@@ -1259,6 +1259,14 @@ def realm_keys(tag: str) -> frozenset[str]:
 REGIONAL_TABLE: Final[Mapping[str, Verdict]] = dict(TABLE) | _regional_table()
 
 
+SCENARIO_TABLES: Final[Mapping[str, Mapping[str, Verdict]]] = {
+    "1444": {
+        "common/formable_countries:MLN_f": Verdict(KEEP, "country_gate"),
+        "common/historical_scores:hs_pachacuti": Verdict(NEUTRALIZE, "inert"),
+    }
+}
+
+
 def decide(
     consumer: Consumer, tags: frozenset[str], table: Mapping[str, Verdict] = TABLE
 ) -> Verdict | None:
@@ -1268,6 +1276,8 @@ def decide(
     exporter retires is neutralized, or replaced where a later stage carries its purpose.
     """
     row = table.get(consumer.key)
+    if row is None and consumer.ident.startswith("REPLACE:"):
+        row = table.get(f"{consumer.category}:{consumer.ident.removeprefix('REPLACE:')}")
     if row is not None:
         return row
     if consumer.ident in tags:

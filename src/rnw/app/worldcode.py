@@ -137,6 +137,7 @@ CHANGE_FIELDS: Final[tuple[str, ...]] = (
     "resources.tea",
     "resources.wheat",
     "resources.wine",
+    "new_world.scenario",
 )
 FIELD_NUMBERS: Final[dict[str, int]] = {name: number for number, name in enumerate(CHANGE_FIELDS)}
 ALPHABET: Final[str] = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"

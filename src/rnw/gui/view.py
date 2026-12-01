@@ -23,7 +23,7 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 from PIL import Image
 
-from rnw import __version__, epoch, history_presenter, parallel, worldname
+from rnw import __version__, epoch, history_presenter, parallel, scenarios, worldname
 from rnw import atlas as atlas_module
 from rnw.app import controls, library, quick, random_types, surroundings
 from rnw.app.gamenames import game_names
@@ -351,6 +351,18 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
     sketch_problem, editor_problem = c.sketch_problem(), c.editor_problem()
     return {
         "continents": continents,
+        "scenario": c.scenario(),
+        "has_scenario": c.algorithm >= epoch.DAWN_OF_DISCOVERY,
+        "scenarios": [
+            {
+                "code": spec.code,
+                "key": spec.key,
+                "label": text(f"scenario.{spec.key}"),
+                "year": spec.start_year,
+            }
+            for spec in scenarios.SCENARIOS
+        ],
+        "scenario_about": text(f"scenario.{scenarios.spec_of(c.scenario()).key}.about"),
         "sea_circumnavigation": c.sea_circumnavigation(),
         "regional_types": controls.REGION_TYPES,
         "regions": _regions(c, continents, changed),
@@ -531,6 +543,8 @@ def _world(c: Controller, choices: Choices) -> dict[str, object] | None:
     parent = c.parent_of(world)
     mod = c.profile.directory / "mod" / world.folder if c.profile is not None else None
     mine = c.task_target == world.id and c.task in WORLD_TASKS
+    scenario = c.world_scenario(world)
+    spec = scenarios.spec_of(scenario)
     return {
         "id": world.id,
         "name": c.name(world),
@@ -539,6 +553,10 @@ def _world(c: Controller, choices: Choices) -> dict[str, object] | None:
         "code": world.code,
         "preset": world.preset,
         "type": _world_type(world, short=False),
+        "scenario": scenario,
+        "scenario_label": text(f"scenario.{spec.key}")
+        if spec.code != scenarios.VANILLA_CODE
+        else "",
         "seed": str(world.seed),
         "custom": text("custom_some", count=changed) if changed else text("custom_none"),
         "created": world.created,

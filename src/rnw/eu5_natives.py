@@ -65,6 +65,7 @@ from rnw.eu5_empires import (
 )
 from rnw.eu5_history_values import check_shown, position_ranges
 from rnw.eu5_laws import LawBook, read_book
+from rnw.eu5_overlay import GameSource, Overlay, encode_like, from_game
 from rnw.eu5_remap import GeographicRemap, remap_text
 from rnw.eu5_rewrite import OWNED_LOCATIONS
 from rnw.eu5_start import Country, FinalStartPlan, PopCohort
@@ -109,7 +110,6 @@ from rnw.wording import Name, Phrase
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Mapping, Sequence
-    from pathlib import Path
 
     from numpy.typing import NDArray
 
@@ -371,8 +371,15 @@ def _size(milli: int) -> str:
     return f"{milli // PERMILLE}.{milli % PERMILLE:03d}"
 
 
-def _text(game_dir: Path, relative: str) -> str:
-    return (game_dir / relative).read_text(encoding="utf-8-sig")
+def _text(game_dir: GameSource, relative: str) -> str:
+    return from_game(game_dir).read_text(relative)
+
+
+def _templates(overlay: Overlay) -> dict[str, str]:
+    return {
+        path.stem: overlay.read_layer_aware(path, f"{TEMPLATE_DIR}/{name}")
+        for name, path in overlay.files_in(TEMPLATE_DIR, "*.txt").items()
+    }
 
 
 def _shares(values: list[str], weights: list[int], vocabulary: tuple[str, ...]) -> list[int]:
@@ -464,24 +471,24 @@ def _countries(
     return out
 
 
-def _definitions(game_dir: Path) -> tuple[dict[str, str], set[str]]:
+def _definitions(game_dir: GameSource) -> tuple[dict[str, str], set[str]]:
     cultures: dict[str, str] = {}
     words: set[str] = set()
-    for path in sorted((game_dir / COUNTRY_DIR).glob("*.txt")):
-        text = path.read_text(encoding="utf-8-sig")
+    for text in _texts(game_dir, COUNTRY_DIR):
         words |= set(TAG_WORD.findall(text))
         for entry in parse(text).entries:
             if entry.key and isinstance(entry.value, Block):
+                tag = entry.key.removeprefix("REPLACE:")
                 culture = entry.value.first("culture_definition")
                 if culture is not None and isinstance(culture.value, str):
-                    cultures[entry.key] = culture.value
+                    cultures[tag] = culture.value
     return cultures, words
 
 
-def _holy_sites(game_dir: Path) -> tuple[HolySite, ...]:
+def _holy_sites(game_dir: GameSource) -> tuple[HolySite, ...]:
     sites: list[HolySite] = []
-    for path in sorted((game_dir / HOLY_SITE_DIR).glob("*.txt")):
-        for entry in parse(path.read_text(encoding="utf-8-sig")).entries:
+    for text in _texts(game_dir, HOLY_SITE_DIR):
+        for entry in parse(text).entries:
             if entry.key is None or not isinstance(entry.value, Block):
                 continue
             location = entry.value.first("location")
@@ -738,16 +745,17 @@ def _population_density(
 
 
 def regional_populations(
-    game_dir: Path,
+    game_dir: GameSource,
     game_map: Eu5Map,
     vanilla: VanillaLocations,
     attributes: dict[str, dict[str, str]],
     selected: Collection[str],
 ) -> dict[str, RegionalPopulation]:
-    """Read the 1337 files together, then build the profiles of the chosen continents."""
+    """Read the start-date files together, then build the profiles of the chosen continents."""
     if vanilla.pixels is None:
         message = "Continent population calibration requires measured vanilla locations"
         raise NativesError(message)
+    overlay = from_game(game_dir)
     keys_by_region: dict[str, list[str]] = {name: [] for name in sorted(selected)}
     for key, continent, kind in zip(
         game_map.keys, game_map.continents, game_map.classes, strict=True
@@ -757,8 +765,8 @@ def regional_populations(
     if missing := [name for name, keys in keys_by_region.items() if not keys]:
         message = f"No vanilla land locations in {', '.join(missing)}"
         raise NativesError(message)
-    pops = _pops(_text(game_dir, f"{SETUP}/06_pops.txt"))
-    setup = _text(game_dir, f"{SETUP}/10_countries.txt")
+    pops = _pops(_text(overlay, f"{SETUP}/06_pops.txt"))
+    setup = _text(overlay, f"{SETUP}/10_countries.txt")
     countries = _countries(setup, complete_ownership=True)
     landed = parse(setup).block("countries", "countries")
     if landed is None:
@@ -769,15 +777,10 @@ def regional_populations(
         for entry in landed.entries
         if entry.key and isinstance(entry.value, Block)
     }
-    levels = template_levels(
-        {
-            path.stem: path.read_text(encoding="utf-8-sig")
-            for path in sorted((game_dir / TEMPLATE_DIR).glob("*.txt"))
-        }
-    )
-    tag_cultures, _ = _definitions(game_dir)
-    towns = parse(_text(game_dir, f"{SETUP}/07_cities_and_buildings.txt")).block("locations")
-    place_names = _location_names(game_dir)
+    levels = template_levels(_templates(overlay))
+    tag_cultures, _ = _definitions(overlay)
+    towns = parse(_text(overlay, f"{SETUP}/07_cities_and_buildings.txt")).block("locations")
+    place_names = _location_names(overlay)
     coastal = coastal_locations(game_map, vanilla.pairs)
     terrain = _PopulationTerrain(
         attributes,
@@ -824,7 +827,7 @@ def regional_populations(
             state_floor=floor,
             template_levels=levels,
         )
-    languages = _languages(game_dir, {name for p in profiles.values() for name in p.cultures})
+    languages = _languages(overlay, {name for p in profiles.values() for name in p.cultures})
     return {
         name: replace(profile, languages={key: languages[key] for key in profile.cultures})
         for name, profile in profiles.items()
@@ -868,13 +871,14 @@ def regional_state_baseline(
 
 
 def vanilla_natives(
-    game_dir: Path,
+    game_dir: GameSource,
     game_map: Eu5Map,
     geometry: VanillaGeometry,
     attributes: dict[str, dict[str, str]],
     hierarchy: dict[str, Location],
 ) -> VanillaNatives:
-    """Calibrate density, totals and homelands on the vanilla 1337 Americas."""
+    """Calibrate density, totals and homelands on the vanilla/scenario Americas."""
+    overlay = from_game(game_dir)
     index = {key: number for number, key in enumerate(game_map.keys)}
     american = [
         key
@@ -886,12 +890,12 @@ def vanilla_natives(
     if not american:
         message = "No vanilla American land locations"
         raise NativesError(message)
-    regional = _regional_families(game_dir, hierarchy)
+    regional = _regional_families(overlay, hierarchy)
     pixels = np.bincount(game_map.labels.ravel(), minlength=len(game_map.keys))
-    pops = _pops(_text(game_dir, f"{SETUP}/06_pops.txt"))
-    setup_text = _text(game_dir, f"{SETUP}/10_countries.txt")
+    pops = _pops(_text(overlay, f"{SETUP}/06_pops.txt"))
+    setup_text = _text(overlay, f"{SETUP}/10_countries.txt")
     countries = _countries(setup_text)
-    tag_cultures, words = _definitions(game_dir)
+    tag_cultures, words = _definitions(overlay)
     owned = _ownership(countries)
     terrain = _PopulationTerrain(
         attributes,
@@ -910,23 +914,29 @@ def vanilla_natives(
         pops,
         terrain,
         _culture_includes(countries, tag_cultures),
-        _town_setups(_text(game_dir, f"{SETUP}/07_cities_and_buildings.txt"), pops),
+        _town_setups(_text(overlay, f"{SETUP}/07_cities_and_buildings.txt"), pops),
         legacy=True,
     )
-    template_texts = {
-        path.stem: path.read_text(encoding="utf-8-sig")
-        for path in sorted((game_dir / TEMPLATE_DIR).glob("*.txt"))
-    }
+    template_texts = _templates(overlay)
     templates = frozenset(template_texts)
     levels = template_levels(template_texts)
     state_levels_of = vanilla_state_levels(setup_text, levels, set(american))
-    country_text = _text(game_dir, COUNTRY_NAMES)
+    country_text = _text(overlay, COUNTRY_NAMES)
+    if overlay.layers:
+        country_loc_dir = "game/main_menu/localization/english"
+        extras = [
+            overlay.read_layer_aware(path, f"{country_loc_dir}/{name}")
+            for name, path in overlay.files_in(country_loc_dir, "*country_names*.yml").items()
+            if f"{country_loc_dir}/{name}" != COUNTRY_NAMES
+        ]
+        if extras:
+            country_text = "\n".join([country_text, *extras])
     names = set(TAG_WORD.findall(country_text))
     country_words = {
         name for key, name in COUNTRY_NAME.findall(country_text) if not key.endswith("_ADJ")
     }
     reserved = frozenset(words | names | set(countries) | OPERATORS)
-    place_names = _location_names(game_dir)
+    place_names = _location_names(overlay)
     places = tuple(
         (place_names[key], _main_culture(pops[key]))
         for key in american
@@ -934,7 +944,8 @@ def vanilla_natives(
     )
     governments = template_governments(template_texts, setup_text)
     # The window lists the values the game shows in the game's order without reading it.
-    _ = check_shown(_texts(game_dir, SOCIETAL_VALUE_DIR))
+    value_texts = _texts(overlay, SOCIETAL_VALUE_DIR)
+    _ = check_shown(value_texts)
     return VanillaNatives(
         density=density,
         population_per_location=total // len(american),
@@ -942,24 +953,24 @@ def vanilla_natives(
         religions=religions,
         templates=templates,
         reserved_tags=reserved,
-        holy_sites=_holy_sites(game_dir),
+        holy_sites=_holy_sites(overlay),
         places=places,
-        languages=_languages(game_dir, set(cultures)),
+        languages=_languages(overlay, set(cultures)),
         reserved_names=frozenset(
             name_key(name) for name in (*place_names.values(), *country_words)
         ),
         governments=governments,
         history_governments=effective_governments(template_texts, governments),
         reformed=reformed_templates(template_texts),
-        colors=vanilla_colors(game_dir),
+        colors=vanilla_colors(overlay),
         levels=levels,
         overlord_level=overlord_level(
-            setup_text, _text(game_dir, f"{SETUP}/12_diplomacy.txt"), levels
+            setup_text, _text(overlay, f"{SETUP}/12_diplomacy.txt"), levels
         ),
         families=regional,
         state_levels=state_levels_of,
         empire=_empire_calibration(
-            game_dir,
+            overlay,
             setup_text=setup_text,
             levels=levels,
             state_levels=state_levels_of,
@@ -968,7 +979,7 @@ def vanilla_natives(
             tag_cultures=tag_cultures,
         ),
         archetypes=_archetype_calibration(
-            game_dir,
+            overlay,
             setup_text=setup_text,
             american=american,
             levels=levels,
@@ -979,26 +990,20 @@ def vanilla_natives(
         history_positions=position_ranges(
             template_texts,
             american_includes(setup_text, set(american)),
-            [
-                path.read_text(encoding="utf-8-sig")
-                for path in sorted((game_dir / SOCIETAL_VALUE_DIR).glob("*.txt"))
-            ],
+            value_texts,
         ),
         law_book=read_book(
-            law_texts=_texts(game_dir, LAW_DIR),
-            advance_texts=_texts(game_dir, ADVANCE_DIR),
+            law_texts=_texts(overlay, LAW_DIR),
+            advance_texts=_texts(overlay, ADVANCE_DIR),
             templates=template_texts,
             setup_text=setup_text,
-            value_texts=_texts(game_dir, SOCIETAL_VALUE_DIR),
+            value_texts=value_texts,
         ),
     )
 
 
-def _texts(game_dir: Path, directory: str) -> list[str]:
-    return [
-        path.read_text(encoding="utf-8-sig")
-        for path in sorted((game_dir / directory).glob("*.txt"))
-    ]
+def _texts(game_dir: GameSource, directory: str) -> list[str]:
+    return list(from_game(game_dir).dir_texts(directory).values())
 
 
 def state_population_floor(
@@ -1006,10 +1011,12 @@ def state_population_floor(
     pops: dict[str, list[tuple[str, int, str, str]]],
     countries: dict[str, tuple[str, list[str], list[str]]],
 ) -> StateFloor:
-    """The least peasant population and share of vanilla's American landed countries.
+    """The least peasant population and share of landed American agrarian countries.
 
     This is an input eligibility baseline, not an estimate of engine income. Pop-only
-    countries and countries outside America never lower the required farming support.
+    countries and countries outside America never lower the required farming support;
+    populated tribal states without peasants do not block calibration provided at least
+    one agrarian landed state exists (matching ``regional_state_baseline``).
     """
     totals = [
         (
@@ -1024,12 +1031,13 @@ def state_population_floor(
         for kind, members, _ in countries.values()
         if kind == "land" and members and set(members) <= american
     ]
-    if not totals or any(population <= 0 or peasants <= 0 for population, peasants in totals):
+    agrarian = [(population, peasants) for population, peasants in totals if peasants > 0]
+    if not agrarian or any(population <= 0 for population, _ in totals):
         message = "Vanilla American landed countries lack a positive agrarian baseline"
         raise NativesError(message)
     return StateFloor(
-        peasants=min(peasants for _, peasants in totals),
-        share=max(1, min(peasants * PERMILLE // population for population, peasants in totals)),
+        peasants=min(peasants for _, peasants in agrarian),
+        share=max(1, min(peasants * PERMILLE // population for population, peasants in agrarian)),
     )
 
 
@@ -1047,7 +1055,7 @@ def _pop_rows(
 
 
 def _empire_calibration(  # noqa: PLR0913 - the calibration reads the setup, templates and pops.
-    game_dir: Path,
+    game_dir: GameSource,
     *,
     setup_text: str,
     levels: dict[str, int],
@@ -1057,22 +1065,16 @@ def _empire_calibration(  # noqa: PLR0913 - the calibration reads the setup, tem
     tag_cultures: dict[str, str],
 ) -> EmpireCalibration:
     """Level, rank, road bound and opinions of a great empire from the vanilla files."""
-
-    def texts(directory: str) -> list[str]:
-        return [
-            path.read_text(encoding="utf-8-sig")
-            for path in sorted((game_dir / directory).glob("*.txt"))
-        ]
-
-    biases = texts(BIAS_DIR)
+    overlay = from_game(game_dir)
+    biases = _texts(overlay, BIAS_DIR)
     # The historical and treaty opinions copy vanilla values; a patch that changes them stops here.
     opinions.check(biases)
     return empire_calibration(
         levels=levels,
         state_levels=state_levels,
         setup_text=setup_text,
-        rank_texts=texts(RANK_DIR),
-        roads_text=_text(game_dir, ROADS_FILE),
+        rank_texts=_texts(overlay, RANK_DIR),
+        roads_text=_text(overlay, ROADS_FILE),
         bias_texts=biases,
         american=american,
         pops=pops,
@@ -1081,7 +1083,7 @@ def _empire_calibration(  # noqa: PLR0913 - the calibration reads the setup, tem
 
 
 def _archetype_calibration(  # noqa: PLR0913 - the calibration reads the setup, templates and pops.
-    game_dir: Path,
+    game_dir: GameSource,
     *,
     setup_text: str,
     american: list[str],
@@ -1090,34 +1092,28 @@ def _archetype_calibration(  # noqa: PLR0913 - the calibration reads the setup, 
     pops: dict[str, list[tuple[str, int, str, str]]],
 ) -> ArchetypeCalibration:
     """Governments, confederation, positions and precedents of the four societies (R7d)."""
-
-    def texts(directory: str) -> list[str]:
-        return [
-            path.read_text(encoding="utf-8-sig")
-            for path in sorted((game_dir / directory).glob("*.txt"))
-        ]
-
+    overlay = from_game(game_dir)
     return archetype_calibration(
         setup_text=setup_text,
-        diplomacy_text=_text(game_dir, DIPLOMACY_FILE),
-        rivals_text=_text(game_dir, RIVALS_FILE),
-        io_text=_text(game_dir, ORGANIZATIONS_FILE),
+        diplomacy_text=_text(overlay, DIPLOMACY_FILE),
+        rivals_text=_text(overlay, RIVALS_FILE),
+        io_text=_text(overlay, ORGANIZATIONS_FILE),
         american=american,
         governments=template_governments(templates, setup_text),
         levels=levels,
         templates=templates,
-        government_texts=texts(GOVERNMENT_TYPE_DIR),
-        law_texts=texts("game/in_game/common/laws"),
-        heir_texts=texts("game/in_game/common/heir_selections"),
-        parliament_texts=texts("game/in_game/common/parliament_types"),
-        value_texts=texts(SOCIETAL_VALUE_DIR),
-        io_type_texts=texts(ORGANIZATION_TYPE_DIR),
+        government_texts=_texts(overlay, GOVERNMENT_TYPE_DIR),
+        law_texts=_texts(overlay, LAW_DIR),
+        heir_texts=_texts(overlay, "game/in_game/common/heir_selections"),
+        parliament_texts=_texts(overlay, "game/in_game/common/parliament_types"),
+        value_texts=_texts(overlay, SOCIETAL_VALUE_DIR),
+        io_type_texts=_texts(overlay, ORGANIZATION_TYPE_DIR),
         pops=pops,
-        year=SETUP.rsplit("/", 1)[1],
+        year=str(overlay.start_year),
     )
 
 
-def _regional_families(game_dir: Path, hierarchy: dict[str, Location]) -> Families:
+def _regional_families(game_dir: GameSource, hierarchy: dict[str, Location]) -> Families:
     """Families of the vanilla American regions and areas the scripted triggers list."""
     american = [location for location in hierarchy.values() if location.continent == NEW_WORLD]
     return families(
@@ -1186,12 +1182,19 @@ def overlord_level(setup_text: str, diplomacy_text: str, levels: dict[str, int])
     return min(found)
 
 
-def _named_colors(game_dir: Path) -> dict[str, tuple[int, int, int]]:
+def _named_colors(game_dir: GameSource) -> dict[str, tuple[int, int, int]]:
+    overlay = from_game(game_dir)
+    texts = (
+        list(overlay.dir_texts("game/main_menu/common/named_colors").values())
+        if overlay.layers
+        else [_text(overlay, NAMED_COLORS)]
+    )
     named: dict[str, tuple[int, int, int]] = {}
-    for match in COLOR_DEFINITION.finditer(_text(game_dir, NAMED_COLORS)):
-        color = _rgb(match.group(2), match.group(3))
-        if color is not None:
-            named[match.group(1)] = color
+    for text in texts:
+        for match in COLOR_DEFINITION.finditer(text):
+            color = _rgb(match.group(2), match.group(3))
+            if color is not None:
+                named[match.group(1)] = color
     return named
 
 
@@ -1201,17 +1204,18 @@ def _match_color(
     return _rgb(match.group(1), match.group(2)) if match.group(1) else named.get(match.group(3))
 
 
-def vanilla_colors(game_dir: Path) -> frozenset[tuple[int, int, int]]:
+def vanilla_colors(game_dir: GameSource) -> frozenset[tuple[int, int, int]]:
     """Map colours of every vanilla country definition, named ones resolved.
 
     EU5 logs two countries with the same colour [V-GAME 1.4.2, C95], so generated colours
     avoid these. HSV colours are converted with this module's rounding, which can differ
     from the engine's by one unit; a clash is logged only for an exact match.
     """
-    named = _named_colors(game_dir)
+    overlay = from_game(game_dir)
+    named = _named_colors(overlay)
     colors: set[tuple[int, int, int]] = set()
-    for path in sorted((game_dir / COUNTRY_DIR).glob("*.txt")):
-        for match in COUNTRY_COLOR.finditer(path.read_text(encoding="utf-8-sig")):
+    for text in _texts(overlay, COUNTRY_DIR):
+        for match in COUNTRY_COLOR.finditer(text):
             color = _match_color(match, named)
             if color is not None:
                 colors.add(color)
@@ -1232,19 +1236,20 @@ def _block_color(
     return None
 
 
-def vanilla_country_definitions(game_dir: Path) -> dict[str, VanillaCountryDefinition]:
+def vanilla_country_definitions(game_dir: GameSource) -> dict[str, VanillaCountryDefinition]:
     """Tag -> resolved colour, primary culture and religion from ``COUNTRY_DIR/*.txt``."""
-    named = _named_colors(game_dir)
+    overlay = from_game(game_dir)
+    named = _named_colors(overlay)
     found: dict[str, VanillaCountryDefinition] = {}
-    for path in sorted((game_dir / COUNTRY_DIR).glob("*.txt")):
-        text = path.read_text(encoding="utf-8-sig")
+    for text in _texts(overlay, COUNTRY_DIR):
         for entry in parse(text).entries:
             if not entry.key or not isinstance(entry.value, Block):
                 continue
+            tag = entry.key.removeprefix("REPLACE:")
             color = _block_color(text, entry.value, named)
             culture = entry.value.first("culture_definition")
             religion = entry.value.first("religion_definition")
-            found[entry.key] = VanillaCountryDefinition(
+            found[tag] = VanillaCountryDefinition(
                 color=color,
                 culture=str(culture.value) if culture and isinstance(culture.value, str) else "",
                 religion=str(religion.value)
@@ -1261,27 +1266,29 @@ def _main_culture(rows: list[tuple[str, int, str, str]]) -> str:
     return min(sizes, key=lambda culture: (-sizes[culture], culture))
 
 
-def _location_names(game_dir: Path) -> dict[str, str]:
+def _location_names(game_dir: GameSource) -> dict[str, str]:
     """English display names of every location (all ``location_names`` files)."""
+    overlay = from_game(game_dir)
     names: dict[str, str] = {}
-    for path in sorted((game_dir / LOCATION_NAMES).glob("*.yml")):
-        names.update(NAME_LINE.findall(path.read_text(encoding="utf-8-sig")))
+    for text in overlay.dir_texts(LOCATION_NAMES, "*.yml").values():
+        names.update(NAME_LINE.findall(text))
     return names
 
 
-def _languages(game_dir: Path, cultures: set[str]) -> dict[str, tuple[str, str]]:
+def _languages(game_dir: GameSource, cultures: set[str]) -> dict[str, tuple[str, str]]:
     """Language and language family of the given cultures ("" where unknown)."""
+    overlay = from_game(game_dir)
     language: dict[str, str] = {}
-    for path in sorted((game_dir / CULTURE_DIR).glob("*.txt")):
-        for entry in parse(path.read_text(encoding="utf-8-sig")).entries:
+    for text in _texts(overlay, CULTURE_DIR):
+        for entry in parse(text).entries:
             if entry.key in cultures and isinstance(entry.value, Block):
                 value = entry.value.first("language")
                 if value is not None and isinstance(value.value, str):
                     language[entry.key] = value.value
     family: dict[str, str] = {}
     wanted = set(language.values())
-    for path in sorted((game_dir / LANGUAGE_DIR).glob("*.txt")):
-        for entry in parse(path.read_text(encoding="utf-8-sig")).entries:
+    for text in _texts(overlay, LANGUAGE_DIR):
+        for entry in parse(text).entries:
             if entry.key in wanted and isinstance(entry.value, Block):
                 value = entry.value.first("family")
                 if value is not None and isinstance(value.value, str):
@@ -2999,22 +3006,21 @@ def market_lines(markets: tuple[str, ...]) -> str:
 
 
 def holy_site_outputs(
-    game_dir: Path, remap: dict[str, str], moved: dict[str, str]
+    game_dir: GameSource, remap: dict[str, str], moved: dict[str, str]
 ) -> dict[str, bytes]:
     """Holy site files with removed locations remapped and placed religions' sites moved.
 
     Only sites on removed vanilla locations (keys of ``remap``) move.
     """
+    overlay = from_game(game_dir)
     changes = {key: value for key, value in moved.items() if key in remap}
     merged = (
         remap.with_locations(changes) if isinstance(remap, GeographicRemap) else remap | changes
     )
     outputs: dict[str, bytes] = {}
-    for path in sorted((game_dir / HOLY_SITE_DIR).glob("*.txt")):
-        raw = path.read_bytes()
-        new, count = remap_text(raw.decode("utf-8-sig"), merged)
+    for name, text in overlay.dir_texts(HOLY_SITE_DIR).items():
+        new, count = remap_text(text, merged)
         if count:
-            relative = path.relative_to(game_dir).as_posix().removeprefix("game/")
-            bom = "\ufeff" if raw.startswith(b"\xef\xbb\xbf") else ""
-            outputs[relative] = (bom + new).encode("utf-8")
+            relative = f"{HOLY_SITE_DIR}/{name}"
+            outputs[relative.removeprefix("game/")] = encode_like(overlay, relative, new)
     return outputs

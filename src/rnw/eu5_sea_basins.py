@@ -10,6 +10,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.hierarchy import pieces
 from rnw.model import CellClass
 from rnw.pdx import parse
@@ -17,7 +18,6 @@ from rnw.progress import checkpoint
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Sequence
-    from pathlib import Path
 
     from numpy.typing import NDArray
 
@@ -31,9 +31,9 @@ GEOGRAPHY_FILE: Final[str] = "game/in_game/common/scripted_geography/01_europe.t
 STRIP_ROWS: Final[int] = 256
 
 
-def mediterranean_areas(game_dir: Path) -> frozenset[str]:
+def mediterranean_areas(game_dir: GameSource) -> frozenset[str]:
     """Read the areas that EU5 treats as part of the Mediterranean."""
-    text = (game_dir / GEOGRAPHY_FILE).read_text(encoding="utf-8-sig")
+    text = from_game(game_dir).read_text(GEOGRAPHY_FILE)
     block = parse(text).block(MEDITERRANEAN, "area")
     areas: frozenset[str] = (
         frozenset(entry.value for entry in block.words() if isinstance(entry.value, str))

@@ -3766,3 +3766,90 @@ text = '''Vin'''
 source = "315ae64b7c4b8091"
 text = '''Poids relatif de placement par rapport au jeu de base. 0 retire cette ressource.'''
 
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''Scénario'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''Date de départ de base ou mod de scénario.'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''Scénario'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''Choisissez la date de départ ou le mod visé par ce monde.'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''Vanilla (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''Départ standard d’EU5 en 1337 avec génération facultative de l’Afrique et de l’Océanie.'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "f82f8ea5242e78cf"
+text = '''Mode de compatibilité pour le mod 1444 — The Dawn of Discovery (Amérique uniquement ; conserve l’Ancien Monde, l’Afrique et l’Océanie de 1444).'''
+
+["error.scenario.missing"]
+source = "4b9addbb84ee3e6e"
+text = '''Impossible de trouver {mod} (ID Workshop {workshop_id}). Installez ou abonnez-vous au mod, ou indiquez son dossier.'''
+
+["error.scenario.invalid"]
+source = "909a3d51a924aefb"
+text = '''Le dossier pour {mod} ({path}) ne contient pas de fichiers de mod EU5.'''
+
+["playset_missing_scenario"]
+source = "17bf4ace2ccb96db"
+text = '''Ce monde vise {mods}, qui n’est pas coché dans votre playset actif. Activez {mods} avant ce monde dans votre playset pour qu’EU5 charge sa date de départ et sa configuration.'''
+
+["playset_scenario_order"]
+source = "ae3b0b6cab0251fa"
+text = '''{mods} se charge après ce monde dans votre playset et écrase la configuration et les scripts du Nouveau Monde généré. Placez {mods} avant ce monde dans l’ordre de chargement.'''
+
+["playset_scenario_conflict"]
+source = "ec72b573d4170660"
+text = '''{mods} est coché dans votre playset actif, alors que ce monde vise le départ vanilla de 1337. Décochez {mods} ou générez un monde pour ce mod.'''
+
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''Société en {year}'''
+
+["history.fulfilled.year"]
+source = "348ec7824eebad41"
+text = '''existe en {year}'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''n’existe pas en {year}'''
+
+["history.society_note.year"]
+source = "8078f4e6941b517a"
+text = '''Le gouvernement, le rang et les valeurs sociétales de ce pays en {year} tels que le jeu les montre, et l’événement qui a façonné chaque valeur en dernier.'''
+
+["next_fresh.year"]
+source = "c3efe267aac97494"
+text = '''Dans EU5 : {tick} Cela recharge les mods. Commencez ensuite une nouvelle partie en {year}.'''
+
+["next_fresh_switch.year"]
+source = "a6cbf0b9561d85af"
+text = '''Dans EU5, passez à un autre playset puis revenez au vôtre, ce qui recharge les mods, puis commencez une nouvelle partie en {year}.'''
+
+["next_played.year"]
+source = "7085e58daa43894c"
+text = '''Vous avez joué dans EU5 depuis son lancement, et un autre monde lancé après cela fait planter le jeu. Fermez EU5 et relancez-le. {tick} Commencez ensuite une nouvelle partie en {year}.'''
+
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''Lancez EU5. {tick} Commencez ensuite une nouvelle partie en {year}.'''
+
+["next_unknown.year"]
+source = "db8d6905f30db99d"
+text = '''{tick} Ensuite, si aucune partie n'a été commencée depuis le lancement d'EU5, passez à un autre playset puis revenez, et commencez une nouvelle partie en {year} ; sinon, relancez d'abord EU5.'''

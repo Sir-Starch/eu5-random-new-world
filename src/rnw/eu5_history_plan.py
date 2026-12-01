@@ -36,7 +36,7 @@ from rnw.history_checks import require, unique
 from rnw.history_context import Context
 from rnw.history_diplomacy import project_diplomacy
 from rnw.history_engine import digest, validate_history
-from rnw.history_model import END, START, Action, Authority, HistoryError, Tenure, TrajectoryKind
+from rnw.history_model import Action, Authority, HistoryError, Tenure, TrajectoryKind
 from rnw.history_plan_checks import validate_projection
 from rnw.history_population import project_population
 from rnw.history_routes import routed_graph
@@ -102,7 +102,10 @@ class _Projection:
     def __init__(self, inputs: ProjectionInputs, checkpoint: Callable[[], None]) -> None:
         self.inputs = inputs
         self.checkpoint = checkpoint
-        require(inputs.history.state.year == END, "Cannot project an unfinished history")
+        require(
+            inputs.history.state.year == inputs.history.end_year,
+            "Cannot project an unfinished history",
+        )
         validate_history(inputs.history, checkpoint=checkpoint)
         self.context = Context(inputs.history, checkpoint)
         unique(inputs.keys, "projection location")
@@ -600,8 +603,8 @@ def project_start(
         "extraordinary_societies": dict(Counter(group.kind for group in projection.groups)),
         "state_economy": state_economy(societies, near, inputs.vanilla.state_floor),
         "history": {
-            "start": START,
-            "end": END,
+            "start": inputs.history.start_year,
+            "end": inputs.history.end_year,
             "rounds": len(inputs.history.rounds),
             "events": len(inputs.history.events),
             "digest": digest(inputs.history, checkpoint=checkpoint),

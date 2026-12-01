@@ -12,7 +12,14 @@ from collections import Counter
 from dataclasses import dataclass, field
 from typing import TYPE_CHECKING, Final
 
-from rnw.content_decisions import KEEP, REGIONAL_TABLE, TABLE, Verdict, decide
+from rnw.content_decisions import (
+    KEEP,
+    REGIONAL_TABLE,
+    SCENARIO_TABLES,
+    TABLE,
+    Verdict,
+    decide,
+)
 from rnw.content_inventory import (
     Consumer,
     Footprint,
@@ -23,12 +30,12 @@ from rnw.content_inventory import (
     residuals,
     scan,
 )
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.eu5_remap import script_files
 
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from collections.abc import Set as AbstractSet
-    from pathlib import Path
 
 MODIFIERS: Final[str] = "menu/static_modifiers"
 SHOWN: Final[int] = 12
@@ -56,7 +63,7 @@ class Checked:
 
 
 def check_decisions(  # noqa: PLR0913 - the installed programs and the replaced content are explicit.
-    game_dir: Path,
+    game_dir: GameSource,
     *,
     events: Iterable[str],
     modifiers: Iterable[str],
@@ -70,11 +77,13 @@ def check_decisions(  # noqa: PLR0913 - the installed programs and the replaced 
     tags it removed, which the supplied footprint must cover. The legacy export
     uses the vanilla American footprint.
     """
+    overlay = from_game(game_dir)
     regional = footprint is not None
-    if table is None:
-        table = REGIONAL_TABLE if regional else TABLE
+    base_table = table if table is not None else (REGIONAL_TABLE if regional else TABLE)
+    extra = SCENARIO_TABLES.get(overlay.scenario)
+    table = {**base_table, **extra} if extra else base_table
     if footprint is None:
-        footprint = read_footprint(game_dir)
+        footprint = read_footprint(overlay)
     outside = sorted(set(removed_tags) - footprint.tags)
     if outside:
         name = "content" if regional else "American"
@@ -82,11 +91,11 @@ def check_decisions(  # noqa: PLR0913 - the installed programs and the replaced 
         raise ValueError(message)
     trees = Trees()
     consumers = scan(
-        game_dir,
+        overlay,
         footprint,
         {"events": events, MODIFIERS: modifiers},
         trees=trees,
-        tagged_gates=regional,
+        tagged_gates=regional or bool(overlay.layers),
     )
     undecided: list[str] = []
     verdicts: dict[str, Verdict] = {}
@@ -112,7 +121,7 @@ def _shown(items: list[str]) -> str:
 
 
 def check_outcomes(
-    game_dir: Path,
+    game_dir: GameSource,
     scripts: Mapping[str, bytes],
     checked: Checked,
     present: Mapping[str, AbstractSet[str]],
@@ -127,8 +136,12 @@ def check_outcomes(
     table calls a given name is no reference. Raises ``ValueError`` listing the offenders.
     The texts that the scan of ``checked`` parsed are not parsed again; they are let go here.
     """
-    files = script_files(game_dir)
-    original = {relative: path.read_bytes().decode("utf-8-sig") for relative, path in files.items()}
+    overlay = from_game(game_dir)
+    files = script_files(overlay)
+    original = {
+        relative: overlay.read_layer_aware(path, f"game/{relative}")
+        for relative, path in files.items()
+    }
     final = {
         relative: scripts[relative].decode("utf-8-sig") if relative in scripts else text
         for relative, text in original.items()

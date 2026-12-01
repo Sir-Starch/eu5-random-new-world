@@ -3,10 +3,9 @@
 from __future__ import annotations
 
 import re
-from typing import TYPE_CHECKING, Final
+from typing import Final
 
-if TYPE_CHECKING:
-    from pathlib import Path
+from rnw.eu5_overlay import GameSource, from_game
 
 MAP_NAMES: Final[tuple[str, ...]] = (
     "area",
@@ -23,7 +22,7 @@ class LocalizationError(ValueError):
 
 
 def map_name_files(
-    game_dir: Path, language: str, names: dict[str, str], *, include_provinces: bool = False
+    game_dir: GameSource, language: str, names: dict[str, str], *, include_provinces: bool = False
 ) -> dict[str, bytes]:
     """Only requested values change; keys, other texts, BOMs and line endings stay intact.
 
@@ -33,6 +32,7 @@ def map_name_files(
     """
     if not names:
         return {}
+    overlay = from_game(game_dir)
     found: set[str] = set()
     files: dict[str, bytes] = {}
 
@@ -50,8 +50,7 @@ def map_name_files(
     catalogues = (*MAP_NAMES, "province_names") if include_provinces else MAP_NAMES
     for stem in catalogues:
         relative = f"main_menu/localization/{language}/{stem}_l_{language}.yml"
-        path = game_dir / "game" / relative
-        raw = path.read_bytes()
+        raw = overlay.read_bytes(f"game/{relative}")
         source = raw.decode("utf-8-sig")
         changed = ENTRY.sub(replace, source)
         if changed != source:

@@ -3766,3 +3766,90 @@ text = '''Şarap'''
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''Senaryo'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''Temel başlangıç tarihi veya senaryo modu.'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''Senaryo'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''Bu dünyanın hedeflediği başlangıç tarihini veya senaryo modunu seçin.'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''Vanilla (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''İsteğe bağlı Afrika ve Okyanusya üretimiyle standart EU5 1337 başlangıcı.'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "f82f8ea5242e78cf"
+text = '''1444 — The Dawn of Discovery modu için uyumluluk kipi (yalnızca Amerika; 1444 Eski Dünyasını, Afrikasını ve Okyanusyasını korur).'''
+
+["error.scenario.missing"]
+source = "4b9addbb84ee3e6e"
+text = '''{mod} (Atölye kimliği {workshop_id}) bulunamadı. Modu yükleyin veya abone olun ya da klasörünü seçin.'''
+
+["error.scenario.invalid"]
+source = "909a3d51a924aefb"
+text = '''{mod} klasörü ({path}) EU5 mod dosyaları içermiyor.'''
+
+["playset_missing_scenario"]
+source = "17bf4ace2ccb96db"
+text = '''Bu dünya {mods} içindir ancak etkin oynanış setinizde işaretli değil. EU5’in başlangıç tarihini ve kurulumunu yükleyebilmesi için oynanış setinde bu dünyadan önce {mods} modunu etkinleştirin.'''
+
+["playset_scenario_order"]
+source = "ae3b0b6cab0251fa"
+text = '''{mods} oynanış setinizde bu dünyadan sonra yükleniyor ve üretilen Yeni Dünya kurulumu ile betiklerinin üzerine yazıyor. Yükleme sırasında {mods} modunu bu dünyanın önüne alın.'''
+
+["playset_scenario_conflict"]
+source = "ec72b573d4170660"
+text = '''Etkin oynanış setinizde {mods} işaretli ancak bu dünya standart 1337 başlangıcı içindir. {mods} işaretini kaldırın veya ona uygun yeni bir dünya üretin.'''
+
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''{year} yılında toplum'''
+
+["history.fulfilled.year"]
+source = "348ec7824eebad41"
+text = '''oluştu ve {year} yılına dek sürdü'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''{year} yılına dek sürmedi'''
+
+["history.society_note.year"]
+source = "8078f4e6941b517a"
+text = '''Bu ülkenin {year} yılındaki hükûmeti, derecesi ve toplumsal değerleri, oyunun gösterdiği gibi; ve her değeri en son biçimlendiren olay.'''
+
+["next_fresh.year"]
+source = "c3efe267aac97494"
+text = '''EU5'te: {tick} Bu, modları yeniden yükler. Ardından {year} yılında yeni bir oyun başlatın.'''
+
+["next_fresh_switch.year"]
+source = "a6cbf0b9561d85af"
+text = '''EU5'te başka bir oynanış setine geçip kendinizinkine dönün; bu modları yeniden yükler. Ardından {year} yılında yeni bir oyun başlatın.'''
+
+["next_played.year"]
+source = "7085e58daa43894c"
+text = '''EU5'i başlattıktan sonra oynadınız; bundan sonra başlatılan başka bir dünya oyunu çökertir. EU5'i kapatıp yeniden başlatın. {tick} Ardından {year} yılında yeni bir oyun başlatın.'''
+
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''EU5'i başlatın. {tick} Ardından {year} yılında yeni bir oyun başlatın.'''
+
+["next_unknown.year"]
+source = "db8d6905f30db99d"
+text = '''{tick} Ardından EU5 açıldığından beri hiç oyun başlatılmadıysa başka bir oynanış setine geçip geri dönün ve {year} yılında yeni bir oyun başlatın; başlatıldıysa önce EU5'i yeniden başlatın.'''

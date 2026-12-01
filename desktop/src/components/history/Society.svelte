@@ -31,7 +31,11 @@
   </div>
 </div>
 
-<p class="hx-note">{t("history.society_note")}</p>
+<p class="hx-note">
+  {dossier.year && dossier.year !== 1337
+    ? t("history.society_note.year", { year: String(dossier.year) })
+    : t("history.society_note")}
+</p>
 
 <h3 class="hx-h">{t("history.origin")}</h3>
 <div class="hx-origin">

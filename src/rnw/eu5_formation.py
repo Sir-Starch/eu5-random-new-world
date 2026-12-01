@@ -29,6 +29,7 @@ from rnw.colonial_names import TRADITIONS
 from rnw.content import OCEANS
 from rnw.eu5_empires import rank_levels
 from rnw.eu5_natives import hsv_rgb
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.formations import (
     BY_FAMILY,
     CORES_TOOLTIP,
@@ -45,7 +46,6 @@ from rnw.wording import Phrase
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-    from pathlib import Path
 
     from rnw.content import Formation
     from rnw.game_texts import Entry
@@ -108,20 +108,16 @@ def key_of(formation: Formation) -> str:
     return f"rnw_{BY_FAMILY[formation.family].stem}_{formation.index + 1}_f"
 
 
-def check_installation(game_dir: Path, specs: Sequence[Spec]) -> None:
+def check_installation(game_dir: GameSource, specs: Sequence[Spec]) -> None:
     """Raise unless every rank and emblem of ``specs`` is in the installation, as written."""
-    levels = rank_levels(
-        [
-            path.read_text(encoding="utf-8-sig")
-            for path in sorted((game_dir / RANKS_DIR).glob("*.txt"))
-        ]
-    )
+    overlay = from_game(game_dir)
+    levels = rank_levels(list(overlay.dir_texts(RANKS_DIR, "*.txt").values()))
     if any(spec.heirs for spec in specs):
         defined = {
             line.split("=")[0].strip()
             for directory in (BIASES_DIR, VALUES_DIR)
-            for path in sorted((game_dir / directory).glob("*.txt"))
-            for line in path.read_text(encoding="utf-8-sig").splitlines()
+            for text in overlay.dir_texts(directory, "*.txt").values()
+            for line in text.splitlines()
             if "=" in line
         }
         for needed in (RECOGNIZED, CONTESTED, *PRESTIGE):
@@ -135,7 +131,7 @@ def check_installation(game_dir: Path, specs: Sequence[Spec]) -> None:
             )
             raise FormationError(message)
         for directory, name in ((EMBLEM_DIR, spec.emblem), (PATTERN_DIR, ARMS_PATTERN)):
-            if not (game_dir / directory / name).is_file():
+            if not overlay.is_file(f"{directory}/{name}"):
                 message = f"The picture {name} of {spec.family} is gone from the installation"
                 raise FormationError(message)
 

@@ -2504,3 +2504,27 @@ passed and the updater verified the installed files. The previous hub is retaine
 `b1a651177649086e855e73929dcc69da88607146eb15258b0b20e03419c59e16`. Locked checks
 passed with 4,069 Python and 48 Rust tests. All 22 selected installed-game checks
 passed, including byte-for-byte reproduction of the 884-file epoch-65 reference.
+
+**1444 scenario: empty America in the lobby** (source change in `eu5_overlay.py`, pending epoch
+65). [V-GAME] With 1444 v0.4.0 and world `rnw_exp_world_kirnu5jagr` on EU5 1.4.9, the country-selection
+map showed no American country. [V-LOCAL] The mod's `10_countries.txt` holds an entry `TRG` that no
+setup file of the game or the mod defines; `game.log` reports `Unknown country 'TRG'`, the engine
+reads the block's keys as countries and drops every entry after it: all 210 later 1444 tags and all
+473 generated natives logged `invalid government type`, and the 57 native locations with buildings
+"not owned by someone". A first attempt (merging TRG's two `government` blocks) removed the
+`Malformed token` lines but changed nothing else, because the cut was at the undefined tag. The
+overlay now drops the TRG entry and fails if it remains. [V-EXEC] The same world code was
+regenerated; only `10_countries.txt` and the library receipts changed, and they were copied into the
+installed `kirnu5jagr` folder (same id, same playset). Engine behaviour is not yet observed; the
+next launch should log no `Unknown country 'TRG'` and no native with `invalid government type`.
+
+**1444 scenario: heirs' memory events dated before the start** (`eu5_memories.py`, pending epoch 65).
+[V-LOCAL] Audit of `rnw_exp_world_kirnu5jagr` against the 1444 mod: the Old World files keep the
+mod's lines (no vanilla-only lines remain), the history spans 1144–1444, the Americas hold 57.7k
+population units against 56.2k in the mod's own Americas (29.6k in vanilla 1337), development reads
+the mod's files, stories start in 1447 or later. One leak remained: the four restoration-heir events
+(`rnw_memory.60`–`63`) had windows in 1341–1414 because their window ignored the scenario's first
+year; they could never fire. [V-EXEC] They now start after the history ends (the 1337 default is
+unchanged); the same world code was regenerated and only `rnw_memory.txt` and the receipts were
+copied into the installed `kirnu5jagr`. In the working session the game logged no native with
+`invalid government type` and two native `Removing invalid policy` lines (one country).

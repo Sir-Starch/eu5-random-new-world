@@ -30,6 +30,7 @@ from rnw.content import (
     Place,
     State,
 )
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.formations import BY_FAMILY, SPECS, Reform
 from rnw.game_texts import Text, localize
 from rnw.memory_texts import EVENT_FILE as MEMORY_FILE
@@ -55,8 +56,7 @@ from rnw.storymodel import (
 from rnw.wording import english
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Mapping, Sequence
-    from pathlib import Path
+    from collections.abc import Collection, Iterable, Mapping, Sequence
 
     from rnw.game_texts import Entry
     from rnw.loc_keys import KeySpace
@@ -97,11 +97,10 @@ class Written:
     stats: dict[str, object]
 
 
-def _entries(directory: Path) -> dict[str, tuple[str, Block]]:
-    """Every top-level block of the ``.txt`` files in ``directory`` with its file's text."""
+def _entries(texts: Iterable[str]) -> dict[str, tuple[str, Block]]:
+    """Every top-level block of the ``.txt`` texts with its file's text."""
     found: dict[str, tuple[str, Block]] = {}
-    for path in sorted(directory.glob("*.txt")):
-        text = path.read_text(encoding="utf-8-sig")
+    for text in texts:
         for entry in parse(text).entries:
             if entry.key is not None and isinstance(entry.value, Block):
                 _ = found.setdefault(entry.key, (text, entry.value))
@@ -114,28 +113,28 @@ def _lines(text: str, block: Block, skip: frozenset[str]) -> tuple[str, ...]:
     )
 
 
-type Folders = dict[Path, dict[str, tuple[str, Block]]]
+type Folders = dict[str, dict[str, tuple[str, Block]]]
 
 
-def payload(game_dir: Path, source: Source, *, folders: Folders | None = None) -> Payload:
+def payload(game_dir: GameSource, source: Source, *, folders: Folders | None = None) -> Payload:
     """The effect lines of ``source`` in the installation; raises if it is gone or empty.
 
     ``folders`` keeps the blocks of each folder read, so the payloads of one world parse each
     of the game's files once.
     """
+    overlay = from_game(game_dir)
     directory = {
         STATIC: STATIC_DIR,
         BUILDING: BUILDING_DIR,
         PRIVILEGE: PRIVILEGE_DIR,
         REFORM: REFORM_DIR,
     }[source.kind]
-    folder = game_dir / directory
     if folders is None:
-        blocks = _entries(folder)
+        blocks = _entries(overlay.dir_texts(directory, "*.txt").values())
     else:
-        blocks = folders.get(folder)
+        blocks = folders.get(directory)
         if blocks is None:
-            blocks = folders[folder] = _entries(folder)
+            blocks = folders[directory] = _entries(overlay.dir_texts(directory, "*.txt").values())
     found = blocks.get(source.name)
     if found is None:
         message = f"The {source.kind} {source.name} is gone from the installation"
@@ -253,7 +252,7 @@ def _yaml(language: str, entries: Mapping[str, str]) -> bytes:
 
 
 def _formations(  # noqa: PLR0913 - the formables read the plan, the names and the game.
-    game_dir: Path,
+    game_dir: GameSource,
     plan: ContentPlan,
     identities: Sequence[eu5_formation.Identity],
     files: dict[str, bytes],
@@ -316,7 +315,7 @@ def _formations(  # noqa: PLR0913 - the formables read the plan, the names and t
 
 
 def build(  # noqa: PLR0913 - the stories need the plan, the installation and the world's identities.
-    game_dir: Path,
+    game_dir: GameSource,
     plan: ContentPlan,
     *,
     names: Mapping[str, Name],
@@ -342,15 +341,16 @@ def build(  # noqa: PLR0913 - the stories need the plan, the installation and th
     stories = [story for story in STORIES if story.pulse is not None or story.family in present]
     modifiers: list[str] = []
     privileges: list[str] = []
+    overlay = from_game(game_dir)
     folders: Folders = {}
     for story in stories:
         files[f"{EVENTS_DIR}/{story.namespace}.txt"] = render_events(story).encode("utf-8-sig")
         texts.update({key: Text(key) for key in event_keys(story)})
         modifiers += [
-            modifier_block(m, payload(game_dir, m.source, folders=folders)) for m in story.modifiers
+            modifier_block(m, payload(overlay, m.source, folders=folders)) for m in story.modifiers
         ]
         privileges += [
-            privilege_block(p, payload(game_dir, p.source, folders=folders))
+            privilege_block(p, payload(overlay, p.source, folders=folders))
             for p in story.privileges
         ]
     ids: dict[str, str] = {}
@@ -365,7 +365,7 @@ def build(  # noqa: PLR0913 - the stories need the plan, the installation and th
             plan.formations, names, tags, seed, taken, regions=regions, keys=keys
         )
         modifiers += _formations(
-            game_dir,
+            overlay,
             plan,
             identities,
             files,
@@ -376,14 +376,14 @@ def build(  # noqa: PLR0913 - the stories need the plan, the installation and th
         )
     numbered: list[int] = []
     if memories:
-        eu5_memories.check_installation(game_dir)
+        eu5_memories.check_installation(overlay)
         restored = eu5_memories.restorations(plan.formations, [i.tag for i in identities])
         numbered = eu5_memories.numbers(memories, keys)
         script = eu5_memories.events(memories, restored, numbered)
         files[MEMORY_FILE] = script.encode("utf-8-sig")
         texts.update(eu5_memories.texts(memories, numbered))
     if regions:
-        colonial_names.check_installation(game_dir)
+        colonial_names.check_installation(overlay)
         files[colonial_names.NAMES_FILE] = colonial_names.script(list(regions)).encode("utf-8-sig")
         texts.update(colonial_names.texts(regions))
     if modifiers:

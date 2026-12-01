@@ -107,6 +107,22 @@ def test_every_heir_of_a_restoration_remembers_the_old_realm() -> None:
     assert [memory.bearer for memory in heirs] == ["JAM", "OVB"]
     assert all(memory.cause == "h1227_division" and memory.place == "d0" for memory in heirs)
     assert all(memory.realm == 0 for memory in heirs)
+
+
+def test_heirs_remember_after_a_later_scenario_start() -> None:
+    """A 1444 world's heir events start after its history ends, not after 1337."""
+    start = _start()
+    history = start.history
+    assert history is not None
+    shifted = replace(
+        start, history=replace(history, state=replace(history.state, year=history.state.year + 107))
+    )
+    restored = Formation(RESTORATION, 0, ("d0", "d1"), ("d0",), ("JAM", "OVB"), "d0", "old")
+    realm = Fallen("old", "d0", ("d0", "d1"), ("JAM", "OVB"), 1, 1227, "h1227_division")
+    found = select(shifted, ContentPlan((), (restored,), ()), (realm,), 7)
+    heirs = [memory for memory in found if memory.family == HEIR]
+    assert heirs
+    assert all(memory.start > history.end_year + 107 for memory in heirs)
     assert [entry["cause"] for entry in stats(heirs)] == ["h1227_division"] * 2
 
 

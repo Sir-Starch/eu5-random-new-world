@@ -414,3 +414,11 @@ class History:
     rounds: tuple[tuple[Proposal, ...], ...] = ()
     empire_permille: int = 250
     turbulence: int = 500
+
+    @property
+    def start_year(self) -> int:
+        return self.state.year - len(self.rounds) * YEARS
+
+    @property
+    def end_year(self) -> int:
+        return self.start_year + (END - START)

@@ -100,6 +100,12 @@ MESSAGES: Final[dict[str, str]] = {
     "candidates.count": "Choose between 1 and {count} sketches.",
     "candidates.drawn": "Sketches need generated land. Go back to generated land first.",
     "candidates.real": "A world that keeps the real Americas has no land to sketch.",
+    # compatible scenario mods
+    "scenario.missing": (
+        "Could not find {mod} (Workshop ID {workshop_id}). Install or subscribe to the mod, "
+        "or choose its folder."
+    ),
+    "scenario.invalid": "The folder for {mod} ({path}) does not hold EU5 mod files.",
 }
 
 

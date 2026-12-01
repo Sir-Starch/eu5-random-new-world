@@ -159,7 +159,7 @@
           </button>
         </div>
         <div class="facts">
-          <span>{w.type}{w.part ? ` · ${w.part}` : ""}</span>
+          <span>{w.type}{w.scenario_label ? ` · ${w.scenario_label}` : ""}{w.part ? ` · ${w.part}` : ""}</span>
           <code class="selectable">{w.tag}</code>
           {#if w.user_tag}<span>{w.user_tag}</span>{/if}
         </div>

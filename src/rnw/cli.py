@@ -10,7 +10,7 @@ from typing import Annotated, Final, cast
 
 import typer
 
-from rnw import __version__, cli_library, landmask, worldfile
+from rnw import __version__, cli_library, landmask, scenarios, worldfile
 from rnw.app import (
     diagnostics,
     discovery,
@@ -35,6 +35,7 @@ from rnw.eu5_export import ExportError, export_candidate
 from rnw.eu5_map import Eu5ContractError
 from rnw.eu5_nw_export import NewWorldExportError
 from rnw.eu5_objects import ObjectBudgetError
+from rnw.eu5_overlay import ScenarioLayerError
 from rnw.eu5_regionkeys import RegionKeyError
 from rnw.eu5_remap import RemapError
 from rnw.eu5_world_export import export_world as make_world
@@ -69,9 +70,19 @@ FAILURES: Final[tuple[type[Exception], ...]] = (
     RemapError,
     RegionKeyError,
     ResourceError,
+    ScenarioLayerError,
     SettingsError,
     ValidationError,
 )
+
+
+def _mod_overrides(mod_dir: Path | None, scenario: int) -> dict[str, Path] | None:
+    if mod_dir is None:
+        return None
+    spec = scenarios.spec_of(scenario)
+    return {spec.key: mod_dir} if spec.workshop_id is not None else None
+
+
 SeedOption = Annotated[int, typer.Option(min=0, max=SEED_MAX, help="Unsigned 64-bit seed.")]
 PresetOption = Annotated[str, typer.Option(help=f"One of: {', '.join(WORLD_TYPES)}.")]
 SettingsOption = Annotated[
@@ -379,6 +390,17 @@ def world(  # noqa: PLR0913 - the options of the command
         Path | None,
         typer.Option(dir_okay=False, help="Write only a compact .rnworld; keep no mod."),
     ] = None,
+    mod_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--mod-dir",
+            exists=True,
+            file_okay=False,
+            help=(
+                "Folder of a scenario compatibility mod (for example 1444 - The Dawn of Discovery)."
+            ),
+        ),
+    ] = None,
 ) -> None:
     """Generate the world of a code the way the application does; install only on request.
 
@@ -394,6 +416,7 @@ def world(  # noqa: PLR0913 - the options of the command
         profiles = discovery.find_profiles(games=games) if install_into_profile else []
         data = data_dir or paths.data_directory()
         logs.start(data)
+        scenario = decoded.settings().new_world.scenario
         result = service.generate(
             service.Request(
                 game=game,
@@ -405,6 +428,7 @@ def world(  # noqa: PLR0913 - the options of the command
                 show_new_world=preferences.load(data).show_new_world,
                 land_mask=None if land_image is None else landmask.read(land_image),
                 world_file=world_file,
+                scenario_mods=_mod_overrides(mod_dir, scenario),
             ),
             Progress(_print_update),
         )
@@ -442,6 +466,15 @@ def verify_world(
         Path | None, typer.Option(file_okay=False, help="Default: the application's folder.")
     ] = None,
     ignore_memory: Annotated[bool, typer.Option(help="Start with too little free memory.")] = False,
+    mod_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--mod-dir",
+            exists=True,
+            file_okay=False,
+            help="Folder of a scenario compatibility mod if not in Steam Workshop.",
+        ),
+    ] = None,
 ) -> None:
     """Make a world of the library again and say whether every file is the same (ADR 0010).
 
@@ -457,12 +490,18 @@ def verify_world(
         if not worlds:
             message = f"No world {world_id!r} in the library at {data}"
             raise typer.BadParameter(message)
+        games = discovery.find_games()
+        profiles = discovery.find_profiles(games=games)
+        record = worlds[0].record
+        scenario = 0 if record is None else record.resolved_settings().new_world.scenario
         found = service.check(
             worlds[0],
-            game=_game_of(game_dir, discovery.find_games()),
+            game=_game_of(game_dir, games),
             data=data,
             progress=Progress(_print_update),
             check_memory=not ignore_memory,
+            profile=profiles[0].directory if profiles else None,
+            scenario_mods=_mod_overrides(mod_dir, scenario),
         )
     except (*FAILURES, service.CheckError) as error:
         typer.echo(f"Error: {error}", err=True)
@@ -756,6 +795,17 @@ def newworld(  # noqa: PLR0913 - mirrors the generate command.
     progress: Annotated[
         bool, typer.Option(help="Print each stage and the share of the work done to stderr.")
     ] = False,
+    mod_dir: Annotated[
+        Path | None,
+        typer.Option(
+            "--mod-dir",
+            exists=True,
+            file_okay=False,
+            help=(
+                "Folder of a scenario compatibility mod (for example 1444 - The Dawn of Discovery)."
+            ),
+        ),
+    ] = None,
 ) -> None:
     """Stage one mod for the selected continents. Use --settings to combine continents."""
     try:
@@ -770,6 +820,7 @@ def newworld(  # noqa: PLR0913 - mirrors the generate command.
             replace=replace,
             check_memory=not ignore_memory,
             progress=Progress(_print_update) if progress else None,
+            scenario_mods=_mod_overrides(mod_dir, chosen.new_world.scenario),
         )
     except FAILURES as error:
         typer.echo(f"Error: {error}", err=True)

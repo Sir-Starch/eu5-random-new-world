@@ -1,4 +1,4 @@
-source = "852be0f3a33f039d"
+source = "72e48cc4ed5e6463"
 
 [meta]
 title = "Random New World · Spielerhandbuch"
@@ -43,7 +43,7 @@ lead = "Für die erste Kampagne reichen die Standardeinstellungen. Alles andere 
 "4_text" = "Hake im Menü {game:mods_dlcs} deine neue Welt an, etwa **RNW: Small continents 7K3Q**, klicke auf {game:apply} und beginne eine neue Kampagne im Jahr 1337."
 "4_note" = "Lass **Random New World (RNW)** selbst deaktiviert: Diese Mod enthält nur den Generator. Deine Welt-Mod bringt alles mit, was die Kampagne braucht."
 ready_title = "Einfach nur spielen?"
-ready_text = "Abonniere eine fertige Welt, ein Generator ist nicht nötig: [The Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151), eine Gebirgsbarriere zum Überwinden, oder [Seas & Islands](https://steamcommunity.com/sharedfiles/filedetails/?id=3836463904), ein Meer voller Inseln zum Besegeln."
+ready_text = "Abonniere eine fertige Welt, ein Generator ist nicht nötig: [The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740), eine gewundene Landmasse, durchschnitten von tiefen Kanälen."
 
 [rules]
 title = "Vor dem Spiel"
@@ -119,6 +119,8 @@ pillars = "Across the Pillars"
 pillars_text = "Unterstützt und optional. Expeditionen in die Neue Welt und Schatzflotten nutzen die erzeugte Karte."
 refined = "Refined Colonization"
 refined_text = "Kompatibel. Ladereihenfolge: zuerst Refined Colonization, dann deine Welt-Mod."
+just_goods = "Just Goods"
+just_goods_text = "Kompatibel ([Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314))."
 multiplayer = "Mehrspieler"
 multiplayer_text = "Unterstützt und von der Community getestet. Alle brauchen dieselbe Spielversion, dieselbe Welt-Mod und dieselben anderen Mods."
 ironman = "Ironman und Errungenschaften"

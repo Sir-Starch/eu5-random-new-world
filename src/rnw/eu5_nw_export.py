@@ -33,6 +33,7 @@ from rnw import (
     game_texts,
     inputs,
     landcache,
+    scenarios,
     text_references,
     worldname,
 )
@@ -290,6 +291,13 @@ from rnw.eu5_newworld import (
 )
 from rnw.eu5_objects import PixelClasses, object_outputs
 from rnw.eu5_oceans import emitted_cells, plan_oceans
+from rnw.eu5_overlay import (
+    GameSource,
+    Overlay,
+    ScenarioLayerError,
+    from_game,
+    resolve_overlay,
+)
 from rnw.eu5_overseas import overseas_flags, passable_contacts
 from rnw.eu5_places import OUTPUT as OUTPUT_PLACES
 from rnw.eu5_places import SPECS, Cells, Spec, choose, modifiers_file, payloads
@@ -743,7 +751,9 @@ def _surface(game_map: Eu5Map, canvas: Canvas, world: NewWorld, seed: int) -> ND
     return surface_heights(codes, water, world.elevation, seed=seed)
 
 
-def _wasteland_settings(game_dir: Path, world: NewWorld, settings: Settings) -> WastelandSettings:
+def _wasteland_settings(
+    game_dir: GameSource, world: NewWorld, settings: Settings
+) -> WastelandSettings:
     """What the wasteland plan needs of the game and of the land cells of ``world``."""
     count = _land_count(world)
     polar = np.zeros(count, dtype=bool)
@@ -768,7 +778,7 @@ def _land_character(  # noqa: PLR0913 - the plan reads the map, the world, the v
     world: NewWorld,
     vanilla: VanillaClimate,
     attributes: dict[str, dict[str, str]],
-    game_dir: Path,
+    game_dir: GameSource,
     settings: Settings,
     seed: int,
     material_seed: int,
@@ -939,7 +949,7 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
     resources: Mapping[str, Mapping[str, int]],
     vanilla: VanillaClimate,
     attributes: dict[str, dict[str, str]],
-    game_dir: Path,
+    game_dir: GameSource,
     seed: int,
     material_seed: int,
     sizes: SizeModel,
@@ -1417,7 +1427,7 @@ def _yaml(language: str, entries: dict[str, str]) -> bytes:
 
 
 def _localization(  # noqa: PLR0913 - the world names come from three typed sources.
-    game_dir: Path,
+    game_dir: GameSource,
     plan: Plan,
     extra: Mapping[str, Entry],
     renamed: Mapping[str, Name],
@@ -1449,12 +1459,13 @@ def _localization(  # noqa: PLR0913 - the world names come from three typed sour
 
 
 def binding_problems(
-    game_dir: Path, shaders: dict[str, str], mod_includes: dict[str, str]
+    game_dir: GameSource, shaders: dict[str, str], mod_includes: dict[str, str]
 ) -> list[str]:
     """Why patched shaders would not bind as the cover expects (C137, C138); empty when fine.
 
     Includes use the mod's own files and patched game includes before installed originals.
     """
+    overlay = from_game(game_dir)
 
     def read(name: str) -> str | None:
         if name in mod_includes:
@@ -1463,8 +1474,8 @@ def binding_problems(
             if (relative := f"{folder}/{name}") in shaders:
                 return shaders[relative]
         for folder in INCLUDE_DIRS:
-            if (game_dir / folder / name).is_file():
-                return _read(game_dir, f"{folder}/{name}")
+            if overlay.is_file(f"{folder}/{name}"):
+                return _read(overlay, f"{folder}/{name}")
         return None
 
     broken = [
@@ -1487,7 +1498,7 @@ def binding_problems(
 
 
 def _cover_outputs(  # noqa: PLR0913, PLR0917 - the cover reads the map, its labels and the canvas.
-    game_dir: Path,
+    game_dir: GameSource,
     game_map: Eu5Map,
     world: NewWorld,
     final: NDArray[np.int32],
@@ -1503,12 +1514,13 @@ def _cover_outputs(  # noqa: PLR0913, PLR0917 - the cover reads the map, its lab
     it decides what to draw and offer; a game whose files read otherwise, or whose shaders would
     not bind the cover's samplers, stops the export instead of leaving the cover half made.
     """
+    overlay = from_game(game_dir)
     patched = {
-        edit.path: cover_shader(edit, _read(game_dir, edit.source_path or edit.path))
+        edit.path: cover_shader(edit, _read(overlay, edit.source_path or edit.path))
         for edit in SHADERS
     }
-    gui_patched = {path: patch_gui(path, _read(game_dir, path)) for path in GUI_FILES}
-    land = land_colour(_read(game_dir, GRAPHICS_DEFINES))
+    gui_patched = {path: patch_gui(path, _read(overlay, path)) for path in GUI_FILES}
+    land = land_colour(_read(overlay, GRAPHICS_DEFINES))
     shaders = {path: text for path, text in patched.items() if text is not None}
     broken = sorted(path for path in patched if path not in shaders)
     guis = {path: text for path, text in gui_patched.items() if text is not None}
@@ -1521,7 +1533,7 @@ def _cover_outputs(  # noqa: PLR0913, PLR0917 - the cover reads the map, its lab
             f"({', '.join(broken)}); check the build before making a world"
         )
         raise NewWorldExportError(message)
-    lists = read_class_lists(game_dir / DEFAULT_MAP)
+    lists = read_class_lists(overlay.game_dir / DEFAULT_MAP)
     wastes = set(lists["sea_zones"]) & set(lists["impassable_mountains"])
     seas = sorted(i for i in neighbours if game_map.keys[i] in wastes)
     vanilla = len(game_map.keys)
@@ -1535,7 +1547,7 @@ def _cover_outputs(  # noqa: PLR0913, PLR0917 - the cover reads the map, its lab
         DRAWINGS_INCLUDE: drawings_include(),
         **{name: sampler_include(name) for name in OWN_SAMPLERS},
     }
-    broken = binding_problems(game_dir, shaders, mod_includes)
+    broken = binding_problems(overlay, shaders, mod_includes)
     if broken:
         message = (
             "The cover of the New World would not bind in this build of the game "
@@ -1544,12 +1556,12 @@ def _cover_outputs(  # noqa: PLR0913, PLR0917 - the cover reads the map, its lab
         raise NewWorldExportError(message)
     outputs = {
         **{f"{SHADER_DIR}/{name}": text.encode("utf-8") for name, text in mod_includes.items()},
-        **{_mod_path(path): _encode(game_dir, path, text) for path, text in guis.items()},
+        **{_mod_path(path): _encode(overlay, path, text) for path, text in guis.items()},
         SCRIPTED_GUI_FILE: scripted_gui_text().encode("utf-8-sig"),
     }
     for edit in SHADERS:
         outputs[_mod_path(edit.path)] = _encode(
-            game_dir, edit.source_path or edit.path, shaders[edit.path]
+            overlay, edit.source_path or edit.path, shaders[edit.path]
         )
     if sorted(outputs) != sorted(cover_files()):
         message = "the cover's files differ from the list the library copies"
@@ -2051,41 +2063,48 @@ def check_composed_map(
     return counts
 
 
-def _setup_paths(game_dir: Path, *, regional: bool) -> dict[str, Path]:
-    if regional:
+def _setup_paths(game_dir: GameSource, *, regional: bool) -> dict[str, Path]:
+    overlay = from_game(game_dir)
+    if regional or overlay.layers:
         return {
             path.name: path
-            for path in mounted_text_files(game_dir, (SETUP_DIR,)).values()
+            for path in mounted_text_files(overlay, (SETUP_DIR,)).values()
             if path.parent.name == "1337"
         }
-    return {path.name: path for path in sorted((game_dir / SETUP_DIR).glob("*.txt"))}
+    return {path.name: path for path in sorted((overlay.game_dir / SETUP_DIR).glob("*.txt"))}
 
 
-def _setup_texts(sources: Mapping[str, Path]) -> dict[str, str]:
-    return {name: path.read_text(encoding="utf-8-sig") for name, path in sources.items()}
+def _setup_texts(game_dir: GameSource, sources: Mapping[str, Path]) -> dict[str, str]:
+    overlay = from_game(game_dir)
+    return {
+        name: overlay.read_layer_aware(path, f"{SETUP_DIR}/{name}")
+        for name, path in sources.items()
+    }
 
 
-def _discovery_outputs(game_dir: Path, remap: GeographicRemap | None) -> dict[str, bytes]:
+def _discovery_outputs(game_dir: GameSource, remap: GeographicRemap | None) -> dict[str, bytes]:
     if remap is None:
         return {}
+    overlay = from_game(game_dir)
     files: dict[str, bytes] = {}
-    for relative, source in mounted_text_files(game_dir, (SETUP_TEMPLATES,)).items():
-        original = source.read_text(encoding="utf-8-sig")
+    for relative, source in mounted_text_files(overlay, (SETUP_TEMPLATES,)).items():
+        original = overlay.read_layer_aware(source, f"game/{relative}")
         changed = remap_discoveries(original, remap)
         if changed != original:
-            files[relative] = _encode(game_dir, source.relative_to(game_dir).as_posix(), changed)
+            bom = source.read_bytes().startswith(b"\xef\xbb\xbf")
+            files[relative] = changed.encode("utf-8-sig" if bom else "utf-8")
     return files
 
 
-def _read(game_dir: Path, relative: str) -> str:
-    return (game_dir / relative).read_text(encoding="utf-8-sig")
+def _read(game_dir: GameSource, relative: str) -> str:
+    return from_game(game_dir).read_text(relative)
 
 
-def _has_bom(game_dir: Path, relative: str) -> bool:
-    return (game_dir / relative).read_bytes().startswith(b"\xef\xbb\xbf")
+def _has_bom(game_dir: GameSource, relative: str) -> bool:
+    return from_game(game_dir).has_bom(relative)
 
 
-def _encode(game_dir: Path, relative: str, text: str) -> bytes:
+def _encode(game_dir: GameSource, relative: str, text: str) -> bytes:
     return text.encode("utf-8-sig" if _has_bom(game_dir, relative) else "utf-8")
 
 
@@ -2094,7 +2113,7 @@ def _mod_path(relative: str) -> str:
 
 
 def _ai_assignment_records(
-    game_dir: Path, natives: FinalStartPlan, world: NewWorld, plan: Plan
+    game_dir: GameSource, natives: FinalStartPlan, world: NewWorld, plan: Plan
 ) -> tuple[AiDecision, ...]:
     try:
         return decide_ai_personalities(
@@ -2287,7 +2306,7 @@ def _insert_setup_additions(
 
 
 def map_identity_files(
-    game_dir: Path, plan: Plan, water: Water, removed: set[str]
+    game_dir: GameSource, plan: Plan, water: Water, removed: set[str]
 ) -> dict[str, bytes]:
     """Write the named colours, hierarchy and location classes from one plan."""
     outputs: dict[str, bytes] = {}
@@ -2485,7 +2504,7 @@ def _gone_setup_places(
 
 
 def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the shared plan.
-    game_dir: Path,
+    game_dir: GameSource,
     *,
     game_map: Eu5Map,
     canvas: Canvas,
@@ -2599,7 +2618,7 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
     if history_text is not None:
         outputs.update(history_text.files)
     setup_paths = _setup_paths(game_dir, regional=composed is not None)
-    installed_setup = _setup_texts(setup_paths)
+    installed_setup = _setup_texts(game_dir, setup_paths)
     setup_texts = {
         name: remap_text(text, area_replacements)[0] for name, text in installed_setup.items()
     }
@@ -2647,8 +2666,10 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
         if name == "12_diplomacy.txt" and history_text is not None:
             verify_diplomacy(natives, setup_text, installed_setup[name], gone | setup.removed_ids)
         if setup_text != installed_setup[name]:
-            source = setup_paths[name].relative_to(game_dir).as_posix()
-            outputs[_mod_path(f"{SETUP_DIR}/{name}")] = _encode(game_dir, source, setup_text)
+            bom = setup_paths[name].read_bytes().startswith(b"\xef\xbb\xbf")
+            outputs[_mod_path(f"{SETUP_DIR}/{name}")] = setup_text.encode(
+                "utf-8-sig" if bom else "utf-8"
+            )
     outputs.update(country_definition_outputs(game_dir, setup.removed_ids))
     outputs.update(towns.files())
     retired = retired_base_modifiers(bodies, removed)
@@ -2796,7 +2817,7 @@ def _ocean_sides(plan: Plan, world: NewWorld) -> dict[str, str]:
 
 
 def _story_outputs(  # noqa: PLR0913 - the stories read the world, the peoples and the installation.
-    game_dir: Path,
+    game_dir: GameSource,
     *,
     plan: Plan,
     world: NewWorld,
@@ -2809,11 +2830,12 @@ def _story_outputs(  # noqa: PLR0913 - the stories read the world, the peoples a
     composed: ComposedStart | None = None,
 ) -> Written:
     """The stories and formables of this world, as files and statistics (content plan, N3, N4)."""
+    overlay = from_game(game_dir)
     keys = [cell.key for cell in plan.cells]
     land = [index for index, cell in enumerate(plan.cells) if cell.kind is CellClass.LAND]
     inhabited = cohort_places(natives.pops)
     dominant = {place.key: place.religion for place in inhabited}
-    traits = culture_traits(game_dir)
+    traits = culture_traits(overlay)
     cultures = {place.key: place.culture for place in inhabited}
     states = country_starts(natives)
     facts = facts_of(
@@ -2842,7 +2864,7 @@ def _story_outputs(  # noqa: PLR0913 - the stories read the world, the peoples a
         continents={keys[index]: plan.cells[index].continent for index in land},
         oceans=_ocean_sides(plan, world),
     )
-    content = plan_content(facts, seed)
+    content = plan_content(facts, seed, start_year=overlay.start_year)
     reserved = vanilla.reserved_tags | {country.tag for country in natives.countries}
     tags = new_tags(
         len(content.formations), reserved, derive_seed(seed, "content", "tags"), loc_keys
@@ -2856,11 +2878,11 @@ def _story_outputs(  # noqa: PLR0913 - the stories read the world, the peoples a
     }
     fallen = facts.history.fallen if facts.history is not None else ()
     return build_stories(
-        game_dir,
+        overlay,
         content,
         names=natives.names,
         tags=tags,
-        languages=official_languages(game_dir),
+        languages=official_languages(overlay),
         seed=seed,
         taken=taken,
         regions=regions,
@@ -3316,12 +3338,13 @@ def verify_map_texts(
     return checks
 
 
-def vanilla_localization_keys(game_dir: Path) -> set[str]:
-    """Every localization key of the installation, over all languages and DLC folders."""
+def vanilla_localization_keys(game_dir: GameSource) -> set[str]:
+    """Every localization key of the installation across languages, DLCs and active mod layers."""
+    overlay = from_game(game_dir)
     keys: set[str] = set()
     for root in LOC_ROOTS:
-        for path in sorted((game_dir / root).rglob("*.yml")):
-            if "localization" in path.parts:
+        for subpath, path in overlay.rfiles_in(root, "*.yml").items():
+            if "localization" in subpath.split("/"):
                 checkpoint()
                 keys |= set(LOC_KEY.findall(path.read_text(encoding="utf-8-sig", errors="replace")))
     return keys
@@ -3340,21 +3363,21 @@ def static_hashes() -> set[int]:
 
 
 def verify_localization(
-    outputs: dict[str, bytes], vanilla_hashes: set[int], *, game_dir: Path | None = None
+    outputs: dict[str, bytes], vanilla_hashes: set[int], *, game_dir: GameSource | None = None
 ) -> dict[str, object]:
     """Generated localization keys share no hash with each other or with vanilla keys.
 
     A localization file overriding an installed path must retain exactly its original keys.
     Every other file defines new keys; a ``replace/`` directory grants no exception.
     """
+    overlay = None if game_dir is None else from_game(game_dir)
     keys: set[str] = set()
     for path, data in outputs.items():
         if not path.endswith(".yml") or "/localization/" not in path:
             continue
         written = Counter(LOC_KEY.findall(data.decode("utf-8-sig")))
-        original = None if game_dir is None else game_dir / "game" / path
-        if original is not None and original.is_file():
-            expected = Counter(LOC_KEY.findall(original.read_text(encoding="utf-8-sig")))
+        if overlay is not None and overlay.is_file(f"game/{path}"):
+            expected = Counter(LOC_KEY.findall(overlay.read_text(f"game/{path}")))
             if written != expected:
                 message = f"Localization override {path} changes the installed keys"
                 raise NewWorldExportError(message)
@@ -3368,21 +3391,27 @@ def verify_localization(
     return {"localization_keys": len(keys)}
 
 
-def country_definition_outputs(game_dir: Path, removed: set[str]) -> dict[str, bytes]:
+def country_definition_outputs(game_dir: GameSource, removed: set[str]) -> dict[str, bytes]:
     """Vanilla tag definition files without the tags whose 1337 setup entry was removed.
 
     Vanilla defines a tag only together with its setup entry, and the engine creates every
     defined tag as a country, so a definition left behind is a country without a
     government (C86). Every other byte of a rewritten file stays.
     """
+    overlay = from_game(game_dir)
     outputs: dict[str, bytes] = {}
-    for path in sorted((game_dir / COUNTRY_DIR).glob("*.txt")):
-        relative = f"{COUNTRY_DIR}/{path.name}"
-        text = path.read_text(encoding="utf-8-sig")
-        tags = {entry.key for entry in parse(text).entries if entry.key} & removed
+    for name, path in overlay.files_in(COUNTRY_DIR, "*.txt").items():
+        relative = f"{COUNTRY_DIR}/{name}"
+        text = overlay.read_layer_aware(path, relative)
+        tags = {
+            entry.key
+            for entry in parse(text).entries
+            if entry.key and entry.key.removeprefix("REPLACE:") in removed
+        }
         if tags:
-            outputs[_mod_path(relative)] = _encode(
-                game_dir, relative, drop_block_entries(text, (), tags)
+            bom = path.read_bytes().startswith(b"\xef\xbb\xbf")
+            outputs[_mod_path(relative)] = drop_block_entries(text, (), tags).encode(
+                "utf-8-sig" if bom else "utf-8"
             )
     return outputs
 
@@ -3392,21 +3421,26 @@ def _setup_tags(text: str) -> set[str]:
     return {entry.key for entry in holder.entries if entry.key} if holder is not None else set()
 
 
-def _defined_tags(game_dir: Path, outputs: dict[str, bytes]) -> set[str]:
-    """Tags of the vanilla country files, each file replaced by its output if written."""
+def _defined_tags(game_dir: GameSource, outputs: dict[str, bytes]) -> set[str]:
+    """Tags of the vanilla/overlay country files, each file replaced by its output if written."""
+    overlay = from_game(game_dir)
     prefix = f"{_mod_path(COUNTRY_DIR)}/"
-    names = {path.name for path in (game_dir / COUNTRY_DIR).glob("*.txt")}
-    names |= {path.removeprefix(prefix) for path in outputs if path.startswith(prefix)}
+    files = overlay.files_in(COUNTRY_DIR, "*.txt")
+    names = set(files) | {path.removeprefix(prefix) for path in outputs if path.startswith(prefix)}
     tags: set[str] = set()
     for name in sorted(names):
         relative = f"{COUNTRY_DIR}/{name}"
         data = outputs.get(_mod_path(relative))
-        text = data.decode("utf-8-sig") if data is not None else _read(game_dir, relative)
-        tags |= {entry.key for entry in parse(text).entries if entry.key}
+        text = (
+            data.decode("utf-8-sig")
+            if data is not None
+            else overlay.read_layer_aware(files[name], relative)
+        )
+        tags |= {entry.key.removeprefix("REPLACE:") for entry in parse(text).entries if entry.key}
     return tags
 
 
-def verify_country_tags(game_dir: Path, outputs: dict[str, bytes]) -> dict[str, object]:
+def verify_country_tags(game_dir: GameSource, outputs: dict[str, bytes]) -> dict[str, object]:
     """Defined tags and 1337 setup entries agree exactly as they do in vanilla."""
     relative = f"{SETUP_DIR}/{COUNTRIES_FILE}"
     data = outputs.get(_mod_path(relative))
@@ -4069,9 +4103,9 @@ def _vanilla_american(game_map: Eu5Map, hierarchy: dict[str, Location]) -> dict[
 
 
 def calibrate_development(
-    game_dir: Path, game_map: Eu5Map, hierarchy: dict[str, Location]
+    game_dir: GameSource, game_map: Eu5Map, hierarchy: dict[str, Location]
 ) -> DevelopmentCalibration:
-    """Development calibration on the vanilla 1337 Americas of the installation."""
+    """Development calibration on the vanilla/scenario Americas of the installation."""
     american = _vanilla_american(game_map, hierarchy)
     sizes = river_sizes(
         game_map.labels,
@@ -4228,6 +4262,26 @@ def _check_identity_budget(game_map: Eu5Map, removed: set[str], plan: Plan) -> N
         raise LocationLimitError(final_count, MAX_LOCATIONS)
 
 
+def resolve_scenario_overlay(
+    game_dir: Path,
+    settings: Settings,
+    *,
+    profile: Path | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
+) -> Overlay:
+    """Validate ``settings`` and resolve the ``Overlay`` required for its scenario."""
+    _require_algorithm(settings)
+    try:
+        return resolve_overlay(
+            game_dir,
+            settings.new_world.scenario,
+            profile=profile,
+            overrides=scenario_mods,
+        )
+    except ScenarioLayerError as error:
+        raise NewWorldExportError(str(error)) from error
+
+
 def export_new_world(  # noqa: PLR0913 - the CLI contract names each input.
     game_dir: Path,
     output: Path,
@@ -4244,6 +4298,8 @@ def export_new_world(  # noqa: PLR0913 - the CLI contract names each input.
     land_mask: LandMask | None = None,
     regional_masks: Mapping[str, LandMask] | None = None,
     cache_dir: Path | None = None,
+    profile: Path | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
 ) -> dict[str, object]:
     """Generate, validate and stage one New World mod bundle; return its report.
 
@@ -4258,19 +4314,22 @@ def export_new_world(  # noqa: PLR0913 - the CLI contract names each input.
     (``rnw.landmask``): the settings' mask id must be its id, and the world is made on it;
     ``regional_masks`` are the same for the other continents drawn, by the continent's key.
     """
-    check_new_output(output, MOD_NAME, game_dir, replace=replace)
+    overlay = resolve_scenario_overlay(
+        game_dir, settings, profile=profile, scenario_mods=scenario_mods
+    )
+    check_new_output(output, MOD_NAME, overlay.game_dir, replace=replace)
     if check_memory:
         require_memory(EXPORT_MEMORY, "The New World export")
     with (
         active(progress),
         collector_paused(),
         Spool(spool_path(output)) as spool,
-        inputs.recording(game_dir) as recorder,
+        inputs.recording(overlay.game_dir, extra_roots=overlay.extra_roots() or None) as recorder,
     ):
         return _export_new_world(
             spool,
             recorder,
-            game_dir,
+            overlay,
             output,
             seed=seed,
             settings=settings,
@@ -4285,7 +4344,7 @@ def export_new_world(  # noqa: PLR0913 - the CLI contract names each input.
 
 
 def _require_algorithm(settings: Settings) -> None:
-    """Refuse an epoch this generator cannot make a world by, in words, before any work."""
+    """Refuse an epoch or scenario combination this generator cannot make a world by."""
     try:
         _ = epoch.require_selectable(settings.algorithm)
     except epoch.EpochError as error:
@@ -4295,6 +4354,19 @@ def _require_algorithm(settings: Settings) -> None:
             f"Additional continents require algorithm epoch {epoch.CONTINENT_SELECTION} or later"
         )
         raise NewWorldExportError(message)
+    if settings.new_world.scenario != scenarios.VANILLA_CODE:
+        if settings.algorithm < epoch.DAWN_OF_DISCOVERY:
+            message = (
+                f"Scenario compatibility requires algorithm epoch {epoch.DAWN_OF_DISCOVERY} "
+                "or later"
+            )
+            raise NewWorldExportError(message)
+        if not settings.continents.america or settings.continents.regions:
+            message = (
+                f"{scenarios.spec_of(settings.new_world.scenario).title} currently supports "
+                "America (generated or kept) without generated Africa or Oceania"
+            )
+            raise NewWorldExportError(message)
 
 
 def _ocean_pixels(world: NewWorld) -> NDArray[np.bool_]:
@@ -4326,7 +4398,7 @@ class _PreparedVanilla:
 
 def _prepare_vanilla(  # noqa: PLR0913, PLR0917 - original inputs and their fixed island placement.
     stages: Stages,
-    game_dir: Path,
+    game_dir: GameSource,
     original: Eu5Map,
     clean: Canvas,
     hierarchy: dict[str, Location],
@@ -4337,6 +4409,7 @@ def _prepare_vanilla(  # noqa: PLR0913, PLR0917 - original inputs and their fixe
     complete_ocean: bool = False,
     generated: Collection[str] = (),
 ) -> _PreparedVanilla:
+    overlay = from_game(game_dir)
     if composed:
         source, fixed = (
             absorb_ocean_specks(original, clean) if complete_ocean else (original, clean)
@@ -4354,10 +4427,10 @@ def _prepare_vanilla(  # noqa: PLR0913, PLR0917 - original inputs and their fixe
 
     def read_vanilla() -> _VanillaReads:
         return (
-            ShiftedStore(game_dir, (int(game_map.labels.shape[0]), width), moved),
-            template_attributes(_read(game_dir, TEMPLATES)),
+            ShiftedStore(overlay.game_dir, (int(game_map.labels.shape[0]), width), moved),
+            template_attributes(_read(overlay, TEMPLATES)),
             set() if composed else vanilla_new_world_keys(hierarchy, removed),
-            calibrate_development(game_dir, game_map, hierarchy),
+            calibrate_development(overlay, game_map, hierarchy),
         )
 
     reads = stages.submit("vanilla reads", read_vanilla)
@@ -4377,7 +4450,7 @@ def _prepare_vanilla(  # noqa: PLR0913, PLR0917 - original inputs and their fixe
     natives = stages.submit(
         "vanilla natives",
         lambda: vanilla_natives(
-            game_dir, game_map, geometries.result(), reads.result()[1], hierarchy
+            overlay, game_map, geometries.result(), reads.result()[1], hierarchy
         ),
     )
     return _PreparedVanilla(
@@ -4474,7 +4547,7 @@ def _trim_shores(  # noqa: PLR0913, PLR0917 - the prepared vanilla, the map, can
 def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy geography stages.
     stages: Stages,
     spool: Spool,
-    game_dir: Path,
+    overlay: Overlay,
     game_map: Eu5Map,
     hierarchy: dict[str, Location],
     *,
@@ -4485,6 +4558,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
     cache_dir: Path | None,
 ) -> _ExportGeography:
     """Run the legacy American map pipeline, including vanilla island movement."""
+    game_dir = overlay.game_dir
     clean = run_stage(
         "select canvas",
         lambda: landcache.get_canvas(
@@ -4495,7 +4569,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
             algorithm=settings.algorithm,
         ),
     )
-    vanilla_waters = read_waters(_read(game_dir, TEMPLATES))
+    vanilla_waters = read_waters(_read(overlay, TEMPLATES))
     bands = current_bands(game_map, clean, vanilla_waters)
     # The land is made on the whole canvas; the island groups it covers stay or move, and the
     # rest is built round them (``rnw.islands``). Everything after this reads the moved map.
@@ -4514,9 +4588,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
             message = "The world's island placements were published more than once"
             raise NewWorldExportError(message)
         preparations.append(
-            _prepare_vanilla(
-                stages, game_dir, game_map, clean, hierarchy, settings.algorithm, moves
-            )
+            _prepare_vanilla(stages, overlay, game_map, clean, hierarchy, settings.algorithm, moves)
         )
         # The generator now owns its domain masks. Its calibration is complete,
         # so all further readers can share the moved map and release the original.
@@ -4528,7 +4600,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
         # The game's own locations size the cells (epoch 64) and vote their ground later.
         sizes = (
             input_calibration.get_sizes(
-                cache_dir, game_dir, game_map, lambda: _vanilla_sizes(game_dir, game_map)
+                cache_dir, game_dir, game_map, lambda: _vanilla_sizes(overlay, game_map)
             )
             if settings.algorithm >= epoch.RIVERS_FIRST
             else None
@@ -4537,7 +4609,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
         localizations.append(
             stages.submit(
                 "vanilla localization keys",
-                lambda: key_hashes(vanilla_localization_keys(game_dir)),
+                lambda: key_hashes(vanilla_localization_keys(overlay)),
             )
         )
         made = landcache.get_world(
@@ -4582,7 +4654,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
         1,
     )
     del ocean
-    vanilla_ports = read_ports(_read(game_dir, PORTS))
+    vanilla_ports = read_ports(_read(overlay, PORTS))
     land_biomes: tuple[CellBiomes, dict[str, object]] | None = None
     if settings.algorithm >= epoch.NATURAL_WASTELANDS:
         # The coasts (ports, docks, strait crossings) are made for the passable land beside
@@ -4595,7 +4667,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
                 world=world,
                 vanilla=climates.result(),
                 attributes=reads.result()[1],
-                game_dir=game_dir,
+                game_dir=overlay,
                 settings=settings,
                 seed=seed,
                 material_seed=resources_seed,
@@ -4913,7 +4985,7 @@ class CompositionInputs:
         )
 
 
-def retained_facts(game_dir: Path) -> tuple[frozenset[str], tuple[str, ...]]:
+def retained_facts(game_dir: GameSource) -> tuple[frozenset[str], tuple[str, ...]]:
     """What the plan of a world of several continents keeps clear of, from the installed game:
     the endpoints of the retained Sound tolls and the closed waters (ocean wastelands)."""
     return (
@@ -4928,7 +5000,7 @@ def retained_facts(game_dir: Path) -> tuple[frozenset[str], tuple[str, ...]]:
     )
 
 
-def composition_inputs(game_dir: Path, settings: Settings) -> CompositionInputs:
+def composition_inputs(game_dir: GameSource, settings: Settings) -> CompositionInputs:
     """The inputs of the plan of the composed world of ``settings`` on the installed game."""
     geography = {region.key: region.new_world for region in settings.continents.regions}
     if settings.continents.america and not settings.new_world.keep_geography:
@@ -5243,7 +5315,7 @@ def _replaced_development(hierarchy: Mapping[str, Location], removed: set[str]) 
 def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geography and calibration.
     stages: Stages,
     spool: Spool,
-    game_dir: Path,
+    overlay: Overlay,
     game_map: Eu5Map,
     hierarchy: dict[str, Location],
     *,
@@ -5254,16 +5326,17 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     cache_dir: Path | None,
 ) -> _ExportGeography:
     """Compose regional surfaces before running the common geography and texture stages."""
-    composition = composition_inputs(game_dir, settings)
+    game_dir = overlay.game_dir
+    composition = composition_inputs(overlay, settings)
     geography = composition.geography
     resources = {region.key: dict(region.resources) for region in settings.continents.regions}
     if settings.continents.america and not settings.new_world.keep_geography:
         resources[NEW_WORLD] = cast("dict[str, int]", asdict(settings.resources))
     sizes = input_calibration.get_sizes(
-        cache_dir, game_dir, game_map, lambda: _vanilla_sizes(game_dir, game_map)
+        cache_dir, game_dir, game_map, lambda: _vanilla_sizes(overlay, game_map)
     )
     localization = stages.submit(
-        "vanilla localization keys", lambda: key_hashes(vanilla_localization_keys(game_dir))
+        "vanilla localization keys", lambda: key_hashes(vanilla_localization_keys(overlay))
     )
     terrain_store = DecalStore(game_dir, game_map.labels.shape)
     regions: tuple[WorldRegion, ...] = run_stage(
@@ -5287,7 +5360,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     complete_ocean = all(region.domain.shared_ocean for region in regions)
     vanilla = _prepare_vanilla(
         stages,
-        game_dir,
+        overlay,
         game_map,
         composed.canvas,
         hierarchy,
@@ -5318,15 +5391,15 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             resources=resources,
             vanilla=training,
             attributes=attributes,
-            game_dir=game_dir,
+            game_dir=overlay,
             seed=seed,
             material_seed=resources_seed,
             sizes=sizes,
             algorithm=settings.algorithm,
         ),
     )
-    vanilla_ports = read_ports(_read(game_dir, PORTS))
-    vanilla_waters = read_waters(_read(game_dir, TEMPLATES))
+    vanilla_ports = read_ports(_read(overlay, PORTS))
+    vanilla_waters = read_waters(_read(overlay, TEMPLATES))
     game_map, canvas, trimmed, trim_counts = _trim_shores(
         vanilla,
         game_map,
@@ -5392,7 +5465,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             geography=geography,
             keys=keys,
             seed=seed,
-            mediterranean=mediterranean_areas(game_dir) if "africa" in geography else frozenset(),
+            mediterranean=mediterranean_areas(overlay) if "africa" in geography else frozenset(),
         ),
     )
     for region in regions:
@@ -5482,7 +5555,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
 
 
 def _african_habitability(  # noqa: PLR0913 - game capacity rules, completed world and African profile.
-    game_dir: Path,
+    game_dir: GameSource,
     world: NewWorld,
     plan: Plan,
     biomes: CellBiomes,
@@ -5542,7 +5615,7 @@ def _african_habitability(  # noqa: PLR0913 - game capacity rules, completed wor
 
 
 def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generated geography.
-    game_dir: Path,
+    game_dir: GameSource,
     plan: Plan,
     water: Water,
     game_map: Eu5Map,
@@ -5557,9 +5630,7 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     the Mamluks, then the African realms the player chose, each against what was taken before."""
     if settings is None or settings.morocco is None or settings.mamluks is None:
         return None, None, (), remap
-    country_text = _setup_paths(game_dir, regional=True)[COUNTRIES_FILE].read_text(
-        encoding="utf-8-sig"
-    )
+    country_text = _setup_texts(game_dir, _setup_paths(game_dir, regional=True))[COUNTRIES_FILE]
     land = african_land(plan, water, game_map.keys)
     capacity = None if ground is None else ground.capacity
     potential = None if ground is None else ground.potential
@@ -5608,7 +5679,7 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
 
 
 def _held_society(  # noqa: PLR0913 - installed data, finished land and optional capacities.
-    game_dir: Path,
+    game_dir: GameSource,
     plan: Plan,
     boot: RegionalSocieties,
     morocco: MoroccoStart | None,
@@ -5630,9 +5701,9 @@ def _held_society(  # noqa: PLR0913 - installed data, finished land and optional
     )
     if not sides:
         return None
-    paths = _setup_paths(game_dir, regional=True)
+    all_texts = _setup_texts(game_dir, _setup_paths(game_dir, regional=True))
     texts = {
-        name: paths[name].read_text(encoding="utf-8-sig")
+        name: all_texts[name]
         for name in (
             "03_markets.txt",
             "06_pops.txt",
@@ -5666,7 +5737,7 @@ def _held_society(  # noqa: PLR0913 - installed data, finished land and optional
 
 
 def _build_composed_start(  # noqa: PLR0913 - regional settings and the completed physical world.
-    game_dir: Path,
+    game_dir: GameSource,
     prepared: _ExportGeography,
     hierarchy: Mapping[str, Location],
     river_pixels: NDArray[np.int64],
@@ -5676,6 +5747,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
     seed: int,
     real_america: VanillaWorld | None = None,
 ) -> ComposedStart:
+    overlay = from_game(game_dir)
     map_ = prepared.game_map
     world, plan, biomes = prepared.shape.coast.world, prepared.plan, prepared.biomes
     if real_america is not None:
@@ -5687,7 +5759,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
         raise NewWorldExportError(message)
     regions = settings.continents.regions
     profiles = regional_populations(
-        game_dir, map_, prepared.vanilla_locations, prepared.attributes, {r.key for r in regions}
+        overlay, map_, prepared.vanilla_locations, prepared.attributes, {r.key for r in regions}
     )
     original = {
         key: (int(row), int(column))
@@ -5697,7 +5769,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
     }
     africa = next((region for region in regions if region.key == "africa"), None)
     ground = _african_habitability(
-        game_dir,
+        overlay,
         world,
         plan,
         biomes,
@@ -5707,7 +5779,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
         algorithm=settings.algorithm,
     )
     morocco, mamluks, realms, remap = reserve_african_countries(
-        game_dir,
+        overlay,
         plan,
         prepared.shape,
         map_,
@@ -5749,6 +5821,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
             seed=seed,
             loc_keys=prepared.loc_keys,
             algorithm=settings.algorithm,
+            end_year=overlay.start_year,
             selection={i for i, cell in enumerate(plan.cells) if cell.continent == NEW_WORLD},
             routes=routes,
         )
@@ -5793,12 +5866,13 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
             settings=knobs,
             rules=rules,
             seed=derive_seed(seed, "history", name),
+            end_year=overlay.start_year,
             reserved=reserved,
             sacred=sacred.values(),
         )
         society = (
             _held_society(
-                game_dir,
+                overlay,
                 plan,
                 boot,
                 morocco,
@@ -5872,7 +5946,7 @@ def _kept_american_ports(
 
 
 def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the files being written.
-    game_dir: Path,
+    game_dir: GameSource,
     prepared: _ExportGeography,
     *,
     settings: Settings,
@@ -5996,7 +6070,7 @@ def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the f
 def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every stage of the export.
     spool: Spool,
     recorder: inputs.InputRecorder,
-    game_dir: Path,
+    overlay: Overlay,
     output: Path,
     *,
     seed: int,
@@ -6010,6 +6084,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
     cache_dir: Path | None,
 ) -> dict[str, object]:
     _ = configure()
+    game_dir = overlay.game_dir
     _require_algorithm(settings)
     require_drawings(settings, land_mask, regional_masks)
     digest, build_label, accepted = resolve_build(game_dir, accept_build)
@@ -6039,7 +6114,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             _prepare_composed_geography(
                 stages,
                 spool,
-                game_dir,
+                overlay,
                 game_map,
                 hierarchy,
                 seed=seed,
@@ -6052,7 +6127,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             else _prepare_american_geography(
                 stages,
                 spool,
-                game_dir,
+                overlay,
                 game_map,
                 hierarchy,
                 seed=seed,
@@ -6083,7 +6158,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
         seam = (canvas.roll - canvas.col0) % canvas.shape[1]
         slot_tables, slot_stats = run_stage(
             "slot tables",
-            lambda: _slot_tables(game_map, vanilla_attributes, biomes, game_dir, levels.result()),
+            lambda: _slot_tables(game_map, vanilla_attributes, biomes, overlay, levels.result()),
         )
         biome_stats["materials"] = slot_stats
 
@@ -6249,7 +6324,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
         def prepare_natives() -> tuple[FinalStartPlan, ComposedStart | None]:
             if composed:
                 start = _build_composed_start(
-                    game_dir,
+                    overlay,
                     prepared,  # noqa: F821 - released once the export stages finish
                     hierarchy,
                     river_pixels,
@@ -6269,6 +6344,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                 seed=peoples_seed,
                 loc_keys=loc_keys,
                 algorithm=settings.algorithm,
+                end_year=overlay.start_year,
             ), None
 
         natives, composed_start = run_stage("natives", prepare_natives)
@@ -6295,7 +6371,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
         texts, text_stats = run_stage(
             "texts",
             lambda: _text_outputs(
-                game_dir,
+                overlay,
                 game_map=game_map,
                 canvas=canvas,
                 world=world,
@@ -6334,7 +6410,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                     column_shift=canvas.col0 - canvas.roll,
                     map_shape=canvas.shape,
                     held=held_countries_from_setup(
-                        game_dir,
+                        overlay,
                         texts[_mod_path(f"{SETUP_DIR}/{COUNTRIES_FILE}")].decode("utf-8-sig"),
                         keys={cell.key for cell in society_plan.cells},
                         exclude={country.tag for country in natives.countries},
@@ -6348,13 +6424,13 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             else replace(
                 natives,
                 names=natives.names
-                | game_names(game_dir, "english", _american_names(real_america, game_map)),
+                | game_names(overlay, "english", _american_names(real_america, game_map)),
             )
         )
         written = run_stage(
             "stories",
             lambda: _story_outputs(
-                game_dir,
+                overlay,
                 plan=society_plan,
                 world=society_world,
                 natives=spoken,
@@ -6414,7 +6490,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
         )
         texts[SPLINE_FILE] = spline_data
         text_stats["splines"] = spline_stats
-        removed_tags = _defined_tags(game_dir, {}) - _defined_tags(game_dir, texts)
+        removed_tags = _defined_tags(overlay, {}) - _defined_tags(overlay, texts)
         text_checks.update(
             verify_empires(
                 texts,
@@ -6423,7 +6499,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                 society_world,
                 vanilla_start.result(),
                 {
-                    name: _read(game_dir, f"{SETUP_DIR}/{name}")
+                    name: _read(overlay, f"{SETUP_DIR}/{name}")
                     for name in ("09_roads.txt", "18_opinions.txt")
                 },
                 removed | removed_tags | (new_world_keys if real_america is not None else set()),
@@ -6436,14 +6512,14 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                 natives,
                 society_plan,
                 vanilla_start.result(),
-                {name: _read(game_dir, f"{SETUP_DIR}/{name}") for name in ARCHETYPE_FILES},
+                {name: _read(overlay, f"{SETUP_DIR}/{name}") for name in ARCHETYPE_FILES},
                 removed | removed_tags | (new_world_keys if real_america is not None else set()),
                 composed=composed_start,
             )
         )
         text_checks.update(
             _campaign_scripts(
-                game_dir,
+                overlay,
                 prepared,
                 settings=settings,
                 natives=natives,
@@ -6455,8 +6531,8 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             )
         )
         checkpoint()
-        text_checks.update(verify_country_tags(game_dir, texts))
-        text_checks.update(verify_localization(texts, vanilla_hashes, game_dir=game_dir))
+        text_checks.update(verify_country_tags(overlay, texts))
+        text_checks.update(verify_localization(texts, vanilla_hashes, game_dir=overlay))
         try:
             text_checks.update(text_references.verify(texts, vanilla_hashes))
         except text_references.TextReferenceError as error:
@@ -6464,7 +6540,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
         cover, cover_stats = run_stage(
             "selection cover",
             lambda: _cover_outputs(
-                game_dir,
+                overlay,
                 game_map,
                 world,
                 final_labels,
@@ -6513,7 +6589,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             write_bytes(
                 stage,
                 f"{name}/.metadata/metadata.json",
-                mod_metadata(name, named.title, world_code),
+                mod_metadata(name, named.title, world_code, scenario=settings.new_world.scenario),
             )
         )
         revealed, hidden = _previews(game_map, canvas, world, clean.mask)
@@ -6575,7 +6651,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
         record, inputs_record = _reproducibility(
             stage,
             recorder,
-            game_dir,
+            overlay,
             files,
             mod=name,
             seed=seed,
@@ -6590,7 +6666,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             "status": STATUS,
             "tier": (
                 "T3 candidate: generated New World with new location IDs and generated "
-                "native societies in the 1337 start"
+                f"native societies in the {overlay.start_year} start"
             ),
             "mod": name,
             "title": named.title,
@@ -6673,7 +6749,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
 def _reproducibility(  # noqa: PLR0913 - what a record is made of
     stage: Path,
     recorder: inputs.InputRecorder,
-    game_dir: Path,
+    game_dir: GameSource,
     files: list[dict[str, object]],
     *,
     mod: str,
@@ -6688,7 +6764,8 @@ def _reproducibility(  # noqa: PLR0913 - what a record is made of
     Called after the last read of the game: the recording ends here, and a read after it fails.
     The inputs are hashed with the cores the machine gives the export.
     """
-    manifest = recorder.manifest(game_dir, workers=cores())
+    overlay = from_game(game_dir)
+    manifest = recorder.manifest(overlay.game_dir, workers=cores())
     entries = output_entries(files, mod)
     fingerprint, label = game
     record = Record(
@@ -6713,21 +6790,32 @@ def _reproducibility(  # noqa: PLR0913 - what a record is made of
     return record, written
 
 
-def mod_metadata(name: str, title: str, world_code: str | None) -> bytes:
+def mod_metadata(
+    name: str, title: str, world_code: str | None, *, scenario: int = scenarios.VANILLA_CODE
+) -> bytes:
     """The mod's metadata: a complete map mod that names its world and how to make it again."""
     import json  # noqa: PLC0415
 
     code = f" World code: {world_code}." if world_code else ""
+    if scenario == scenarios.VANILLA_CODE:
+        description = (
+            "A procedurally generated New World for Europa Universalis V, made with "
+            f"Random New World Generator.{code} Play this map on its own; get the generator "
+            "on Steam Workshop to create your own worlds."
+        )
+    else:
+        spec = scenarios.spec_of(scenario)
+        description = (
+            f"A procedurally generated New World for Europa Universalis V ({spec.title}), "
+            f"made with Random New World Generator.{code} Enable after {spec.title} in your "
+            "playset."
+        )
     payload: dict[str, object] = {
         "name": title,
         "id": name,
         "version": __version__,
         "supported_game_version": SUPPORTED_GAME,
-        "short_description": (
-            "A procedurally generated New World for Europa Universalis V, made with "
-            f"Random New World Generator.{code} Play this map on its own; get the generator "
-            "on Steam Workshop to create your own worlds."
-        ),
+        "short_description": description,
         "tags": ["Map"],
         "picture": "thumbnail.png",
         "relationships": [],
@@ -6789,12 +6877,13 @@ def _old_world_land(game_map: Eu5Map) -> NDArray[np.bool_]:
 
 
 @measured
-def _vanilla_sizes(game_dir: Path, game_map: Eu5Map) -> SizeModel:
+def _vanilla_sizes(game_dir: GameSource, game_map: Eu5Map) -> SizeModel:
     """How large the game makes its land locations of each class (``eu5_biomes.size_model``),
     read from its map as it ships, before anything is moved or generated."""
+    overlay = from_game(game_dir)
     shape = (int(game_map.labels.shape[0]), int(game_map.labels.shape[1]))
-    height = DecalStore(game_dir, shape).world_heights()
-    return size_model(game_map, template_attributes(_read(game_dir, TEMPLATES)), height)
+    height = DecalStore(overlay.game_dir, shape).world_heights()
+    return size_model(game_map, template_attributes(_read(overlay, TEMPLATES)), height)
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -6955,7 +7044,7 @@ def _slot_tables(
     game_map: Eu5Map,
     attributes: dict[str, dict[str, str]],
     biomes: CellBiomes,
-    game_dir: Path,
+    game_dir: GameSource,
     vanilla_counts: dict[str, NDArray[np.int64]],
 ) -> tuple[SlotTables, dict[str, object]]:
     """Per final label (vanilla, then generated) inputs of the material slot rules."""

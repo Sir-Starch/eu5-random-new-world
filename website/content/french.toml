@@ -1,4 +1,4 @@
-source = "852be0f3a33f039d"
+source = "72e48cc4ed5e6463"
 
 [meta]
 title = "Random New World · Guide du joueur"
@@ -43,7 +43,7 @@ lead = "Les réglages par défaut suffisent pour une première campagne. Tout le
 "4_text" = "Dans {game:mods_dlcs}, cochez votre nouveau monde, par exemple **RNW: Small continents 7K3Q**, cliquez sur {game:apply} et commencez une nouvelle campagne en 1337."
 "4_note" = "Laissez **Random New World (RNW)** lui-même décoché : il ne contient que le générateur. Votre mod de monde contient tout ce dont la campagne a besoin."
 ready_title = "Envie de jouer tout de suite ?"
-ready_text = "Abonnez-vous à un monde prêt à jouer, sans générateur : [The Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151), une barrière de montagnes à franchir, ou [Seas & Islands](https://steamcommunity.com/sharedfiles/filedetails/?id=3836463904), une mer d’îles à parcourir."
+ready_text = "Abonnez-vous à un monde prêt à jouer, sans générateur : [The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740), une masse continentale sinueuse fendue par de profonds chenaux."
 
 [rules]
 title = "Avant de jouer"
@@ -119,6 +119,8 @@ pillars = "Across the Pillars"
 pillars_text = "Compatible et facultatif. Les expéditions vers le Nouveau Monde et les flottes au trésor utilisent la carte générée."
 refined = "Refined Colonization"
 refined_text = "Compatible. Ordre de chargement : d’abord Refined Colonization, puis votre mod de monde."
+just_goods = "Just Goods"
+just_goods_text = "Compatible ([Workshop Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314))."
 multiplayer = "Multijoueur"
 multiplayer_text = "Compatible et testé par la communauté. Chaque joueur a besoin de la même version du jeu, du même mod de monde et des mêmes autres mods."
 ironman = "Iron Man et succès"

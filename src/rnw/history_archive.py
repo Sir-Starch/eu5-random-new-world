@@ -205,6 +205,11 @@ class Archive:
     groups: tuple[GroupFact, ...]
     chronicles: tuple[tuple[int, tuple[int, ...]], ...]
     aims: tuple[AimFact, ...] = ()
+    end: int = END
+
+    @property
+    def start(self) -> int:
+        return self.end - (END - START)
 
     def lineage(self, actor: int) -> frozenset[int]:
         pending, seen = [actor], set[int]()
@@ -271,7 +276,7 @@ def build(plan: FinalStartPlan, keys: Sequence[str]) -> Archive:
     seeds.update(
         memory.cause
         for memory in history.state.memories
-        if memory.at(END) and {memory.first, memory.second} <= living
+        if memory.at(history.end_year) and {memory.first, memory.second} <= living
     )
     seeds.update(cause for group in plan.historical_groups for cause in group.causes)
     seeds.update(row.event for chronicle in selected.values() for row in chronicle.rows)
@@ -327,7 +332,7 @@ def build(plan: FinalStartPlan, keys: Sequence[str]) -> Archive:
         )
     memories: Counter[tuple[int, int, Factor, int]] = Counter()
     for memory in history.state.memories:
-        if (amount := memory.at(END)) and {memory.first, memory.second} <= living:
+        if (amount := memory.at(history.end_year)) and {memory.first, memory.second} <= living:
             memories[ai[memory.first], ai[memory.second], memory.factor, ei[memory.cause]] += amount
     tag_actor = {country.tag: ai[country.history_actor] for country in plan.countries}
     hearths = {hearth.key: locations[hearth.centre] for hearth in history.geography.hearths}
@@ -436,6 +441,7 @@ def build(plan: FinalStartPlan, keys: Sequence[str]) -> Archive:
             for tag, chronicle in sorted(selected.items())
         ),
         _aims(history, ai, ei, locations),
+        history.end_year,
     )
 
 
@@ -574,6 +580,7 @@ def to_data(archive: Archive) -> dict[str, object]:
             if any(c.shown for c in archive.countries)
             else {}
         ),
+        **({"y": archive.end} if archive.end != END else {}),
     }
 
 
@@ -761,18 +768,20 @@ def from_data(value: object) -> Archive:
     _require(isinstance(value, dict), "History data is not an object")
     data = cast("dict[str, object]", value)
     _require(
-        set(data) - OPTIONAL
+        set(data) - OPTIONAL - {"y"}
         == {"v", "digest", "a", "e", "c", "i", "o", "m", "p", "b", "r", "g", "h", "t"}
         and type(data["v"]) is int
         and data["v"] == FORMAT,
         "History has an unknown schema",
     )
+    end = _integer(data["y"], END, 9999) if "y" in data else END
+    start = end - (END - START)
     actors = tuple(
         ActorFact(
             _integer(r[0]),
             TENURES[_integer(r[1], 0, len(TENURES) - 1)],
-            _integer(r[2], START, END),
-            None if r[3] == -1 else _integer(r[3], START, END),
+            _integer(r[2], start, end),
+            None if r[3] == -1 else _integer(r[3], start, end),
             _integer(r[4]),
             None if r[5] == -1 else _integer(r[5]),
             _ints(r[6], MAX_ACTORS),
@@ -784,7 +793,7 @@ def from_data(value: object) -> Archive:
     )
     events = tuple(
         EventFact(
-            _integer(r[0], START, END),
+            _integer(r[0], start, end),
             ACTIONS[_integer(r[1], 0, len(ACTIONS) - 1)],
             OUTCOMES[_integer(r[2], 0, len(OUTCOMES) - 1)],
             _ints(r[3], MAX_ACTORS),
@@ -882,4 +891,5 @@ def from_data(value: object) -> Archive:
             )
             for r in _rows(data["t"], 6, MAX_ACTORS)
         ),
+        end,
     )

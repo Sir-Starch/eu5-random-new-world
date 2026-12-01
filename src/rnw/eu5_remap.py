@@ -32,6 +32,7 @@ import numpy as np
 
 from rnw import _native
 from rnw.eu5_events import EVENT_ID, mentions, names_tag, retire_events, retire_modifiers
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.model import CellClass
 from rnw.pdx import Block, Edits, PdxSyntaxError, line_span, parse
 from rnw.progress import checkpoint
@@ -409,16 +410,17 @@ class ScriptRewrite:
     monuments: dict[str, int] = field(default_factory=dict)
 
 
-def script_files(game_dir: Path) -> dict[str, Path]:
-    """Script files by mod path: the base game's and every DLC's, none twice."""
+def script_files(game_dir: GameSource) -> dict[str, Path]:
+    """Script files by mod path: the base game's, every DLC's, and active scenario layers."""
     return mounted_text_files(game_dir, SCRIPT_ROOTS, SCRIPT_FILES)
 
 
 def mounted_text_files(
-    game_dir: Path, roots: tuple[str, ...], loose_files: tuple[str, ...] = ()
+    game_dir: GameSource, roots: tuple[str, ...], loose_files: tuple[str, ...] = ()
 ) -> dict[str, Path]:
-    """Enumerate base and DLC inputs by the path they occupy in the game's virtual tree."""
-    game = game_dir / "game"
+    """Enumerate base, DLC, and active scenario mod-layer inputs by virtual tree path."""
+    overlay = from_game(game_dir)
+    game = overlay.game_dir / "game"
     files: dict[str, Path] = {}
     for base in (game, *sorted((game / "dlc").glob("*"))):
         paths = [
@@ -436,6 +438,18 @@ def mounted_text_files(
                 message = f"{relative} exists in the base game and in {base.name}"
                 raise RemapError(message)
             files[relative] = path
+    for layer in overlay.layers:
+        base = layer.root
+        paths = [
+            path
+            for root in roots
+            if (base / root.removeprefix("game/")).is_dir()
+            for path in sorted((base / root.removeprefix("game/")).rglob("*.txt"))
+        ]
+        paths += [base / name.removeprefix("game/") for name in loose_files]
+        for path in paths:
+            if path.is_file():
+                files[path.relative_to(base).as_posix()] = path
     return files
 
 
@@ -457,14 +471,18 @@ def _drop_places(
     return illustrations, monuments
 
 
-def remap_scripts(game_dir: Path, remap: dict[str, str], retired_tags: set[str]) -> ScriptRewrite:
+def remap_scripts(
+    game_dir: GameSource, remap: dict[str, str], retired_tags: set[str]
+) -> ScriptRewrite:
     """Mod copies of every script file whose location or tag references changed."""
+    overlay = from_game(game_dir)
     files: dict[str, tuple[bytes, str]] = {}
     named: Counter[str] = Counter()
-    for relative, path in script_files(game_dir).items():
+    for relative, path in script_files(overlay).items():
         raw = path.read_bytes()
-        files[relative] = (raw, raw.decode("utf-8-sig", errors="strict"))
-        named.update(EVENT_ID.findall(files[relative][1]))
+        decoded = overlay.read_layer_aware(path, f"game/{relative}")
+        files[relative] = (raw, decoded)
+        named.update(EVENT_ID.findall(decoded))
     texts = {relative: text for relative, (_, text) in files.items()}
     retired: dict[str, tuple[str, ...]] = {}
     removed: list[str] = []

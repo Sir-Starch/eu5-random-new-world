@@ -10,7 +10,7 @@ from rnw.eu5_history_values import profile_positions
 from rnw.history_checks import Index, require, unique
 from rnw.history_context import Context
 from rnw.history_diplomacy import PAIR_LIMIT, RIVAL_MEMORY, UPKEEP_BUDGET, WORLD_LIMIT, upkeep
-from rnw.history_model import END, Action, Authority, Factor, Tenure, TrajectoryKind
+from rnw.history_model import Action, Authority, Factor, Tenure, TrajectoryKind
 from rnw.history_trajectories import GROUP_MIN, realizations
 from rnw.opinions import ANALOGUES, POSITIVE, opinion_value
 
@@ -409,7 +409,7 @@ def validate_projection(
     require(history is not None, "The final plan has no history")
     if history is None:
         return
-    require(history.state.year == END, "The final plan has an unfinished history")
+    require(history.state.year == history.end_year, "The final plan has an unfinished history")
     context = Context(history, _checkpoint)
     index = context.index
     live = {a.key for a in history.state.actors if a.living and a.tenure is not Tenure.COMMUNITY}

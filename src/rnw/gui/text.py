@@ -634,6 +634,19 @@ STRINGS: Final[dict[str, str]] = {
         "Individual resources, including those absent from this continent, can also be added or "
         "tuned on the Advanced tab under Resources."
     ),
+    "control.new_world.scenario": "Scenario",
+    "control.new_world.scenario.about": "Base start date or total conversion mod.",
+    "scenario.title": "Scenario",
+    "scenario.about": "Choose which start date or overhaul mod this world targets.",
+    "scenario.vanilla": "Vanilla (1337)",
+    "scenario.vanilla.about": (
+        "Standard EU5 1337 start with optional Africa and Oceania generation."
+    ),
+    "scenario.1444": "1444 — The Dawn of Discovery",
+    "scenario.1444.about": (
+        "Compatibility mode for the 1444 — The Dawn of Discovery mod (America only; "
+        "preserves 1444's Old World, Africa and Oceania)."
+    ),
     "control.new_world.land_permille": "Land",
     "control.new_world.expand_oceans": "Expand generation into the oceans",
     "control.new_world.expand_oceans.about": "Recommended",
@@ -1041,20 +1054,47 @@ STRINGS: Final[dict[str, str]] = {
         "overwrite one another, so the New World can come out wrong, for example with Clay "
         "everywhere and empty map modes."
     ),
+    "playset_missing_scenario": (
+        "This world targets {mods}, which is not ticked in your active playset. Enable {mods} "
+        "before this world in your playset so EU5 loads its start date and setup."
+    ),
+    "playset_scenario_order": (
+        "{mods} loads after this world in your playset, so it overwrites the generated New "
+        "World's setup and scripts. Move {mods} before this world in the load order."
+    ),
+    "playset_scenario_conflict": (
+        "{mods} is ticked in your active playset, but this world targets the vanilla 1337 start. "
+        "Untick {mods} or generate a world for it."
+    ),
     "next_fresh": "In EU5: {tick} That reloads the mods. Then start a new 1337 game.",
+    "next_fresh.year": "In EU5: {tick} That reloads the mods. Then start a new {year} game.",
     "next_fresh_switch": (
         "In EU5, switch to another playset and back to yours, which reloads the mods, then "
         "start a new 1337 game."
+    ),
+    "next_fresh_switch.year": (
+        "In EU5, switch to another playset and back to yours, which reloads the mods, then "
+        "start a new {year} game."
     ),
     "next_played": (
         "You have played in EU5 since you started it, and a different world started after "
         "that crashes the game. Close EU5 and start it again. {tick} Then start a new 1337 "
         "game."
     ),
+    "next_played.year": (
+        "You have played in EU5 since you started it, and a different world started after "
+        "that crashes the game. Close EU5 and start it again. {tick} Then start a new {year} "
+        "game."
+    ),
     "next_start": "Start EU5. {tick} Then start a new 1337 game.",
+    "next_start.year": "Start EU5. {tick} Then start a new {year} game.",
     "next_unknown": (
         "{tick} Then, if no game was started since EU5 was launched, switch to another "
         "playset and back and start a new 1337 game; otherwise restart EU5 first."
+    ),
+    "next_unknown.year": (
+        "{tick} Then, if no game was started since EU5 was launched, switch to another "
+        "playset and back and start a new {year} game; otherwise restart EU5 first."
     ),
     # -- the status bar --
     "resources": "{threads} threads, {free} GiB free memory",

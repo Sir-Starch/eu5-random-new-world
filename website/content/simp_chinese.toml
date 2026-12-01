@@ -1,4 +1,4 @@
-source = "852be0f3a33f039d"
+source = "72e48cc4ed5e6463"
 
 [meta]
 title = "Random New World · 玩家指南"
@@ -43,7 +43,7 @@ lead = "第一场战役用默认设置就足够了。本页的其他内容可以
 "4_text" = "在{game:mods_dlcs}中勾选你的新世界，例如**RNW: Small continents 7K3Q**，点击{game:apply}，然后开始一场1337年的新战役。"
 "4_note" = "不要勾选**Random New World (RNW)**本身：它只包含生成器。战役所需的一切都在你的世界模组里。"
 ready_title = "只想直接开玩？"
-ready_text = "订阅现成的世界即可，无需生成器：[The Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151)是一道需要翻越的山脉屏障，[Seas & Islands](https://steamcommunity.com/sharedfiles/filedetails/?id=3836463904)是一片可供航行的岛海。"
+ready_text = "订阅现成的世界即可，无需生成器：[The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740)是一片被深邃海峡劈开的蜿蜒大陆。"
 
 [rules]
 title = "开始之前"
@@ -119,6 +119,8 @@ pillars = "Across the Pillars"
 pillars_text = "支持，且非必需。新大陆探险和宝藏船队使用生成的地图。"
 refined = "Refined Colonization"
 refined_text = "兼容。加载顺序：先Refined Colonization，再你的世界模组。"
+just_goods = "Just Goods"
+just_goods_text = "兼容（[Steam创意工坊](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314)）。"
 multiplayer = "多人游戏"
 multiplayer_text = "支持，并已由社区测试。所有玩家都需要相同的游戏版本、相同的世界模组和相同的其他模组。"
 ironman = "铁人模式与成就"

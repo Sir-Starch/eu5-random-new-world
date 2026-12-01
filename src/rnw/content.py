@@ -411,11 +411,11 @@ def _percentile(values: Iterable[int], share: int) -> int:
     return ordered[min(len(ordered) - 1, len(ordered) * share // 100)] if ordered else 0
 
 
-def _start(seed: int, family: str, bearer: str) -> Start:
+def _start(seed: int, family: str, bearer: str, *, start_year: int = START_YEAR) -> Start:
     """When the story of ``bearer`` may begin, drawn from the stream of its own."""
     draw = _rank(seed, family, bearer, "start")
     span = LATEST_OFFSET - EARLIEST_OFFSET + 1
-    year = START_YEAR + EARLIEST_OFFSET + draw % span
+    year = start_year + EARLIEST_OFFSET + draw % span
     chance = CHANCES[(draw >> 20) % len(CHANCES)]
     return Start(year, year + WINDOW_YEARS, chance)
 
@@ -438,12 +438,19 @@ class Tally:
     years: dict[str, set[int]]
 
 
-def _begin(  # noqa: PLR0913 - the stream, the place, its partner, the tally and the claim.
-    seed: int, family: str, place: Place, other: str, tally: Tally, *, claim: bool
+def _begin(  # noqa: PLR0913 - the stream, the place, its partner, the tally, year and claim.
+    seed: int,
+    family: str,
+    place: Place,
+    other: str,
+    tally: Tally,
+    *,
+    claim: bool,
+    start_year: int = START_YEAR,
 ) -> Opportunity:
     """The opportunity of the owner of ``place`` there: when it begins, and what it takes."""
     owner = place.owner
-    start = _start(seed, family, owner)
+    start = _start(seed, family, owner, start_year=start_year)
     taken = tally.years.setdefault(owner, set())
     while start.year in taken:  # a state begins at most one story a year
         start = Start(start.year + 1, start.until + 1, start.chance)
@@ -463,6 +470,7 @@ def _chosen(  # noqa: PLR0913 - the candidates, their partner places and the rul
     *,
     others: Mapping[str, str] | None = None,
     claim: bool = True,
+    start_year: int = START_YEAR,
 ) -> list[Opportunity]:
     """Up to ``limit`` bearers, one place each, in the order the family's stream gives.
 
@@ -481,7 +489,7 @@ def _chosen(  # noqa: PLR0913 - the candidates, their partner places and the rul
         if any(opportunity.bearer == place.owner for opportunity in found):
             continue
         other = (others or {}).get(place.key, "")
-        found.append(_begin(seed, family, place, other, tally, claim=claim))
+        found.append(_begin(seed, family, place, other, tally, claim=claim, start_year=start_year))
     return found
 
 
@@ -1078,7 +1086,7 @@ def formations(facts: Facts, seed: int, family: str) -> tuple[list[Formation], s
     return chosen, reason
 
 
-def plan_content(facts: Facts, seed: int) -> ContentPlan:
+def plan_content(facts: Facts, seed: int, *, start_year: int = START_YEAR) -> ContentPlan:
     """The opportunities of a world.
 
     ``seed`` is the peoples seed of the world. The result depends on the facts and the seed
@@ -1107,17 +1115,31 @@ def plan_content(facts: Facts, seed: int) -> ContentPlan:
 
     take(
         RIVER_CENTRE,
-        _chosen(seed, RIVER_CENTRE, river_centres(facts), MAX_RIVER_CENTRES, tally),
+        _chosen(
+            seed,
+            RIVER_CENTRE,
+            river_centres(facts),
+            MAX_RIVER_CENTRES,
+            tally,
+            start_year=start_year,
+        ),
         "no centre of a state lies on a river",
     )
     take(
         SACRED_CENTRE,
-        _chosen(seed, SACRED_CENTRE, sacred_centres(facts), MAX_SACRED_CENTRES, tally),
+        _chosen(
+            seed,
+            SACRED_CENTRE,
+            sacred_centres(facts),
+            MAX_SACRED_CENTRES,
+            tally,
+            start_year=start_year,
+        ),
         "no holy place lies in a state of its own faith",
     )
     take(
         HARVEST,
-        _chosen(seed, HARVEST, harvest_centres(facts), MAX_HARVESTS, tally),
+        _chosen(seed, HARVEST, harvest_centres(facts), MAX_HARVESTS, tally, start_year=start_year),
         "no centre of a state lies on high ground or among the most populous",
     )
     joined = routes(facts, seed)
@@ -1130,6 +1152,7 @@ def plan_content(facts: Facts, seed: int) -> ContentPlan:
             MAX_ROUTES,
             tally,
             others=joined,
+            start_year=start_year,
         ),
         "no state holds two centres joined by places of its own",
     )
@@ -1144,6 +1167,7 @@ def plan_content(facts: Facts, seed: int) -> ContentPlan:
             tally,
             others=paired,
             claim=False,
+            start_year=start_year,
         ),
         "no historically cooperative neighbours share a faith or a people"
         if facts.history is not None
@@ -1160,19 +1184,33 @@ def plan_content(facts: Facts, seed: int) -> ContentPlan:
             tally,
             others=far,
             claim=False,
+            start_year=start_year,
         ),
         "no state holds subjects",
     )
     fallen = declining_centres(facts)
     declines = _chosen(
-        seed, DECLINING_CENTRE, [facts.places[key] for key in fallen], MAX_DECLINES, tally
+        seed,
+        DECLINING_CENTRE,
+        [facts.places[key] for key in fallen],
+        MAX_DECLINES,
+        tally,
+        start_year=start_year,
     )
     stories.extend(replace(item, history_causes=(fallen[item.centre],)) for item in declines)
     if not declines:
         absences.append(Absence(DECLINING_CENTRE, "no state holds the seat of a fallen realm"))
     take(
         CONFEDERATION_COUNCIL,
-        _chosen(seed, CONFEDERATION_COUNCIL, councils(facts), MAX_COUNCILS, tally, claim=False),
+        _chosen(
+            seed,
+            CONFEDERATION_COUNCIL,
+            councils(facts),
+            MAX_COUNCILS,
+            tally,
+            claim=False,
+            start_year=start_year,
+        ),
         "no confederation of states was formed",
     )
     partners = seniors(facts)
@@ -1186,6 +1224,7 @@ def plan_content(facts: Facts, seed: int) -> ContentPlan:
             tally,
             others=partners,
             claim=False,
+            start_year=start_year,
         ),
         f"no alliance joins {ALLIANCE_GROUP} states",
     )

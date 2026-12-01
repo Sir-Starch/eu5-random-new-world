@@ -19,10 +19,9 @@ from __future__ import annotations
 
 import re
 from functools import lru_cache
-from typing import TYPE_CHECKING, Final
+from typing import Final
 
-if TYPE_CHECKING:
-    from pathlib import Path
+from rnw.eu5_overlay import GameSource, Overlay, from_game
 
 LOCALIZATION: Final[str] = "game/main_menu/localization"
 ENTRY: Final[re.Pattern[str]] = re.compile(
@@ -48,11 +47,11 @@ def _complete(language: str, key: str, name: str) -> str:
 
 
 @lru_cache(maxsize=2)
-def _read(game_dir: Path, language: str) -> dict[str, str]:
+def _read(overlay: Overlay, language: str) -> dict[str, str]:
     """Read one catalogue for all worlds, rather than rereading it for each set of keys."""
     found: dict[str, str] = {}
-    folder = game_dir / LOCALIZATION / language
-    for path in sorted(folder.rglob(f"*_l_{language}.yml")):
+    folder = f"{LOCALIZATION}/{language}"
+    for path in overlay.rfiles_in(folder, f"*_l_{language}.yml").values():
         try:
             text = path.read_text(encoding="utf-8-sig", errors="replace")
         except OSError:
@@ -64,18 +63,18 @@ def _read(game_dir: Path, language: str) -> dict[str, str]:
     return found
 
 
-def game_names(game_dir: Path, language: str, keys: frozenset[str]) -> dict[str, str]:
+def game_names(game_dir: GameSource, language: str, keys: frozenset[str]) -> dict[str, str]:
     """The game's names of ``keys`` in ``language``; keys it has no plain name for are left out."""
-    found = _read(game_dir, language)
+    found = _read(from_game(game_dir), language)
     return {key: found[key] for key in keys if key in found}
 
 
 @lru_cache(maxsize=2)
-def _read_linked(game_dir: Path, language: str) -> dict[str, str]:
+def _read_linked(overlay: Overlay, language: str) -> dict[str, str]:
     """The catalogue as ``_read`` has it, texts with ``$key$`` references kept unresolved."""
     found: dict[str, str] = {}
-    folder = game_dir / LOCALIZATION / language
-    for path in sorted(folder.rglob(f"*_l_{language}.yml")):
+    folder = f"{LOCALIZATION}/{language}"
+    for path in overlay.rfiles_in(folder, f"*_l_{language}.yml").values():
         try:
             text = path.read_text(encoding="utf-8-sig", errors="replace")
         except OSError:
@@ -115,10 +114,10 @@ def _expand(
     return "".join(parts)
 
 
-def shown_names(game_dir: Path, language: str, keys: frozenset[str]) -> dict[str, str]:
+def shown_names(game_dir: GameSource, language: str, keys: frozenset[str]) -> dict[str, str]:
     """``game_names`` and, for a name made of other texts, the text they make; keys with no
     complete name are left out."""
-    raw = _read_linked(game_dir, language)
+    raw = _read_linked(from_game(game_dir), language)
     found: dict[str, str] = {}
     for key in keys:
         name = _expand(key, raw, slots=False)
@@ -127,10 +126,10 @@ def shown_names(game_dir: Path, language: str, keys: frozenset[str]) -> dict[str
     return found
 
 
-def name_patterns(game_dir: Path, language: str, keys: frozenset[str]) -> dict[str, str]:
+def name_patterns(game_dir: GameSource, language: str, keys: frozenset[str]) -> dict[str, str]:
     """The game's name patterns among ``keys`` in ``language``: texts that keep ``$SLOT$``
     markers (``$PREFIX$ $RANK$``) for the parts of a country's name."""
-    raw = _read_linked(game_dir, language)
+    raw = _read_linked(from_game(game_dir), language)
     found: dict[str, str] = {}
     for key in keys:
         pattern = _expand(key, raw, slots=True)

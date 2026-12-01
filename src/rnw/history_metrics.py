@@ -17,7 +17,6 @@ from typing import TYPE_CHECKING, Final
 from rnw.history_archive import build, pack
 from rnw.history_context import Context
 from rnw.history_model import (
-    END,
     EXPANSION,
     PERMILLE,
     Action,
@@ -237,9 +236,10 @@ def measure(
 ) -> Observation:
     """Raw counters for S1-S7/S11; no selection of a best seed or threshold adjustment."""
     history = start.history
-    if history is None or history.state.year != END:
+    if history is None or history.state.year != history.end_year:
         message = "Metrics require a completed real history"
         raise HistoryError(message)
+    end = history.end_year
     landed = {c.tag: c for c in start.countries if c.kind == "state" or c.landed}
     actors = {actor.key: actor for actor in history.state.actors}
     treaty = {
@@ -276,7 +276,7 @@ def measure(
         sum(len(e.effects.transfers) for e in changes),
         sum(e.kind is Action.SEPARATION and e.outcome is Outcome.ACCEPTED for e in actual),
         len(landed),
-        sum(actors[c.history_actor].born <= END - 100 for c in landed.values()),
+        sum(actors[c.history_actor].born <= end - 100 for c in landed.values()),
         len(linked & landed.keys()),
         len(treaty & landed.keys()),
         tuple(len(written[tag].rows) for tag in sorted(landed)),
@@ -473,9 +473,10 @@ def structure(
 ) -> Structure:
     """The map-level counters of plan §18 for one completed start."""
     history = start.history
-    if history is None or history.state.year != END:
+    if history is None or history.state.year != history.end_year:
         message = "Structure requires a completed real history"
         raise HistoryError(message)
+    end = history.end_year
     context = Context(history, lambda: None)
     held = blocs(context)
     found = realizations(context)
@@ -513,7 +514,7 @@ def structure(
     # Recent turmoil: land whose holder took it by conquest, breakaway or division
     # in the last RECENT_YEARS of the record.
     recent = sum(
-        context.event_years[context.holdings[key].cause] >= END - RECENT_YEARS
+        context.event_years[context.holdings[key].cause] >= end - RECENT_YEARS
         and context.event_kinds[context.holdings[key].cause] in TURMOIL
         for key in sorted(land)
     )

@@ -14,15 +14,16 @@ import time
 from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Final, Protocol, cast
 
-from rnw import __version__, epoch, landarea, worldname
-from rnw.app import estimates, exchange, install, library, logs, recovery
+from rnw import __version__, epoch, landarea, scenarios, worldname
+from rnw.app import estimates, exchange, install, library, logs, playset, recovery
 from rnw.app.paths import workspace
 from rnw.app.worldcode import decode, encode
+from rnw.eu5_overlay import extra_roots_for_manifest, find_scenario_mod
 from rnw.eu5_world_export import export_world
 from rnw.inputs import compare
 from rnw.landarea import get_area
 from rnw.landmask import LandMask
-from rnw.messages import say
+from rnw.messages import Said, say
 from rnw.parallel import cores
 from rnw.png import COLOR_GRAY, encode_png
 from rnw.progress import Cancelled, active, checkpoint, running
@@ -48,6 +49,26 @@ CHECK_PREFIX: Final[str] = "rnw_exp_check_"
 def land_cache(data: Path) -> Path:
     """The folder of made land (``rnw.landcache``): finished continents and sketched land."""
     return data / "cache" / "land"
+
+
+def scenario_problem(
+    game: GameInstall, scenario: int, *, profile: Profile | None = None
+) -> Said | None:
+    """Why ``scenario`` cannot start on ``game`` right now (missing or unreadable mod), or None."""
+    spec = scenarios.spec_of(scenario)
+    if spec.workshop_id is None:
+        return None
+    found = find_scenario_mod(
+        game.directory,
+        spec.code,
+        profile=None if profile is None else profile.directory,
+        workshop=playset.workshop_root(game),
+    )
+    if found is None or not found.is_dir():
+        return Said("scenario.missing", {"mod": spec.title, "workshop_id": spec.workshop_id})
+    if not (found / "main_menu").is_dir() and not (found / "in_game").is_dir():
+        return Said("scenario.invalid", {"mod": spec.title, "path": str(found)})
+    return None
 
 
 class Exporter(Protocol):
@@ -93,6 +114,8 @@ class Request:
     regional_masks: Mapping[str, LandMask] = field(default_factory=dict[str, LandMask])
     output_folder: Path | None = None
     world_file: Path | None = None
+    # Optional explicit folders for scenario mod layers (key or Workshop ID -> Path).
+    scenario_mods: Mapping[str, Path] | None = None
     # The algorithm epoch the world is made by (``rnw.epoch``): an older one only for a code
     # stamped with it, through the experimental features.
     algorithm: int = epoch.CURRENT
@@ -243,20 +266,41 @@ def generate(
             show_new_world=request.show_new_world,
         )
     output.parent.mkdir(parents=True, exist_ok=True)
-    report = run(
-        request.game.directory,
-        output,
-        seed=request.code.seed,
-        settings=settings,
-        accept_build=request.accept_build,
-        replace=True,
-        check_memory=request.check_memory,
-        progress=progress,
-        world_code=text,
-        world_label=library.label(world),
-        land_mask=request.land_mask,
-        regional_masks=request.regional_masks,
-        cache_dir=land_cache(request.data),
+    profile_dir = None if request.profile is None else request.profile.directory
+    report = (
+        export_world(
+            request.game.directory,
+            output,
+            seed=request.code.seed,
+            settings=settings,
+            accept_build=request.accept_build,
+            replace=True,
+            check_memory=request.check_memory,
+            progress=progress,
+            world_code=text,
+            world_label=library.label(world),
+            land_mask=request.land_mask,
+            regional_masks=request.regional_masks,
+            cache_dir=land_cache(request.data),
+            profile=profile_dir,
+            scenario_mods=request.scenario_mods,
+        )
+        if exporter is None
+        else run(
+            request.game.directory,
+            output,
+            seed=request.code.seed,
+            settings=settings,
+            accept_build=request.accept_build,
+            replace=True,
+            check_memory=request.check_memory,
+            progress=progress,
+            world_code=text,
+            world_label=library.label(world),
+            land_mask=request.land_mask,
+            regional_masks=request.regional_masks,
+            cache_dir=land_cache(request.data),
+        )
     )
     world = replace(
         world,
@@ -295,8 +339,14 @@ class Maker(Protocol):
     def __call__(self, request: Request, progress: Progress | None = None) -> Result: ...
 
 
-def compatible(
-    world: World, *, game: GameInstall, data: Path, workers: int | None = None
+def compatible(  # noqa: PLR0913 - game, world bundle and optional mod-layer roots.
+    world: World,
+    *,
+    game: GameInstall,
+    data: Path,
+    workers: int | None = None,
+    profile: Path | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
 ) -> bool | None:
     """Whether the world made for one game build is still valid for this one.
 
@@ -306,7 +356,14 @@ def compatible(
     """
     if world.game_build == game.build_id:
         return True
-    changed = inputs_changed(world, game=game, data=data, workers=workers)
+    changed = inputs_changed(
+        world,
+        game=game,
+        data=data,
+        workers=workers,
+        profile=profile,
+        scenario_mods=scenario_mods,
+    )
     return None if changed is None else not changed
 
 
@@ -320,6 +377,7 @@ def add_to_game(  # noqa: PLR0913 - a world, where it goes and how the work is s
     exporter: Exporter | None = None,
     show_new_world: bool | None = None,
     make: Maker | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
 ) -> Result:
     """Put a recorded world into the game: its kept mod, or the world made again from its code.
 
@@ -331,7 +389,13 @@ def add_to_game(  # noqa: PLR0913 - a world, where it goes and how the work is s
     kept = library.kept(data, world)
     shown = library.world_shown(world) if show_new_world is None else show_new_world
     selected = replace(world, show_new_world=shown)
-    if kept is not None and compatible(world, game=game, data=data):
+    if kept is not None and compatible(
+        world,
+        game=game,
+        data=data,
+        profile=profile.directory,
+        scenario_mods=scenario_mods,
+    ):
         started = time.monotonic()
         if show_new_world is not None and show_new_world != world.show_new_world:
             library.show(data, selected, kept, shown=shown)
@@ -351,6 +415,7 @@ def add_to_game(  # noqa: PLR0913 - a world, where it goes and how the work is s
         name=world.name if world.game_build == game.build_id else "",
         land_mask=required_land_mask(data, world),
         regional_masks=required_regional_masks(data, world),
+        scenario_mods=scenario_mods,
     )
     return make(request, progress) if make is not None else generate(request, progress, exporter)
 
@@ -510,16 +575,32 @@ class Check:
     seconds: float
 
 
-def inputs_changed(
-    world: World, *, game: GameInstall, data: Path, workers: int | None = None
+def inputs_changed(  # noqa: PLR0913 - game, world bundle and optional mod-layer roots.
+    world: World,
+    *,
+    game: GameInstall,
+    data: Path,
+    workers: int | None = None,
+    profile: Path | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
 ) -> list[str] | None:
-    """The game files the world's export read that are gone or different now; None when the
-    bundle no longer has the list, so the files cannot be compared. Hashes about fourteen thousand
-    files, a second or a few."""
+    """The game and mod files the world's export read that are gone or different now; None when
+    the bundle no longer has the list, so the files cannot be compared."""
     manifest = library.inputs_manifest(data, world)
     if manifest is None:
         return None
-    found = compare(game.directory, manifest, workers=cores() if workers is None else workers)
+    extra = extra_roots_for_manifest(
+        game.directory,
+        manifest.files.keys(),
+        profile=profile,
+        overrides=scenario_mods,
+    )
+    found = compare(
+        game.directory,
+        manifest,
+        workers=cores() if workers is None else workers,
+        extra_roots=extra or None,
+    )
     return [*found.missing, *found.changed]
 
 
@@ -532,6 +613,8 @@ def check(  # noqa: PLR0913 - a world, the game and where the work is shown
     exporter: Exporter | None = None,
     check_memory: bool = True,
     algorithms: Collection[int] | None = None,
+    profile: Path | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
 ) -> Check:
     """Find out whether this generator makes the world again, byte for byte (ADR 0010, G).
 
@@ -554,7 +637,9 @@ def check(  # noqa: PLR0913 - a world, the game and where the work is shown
     if early in {Verdict.OTHER_ALGORITHM, Verdict.NEWER_FORMAT}:
         return Check(early, None, [], [], time.monotonic() - started)
     with active(progress), running("compare inputs"):
-        changed = inputs_changed(world, game=game, data=data)
+        changed = inputs_changed(
+            world, game=game, data=data, profile=profile, scenario_mods=scenario_mods
+        )
     if changed:
         return Check(Verdict.OTHER_INPUTS, None, changed, [], time.monotonic() - started)
     expected = library.exported_outputs(data, world)
@@ -564,19 +649,38 @@ def check(  # noqa: PLR0913 - a world, the game and where the work is shown
     run = export_world if exporter is None else exporter
     scratch = workspace(data) / f"{CHECK_PREFIX}{world.id}"
     try:
-        report = run(
-            game.directory,
-            scratch,
-            seed=record.seed,
-            settings=record.resolved_settings(),
-            accept_build=None,
-            replace=True,
-            check_memory=check_memory,
-            progress=progress,
-            world_code=record.code,
-            world_label=None,
-            land_mask=required_land_mask(data, world),
-            regional_masks=required_regional_masks(data, world),
+        report = (
+            export_world(
+                game.directory,
+                scratch,
+                seed=record.seed,
+                settings=record.resolved_settings(),
+                accept_build=None,
+                replace=True,
+                check_memory=check_memory,
+                progress=progress,
+                world_code=record.code,
+                world_label=None,
+                land_mask=required_land_mask(data, world),
+                regional_masks=required_regional_masks(data, world),
+                profile=profile,
+                scenario_mods=scenario_mods,
+            )
+            if exporter is None
+            else run(
+                game.directory,
+                scratch,
+                seed=record.seed,
+                settings=record.resolved_settings(),
+                accept_build=None,
+                replace=True,
+                check_memory=check_memory,
+                progress=progress,
+                world_code=record.code,
+                world_label=None,
+                land_mask=required_land_mask(data, world),
+                regional_masks=required_regional_masks(data, world),
+            )
         )
     finally:
         shutil.rmtree(scratch, ignore_errors=True)

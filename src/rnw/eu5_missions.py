@@ -18,12 +18,12 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
 from rnw.eu5_formation import potential, territory
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.formations import BY_FAMILY, ROAD
 from rnw.game_texts import Described, Text
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from pathlib import Path
 
     from rnw.content import Formation
     from rnw.eu5_formation import Identity
@@ -49,15 +49,17 @@ class MissionError(ValueError):
     """A picture that the missions lean on is gone from the installation."""
 
 
-def check_installation(game_dir: Path) -> None:
+def check_installation(game_dir: GameSource) -> None:
     """Raise unless the mission's illustration and the tasks' icons are in the installation."""
+    overlay = from_game(game_dir)
     pictures = [
-        game_dir / ILLUSTRATIONS_DIR / f"{ILLUSTRATION}.dds",
-        *(game_dir / ICONS_DIR / f"{icon}.dds" for icon in ICONS.values()),
+        f"{ILLUSTRATIONS_DIR}/{ILLUSTRATION}.dds",
+        *(f"{ICONS_DIR}/{icon}.dds" for icon in ICONS.values()),
     ]
     for picture in pictures:
-        if not picture.is_file():
-            message = f"The picture {picture.name} of the missions is gone from the installation"
+        if not overlay.is_file(picture):
+            name = picture.rsplit("/", 1)[-1]
+            message = f"The picture {name} of the missions is gone from the installation"
             raise MissionError(message)
 
 

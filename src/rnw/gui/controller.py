@@ -19,7 +19,16 @@ from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, Protocol, cast
 
-from rnw import __version__, atlas, epoch, history_presenter, landmask, worldfile, worldname
+from rnw import (
+    __version__,
+    atlas,
+    epoch,
+    history_presenter,
+    landmask,
+    scenarios,
+    worldfile,
+    worldname,
+)
 from rnw.african_realms import REALM_TAGS, REALMS
 from rnw.app import (
     candidates,
@@ -440,7 +449,7 @@ class Controller:
 
     def set_continent(self, key: str, *, enabled: bool) -> None:
         """Change one continent's switch without resetting the others' settings."""
-        if key not in {"america", *REGIONAL_PRESETS}:
+        if key not in {"america", *REGIONAL_PRESETS} or self.scenario() != scenarios.VANILLA_CODE:
             return
         current = self.continent_selection()
         if current[key] == enabled:
@@ -704,7 +713,13 @@ class Controller:
             self.origin = ""
             self.preset = name
             continents = self._continent_document()
-            self.changes, self.other_changes = {}, {"continents": continents} if continents else {}
+            scenario = self.scenario()
+            self.changes = (
+                {"new_world.scenario": scenario}
+                if scenario != scenarios.VANILLA_CODE and self.algorithm >= epoch.DAWN_OF_DISCOVERY
+                else {}
+            )
+            self.other_changes = {"continents": continents} if continents else {}
             self._forget_drawings()
             self.notice = ""
             self._changed()
@@ -725,6 +740,7 @@ class Controller:
                 bool(self.changes.get("new_world.world_resources", 0))
                 and self.algorithm >= epoch.EXTRA_RESOURCES
             )
+            scenario = self.scenario()
             self.preset, self.changes = random_types.draw(
                 self.mode,
                 algorithm=self.algorithm,
@@ -733,6 +749,8 @@ class Controller:
             )
             if world_resources:
                 self.changes["new_world.world_resources"] = 1
+            if scenario != scenarios.VANILLA_CODE and self.algorithm >= epoch.DAWN_OF_DISCOVERY:
+                self.changes["new_world.scenario"] = scenario
             self.origin = "chaos" if self.mode == random_types.CHAOS else ""
 
     def randomize_settings(self) -> None:
@@ -836,6 +854,23 @@ class Controller:
         """The current value of a control: the changed one, or the world type's."""
         return self.changes.get(key, self.default_value(key))
 
+    def scenario(self) -> int:
+        """The selected compatibility scenario code (0: vanilla 1337)."""
+        return self.value("new_world.scenario")
+
+    @staticmethod
+    def world_scenario(world: World) -> int:
+        """Scenario code of a recorded or coded world (0 when predating scenarios)."""
+        if world.record is not None:
+            try:
+                return world.record.resolved_settings().new_world.scenario
+            except SettingsError:
+                return scenarios.VANILLA_CODE
+        try:
+            return decode(world.code).settings().new_world.scenario
+        except (WorldCodeError, SettingsError):
+            return scenarios.VANILLA_CODE
+
     def default_value(self, key: str) -> int:
         """The world type's value for the chosen algorithm epoch."""
         world_resources = (
@@ -879,12 +914,40 @@ class Controller:
                         _ = self.changes.pop(res_key, None)
         self._changed()
 
+    def _set_scenario(self, number: int) -> None:
+        if number and self.algorithm < epoch.DAWN_OF_DISCOVERY:
+            return
+        if number != self.value("new_world.scenario"):
+            self._custom_origin()
+        if number == self.default_value("new_world.scenario"):
+            _ = self.changes.pop("new_world.scenario", None)
+        else:
+            self.changes["new_world.scenario"] = number
+        if number != scenarios.VANILLA_CODE:
+            raw = self._continent_document()
+            _ = raw.pop("america", None)
+            for key in REGIONAL_PRESETS:
+                if key in raw:
+                    if raw[key] is not False:
+                        self._regional_drafts[key] = raw.pop(key)
+                    else:
+                        _ = raw.pop(key, None)
+            _ = raw.pop("sea_circumnavigation", None)
+            if raw:
+                self.other_changes["continents"] = raw
+            else:
+                _ = self.other_changes.pop("continents", None)
+        self._changed()
+
     def set_value(self, key: str, number: int) -> None:
         """Change one setting, kept inside its playable range."""
         control = controls.BY_KEY[key]
         number = min(control.high, max(control.low, number))
         if key == "new_world.world_resources":
             self._set_world_resources(number)
+            return
+        if key == "new_world.scenario":
+            self._set_scenario(number)
             return
         if number != self.value(key):
             self._custom_origin()
@@ -1013,6 +1076,8 @@ class Controller:
                     _ = self.changes.pop(f"resources.{name}", None)
                 for region in REGIONAL_PRESETS:
                     self._drop_extra_resources(region)
+            if number < epoch.DAWN_OF_DISCOVERY:
+                _ = self.changes.pop("new_world.scenario", None)
             self._changed()
         return None
 
@@ -1412,6 +1477,18 @@ class Controller:
             )
         if self._missing_drawing(code.settings()):
             return text("needs_land_image")
+        settings = code.settings()
+        if (
+            settings.new_world.scenario != scenarios.VANILLA_CODE
+            and self.game is not None
+            and (
+                missing := service.scenario_problem(
+                    self.game, settings.new_world.scenario, profile=self.profile
+                )
+            )
+            is not None
+        ):
+            return text(ERROR + missing.key, **missing.values)
         return None
 
     def choose_land_image(self, path: Path, continent: str = AMERICA) -> str | None:
@@ -2499,17 +2576,22 @@ class Controller:
         directory = self._profile_dir()
         if directory is None:
             return None
+        scenario = self.world_scenario(world)
         key = (str(directory), world.folder)
         kept = self._playset.get(key)
         if kept is not None and time.monotonic() - kept[0] < PLAYSET_SECONDS:
             return kept[1]
-        found = playset.check(directory, world.folder, workshop=playset.workshop_root(self.game))
+        found = playset.check(
+            directory,
+            world.folder,
+            workshop=playset.workshop_root(self.game),
+            scenario=scenario,
+        )
         self._playset[key] = (time.monotonic(), found)
         return found
 
     def playset_warnings(self, world: World) -> list[str]:
-        """What a world page tells of mods that hide the world's files, one text each: a mod
-        after the world that has files at the same paths, and other ticked RNW worlds."""
+        """What a world page tells of mods that hide or clash with the world, one text each."""
         found = self.playset_check(world)
         if found is None:
             return []
@@ -2523,6 +2605,16 @@ class Controller:
         ]
         if found.other_worlds:
             warnings.append(text("playset_worlds", names=", ".join(found.other_worlds)))
+        if found.missing_required:
+            warnings.append(
+                text("playset_missing_scenario", mods=", ".join(found.missing_required))
+            )
+        if found.wrong_order:
+            warnings.append(text("playset_scenario_order", mods=", ".join(found.wrong_order)))
+        if found.incompatible_mods:
+            warnings.append(
+                text("playset_scenario_conflict", mods=", ".join(found.incompatible_mods))
+            )
         return warnings
 
     def next_step(self, world: World) -> str:
@@ -2549,11 +2641,23 @@ class Controller:
             else:
                 tick = text("tick_self_untick" if others else "tick_self", name=name)
         state = session.game_state(directory)
+        start_year = scenarios.start_year_of(self.world_scenario(world))
         if state is GameState.FRESH:
-            return text("next_fresh", tick=tick) if tick else text("next_fresh_switch")
-        key = {
+            if tick:
+                return (
+                    text("next_fresh", tick=tick)
+                    if start_year == scenarios.DEFAULT_START_YEAR
+                    else text("next_fresh.year", tick=tick, year=start_year)
+                )
+            return (
+                text("next_fresh_switch")
+                if start_year == scenarios.DEFAULT_START_YEAR
+                else text("next_fresh_switch.year", year=start_year)
+            )
+        base_key = {
             GameState.PLAYED: "next_played",
             GameState.CLOSED: "next_start",
             GameState.UNKNOWN: "next_unknown",
         }[state]
-        return " ".join(text(key, tick=tick).split())
+        key = base_key if start_year == scenarios.DEFAULT_START_YEAR else f"{base_key}.year"
+        return " ".join(text(key, tick=tick, year=start_year).split())

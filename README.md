@@ -149,7 +149,7 @@ No Python or Rust installation is required for the [released packages](https://g
 4. Enable the newly created world mod (e.g., *RNW: Small continents 7K3Q*) in your playset — **only one RNW world mod at a time** — and start a new 1337 campaign. *(Do not enable the generator hub item itself in your playset).*
 
 > [!TIP]
-> **Ready-to-play worlds:** If you prefer to jump straight into a game without generating a world, pre-compiled standalone worlds like [The Wall — CWYS](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151) are available directly on the Steam Workshop. Subscribe, enable the world mod in your playset, and start playing immediately.
+> **Ready-to-play worlds:** If you prefer to jump straight into a game without generating a world, a pre-compiled standalone world like [The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740) is available directly on the Steam Workshop. Subscribe, enable the world mod in your playset, and start playing immediately.
 
 > [!NOTE]
 > **Windows:** the generator is unsigned. Smart App Control may block it. No administrator access is required. See [known limitations](docs/known-limitations.md) for platform testing and trust limits.

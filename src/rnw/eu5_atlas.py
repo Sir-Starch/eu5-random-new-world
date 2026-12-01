@@ -28,12 +28,12 @@ from rnw.timing import measured
 
 if TYPE_CHECKING:
     from collections.abc import Collection, Mapping, Sequence
-    from pathlib import Path
 
     from numpy.typing import NDArray
 
     from rnw.eu5_biomes import CellBiomes
     from rnw.eu5_newworld import Plan
+    from rnw.eu5_overlay import GameSource
     from rnw.eu5_start import Country as StartCountry
     from rnw.eu5_start import FinalStartPlan, PopCohort
     from rnw.newworld import NewWorld
@@ -66,7 +66,7 @@ def _field(block: Block, key: str) -> str:
 
 
 def held_countries_from_setup(
-    game_dir: Path,
+    game_dir: GameSource,
     countries_text: str,
     *,
     keys: Collection[str],

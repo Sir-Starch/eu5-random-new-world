@@ -16,7 +16,8 @@ import math
 from dataclasses import dataclass, replace
 from typing import Final, cast
 
-from rnw.epoch import CURRENT, EXTRA_RESOURCES
+from rnw.epoch import CURRENT, DAWN_OF_DISCOVERY, EXTRA_RESOURCES
+from rnw.scenarios import BY_CODE
 from rnw.settings import (
     ALL_RESOURCE_FIELDS,
     EXTRA_AMERICAN_RESOURCES,
@@ -161,6 +162,7 @@ CONTROLS: Final[tuple[Control, ...]] = (
     Control("new_world.reveal_at_start", "map", 0, 1),
     Control("new_world.keep_geography", "map", 0, 1),
     Control("new_world.world_resources", "resources", 0, 1),
+    Control("new_world.scenario", "map", 0, max(BY_CODE)),
     Control(
         "natives.population_permille", "peoples", 250, 3000, factor=1000, decimals=2, unit="times"
     ),
@@ -195,7 +197,7 @@ BY_KEY: Final[dict[str, Control]] = {control.key: control for control in CONTROL
 GROUPS: Final[tuple[str, ...]] = ("wall", "omerika", "land", "map", "peoples", "resources")
 # The checkboxes the new-world page holds itself: the oceans, the reveal and the resource pool.
 PAGE_OPTIONS: Final[frozenset[str]] = frozenset(
-    {"expand_oceans", "reveal_at_start", "keep_geography", "world_resources"}
+    {"expand_oceans", "reveal_at_start", "keep_geography", "world_resources", "scenario"}
 )
 # A world that keeps the real Americas (ADR 0012) generates no land, coast, relief or resource: the
 # groups of those settings, and the quick answers about them, do not apply to it. The reveal is the
@@ -203,7 +205,9 @@ PAGE_OPTIONS: Final[frozenset[str]] = frozenset(
 REAL_AMERICAS_GROUPS: Final[frozenset[str]] = frozenset(
     {"wall", "omerika", "land", "map", "resources"}
 )
-REAL_AMERICAS_KEPT: Final[frozenset[str]] = frozenset({"reveal_at_start", "keep_geography"})
+REAL_AMERICAS_KEPT: Final[frozenset[str]] = frozenset(
+    {"reveal_at_start", "keep_geography", "scenario"}
+)
 REAL_AMERICAS_QUICK: Final[frozenset[str]] = frozenset({"land", "wealth"})
 # Locations of the installed game, which a world that keeps its Americas has (EU5 1.4.x).
 VANILLA_LOCATIONS: Final[int] = 27_312
@@ -266,6 +270,8 @@ def region_value(control: Control, settings: RegionalSettings) -> int:
 def visible(control: Control, preset: str, *, keeps: bool, algorithm: int = CURRENT) -> bool:
     """Whether the window shows ``control`` for the world type ``preset``; ``keeps``: the world
     keeps the real Americas, which only Omerika offers."""
+    if algorithm < DAWN_OF_DISCOVERY and control.field == "scenario":
+        return False
     if algorithm < EXTRA_RESOURCES and (
         control.field == "world_resources"
         or (control.section == "resources" and control.field in EXTRA_AMERICAN_RESOURCES)

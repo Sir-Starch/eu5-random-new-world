@@ -172,12 +172,32 @@
 
   {#if app.newTab === "world"}
     <Section id="new.continents" title={t("continent.title")}>
+      {#if n?.has_scenario}
+        <div class="continent">
+          <div class="continent-head">
+            <span class="key">{t("scenario.title")}</span>
+            <select
+              class="input type"
+              aria-label={t("scenario.title")}
+              title={t("scenario.about")}
+              value={String(n.scenario ?? 0)}
+              disabled={locked}
+              onchange={(event) => app.call("set_value", { key: "new_world.scenario", value: Number(event.currentTarget.value) })}
+            >
+              {#each n.scenarios ?? [] as item (item.code)}
+                <option value={String(item.code)}>{item.label}</option>
+              {/each}
+            </select>
+          </div>
+          {#if n.scenario_about}<p class="hint">{n.scenario_about}</p>{/if}
+        </div>
+      {/if}
       {#each continentKeys as key (key)}
         {@const enabled = !!n?.continents[key]}
         {@const region = n?.regions[key]}
         <div class="continent" class:off={!enabled}>
           <div class="continent-head">
-            <Check checked={enabled} disabled={locked} label={t(`continent.${key}`)}
+            <Check checked={enabled} disabled={locked || (n?.scenario ?? 0) !== 0} label={t(`continent.${key}`)}
               onchange={(value) => app.call("set_continent", { key, value })} />
             {#if enabled && key === "america"}
               <select class="input type" aria-label={t("type")} title={t("type")} value={n?.choice} disabled={locked}

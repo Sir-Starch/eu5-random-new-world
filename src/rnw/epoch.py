@@ -167,6 +167,9 @@ CLEAN_SEAS: Final[int] = (
 )
 AFRICAN_HOLDING_DISCOVERY: Final[int] = 65  # 1.4.0: restored realms know their new provinces.
 EXTRA_RESOURCES: Final[int] = 65  # 1.4.0: missing world resources may join a continent's pool.
+DAWN_OF_DISCOVERY: Final[int] = (
+    65  # 1.4.0: optional 1444 - The Dawn of Discovery scenario compatibility.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -194,6 +197,7 @@ SWITCHES: Final[dict[str, int]] = {
     "CLEAN_SEAS": CLEAN_SEAS,
     "AFRICAN_HOLDING_DISCOVERY": AFRICAN_HOLDING_DISCOVERY,
     "EXTRA_RESOURCES": EXTRA_RESOURCES,
+    "DAWN_OF_DISCOVERY": DAWN_OF_DISCOVERY,
 }
 
 

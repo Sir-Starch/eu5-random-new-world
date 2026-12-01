@@ -175,6 +175,7 @@ def create(  # noqa: PLR0913 - the causal roots and both seeded controls
     seed: int,
     empire_permille: int = 250,
     turbulence: int = 500,
+    end_year: int = END,
     checkpoint: Callable[[], None] = _checkpoint,
 ) -> History:
     """Create causal roots for every supplied actor; no country or population is invented."""
@@ -219,7 +220,8 @@ def create(  # noqa: PLR0913 - the causal roots and both seeded controls
         replace(founding, districts=tuple(sorted(founding.districts)))
         for founding in sorted(foundings, key=lambda founding: founding.key)
     )
-    state = Snapshot(START)
+    start = end_year - (END - START)
+    state = Snapshot(start)
     events: list[Event] = []
     places = {place.key: place for place in geography.districts}
     for founding in canonical:
@@ -237,14 +239,14 @@ def create(  # noqa: PLR0913 - the causal roots and both seeded controls
             founding.seat,
             bootstrap(founding, places, seed),
             founding.technology,
-            START,
+            start,
             key,
             founding.districts,
             society_cause=key,
         )
         event = Event(
             key,
-            START,
+            start,
             Action.FOUNDATION,
             (founding.key,),
             (),
@@ -260,7 +262,7 @@ def create(  # noqa: PLR0913 - the causal roots and both seeded controls
         )
         events.append(event)
     state = _apply(state, events)
-    validate_snapshot(Index(geography, state, checkpoint), state)
+    validate_snapshot(Index(geography, state, checkpoint), state, end_year=end_year)
     history = History(
         geography,
         seed,
@@ -272,7 +274,7 @@ def create(  # noqa: PLR0913 - the causal roots and both seeded controls
     )
     ambitions = seed_events(Context(history, checkpoint), empire_permille, turbulence)
     state = _apply(state, ambitions)
-    validate_snapshot(Index(geography, state, checkpoint), state)
+    validate_snapshot(Index(geography, state, checkpoint), state, end_year=end_year)
     return replace(history, state=state, events=(*events, *ambitions))
 
 
@@ -341,7 +343,7 @@ def advance(
 
 def _advance(context: Context, proposals: Sequence[Proposal]) -> History:  # noqa: C901, PLR0915 - one atomic arbitration
     history, checkpoint = context.history, context.checkpoint
-    require(history.state.year < END, "History already reached 1337")
+    require(history.state.year < history.end_year, f"History already reached {history.end_year}")
     checkpoint()
     proposals = _validate_proposals(context, proposals)
 
@@ -425,7 +427,11 @@ def _advance(context: Context, proposals: Sequence[Proposal]) -> History:  # noq
     state = replace(
         state, year=year, memories=tuple(memory for memory in state.memories if memory.at(year))
     )
-    validate_snapshot(Index(history.geography, state, checkpoint, physical=context.index), state)
+    validate_snapshot(
+        Index(history.geography, state, checkpoint, physical=context.index),
+        state,
+        end_year=history.end_year,
+    )
     return replace(
         history,
         state=state,
@@ -795,7 +801,7 @@ def simulate(
     turbulence = history.turbulence if turbulence is None else turbulence
     require(0 <= turbulence <= PERMILLE, "Invalid historical turbulence")
     context: Context | None = None
-    while history.state.year < END:
+    while history.state.year < history.end_year:
         context = Context(history, checkpoint, previous=context)
         proposals = (
             policy(context) if policy is not None else propose(context, turbulence=turbulence)
@@ -812,6 +818,7 @@ def validate_history(history: History, *, checkpoint: Callable[[], None] = _chec
         seed=history.seed,
         empire_permille=history.empire_permille,
         turbulence=history.turbulence,
+        end_year=history.end_year,
         checkpoint=checkpoint,
     )
     seen: dict[str, Event] = {}

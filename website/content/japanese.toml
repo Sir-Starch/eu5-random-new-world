@@ -1,4 +1,4 @@
-source = "852be0f3a33f039d"
+source = "72e48cc4ed5e6463"
 
 [meta]
 title = "Random New World · プレイヤーガイド"
@@ -43,7 +43,7 @@ lead = "最初のキャンペーンなら初期設定で十分です。このペ
 "4_text" = "{game:mods_dlcs}で新しいワールド（例：**RNW: Small continents 7K3Q**）にチェックを入れ、{game:apply}を押して1337年の新規キャンペーンを始めます。"
 "4_note" = "**Random New World (RNW)** 自体にはチェックを入れないでください。中身は生成ツールだけです。キャンペーンに必要なものはすべてワールドModに入っています。"
 ready_title = "すぐに遊びたいなら"
-ready_text = "完成済みのワールドを購読すれば、生成ツールは不要です。[The Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151) は越えるべき山の障壁、[Seas & Islands](https://steamcommunity.com/sharedfiles/filedetails/?id=3836463904) は航海する島々の海です。"
+ready_text = "完成済みのワールドを購読すれば、生成ツールは不要です。[The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740) は深い海峡に貫かれた曲がりくねった大陸です。"
 
 [rules]
 title = "遊ぶ前に"
@@ -119,6 +119,8 @@ pillars = "Across the Pillars"
 pillars_text = "対応しており、必須ではありません。新世界への遠征と財宝船団は生成した地図を使います。"
 refined = "Refined Colonization"
 refined_text = "互換性があります。読み込み順：Refined Colonizationが先、ワールドModが後です。"
+just_goods = "Just Goods"
+just_goods_text = "互換性があります（[Steamワークショップ](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314)）。"
 multiplayer = "マルチプレイ"
 multiplayer_text = "対応しており、コミュニティで動作確認済みです。全員が同じゲームバージョン、同じワールドMod、同じほかのModを使う必要があります。"
 ironman = "鉄人と実績"

@@ -278,8 +278,12 @@ def _validate_population(index: Index, state: Snapshot) -> None:
     )
 
 
-def validate_snapshot(index: Index, state: Snapshot) -> None:
-    require(START <= state.year <= END and (state.year - START) % YEARS == 0, "Invalid round")
+def validate_snapshot(index: Index, state: Snapshot, *, end_year: int = END) -> None:
+    start = end_year - (END - START)
+    require(
+        start <= state.year <= end_year and (state.year - start) % YEARS == 0,
+        "Invalid round",
+    )
     unique((actor.key for actor in state.actors), "actor")
     unique((holding.district for holding in state.holdings), "holding")
     require(
@@ -289,7 +293,7 @@ def validate_snapshot(index: Index, state: Snapshot) -> None:
     for actor in state.actors:
         validate_society(actor.society)
         require(
-            START <= actor.born <= state.year
+            start <= actor.born <= state.year
             and bool(actor.origin)
             and bool(actor.society_cause)
             and actor.technology >= 0
@@ -373,7 +377,7 @@ def validate_snapshot(index: Index, state: Snapshot) -> None:
             memory.first in index.actors
             and memory.second in index.actors
             and memory.first != memory.second
-            and START <= memory.year <= state.year
+            and start <= memory.year <= state.year
             and 0 < memory.weight <= PERMILLE
             and memory.decay >= 0
             and bool(memory.cause),

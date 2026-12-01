@@ -21,7 +21,9 @@ These limits apply to **RNW 1.3.0 / epoch 64**. For installation and everyday us
 - **Other mods can conflict.** Map overhauls and mods replacing generated continents'
   geography or content are the main risk; compatibility with arbitrary mod
   combinations is not guaranteed. Refined Colonization is supported with this
-  load order: **Refined Colonization → generated RNW world mod**. If the New World
+  load order: **Refined Colonization → generated RNW world mod**.
+  [Just Goods](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314) is
+  also supported. If the New World
   shows Clay everywhere and its climate, vegetation and topography map modes are empty,
   the game has not read the world's location data; see
   [troubleshooting](generator-guide.md#the-new-world-is-all-clay-or-its-map-modes-are-empty).

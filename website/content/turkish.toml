@@ -1,4 +1,4 @@
-source = "852be0f3a33f039d"
+source = "72e48cc4ed5e6463"
 
 [meta]
 title = "Random New World · Oyuncu rehberi"
@@ -43,7 +43,7 @@ lead = "İlk sefer için varsayılan ayarlar yeterlidir. Bu sayfadaki geri kalan
 "4_text" = "{game:mods_dlcs} menüsünde yeni dünyanızı, örneğin **RNW: Small continents 7K3Q** modunu işaretleyin, {game:apply} düğmesine tıklayın ve 1337’de yeni bir sefer başlatın."
 "4_note" = "**Random New World (RNW)** modunun kendisini işaretlemeyin: içinde yalnızca oluşturucu var. Dünya modunuz seferin ihtiyaç duyduğu her şeyi içerir."
 ready_title = "Hemen oynamak mı istiyorsunuz?"
-ready_text = "Oluşturucuya gerek olmadan hazır bir dünyaya abone olun: [The Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151), aşılacak bir dağ engeli, ya da [Seas & Islands](https://steamcommunity.com/sharedfiles/filedetails/?id=3836463904), yelken açılacak bir ada denizi."
+ready_text = "Oluşturucuya gerek olmadan hazır bir dünyaya abone olun: [The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740), derin kanallarla bölünmüş kıvrımlı bir kara parçası."
 
 [rules]
 title = "Oynamadan önce"
@@ -119,6 +119,8 @@ pillars = "Across the Pillars"
 pillars_text = "Desteklenir ve isteğe bağlıdır. Yeni Dünya keşifleri ve hazine filoları oluşturulan haritayı kullanır."
 refined = "Refined Colonization"
 refined_text = "Uyumlu. Yükleme sırası: önce Refined Colonization, sonra dünya modunuz."
+just_goods = "Just Goods"
+just_goods_text = "Uyumlu ([Steam Atölyesi](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314))."
 multiplayer = "Çok oyunculu"
 multiplayer_text = "Desteklenir ve topluluk tarafından test edildi. Her oyuncunun aynı oyun sürümüne, aynı dünya moduna ve aynı diğer modlara ihtiyacı vardır."
 ironman = "Tek Şans ve başarımlar"

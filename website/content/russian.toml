@@ -1,4 +1,4 @@
-source = "852be0f3a33f039d"
+source = "72e48cc4ed5e6463"
 
 [meta]
 title = "Random New World · Руководство игрока"
@@ -43,7 +43,7 @@ lead = "Для первой кампании хватит настроек по 
 "4_text" = "В меню {game:mods_dlcs} отметьте новый мир, например **RNW: Small continents 7K3Q**, нажмите {game:apply} и начните новую кампанию с 1337 года."
 "4_note" = "Сам мод **Random New World (RNW)** не включайте: в нём только генератор. В моде мира есть всё, что нужно для кампании."
 ready_title = "Хотите сразу играть?"
-ready_text = "Подпишитесь на готовый мир, генератор не нужен: [The Wall](https://steamcommunity.com/sharedfiles/filedetails/?id=3832180151) — горный барьер, который нужно преодолеть, или [Seas & Islands](https://steamcommunity.com/sharedfiles/filedetails/?id=3836463904) — море островов, по которому нужно плыть."
+ready_text = "Подпишитесь на готовый мир, генератор не нужен: [The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740) — извилистый материк, рассечённый глубокими проливами."
 
 [rules]
 title = "Перед игрой"
@@ -119,6 +119,8 @@ pillars = "Across the Pillars"
 pillars_text = "Поддерживается, но не обязательно. Экспедиции в Новый Свет и флоты сокровищ используют созданную карту."
 refined = "Refined Colonization"
 refined_text = "Совместим. Порядок загрузки: сначала Refined Colonization, затем ваш мод мира."
+just_goods = "Just Goods"
+just_goods_text = "Совместим ([Мастерская Steam](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314))."
 multiplayer = "Мультиплеер"
 multiplayer_text = "Поддерживается и проверен сообществом. Всем игрокам нужны одна версия игры, один мод мира и одинаковые прочие моды."
 ironman = "Железная воля и достижения"

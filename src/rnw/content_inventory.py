@@ -22,6 +22,7 @@ from typing import TYPE_CHECKING, Final
 
 from rnw.eu5_canvas import NEW_WORLD
 from rnw.eu5_natives import COUNTRY_DIR
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.eu5_remap import script_files
 from rnw.eu5_rewrite import prune_setup, retain_country_territory
 from rnw.geography import read_locations
@@ -31,7 +32,6 @@ from rnw.progress import checkpoint
 if TYPE_CHECKING:
     from collections.abc import Iterable, Mapping
     from collections.abc import Set as AbstractSet
-    from pathlib import Path
 
     from rnw.geography import Location
 
@@ -135,7 +135,7 @@ def world_footprint(
 
 
 def read_footprint(
-    game_dir: Path,
+    game_dir: GameSource,
     *,
     continents: AbstractSet[str] = AMERICAN_FOOTPRINT,
     replacement_capitals: Mapping[str, str] | None = None,
@@ -149,8 +149,11 @@ def read_footprint(
     with replacement capitals inventories direct country removals after retaining surviving
     holdings. It leaves the ruler, dynasty and other setup dependencies for a separate audit.
     """
+    overlay = from_game(game_dir)
     locations = [
-        item for item in read_locations(game_dir / DEFINITIONS) if item.continent in continents
+        item
+        for item in read_locations(overlay.game_dir / DEFINITIONS)
+        if item.continent in continents
     ]
     keys = {
         "location": frozenset(item.key for item in locations),
@@ -159,23 +162,20 @@ def read_footprint(
         "region": frozenset(item.region for item in locations),
         "subcontinent": frozenset(item.subcontinent for item in locations),
     }
-    setup_dir = game_dir / SETUP_DIR
     removed = set(keys["location"]) | set(keys["province"])
     if replacement_capitals is None:
-        setup = {
-            path.name: path.read_text(encoding="utf-8-sig")
-            for path in sorted(setup_dir.glob("*.txt"))
-        }
+        setup = overlay.dir_texts(SETUP_DIR, "*.txt")
     else:
         source = "10_countries.txt"
-        text = (setup_dir / source).read_text(encoding="utf-8-sig")
+        text = overlay.read_text(f"{SETUP_DIR}/{source}")
         country_setup = retain_country_territory(text, removed, replacement_capitals)
         setup = {source: country_setup}
     result = prune_setup(setup, removed, {})
     defined: set[str] = set()
-    for path in sorted((game_dir / COUNTRY_DIR).glob("*.txt")):
-        text = path.read_text(encoding="utf-8-sig")
-        defined |= {entry.key for entry in parse(text).entries if entry.key}
+    for text in overlay.dir_texts(COUNTRY_DIR, "*.txt").values():
+        defined |= {
+            entry.key.removeprefix("REPLACE:") for entry in parse(text).entries if entry.key
+        }
     return Footprint(keys, frozenset(result.removed_ids & defined))
 
 
@@ -272,7 +272,7 @@ def lost_states(objects: Mapping[str, str], retired: Iterable[str]) -> dict[str,
 
 
 def scan(
-    game_dir: Path,
+    game_dir: GameSource,
     footprint: Footprint,
     retired: Mapping[str, Iterable[str]] | None = None,
     *,
@@ -286,12 +286,13 @@ def scan(
     sets is a consumer of kind ``state``. The files are parsed into ``trees``, when given, for
     the checks that read them again.
     """
+    overlay = from_game(game_dir)
     trees = Trees() if trees is None else trees
     parsed: dict[str, tuple[str, Block]] = {}
     keywords: set[str] = set()
-    for relative, path in script_files(game_dir).items():
+    for relative, path in script_files(overlay).items():
         checkpoint()
-        text = path.read_text(encoding="utf-8-sig")
+        text = overlay.read_layer_aware(path, f"game/{relative}")
         parsed[relative] = (text, trees.of(text))
         keywords |= _keys(parsed[relative][1])
     words = frozenset(keywords)

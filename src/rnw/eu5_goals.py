@@ -21,11 +21,11 @@ from typing import TYPE_CHECKING, Final
 
 from rnw.content import REGIONAL_REALM
 from rnw.eu5_formation import key_of, potential, territory
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.formations import BY_FAMILY
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from pathlib import Path
 
     from rnw.content import Formation
     from rnw.eu5_formation import Identity
@@ -49,13 +49,14 @@ class GoalError(ValueError):
     """An age or an AI personality that the goals lean on is gone from the installation."""
 
 
-def check_installation(game_dir: Path) -> None:
+def check_installation(game_dir: GameSource) -> None:
     """Raise unless the ages and the AI personality the goals name are defined."""
+    overlay = from_game(game_dir)
     defined = {
         line.split("=")[0].strip()
         for directory in (AGES_DIR, PERSONALITIES_DIR)
-        for path in sorted((game_dir / directory).glob("*.txt"))
-        for line in path.read_text(encoding="utf-8-sig").splitlines()
+        for text in overlay.dir_texts(directory, "*.txt").values()
+        for line in text.splitlines()
         if "=" in line and not line.startswith(("\t", " "))
     }
     for needed in (SECOND_AGE, *AGES.values(), ISOLATIONIST):

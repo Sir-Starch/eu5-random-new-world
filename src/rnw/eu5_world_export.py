@@ -38,6 +38,8 @@ def export_world(  # noqa: PLR0913 - the CLI contract names each input.
     land_mask: LandMask | None = None,
     regional_masks: Mapping[str, LandMask] | None = None,
     cache_dir: Path | None = None,
+    profile: Path | None = None,
+    scenario_mods: Mapping[str, Path] | None = None,
 ) -> dict[str, object]:
     """Generate, validate and stage one world's mod bundle; return its report."""
     keeps_america = settings.continents.america and bool(settings.new_world.keep_geography)
@@ -58,6 +60,8 @@ def export_world(  # noqa: PLR0913 - the CLI contract names each input.
             world_code=world_code,
             world_label=world_label,
             cache_dir=cache_dir,
+            profile=profile,
+            scenario_mods=scenario_mods,
         )
     return export_new_world(
         game_dir,
@@ -74,4 +78,6 @@ def export_world(  # noqa: PLR0913 - the CLI contract names each input.
         land_mask=land_mask,
         regional_masks=regional_masks,
         cache_dir=cache_dir,
+        profile=profile,
+        scenario_mods=scenario_mods,
     )

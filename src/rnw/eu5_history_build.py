@@ -18,6 +18,7 @@ from rnw.epoch import CURRENT
 from rnw.eu5_history import BootstrapInputs, bootstrap_history, installed_rules
 from rnw.eu5_history_plan import ProjectionInputs, project_start
 from rnw.history_engine import simulate
+from rnw.history_model import END
 from rnw.history_routes import PhysicalMap, physical_routes, routed_graph
 from rnw.parallel import collector_paused
 from rnw.progress import checkpoint
@@ -49,6 +50,7 @@ def build_history_start(  # noqa: PLR0913 - the bridge needs the complete genera
     seed: int,
     loc_keys: KeySpace,
     algorithm: int = CURRENT,
+    end_year: int = END,
     selection: Collection[int] | None = None,
     routes: Sequence[Route] | None = None,
 ) -> FinalStartPlan:
@@ -65,6 +67,7 @@ def build_history_start(  # noqa: PLR0913 - the bridge needs the complete genera
             seed=seed,
             loc_keys=loc_keys,
             algorithm=algorithm,
+            end_year=end_year,
             selection=selection,
             routes=routes,
         )
@@ -81,6 +84,7 @@ def _build_history_start(  # noqa: PLR0913 - as build_history_start
     seed: int,
     loc_keys: KeySpace,
     algorithm: int = CURRENT,
+    end_year: int = END,
     selection: Collection[int] | None = None,
     routes: Sequence[Route] | None = None,
 ) -> FinalStartPlan:
@@ -176,6 +180,7 @@ def _build_history_start(  # noqa: PLR0913 - as build_history_start
         seed=seed,
         empire_permille=settings.empire_permille,
         turbulence=settings.turbulence_permille,
+        end_year=end_year,
         checkpoint=checkpoint,
     )
     history = simulate(root.history, checkpoint=checkpoint)

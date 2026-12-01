@@ -5,11 +5,11 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.pdx import Block, parse
 
 if TYPE_CHECKING:
     from collections.abc import Mapping, Sequence
-    from pathlib import Path
 
 AI_SETUP: Final[str] = "game/main_menu/setup/1337/26_ai_personalities.txt"
 AI_DEFINITIONS: Final[str] = "game/in_game/common/ai_personalities"
@@ -67,17 +67,18 @@ class AiDecision:
     context: CountryContext
 
 
-def vanilla_profiles(game_dir: Path) -> tuple[str, ...]:
+def vanilla_profiles(game_dir: GameSource) -> tuple[str, ...]:
     """Read installed assignments and include the profile marked as the vanilla default."""
-    setup = (game_dir / AI_SETUP).read_text(encoding="utf-8-sig")
-    files = sorted((game_dir / AI_DEFINITIONS).glob("*.txt"))
+    overlay = from_game(game_dir)
+    setup = overlay.read_text(AI_SETUP)
+    files = list(overlay.files_in(AI_DEFINITIONS, "*.txt").values())
     if not files:
         message = f"No AI-personality definitions under {AI_DEFINITIONS}"
         raise AiPersonalityError(message)
     definitions = {
         entry.key: entry.value
         for path in files
-        for entry in parse(path.read_text(encoding="utf-8-sig")).entries
+        for entry in parse(overlay.read_layer_aware(path, AI_DEFINITIONS)).entries
         if entry.key is not None and isinstance(entry.value, Block)
     }
     root = parse(setup).block("countries", "countries")

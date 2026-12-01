@@ -3766,3 +3766,90 @@ text = '''Wino'''
 source = "315ae64b7c4b8091"
 text = '''Względna waga rozmieszczenia w porównaniu z grą podstawową. 0 usuwa ten surowiec.'''
 
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''Scenariusz'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''Bazowa data startu lub mod scenariuszowy.'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''Scenariusz'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''Wybierz datę startu lub mod, dla którego tworzony jest ten świat.'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''Vanilla (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''Standardowy start EU5 w 1337 roku z opcjonalnym generowaniem Afryki i Oceanii.'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "f82f8ea5242e78cf"
+text = '''Tryb zgodności z modem 1444 — The Dawn of Discovery (tylko Ameryka; zachowuje Stary Świat, Afrykę i Oceanię z 1444 r.).'''
+
+["error.scenario.missing"]
+source = "4b9addbb84ee3e6e"
+text = '''Nie udało się znaleźć {mod} (ID Warsztatu {workshop_id}). Zainstaluj lub zasubskrybuj mod albo wskaż jego folder.'''
+
+["error.scenario.invalid"]
+source = "909a3d51a924aefb"
+text = '''Folder dla {mod} ({path}) nie zawiera plików modu EU5.'''
+
+["playset_missing_scenario"]
+source = "17bf4ace2ccb96db"
+text = '''Ten świat jest przeznaczony dla {mods}, który nie jest włączony w aktywnym zestawie modów. Włącz {mods} przed tym światem w zestawie, aby EU5 wczytał jego datę startu i układ.'''
+
+["playset_scenario_order"]
+source = "ae3b0b6cab0251fa"
+text = '''{mods} ładuje się w twoim zestawie modów po tym świecie i nadpisuje układ oraz skrypty wygenerowanego Nowego Świata. Przenieś {mods} przed ten świat w kolejności ładowania.'''
+
+["playset_scenario_conflict"]
+source = "ec72b573d4170660"
+text = '''W aktywnym zestawie modów włączono {mods}, ale ten świat jest przeznaczony dla standardowego startu 1337. Odznacz {mods} albo wygeneruj świat dla tego modu.'''
+
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''Społeczeństwo w {year} roku'''
+
+["history.fulfilled.year"]
+source = "348ec7824eebad41"
+text = '''istnieje w {year} roku'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''nie istnieje w {year} roku'''
+
+["history.society_note.year"]
+source = "8078f4e6941b517a"
+text = '''Rząd, ranga i wartości społeczne tego państwa w {year} roku, tak jak pokazuje je gra, oraz wydarzenie, które jako ostatnie ukształtowało każdą wartość.'''
+
+["next_fresh.year"]
+source = "c3efe267aac97494"
+text = '''W EU5: {tick} To przeładuje mody. Potem rozpocznij nową grę w {year} r.'''
+
+["next_fresh_switch.year"]
+source = "a6cbf0b9561d85af"
+text = '''W EU5 przełącz się na inny zestaw modów i z powrotem na swój, co przeładuje mody, a potem rozpocznij nową grę w {year} r.'''
+
+["next_played.year"]
+source = "7085e58daa43894c"
+text = '''Od uruchomienia EU5 już grałeś, a inny świat uruchomiony potem wywoła awarię gry. Zamknij EU5 i uruchom ją ponownie. {tick} Potem rozpocznij nową grę w {year} r.'''
+
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''Uruchom EU5. {tick} Potem rozpocznij nową grę w {year} r.'''
+
+["next_unknown.year"]
+source = "db8d6905f30db99d"
+text = '''{tick} Następnie, jeśli od uruchomienia EU5 nie rozpoczęto żadnej gry, przełącz się na inny zestaw modów i z powrotem, a potem rozpocznij nową grę w {year} r.; w przeciwnym razie najpierw uruchom EU5 ponownie.'''

@@ -31,7 +31,7 @@ from typing import TYPE_CHECKING, Final
 from rnw.record import Manifest
 
 if TYPE_CHECKING:
-    from collections.abc import Generator, Iterable
+    from collections.abc import Generator, Iterable, Mapping
 
 HASH_BLOCK: Final[int] = 1 << 20
 WRITING: Final[int] = os.O_WRONLY | os.O_RDWR
@@ -41,28 +41,65 @@ class InputsFrozenError(RuntimeError):
     """A game file was opened after the recording of the inputs ended."""
 
 
-class InputRecorder:
-    """The game files opened under one folder, while it is active."""
+def _prefixes_for(folder: Path) -> tuple[str, ...]:
+    given = os.fspath(folder).rstrip("/\\")
+    absolute = str(Path(folder).absolute()).rstrip("/\\")
+    return tuple(sorted({given + os.sep, absolute + os.sep}, key=len, reverse=True))
 
-    def __init__(self, game_dir: Path) -> None:
-        given = os.fspath(game_dir).rstrip("/\\")
-        absolute = str(Path(game_dir).absolute()).rstrip("/\\")
-        self._prefixes: tuple[str, ...] = tuple({given + os.sep, absolute + os.sep})
+
+def _resolve_input(
+    game_dir: Path, relative: str, extra_roots: Mapping[str, Path] | None = None
+) -> Path | None:
+    if extra_roots:
+        for key, root in sorted(extra_roots.items(), key=lambda item: len(item[0]), reverse=True):
+            if relative == key:
+                return root
+            if relative.startswith(f"{key}/"):
+                return root / relative[len(key) + 1 :]
+        if relative.startswith("mods/"):
+            return None
+    return game_dir / relative
+
+
+class InputRecorder:
+    """The game files opened under one folder (and optional extra mod folders), while active."""
+
+    def __init__(self, game_dir: Path, *, extra_roots: Mapping[str, Path] | None = None) -> None:
+        self._prefixes: tuple[str, ...] = _prefixes_for(game_dir)
+        self._extra: tuple[tuple[str, tuple[str, ...]], ...] = tuple(
+            (key, _prefixes_for(root))
+            for key, root in sorted(
+                (extra_roots or {}).items(), key=lambda item: len(item[0]), reverse=True
+            )
+        )
+        self._extra_roots: dict[str, Path] = dict(extra_roots or {})
         self._lock: threading.Lock = threading.Lock()
         self._seen: set[str] = set()
         self._directories: set[str] = set()
         self._frozen: bool = False
 
     def note(self, path: str, *, directory: bool = False) -> None:
-        """Record ``path`` if it is a file under the game folder; refuse a new one once frozen."""
-        for prefix in self._prefixes:
-            if directory and path.rstrip("/\\") == prefix.rstrip("/\\"):
-                relative = "."
+        """Record ``path`` if it is a file under the game or extra roots; refuse after freeze."""
+        relative: str | None = None
+        for key, prefixes in self._extra:
+            for prefix in prefixes:
+                if directory and path.rstrip("/\\") == prefix.rstrip("/\\"):
+                    relative = key
+                    break
+                if path.startswith(prefix):
+                    relative = f"{key}/{PurePath(path[len(prefix) :]).as_posix()}"
+                    break
+            if relative is not None:
                 break
-            if path.startswith(prefix):
-                relative = PurePath(path[len(prefix) :]).as_posix()
-                break
-        else:
+        if relative is None:
+            for prefix in self._prefixes:
+                if directory and path.rstrip("/\\") == prefix.rstrip("/\\"):
+                    relative = "."
+                    break
+                if path.startswith(prefix):
+                    relative = PurePath(path[len(prefix) :]).as_posix()
+                    break
+        if relative is None:
             return
         with self._lock:
             seen = self._directories if directory else self._seen
@@ -72,11 +109,14 @@ class InputRecorder:
             seen.add(relative)
 
     def manifest(self, game_dir: Path, *, workers: int) -> Manifest:
-        files = hash_files(game_dir, self.freeze(), workers=workers)
-        return Manifest(
-            files.files,
-            {name: directory_hash(game_dir / name) for name in sorted(self._directories)},
-        )
+        extra = self._extra_roots or None
+        files = hash_files(game_dir, self.freeze(), workers=workers, extra_roots=extra)
+        dirs: dict[str, str] = {}
+        for name in sorted(self._directories):
+            resolved = _resolve_input(game_dir, name, extra)
+            if resolved is not None:
+                dirs[name] = directory_hash(resolved)
+        return Manifest(files.files, dirs)
 
     def freeze(self) -> list[str]:
         """End the recording; the game files seen, relative to the game folder, in POSIX form."""
@@ -106,9 +146,11 @@ def _audit(event: str, arguments: tuple[object, ...]) -> None:
 
 
 @contextmanager
-def recording(game_dir: Path) -> Generator[InputRecorder]:
-    """Record the game files opened under ``game_dir`` while the block runs."""
-    recorder = InputRecorder(game_dir)
+def recording(
+    game_dir: Path, *, extra_roots: Mapping[str, Path] | None = None
+) -> Generator[InputRecorder]:
+    """Record the game files opened under ``game_dir`` (and extra mod roots) while active."""
+    recorder = InputRecorder(game_dir, extra_roots=extra_roots)
     with _ACTIVE_LOCK:
         if not _INSTALLED:
             sys.addaudithook(_audit)
@@ -121,7 +163,12 @@ def recording(game_dir: Path) -> Generator[InputRecorder]:
             _ACTIVE.remove(recorder)
 
 
-def note_manifest(game_dir: Path, manifest: Manifest) -> None:
+def note_manifest(
+    game_dir: Path,
+    manifest: Manifest,
+    *,
+    extra_roots: Mapping[str, Path] | None = None,
+) -> None:
     """Replay verified cache dependencies so a world records the same inputs on a hit.
 
     Hash memoization may avoid opening a file during verification; its dependency still
@@ -129,9 +176,13 @@ def note_manifest(game_dir: Path, manifest: Manifest) -> None:
     """
     for recorder in tuple(_ACTIVE):
         for name in manifest.files:
-            recorder.note(str(game_dir / name))
+            resolved = _resolve_input(game_dir, name, extra_roots)
+            if resolved is not None:
+                recorder.note(str(resolved))
         for name in manifest.directories:
-            recorder.note(str(game_dir / name), directory=True)
+            resolved = _resolve_input(game_dir, name, extra_roots)
+            if resolved is not None:
+                recorder.note(str(resolved), directory=True)
 
 
 # Digests of files already read, by path, size and times: comparing several worlds with the
@@ -171,10 +222,22 @@ def directory_hash(path: Path) -> str:
     return hashlib.sha256(listing).hexdigest()
 
 
-def hash_files(game_dir: Path, relatives: Iterable[str], *, workers: int) -> Manifest:
-    """The manifest of ``relatives`` under ``game_dir``, hashed by ``workers`` threads."""
+def hash_files(
+    game_dir: Path,
+    relatives: Iterable[str],
+    *,
+    workers: int,
+    extra_roots: Mapping[str, Path] | None = None,
+) -> Manifest:
+    """The manifest of ``relatives`` under ``game_dir`` (and extra roots), hashed in parallel."""
     names = sorted(relatives)
-    paths = [game_dir / name for name in names]
+    paths: list[Path] = []
+    for name in names:
+        resolved = _resolve_input(game_dir, name, extra_roots)
+        if resolved is None:
+            message = f"Missing root for manifest input: {name}"
+            raise FileNotFoundError(message)
+        paths.append(resolved)
     if workers <= 1:
         hashes = [file_hash(path) for path in paths]
     else:
@@ -196,19 +259,30 @@ class Comparison:
         return not self.missing and not self.changed
 
 
-def compare(game_dir: Path, manifest: Manifest, *, workers: int) -> Comparison:
+def compare(
+    game_dir: Path,
+    manifest: Manifest,
+    *,
+    workers: int,
+    extra_roots: Mapping[str, Path] | None = None,
+) -> Comparison:
     """Compare the game's files with ``manifest``: the files gone and the files that changed.
 
     A file the world did not read, such as one a patch added to a folder it lists, is not seen
     here; rebuilding the world (``rnw verify-world``) is the check that sees it.
     """
-    present = [name for name in manifest.files if (game_dir / name).is_file()]
+    present = [
+        name
+        for name in manifest.files
+        if (resolved := _resolve_input(game_dir, name, extra_roots)) is not None
+        and resolved.is_file()
+    ]
     missing = sorted(set(manifest.files) - set(present))
-    now = hash_files(game_dir, present, workers=workers)
+    now = hash_files(game_dir, present, workers=workers, extra_roots=extra_roots)
     changed = sorted(name for name in present if now.files[name] != manifest.files[name])
     for name, digest in manifest.directories.items():
-        directory = game_dir / name
-        if not directory.is_dir():
+        directory = _resolve_input(game_dir, name, extra_roots)
+        if directory is None or not directory.is_dir():
             missing.append(f"{name}/")
         elif directory_hash(directory) != digest:
             changed.append(f"{name}/")

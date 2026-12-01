@@ -49,6 +49,10 @@ export interface ValueState {
 
 export interface NewState {
   continents: Record<string, boolean>;
+  scenario?: number;
+  has_scenario?: boolean;
+  scenarios?: { code: number; key: string; label: string; year: number }[];
+  scenario_about?: string;
   sea_circumnavigation?: boolean | null;
   regional_types: string[];
   regions: Record<string, { preset: string; morocco: string; mamluks: string; require_asia_connection: boolean; require_vanilla_asia_connection: boolean; iberia_connection: string; keep: string[]; realm_options: string[]; realm_names: Record<string, string>; controls: ControlInfo[]; values: Record<string, ValueState>; quick: Record<string, string | null>; changed: number; reveal: boolean; world_resources?: boolean; has_world_resources?: boolean }>;
@@ -149,6 +153,8 @@ export interface WorldState {
   code: string;
   preset: string;
   type: string;
+  scenario?: number;
+  scenario_label?: string;
   seed: string;
   custom: string;
   created: number;
@@ -303,6 +309,7 @@ export interface HistoryDossier {
   /** The title of the game's Our History and its story in paragraphs (`history_story`). */
   story_title?: string;
   story?: string[];
+  year?: number;
 }
 
 /** A region's ownership changes, shared inheritances and aims (`history_presenter.RegionHistory`). */
@@ -310,6 +317,7 @@ export interface HistoryRegion {
   changes: {year: number; count: number; place: number}[];
   heritage: {labels: string[]; members: {name: string; place: number}[]}[];
   ambitions: {kind: string; label: string; name: string; place: number; realized: boolean}[];
+  year?: number;
 }
 
 export interface AtlasBundle {

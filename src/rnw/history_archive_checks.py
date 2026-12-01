@@ -7,7 +7,7 @@ from collections import Counter, defaultdict
 from typing import TYPE_CHECKING, cast
 
 from rnw.history_archive import AXES, MAX_DEPTH, UNWRITTEN, HistoryArchiveError
-from rnw.history_model import END, START, Action, Outcome, Tenure, TrajectoryKind
+from rnw.history_model import Action, Outcome, Tenure, TrajectoryKind
 from rnw.history_text import LIMIT
 from rnw.history_values import AXES as VALUE_AXES
 from rnw.history_values import BOUND, SHOWN
@@ -25,13 +25,14 @@ def _require(condition: bool, message: str) -> None:  # noqa: FBT001 - validatio
 
 def validate(record: Archive, links: AtlasLinks) -> None:
     """Check references, lifetimes, causal order and sparse ownership replay."""
+    start, end_year = record.start, record.end
     actors, events = record.actors, record.events
     _require(bool(re.fullmatch(r"[0-9a-f]{64}", record.digest)), "Invalid history digest")
     _require(bool(actors) == bool(events), "History has no foundation")
     _require(len(links.keys) == len(links.owners), "History atlas columns differ")
     depths: list[int] = []
     for index, event in enumerate(events):
-        _require(START <= event.year <= END, "History date is outside its record")
+        _require(start <= event.year <= end_year, "History date is outside its record")
         _require(len(set(event.causes)) == len(event.causes), "Repeated historical cause")
         _require(all(0 <= cause < index for cause in event.causes), "Cyclic or missing cause")
         _require(all(events[cause].year <= event.year for cause in event.causes), "Future cause")
@@ -51,7 +52,8 @@ def validate(record: Archive, links: AtlasLinks) -> None:
         for actor in event.actors:
             person = actors[actor]
             _require(
-                person.born <= event.year <= (person.ended or END), "Event outside actor lifetime"
+                person.born <= event.year <= (person.ended or end_year),
+                "Event outside actor lifetime",
             )
         _require(
             event.outcome is Outcome.ACCEPTED or not (event.created or event.retired),
@@ -59,7 +61,10 @@ def validate(record: Archive, links: AtlasLinks) -> None:
         )
     for index, actor in enumerate(actors):
         _require(actor.seat in links.land, "Actor has an invalid seat")
-        _require(START <= actor.born <= (actor.ended or END) <= END, "Invalid actor lifetime")
+        _require(
+            start <= actor.born <= (actor.ended or end_year) <= end_year,
+            "Invalid actor lifetime",
+        )
         _require(0 <= actor.origin < len(events), "Missing actor origin")
         origin = events[actor.origin]
         _require(
@@ -80,16 +85,17 @@ def validate(record: Archive, links: AtlasLinks) -> None:
             _require(
                 actor.end_cause is not None and 0 <= actor.end_cause < len(events), "Missing ending"
             )
-            end = events[cast("int", actor.end_cause)]
+            ended_event = events[cast("int", actor.end_cause)]
             _require(
-                end.year == actor.ended and index in end.retired, "Ending does not retire actor"
+                ended_event.year == actor.ended and index in ended_event.retired,
+                "Ending does not retire actor",
             )
         _require(len(actor.axis_causes) == len(AXES), "Incomplete society profile")
         for cause in actor.axis_causes:
             _require(0 <= cause < len(events), "Missing profile cause")
             _require(
                 index in events[cause].actors + events[cause].created
-                and actor.born <= events[cause].year <= (actor.ended or END),
+                and actor.born <= events[cause].year <= (actor.ended or end_year),
                 "Profile cause outside actor lifetime",
             )
     _ownership(record, links)
@@ -130,7 +136,7 @@ def _ownership(record: Archive, links: AtlasLinks) -> None:
     for place, actor in record.initial:
         _require(place in links.land and place not in owners, "Invalid initial ownership")
         _require(
-            0 <= actor < len(record.actors) and record.actors[actor].born == START,
+            0 <= actor < len(record.actors) and record.actors[actor].born == record.start,
             "Invalid founding owner",
         )
         owners[place] = actor

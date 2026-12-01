@@ -19,6 +19,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, cast
 
+from rnw import scenarios
 from rnw.app import install, session
 
 if TYPE_CHECKING:
@@ -45,11 +46,20 @@ class Check:
     other_worlds: tuple[str, ...] = ()
     replacements: tuple[Replacement, ...] = ()
     unread: tuple[str, ...] = ()
+    missing_required: tuple[str, ...] = ()
+    wrong_order: tuple[str, ...] = ()
+    incompatible_mods: tuple[str, ...] = ()
 
     @property
     def clear(self) -> bool:
         """Whether nothing found can hide the world's files."""
-        return not self.other_worlds and not self.replacements
+        return not (
+            self.other_worlds
+            or self.replacements
+            or self.missing_required
+            or self.wrong_order
+            or self.incompatible_mods
+        )
 
 
 def workshop_root(game: GameInstall | None) -> Path | None:
@@ -130,7 +140,63 @@ def _replaced(mod: Path, files: dict[str, str]) -> tuple[str, ...]:
     return tuple(sorted(found))
 
 
-def check(profile: Path, world: str, *, workshop: Path | None = None) -> Check | None:
+def _metadata_id(mod: Path) -> str:
+    try:
+        row = cast(
+            "dict[str, object]",
+            json.loads((mod / install.METADATA).read_text(encoding="utf-8-sig")),
+        )
+    except (OSError, ValueError):
+        return ""
+    value = row.get("id")
+    return value if isinstance(value, str) else ""
+
+
+def _scenario_matches(
+    entries: list[tuple[int, str, Path | None]], expected_id: str
+) -> list[tuple[int, str, Path | None]]:
+    return [
+        entry
+        for entry in entries
+        if entry[1] == expected_id
+        or (entry[2] is not None and _metadata_id(entry[2]) == expected_id)
+    ]
+
+
+def _scenario_checks(
+    entries: list[tuple[int, str, Path | None]],
+    position: int,
+    scenario: int,
+) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
+    spec = scenarios.spec_of(scenario)
+    if spec.workshop_id is not None:
+        matched = _scenario_matches(entries, spec.workshop_id)
+        if not matched:
+            return (spec.title,), (), ()
+        wrong = tuple(
+            dict.fromkeys(
+                title(mod) if mod is not None else folder
+                for idx, folder, mod in matched
+                if idx > position
+            )
+        )
+        return (), wrong, ()
+    incompatible: list[str] = []
+    for other in scenarios.SCENARIOS:
+        if other.workshop_id is None:
+            continue
+        for _, _, mod in _scenario_matches(entries, other.workshop_id):
+            incompatible.append(title(mod) if mod is not None else other.title)
+    return (), (), tuple(dict.fromkeys(incompatible))
+
+
+def check(
+    profile: Path,
+    world: str,
+    *,
+    workshop: Path | None = None,
+    scenario: int = scenarios.VANILLA_CODE,
+) -> Check | None:
     """The check of the world in ``mod/<world>``; None when the playset is unreadable, the
     world is not ticked in it or its folder is not in the profile."""
     paths = session.enabled_paths(profile)
@@ -148,17 +214,28 @@ def check(profile: Path, world: str, *, workshop: Path | None = None) -> Check |
         and folder.startswith(WORLD_PREFIX)
         and install.is_rnw_mod(profile / install.MODS / folder)
     )
+    entries = [
+        (idx, folder, _directory(path, profile, workshop))
+        for idx, (path, folder) in enumerate(zip(paths, folders, strict=True))
+    ]
+    missing_required, wrong_order, incompatible = _scenario_checks(entries, position, scenario)
     files = world_files(mod)
     replacements: list[Replacement] = []
     unread: list[str] = []
-    for path, folder in zip(paths[position + 1 :], folders[position + 1 :], strict=True):
+    for _, folder, directory in entries[position + 1 :]:
         if folder.startswith(WORLD_PREFIX) and install.is_rnw_mod(profile / install.MODS / folder):
             continue
-        directory = _directory(path, profile, workshop)
         if directory is None:
             unread.append(folder)
             continue
         replaced = _replaced(directory, files)
         if replaced:
             replacements.append(Replacement(folder, title(directory), replaced))
-    return Check(others, tuple(replacements), tuple(unread))
+    return Check(
+        others,
+        tuple(replacements),
+        tuple(unread),
+        missing_required,
+        wrong_order,
+        incompatible,
+    )

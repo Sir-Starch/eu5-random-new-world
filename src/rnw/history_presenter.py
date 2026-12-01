@@ -26,6 +26,7 @@ SOURCES: Final[dict[str, str]] = {
     "history.region": "Regional history",
     "history.none": "No recorded history",
     "history.profile": "Society in 1337",
+    "history.profile.year": "Society in {year}",
     "history.chronicle": "Chronicle",
     "history.relations": "Opinions on the first day",
     "history.inheritance": "Shared inheritances",
@@ -45,7 +46,9 @@ SOURCES: Final[dict[str, str]] = {
     "history.ambitions": "Extraordinary peoples",
     "history.ambition": "{kind} — {name}: {status}",
     "history.fulfilled": "took shape and survived to 1337",
+    "history.fulfilled.year": "took shape and survived to {year}",
     "history.unfulfilled": "did not survive to 1337",
+    "history.unfulfilled.year": "did not survive to {year}",
     # The Tauri window's society panel (structured data, `dossier` and `place`).
     "history.tab_place": "Place",
     "history.tab_society": "Society",
@@ -53,6 +56,10 @@ SOURCES: Final[dict[str, str]] = {
     "history.origin": "Origin",
     "history.society_note": (
         "Its government, rank and societal values in 1337 as the game shows them, and the event "
+        "that last shaped each value."
+    ),
+    "history.society_note.year": (
+        "Its government, rank and societal values in {year} as the game shows them, and the event "
         "that last shaped each value."
     ),
     "history.chronicle_note": "The most significant recorded events, oldest first.",
@@ -80,6 +87,7 @@ YEAR_PREFIX: Final[str] = r"^{year}\s*[年년]?\s*[:\uff1a]\s*"
 # The rank the game gives a country whose setup names none: an owner's saved game holds every
 # such country as a county [V-LOCAL C500].
 DEFAULT_RANK: Final[str] = "rank_county"
+VANILLA_END_YEAR: Final[int] = 1337
 # The title of the game's Our History, which heads the story (``eu5_history_text``).
 STORY_TITLE: Final[str] = "rnw_chronicle.1.title"
 # The trajectories of the *Extraordinary peoples* setting: a region shows whether they took
@@ -198,6 +206,7 @@ class Dossier:
     # paragraphs, in the window's language.
     story_title: str = ""
     story: tuple[str, ...] = ()
+    year: int = 1337
 
 
 @dataclass(frozen=True, slots=True)
@@ -235,11 +244,15 @@ class RegionHistory:
     changes: tuple[Change, ...]
     heritage: tuple[Heritage, ...]
     ambitions: tuple[Ambition, ...]
+    year: int = 1337
 
 
 def encode(value: Dossier | RegionHistory) -> dict[str, object]:
     """A dossier or a region's history as the plain data the window receives."""
-    return asdict(value)
+    data = asdict(value)
+    if data.get("year") == VANILLA_END_YEAR:
+        del data["year"]
+    return data
 
 
 def _traits(society: Society) -> dict[str, int | str]:
@@ -384,8 +397,13 @@ class Reader:
         if not values:
             profile.append(Line(self.say("no_values")))
         rows = dict(record.chronicles)[country.actor]
+        profile_title = (
+            self.say("profile")
+            if record.end == VANILLA_END_YEAR
+            else self.say("profile.year", year=record.end)
+        )
         return (
-            Section(self.say("profile"), tuple(profile)),
+            Section(profile_title, tuple(profile)),
             Section(self.say("relations"), self._relationships(record, country.actor)),
             Section(
                 self.game[STORY_TITLE],
@@ -452,13 +470,17 @@ class Reader:
             for label, members, anchor in self._heritage(record, region)
         ]
         # D23: a seeded aim stays readable whether or not history fulfilled it.
+        fulfilled_key = "fulfilled" if record.end == VANILLA_END_YEAR else "fulfilled.year"
+        unfulfilled_key = "unfulfilled" if record.end == VANILLA_END_YEAR else "unfulfilled.year"
         ambitions = tuple(
             Line(
                 self.say(
                     "ambition",
                     kind=self.say(aim.kind),
                     name=self.name(self.atlas.names[record.actors[aim.members[0]].seat]),
-                    status=self.say("fulfilled" if aim.realized else "unfulfilled"),
+                    status=self.say(
+                        fulfilled_key if aim.realized else unfulfilled_key, year=record.end
+                    ),
                 ),
                 aim.anchor,
             )
@@ -522,6 +544,7 @@ class Reader:
             more=more,
             story_title=self.game[STORY_TITLE],
             story=self.story(record, country.actor),
+            year=record.end,
         )
 
     def beginning(self, record: Archive, actor: int) -> Entry:
@@ -714,4 +737,5 @@ class Reader:
                 for aim in record.aims
                 if aim.kind in EXTRAORDINARY and self.name(self.atlas.regions[aim.anchor]) == region
             )[:8],
+            year=record.end,
         )

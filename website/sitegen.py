@@ -875,6 +875,7 @@ COMPAT: Final[tuple[tuple[str, str], ...]] = (
     ("saves", "if"),
     ("pillars", "ok"),
     ("refined", "ok"),
+    ("just_goods", "ok"),
     ("multiplayer", "ok"),
     ("ironman", "ok"),
     ("maps", "no"),

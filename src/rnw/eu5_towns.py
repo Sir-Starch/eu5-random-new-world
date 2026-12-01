@@ -13,11 +13,11 @@ from dataclasses import dataclass
 from fractions import Fraction
 from typing import TYPE_CHECKING
 
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.pdx import Block, parse
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
-    from pathlib import Path
 
 TOWNS = "in_game/common/town_setups/rnw_starting_towns.txt"
 
@@ -253,7 +253,7 @@ def _levels(
 
 
 def plan_towns(
-    game_dir: Path,
+    game_dir: GameSource,
     ranks: Mapping[str, tuple[str, str]],
     development: Mapping[str, int],
     population: Mapping[str, int],
@@ -261,22 +261,19 @@ def plan_towns(
     """Derive compatible setups once, before any initial buildings are written."""
     if not ranks:
         return TownPlan({}, {}, 0)
-    common = game_dir / "game/in_game/common"
+    overlay = from_game(game_dir)
+    common = "game/in_game/common"
     templates: dict[str, Block] = {}
-    for path in sorted((common / "town_setups").glob("*.txt")):
+    for text in overlay.dir_texts(f"{common}/town_setups", "*.txt").values():
         templates.update(
-            {
-                str(e.key): e.value
-                for e in parse(path.read_text(encoding="utf-8-sig")).entries
-                if isinstance(e.value, Block)
-            }
+            {str(e.key): e.value for e in parse(text).entries if isinstance(e.value, Block)}
         )
     caps: dict[str, str | Block] = {}
-    for path in sorted((common / "building_types").glob("*.txt")):
-        for entry in parse(path.read_text(encoding="utf-8-sig")).entries:
+    for text in overlay.dir_texts(f"{common}/building_types", "*.txt").values():
+        for entry in parse(text).entries:
             if isinstance(entry.value, Block) and (cap := entry.value.first("max_levels")):
                 caps[str(entry.key)] = cap.value
-    values = (common / "script_values/building_caps.txt").read_text(encoding="utf-8-sig")
+    values = overlay.read_text(f"{common}/script_values/building_caps.txt")
     capacity, value_root = guild_capacity(values), parse(values)
     definitions: dict[str, dict[str, int]] = {}
     planned: dict[str, tuple[str, str]] = {}

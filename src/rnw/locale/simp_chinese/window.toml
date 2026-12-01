@@ -3766,3 +3766,90 @@ text = '''葡萄酒'''
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''剧本'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''基础开局年份或剧本模组。'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''剧本'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''选择此世界所兼容的开局年份或大型剧本模组。'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''原版 (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''标准 EU5 1337年开局，可选生成非洲和大洋洲。'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "f82f8ea5242e78cf"
+text = '''1444 — The Dawn of Discovery 模组兼容模式（仅生成美洲；保留1444年的旧世界、非洲与大洋洲）。'''
+
+["error.scenario.missing"]
+source = "4b9addbb84ee3e6e"
+text = '''找不到 {mod}（创意工坊 ID {workshop_id}）。请安装或订阅该模组，或手动选择其文件夹。'''
+
+["error.scenario.invalid"]
+source = "909a3d51a924aefb"
+text = '''{mod} 的文件夹（{path}）中不包含 EU5 模组文件。'''
+
+["playset_missing_scenario"]
+source = "17bf4ace2ccb96db"
+text = '''此世界适配 {mods}，但你当前的播放集中未勾选它。请在加载顺序中于此世界之前启用 {mods}，以便 EU5 正确加载其开局年份和配置。'''
+
+["playset_scenario_order"]
+source = "ae3b0b6cab0251fa"
+text = '''{mods} 在你的播放集中排在此世界之后，会覆盖生成的新大陆配置与脚本。请在加载顺序中将 {mods} 移至此世界之前。'''
+
+["playset_scenario_conflict"]
+source = "ec72b573d4170660"
+text = '''你当前的播放集中启用了 {mods}，但此世界适配原版1337年开局。请取消勾选 {mods}，或为其重新生成一个兼容世界。'''
+
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''{year}年的社会'''
+
+["history.fulfilled.year"]
+source = "348ec7824eebad41"
+text = '''已形成并延续至{year}年'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''未延续至{year}年'''
+
+["history.society_note.year"]
+source = "8078f4e6941b517a"
+text = '''此国在{year}年的政府、国家等级与社会价值观，按游戏所示显示，并附上最后塑造每项价值的事件。'''
+
+["next_fresh.year"]
+source = "c3efe267aac97494"
+text = '''在EU5中：{tick} 这会重新加载模组。然后开始一局{year}年的新游戏。'''
+
+["next_fresh_switch.year"]
+source = "a6cbf0b9561d85af"
+text = '''在EU5中切换到另一个播放集再切换回来，这会重新加载模组，然后开始一局{year}年的新游戏。'''
+
+["next_played.year"]
+source = "7085e58daa43894c"
+text = '''启动EU5后你已经玩过一局，之后再开始另一个世界会导致游戏崩溃。请关闭EU5并重新启动。{tick} 然后开始一局{year}年的新游戏。'''
+
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''启动EU5。{tick} 然后开始一局{year}年的新游戏。'''
+
+["next_unknown.year"]
+source = "db8d6905f30db99d"
+text = '''{tick} 然后，如果启动EU5以来还没开始过游戏，就切换到另一个播放集再切换回来，并开始一局{year}年的新游戏；否则请先重启EU5。'''

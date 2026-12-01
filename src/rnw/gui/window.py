@@ -65,7 +65,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
-from rnw import __version__, epoch, parallel, worldfile, worldname
+from rnw import __version__, epoch, parallel, scenarios, worldfile, worldname
 from rnw import atlas as atlas_module
 from rnw.african_realms import REALMS
 from rnw.app import controls, diagnostics, discovery, random_types
@@ -943,9 +943,23 @@ class MainWindow(QMainWindow):
         visibility_layout.addWidget(hint)
         return self.visibility_box
 
+    def _add_scenario_controls(self, layout: QFormLayout) -> None:
+        self.scenario_label: QLabel = QLabel(text("scenario.title"))
+        self.scenario_choice: QComboBox = QComboBox()
+        for spec in scenarios.SCENARIOS:
+            self.scenario_choice.addItem(text(f"scenario.{spec.key}"), spec.code)
+        self.scenario_choice.setToolTip(text("scenario.about"))
+        _ = self.scenario_choice.currentIndexChanged.connect(self._scenario_picked)
+        layout.addRow(self.scenario_label, self.scenario_choice)
+        self.scenario_hint: QLabel = QLabel()
+        self.scenario_hint.setWordWrap(True)
+        self.scenario_hint.setStyleSheet(MUTED)
+        layout.addRow(self.scenario_hint)
+
     def _continents(self) -> QGroupBox:
         group = QGroupBox(text("continent.title"))
         layout = QFormLayout(group)
+        self._add_scenario_controls(layout)
         self.continent_switches: dict[str, QCheckBox] = {}
         self.regional_presets: dict[str, QComboBox] = {}
         for name, enabled in self.controller.continent_selection().items():
@@ -2092,6 +2106,11 @@ class MainWindow(QMainWindow):
     def _world_resources_toggled(self, checked: bool) -> None:  # noqa: FBT001 - Qt checkbox
         self.controller.set_value("new_world.world_resources", int(checked))
 
+    def _scenario_picked(self, index: int) -> None:
+        code = cast("object", self.scenario_choice.itemData(index))
+        if isinstance(code, int):
+            self.controller.set_value("new_world.scenario", code)
+
     def _refresh_estimate(self, controller: Controller) -> None:
         try:
             estimate = controller.estimated_locations()
@@ -2201,7 +2220,66 @@ class MainWindow(QMainWindow):
             box.setVisible(shown and tag in options)
             box.setEnabled(not busy)
 
+    def _refresh_scenario(self, *, busy: bool) -> int:
+        scenario_visible = self.controller.algorithm >= epoch.DAWN_OF_DISCOVERY
+        scenario = self.controller.scenario()
+        scenario_spec = scenarios.spec_of(scenario)
+        for widget in (self.scenario_label, self.scenario_choice, self.scenario_hint):
+            widget.setVisible(scenario_visible)
+        _ = self.scenario_choice.blockSignals(True)  # noqa: FBT003 - Qt synchronization
+        idx = self.scenario_choice.findData(scenario)
+        if idx >= 0:
+            self.scenario_choice.setCurrentIndex(idx)
+        _ = self.scenario_choice.blockSignals(False)  # noqa: FBT003 - Qt synchronization
+        self.scenario_choice.setEnabled(not busy)
+        self.scenario_hint.setText(text(f"scenario.{scenario_spec.key}.about"))
+        return scenario
+
+    def _refresh_regional_section(self, name: str, *, enabled: bool, busy: bool) -> None:
+        preset = self.regional_presets[name]
+        settings = self.controller.region_settings(name)
+        _ = preset.blockSignals(True)  # noqa: FBT003 - Qt synchronization
+        preset.setCurrentIndex(controls.REGION_TYPES.index(settings.preset))
+        _ = preset.blockSignals(False)  # noqa: FBT003 - Qt synchronization
+        preset.setEnabled(enabled and not busy)
+        box, quick_rows = self.regional_quick[name]
+        box.setVisible(enabled)
+        for quick_row in quick_rows:
+            quick_row.refresh(
+                self.controller.region_quick_level(name, quick_row.quick.name),
+                enabled=not busy,
+            )
+        if name in self.regional_world_resources:
+            pool_row, pool_check = self.regional_world_resources[name]
+            _ = pool_check.blockSignals(True)  # noqa: FBT003 - Qt synchronization
+            pool_check.setChecked(bool(settings.new_world.world_resources))
+            _ = pool_check.blockSignals(False)  # noqa: FBT003 - Qt synchronization
+            pool_check.setEnabled(not busy)
+            pool_row.setVisible(self.controller.algorithm >= epoch.EXTRA_RESOURCES)
+        page = self.regional_pages[name]
+        if enabled and name not in self.regional_controls:
+            section, rows = self._regional_advanced(name)
+            page.addWidget(section)
+            self.regional_controls[name] = section, rows
+        if name in self.regional_extra_resources:
+            self.regional_extra_resources[name].setVisible(
+                self.controller.algorithm >= epoch.EXTRA_RESOURCES
+            )
+        parent = page.parentWidget()
+        if parent is not None:
+            parent.setVisible(enabled)
+        if name == "africa":
+            self._refresh_african_options(settings, enabled=enabled, busy=busy)
+        if enabled:
+            defaults = self.controller.region_settings(name, defaults=True)
+            _, rows = self.regional_controls[name]
+            for row in rows:
+                value = controls.region_value(row.control, settings)
+                default = controls.region_value(row.control, defaults)
+                row.refresh(value, changed=value != default, enabled=not busy)
+
     def _refresh_regions(self, *, busy: bool) -> None:
+        scenario = self._refresh_scenario(busy=busy)
         selection = self.controller.continent_selection()
         america = selection["america"]
         circumnavigation = self.controller.sea_circumnavigation()
@@ -2221,50 +2299,9 @@ class MainWindow(QMainWindow):
             _ = switch.blockSignals(True)  # noqa: FBT003 - Qt synchronization
             switch.setChecked(enabled)
             _ = switch.blockSignals(False)  # noqa: FBT003 - Qt synchronization
-            switch.setEnabled(not busy)
-            if name == "america":
-                continue
-            preset = self.regional_presets[name]
-            settings = self.controller.region_settings(name)
-            _ = preset.blockSignals(True)  # noqa: FBT003 - Qt synchronization
-            preset.setCurrentIndex(controls.REGION_TYPES.index(settings.preset))
-            _ = preset.blockSignals(False)  # noqa: FBT003 - Qt synchronization
-            preset.setEnabled(enabled and not busy)
-            box, quick_rows = self.regional_quick[name]
-            box.setVisible(enabled)
-            for quick_row in quick_rows:
-                quick_row.refresh(
-                    self.controller.region_quick_level(name, quick_row.quick.name),
-                    enabled=not busy,
-                )
-            if name in self.regional_world_resources:
-                pool_row, pool_check = self.regional_world_resources[name]
-                _ = pool_check.blockSignals(True)  # noqa: FBT003 - Qt synchronization
-                pool_check.setChecked(bool(settings.new_world.world_resources))
-                _ = pool_check.blockSignals(False)  # noqa: FBT003 - Qt synchronization
-                pool_check.setEnabled(not busy)
-                pool_row.setVisible(self.controller.algorithm >= epoch.EXTRA_RESOURCES)
-            page = self.regional_pages[name]
-            if enabled and name not in self.regional_controls:
-                section, rows = self._regional_advanced(name)
-                page.addWidget(section)
-                self.regional_controls[name] = section, rows
-            if name in self.regional_extra_resources:
-                self.regional_extra_resources[name].setVisible(
-                    self.controller.algorithm >= epoch.EXTRA_RESOURCES
-                )
-            parent = page.parentWidget()
-            if parent is not None:
-                parent.setVisible(enabled)
-            if name == "africa":
-                self._refresh_african_options(settings, enabled=enabled, busy=busy)
-            if enabled:
-                defaults = self.controller.region_settings(name, defaults=True)
-                _, rows = self.regional_controls[name]
-                for row in rows:
-                    value = controls.region_value(row.control, settings)
-                    default = controls.region_value(row.control, defaults)
-                    row.refresh(value, changed=value != default, enabled=not busy)
+            switch.setEnabled(not busy and scenario == scenarios.VANILLA_CODE)
+            if name != "america":
+                self._refresh_regional_section(name, enabled=enabled, busy=busy)
 
     def _refresh_new(self) -> None:
         controller = self.controller
@@ -2517,9 +2554,14 @@ class MainWindow(QMainWindow):
         mod = None
         if controller.profile is not None:
             mod = controller.profile.directory / "mod" / world.folder
+        scenario = controller.world_scenario(world)
+        spec = scenarios.spec_of(scenario)
+        type_text = text(f"type.{world.preset}")
+        if spec.code != scenarios.VANILLA_CODE:
+            type_text = f"{type_text} · {text(f'scenario.{spec.key}')}"
         values = {
             "code": world.code,
-            "type": text(f"type.{world.preset}"),
+            "type": type_text,
             "seed": str(world.seed),
             "custom": text("custom_some", count=changed) if changed else text("custom_none"),
             "made": datetime.fromtimestamp(world.created).astimezone().strftime(DATE),

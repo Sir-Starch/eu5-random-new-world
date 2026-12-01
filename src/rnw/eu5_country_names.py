@@ -21,13 +21,13 @@ from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
 from rnw.app.gamenames import name_patterns, shown_names
+from rnw.eu5_overlay import GameSource, from_game
 from rnw.languages import official_languages
 from rnw.pdx import Block, Entry, parse
 from rnw.wording import Name, reference
 
 if TYPE_CHECKING:
     from collections.abc import Sequence
-    from pathlib import Path
 
 NAME_CONSTRUCTION: Final[str] = (
     "game/in_game/common/customizable_localization/country_name_construction.txt"
@@ -57,14 +57,14 @@ class Standing:
     country_type: str
 
 
-def religion_groups(game_dir: Path) -> dict[str, str]:
+def religion_groups(game_dir: GameSource) -> dict[str, str]:
     """Religion to its group (``sunni`` to ``muslim``), from the game's religion definitions."""
+    overlay = from_game(game_dir)
     groups: dict[str, str] = {}
-    folder = game_dir / RELIGIONS
-    if not folder.is_dir():
+    if not overlay.is_dir(RELIGIONS):
         return groups
-    for path in sorted(folder.glob("*.txt")):
-        for entry in parse(path.read_text(encoding="utf-8-sig")).entries:
+    for text in overlay.dir_texts(RELIGIONS, "*.txt").values():
+        for entry in parse(text).entries:
             if entry.key and isinstance(entry.value, Block):
                 group = entry.value.first("group")
                 if group is not None and isinstance(group.value, str):
@@ -129,15 +129,15 @@ def _localization_key(rules: Block, standing: Standing, group: str) -> str:
     return fallback
 
 
-def _rules(game_dir: Path, relative: str, root: str) -> Block:
-    found = parse((game_dir / relative).read_text(encoding="utf-8-sig")).block(root)
+def _rules(game_dir: GameSource, relative: str, root: str) -> Block:
+    found = parse(from_game(game_dir).read_text(relative)).block(root)
     if found is None:
         message = f"{relative} has no {root} rules"
         raise ValueError(message)
     return found
 
 
-def country_names(game_dir: Path, standings: Sequence[Standing]) -> dict[str, Name]:
+def country_names(game_dir: GameSource, standings: Sequence[Standing]) -> dict[str, Name]:
     """Each country's name on the game's map, as data: its tag's own text, or the name pattern the
     game builds it by with the keys of its parts (``PREFIX``, ``RANK``, ``ADJ`` and the country's
     own ``NAME``) for every window language to fill."""

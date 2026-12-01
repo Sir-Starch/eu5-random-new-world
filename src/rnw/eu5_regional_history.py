@@ -168,6 +168,7 @@ def simulate_region(  # noqa: PLR0913 - local calibration, physical routes and t
     settings: NativeSettings,
     rules: Rules,
     seed: int,
+    end_year: int | None = None,
     reserved: Collection[str] = (),
     sacred: Collection[str] = (),
 ) -> RegionalHistory:
@@ -208,6 +209,7 @@ def simulate_region(  # noqa: PLR0913 - local calibration, physical routes and t
             seed=seed,
             empire_permille=settings.empire_permille,
             turbulence=settings.turbulence_permille,
+            **({"end_year": end_year} if end_year is not None else {}),
             checkpoint=checkpoint,
         )
         return RegionalHistory(root, simulate(root.history, checkpoint=checkpoint), region)

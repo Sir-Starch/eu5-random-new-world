@@ -3766,3 +3766,90 @@ text = '''Vinho'''
 source = "315ae64b7c4b8091"
 text = '''Peso relativo de distribuição em relação ao jogo base. 0 remove este recurso.'''
 
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''Cenário'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''Data inicial base ou mod de cenário.'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''Cenário'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''Escolha qual data inicial ou mod de cenário este mundo usa.'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''Vanilla (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''Início padrão de 1337 no EU5, com geração opcional da África e da Oceania.'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "f82f8ea5242e78cf"
+text = '''Modo de compatibilidade para o mod 1444 — The Dawn of Discovery (apenas América; preserva o Velho Mundo, a África e a Oceania de 1444).'''
+
+["error.scenario.missing"]
+source = "4b9addbb84ee3e6e"
+text = '''Não foi possível encontrar {mod} (ID do Workshop {workshop_id}). Instale ou assine o mod, ou escolha a pasta dele.'''
+
+["error.scenario.invalid"]
+source = "909a3d51a924aefb"
+text = '''A pasta de {mod} ({path}) não contém arquivos de mod do EU5.'''
+
+["playset_missing_scenario"]
+source = "17bf4ace2ccb96db"
+text = '''Este mundo usa {mods}, que não está marcado na sua Condição de Jogo ativa. Ative {mods} antes deste mundo na ordem de carregamento para que o EU5 carregue a data inicial e a configuração corretas.'''
+
+["playset_scenario_order"]
+source = "ae3b0b6cab0251fa"
+text = '''{mods} carrega depois deste mundo na sua Condição de Jogo, sobrescrevendo a configuração e os scripts do Novo Mundo gerado. Mova {mods} para antes deste mundo na ordem de carregamento.'''
+
+["playset_scenario_conflict"]
+source = "ec72b573d4170660"
+text = '''{mods} está marcado na sua Condição de Jogo ativa, mas este mundo usa o início padrão de 1337. Desmarque {mods} ou gere um mundo para ele.'''
+
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''Sociedade em {year}'''
+
+["history.fulfilled.year"]
+source = "348ec7824eebad41"
+text = '''formou-se e durou até {year}'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''não durou até {year}'''
+
+["history.society_note.year"]
+source = "8078f4e6941b517a"
+text = '''O governo, o ranque e os valores sociais deste país em {year} como o jogo os mostra, e o evento que moldou cada valor por último.'''
+
+["next_fresh.year"]
+source = "c3efe267aac97494"
+text = '''No EU5: {tick} Isso recarrega os mods. Depois comece um novo jogo em {year}.'''
+
+["next_fresh_switch.year"]
+source = "a6cbf0b9561d85af"
+text = '''No EU5, troque para outra Condição de Jogo e volte para a sua, o que recarrega os mods, e depois comece um novo jogo em {year}.'''
+
+["next_played.year"]
+source = "7085e58daa43894c"
+text = '''Você jogou no EU5 desde que o abriu, e um mundo diferente iniciado depois disso faz o jogo travar. Feche o EU5 e abra de novo. {tick} Depois comece um novo jogo em {year}.'''
+
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''Abra o EU5. {tick} Depois comece um novo jogo em {year}.'''
+
+["next_unknown.year"]
+source = "db8d6905f30db99d"
+text = '''{tick} Depois, se nenhum jogo foi iniciado desde que o EU5 foi aberto, troque para outra Condição de Jogo e volte, e comece um novo jogo em {year}; caso contrário, reinicie o EU5 primeiro.'''
