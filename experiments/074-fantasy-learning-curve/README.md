@@ -349,14 +349,21 @@ the frame.
 - The second batch did what it was made for:
   - more fragmented and scattered masks, of their kind and not copied;
   - copies unchanged, and fidelity slightly better.
-- The two regimes are still short. A further batch of fragmented and scattered masks of the same
-  size should close most of the gap. The curve cannot say how many masks exactly, since the
-  owner's share rises with every batch as well.
+- The two regimes are short against the owner's share, but more masks do not follow from it
+  (corrected 2026-12-02).
+  - The network makes about 0.6 of its training share of fragmented masks on the first batch
+    (42–49 of 620 against 69 of 574), and 0.6 to 0.8 of it on both (70–90 against 114 of 620).
+  - More masks of a kind raise the target with them. The shortfall is the network's calibration of
+    the rarer regimes, a matter for the sampling, not the data.
+  - The owner ruled on 2026-12-02. The masks hold the proportions expected of generation: rarer
+    patterns stay rarer, and none is required as often as another. The data is enough.
+  - The curve is closed. The final cascade is
+    [experiment 075](../075-fantasy-cascade/README.md).
 - The judged step should be the early one. At 5k the twins agree, and `plus` passes everything
   except `margin`, the land's distance to the frame.
-- Next:
-  - `margin`: what the network does with the land's distance to the frame, after the owner says
-    whether the frame matters here.
+- Left open. Since the owner's ruling none of these blocks the working generator:
+  - `margin`: what the network does with the land's distance to the frame (the frame is not a
+    requirement).
   - The strait gap: a family-resample band or more subsets, then judging every set again.
   - The native gate: why `copy` fails the straits row with 620 masks.
   - The 400 point on the new folds.

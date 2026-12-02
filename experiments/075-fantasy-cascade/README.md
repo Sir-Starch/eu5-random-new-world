@@ -1,0 +1,80 @@
+# 075: The fantasy land cascade, trained once on all the owner's masks
+
+2026-12-02. The working form of the [fantasy land plan](../../docs/fantasy-land-plan.md): new masks
+from noise, as 1254 px grey PNGs of the dataset's kind (white land, black sea, the native edge
+ramp). The player loads one in the land editor as a picture, as they would load the owner's masks.
+
+## Why now
+
+The owner ruled on 2026-12-02, after night 2 of [experiment 074](../074-fantasy-learning-curve/README.md):
+- The 620 masks are enough.
+- The masks hold the proportions the owner expects of generation. A pattern rarer in the data
+  should be rarer in generation; no pattern is required to occur as often as another.
+- Variety is polished mathematically, without new data.
+- First a generator that works end to end, then refinement. No more nights of measurement.
+
+The curve's evidence agrees [V-EXEC, 074]:
+- **`plus` at 5k steps.** It passes both whole-shape rows and novelty. The classifier is at
+  chance (0.504), and copies (1.0 %) are under the genuine level (1.6 %). Only `margin`, the
+  land's distance to the frame, is short. The frame is not a requirement.
+- **The fragmented share is a calibration, not the data.** The network makes about 0.6 of its
+  training share of fragmented masks on the first batch, and 0.6 to 0.8 of it on both batches.
+  More masks of a kind raise the target with them.
+- **The twins.** Two networks trained on disjoint 200 masks make nearly the same mask from the same
+  noise (0.77 against 0.48 to their own training masks). The kind is learned, not the masks.
+
+The harness's open items do not block this: `margin`, the strait-gap band, the native gate, the
+400 point and the latent arm.
+
+## The cascade (`cascade.py`)
+
+| Stage | Size | Input | Network | Trained on | Steps |
+|---|---|---|---|---|---|
+| `base64` | 64 | noise | 074's U-Net with attention, 27.7M | whole masks, batch 64 | 5k |
+| `up128` | 128 | noise + the 64 px mask | fully convolutional U-Net, 14.9M | 64 px crops, batch 64 | 10k |
+| `up256` | 256 | noise + the 128 px mask | the same | 128 px crops, batch 32 | 10k |
+| `up512` | 512 | noise + the 256 px mask | the same | 128 px crops, batch 32 | 10k |
+| `native` | 1254 | noise + the 512 px mask | the same | 128 px crops, batch 32 | 10k |
+
+- **The recipe is 074's.** Flow matching, Heun's method with 40 steps, and the averaged weights.
+  The level below is enlarged to the stage's size and noised as conditioning augmentation, up to
+  0.5 in training and 0.1 when making. `base64` is the judged point unchanged. `up128` is the
+  curve's cascade; its checkpoints from 5k to 20k differed in about 1 % of the land pixels.
+- **Targets.** Up to 512 px, the land share of each pixel (`levels.reduce`, identical to the
+  harness's reduced masks). At the native size, the owner's grey picture itself.
+- **Every mask trains every stage**, under the exact eight turns and mirrors only.
+- **The native size.** 1254 is not a multiple of 4. A native mask is made at 1256, with the level
+  below mirrored at the border, and cut back.
+- **Seeds.** A mask's noise comes from the seed and the mask's number alone, so mask *n* of a seed
+  is the same in a batch of any size.
+- **`make`** writes:
+  - the native PNGs;
+  - every level below in `levels/<size>/`;
+  - a sheet of up to 48;
+  - `nearest.json`: each mask's nearest owner's mask at 64 px (land IoU, best of eight turns),
+    against how near the owner's masks lie to each other.
+
+## Commands
+
+```sh
+X="env OMP_NUM_THREADS=2 nice -n 10 local_data/fantasy-env/bin/python experiments/075-fantasy-cascade/cascade.py"
+$X prepare                  # local_data/fantasy-cascade/data: every level's targets (CPU, seconds)
+$X --device cpu smoke       # the whole chain, two steps a stage, on the CPU
+bash experiments/075-fantasy-cascade/night.sh   # train every stage, then make 48 (GPU, one night)
+$X make 48 --seed 2         # more masks: local_data/fantasy-cascade/made/seed2/
+```
+
+Models, data and made masks stay in `local_data/fantasy-cascade/`.
+
+## Results
+
+`prepare` and the CPU smoke ran on 2026-12-02 [V-EXEC]:
+- The 64 px targets equal the harness's reduced masks.
+- Every stage trains.
+- The chain makes grey masks at 1254 px with their levels, sheet and `nearest.json`.
+- The owner's masks lie 0.47 from each other at the median (64 px, best of eight turns), as in
+  072.
+- On two CPU threads, one native mask takes 97 s for two flow steps. The 40 steps would take about
+  half an hour on the CPU, so the runtime is a matter for delivery (distillation, phase 6).
+
+The night's training and the first made masks are pending.

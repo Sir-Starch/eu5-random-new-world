@@ -14,7 +14,17 @@ curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) ha
   - None of them are copied, the copy rate is unchanged, and fidelity is slightly better.
   - At 5k steps everything passes except `margin`. On four folds of five, the generated land lies
     a little nearer to the frame than the owner's does, about a pixel at 64 px.
-  - Both regimes are still about 2.5 spreads short.
+  - The network makes 0.6 to 0.8 of its training share of fragmented masks in both arms. This is
+    the sampling's calibration, not a lack of data.
+- **The owner's ruling (2026-12-02).**
+  - The data is enough. The masks hold the proportions expected of generation: rarer patterns
+    stay rarer.
+  - Variety is polished mathematically, without new masks.
+  - First a generator that works end to end. Phase 2 is closed.
+  - The final cascade, 64 px to the native 1254 px trained once on all 620 masks, is
+    [experiment 075](../experiments/075-fantasy-cascade/README.md).
+  - The harness's open items below do not block it. The owner's eyes and the land editor are the
+    acceptance of the working form.
 - **The twins test.** Two networks trained on disjoint 200 masks make nearly the same mask from the
   same noise at 5k steps. Recall comes with the steps.
 - **The 128 px cascade.** Its subcontinent row and classifier pass, and its copies are the level
@@ -263,7 +273,7 @@ fails the fjord row [V-EXEC 2026-11-30].
 |---|---|---|---|
 | 0 | Dataset | ingest, manifest, measurements, this plan (**done 2026-11-29**) | — |
 | 1 | Harness (**done 2026-11-30**, gate passed, experiment 073) | five folds by family; 0328 removed; the grey-edge check; detectors (strait centrelines first, branch angles, curls); whole-mask and patch classifiers; novelty measures; motif sheets; the baselines | the real-vs-real floor is stable, and each baseline fails the test it should fail |
-| 2 | Learning curve | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 574 masks; fidelity and novelty against held-out families, with the harness at the level's own size (the owner's masks reduced the same way; only the whole-shape rows, whole-mask novelty and the whole-mask classifier apply there) | it decides whether 574 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
+| 2 | Learning curve (**closed 2026-12-02**, experiment 074; the owner ruled the 620 masks enough) | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 574 masks; fidelity and novelty against held-out families, with the harness at the level's own size (the owner's masks reduced the same way; only the whole-shape rows, whole-mask novelty and the whole-mask classifier apply there) | it decides whether 574 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
 | 3 | Whole shape | coarse levels with codes and labels | arrangement rows, whole-mask test at 128 and 256 px and novelty in their bands; the owner's sheet |
 | 4 | Detail | levels to the native 1254 px with the grey edge | patch tests, detail rows (strait bends, branching inlets, curls) and the whole-mask test at 1254 px in their bands; the owner's sheet |
 | 5 | Mixing and variants | code maps across examples, longer, wider, built from parts | each in its rows' and patch tests' bands; the owner's sheet |
