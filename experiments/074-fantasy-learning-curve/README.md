@@ -322,6 +322,14 @@ How to read the tables:
 - **The cascade adds inland seas:** 220 to 244 masks with two, against the owner's 136 at 128 px,
   and 215 in the set below it.
 
+**The native harness with both batches did not pass its gate** (`report.md`, 09:47):
+- The `copy` baseline fails the straits row: 1.13 on `strait_tortuosity`. At 574 masks it passed
+  at 0.59.
+- Its straits and winding-crack rows change with a fold left out. At 574 none did.
+- The probes still fail the fjord row with any fold left out.
+- Nothing of night 2 reads this harness. Phase 3 needs it passed, so the band fix must be checked
+  against it as well.
+
 **Reading** [INFERRED]:
 - The second batch did what it was made for:
   - more fragmented and scattered masks, of their kind and not copied;

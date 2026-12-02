@@ -7,10 +7,22 @@ curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) ha
 - **From 400 masks up, the level sits at the pass line on every measure.** Rule 1 is not met.
   The step drives the copies; above 400 the count still improves the subcontinents. How many
   masks would be needed cannot be read.
-- **Fragmented masks are thin.** The owner made 46 more (2026-12-02, 29 of them scattered): 620
-  masks now. Night 2 rebuilds the harness with them and trains on both batches against the old
-  networks (074).
-- **The twins test and the 128 px cascade follow on night 2, the latent arm later.**
+- **Fragmented masks are thin.** The owner made 46 more (2026-12-02, 29 of them scattered), so
+  there are 620 masks now. Night 2 trained on both batches:
+  - Against the first batch's networks, fragmented masks rose from 42–49 to 70–90 (the owner's 114)
+    and scattered masks from 0–3 to 11–19 (the owner's 33).
+  - None of them are copied, the copy rate is unchanged, and fidelity is slightly better.
+  - At 5k steps everything passes except the land row's fold-out stability, which is a flaw of the
+    band.
+  - Both regimes are still about 2.5 spreads short.
+- **The twins test.** Two networks trained on disjoint 200 masks make nearly the same mask from the
+  same noise at 5k steps. Recall comes with the steps.
+- **The 128 px cascade.** Its subcontinent row and classifier pass, and its copies are the level
+  below's. It over-produces inland seas.
+- **The harness needs a version.** Some statistics live in a few families, so a fold left out
+  halves their band edge: `margin`, the strait gap and, natively, the straits row. The native
+  gate does not pass with 620 masks. Family-resample bands come next, then judging every set
+  again. The latent arm comes later.
 
 The dataset's ingest and measurements are [experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
 generator is [experiment 073](../experiments/073-fantasy-harness/README.md).
