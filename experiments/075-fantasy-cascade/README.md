@@ -53,6 +53,14 @@ The harness's open items do not block this: `margin`, the strait-gap band, the n
   - a sheet of up to 48;
   - `nearest.json`: each mask's nearest owner's mask at 64 px (land IoU, best of eight turns),
     against how near the owner's masks lie to each other.
+  - `levels.json`: how each stage keeps the level it was made from, and the whole chain (native
+    against 64 px): the land IoU and the land share after reducing to the coarser size. It also
+    counts enclosed seas at every level beside the owner's masks at that level.
+    - The upper stages train on 128 px crops and run on whole masks, up to ten times larger for
+      `native`. A stage that drifts from its level shows here.
+    - `up128` already adds inland seas: 1.7 times the owner's in 074.
+    - The owner's native masks hold 0.60 enclosed seas of 500 px a mask, and 12 % hold two or more,
+      as in 072.
 
 ## Commands
 

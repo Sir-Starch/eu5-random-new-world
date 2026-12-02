@@ -44,13 +44,14 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 from PIL import Image
+from scipy import ndimage
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "073-fantasy-harness"))
 sys.path.insert(0, str(HERE.parent / "074-fantasy-learning-curve"))
 import levels
 import train as recipe
-from common import LAND_LEVEL, REPO, SIDE, d4, load, mask_path, parallel
+from common import LAND_LEVEL, REPO, SIDE, box, d4, load, mask_path, parallel
 from folds import load_folds
 from net import UNet
 
@@ -364,12 +365,14 @@ def make(  # noqa: PLR0913 - the run's settings
     out: Path | None = None,
 ) -> Path:
     """``count`` new masks through every stage: ``NNNN.png`` at the native size, the levels below
-    in ``levels/<size>/``, ``sheet.png`` and ``nearest.json``."""
+    in ``levels/<size>/``, ``sheet.png``, ``nearest.json`` and ``levels.json``
+    (``_consistency``)."""
     out = out or root / "made" / f"seed{seed}"
     torch.set_num_threads(THREADS)
     numbers = list(range(count))
     below = None
     timing = {}
+    made: dict[int, np.ndarray] = {}
     for stage in STAGES:
         model = network(stage).to(device)
         state = torch.load(weights_path(root, stage), map_location=device, weights_only=True)
@@ -384,6 +387,7 @@ def make(  # noqa: PLR0913 - the run's settings
                 _stage_masks(stage, model, part_below, part, seed=seed, steps=steps, device=device)
             )
         below = torch.cat(parts)
+        made[stage.size] = below[:, 0].numpy()
         timing[stage.name] = round((time.time() - started) / count, 2)
         folder = out if stage.size == SIDE else out / "levels" / str(stage.size)
         folder.mkdir(parents=True, exist_ok=True)
@@ -393,10 +397,24 @@ def make(  # noqa: PLR0913 - the run's settings
         if device == "cuda":
             torch.cuda.empty_cache()
         sys.stdout.write(f"{stage.name}: {timing[stage.name]} s a mask\n")
+        sys.stdout.flush()
     _sheet(sorted(out.glob("[0-9][0-9][0-9][0-9].png")), out / "sheet.png")
     nearest = _nearest(out / "levels" / "64")
     nearest["seconds_per_mask"] = timing
     (out / "nearest.json").write_text(json.dumps(nearest, indent=1) + "\n", encoding="utf-8")
+    consistency = _consistency(made)
+    (out / "levels.json").write_text(json.dumps(consistency, indent=1) + "\n", encoding="utf-8")
+    for pair, found in consistency["pairs"].items():
+        sys.stdout.write(
+            f"{pair}: land IoU median {found['iou_median']:.3f}, min {found['iou_min']:.3f}; "
+            f"land share off by {found['share_median']:.4f} (max {found['share_max']:.4f})\n"
+        )
+    for size, found in consistency["seas"].items():
+        sys.stdout.write(
+            f"enclosed seas at {size}: {found['made_mean']:.2f} a mask, "
+            f"two or more in {found['made_two']:.2f} (owner's {found['owner_mean']:.2f}, "
+            f"{found['owner_two']:.2f})\n"
+        )
     sys.stdout.write(
         f"made {count} -> {out}; nearest owner's mask at 64 px: median "
         f"{nearest['made_median']:.3f}, max {nearest['made_max']:.3f} "
@@ -404,6 +422,71 @@ def make(  # noqa: PLR0913 - the run's settings
         f"max {nearest['owner_max']:.3f})\n"
     )
     return out
+
+
+def _land_iou(a: np.ndarray, b: np.ndarray) -> float:
+    a, b = a >= LAND_LEVEL, b >= LAND_LEVEL
+    return float((a & b).sum() / max(1, (a | b).sum()))
+
+
+def _pair(above: np.ndarray, below: np.ndarray, *, binarize: bool) -> dict:
+    """How faithfully masks at a finer level keep the masks they were made from: each reduced to
+    the coarser size (the land share of each pixel, as ``levels.reduce`` when ``binarize``)."""
+    size = below.shape[-1]
+    reduced = np.stack(
+        [
+            levels.reduce(picture, size)
+            if binarize
+            else np.round(box(picture, size) * 255).astype(np.uint8)
+            for picture in above
+        ]
+    )
+    ious = [_land_iou(r, b) for r, b in zip(reduced, below, strict=True)]
+    shares = np.abs(reduced.mean(axis=(1, 2)) - below.mean(axis=(1, 2))) / 255
+    return {
+        "iou_median": float(np.median(ious)),
+        "iou_min": float(np.min(ious)),
+        "share_median": float(np.median(shares)),
+        "share_max": float(np.max(shares)),
+    }
+
+
+def _enclosed_seas(picture: np.ndarray) -> int:
+    """Sea pieces that do not touch the frame, of 500 native px or more (4-connected; a quick
+    count beside the harness's ``enclosed_seas_ge_500``, not the same measurement)."""
+    labels, count = ndimage.label(picture < LAND_LEVEL)
+    if count == 0:
+        return 0
+    border = np.unique(np.concatenate([labels[0], labels[-1], labels[:, 0], labels[:, -1]]))
+    areas = np.bincount(labels.ravel(), minlength=count + 1)
+    least = 500 * (picture.shape[-1] / SIDE) ** 2
+    keep = areas >= least
+    keep[0] = False
+    keep[border] = False
+    return int(keep.sum())
+
+
+def _consistency(made: dict[int, np.ndarray]) -> dict:
+    """Each upper stage against the level it was made from, the whole chain (native against
+    64 px), and enclosed seas at each level beside the owner's masks at that level. The upper
+    stages train on crops and run on whole masks: a stage that drifts from its level shows here."""
+    sizes = sorted(made)
+    pairs = {
+        f"{large} on {small}": _pair(made[large], made[small], binarize=large == SIDE)
+        for small, large in itertools.pairwise(sizes)
+    }
+    pairs[f"{SIDE} on {sizes[0]}"] = _pair(made[SIDE], made[sizes[0]], binarize=True)
+    seas = {}
+    for size in sizes:
+        owner = [_enclosed_seas(picture) for picture in np.load(data_path(size), mmap_mode="r")]
+        found = [_enclosed_seas(picture) for picture in made[size]]
+        seas[str(size)] = {
+            "made_mean": float(np.mean(found)),
+            "made_two": float(np.mean(np.asarray(found) >= 2)),
+            "owner_mean": float(np.mean(owner)),
+            "owner_two": float(np.mean(np.asarray(owner) >= 2)),
+        }
+    return {"pairs": pairs, "seas": seas}
 
 
 def _sheet(paths: list[Path], target: Path, thumb: int = 256, columns: int = 8) -> None:
