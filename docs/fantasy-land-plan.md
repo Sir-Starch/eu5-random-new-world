@@ -12,17 +12,20 @@ curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) ha
   - Against the first batch's networks, fragmented masks rose from 42–49 to 70–90 (the owner's 114)
     and scattered masks from 0–3 to 11–19 (the owner's 33).
   - None of them are copied, the copy rate is unchanged, and fidelity is slightly better.
-  - At 5k steps everything passes except the land row's fold-out stability, which is a flaw of the
-    band.
+  - At 5k steps everything passes except `margin`. On four folds of five, the generated land lies
+    a little nearer to the frame than the owner's does, about a pixel at 64 px.
   - Both regimes are still about 2.5 spreads short.
 - **The twins test.** Two networks trained on disjoint 200 masks make nearly the same mask from the
   same noise at 5k steps. Recall comes with the steps.
 - **The 128 px cascade.** Its subcontinent row and classifier pass, and its copies are the level
   below's. It over-produces inland seas.
-- **The harness needs a version.** Some statistics live in a few families, so a fold left out
-  halves their band edge: `margin`, the strait gap and, natively, the straits row. The native
-  gate does not pass with 620 masks. Family-resample bands come next, then judging every set
-  again. The latent arm comes later.
+- **The harness.**
+  - The 64 px gate fails on the strait gap. The new prompts moved which fold is its outlier, and the
+    copy baseline now sits at the edge with one fold left out, a coin flip of its draws. A
+    family-resample band or more subsets will fix it.
+  - The native gate does not pass with 620 masks: the copy baseline fails the straits row. The
+    cause is not diagnosed yet.
+  - The latent arm comes later.
 
 The dataset's ingest and measurements are [experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
 generator is [experiment 073](../experiments/073-fantasy-harness/README.md).

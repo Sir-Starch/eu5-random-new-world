@@ -248,13 +248,27 @@ How to read the tables:
 | plus | 10k | 0.56* | 0.78* | 2.1 % | 0.502 | 90 | 19 |
 | plus | 20k | 0.76* | 1.38 | 6.3 % | 0.578 | 87 | 12 |
 
-**The stars of the land row are one band, not the sets.**
-- Each comes from `margin` with fold 4 left out.
-- Fold 4 holds the owner's outlier families for this statistic: its median is 0.44, against 0.14
-  to 0.18 for the other folds (0.48 at 574 masks).
-- Without fold 4, the edge halves from 0.39 to 0.19, and every generated set fails there.
-- The same caused night 1's stars.
-- The fix is the one the strait gap needs, a family-resample band.
+**The stars of the land row are a real shortfall in `margin`**, the land's smallest distance to
+the frame.
+- Each star comes from `margin` with fold 4 left out.
+- Fold 4 holds the owner's outlier families for this statistic. Its median distance is 0.44,
+  against 0.14 to 0.18 for the other folds (0.48 at 574 masks). Without it, the edge falls from
+  0.39 to 0.19.
+- On folds 0 to 3, the generated sets lie 0.23 to 0.35 from the owner's (`plus` at 5k). That is
+  1.7 to 2 times the owner's own spread.
+- The `copy` baseline lies at 0.13, and its land row holds with every fold left out.
+- So the full band passes the sets only because fold 4 widens it. The fold-out check exposes a gap
+  that the owner's own masks do not have.
+- What the gap is: the generated land lies a little nearer to the frame, and its distances vary
+  less.
+  - Upper quartile 34–36 against the owner's 35–40, at native size.
+  - 90th percentile 40–41 against 42–45.
+  - This is about one pixel at 64 px.
+  - Both arms show it, so it does not come from the batch.
+- It is the frame, which the owner's rules do not require, so whether it matters is the owner's
+  call. The row stays as it is. A family-resample band would hide this gap, so it is not the fix
+  here.
+- Night 1's stars likely have the same cause; only its band was checked [INFERRED].
 - The subcontinent row of `all` at 5k (1.03, `sc_strait_gap_median`) is at the line by the rule
   above.
 
@@ -273,8 +287,8 @@ How to read the tables:
 - **Two inland seas.** Both arms over-produce them, 210 to 243 against 179.
 
 **The decision rule at `plus`**, the full part of both batches:
-1. **Enough for whole shapes: not met as written**, for two reasons:
-   - The land row changes with fold 4 left out, which is the band's fault above.
+1. **Enough for whole shapes: not met**, for two reasons:
+   - `margin` is short on four folds of five, which the land row shows with fold 4 left out.
    - The 400 point has not been judged on the new folds.
 
    At 5k, every other condition passes: both rows, the classifier at 0.504, novelty, and copies
@@ -300,7 +314,8 @@ How to read the tables:
 - So even 200 masks teach one map of the kind, not the 200 masks [INFERRED].
 - By 10k, the twins drift towards their own sets. This is where night 1's copies at 200 began, 3.3 %
   at 5k and 17.4 % at 10k.
-- Recall comes with the steps, not from too few masks to learn from.
+- At 200 masks and 5k steps, recall is low, and it grows with the steps. At 100 masks it is high
+  already at 5k (night 1: 27.5 %).
 
 **The 128 px cascade** (`up128` on `plus`, sampled on `base64-nplus-s10k`):
 
@@ -319,16 +334,16 @@ How to read the tables:
     128 px.
   - The cascade on `base64-nplus-s5k` (1.0 %) needs a set name that records its level below. Today
     `train.py` names a set by kind, count and step only.
-- **The cascade adds inland seas:** 220 to 244 masks with two, against the owner's 136 at 128 px,
-  and 215 in the set below it.
+- **The cascade adds inland seas.** It makes 220 to 244 masks with two, about 1.7 times the owner's
+  136 at 128 px. The set below it holds 1.2 times the owner's at 64 px (215 against 179).
 
 **The native harness with both batches did not pass its gate** (`report.md`, 09:47):
 - The `copy` baseline fails the straits row: 1.13 on `strait_tortuosity`. At 574 masks it passed
   at 0.59.
 - Its straits and winding-crack rows change with a fold left out. At 574 none did.
 - The probes still fail the fjord row with any fold left out.
-- Nothing of night 2 reads this harness. Phase 3 needs it passed, so the band fix must be checked
-  against it as well.
+- The cause is not diagnosed yet. Nothing of night 2 reads this harness, but phase 3 needs it
+  passed.
 
 **Reading** [INFERRED]:
 - The second batch did what it was made for:
@@ -337,11 +352,13 @@ How to read the tables:
 - The two regimes are still short. A further batch of fragmented and scattered masks of the same
   size should close most of the gap. The curve cannot say how many masks exactly, since the
   owner's share rises with every batch as well.
-- The judged step should be the early one. At 5k the twins agree and `plus` passes everything
-  except the band's own flaw.
+- The judged step should be the early one. At 5k the twins agree, and `plus` passes everything
+  except `margin`, the land's distance to the frame.
 - Next:
-  - The harness: family-resample bands for `margin` and the strait gap, then judging every set
-    again.
+  - `margin`: what the network does with the land's distance to the frame, after the owner says
+    whether the frame matters here.
+  - The strait gap: a family-resample band or more subsets, then judging every set again.
+  - The native gate: why `copy` fails the straits row with 620 masks.
   - The 400 point on the new folds.
   - The cascade on the 5k level, and its inland seas.
   - The latent arm.
