@@ -226,6 +226,118 @@ The latent arm follows on a later night: it cannot yet be stopped within minutes
   - a family-resample band for this statistic, like the pooled ones (073's few-families pitfall);
   - more subsets.
 
+## Results: night 2 (2026-12-02)
+
+`queue.sh` ran from 03:06 [V-EXEC]. It trained 11 networks: `plus` at 64 px, 200b and the
+cascade on `plus`. Every set was judged by the harness with both batches.
+
+How to read the tables:
+- The columns are those of night 1.
+- The owner's 620 masks hold 114 fragmented and 33 scattered masks at 64 px, and 132 and 45 at
+  128 px.
+- The classifier passes at or below 0.525, the upper end of the new `copy` floor at both sizes.
+- Genuine masks of known families lie above the copy line in 1.6 % of cases at `plus` and 1.2 %
+  at `all` (`genuine-64.json`).
+
+| Count | Step | Land and frame | Subcontinents | Copies | Classifier | Fragmented | Scattered |
+|---|---|---|---|---|---|---|---|
+| all | 5k | 0.89* | 1.03* | 1.3 % | 0.514 | 42 | 2 |
+| all | 10k | 0.81* | 0.70* | 1.9 % | 0.498 | 49 | 3 |
+| all | 20k | 1.32 | 1.53 | 7.4 % | 0.604 | 36 | 0 |
+| plus | 5k | 0.63* | 0.69 | 1.0 % | 0.504 | 70 | 11 |
+| plus | 10k | 0.56* | 0.78* | 2.1 % | 0.502 | 90 | 19 |
+| plus | 20k | 0.76* | 1.38 | 6.3 % | 0.578 | 87 | 12 |
+
+**The stars of the land row are one band, not the sets.**
+- Each comes from `margin` with fold 4 left out.
+- Fold 4 holds the owner's outlier families for this statistic: its median is 0.44, against 0.14
+  to 0.18 for the other folds (0.48 at 574 masks).
+- Without fold 4, the edge halves from 0.39 to 0.19, and every generated set fails there.
+- The same caused night 1's stars.
+- The fix is the one the strait gap needs, a family-resample band.
+- The subcontinent row of `all` at 5k (1.03, `sc_strait_gap_median`) is at the line by the rule
+  above.
+
+**The A/B: the batch's kind works.** Both arms are judged by the same band from the same noise.
+- **Fragmented masks.** They rise from 42–49 to 70–90 masks, against the owner's 114. The
+  binomial spread is about 10.
+- **Scattered masks.** They rise from 0–3 to 11–19, against the owner's 33.
+- **Kind, not count.** On night 1, sixty more masks of the first batch (400 to all) did not move
+  the fragmented count. Here 36 to 40 fragmented masks a fold move it by 28 to 51.
+- **Not copied.** The new fragmented masks lie no nearer to a training mask than the owner's
+  unseen ones do. The median overlap is 0.42 to 0.45 against 0.44; for scattered masks it is
+  0.37 to 0.42 against 0.43.
+- **Fidelity.** It improves a little at 5k: the land row goes from 0.89 to 0.63, the subcontinent
+  row from 1.03 to 0.69, and the classifier from 0.514 to 0.504.
+- **Copies.** They are the same within noise. Both arms recall at 20k, at 6 to 7 %.
+- **Two inland seas.** Both arms over-produce them, 210 to 243 against 179.
+
+**The decision rule at `plus`**, the full part of both batches:
+1. **Enough for whole shapes: not met as written**, for two reasons:
+   - The land row changes with fold 4 left out, which is the band's fault above.
+   - The 400 point has not been judged on the new folds.
+
+   At 5k, every other condition passes: both rows, the classifier at 0.504, novelty, and copies
+   at 1.0 %.
+2. **Copies.** 1.0 % at 5k. 2.1 % at 10k (13 masks), at the genuine level (1.6 %, 10 masks)
+   within one spread.
+3. **Fidelity** passes at 5k and 10k.
+4. **Which kinds.** Fragmented and scattered masks are still thin:
+   - At 10k: 2.5 spreads short for fragmented masks, 2.5 for scattered ones.
+   - At 5k: 4.6 and 3.9.
+   - The generated share went from about 0.4 of the owner's to 0.6–0.8 of it.
+
+**The twins** (fold 0, 200 against the disjoint 200b of the first batch, the same noise):
+
+| Step | Same noise | Other noise | Own training masks |
+|---|---|---|---|
+| 5k | 0.77 | 0.32 | 0.48 |
+| 10k | 0.63 | 0.33 | 0.50 |
+
+- At 5k, two networks that share no training mask make nearly the same mask from the same noise:
+  - nearer to each other (0.77) than to any of their own training masks (0.48);
+  - far nearer than masks from other noise (0.32).
+- So even 200 masks teach one map of the kind, not the 200 masks [INFERRED].
+- By 10k, the twins drift towards their own sets. This is where night 1's copies at 200 began, 3.3 %
+  at 5k and 17.4 % at 10k.
+- Recall comes with the steps, not from too few masks to learn from.
+
+**The 128 px cascade** (`up128` on `plus`, sampled on `base64-nplus-s10k`):
+
+| Step | Land and frame | Subcontinents | Copies | Classifier | Fragmented | Scattered |
+|---|---|---|---|---|---|---|
+| 5k | 1.06* | 0.61 | 2.6 % | 0.523 | 98 | 21 |
+| 10k | 1.05* | 0.61 | 2.6 % | 0.515 | 99 | 22 |
+| 20k | 1.12* | 0.68 | 2.6 % | 0.510 | 101 | 22 |
+
+- The subcontinent row and the classifier pass at every step.
+- The land row is at the line on `margin` (0.42 against 0.40 at 10k), and has the same fold-4
+  star.
+- **Copies come from the level below.** The three checkpoints differ in about 1 % of the land
+  pixels, at the coasts. Their overlaps with the training masks agree to the fourth decimal.
+  - The 2.6 % is therefore the 2.1 % of `base64-nplus-s10k` at 64 px, taken against the line at
+    128 px.
+  - The cascade on `base64-nplus-s5k` (1.0 %) needs a set name that records its level below. Today
+    `train.py` names a set by kind, count and step only.
+- **The cascade adds inland seas:** 220 to 244 masks with two, against the owner's 136 at 128 px,
+  and 215 in the set below it.
+
+**Reading** [INFERRED]:
+- The second batch did what it was made for:
+  - more fragmented and scattered masks, of their kind and not copied;
+  - copies unchanged, and fidelity slightly better.
+- The two regimes are still short. A further batch of fragmented and scattered masks of the same
+  size should close most of the gap. The curve cannot say how many masks exactly, since the
+  owner's share rises with every batch as well.
+- The judged step should be the early one. At 5k the twins agree and `plus` passes everything
+  except the band's own flaw.
+- Next:
+  - The harness: family-resample bands for `margin` and the strait gap, then judging every set
+    again.
+  - The 400 point on the new folds.
+  - The cascade on the 5k level, and its inland seas.
+  - The latent arm.
+
 ## Commands
 
 ```sh
