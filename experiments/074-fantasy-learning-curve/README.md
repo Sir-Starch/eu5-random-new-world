@@ -161,22 +161,63 @@ network distorts the masks as it begins to recall them.
   curve.
 - The final model trains on all 574 masks, a quarter more than the top point.
 
+The results above are those of the first batch's 574 masks. Their reports, `curve.md`, sheets and
+the harness they were judged by are kept as they were in `local_data/fantasy-harness-574/` and
+`local_data/fantasy-curve/574/`.
+
+## The second batch (2026-12-02)
+
+The owner answered rule 4 with 46 fragmented masks (072's second batch: 5 prompts, 45 fragmented
+and 29 scattered at 64 px). What changes and what stays:
+
+- **Folds.** Each new prompt is a new family. `folds.py` keeps the old families in their folds and
+  gives each new one to the smallest fold, one per fold: 122, 127, 122, 126 and 123 masks. Every
+  fold is judged against one new prompt as well, so the regimes' shares of the owner's masks rise:
+  fragmented to about 18 %, scattered to about 5 %.
+- **Subsets.** Each fold's order of the first batch stays as it was, and the new training masks
+  follow it (`batch_ends`). So 100, 200, 400 and 200b are the same masks as before, and `all`
+  stays the first batch's training part, on which night 1's networks trained. `plus` is both
+  batches: 36 to 40 new masks a fold, about 495 in all.
+- **Harness.** The bands, baselines, gates and the copy line's calibration (`genuine`) are rebuilt
+  with both batches. The motif model is not refitted: it measures the new masks as it measures the
+  old (073).
+
+**Night 2** (`queue.sh`) asks whether the batch fixes what night 1 found thin:
+1. The harness with both batches: bands and gates at native size, 64 and 128 px.
+2. `plus` at 64 px, five folds, judged at 5k, 10k and 20k steps.
+3. Night 1's `all` networks sampled again at the new fold sizes and judged by the same harness:
+   the A/B of the batch. One network trained without the new masks, one with them, both against
+   folds that hold one new prompt each.
+   - The new masks raise the count too, by a twelfth. Above 400 masks the count did not move the
+     fragmented share (35 to 45 at every step), so a change in it is the batch's kind.
+4. The twins test (200 against the disjoint 200b, fold 0, at 5k and 10k steps).
+5. The 128 px cascade on `plus`, sampled on `base64-nplus-s10k`.
+
+The latent arm follows on a later night: it cannot yet be stopped within minutes.
+
 ## Commands
 
 ```sh
 T="env OMP_NUM_THREADS=2 nice -n 10 local_data/fantasy-env/bin/python experiments/074-fantasy-learning-curve"
 C="env OMP_NUM_THREADS=1 nice -n 10 local_data/fantasy-env/bin/python experiments/074-fantasy-learning-curve"
 $T/subsets.py                         # subsets.json (tracked)
-$T/train.py train base64 FOLD all     # per fold 0..4 and count 100, 200, 400, all
+$T/train.py train base64 FOLD all     # per fold 0..4 and count 100, 200, 400, all, plus
 $T/train.py sample base64 all 20000   # the set base64-nall-s20k at 64 px, all folds
+$T/train.py train base64 0 200b       # the twins: then sample 200 and 200b with --folds 0
+$C/curve.py twins 64 base64-n200-s10k base64-n200b-s10k
+$T/train.py train up128 FOLD plus     # the cascade; sample with --below base64-nplus-s10k
 $C/curve.py judge 64 base64-nall-s20k
 $C/curve.py sheet 64 base64-nall-s20k # a picture of the set beside the owner's masks
 $C/curve.py genuine 64                # where genuine masks of known families lie against the line
 $C/curve.py report                    # local_data/fantasy-curve/curve.md
-bash experiments/074-fantasy-learning-curve/queue.sh   # all of the above in order, resumable
+bash experiments/074-fantasy-learning-curve/queue.sh   # the open runs in order, resumable
 ```
 
-The whole curve runs in order with `queue.sh`, by night, since the GPU is the owner's by day.
+Before night 2, without the GPU: `ingest.py` of both batches (072), `folds.py`, `subsets.py`,
+073's `baselines.py` and `levels.py reduce 64` and `128`, and the detectors' caches of the owner's
+masks and the baselines.
+
+The runs go in order with `queue.sh`, by night, since the GPU is the owner's by day.
 `touch local_data/fantasy-curve/STOP` stops it within about two minutes: a run saves its state at
 the next thousand steps. Started again, the queue skips finished folds and continues a stopped
 fold from its saved step.

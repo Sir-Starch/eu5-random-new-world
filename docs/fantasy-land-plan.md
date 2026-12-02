@@ -1,14 +1,16 @@
 # Fantasy land masks: a generator that learns the owner's masks and makes new ones
 
-Plan, 2026-11-29. Status (2026-12-01): **phase 1 done, its gate passed, with the owner's motif
+Plan, 2026-11-29. Status (2026-12-02): **phase 1 done, its gate passed, with the owner's motif
 picks as four rows of the register and the fjord row checked by three probes. Phase 2 started on
 the owner's go, and the harness at the coarse levels' size passes its gate. The 64 px learning
 curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) has run:**
 - **From 400 masks up, the level sits at the pass line on every measure.** Rule 1 is not met.
   The step drives the copies; above 400 the count still improves the subcontinents. How many
   masks would be needed cannot be read.
-- **Fragmented masks are thin.**
-- **The twins test, the 128 px cascade and the latent arm run next, by night.**
+- **Fragmented masks are thin.** The owner made 46 more (2026-12-02, 29 of them scattered): 620
+  masks now. Night 2 rebuilds the harness with them and trains on both batches against the old
+  networks (074).
+- **The twins test and the 128 px cascade follow on night 2, the latent arm later.**
 
 The dataset's ingest and measurements are [experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
 generator is [experiment 073](../experiments/073-fantasy-harness/README.md).

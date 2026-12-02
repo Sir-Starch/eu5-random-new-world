@@ -1,49 +1,98 @@
 #!/usr/bin/env bash
-# The runs of the learning curve in order, for the night: started again, it goes on where it
-# stopped (finished folds are skipped, a stopped fold continues from its last thousand steps).
+# The open runs of the curve in order, for the night: started again, it goes on where it stopped (a
+# finished step is skipped, a stopped fold continues from its last thousand steps).
 #
 #   bash experiments/074-fantasy-learning-curve/queue.sh      # run (from the repository)
 #   touch local_data/fantasy-curve/STOP                       # stop within about two minutes
 #
-# Load: one training process on the GPU (2 threads), the harness's 12 workers when judging, all at
-# nice 10.
+# Night 1 (2026-12-01) ran the 64 px curve on the first batch: `fit` and `judged` of the counts
+# all, 400, 200 and 100. Night 2 follows the owner's second batch (46 mostly fragmented masks):
+# the harness's bands and gates with it, the point `plus` (both batches), the networks of `all`
+# sampled again at the new fold sizes (the batch's A/B), the twins and the 128 px cascade. The
+# daytime steps before it (ingest, folds, subsets, baselines, reduced masks, detector features)
+# need no GPU and are in the README.
+#
+# Load: one GPU process at a time (2 threads), the harness's 12 workers when judging, all at nice 10.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
 T=experiments/074-fantasy-learning-curve
+H=experiments/073-fantasy-harness
 PY=local_data/fantasy-env/bin/python
 CURVE=local_data/fantasy-curve
+HARNESS=local_data/fantasy-harness
 LOGS=$CURVE/logs
-REPORT=local_data/fantasy-harness/levels/64/report
 mkdir -p "$LOGS"
 rm -f "$CURVE/STOP"
 
 stopped() { [ -f "$CURVE/STOP" ]; }
+gpu() { env OMP_NUM_THREADS=2 nice -n 10 $PY "$@"; }
+cpu() { env OMP_NUM_THREADS=1 nice -n 10 $PY "$@"; }
+must() { "$@" || { echo "failed: $*"; exit 1; }; }
 
-point() {  # a count of the 64 px curve: train the five folds, sample its checkpoints, judge them
-  local count=$1 k s sets=()
-  for k in 0 1 2 3 4; do
-    env OMP_NUM_THREADS=2 nice -n 10 $PY $T/train.py train base64 "$k" "$count" \
-      >> "$LOGS/base64-n$count-fold$k.log" 2>&1
-    local status=$?
-    if [ $status -eq 3 ] || stopped; then echo "stopped in base64 n$count fold $k"; exit 0; fi
-    if [ $status -ne 0 ]; then echo "base64 n$count fold $k failed ($status)"; exit 1; fi
+harness() {  # bands and gates with the owner's masks of every batch (motif shares, classifiers)
+  [ -f $HARNESS/register/band.json ] || must cpu $H/harness.py floor
+  [ -f $HARNESS/report/edge.json ] || must cpu $H/harness.py judge copy noise detail detail2 edge
+  [ -f $HARNESS/report/probes/debranched.json ] || must cpu $H/harness.py probe
+  must cpu $H/harness.py report > /dev/null
+  local size
+  for size in 64 128; do
+    [ -f $HARNESS/register/band-$size.json ] || must cpu $H/levels.py floor $size
+    [ -f $HARNESS/levels/$size/report/coarse.json ] ||
+      must cpu $H/levels.py judge $size copy noise coarse
   done
-  for s in 5 10 20; do
-    if [ ! -f "$REPORT/base64-n$count-s${s}k.json" ]; then
-      env OMP_NUM_THREADS=2 nice -n 10 $PY $T/train.py sample base64 "$count" "${s}000" || exit 1
-      sets+=("base64-n$count-s${s}k")
-    fi
-  done
-  if [ ${#sets[@]} -gt 0 ]; then
-    env OMP_NUM_THREADS=1 nice -n 10 $PY $T/curve.py judge 64 "${sets[@]}" || exit 1
-    env OMP_NUM_THREADS=1 nice -n 10 $PY $T/curve.py report > /dev/null || exit 1
-  fi
-  echo "base64 n$count judged"
+  must cpu $H/levels.py report > /dev/null
+  [ -f $CURVE/genuine-64.json ] || must cpu $T/curve.py genuine 64
+  echo "harness judged"
   if stopped; then exit 0; fi
 }
 
-point all
-point 400
-point 200
-point 100
+fit() {  # fit KIND COUNT FOLD...: train these folds; a finished fold is skipped
+  local kind=$1 count=$2 k status
+  shift 2
+  for k in "$@"; do
+    gpu $T/train.py train "$kind" "$k" "$count" >> "$LOGS/$kind-n$count-fold$k.log" 2>&1
+    status=$?
+    if [ $status -eq 3 ] || stopped; then echo "stopped in $kind n$count fold $k"; exit 0; fi
+    if [ $status -ne 0 ]; then echo "$kind n$count fold $k failed ($status)"; exit 1; fi
+  done
+}
+
+judged() {  # judged KIND SIZE COUNT [--below SET]: sample the three checkpoints and judge them
+  local kind=$1 size=$2 count=$3 s sets=()
+  shift 3
+  for s in 5 10 20; do
+    if [ ! -f "$HARNESS/levels/$size/report/$kind-n$count-s${s}k.json" ]; then
+      must gpu $T/train.py sample "$kind" "$count" "${s}000" "$@"
+      sets+=("$kind-n$count-s${s}k")
+    fi
+  done
+  if [ ${#sets[@]} -gt 0 ]; then
+    must cpu $T/curve.py judge "$size" "${sets[@]}"
+    must cpu $T/curve.py report > /dev/null
+  fi
+  echo "$kind n$count judged"
+  if stopped; then exit 0; fi
+}
+
+twins() {  # two networks on disjoint 200 masks of fold 0, sampled from the same noise
+  fit base64 200b 0
+  local s
+  for s in 5 10; do
+    if [ ! -f "$CURVE/twins/base64-n200-s${s}k+base64-n200b-s${s}k.json" ]; then
+      must gpu $T/train.py sample base64 200 "${s}000" --folds 0
+      must gpu $T/train.py sample base64 200b "${s}000" --folds 0
+      must cpu $T/curve.py twins 64 "base64-n200-s${s}k" "base64-n200b-s${s}k"
+    fi
+  done
+  echo "twins judged"
+  if stopped; then exit 0; fi
+}
+
+harness
+fit base64 plus 0 1 2 3 4
+judged base64 64 plus
+judged base64 64 all
+twins
+fit up128 plus 0 1 2 3 4
+judged up128 128 plus --below base64-nplus-s10k
 echo "queue done"
