@@ -12,6 +12,9 @@
 # daytime steps before it (ingest, folds, subsets, baselines, reduced masks, detector features)
 # need no GPU and are in the README.
 #
+# A stage runs in a subshell: a failed one is logged and the next runs; STOP ends the queue after
+# the stage it stopped. The native gate comes last, since nothing of tonight's judging reads it.
+#
 # Load: one GPU process at a time (2 threads), the harness's 12 workers when judging, all at nice 10.
 set -uo pipefail
 cd "$(dirname "$0")/../.."
@@ -29,11 +32,7 @@ gpu() { env OMP_NUM_THREADS=2 nice -n 10 $PY "$@"; }
 cpu() { env OMP_NUM_THREADS=1 nice -n 10 $PY "$@"; }
 must() { "$@" || { echo "failed: $*"; exit 1; }; }
 
-harness() {  # bands and gates with the owner's masks of every batch (motif shares, classifiers)
-  [ -f $HARNESS/register/band.json ] || must cpu $H/harness.py floor
-  [ -f $HARNESS/report/edge.json ] || must cpu $H/harness.py judge copy noise detail detail2 edge
-  [ -f $HARNESS/report/probes/debranched.json ] || must cpu $H/harness.py probe
-  must cpu $H/harness.py report > /dev/null
+levels_gate() {  # the coarse levels' bands and gates with every batch, the copy line's calibration
   local size
   for size in 64 128; do
     [ -f $HARNESS/register/band-$size.json ] || must cpu $H/levels.py floor $size
@@ -42,8 +41,15 @@ harness() {  # bands and gates with the owner's masks of every batch (motif shar
   done
   must cpu $H/levels.py report > /dev/null
   [ -f $CURVE/genuine-64.json ] || must cpu $T/curve.py genuine 64
-  echo "harness judged"
-  if stopped; then exit 0; fi
+  echo "levels judged"
+}
+
+native_gate() {  # the native harness's band, gate and probes with every batch (phase 3 needs it)
+  [ -f $HARNESS/register/band.json ] || must cpu $H/harness.py floor
+  [ -f $HARNESS/report/edge.json ] || must cpu $H/harness.py judge copy noise detail detail2 edge
+  [ -f $HARNESS/report/probes/debranched.json ] || must cpu $H/harness.py probe
+  must cpu $H/harness.py report > /dev/null
+  echo "native harness judged"
 }
 
 fit() {  # fit KIND COUNT FOLD...: train these folds; a finished fold is skipped
@@ -71,7 +77,6 @@ judged() {  # judged KIND SIZE COUNT [--below SET]: sample the three checkpoints
     must cpu $T/curve.py report > /dev/null
   fi
   echo "$kind n$count judged"
-  if stopped; then exit 0; fi
 }
 
 twins() {  # two networks on disjoint 200 masks of fold 0, sampled from the same noise
@@ -85,14 +90,21 @@ twins() {  # two networks on disjoint 200 masks of fold 0, sampled from the same
     fi
   done
   echo "twins judged"
-  if stopped; then exit 0; fi
 }
 
-harness
-fit base64 plus 0 1 2 3 4
-judged base64 64 plus
-judged base64 64 all
-twins
-fit up128 plus 0 1 2 3 4
-judged up128 128 plus --below base64-nplus-s10k
+stage() {  # stage COMMAND...: one stage in a subshell; a failure is logged and the next stage runs
+  ( "$@" )
+  local status=$?
+  if [ $status -ne 0 ]; then echo "stage $* failed ($status), going on"; fi
+  if stopped; then echo "stopped after $*"; exit 0; fi
+}
+
+stage levels_gate
+stage fit base64 plus 0 1 2 3 4
+stage judged base64 64 plus
+stage judged base64 64 all
+stage twins
+stage fit up128 plus 0 1 2 3 4
+stage judged up128 128 plus --below base64-nplus-s10k
+stage native_gate
 echo "queue done"

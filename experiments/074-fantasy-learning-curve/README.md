@@ -183,7 +183,7 @@ and 29 scattered at 64 px). What changes and what stays:
   old (073).
 
 **Night 2** (`queue.sh`) asks whether the batch fixes what night 1 found thin:
-1. The harness with both batches: bands and gates at native size, 64 and 128 px.
+1. The harness at 64 and 128 px with both batches: bands, gates and the copy line's calibration.
 2. `plus` at 64 px, five folds, judged at 5k, 10k and 20k steps.
 3. Night 1's `all` networks sampled again at the new fold sizes and judged by the same harness:
    the A/B of the batch. One network trained without the new masks, one with them, both against
@@ -192,6 +192,10 @@ and 29 scattered at 64 px). What changes and what stays:
      fragmented share (35 to 45 at every step), so a change in it is the batch's kind.
 4. The twins test (200 against the disjoint 200b, fold 0, at 5k and 10k steps).
 5. The 128 px cascade on `plus`, sampled on `base64-nplus-s10k`.
+6. The native harness's band, gate and probes with both batches, which tonight's judging does not
+   read.
+
+Each stage runs on its own: a failed one is logged and the next runs.
 
 The latent arm follows on a later night: it cannot yet be stopped within minutes.
 
