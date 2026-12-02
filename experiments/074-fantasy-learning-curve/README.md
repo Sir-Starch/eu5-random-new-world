@@ -199,6 +199,33 @@ Each stage runs on its own: a failed one is logged and the next runs.
 
 The latent arm follows on a later night: it cannot yet be stopped within minutes.
 
+**The harness with both batches** (step 1, 2026-12-02) [V-EXEC]:
+- The 128 px gate passed.
+- The 64 px gate failed on one check only, that its verdicts hold with any one fold left out. Without
+  fold 3, the copy baseline's `sc_strait_gap_median` is 0.110 against an edge of 0.109, so the
+  subcontinent row flips. Every other check passed.
+- This is chance, not structure:
+  - The edge barely moves with the band's random draws: 0.1076 to 0.1092 over 40 seeds.
+  - The copy's own value varies with its subset draws: 0.100 to 0.122 over 20 seeds. That straddles
+    the edge.
+- The cause is the new prompts. They move which fold is this statistic's outlier:
+  - Fold 2's median (the owner's unseen masks against the rest) falls from 0.140 to 0.078, with
+    family 50.
+  - Fold 3's rises from 0.100 to 0.141, with family 51.
+  - The first batch alone gives exactly night 1's medians.
+  - Leaving the outlier fold out tightens the edge by a fifth.
+- The bands stay as they are for night 2, so every set of the night, including both arms of the A/B,
+  is judged against the same band.
+- Reading rule at 64 px: a verdict of the subcontinent row is *at the line*, not a pass or a fail,
+  if either of these holds:
+  - its deciding statistic is `sc_strait_gap_median` within a tenth of the edge;
+  - the row changes without a fold.
+- The other rows, and everything at 128 px, read as they are.
+- The fix comes after night 2 and is a version of the harness. It is one of these, and either one
+  means judging every set again:
+  - a family-resample band for this statistic, like the pooled ones (073's few-families pitfall);
+  - more subsets.
+
 ## Commands
 
 ```sh
