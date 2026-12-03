@@ -85,4 +85,56 @@ Models, data and made masks stay in `local_data/fantasy-cascade/`.
 - On two CPU threads, one native mask takes 97 s for two flow steps. The 40 steps would take about
   half an hour on the CPU, so the runtime is a matter for delivery (distillation, phase 6).
 
-The night's training and the first made masks are pending.
+### The night of 2026-12-03 [V-EXEC]
+
+`night.sh` trained every stage in 2 h 13 min (03:20 to 05:07) and made 48 masks of seed 1
+(`local_data/fantasy-cascade/made/seed1/`, with `sheet.png`):
+
+| Stage | Training | Last loss | Making, a mask |
+|---|---|---|---|
+| `base64` | 9 min, 106 ms/step | 0.410 | 0.06 s |
+| `up128` | 14 min, 85 ms/step | 0.185 | 0.21 s |
+| `up256` | 29 min, 170 ms/step | 0.092 | 0.95 s |
+| `up512` | 27 min, 166 ms/step | 0.053 | 3.84 s |
+| `native` | 28 min, 166 ms/step | 0.023 | 27.3 s |
+
+**On the GPU a mask takes 32 s at 40 Heun steps, 84 % of it in the native stage.**
+
+**The masks are of the dataset's kind and are new.**
+- Nearest owner's mask at 64 px: median 0.475, max 0.553. The owner's masks lie 0.473 and 0.579
+  from each other.
+- Beside 48 of the owner's masks on one sheet, and in 512 px crops at 1:1, the coasts carry the
+  same scalloped edges, curls and swirled bays.
+
+**No stage drifts from its level, although the upper stages trained on 128 px crops.** Each
+stage, reduced onto the level it was made from, keeps it:
+
+| Stage on its level | Land IoU, median | Land IoU, min | Land share off, max |
+|---|---|---|---|
+| 128 on 64 | 0.964 | 0.950 | 0.0043 |
+| 256 on 128 | 0.979 | 0.964 | 0.0015 |
+| 512 on 256 | 0.983 | 0.969 | 0.0006 |
+| 1254 on 512 | 0.985 | 0.974 | 0.0002 |
+| 1254 on 64 (the chain) | 0.960 | 0.941 | 0.0048 |
+
+Tiled inference and a larger native crop are not needed.
+
+**Two calibration gaps, both at fine scale.**
+
+1. **Enclosed seas.** The gap grows with every stage.
+
+   | Level | Made | Owner's |
+   |---|---|---|
+   | 64 | 2.62 a mask | 2.46 |
+   | 128 | 1.88 | 1.68 |
+   | 256 | 1.46 | 1.10 |
+   | 512 | 1.25 | 0.79 |
+   | 1254 | 1.15 | 0.60 |
+
+   At the native size that is 1.9 times the owner's. Two or more are in 27 % of the made masks
+   against 12 % of the owner's.
+2. **Thin water.** Sea narrower than about 5 px is 0.75 of the owner's, and narrower than about
+   13 px is 0.83. These are the cracks, channels and fjord trees. Thin land is 0.84 to 0.89 of the
+   owner's.
+
+On the sheet the made masks show fewer of the owner's dendritic cracks.

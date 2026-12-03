@@ -25,6 +25,11 @@ curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) ha
     [experiment 075](../experiments/075-fantasy-cascade/README.md).
   - The harness's open items below do not block it. The owner's eyes and the land editor are the
     acceptance of the working form.
+  - **It works end to end (2026-12-03).** One night trained it in 2 h 13 min. It makes new masks
+    of the dataset's kind, 1254 px grey PNGs, in 32 s each on the GPU.
+    - No stage drifts from the level it is made from: native on 512 has a land IoU of 0.985.
+    - Two calibration gaps remain at fine scale. Enclosed seas are 1.9 times the owner's,
+      compounding over the upper stages. Sea narrower than 5 px is 0.75 of the owner's.
 - **The twins test.** Two networks trained on disjoint 200 masks make nearly the same mask from the
   same noise at 5k steps. Recall comes with the steps.
 - **The 128 px cascade.** Its subcontinent row and classifier pass, and its copies are the level
