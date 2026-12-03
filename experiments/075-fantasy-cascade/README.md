@@ -189,8 +189,9 @@ The owner asked for the cascade in the generator itself at a normal speed. The l
 *Invent a fantasy land* runs it on the processor ([ADR 0014](../../docs/adr/0014-fantasy-lands.md)):
 `rnw.fantasy_land` with NumPy's products and the native module's gathering and normalisation.
 
-- **`export.py`** writes the model file (`src/rnw/models/fantasy.npz`, float16, 167 MiB, kept out
-  of git) with each stage's steps, and checks the runtime against torch from the same noise.
+- **`export.py`** writes the model (`src/rnw/models/fantasy-*.npz`, float16, 167 MiB in five parts
+  the repository holds) with each stage's steps, and checks the runtime against torch from the
+  same noise.
 - **`chain.py`** makes masks through the runtime as the editor does and measures the whole chain
   beside the owner's masks and the night's.
 - **Steps.** The schedule was chosen stage by stage on the night's levels (scratch sweeps of 24 to

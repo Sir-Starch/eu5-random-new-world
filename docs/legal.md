@@ -14,12 +14,12 @@ requirement or distribution route when it actually changes them.
   shape of a coast cut out of a map picture, with no name, drawing, colour or text of the map. The
   pictures and the recipes are named in `experiments/070-known-lands`; the owner decided on
   2026-11-10 that the shape of a coast is used as such.
-- The fantasy land model (`rnw/models/fantasy.npz`, about 167 MiB: the float16 weights of five
+- The fantasy land model (`rnw/models/fantasy-*.npz`, about 167 MiB: the float16 weights of five
   networks and their settings, [ADR 0014](adr/0014-fantasy-lands.md)). The project trained it
   (experiment 075) on 620 fantasy-continent masks that the owner made for it with an image
   generator; the masks hold only land, sea and their grey edge, and nothing of the game. The
-  masks and the training stay local (`local_data/`); the model is kept out of the repository, so a
-  package carries it only when it is built where the model is. Its runtime adds no dependency.
+  masks and the training stay local (`local_data/`); the model is our own asset, held in the
+  repository and carried by every package. Its runtime adds no dependency.
 - The Workshop hub contains the application only. A built world is generated
   from the player's lawful local EU5 installation and stays local. Public packages
   exclude game files, derived map rasters, shaders copied from the installation,

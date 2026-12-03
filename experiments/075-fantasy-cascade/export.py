@@ -3,23 +3,22 @@ check that the generator's numpy networks make what torch makes from the same no
 
     X="env OMP_NUM_THREADS=4 nice -n 10 local_data/fantasy-env/bin/python \
        experiments/075-fantasy-cascade/export.py"
-    $X write [--steps up512=2e@0.5,...]  # src/rnw/models/fantasy.npz (float16 weights); the steps
-                                          # of each stage, Heun (h) or Euler (e), from a time
+    $X write [--steps up512=2e@0.5,...]  # src/rnw/models/fantasy-*.npz (float16 weights); the
+                                          # steps of each stage, Heun (h) or Euler (e), from a time
     $X check [--stages base64,up128] [--seed 1]  # numpy against torch, as the file makes them
     $X fp16 up512                                  # what float16 weights change
 
-The file holds each stage's shape, its steps of the flow and its weights in float16 (the networks
-compute in float32). It stays out of the repository (``.gitignore``); the package takes it from
-``src/rnw/models``.
+The files hold each stage's shape, its steps of the flow and its weights in float16 (the networks
+compute in float32), in parts GitHub takes (``fantasy_land.pack``). The repository holds them and
+every package carries them; each export adds its bytes to the history for good, so write the
+model again only when its weights or its steps change.
 """
 
 from __future__ import annotations
 
 import argparse
 import importlib
-import io
 import itertools
-import json
 import sys
 import types
 from pathlib import Path
@@ -38,7 +37,7 @@ _package.__path__ = [str(REPO / "src" / "rnw")]
 sys.modules.setdefault("rnw", _package)
 fantasy_land = importlib.import_module("rnw.fantasy_land")
 
-OUT = REPO / "src" / "rnw" / "models" / fantasy_land.MODEL_FILE
+OUT = REPO / "src" / "rnw" / "models"
 
 
 def _steps(text: str) -> dict[str, tuple[int, bool, float]]:
@@ -80,18 +79,31 @@ def _state(stage: cascade.Stage) -> dict[str, torch.Tensor]:
     return torch.load(path, map_location="cpu", weights_only=True)
 
 
-def write(steps: dict[str, tuple[int, bool, float]], out: Path) -> None:
-    arrays = {"config": np.frombuffer(json.dumps(_config(steps)).encode(), np.uint8)}
-    for stage in cascade.STAGES:
-        for key, value in _state(stage).items():
-            arrays[f"{stage.name}/{key}"] = value.numpy().astype(np.float16)
-    out.parent.mkdir(parents=True, exist_ok=True)
-    buffer = io.BytesIO()
-    np.savez(buffer, **arrays)
-    partial = out.with_suffix(".partial")
-    partial.write_bytes(buffer.getvalue())
-    partial.replace(out)
-    sys.stdout.write(f"{out}: {out.stat().st_size / 2**20:.0f} MiB\n")
+def _parts(folder: Path) -> list[Path]:
+    return sorted(folder.glob(fantasy_land.MODEL_PART.format("*")))
+
+
+def write(steps: dict[str, tuple[int, bool, float]], folder: Path) -> None:
+    """The model's parts in ``folder``, replacing every part there was."""
+    weights = {
+        f"{stage.name}/{key}": value.numpy().astype(np.float16)
+        for stage in cascade.STAGES
+        for key, value in _state(stage).items()
+    }
+    parts = fantasy_land.pack(_config(steps), weights)
+    folder.mkdir(parents=True, exist_ok=True)
+    for old in _parts(folder):
+        old.unlink()
+    for index, data in enumerate(parts):
+        path = folder / fantasy_land.MODEL_PART.format(index)
+        partial = path.with_suffix(".partial")
+        partial.write_bytes(data)
+        partial.replace(path)
+        sys.stdout.write(f"{path}: {len(data) / 2**20:.1f} MiB\n")
+
+
+def _read() -> fantasy_land.Model:
+    return fantasy_land.read(*(path.read_bytes() for path in _parts(OUT)))
 
 
 @torch.no_grad()
@@ -130,7 +142,7 @@ def check(names: list[str], seed: int) -> None:
     """The named stages (the first ones), each made once as the model file says, by
     ``rnw.fantasy_land`` and by torch (fp32, CPU, the weights rounded to float16 as the file
     holds them), from the same noise and the same level below (torch's)."""
-    model = fantasy_land.read(OUT.read_bytes())
+    model = _read()
     below = None
     for index, (stage, mine) in enumerate(zip(cascade.STAGES, model.stages, strict=True)):
         if stage.name not in names:
@@ -171,7 +183,7 @@ def fp16(name: str, seed: int) -> None:
     """One stage's flow by torch with the trained float32 weights against the float16 the file
     holds, from the same noise and the night's level below of mask 0."""
     stage = cascade.BY_NAME[name]
-    mine = next(s for s in fantasy_land.read(OUT.read_bytes()).stages if s.name == name)
+    mine = next(s for s in _read().stages if s.name == name)
     before, after = fantasy_land._padding(mine)  # noqa: SLF001
     side = stage.size + before + after
     index = cascade.stage_index(stage)

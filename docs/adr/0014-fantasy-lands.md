@@ -35,11 +35,13 @@ ships no machine-learning runtime, and players have no GPU to count on.
   reference (`tests/reference/fantasy.py`) to float rounding. Their sums are taken over chunks of a
   fixed size and added in order, so the number of threads changes nothing; a world never asks for
   the mask again, so its last bits may differ between machines.
-- **The model is a data file** (`rnw/models/fantasy.npz`, 167 MiB): each stage's shape and steps,
-  and the float16 weights of its network, checked against that shape when read. It is built from
-  the trained networks by `experiments/075-fantasy-cascade/export.py` and kept out of the
-  repository. A build without it hides the action (`fantasy_land.available`) and says so when
-  built.
+- **The model is part of the source** (`rnw/models/fantasy-0.npz` to `fantasy-4.npz`, 167 MiB):
+  each stage's shape and steps, and the float16 weights of its network, checked against that
+  shape when read. The repository holds it in parts of at most 40 MiB of weights, since GitHub
+  refuses a file over 100 MB and warns over 50 (`fantasy_land.pack`); the first part holds the
+  settings and the number of parts, and a missing or extra part is refused. It is built from the
+  trained networks by `experiments/075-fantasy-cascade/export.py`. Every package carries it: the
+  application and hub builds fail when their model files are not the repository's.
 - **Fewer steps, from the level below.** An upper stage starts its flow at an earlier time from
   the level below, enlarged and mixed with noise as the flow's own path mixes a mask with it,
   instead of from noise at time 1:
@@ -110,9 +112,10 @@ ships no machine-learning runtime, and players have no GPU to count on.
   took the kernels' processors; the package sets `OPENBLAS_THREAD_TIMEOUT=4` before NumPy loads
   (37 s a mask without it on six cores of twelve threads, 34 s on six of six). The task is short
   and started by the player.
-- **Distribution.** The release workflow builds from the repository, which does not hold the
-  model; the owner decides how a public release gets it (a pinned download in the workflow, or a
-  smaller model). A local build and the local hub carry it (the hub is 337 MiB with it); the wheel
-  includes it explicitly, since maturin leaves out what git ignores.
+- **Distribution.** The model is in the Workshop hub itself, so a player downloads one item of
+  337 MiB and nothing from elsewhere (owner, 2026-12-03). The release workflow builds from the
+  repository and carries it like any file of the package. Each new export adds about 155 MB to
+  the repository's history for good, so the model is written again only when its weights or its
+  steps change.
 - A cheaper native network (trained at night) would shorten the native stage, which is most of the
   time; the same file format carries it.

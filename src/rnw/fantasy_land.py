@@ -11,9 +11,8 @@ Each stage makes one size from noise: the first from noise alone, every other fr
 stage below, enlarged to its size. The networks are experiment 074's U-Net (``net.py``), run here
 channels last, one mask at a time: the generator ships no machine-learning runtime. NumPy's matrix
 products do the arithmetic of the convolutions; the generator's own kernels (``_native``,
-``native/src/fantasy.rs``) gather their inputs and normalise, on every thread. Their weights are a
-data file (``models/fantasy.npz``), kept out of the repository; a build without it has no fantasy
-lands (``available``).
+``native/src/fantasy.rs``) gather their inputs and normalise, on every thread. Their weights are
+data files of the package (``models/fantasy-*.npz``, ``pack``), which the repository holds.
 
 Everything comes from the seed: the same seed and model make the same mask on one machine (the
 last bits of a convolution may differ between machines; a world never asks for the mask again).
@@ -28,7 +27,7 @@ import itertools
 import json
 import math
 from dataclasses import dataclass
-from functools import cache
+from functools import cache, partial
 from importlib import resources
 from typing import TYPE_CHECKING, Final
 
@@ -39,13 +38,19 @@ from rnw import _native, parallel
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
+    from importlib.resources.abc import Traversable
+    from typing import IO
 
 Array = NDArray[np.float32]
 
-# The model's file, in the package's ``models`` folder.
-MODEL_FILE: Final[str] = "fantasy.npz"
-# The format of that file this module reads.
-MODEL_FORMAT: Final[int] = 1
+# The model's files, in the package's ``models`` folder: parts numbered from 0, the first holding
+# the settings (``config``) with the number of parts. The repository holds them, and GitHub takes
+# no file over 100 MB (and warns over 50 MB).
+MODEL_PART: Final[str] = "fantasy-{}.npz"
+# The bytes of weights one part holds at most.
+PART_BYTES: Final[int] = 40 << 20
+# The format of those files this module reads.
+MODEL_FORMAT: Final[int] = 2
 # Floats of one strip of a convolution's gathered inputs at most (32 MB): bounds the memory of a
 # convolution of a whole mask while its products stay large enough for every thread (a native
 # call took 28 s at 8 MB and 21 s at 32 MB on six threads; 64 MB gained nothing).
@@ -398,40 +403,80 @@ class Model:
         return float(calls * (stage.size + sum(_padding(stage))) ** 2)
 
 
-def read(data: bytes | None = None) -> Model:
-    """The model in ``data`` (an ``.npz``), or the packaged one."""
+def pack(config: Mapping[str, object], weights: Mapping[str, NDArray[np.generic]]) -> list[bytes]:
+    """The model files (``.npz``) of ``config`` and the ``weights`` named ``stage/name``, in parts
+    of at most ``PART_BYTES`` of weights, in their order; the first part holds the settings with
+    the number of parts."""
+    import io  # noqa: PLC0415 - only for writing a model
+
+    groups: list[dict[str, NDArray[np.generic]]] = [{}]
+    held = 0
+    for key, array in weights.items():
+        if array.nbytes > PART_BYTES:
+            message = f"fantasy model weight {key} is larger than a part"
+            raise FantasyError(message)
+        if held + array.nbytes > PART_BYTES:
+            groups.append({})
+            held = 0
+        groups[-1][key] = array
+        held += array.nbytes
+    settings = json.dumps({**config, "parts": len(groups)}).encode("utf-8")
+    groups[0] = {"config": np.frombuffer(settings, np.uint8), **groups[0]}
+    parts: list[bytes] = []
+    for group in groups:
+        buffer = io.BytesIO()
+        np.savez(buffer, **group)  # pyright: ignore[reportArgumentType] - arrays by name
+        parts.append(buffer.getvalue())
+    return parts
+
+
+def read(*data: bytes) -> Model:
+    """The model in the parts ``data`` (``pack``), or the packaged one, read part by part."""
     import io  # noqa: PLC0415 - only for a model given as bytes
 
-    source = io.BytesIO(data) if data is not None else _packaged()
-    with np.load(source, allow_pickle=False) as found:
-        config = json.loads(bytes(found["config"]).decode("utf-8"))
-        if config.get("format") != MODEL_FORMAT:
-            message = f"fantasy model format {config.get('format')!r}, not {MODEL_FORMAT}"
-            raise FantasyError(message)
-        stages = tuple(
-            Stage(
-                name=item["name"],
-                size=int(item["size"]),
-                below=int(item["below"]),
-                channels=tuple(int(c) for c in item["channels"]),
-                attention_at=int(item["attention_at"]),
-                trained_size=int(item["trained_size"]),
-                blocks=int(item["blocks"]),
-                steps=int(item["steps"]),
-                heun=bool(item["heun"]),
-                start=float(item["start"]),
-                below_noise=float(item["below_noise"]),
-            )
-            for item in config["stages"]
-        )
-        weights: dict[str, dict[str, NDArray[np.generic]]] = {s.name: {} for s in stages}
-        for key in found.files:
-            if key != "config":
-                stage, _, name = key.partition("/")
-                if stage not in weights:
-                    message = f"fantasy model weight {key} belongs to no stage"
+    sources = [partial(io.BytesIO, one) for one in data] if data else _packaged()
+    settings = b"{}"
+    found_weights: dict[str, NDArray[np.generic]] = {}
+    for index, source in enumerate(sources):
+        with source() as handle, np.load(handle, allow_pickle=False) as found:
+            for key in found.files:
+                if key != "config":
+                    found_weights[key] = found[key]
+                elif index:
+                    message = f"part {index} of the fantasy model holds its settings"
                     raise FantasyError(message)
-                weights[stage][name] = found[key]
+                else:
+                    settings = bytes(found["config"])
+    config = json.loads(settings.decode("utf-8"))
+    if config.get("format") != MODEL_FORMAT:
+        message = f"fantasy model format {config.get('format')!r}, not {MODEL_FORMAT}"
+        raise FantasyError(message)
+    if config.get("parts") != len(sources):
+        message = f"the fantasy model has {len(sources)} parts, not {config.get('parts')!r}"
+        raise FantasyError(message)
+    stages = tuple(
+        Stage(
+            name=item["name"],
+            size=int(item["size"]),
+            below=int(item["below"]),
+            channels=tuple(int(c) for c in item["channels"]),
+            attention_at=int(item["attention_at"]),
+            trained_size=int(item["trained_size"]),
+            blocks=int(item["blocks"]),
+            steps=int(item["steps"]),
+            heun=bool(item["heun"]),
+            start=float(item["start"]),
+            below_noise=float(item["below_noise"]),
+        )
+        for item in config["stages"]
+    )
+    weights: dict[str, dict[str, NDArray[np.generic]]] = {s.name: {} for s in stages}
+    for key, array in found_weights.items():
+        stage, _, name = key.partition("/")
+        if stage not in weights:
+            message = f"fantasy model weight {key} belongs to no stage"
+            raise FantasyError(message)
+        weights[stage][name] = array
     for stage in stages:
         held = {name: tuple(array.shape) for name, array in weights[stage.name].items()}
         if held != shapes(stage):
@@ -440,18 +485,27 @@ def read(data: bytes | None = None) -> Model:
     return Model(int(config["side"]), stages, weights)
 
 
-def _packaged():  # noqa: ANN202 - a traversable file of the package
-    path = resources.files("rnw") / "models" / MODEL_FILE
-    if not path.is_file():
+def _parts() -> list[Traversable]:
+    """The package's model files, numbered from 0 without a gap."""
+    folder = resources.files("rnw") / "models"
+    found: list[Traversable] = []
+    while (path := folder / MODEL_PART.format(len(found))).is_file():
+        found.append(path)
+    return found
+
+
+def _packaged() -> list[Callable[[], IO[bytes]]]:
+    found = _parts()
+    if not found:
         message = "the fantasy land model is not in this build"
         raise FantasyError(message)
-    return path.open("rb")
+    return [partial(path.open, "rb") for path in found]
 
 
 @cache
 def available() -> bool:
-    """Whether this build has the model."""
-    return (resources.files("rnw") / "models" / MODEL_FILE).is_file()
+    """Whether this build has the model (``read`` checks its parts)."""
+    return bool(_parts())
 
 
 def enlarge(picture: Array, size: int) -> Array:

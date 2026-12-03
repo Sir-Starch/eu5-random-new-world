@@ -6,9 +6,9 @@ trained one), and the editor's task that writes one."""
 
 from __future__ import annotations
 
-import io
 import itertools
 import json
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 import numpy as np
@@ -22,13 +22,13 @@ from rnw.gui.controller import FANTASY_FOLDER, Controller, Phase, Task
 from tests.reference import fantasy as reference
 
 if TYPE_CHECKING:
-    from pathlib import Path
-
     from numpy.typing import NDArray
 
 # Not a multiple of the networks' halvings: the last stage is made larger and cut back.
 SIDE = 9
 WEIGHT_SCALE = 0.3
+# GitHub warns of a file over 50 MiB.
+GITHUB_WARNING_BYTES = 50 << 20
 
 
 def _stages() -> tuple[Stage, ...]:
@@ -86,38 +86,37 @@ def _config(
     }
 
 
-def _model_bytes(*, format_: int = fantasy_land.MODEL_FORMAT, wrong: str = "") -> bytes:
-    stages = _stages()
+def _weights(wrong: str = "") -> dict[str, NDArray[np.generic]]:
     rng = np.random.default_rng(1)
-    arrays: dict[str, NDArray[np.generic]] = {
-        "config": np.frombuffer(json.dumps(_config(stages, format_=format_)).encode(), np.uint8)
-    }
-    for stage in stages:
+    arrays: dict[str, NDArray[np.generic]] = {}
+    for stage in _stages():
         for name, shape in fantasy_land.shapes(stage).items():
             held = (shape[0] + 1, *shape[1:]) if name == wrong else shape
             arrays[f"{stage.name}/{name}"] = (rng.standard_normal(held) * WEIGHT_SCALE).astype(
                 np.float16
             )
-    buffer = io.BytesIO()
-    np.savez(buffer, **arrays)  # pyright: ignore[reportArgumentType]
-    return buffer.getvalue()
+    return arrays
+
+
+def _model_parts(*, format_: int = fantasy_land.MODEL_FORMAT, wrong: str = "") -> list[bytes]:
+    return fantasy_land.pack(_config(_stages(), format_=format_), _weights(wrong))
 
 
 def test_a_mask_is_a_grey_picture_of_the_models_side() -> None:
-    mask = fantasy_land.make(fantasy_land.read(_model_bytes()), 3)
+    mask = fantasy_land.make(fantasy_land.read(*_model_parts()), 3)
     assert mask.shape == (SIDE, SIDE)
     assert mask.dtype == np.uint8
 
 
 def test_the_seed_alone_decides_the_mask() -> None:
-    model = fantasy_land.read(_model_bytes())
+    model = fantasy_land.read(*_model_parts())
     first = fantasy_land.make(model, 3)
     np.testing.assert_array_equal(first, fantasy_land.make(model, 3))
     assert not np.array_equal(first, fantasy_land.make(model, 4))
 
 
 def test_progress_grows_to_the_whole_and_can_stop_the_work() -> None:
-    model = fantasy_land.read(_model_bytes())
+    model = fantasy_land.read(*_model_parts())
     shares: list[float] = []
     _ = fantasy_land.make(model, 3, tick=shares.append)
     # Three Heun steps are five calls and two Euler steps two, each heard after every layer: the
@@ -140,9 +139,40 @@ def test_progress_grows_to_the_whole_and_can_stop_the_work() -> None:
 
 def test_a_model_of_another_format_or_other_weights_is_refused() -> None:
     with pytest.raises(FantasyError, match="format"):
-        _ = fantasy_land.read(_model_bytes(format_=fantasy_land.MODEL_FORMAT + 1))
+        _ = fantasy_land.read(*_model_parts(format_=fantasy_land.MODEL_FORMAT + 1))
     with pytest.raises(FantasyError, match="first"):
-        _ = fantasy_land.read(_model_bytes(wrong="down.0.residual.conv1.weight"))
+        _ = fantasy_land.read(*_model_parts(wrong="down.0.residual.conv1.weight"))
+
+
+def test_a_model_in_several_parts_reads_as_one_and_needs_all_of_them(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    whole = fantasy_land.read(*_model_parts())
+    monkeypatch.setattr(fantasy_land, "PART_BYTES", 8000)
+    parts = _model_parts()
+    assert len(parts) > 2
+    split = fantasy_land.read(*parts)
+    assert split.stages == whole.stages
+    for stage in whole.stages:
+        for name, array in whole.weights[stage.name].items():
+            np.testing.assert_array_equal(split.weights[stage.name][name], array)
+    with pytest.raises(FantasyError, match="parts"):
+        _ = fantasy_land.read(*parts[:-1])
+    with pytest.raises(FantasyError, match="settings"):
+        _ = fantasy_land.read(*parts, parts[0])
+
+
+def test_the_packaged_model_is_in_parts_git_and_github_take() -> None:
+    # GitHub refuses files over 100 MB and warns over 50 MB; read only the settings here.
+    folder = Path(fantasy_land.__file__).parent / "models"
+    names = sorted(path.name for path in folder.iterdir())
+    assert names == [fantasy_land.MODEL_PART.format(index) for index in range(len(names))]
+    assert all((folder / name).stat().st_size < GITHUB_WARNING_BYTES for name in names)
+    with np.load(folder / names[0], allow_pickle=False) as found:
+        config = json.loads(bytes(found["config"]).decode("utf-8"))
+    assert config["parts"] == len(names)
+    assert config["format"] == fantasy_land.MODEL_FORMAT
+    assert fantasy_land.available()
 
 
 def test_enlarging_interpolates_between_pixel_centres() -> None:
@@ -260,7 +290,7 @@ def _controller(tmp_path: Path) -> Controller:
 def test_the_editor_task_writes_the_land_where_it_says(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
-    model = fantasy_land.read(_model_bytes())
+    model = fantasy_land.read(*_model_parts())
     monkeypatch.setattr(fantasy_land, "available", lambda: True)
     monkeypatch.setattr(fantasy_land, "read", lambda: model)
     controller = _controller(tmp_path)

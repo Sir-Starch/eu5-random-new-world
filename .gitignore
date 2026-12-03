@@ -24,5 +24,3 @@ desktop/src-tauri/target/
 desktop/src-tauri/gen/
 website/node_modules/
 website/.wrangler/
-# The fantasy land model: a data file of the package, built from local training (rnw.fantasy_land).
-src/rnw/models/

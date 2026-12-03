@@ -45,6 +45,7 @@ from pathlib import Path
 from typing import TYPE_CHECKING, Final, cast
 
 import allowlist
+import layout
 import window
 from notices import write_notices
 
@@ -314,6 +315,14 @@ def check_no_game_files(root: Path) -> None:
         raise BuildError(message)
 
 
+def check_model(site: Path) -> None:
+    """The hub carries the repository's fantasy land model whole (ADR 0014)."""
+    problems = layout.model_problems(site / "rnw" / "models")
+    if problems:
+        message = f"The hub's fantasy land model: {problems}"
+        raise BuildError(message)
+
+
 def compile_modules(*folders: Path) -> None:
     """Byte-code for every module, valid whatever the file times are after a download."""
     if sys.version_info[:2] != PYTHON_VERSION:
@@ -459,6 +468,7 @@ def build(output: Path, *, replace: bool) -> Path:
     write_notices(stage)
     window.write_notices(stage, WINDOW_TARGET)
     check_no_game_files(stage)
+    check_model(site)
     if output.exists():
         shutil.rmtree(output)
     output.parent.mkdir(parents=True, exist_ok=True)

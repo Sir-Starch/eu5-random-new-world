@@ -9,7 +9,8 @@
   resize and paint on. It takes about half a minute on a six-core processor, with no graphics
   card, and shows a bar and **Stop**; the last twenty stay as pictures in the generator's data
   folder (`fantasy-lands`). A world made from one is an ordinary drawn-land world and keeps its
-  picture, so no world and no epoch changes. A build without the model file hides the button.
+  picture, so no world and no epoch changes. The model comes with the generator, which makes the
+  Workshop item about 337 MiB.
 
 - **World resource pool and non-native resources (epoch 65):** each generated continent
   (America, Africa, Oceania) now has an **All world resources** switch on the World tab and a

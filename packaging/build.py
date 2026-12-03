@@ -16,13 +16,12 @@ from pathlib import Path
 from typing import Final
 
 import allowlist
+import layout
 import window
 from notices import write_notices
 
 ROOT: Final[Path] = Path(__file__).resolve().parent.parent
 NAME: Final[str] = "RandomNewWorld"
-# The fantasy land model's file (rnw.fantasy_land.MODEL_FILE).
-FANTASY_MODEL: Final[str] = "fantasy.npz"
 
 
 def build() -> Path:
@@ -54,9 +53,10 @@ def build() -> Path:
     if problems:
         message = f"Package contains game files: {problems}"
         raise RuntimeError(message)
-    if not any(folder.rglob(f"rnw/models/{FANTASY_MODEL}")):
-        # The model is built from local training (experiments/075-fantasy-cascade/export.py).
-        _ = sys.stderr.write(f"note: no {FANTASY_MODEL}; this build invents no fantasy lands\n")
+    problems = layout.model_problems(folder / "_internal" / "rnw" / "models")
+    if problems:
+        message = f"Package's fantasy land model: {problems}"
+        raise RuntimeError(message)
     return folder
 
 

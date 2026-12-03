@@ -8,11 +8,6 @@ root = Path(SPECPATH).resolve().parent.parent  # build/pyinstaller -> project
 sys.path.insert(0, str(root / "packaging"))
 import layout  # noqa: E402
 
-# The fantasy land model (rnw.fantasy_land) is built from local training and kept out of the
-# repository; a build without it has no fantasy lands, and says so (packaging/build.py).
-models = root / "src" / "rnw" / "models"
-fantasy = [(str(models), "rnw/models")] if (models / "fantasy.npz").is_file() else []
-
 analysis = Analysis(
     [str(root / "packaging" / "entry.py")],
     pathex=[str(root / "src")],
@@ -23,7 +18,8 @@ analysis = Analysis(
         (str(root / "src" / "rnw" / "lands"), "rnw/lands"),
         # How both windows draw the maps (rnw.gui.mapstyle reads it).
         (str(root / "src" / "rnw" / "gui" / "lenses.json"), "rnw/gui"),
-        *fantasy,
+        # The fantasy land model in parts (rnw.fantasy_land; packaging/build.py checks them).
+        (str(layout.MODELS), "rnw/models"),
     ],
     excludes=list(layout.EXCLUDED_MODULES),
 )

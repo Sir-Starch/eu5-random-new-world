@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import hashlib
+from pathlib import Path
 from typing import Final
 
 NAME: Final[str] = "RandomNewWorld"
@@ -60,3 +62,25 @@ def wanted(destination: str) -> bool:
     if any(plugin in destination for plugin in EXCLUDED_PLUGINS):
         return False
     return not name.startswith(HOST_DESKTOP)
+
+
+# The fantasy land model (rnw.fantasy_land, ADR 0014): parts the repository holds and every package
+# carries.
+MODELS: Final[Path] = Path(__file__).resolve().parent.parent / "src" / "rnw" / "models"
+
+
+def model_problems(packaged: Path) -> list[str]:
+    """How the model files in the package's ``packaged`` folder differ from the repository's."""
+    wanted = {path.name: path for path in MODELS.glob("fantasy-*.npz")}
+    found = {path.name: path for path in packaged.glob("fantasy-*.npz")}
+    if not wanted:
+        return [f"no fantasy land model in {MODELS}"]
+    problems = [f"{name} is missing" for name in sorted(wanted.keys() - found.keys())]
+    problems += [f"{name} is not the repository's" for name in sorted(found.keys() - wanted.keys())]
+    problems += [
+        f"{name} differs from the repository's"
+        for name in sorted(wanted.keys() & found.keys())
+        if hashlib.sha256(wanted[name].read_bytes()).digest()
+        != hashlib.sha256(found[name].read_bytes()).digest()
+    ]
+    return problems

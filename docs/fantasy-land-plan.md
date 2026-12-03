@@ -257,7 +257,7 @@ fails the fjord row [V-EXEC 2026-11-30].
 - **Worlds.** The world is then a drawn-land world, and those travel in `.rnworld` with their land
   image ([generator guide](generator-guide.md)). A world's reproduction therefore does not depend
   on the network's arithmetic, and no existing world changes.
-- **Runtime.** The trained model ships as an asset (`rnw/models/fantasy.npz`). The runtime is
+- **Runtime.** The trained model ships in the package (`rnw/models/fantasy-*.npz`). The runtime is
   our own: NumPy's products and kernels of the native module, with no new dependency, and few
   steps a stage from the level below ([ADR 0014](adr/0014-fantasy-lands.md)).
 - **Training** stays offline, in an isolated environment under `local_data/`.
