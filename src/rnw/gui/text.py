@@ -301,6 +301,13 @@ STRINGS: Final[dict[str, str]] = {
         "joined by an isthmus. A low value leaves a loose echo; a high one keeps the places and "
         "sizes of the continents. Coasts, seas, mountains and rivers are new at any value."
     ),
+    "group.fantasy": "Fantasy land",
+    "control.new_world.fantasy_permille": "Fantasy shape",
+    "control.new_world.fantasy_permille.about": (
+        "Higher: the land takes the shape of a fantasy continent invented for this seed, like "
+        "the fantasy maps the generator learned from. The world type and the other land "
+        "settings still apply. Inventing it takes about half a minute more."
+    ),
     "type.islands": "Scattered islands",
     "type.islands.about": "A sea full of small islands, with no great landmass.",
     "type.random": "Random",

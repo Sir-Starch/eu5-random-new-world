@@ -1,7 +1,9 @@
-# ADR 0014: Fantasy lands in the land editor
+# ADR 0014: Fantasy lands in the land editor and in generation
 
 **Status:** Accepted 2026-12-03 (owner's request: "a ready mechanism in the generator itself, at a
-normal speed").
+normal speed"). Amended the same day: a fantasy land is also a generation setting of every
+continent, optional, that obeys the other generation settings (owner: "natively for each
+continent, optional, and wholly subject to the generation parameters").
 
 ## Context
 
@@ -19,8 +21,43 @@ ships no machine-learning runtime, and players have no GPU to count on.
   as the plan's first form of delivery. It runs as a task of the controller (`Task.FANTASY`) with
   a bar and **Stop**, writes the mask to the data folder (`fantasy-lands/<seed>.png`, the last 20
   kept), and the editor lays it on the sheet through the route of an imported picture. A world
-  made from it is a drawn-land world and carries its picture, so nothing of a world depends on the
-  network's arithmetic and no epoch changes.
+  made from it is a drawn-land world and carries its picture.
+- **The setting** (epoch 65). `new_world.fantasy_permille` of each continent (America, Africa,
+  Oceania; 0 by default, off) gives its land the shape of a mask made from the continent's seed
+  (`rnw.fantasy_shape`), as Omerika's template gives the Americas' (`rnw.omerika`): the mask's
+  signed distance from its coast, laid on the continent's canvas, is added to the land density
+  before the land is chosen, and every stage after it is the world's own. The window shows it as
+  **Fantasy shape** in a group of its own under **Advanced**, for every continent; not with The
+  Wall, Omerika, the real Americas or a drawn land (a drawing is the land itself; drawing one
+  clears the setting), and not when the build or the processor cannot make masks. Total Chaos
+  never draws it. A code carries it (`CHANGE_FIELDS`); its land stage is cached with the model, as
+  the model's files count as code (`landcache.code_identity`).
+  - **Placement.** The mask is centred on the bounds of the continent's area, as large as the
+    square that fits them. A world with more land than the mask covers there gets a larger mask
+    (3 % a step, up to three times) rather than land grown out of its coast, which drew scalloped
+    rings of circles; a world with less land keeps the whole mask and its own noise cuts the land
+    inside it to its share.
+  - **Profile.** From -GAIN in the sea to +GAIN on the land over 32 px on either side of the
+    coast, GAIN = 1.5 NOISE_SCALE at full strength and the strength's square of it below (as
+    Omerika's likeness). The relief noise mostly stays within 0.4 NOISE_SCALE, so at full
+    strength it moves the coast by a few pixels; the plateau and the noise stay below the ramp
+    that keeps land off the area's edge (3 NOISE_SCALE there), so the coast along the edge is the
+    generator's own. A plateau of 4 NOISE_SCALE defeated that ramp and the margin cut the land
+    in straight lines; moving the coast to the land share before the noise eroded every bay and
+    made a world of islands one continent.
+  - **Sketches.** A land sketch lays a draft: the cascade's first three stages (256 px), a third of
+    the time (8.6 s against 25.7 s on 16 threads); the upper stages refine that land's coast and
+    keep its shape, so the sketch is the world's land but for its finest coast. The draft's land
+    is never kept for a world (`fantasy_shape.drafting`, the stage cache skips it). Six sketches
+    of America took 80 s instead of 61, of America and Africa 207 s instead of 144, at no higher
+    peak [V-EXEC]. Masks are made one at a time (each takes every core) and the last eight are
+    kept in the process.
+  - **What the world type keeps.** The land share, exactly as without the shape (the share
+    decides the threshold of the density); the noise of the land scale, octaves and persistence
+    inside the shape, the centre, the coast margin, the smallest island, lakes, inland seas and
+    every later stage. Where the world asks for less land than the mask, the shape bounds where
+    land lies and the world type decides what fills it: a world of islands is an archipelago in
+    the fantasy coast.
 - **The runtime** (`rnw.fantasy_land`) runs experiment 074's U-Net channels last, one mask at a
   time, and adds no dependency. Every float operation of a network is the native module's
   (`native/src/fantasy.rs`), on every thread; NumPy only moves pictures and adds or multiplies
@@ -73,6 +110,30 @@ ships no machine-learning runtime, and players have no GPU to count on.
   (`rnw.rng.derive_seed`). The night's masks came from torch's generator and are not made again.
 
 ## Consequences
+
+- **Obeying the world type** [V-EXEC, seed 7 on America's canvas of EU5 1.4.9, strength 1000
+  against 0, `local_data/fantasy-shape/smoke.py`]:
+
+  | World type | Land asked | Land, off / on | Pieces, off / on | Land in masses of 3 % or more, off / on | Overlap with the mask |
+  |---|---|---|---|---|---|
+  | Supercontinent | 0.460 | 0.435 / 0.436 | 41 / 53 | 0.98 / 0.96 | 0.66 (mask 1.27 times the area's height) |
+  | Continents | 0.340 | 0.317 / 0.323 | 45 / 105 | 0.97 / 0.92 | 0.77 |
+  | Small continents | 0.255 | 0.240 / 0.244 | 68 / 55 | 0.95 / 0.92 | 0.73 |
+  | Archipelago | 0.170 | 0.164 / 0.164 | 364 / 157 | 0.61 / 0.83 | 0.49 |
+  | Islands | 0.153 | 0.149 / 0.148 | 683 / 268 | 0.35 / 0.81 | 0.44 |
+
+  The land share is the world type's within one per cent. The overlap of the raw density's land
+  with the mask is 0.96 to 0.98 where the shares agree; the coast margin against the Old World,
+  lakes and the smallest island take the rest. Islands and archipelagos keep many pieces, but
+  inside the fantasy coast they join into larger masses than on open sea. The strength moves the
+  continents' overlap with the mask from 0.28 (off) through 0.32, 0.39, 0.51, 0.67 and 0.75 at
+  125, 250, 375, 500 and 750 to 0.77 at 1000: the noise has most of the say below a third, the
+  shape most of it above two thirds.
+- **A world of America and Africa, both at full strength** (`continents`, seed 1203), took 267 s
+  and peaked at 10.8 GiB, as a world of two continents does without the shape [V-EXEC].
+- **The model is part of the epoch.** A world with the setting depends on the network's
+  arithmetic and on its weights. When epoch 65 is frozen, a new export of the model changes those
+  worlds: it needs a new epoch, and the parts that epoch 65 read stay in the package.
 
 - **The same everywhere.** Seed 5 makes the same five levels, bit for bit, on 1 thread and on 12,
   and from the Linux build and the Windows hub under Wine [V-EXEC, 2026-12-03]; the kernels' tests

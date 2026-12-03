@@ -2834,6 +2834,18 @@ text = '''Ähnlichkeit mit den Amerikas'''
 source = "f4883b0dfd38fb42"
 text = '''Wie genau das Land der Anordnung der echten Amerikas folgt: Nord- und Südamerika, durch eine Landenge verbunden. Ein niedriger Wert lässt nur ein loses Echo, ein hoher behält Lage und Größe der Kontinente bei. Küsten, Meere, Gebirge und Flüsse sind bei jedem Wert neu.'''
 
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''Fantasy-Land'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''Fantasy-Form'''
+
+["control.new_world.fantasy_permille.about"]
+source = "12e59b8e8ed96f74"
+text = '''Höher: Das Land nimmt die Form eines Fantasy-Kontinents an, der für diesen Startwert erfunden wird, wie die Fantasy-Karten, aus denen der Generator gelernt hat. Welttyp und übrige Landeinstellungen gelten weiter. Das Erfinden dauert etwa eine halbe Minute länger.'''
+
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
 text = '''Lese die Amerikas des Spiels'''

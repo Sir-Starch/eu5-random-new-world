@@ -102,7 +102,8 @@ AREAS: Final[str] = "areas"
 AREA_SUFFIX: Final[str] = ".area.npz"
 KEPT_AREAS: Final[int] = 4
 # Files of the generator's own code that its identity covers (``code_identity``).
-CODE_SUFFIXES: Final[frozenset[str]] = frozenset({".py", ".pyc", ".so", ".pyd"})
+# The fantasy land model (``rnw/models``) is code too: a fantasy shape's land depends on it.
+CODE_SUFFIXES: Final[frozenset[str]] = frozenset({".py", ".pyc", ".so", ".pyd", ".npz"})
 _CODE: list[str] = []
 
 type LandStage = tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_]]
@@ -212,7 +213,8 @@ def cache_key(  # noqa: C901, PLR0912, PLR0913, PLR0917 - hash each independent 
 
 
 def code_identity() -> str:
-    """SHA-256 of the generator's code as it is installed: every module and the native library.
+    """SHA-256 of the generator's code as it is installed: every module, the native library and the
+    fantasy land model.
 
     A release keeps one identity; in a working copy any change of the code is a new one, so no
     entry made by earlier code is read. Computed once per process.

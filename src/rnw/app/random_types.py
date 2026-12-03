@@ -94,7 +94,9 @@ def _advanced_changes(
         values = {
             control.key: control.value_at(rng.randint(0, controls.STEPS))
             for control in pool
-            if control.group not in {"wall", "omerika"} or control.group == _own_group(preset)
+            # a fantasy land is the player's choice, never a random draw's (it takes half a minute)
+            if (control.group not in {"wall", "omerika"} or control.group == _own_group(preset))
+            and control.group != "fantasy"
         }
         overrides = controls.nested(values) or {}
         if world_resources:

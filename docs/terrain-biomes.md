@@ -1111,6 +1111,19 @@ share overlaps about 0.1; land 201-207‰). At every likeness from 300 the share
 a place of the route is at least 0.4: no ribbon. The non-expanded canvas still works. A full export of
 seed 42 at 500 and at 1000 passes every export validator.
 
+## Fantasy shapes
+
+**Design (1.4.0 development, epoch 65).** [V-EXEC, EU5 1.4.9 / build 26655995] `rnw/fantasy_shape.py`
+adds a fantasy land to a continent's density field as Omerika adds the Americas, for any continent
+and world type but The Wall and Omerika (`new_world.fantasy_permille`). The mask is made from the
+continent's seed by the fantasy cascade ([ADR 0014](adr/0014-fantasy-lands.md)), centred on the
+area's bounds at the side of the square that fits them, and enlarged only while its land covers
+less of the area than the world's land share. Its signed distance becomes a step of +-1.5 noise
+scales over 32 px either side of the coast, weighted by the strength squared. The land share, the
+noise, the edge ramp and every later layer are the world type's: a world with less land than the
+mask fills it with its own islands, and the coast along the area's edge is the ordinary ramp's
+(C571).
+
 ## The Wall
 
 The 1.1.0 / epoch 60 cycle adds `--preset wall` (The Wall; Russian: Стена).

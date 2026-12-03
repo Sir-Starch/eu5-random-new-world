@@ -10,7 +10,7 @@ from typing import TYPE_CHECKING, final
 
 import numpy as np
 
-from rnw import __version__, epoch, worldname
+from rnw import __version__, epoch, fantasy_shape, worldname
 from rnw.app import controls, install, library, preferences, service
 from rnw.app.candidates import Candidate
 from rnw.app.discovery import Environment, GameInstall, Profile
@@ -1593,6 +1593,32 @@ def test_the_land_of_africa_can_be_drawn_in_the_editor_and_the_world_is_made_on_
     controller.set_preset("islands")
     assert controller.regional_masks == {}
     assert drawn_ids(decode(controller.code).settings()) == {}
+
+
+def test_a_drawn_land_takes_the_place_of_the_continents_fantasy_shape(
+    tmp_path: Path, fake_export: Exporter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Drawing a continent's land clears its fantasy shape, which the window then hides; the other
+    continent keeps its own."""
+    monkeypatch.setattr(fantasy_shape, "offered", lambda: True)
+    controller = _controller(tmp_path, fake_export)
+    picture = _land_picture(tmp_path / "land.png").read_bytes()
+    controller.set_continent("africa", enabled=True)
+    controller.set_value("new_world.fantasy_permille", 600)
+    controller.set_region_value("africa", "new_world.fantasy_permille", 700)
+    [africa] = decode(controller.code).settings().continents.regions
+    assert africa.new_world.fantasy_permille == 700
+    assert controller.fantasy_offered("africa")
+    assert controller.use_land_picture(picture, "africa") is None
+    settings = decode(controller.code).settings()
+    assert settings.continents.regions[0].new_world.fantasy_permille == 0
+    assert settings.new_world.fantasy_permille == 600
+    assert not controller.fantasy_offered("africa")
+    assert controller.fantasy_offered()
+    assert controller.problem() is None
+    assert controller.use_land_picture(picture) is None
+    assert decode(controller.code).settings().new_world.fantasy_permille == 0
+    assert not controller.fantasy_offered()
 
 
 def test_a_code_that_names_a_regional_image_cannot_be_made_without_it(

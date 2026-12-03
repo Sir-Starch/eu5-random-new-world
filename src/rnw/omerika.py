@@ -141,7 +141,7 @@ class Template:
     promised: bool = True
 
 
-def _cell_sums(
+def cell_sums(
     values: NDArray[np.bool_] | NDArray[np.int32], step: int, size: tuple[int, int]
 ) -> NDArray[np.int32]:
     """The sums of ``step`` x ``step`` blocks of ``values``, padded with zeros to ``size`` cells."""
@@ -313,7 +313,7 @@ def prepare(template: NDArray[np.bool_], seed: int, settings: NewWorldSettings) 
     height, width = (int(size) for size in template.shape)
     rows, columns = -(-height // STEP), -(-width // STEP)
     likeness = settings.template_permille
-    cells = _warp(_cell_sums(template, STEP, (rows, columns)), seed, settings)
+    cells = _warp(cell_sums(template, STEP, (rows, columns)), seed, settings)
     land = cells.astype(np.int64) * PERMILLE >= COVERAGE_PERMILLE * STEP * STEP
     limit = REACH_PX // STEP + 1
     inside = euclidean_distance(~land, limit).astype(np.int64)
@@ -345,7 +345,7 @@ def prepare(template: NDArray[np.bool_], seed: int, settings: NewWorldSettings) 
     # The route grid: coarser cells of the same warped template.
     ratio = ROUTE_STEP // STEP
     route_rows, route_columns = -(-rows // ratio), -(-columns // ratio)
-    coarse = _cell_sums(cells, ratio, (route_rows, route_columns))
+    coarse = cell_sums(cells, ratio, (route_rows, route_columns))
     route_land = coarse.astype(np.int64) * PERMILLE >= ROUTE_COVERAGE_PERMILLE * ratio**2 * STEP**2
     route_inside = euclidean_distance(~route_land, REACH_PX // ROUTE_STEP + 1).astype(np.int64)
     cores = _cores(route_inside, CORE_PX)

@@ -24,6 +24,7 @@ from rnw import (
     atlas,
     epoch,
     fantasy_land,
+    fantasy_shape,
     history_presenter,
     landmask,
     scenarios,
@@ -124,6 +125,9 @@ FANTASY_FOLDER: Final[str] = "fantasy-lands"
 FANTASY_KEPT: Final[int] = 20
 # The share of a fantasy land's work between two reports to the window.
 FANTASY_STEP: Final[float] = 0.005
+# A continent's fantasy shape (``rnw.fantasy_shape``): its control and its field.
+FANTASY_KEY: Final[str] = "new_world.fantasy_permille"
+FANTASY_FIELD: Final[str] = "fantasy_permille"
 STRAY: Final[str] = "stray:"
 # Atlases whose map words are kept (the window asks at every refresh).
 WORDS_KEPT: Final[int] = 4
@@ -1516,17 +1520,40 @@ class Controller:
             return explain(error)
 
     def _use_land(self, mask: LandMask, continent: str = AMERICA) -> None:
+        # The drawing is the continent's land, so no fantasy shape is given to it.
         if continent == AMERICA:
             self.land_mask = mask
             self.other_changes["mask"] = {"id": mask.id}
+            _ = self.changes.pop(FANTASY_KEY, None)
         else:
             if not self.continent_selection().get(continent):
                 return
             self.regional_masks[continent] = mask
-            self._edit_region(continent, {"mask": {"id": mask.id}})
+            raw = self._continent_document().get(continent)
+            world = (
+                cast("dict[str, object]", raw).get("new_world") if isinstance(raw, dict) else None
+            )
+            change: dict[str, object] = {"mask": {"id": mask.id}}
+            if isinstance(world, dict) and FANTASY_FIELD in world:
+                kept = {
+                    name: value
+                    for name, value in cast("dict[str, object]", world).items()
+                    if name != FANTASY_FIELD
+                }
+                change["new_world"] = kept or None
+            self._edit_region(continent, change)
         self._custom_origin()
         self.notice = ""
         self._changed()
+
+    def fantasy_offered(self, continent: str = AMERICA) -> bool:
+        """Whether ``continent`` may take a fantasy shape: this build makes them and its land is
+        not drawn (a drawing is the land itself)."""
+        if not fantasy_shape.offered():
+            return False
+        if continent == AMERICA:
+            return self.land_mask is None
+        return continent not in self.regional_masks
 
     def drawings(self) -> dict[str, LandMask]:
         """The images the continents' lands are drawn from, by the continent's key."""

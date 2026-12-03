@@ -20,7 +20,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw import _native, epoch, omerika, wall
+from rnw import _native, epoch, fantasy_shape, omerika, wall
 from rnw.basins import shape_relief
 from rnw.eu5_biomes import coastal_offsets, ground_field
 from rnw.eu5_terrain import land_surface
@@ -354,6 +354,8 @@ def land_stage(
     if settings.template_permille:
         shape = _template(domain, seed, settings, template)
         omerika.add_to(relief, shape)
+    if settings.fantasy_permille:
+        omerika.add_to(relief, fantasy_shape.prepare(domain, seed, settings))
     land, ocean, lakes, elevation = _natural_land(
         domain, seed, settings, relief, outside_land=outside_land
     )
@@ -1864,6 +1866,9 @@ def _first_land(  # noqa: PLR0913, PLR0917 - the domain, seed, settings and the 
             raise LandMaskError(message)
         if settings.template_permille:
             message = "Omerika cannot be combined with a drawn land mask"
+            raise LandMaskError(message)
+        if settings.fantasy_permille:
+            message = "A fantasy land cannot be combined with a drawn land mask"
             raise LandMaskError(message)
         return _land_from_mask(domain, drawn, settings, lakes)
     if stage is not None:

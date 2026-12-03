@@ -2834,6 +2834,18 @@ text = '''아메리카와의 유사도'''
 source = "f4883b0dfd38fb42"
 text = '''육지가 실제 아메리카의 배치, 곧 지협으로 이어진 북아메리카와 남아메리카를 얼마나 따르는지 정합니다. 값이 낮으면 희미한 흔적만 남고, 높으면 대륙의 위치와 크기가 유지됩니다. 해안선, 바다, 산맥, 강은 어떤 값에서도 새로 만들어집니다.'''
 
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''판타지 대륙'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''판타지 형태'''
+
+["control.new_world.fantasy_permille.about"]
+source = "12e59b8e8ed96f74"
+text = '''높을수록 육지가 이 시드로 만든 판타지 대륙의 모양을 따릅니다. 생성기가 학습한 판타지 지도와 비슷한 모양입니다. 세계 유형과 다른 육지 설정은 그대로 적용됩니다. 만드는 데 30초 정도 더 걸립니다.'''
+
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
 text = '''게임 본래의 아메리카를 읽는 중'''

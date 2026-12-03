@@ -1,0 +1,193 @@
+"""A continent's land in the shape of a fantasy land, obeying the world type's other settings."""
+
+# pyright: reportAny=false
+from __future__ import annotations
+
+from dataclasses import replace
+from typing import TYPE_CHECKING, cast
+
+import numpy as np
+import pytest
+
+from rnw import fantasy_shape
+from rnw.app import controls, worldcode
+from rnw.app.worldcode import CHANGE_FIELDS, WorldCode, decode, encode
+from rnw.epoch import FANTASY_LANDS
+from rnw.newworld import land_stage
+from rnw.settings import PRESETS, SettingsError, build_settings
+
+if TYPE_CHECKING:
+    from numpy.typing import NDArray
+
+HEIGHT, WIDTH = 1200, 1500
+SIDE = 256
+
+
+def _mask() -> NDArray[np.bool_]:
+    """A synthetic fantasy land: a ring open to the east (a great bay) and an island."""
+    ys, xs = np.mgrid[:SIDE, :SIDE]
+    radius = (ys - 128) ** 2 + (xs - 128) ** 2
+    ring = (radius < 90**2) & (radius > 40**2) & ~((xs > 128) & (abs(ys - 128) < 25))
+    island = (ys - 30) ** 2 + (xs - 220) ** 2 < 12**2
+    return ring | island
+
+
+@pytest.fixture
+def mask(monkeypatch: pytest.MonkeyPatch) -> NDArray[np.bool_]:
+    land = _mask()
+
+    def made(_seed: int, *, draft: bool = False) -> NDArray[np.bool_]:
+        _ = draft
+        return land
+
+    monkeypatch.setattr(fantasy_shape, "mask_land", made)
+    return land
+
+
+def _laid_mask(land: NDArray[np.bool_], domain: NDArray[np.bool_], share: int) -> NDArray[np.bool_]:
+    """The mask where ``prepare`` lays it, as land and sea on the canvas."""
+    signed = fantasy_shape._signed_distance(land, 8)  # pyright: ignore[reportPrivateUsage]
+    place = fantasy_shape.place(signed, domain, share)
+    laid = fantasy_shape._laid(signed, (HEIGHT, WIDTH), place, 1)  # pyright: ignore[reportPrivateUsage]
+    return laid[:HEIGHT, :WIDTH] >= 0
+
+
+def test_the_setting_is_off_by_default_and_left_out_of_the_document() -> None:
+    for preset in PRESETS.values():
+        assert preset.new_world.fantasy_permille == 0
+        document = cast("dict[str, dict[str, int]]", preset.to_json_data())
+        assert "fantasy_permille" not in document["new_world"]
+    shaped = build_settings("islands", {"new_world": {"fantasy_permille": 600}})
+    document = cast("dict[str, dict[str, int]]", shaped.to_json_data())
+    assert document["new_world"]["fantasy_permille"] == 600
+
+
+def test_each_continent_has_its_own_fantasy_shape() -> None:
+    settings = build_settings(
+        "continents",
+        {"continents": {"africa": {"new_world": {"fantasy_permille": 700}}, "oceania": True}},
+    )
+    regions = {region.key: region for region in settings.continents.regions}
+    assert settings.new_world.fantasy_permille == 0
+    assert regions["africa"].new_world.fantasy_permille == 700
+    assert regions["oceania"].new_world.fantasy_permille == 0
+    assert "fantasy_permille" in cast(
+        "dict[str, object]", regions["africa"].document()["new_world"]
+    )
+    assert "fantasy_permille" not in cast(
+        "dict[str, object]", regions["oceania"].document()["new_world"]
+    )
+
+
+def test_a_fantasy_shape_needs_its_epoch_and_the_generators_own_land() -> None:
+    with pytest.raises(SettingsError, match="epoch"):
+        _ = build_settings(
+            "continents", {"new_world": {"fantasy_permille": 500}}, algorithm=FANTASY_LANDS - 1
+        )
+    with pytest.raises(SettingsError, match="fantasy"):
+        _ = build_settings("omerika", {"new_world": {"fantasy_permille": 500}})
+    with pytest.raises(SettingsError, match="fantasy"):
+        _ = build_settings("wall", {"new_world": {"fantasy_permille": 500}})
+    with pytest.raises(SettingsError, match="drawn land mask"):
+        _ = build_settings(
+            "continents", {"new_world": {"fantasy_permille": 500}, "mask": {"id": 5}}
+        )
+    with pytest.raises(SettingsError, match="drawn land mask"):
+        _ = build_settings(
+            "continents",
+            {"continents": {"africa": {"new_world": {"fantasy_permille": 500}, "mask": {"id": 5}}}},
+        )
+    with pytest.raises(SettingsError, match=r"\[0, 1000\]"):
+        _ = build_settings("continents", {"new_world": {"fantasy_permille": 1001}})
+
+
+def test_a_world_code_carries_the_fantasy_shape() -> None:
+    assert CHANGE_FIELDS[-1] == "new_world.fantasy_permille"
+    code = WorldCode("archipelago", 42, "1.4.0", {"new_world": {"fantasy_permille": 850}})
+    assert decode(encode(code)).settings().new_world.fantasy_permille == 850
+    # A compact code: two or three bytes for the change, not a packed document.
+    assert worldcode._compact(code.changes or {}) is not None  # pyright: ignore[reportPrivateUsage]
+
+
+def test_the_control_is_offered_beside_the_land_but_not_to_the_wall_or_omerika() -> None:
+    control = controls.BY_KEY["new_world.fantasy_permille"]
+    assert control.group == "fantasy"
+    assert control.default("continents") == 0
+    assert control.allows(1000)
+    shown = {
+        preset
+        for preset in PRESETS
+        if controls.visible(control, preset, keeps=False, algorithm=FANTASY_LANDS)
+    }
+    assert shown == set(PRESETS) - {"wall", "omerika"} or not fantasy_shape.offered()
+    assert not controls.visible(control, "continents", keeps=True, algorithm=FANTASY_LANDS)
+    assert not controls.visible(control, "continents", keeps=False, algorithm=FANTASY_LANDS - 1)
+    for region in ("africa", "oceania"):
+        offered = control in controls.regional_controls(region, algorithm=FANTASY_LANDS)
+        assert offered == fantasy_shape.offered()
+        assert control not in controls.regional_controls(region, algorithm=FANTASY_LANDS - 1)
+
+
+def test_the_mask_grows_only_for_more_land_than_its_own() -> None:
+    land = _mask()
+    domain = np.ones((HEIGHT, WIDTH), dtype=bool)
+    signed = fantasy_shape._signed_distance(land, 8)  # pyright: ignore[reportPrivateUsage]
+    own = int(land.sum()) * HEIGHT * HEIGHT * 1000 // (SIDE * SIDE * HEIGHT * WIDTH)
+    small = fantasy_shape.place(signed, domain, own // 2)
+    assert small == fantasy_shape.Placement(HEIGHT // 2, WIDTH // 2, HEIGHT)
+    large = fantasy_shape.place(signed, domain, own * 3 // 2)
+    assert large.side > HEIGHT
+    laid = _laid_mask(land, domain, own * 3 // 2)
+    assert int(laid.sum()) * 1000 >= own * 3 // 2 * HEIGHT * WIDTH
+
+
+def test_the_field_is_the_same_every_time_land_inside_and_sea_outside(
+    mask: NDArray[np.bool_],
+) -> None:
+    domain = np.ones((HEIGHT, WIDTH), dtype=bool)
+    settings = replace(PRESETS["continents"].new_world, fantasy_permille=1000)
+    first = fantasy_shape.prepare(domain, 7, settings)
+    again = fantasy_shape.prepare(domain, 7, settings)
+    assert np.array_equal(first.field, again.field)
+    laid = _laid_mask(mask, domain, settings.land_permille)
+    step = fantasy_shape.STEP
+    samples = first.field[: HEIGHT // step, : WIDTH // step]
+    on_grid = laid[::step, ::step][: samples.shape[0], : samples.shape[1]]
+    # Far from the coast the field is the full plateau or the full sea floor.
+    assert int(samples.max()) == fantasy_shape.GAIN
+    assert int(samples.min()) == -fantasy_shape.GAIN
+    assert (samples[on_grid] > -fantasy_shape.GAIN).all()
+    assert (samples[~on_grid] < fantasy_shape.GAIN).all()
+    weaker = fantasy_shape.prepare(domain, 7, replace(settings, fantasy_permille=500))
+    assert int(weaker.field.max()) == fantasy_shape.GAIN // 4
+
+
+def test_the_land_takes_the_fantasy_shape_at_the_world_types_land_share(
+    mask: NDArray[np.bool_],
+) -> None:
+    domain = np.ones((HEIGHT, WIDTH), dtype=bool)
+    base = PRESETS["continents"].new_world
+    plain = land_stage(domain.copy(), 7, base)[0]
+    shaped = land_stage(domain.copy(), 7, replace(base, fantasy_permille=1000))[0]
+    laid = _laid_mask(mask, domain, base.land_permille)
+
+    def overlap(land: NDArray[np.bool_]) -> int:
+        return int((land & laid).sum()) * 1000 // int((land | laid).sum())
+
+    assert overlap(shaped) > 600
+    assert overlap(plain) < 400
+    # The land share is the world type's, with the shape or without it.
+    assert abs(int(shaped.sum()) - int(plain.sum())) * 20 < int(plain.sum())
+
+
+def test_a_world_of_islands_scatters_its_islands_within_the_fantasy_coast(
+    mask: NDArray[np.bool_],
+) -> None:
+    domain = np.ones((HEIGHT, WIDTH), dtype=bool)
+    base = replace(PRESETS["islands"].new_world, fantasy_permille=1000)
+    land = land_stage(domain.copy(), 7, base)[0]
+    laid = _laid_mask(mask, domain, base.land_permille)
+    # Nearly all the land lies inside the fantasy coast, and it is less than the shape: the
+    # world's own noise has cut it into islands rather than filling the whole shape.
+    assert int((land & ~laid).sum()) * 20 < int(land.sum())
+    assert int(land.sum()) * 10 < int(laid.sum()) * 8

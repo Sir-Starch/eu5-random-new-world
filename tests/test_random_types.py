@@ -47,12 +47,14 @@ def test_total_chaos_draws_every_advanced_value_inside_its_range_and_budget(seed
 
 
 def test_total_chaos_reaches_every_advanced_control_and_never_the_ocean_checkbox() -> None:
-    """With the world pool off, Chaos covers native Advanced controls; with it on, all 49."""
+    """With the world pool off, Chaos covers native Advanced controls; with it on, all of them;
+    never a fantasy shape, which is the player's own choice."""
+    fantasy = "new_world.fantasy_permille"
     moved: set[str] = set()
     for seed in range(300):
         _, changes = random_types.draw(random_types.CHAOS, _rng(seed))
         moved |= set(changes)
-    assert moved == {control.key for control in controls.NATIVE_ADVANCED}
+    assert moved == {control.key for control in controls.NATIVE_ADVANCED} - {fantasy}
     assert "new_world.expand_oceans" not in moved
     assert "new_world.world_resources" not in moved
 
@@ -60,7 +62,7 @@ def test_total_chaos_reaches_every_advanced_control_and_never_the_ocean_checkbox
     for seed in range(300):
         _, changes = random_types.draw(random_types.CHAOS, _rng(seed), world_resources=True)
         moved_world |= set(changes)
-    assert moved_world == {control.key for control in controls.ADVANCED}
+    assert moved_world == {control.key for control in controls.ADVANCED} - {fantasy}
 
 
 def test_a_drawn_world_reproduces_from_its_code() -> None:

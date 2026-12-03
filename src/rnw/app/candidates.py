@@ -25,7 +25,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw import landcache, tagfont
+from rnw import fantasy_shape, landcache, tagfont
 from rnw.eu5_map import load_map
 from rnw.eu5_nw_export import composition_inputs, regional_coasts, regional_land_inputs
 from rnw.messages import say
@@ -138,9 +138,11 @@ def sketch(
 
         def one(seed: int) -> Candidate:
             checkpoint()
-            # The relief is let go at once: a sketch keeps only its masks.
-            land, ocean, lakes = land_stage(domain.copy(), seed, shape, template)[:3]
-            if cache is not None and digest is not None:
+            # The relief is let go at once: a sketch keeps only its masks. A fantasy shape is a
+            # draft (``fantasy_shape.drafting``), so that land is not the world's to keep.
+            with fantasy_shape.drafting():
+                land, ocean, lakes = land_stage(domain.copy(), seed, shape, template)[:3]
+            if cache is not None and digest is not None and not shape.fantasy_permille:
                 key = landcache.stage_key(digest, seed, shape)
                 landcache.keep_stage(cache, key, (land, ocean, lakes))
             return _draw(seed, domain, land, lakes)
@@ -190,6 +192,10 @@ def sketch_composed(
     with running("candidates"):
 
         def one(seed: int) -> Candidate:
+            with fantasy_shape.drafting():
+                return _composed_one(seed)
+
+        def _composed_one(seed: int) -> Candidate:
             checkpoint()
             picture = base.copy()
             land_pixels = area_pixels = 0

@@ -27,6 +27,7 @@ from __future__ import annotations
 import itertools
 import json
 import math
+import threading
 from dataclasses import dataclass
 from functools import cache, partial
 from importlib import resources
@@ -53,6 +54,9 @@ MODEL_PART: Final[str] = "fantasy-{}.npz"
 PART_BYTES: Final[int] = 40 << 20
 # The format of those files this module reads.
 MODEL_FORMAT: Final[int] = 2
+# A mask's grey from which a pixel is land, as the generator reads a land picture
+# (``landmask.THRESHOLD``).
+LAND_GREY: Final[int] = 128
 # Floats of one strip of a convolution's gathered inputs at most (32 MB): bounds the memory of a
 # convolution of a whole mask while its products stay large enough for every thread (a native
 # call took 28 s at 8 MB and 21 s at 32 MB on six threads; 64 MB gained nothing).
@@ -72,6 +76,10 @@ EMBEDDING_SCALE: Final[float] = 1000.0
 
 class FantasyError(Exception):
     """The model is missing or is not one this module reads."""
+
+
+# One mask at a time: each takes every core and nearly 4 GiB (land sketches run side by side).
+_making = threading.Lock()
 
 
 @dataclass(frozen=True, slots=True)
@@ -608,10 +616,20 @@ def make(
     """A new mask of ``model.side`` px from ``seed``. ``tick`` hears the share of the work done
     after every layer of every network call (and may raise to stop it); ``levels`` receives every
     stage's picture, smallest first (for measuring the cascade)."""
-    _ = parallel.configure()
     if not _native.fantasy_fused():
         message = "Fantasy lands need a processor with fused multiply-adds (FMA, any since 2013)"
         raise FantasyError(message)
+    with _making:
+        return _make(model, seed, tick, levels)
+
+
+def _make(
+    model: Model,
+    seed: int,
+    tick: Callable[[float], None] | None,
+    levels: list[NDArray[np.uint8]] | None,
+) -> NDArray[np.uint8]:
+    _ = parallel.configure()
     total = sum(model.work(stage) for stage in model.stages)
     done = 0.0
     below: NDArray[np.uint8] | None = None

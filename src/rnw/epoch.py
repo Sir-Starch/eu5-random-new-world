@@ -170,6 +170,7 @@ EXTRA_RESOURCES: Final[int] = 65  # 1.4.0: missing world resources may join a co
 DAWN_OF_DISCOVERY: Final[int] = (
     65  # 1.4.0: optional 1444 - The Dawn of Discovery scenario compatibility.
 )
+FANTASY_LANDS: Final[int] = 65  # 1.4.0: a continent's land may take an invented fantasy shape.
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -198,6 +199,7 @@ SWITCHES: Final[dict[str, int]] = {
     "AFRICAN_HOLDING_DISCOVERY": AFRICAN_HOLDING_DISCOVERY,
     "EXTRA_RESOURCES": EXTRA_RESOURCES,
     "DAWN_OF_DISCOVERY": DAWN_OF_DISCOVERY,
+    "FANTASY_LANDS": FANTASY_LANDS,
 }
 
 

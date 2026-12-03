@@ -319,6 +319,8 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
             control, c.preset, keeps=keeps, algorithm=c.algorithm
         ):
             continue
+        if control.group == "fantasy" and not c.fantasy_offered():
+            continue
         value = c.value(control.key)
         default = c.default_value(control.key)
         values[control.key] = {
@@ -420,7 +422,11 @@ def _regions(
             continue
         settings = c.region_settings(name)
         defaults = c.region_settings(name, defaults=True)
-        members = controls.regional_controls(name, algorithm=c.algorithm)
+        members = tuple(
+            control
+            for control in controls.regional_controls(name, algorithm=c.algorithm)
+            if control.group != "fantasy" or c.fantasy_offered(name)
+        )
         values = {
             control.key: _value_state(
                 control,

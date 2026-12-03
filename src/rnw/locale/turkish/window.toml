@@ -2834,6 +2834,18 @@ text = '''Amerikalar’a benzerlik'''
 source = "f4883b0dfd38fb42"
 text = '''Karanın gerçek Amerikalar’ın düzenini ne kadar yakından izleyeceği: bir berzahla birleşen Kuzey ve Güney Amerika. Düşük değer yalnızca uzak bir yankı bırakır, yüksek değer kıtaların yerini ve büyüklüğünü korur. Kıyılar, denizler, dağlar ve nehirler her değerde yenidir.'''
 
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''Fantastik kara'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''Fantastik biçim'''
+
+["control.new_world.fantasy_permille.about"]
+source = "12e59b8e8ed96f74"
+text = '''Daha yüksek: kara, bu tohum için icat edilen fantastik bir kıtanın biçimini alır; üreticinin öğrendiği fantastik haritalar gibi. Dünya türü ve diğer kara ayarları geçerli kalır. İcat etmek yaklaşık yarım dakika daha sürer.'''
+
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
 text = '''Oyunun Amerikalar’ı okunuyor'''

@@ -22,6 +22,7 @@ from rnw.epoch import (
     DAWN_OF_DISCOVERY,
     DISPERSED_STATES,
     EXTRA_RESOURCES,
+    FANTASY_LANDS,
     HABITABLE_AFRICAN_HOLDINGS,
     REGIONAL_LOCATION_DEFAULTS,
 )
@@ -156,6 +157,11 @@ class NewWorldSettings:
     world_resources: int = 0
     # 0: vanilla 1337 start; 1: 1444 - The Dawn of Discovery (epoch 65).
     scenario: int = 0
+    # 0: the land is the generator's own; more gives it the shape of a fantasy land the networks of
+    # ``rnw.fantasy_land`` invent from the continent's seed (``rnw.fantasy_shape``, epoch 65): the
+    # weight of that shape in the land density, in permille of the weight at which the shape
+    # alone draws the coast and the noise only roughens it.
+    fantasy_permille: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -429,6 +435,8 @@ class RegionalSettings:
             del world["world_resources"]
         if world["scenario"] == 0:
             del world["scenario"]
+        if world["fantasy_permille"] == 0:
+            del world["fantasy_permille"]
         data: dict[str, object] = {
             "preset": self.preset,
             "new_world": world,
@@ -515,6 +523,7 @@ class Settings:
             "keep_geography": 0,
             "world_resources": 0,
             "scenario": 0,
+            "fantasy_permille": 0,
         }
         for key in (
             "landform",
@@ -529,6 +538,7 @@ class Settings:
             "keep_geography",
             "world_resources",
             "scenario",
+            "fantasy_permille",
         ):
             if world[key] == defaults[key]:
                 del world[key]
@@ -593,6 +603,7 @@ RANGES: Final[dict[str, tuple[int, int]]] = {
     "centre_permille": (0, 1000),
     "reveal_at_start": (0, 1),
     "template_permille": (0, 1000),
+    "fantasy_permille": (0, 1000),
     "keep_geography": (0, 1),
     "world_resources": (0, 1),
     "scenario": (scenarios.VANILLA_CODE, max(scenarios.BY_CODE)),
@@ -949,6 +960,7 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
             f"not {algorithm}"
         )
         raise SettingsError(message)
+    _check_fantasy(land, algorithm)
     weights = fields_.get("resources", {})
     if not isinstance(weights, dict):
         message = f"{key} resource settings must be an object"
@@ -1169,6 +1181,7 @@ def build_settings(
             f"not {algorithm}"
         )
         raise SettingsError(message)
+    _check_fantasy(new_world, algorithm)
     resource_overrides = data.get("resources", {})
     resources = _merge(
         american_resources(world_resources=bool(new_world.world_resources)),
@@ -1209,12 +1222,32 @@ def build_settings(
     return resolved
 
 
+def _check_fantasy(land: NewWorldSettings, algorithm: int) -> None:
+    """A fantasy land's shape needs its epoch and the generator's own land to give it to."""
+    if not land.fantasy_permille:
+        return
+    if algorithm < FANTASY_LANDS:
+        message = f"A fantasy land needs algorithm epoch {FANTASY_LANDS} or later, not {algorithm}"
+        raise SettingsError(message)
+    if land.landform or land.template_permille or land.keep_geography:
+        message = "A fantasy land cannot be combined with The Wall, Omerika or the real Americas"
+        raise SettingsError(message)
+
+
 def _validate_resolved_settings(resolved: Settings) -> None:
     if resolved.new_world.landform and resolved.mask.id:
         message = "The Wall cannot be combined with a drawn land mask"
         raise SettingsError(message)
     if resolved.new_world.template_permille and resolved.mask.id:
         message = "Omerika cannot be combined with a drawn land mask"
+        raise SettingsError(message)
+    drawn_fantasy = [
+        region.key
+        for region in resolved.continents.regions
+        if region.mask.id and region.new_world.fantasy_permille
+    ]
+    if (resolved.new_world.fantasy_permille and resolved.mask.id) or drawn_fantasy:
+        message = "A fantasy land cannot be combined with a drawn land mask"
         raise SettingsError(message)
     if resolved.new_world.template_permille and resolved.new_world.landform:
         message = "Omerika cannot be combined with The Wall"

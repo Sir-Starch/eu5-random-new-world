@@ -2834,6 +2834,18 @@ text = '''Podobieństwo do Ameryk'''
 source = "f4883b0dfd38fb42"
 text = '''Jak wiernie ląd odwzorowuje układ prawdziwych Ameryk: Ameryki Północnej i Południowej połączonych przesmykiem. Niska wartość zostawia tylko odległe echo, wysoka zachowuje miejsce i wielkość kontynentów. Wybrzeża, morza, góry i rzeki są nowe przy każdej wartości.'''
 
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''Kraina fantasy'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''Kształt fantasy'''
+
+["control.new_world.fantasy_permille.about"]
+source = "12e59b8e8ed96f74"
+text = '''Wyżej: ląd przybiera kształt kontynentu fantasy wymyślonego dla tego ziarna, jak mapy fantasy, na których uczył się generator. Typ świata i pozostałe ustawienia lądu nadal obowiązują. Wymyślenie go trwa około pół minuty dłużej.'''
+
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
 text = '''Wczytuję Ameryki z gry'''

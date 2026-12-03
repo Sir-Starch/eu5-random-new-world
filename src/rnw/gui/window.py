@@ -686,6 +686,8 @@ class MainWindow(QMainWindow):
         self.regional_quick: dict[str, tuple[QGroupBox, list[_QuickRow]]] = {}
         self.regional_world_resources: dict[str, tuple[QWidget, QCheckBox]] = {}
         self.regional_extra_resources: dict[str, QWidget] = {}
+        # Each continent's fantasy shape, hidden while its land is drawn.
+        self.regional_fantasy: dict[str, QGroupBox] = {}
         self.american_extra_resources: QWidget | None = None
         self.setWindowTitle(TITLE)
         self.setAcceptDrops(True)
@@ -1122,6 +1124,8 @@ class MainWindow(QMainWindow):
             if not members:
                 continue
             box = QGroupBox(text(f"group.{group}"))
+            if group == "fantasy":
+                self.regional_fantasy[region] = box
             group_rows, extra_holder = self._populate_group(box, members, region=region)
             rows.extend(group_rows)
             if extra_holder is not None:
@@ -2265,6 +2269,8 @@ class MainWindow(QMainWindow):
             self.regional_extra_resources[name].setVisible(
                 self.controller.algorithm >= epoch.EXTRA_RESOURCES
             )
+        if name in self.regional_fantasy:
+            self.regional_fantasy[name].setVisible(self.controller.fantasy_offered(name))
         parent = page.parentWidget()
         if parent is not None:
             parent.setVisible(enabled)
@@ -2333,6 +2339,7 @@ class MainWindow(QMainWindow):
                     for control in controls.ADVANCED
                     if control.group == group
                 )
+                and (group != "fantasy" or controller.fantasy_offered())
             )
         if self.american_extra_resources is not None:
             self.american_extra_resources.setVisible(controller.algorithm >= epoch.EXTRA_RESOURCES)

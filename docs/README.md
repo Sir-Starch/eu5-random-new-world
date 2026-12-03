@@ -20,7 +20,7 @@ guidance from the historical record; an old unchecked box is not a current task.
 | [Roadmap](roadmap.md) | Released scope and owner-requested future directions |
 | [1.2.0 plan](history-plan.md) | Accepted design, decisions, phases and acceptance criteria for history and geopolitics |
 | [Continent generation plan](continent-generation-plan.md) | Optional America, Africa and Oceania worlds in 1.3.0: player choices, architecture, measurements and acceptance order |
-| [Fantasy land plan](fantasy-land-plan.md) | Plan for a generator that learns the owner's 575 fantasy masks and makes new, unique masks of their kind for the land editor (not built yet) |
+| [Fantasy land plan](fantasy-land-plan.md) | The network that learned the owner's fantasy masks and makes new ones of their kind, for the land editor and as each continent's **Fantasy shape** |
 | [Generation performance plan](performance-plan.md) | Faster full generation with unchanged world bytes: profiling, Rust kernels, exact reuse and acceptance targets |
 | [Testing](testing.md) | Appropriate offline checks, CI and bounded owner-only game observation |
 | [Release process](release-process.md) | Version/tag/package/publication workflow and permanent hub identity |
@@ -68,7 +68,7 @@ queue of work. The release-level version policy is ADR 0003.
 | [0011](adr/0011-tauri-window.md) | The Tauri window over a Python bridge, its delivery and the classic fallback |
 | [0012](adr/0012-vanilla-geography.md) | Keeping the vanilla Americas and generating only their societies |
 | [0013](adr/0013-experimental-features-and-epoch-choice.md) | The experimental-features box and the choice of an algorithm epoch (61 to the current one) |
-| [0014](adr/0014-fantasy-lands.md) | Fantasy lands invented in the land editor: the runtime on the processor, the model file and its steps |
+| [0014](adr/0014-fantasy-lands.md) | Fantasy lands invented in the land editor and as a generation setting of each continent: the runtime on the processor, the model, its steps and how the shape obeys the world type |
 
 ## Research and evidence
 

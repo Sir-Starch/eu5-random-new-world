@@ -16,7 +16,8 @@ import math
 from dataclasses import dataclass, replace
 from typing import Final, cast
 
-from rnw.epoch import CURRENT, DAWN_OF_DISCOVERY, EXTRA_RESOURCES
+from rnw import fantasy_shape
+from rnw.epoch import CURRENT, DAWN_OF_DISCOVERY, EXTRA_RESOURCES, FANTASY_LANDS
 from rnw.scenarios import BY_CODE
 from rnw.settings import (
     ALL_RESOURCE_FIELDS,
@@ -147,6 +148,11 @@ CONTROLS: Final[tuple[Control, ...]] = (
     Control(
         "new_world.template_permille", "omerika", 0, 1000, factor=10, decimals=1, unit="percent"
     ),
+    # A fantasy land's shape (``rnw.fantasy_shape``): from none (the generator's own land) to the
+    # shape alone drawing the coast; every other land control still shapes it.
+    Control(
+        "new_world.fantasy_permille", "fantasy", 0, 1000, factor=10, decimals=1, unit="percent"
+    ),
     Control("new_world.land_permille", "land", 150, 600, factor=10, decimals=1, unit="percent"),
     Control("new_world.centre_permille", "land", 0, 1000, factor=10, decimals=1, unit="percent"),
     Control("new_world.feature_px", "land", 250, 4000, logarithmic=True, unit="px"),
@@ -194,7 +200,15 @@ CONTROLS: Final[tuple[Control, ...]] = (
     ),
 )
 BY_KEY: Final[dict[str, Control]] = {control.key: control for control in CONTROLS}
-GROUPS: Final[tuple[str, ...]] = ("wall", "omerika", "land", "map", "peoples", "resources")
+GROUPS: Final[tuple[str, ...]] = (
+    "wall",
+    "omerika",
+    "fantasy",
+    "land",
+    "map",
+    "peoples",
+    "resources",
+)
 # The checkboxes the new-world page holds itself: the oceans, the reveal and the resource pool.
 PAGE_OPTIONS: Final[frozenset[str]] = frozenset(
     {"expand_oceans", "reveal_at_start", "keep_geography", "world_resources", "scenario"}
@@ -203,7 +217,7 @@ PAGE_OPTIONS: Final[frozenset[str]] = frozenset(
 # groups of those settings, and the quick answers about them, do not apply to it. The reveal is the
 # game's own and still does.
 REAL_AMERICAS_GROUPS: Final[frozenset[str]] = frozenset(
-    {"wall", "omerika", "land", "map", "resources"}
+    {"wall", "omerika", "fantasy", "land", "map", "resources"}
 )
 REAL_AMERICAS_KEPT: Final[frozenset[str]] = frozenset(
     {"reveal_at_start", "keep_geography", "scenario"}
@@ -245,12 +259,17 @@ def is_extra_resource(control: Control, *, region: str = "") -> bool:
 
 def regional_controls(region: str, *, algorithm: int = CURRENT) -> tuple[Control, ...]:
     """The applicable controls for ``region`` at ``algorithm``."""
+    found = tuple(
+        control
+        for control in REGION_BY_KEY.values()
+        if control.group != "fantasy" or (algorithm >= FANTASY_LANDS and fantasy_shape.offered())
+    )
     if algorithm >= EXTRA_RESOURCES:
-        return tuple(REGION_BY_KEY.values())
+        return found
     resources = REGION_RESOURCES[region]
     return tuple(
         control
-        for control in REGION_BY_KEY.values()
+        for control in found
         if control.field != "world_resources"
         and (control.section != "resources" or control.field in resources)
     )
@@ -280,6 +299,10 @@ def visible(control: Control, preset: str, *, keeps: bool, algorithm: int = CURR
     if control.field == "keep_geography":
         return preset == "omerika" or keeps
     if control.group in {"wall", "omerika"} and control.group != preset:
+        return False
+    if control.group == "fantasy" and (
+        preset in {"wall", "omerika"} or algorithm < FANTASY_LANDS or not fantasy_shape.offered()
+    ):
         return False
     return not (
         keeps and control.group in REAL_AMERICAS_GROUPS and control.field not in REAL_AMERICAS_KEPT

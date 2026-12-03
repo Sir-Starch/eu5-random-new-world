@@ -2834,6 +2834,18 @@ text = '''Ressemblance avec les Amériques'''
 source = "f4883b0dfd38fb42"
 text = '''À quel point la terre suit la disposition des vraies Amériques : l’Amérique du Nord et l’Amérique du Sud, reliées par un isthme. Une valeur basse ne laisse qu’un vague écho ; une valeur haute conserve la place et la taille des continents. Côtes, mers, montagnes et fleuves sont nouveaux quelle que soit la valeur.'''
 
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''Terre de fantasy'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''Forme de fantasy'''
+
+["control.new_world.fantasy_permille.about"]
+source = "12e59b8e8ed96f74"
+text = '''Plus haut : la terre prend la forme d'un continent de fantasy inventé pour cette graine, à la manière des cartes de fantasy dont le générateur a appris. Le type de monde et les autres réglages de la terre s'appliquent toujours. L'inventer prend environ une demi-minute de plus.'''
+
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
 text = '''Lecture des Amériques du jeu'''

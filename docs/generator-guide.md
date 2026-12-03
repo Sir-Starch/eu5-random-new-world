@@ -166,6 +166,18 @@ counts sit close to vanilla (on 1.4.9, 66 px for America alone or 51 px when sha
 map with another generated continent, 66 px for Africa and 72 px for Oceania); **Location
 size** in **Advanced → Land and sea** adjusts it between 40 and 90 px.
 
+**Advanced → Fantasy land** gives a continent the shape of a fantasy land: **Fantasy shape**
+weighs, from 0 (off) to 100 %, how closely its land follows a continent invented from the
+world's seed by the same network as the land editor's **Invent a fantasy land**. Each continent
+has its own, invented from its own seed, so a world may have a fantasy Africa beside a generated
+America. The rest of the settings still apply: the amount of land is the world type's, a world
+with less land than the fantasy one fills it with its own islands or continents, and one with
+more gets a larger fantasy land; the coasts' roughness, lakes and the coast margin are as always.
+Below about a third the generator's own land has most of the say; above two thirds the shape
+does. Inventing the land adds about half a minute a continent to a world; land sketches draw a
+rougher draft of it, which adds a few seconds a sketch. It is not offered with The Wall, Omerika or the real Americas, nor for a
+continent whose land you drew (drawing one clears it).
+
 In **Total Chaos**, **Randomize settings again** draws another world type and another set
 of Advanced values, keeping the seed. **Random** beside the seed changes only the seed.
 An untouched draw is named **Total Chaos <tag>**; changing its settings by hand names it

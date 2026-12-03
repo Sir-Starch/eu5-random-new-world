@@ -61,10 +61,12 @@ from different examples, one part like one picture and another like another. The
 the pictures is an artefact and is not a requirement. Lands may also come longer, wider, turned,
 mirrored or built from parts, and must stay recognisable as the same kind.
 
-**The world generator is not changed.** [V-GAME, owner, 2026-11-26 and 2026-11-29, EU5 1.4] Any
-of these masks, put into the land editor as a picture, gives a world whose continent is as good
-as the mask. The generator's output is therefore a mask of the same kind, and the land editor's
-existing route is its whole integration. The generator places no constraint on the mask.
+**The masks need no change of the world generator.** [V-GAME, owner, 2026-11-26 and 2026-11-29,
+EU5 1.4] Any of these masks, put into the land editor as a picture, gives a world whose continent
+is as good as the mask, so the network's output is a mask of the same kind. The owner then asked
+for more than the editor (2026-12-03): a fantasy land must be a generation setting of every
+continent, optional and wholly subject to the other generation settings. The generator therefore
+also takes a mask's shape into its own land density ([ADR 0014](adr/0014-fantasy-lands.md)).
 
 ## What the 574 masks hold [V-EXEC]
 
@@ -254,9 +256,12 @@ fails the fjord row [V-EXEC 2026-11-30].
 - **First form.** An action of the land editor in both windows makes a fantasy land and places it
   as a picture layer, exactly as a picture the player loads. Options: seed, labels, mixed
   characters.
-- **Worlds.** The world is then a drawn-land world, and those travel in `.rnworld` with their land
-  image ([generator guide](generator-guide.md)). A world's reproduction therefore does not depend
-  on the network's arithmetic, and no existing world changes.
+- **Worlds.** A world made from the editor's land is a drawn-land world, and those travel in
+  `.rnworld` with their land image ([generator guide](generator-guide.md)).
+- **Generation setting.** **Fantasy shape** of each continent (epoch 65) adds the mask of the
+  continent's seed to the land density; the world type keeps its land share, noise and stages, so
+  islands stay islands inside the fantasy coast. Such a world's code reproduces it from the
+  network's arithmetic, which is the same bit for bit on every machine.
 - **Runtime.** The trained model ships in the package (`rnw/models/fantasy-*.npz`). The runtime is
   our own kernels of the native module, the same bit for bit on every machine, with no new
   dependency, and few steps a stage from the level below ([ADR 0014](adr/0014-fantasy-lands.md)).
