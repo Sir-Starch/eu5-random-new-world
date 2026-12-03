@@ -6,6 +6,20 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-03, **1.4.0 development / epoch 65 — a fantasy shape for every continent** (C571, ADR 0014).
+[V-EXEC] Installed `RNW: America & Africa BPM3` in `rnw_exp_world_bpm3icf5i5` for EU5 1.4.9 /
+build 26655995: Continents, seed 1203, generated America and Africa both with **Fantasy shape**
+100 %, made by f1e1308 in 267 s at a 10.8 GiB peak. The installed copy verifies all 1,380 files;
+the eight existing mods and the profile's root files are unchanged. Code
+`RNW1-040G0-00000-00015-K0420-00808-XWDNA-TP9B7-CYAY9-SH5WT-AS9AT-SAMNJ-A9GNW-MK2E0-JRZ4M-PBWF5-Z72VJ-A909S-D64QJ-9C9RP-AZ21D-98PWS-JE9RN-155D1-G60W3-VBD5M-7F2TG-0G18Q-44MK8-AX4G`.
+No playset, save or preference edit; no EU5 launch or control by the agent. NOT GAME VALIDATED.
+
+The updated `rnw_exp_hub` (the per-continent setting in both windows) passed both offscreen Wine
+self-tests and the installed-file check. Candidate
+`local_data/hub-updates/1.4.0-1796337654033776803/rnw_exp_hub`. Backup
+`.rnw-hub-backups/1.4.0-1796337732530202650`. Windows wheel SHA-256
+`10ae4734e5e016a0da7719ebd235fbb73b800393396414caf1662391e4d3cf55`.
+
 2026-12-03, **1.4.0 development — fantasy lands in the land editor** (C569, ADR 0014).
 [V-EXEC] Updated `rnw_exp_hub` only; no world changes, so no world was installed. The hub carries
 the fantasy land model from the repository in five parts (`generator/site/rnw/models/fantasy-*.npz`,
