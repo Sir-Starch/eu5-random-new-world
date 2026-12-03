@@ -626,6 +626,10 @@ text = '''Zapisuje obraz obszaru, który może wypełnić Nowy Świat, na podsta
 source = "562fb1abc40a9754"
 text = '''Rysowanie szablonu…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''Wymyślanie krainy fantasy…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''Ląd jest narysowany na obrazie ({id}).'''
@@ -3185,6 +3189,26 @@ text = '''Grupy wysp Starego Świata, do których sięga ląd: {count}. Każda p
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''Obraz'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''Wymyśl krainę fantasy'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''Nowy kontynent na wzór map fantasy, na których uczył się generator, wymyślony losowo i położony na arkuszu na osobnej warstwie.'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''Przerwij wymyślanie ({percent}%)'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''Kraina fantasy {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''Ta wersja generatora nie potrafi wymyślać krain fantasy.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

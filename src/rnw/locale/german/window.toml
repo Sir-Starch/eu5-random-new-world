@@ -626,6 +626,10 @@ text = '''Speichert ein Bild des Gebiets, das die Neue Welt füllen kann, aus de
 source = "562fb1abc40a9754"
 text = '''Zeichne die Vorlage…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''Erfinde ein Fantasy-Land…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''Das Land ist auf einem Bild gezeichnet ({id}).'''
@@ -3185,6 +3189,26 @@ text = '''Inselgruppen der Alten Welt, die das Land erreicht: {count}. Jede wird
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''Bild'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''Fantasy-Land erfinden'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''Ein neuer Kontinent wie die Fantasy-Karten, aus denen der Generator gelernt hat, zufällig erfunden und als eigene Ebene auf das Blatt gelegt.'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''Erfinden abbrechen ({percent} %)'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''Fantasy-Land {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''Dieser Build des Generators kann keine Fantasy-Länder erfinden.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

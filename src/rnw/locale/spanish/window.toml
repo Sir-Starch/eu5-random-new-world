@@ -626,6 +626,10 @@ text = '''Guarda una imagen del área que puede llenar el Nuevo Mundo, tomada de
 source = "562fb1abc40a9754"
 text = '''Dibujando la plantilla…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''Inventando una tierra de fantasía…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''La tierra está dibujada en una imagen ({id}).'''
@@ -3185,6 +3189,26 @@ text = '''Grupos de islas del Viejo Mundo que alcanza la tierra: {count}. Cada u
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''Imagen'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''Inventar una tierra de fantasía'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''Un nuevo continente como los mapas de fantasía de los que aprendió el generador, inventado al azar y colocado en la hoja en una capa propia.'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''Dejar de inventar ({percent} %)'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''Tierra de fantasía {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''Esta versión del generador no puede inventar tierras de fantasía.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

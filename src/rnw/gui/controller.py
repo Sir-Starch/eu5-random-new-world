@@ -23,6 +23,7 @@ from rnw import (
     __version__,
     atlas,
     epoch,
+    fantasy_land,
     history_presenter,
     landmask,
     scenarios,
@@ -82,7 +83,7 @@ from rnw.gui.text import (
 from rnw.landarea import EDITOR_STEP
 from rnw.layers import PARTS, rolls_of
 from rnw.messages import Said, say
-from rnw.png import COLOR_RGB, encode_png
+from rnw.png import COLOR_GRAY, COLOR_RGB, encode_png
 from rnw.pngread import read_rgb
 from rnw.progress import Cancelled, Progress, Update, active
 from rnw.record import Verdict, verdict
@@ -117,6 +118,12 @@ ERROR_LOG: Final[str] = "last-error.log"
 NEW: Final[str] = "new"
 # The target of the task that cuts the editor's area (the template's target is its file).
 EDITOR: Final[str] = "editor"
+# The editor's fantasy lands (``Controller.make_fantasy_land``), in the data folder, and how many
+# of the last are kept.
+FANTASY_FOLDER: Final[str] = "fantasy-lands"
+FANTASY_KEPT: Final[int] = 20
+# The share of a fantasy land's work between two reports to the window.
+FANTASY_STEP: Final[float] = 0.005
 STRAY: Final[str] = "stray:"
 # Atlases whose map words are kept (the window asks at every refresh).
 WORDS_KEPT: Final[int] = 4
@@ -170,6 +177,7 @@ class Task(Enum):
     SEND = "send"
     COPY = "copy"
     TEMPLATE = "template"
+    FANTASY = "fantasy"
     CANDIDATES = "candidates"
     QUEUE = "queue"
     UNDO = "undo"
@@ -1619,6 +1627,45 @@ class Controller:
                 self._sheets[continent] = inputs, area
 
         return self._run(Task.TEMPLATE, EDITOR, work)
+
+    def fantasy_land_path(self, seed: int) -> Path:
+        """Where the fantasy land of ``seed`` is written (``make_fantasy_land``)."""
+        return self.data / FANTASY_FOLDER / f"{seed}.png"
+
+    def make_fantasy_land(self, seed: int) -> str | None:
+        """Invent a fantasy land from ``seed`` as a task (``rnw.fantasy_land``): a grey picture
+        at ``fantasy_land_path``, the task's target, that the editor lays as a layer; returns why
+        not, or None. The folder keeps the last ``FANTASY_KEPT`` lands."""
+        if self.busy:
+            return text("ready_busy")
+        if not fantasy_land.available():
+            return text("editor.fantasy_missing")
+        output = self.fantasy_land_path(seed)
+
+        def work(progress: Progress) -> None:
+            shown = 0.0
+
+            def tick(share: float) -> None:
+                # heard after every layer of every network call; the window hears each step
+                nonlocal shown
+                progress.checkpoint()
+                if share - shown < FANTASY_STEP and share < 1:
+                    return
+                shown = share
+                with self._lock:
+                    self.fraction = share
+                self._changed()
+
+            mask = fantasy_land.make(fantasy_land.read(), seed, tick=tick)
+            output.parent.mkdir(parents=True, exist_ok=True)
+            partial = output.with_suffix(".partial")
+            _ = partial.write_bytes(encode_png(mask, color_type=COLOR_GRAY, compression="zlib"))
+            _ = partial.replace(output)
+            kept = sorted(output.parent.glob("*.png"), key=lambda path: path.stat().st_mtime)
+            for old in kept[:-FANTASY_KEPT]:
+                old.unlink(missing_ok=True)
+
+        return self._run(Task.FANTASY, str(output), work)
 
     def save_land_template(self, output: Path, continent: str = AMERICA) -> str | None:
         """Write the picture of the area ``continent`` can fill, to draw land on, as a task;

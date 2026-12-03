@@ -384,6 +384,8 @@ export interface EditorInfo {
   presets: string[];
   /** Ids of the known lands (famous fantasy and science-fiction outlines). */
   lands: string[];
+  /** Whether this build can invent fantasy lands (it carries ``rnw.fantasy_land``'s model). */
+  fantasy: boolean;
   /** Indices of the sketched continents that fit the sheet. */
   sketches: number[];
   /** The sketch chosen for the world's several continents has this one's land to start from. */

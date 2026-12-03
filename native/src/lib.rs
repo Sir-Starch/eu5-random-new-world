@@ -1,12 +1,15 @@
 //! Integer-exact hot kernels of the Random New World generator ([ADR 0005]).
 //!
-//! Every function equals its Python reference in `tests/reference/` bit for bit.
+//! Every function equals its Python reference in `tests/reference/` bit for bit, except the float
+//! passes of the fantasy land networks (`fantasy`, [ADR 0014]), which equal theirs to float
+//! rounding and touch no world's bytes.
 
 pub mod cells;
 pub mod climate;
 pub mod components;
 pub mod distance;
 pub mod drainage;
+pub mod fantasy;
 pub mod growth;
 pub mod hash;
 pub mod knn;
@@ -28,7 +31,7 @@ pub mod water;
 
 use numpy::{
     IntoPyArray, PyArray1, PyArray2, PyReadonlyArray1, PyReadonlyArray2, PyReadonlyArray3,
-    PyReadonlyArrayDyn,
+    PyReadonlyArrayDyn, PyReadwriteArray2,
 };
 use pyo3::prelude::*;
 
@@ -1934,5 +1937,107 @@ mod _native {
         Ok(py
             .detach(|| noise::value_noise_at(key, xs, ys, period))
             .into_pyarray(py))
+    }
+
+    /// The 3 x 3 neighbourhoods of a convolution's output rows from `top` into `out`, a whole
+    /// number of rows of (columns, 9 taps, channels) (`fantasy::gather`).
+    #[pyfunction]
+    fn fantasy_gather<'py>(
+        py: Python<'py>,
+        picture: PyReadonlyArray3<'py, f32>,
+        stride: usize,
+        doubled: bool,
+        top: usize,
+        mut out: PyReadwriteArray2<'py, f32>,
+    ) -> PyResult<()> {
+        let (height, width, channels) = picture.as_array().dim();
+        let source = fantasy::Picture {
+            data: picture.as_slice()?,
+            height,
+            width,
+            channels,
+        };
+        let (rows, columns) = fantasy::output_shape(&source, stride, doubled);
+        let (count, floats) = out.as_array().dim();
+        if !(1..=2).contains(&stride)
+            || floats != fantasy::TAPS * channels
+            || columns == 0
+            || !count.is_multiple_of(columns)
+            || top + count / columns > rows
+        {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "the strip does not fit the convolution",
+            ));
+        }
+        let out = out.as_slice_mut()?;
+        py.detach(|| fantasy::gather(&source, stride, doubled, top, out));
+        Ok(())
+    }
+
+    /// The pictures (pixels, channels) joined along their channels, for `fantasy::moments` and
+    /// `fantasy::affine`.
+    fn fantasy_parts<'a>(
+        first: &'a PyReadonlyArray2<'_, f32>,
+        second: Option<&'a PyReadonlyArray2<'_, f32>>,
+    ) -> PyResult<(Vec<fantasy::Part<'a>>, usize)> {
+        let (pixels, channels) = first.as_array().dim();
+        let mut parts = vec![(first.as_slice()?, channels)];
+        if let Some(second) = second {
+            let (others, more) = second.as_array().dim();
+            if others != pixels {
+                return Err(pyo3::exceptions::PyValueError::new_err(
+                    "the pictures have different sizes",
+                ));
+            }
+            parts.push((second.as_slice()?, more));
+        }
+        Ok((parts, pixels))
+    }
+
+    /// Two float vectors for Python.
+    type Pair<'py> = (Bound<'py, PyArray1<f64>>, Bound<'py, PyArray1<f64>>);
+
+    /// The mean and variance of each group of the joined channels (`fantasy::moments`).
+    #[pyfunction]
+    #[pyo3(signature = (first, second, groups))]
+    fn fantasy_moments<'py>(
+        py: Python<'py>,
+        first: PyReadonlyArray2<'py, f32>,
+        second: Option<PyReadonlyArray2<'py, f32>>,
+        groups: usize,
+    ) -> PyResult<Pair<'py>> {
+        let (parts, pixels) = fantasy_parts(&first, second.as_ref())?;
+        let channels: usize = parts.iter().map(|&(_, width)| width).sum();
+        if groups == 0 || !channels.is_multiple_of(groups) || pixels == 0 {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "the channels do not divide into the groups",
+            ));
+        }
+        let (mean, variance) = py.detach(|| fantasy::moments(&parts, pixels, groups));
+        Ok((mean.into_pyarray(py), variance.into_pyarray(py)))
+    }
+
+    /// The joined pictures scaled and shifted per channel, then SiLU when `silu`
+    /// (`fantasy::affine`): a new picture (pixels, channels).
+    #[pyfunction]
+    #[pyo3(signature = (first, second, scale, shift, silu))]
+    fn fantasy_affine<'py>(
+        py: Python<'py>,
+        first: PyReadonlyArray2<'py, f32>,
+        second: Option<PyReadonlyArray2<'py, f32>>,
+        scale: PyReadonlyArray1<'py, f32>,
+        shift: PyReadonlyArray1<'py, f32>,
+        silu: bool,
+    ) -> PyResult<Bound<'py, PyArray2<f32>>> {
+        let (parts, pixels) = fantasy_parts(&first, second.as_ref())?;
+        let channels: usize = parts.iter().map(|&(_, width)| width).sum();
+        let (scale, shift) = (scale.as_slice()?, shift.as_slice()?);
+        if scale.len() != channels || shift.len() != channels {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "the scale and shift do not fit the channels",
+            ));
+        }
+        let out = py.detach(|| fantasy::affine(&parts, pixels, scale, shift, silu));
+        shaped(py, (pixels, channels), out)
     }
 }

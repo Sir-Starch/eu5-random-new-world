@@ -626,6 +626,10 @@ text = '''Grava uma imagem da área que o Novo Mundo pode preencher, a partir do
 source = "562fb1abc40a9754"
 text = '''Desenhando o modelo…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''Inventando uma terra de fantasia…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''A terra está desenhada numa imagem ({id}).'''
@@ -3185,6 +3189,26 @@ text = '''Grupos de ilhas do Velho Mundo que a terra alcança: {count}. Cada um 
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''Imagem'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''Inventar uma terra de fantasia'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''Um novo continente como os mapas de fantasia com os quais o gerador aprendeu, inventado ao acaso e colocado na folha em uma camada própria.'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''Parar de inventar ({percent}%)'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''Terra de fantasia {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''Esta versão do gerador não pode inventar terras de fantasia.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

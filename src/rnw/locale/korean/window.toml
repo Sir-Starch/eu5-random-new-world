@@ -626,6 +626,10 @@ text = '''게임 지도에서 신세계가 채울 수 있는 영역의 그림을
 source = "562fb1abc40a9754"
 text = '''견본을 그리는 중…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''판타지 대륙을 만드는 중…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''땅이 그림에 그려져 있습니다 ({id}).'''
@@ -3185,6 +3189,26 @@ text = '''육지가 닿는 구세계의 섬 무리: {count}개. 각각 한 덩�
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''그림'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''판타지 대륙 만들기'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''생성기가 학습한 판타지 지도 같은 새 대륙을 무작위로 만들어 시트에 별도의 레이어로 놓습니다.'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''만들기 중지 ({percent}%)'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''판타지 대륙 {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''이 빌드의 생성기는 판타지 대륙을 만들 수 없습니다.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

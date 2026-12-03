@@ -626,6 +626,10 @@ text = '''ゲームのマップから、新世界が埋められる領域の画�
 source = "562fb1abc40a9754"
 text = '''テンプレートを描いています…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''ファンタジーの大地を創っています…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''陸地は画像に描かれています（{id}）。'''
@@ -3185,6 +3189,26 @@ text = '''陸地が届く旧世界の島嶼群：{count} 組。それぞれが�
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''画像'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''ファンタジーの大地を創る'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''生成器が学んだファンタジー地図のような新しい大陸を偶然から創り、専用のレイヤーとしてシートに置きます。'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''創作を中止（{percent}%）'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''ファンタジーの大地 {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''このビルドの生成器はファンタジーの大地を創れません。'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

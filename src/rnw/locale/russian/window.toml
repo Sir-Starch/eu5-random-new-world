@@ -626,6 +626,10 @@ text = '''Записывает картинку области, которую �
 source = "562fb1abc40a9754"
 text = '''Рисую шаблон…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''Придумываю фэнтезийную землю…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''Суша нарисована на картинке ({id}).'''
@@ -3185,6 +3189,26 @@ text = '''Групп островов Старого Света, до котор
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''Картинка'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''Придумать фэнтезийную землю'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''Новый материк в духе фэнтезийных карт, на которых учился генератор: придуман случайно и ложится на лист отдельным слоем.'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''Прервать ({percent}%)'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''Фэнтезийная земля {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''Эта сборка генератора не умеет придумывать фэнтезийные земли.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

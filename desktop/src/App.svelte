@@ -31,7 +31,7 @@
   // Work that has no page of its own reports its failure as a message.
   $effect(() => {
     const now = app.now;
-    if (now && now.phase === "failed" && ["receive", "send", "copy", "template", "candidates"].includes(now.task ?? "")) {
+    if (now && now.phase === "failed" && ["receive", "send", "copy", "template", "candidates", "fantasy"].includes(now.task ?? "")) {
       const key = `${now.runs}`;
       if (key !== lastResult) {
         lastResult = key;

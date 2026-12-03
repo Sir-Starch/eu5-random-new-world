@@ -384,6 +384,7 @@ STRINGS: Final[dict[str, str]] = {
         "island groups."
     ),
     "task.template": "Drawing the template…",
+    "task.fantasy": "Inventing a fantasy land…",
     "land_image_chosen": "The land is drawn in an image ({id}).",
     "land_image_of": "The land of {continent} is drawn in an image ({id}).",
     "land_image_clear": "Back to generated land",
@@ -587,6 +588,14 @@ STRINGS: Final[dict[str, str]] = {
         "piece, to the nearest open sea."
     ),
     "editor.picture": "Picture",
+    "editor.fantasy": "Invent a fantasy land",
+    "editor.fantasy_tip": (
+        "A new continent like the fantasy maps the generator learned from, invented by chance "
+        "and laid on the sheet as a layer of its own."
+    ),
+    "editor.fantasy_stop": "Stop inventing ({percent}%)",
+    "editor.fantasy_layer": "Fantasy land {seed}",
+    "editor.fantasy_missing": "This build of the generator cannot invent fantasy lands.",
     "editor.import": "Import a picture as a layer…",
     "editor.export": "Save the drawing…",
     "editor.clear": "Clear the sheet",

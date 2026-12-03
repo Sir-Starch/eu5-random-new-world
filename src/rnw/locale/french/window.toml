@@ -626,6 +626,10 @@ text = '''Enregistre une image de la zone que le Nouveau Monde peut remplir, tir
 source = "562fb1abc40a9754"
 text = '''Dessin du modèle…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''Invention d’une terre de fantasy…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''Les terres sont dessinées sur une image ({id}).'''
@@ -3185,6 +3189,26 @@ text = '''Groupes d'îles de l'Ancien Monde que les terres atteignent : {count}.
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''Image'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''Inventer une terre de fantasy'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''Un nouveau continent à la manière des cartes de fantasy dont le générateur a appris, inventé au hasard et posé sur la feuille sur un calque à part.'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''Arrêter l’invention ({percent} %)'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''Terre de fantasy {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''Cette version du générateur ne peut pas inventer de terres de fantasy.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

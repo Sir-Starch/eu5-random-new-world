@@ -33,7 +33,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import IO, TYPE_CHECKING, Final, cast
 
-from rnw import __version__, _native
+from rnw import __version__, _native, fantasy_land
 from rnw.app import logs, paths, random_types
 from rnw.app.worldcode import decode, encode, new_code
 from rnw.gui import studio, view
@@ -184,6 +184,7 @@ class Bridge:
             "land_decorate": lambda p: self._studio(self.land_decorate, p),
             "land_layer": lambda p: self._studio(self.land_layer, p),
             "land_check": lambda p: self._studio(self.land_check, p),
+            "make_fantasy_land": lambda p: c.make_fantasy_land(_int(p, "seed")),
             "use_land_picture": self.use_land_picture,
             "sketch_candidates": lambda _p: c.sketch_candidates(),
             "candidate_pictures": self.candidate_pictures,
@@ -349,7 +350,7 @@ class Bridge:
         continent = _continent(params)
         seed = c.world_code().seed
         chosen = next((one for one in c.candidates if one.composed and one.seed == seed), None)
-        return studio.opening(
+        opening = studio.opening(
             self._sheet(params),
             c.drawings().get(continent),
             c.candidates,
@@ -357,6 +358,7 @@ class Bridge:
             chosen,
             continent,
         )
+        return {**opening, "fantasy": fantasy_land.available()}
 
     def land_preset(self, params: Params) -> str:
         return studio.preset(

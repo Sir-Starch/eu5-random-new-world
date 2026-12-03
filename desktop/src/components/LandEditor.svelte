@@ -958,6 +958,26 @@
   });
 
   const sketching = $derived(!!s?.busy && s.task === "candidates");
+
+  // A fantasy land (``rnw.fantasy_land``) is made as a task of the generator; when it is done its
+  // picture comes onto the sheet as a layer, as a picture the player brings.
+  const inventing = $derived(!!s?.busy && s.task === "fantasy");
+  let awaited = $state<{ runs: number; seed: number } | null>(null);
+
+  async function invent(): Promise<void> {
+    if (!info?.fantasy || working || s?.busy) return;
+    const seed = crypto.getRandomValues(new Uint32Array(1))[0]! >>> 1;
+    const runs = s?.runs ?? 0;
+    if (await app.act("make_fantasy_land", { seed })) awaited = { runs, seed };
+  }
+
+  $effect(() => {
+    const wanted = awaited;
+    const now = s;
+    if (!wanted || !now || now.busy || now.runs <= wanted.runs || now.task !== "fantasy") return;
+    awaited = null;
+    if (now.phase === "finished" && now.target) void bring(now.target, t("editor.fantasy_layer", { seed: wanted.seed }));
+  });
   // The sheet's frame on the whole map; across the map's right edge it goes on at the left.
   const frames = $derived.by((): [number, number, number, number][] => {
     const frame = info?.world?.frame;
@@ -1011,8 +1031,8 @@
     if (path) await bring(path);
   }
 
-  /** A picture dropped on the window, or chosen, goes onto the sheet. */
-  async function bring(path: string): Promise<void> {
+  /** A picture dropped on the window, or chosen, goes onto the sheet (named after its file). */
+  async function bring(path: string, title = ""): Promise<void> {
     if (!info || working) return;
     working = true;
     try {
@@ -1022,7 +1042,7 @@
       // it on the sheet (stretched, or centred), to be moved and resized from there.
       const read = await layerOfUrl(got.image, info.palette);
       const [left, top, width, height] = got.rect;
-      const name = (path.split(/[\\/]/).pop() ?? "").replace(/\.[^.]*$/, "") || layerName(doc.layers.length + 1);
+      const name = title || (path.split(/[\\/]/).pop() ?? "").replace(/\.[^.]*$/, "") || layerName(doc.layers.length + 1);
       const layer = doc.addLayer(name, { pixels: clearSea(read.pixels), bw: read.width, bh: read.height, left, top, width, height });
       if (!layered(layer)) return;
       if (got.fit === "stretched" || got.fit === "centered") app.toast("info", t(`editor.fit.${got.fit}`), 8);
@@ -1387,6 +1407,17 @@
         <section>
           <div class="head"><h3>{t("editor.picture")}</h3></div>
           <div class="commands">
+            {#if info?.fantasy}
+              {#if inventing}
+                <div class="inventing">
+                  <span class="spinner"></span>
+                  <span>{t("task.fantasy")} {Math.round((s?.fraction ?? 0) * 100)}%</span>
+                  <button class="btn" disabled={s?.phase === "cancelling"} onclick={() => app.act("cancel")}><Icon name="x" />{t("cancel")}</button>
+                </div>
+              {:else}
+                <button class="btn" disabled={working || !!s?.busy} title={t("editor.fantasy_tip")} onclick={invent}><Icon name="sparkle" />{t("editor.fantasy")}</button>
+              {/if}
+            {/if}
             <button class="btn" disabled={working} onclick={importPicture}><Icon name="open" />{t("editor.import")}</button>
             <button class="btn" disabled={working} title={t("editor.as_is_tip")} onclick={useAsIs}><Icon name="image" />{t("editor.as_is")}</button>
             <button class="btn" disabled={empty} onclick={exportPicture}><Icon name="download" />{t("editor.export")}</button>
@@ -1871,6 +1902,14 @@
   }
   .commands .btn {
     justify-content: flex-start;
+  }
+  .inventing {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .inventing > span:nth-child(2) {
+    flex: 1;
   }
   .status {
     flex: none;

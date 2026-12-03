@@ -626,6 +626,10 @@ text = '''根据游戏地图，保存新世界可填充区域的图片，您可�
 source = "562fb1abc40a9754"
 text = '''正在绘制模板…'''
 
+["task.fantasy"]
+source = "8d88f2918ad88ea1"
+text = '''正在创造奇幻大陆…'''
+
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
 text = '''陆地绘制在图片上（{id}）。'''
@@ -3185,6 +3189,26 @@ text = '''陆地触及的旧世界岛群：{count} 组。每组都会作为一�
 ["editor.picture"]
 source = "9a1c54f55e7cfb1c"
 text = '''图片'''
+
+["editor.fantasy"]
+source = "cb3d0921f9e13a95"
+text = '''创造奇幻大陆'''
+
+["editor.fantasy_tip"]
+source = "f6bc8ee2ef7c46c3"
+text = '''随机创造一块新大陆，风格如同生成器所学的奇幻地图，并放在画布的单独图层上。'''
+
+["editor.fantasy_stop"]
+source = "0e00c3ca86ec47cb"
+text = '''停止创造（{percent}%）'''
+
+["editor.fantasy_layer"]
+source = "92003fd4ba16c316"
+text = '''奇幻大陆 {seed}'''
+
+["editor.fantasy_missing"]
+source = "9018c9113ff6a2ff"
+text = '''此版本的生成器无法创造奇幻大陆。'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

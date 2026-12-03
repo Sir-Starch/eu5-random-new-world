@@ -16,6 +16,7 @@ picture from a file) runs on a worker so that the window stays awake.
 from __future__ import annotations
 
 import math
+import secrets
 import threading
 from concurrent.futures import ThreadPoolExecutor
 from functools import partial
@@ -59,6 +60,7 @@ from PySide6.QtWidgets import (
     QWidget,
 )
 
+from rnw import fantasy_land
 from rnw.gui import studio
 from rnw.gui.controller import Phase, Task
 from rnw.gui.land_canvas import (
@@ -297,6 +299,8 @@ class LandEditorDialog(QDialog):
         self.lines: list[Line] = []
         self.checking: bool = False
         self.working: bool = False
+        # The run of the controller that invents a fantasy land, and its seed, until it is laid.
+        self._awaited: tuple[int, int] | None = None
         self.version: int = 0
         self.seed: int = int.from_bytes(np.random.default_rng().bytes(4), "little") & 0x7FFFFFFF
         self._decorations: int = 0
@@ -722,6 +726,9 @@ class LandEditorDialog(QDialog):
     def _picture_box(self) -> QGroupBox:
         box = QGroupBox(text("editor.picture"))
         grid = QGridLayout(box)
+        self.fantasy_button: QPushButton = QPushButton(text("editor.fantasy"))
+        self.fantasy_button.setToolTip(text("editor.fantasy_tip"))
+        self.fantasy_button.setVisible(fantasy_land.available())
         self.import_button: QPushButton = QPushButton(text("editor.import"))
         self.as_is_button: QPushButton = QPushButton(text("editor.as_is"))
         self.as_is_button.setToolTip(text("editor.as_is_tip"))
@@ -731,6 +738,7 @@ class LandEditorDialog(QDialog):
         self.clear_button: QPushButton = QPushButton(text("editor.clear"))
         for number, button in enumerate(
             (
+                self.fantasy_button,
                 self.import_button,
                 self.as_is_button,
                 self.export_button,
@@ -739,6 +747,7 @@ class LandEditorDialog(QDialog):
             )
         ):
             grid.addWidget(button, number, 0)
+        _ = self.fantasy_button.clicked.connect(self._invent)
         _ = self.import_button.clicked.connect(self._import_picture)
         _ = self.as_is_button.clicked.connect(self._use_as_is)
         _ = self.export_button.clicked.connect(self._export_picture)
@@ -810,6 +819,7 @@ class LandEditorDialog(QDialog):
             return
         if self.stage != "ready":
             return
+        self._lay_fantasy()
         key = ",".join(str(found.seed) for found in controller.candidates)
         if key != self._sketched:
             self._sketched = key
@@ -1271,6 +1281,15 @@ class LandEditorDialog(QDialog):
         )
         for button in (self.import_button, self.as_is_button):
             button.setEnabled(ready and not self.working)
+        inventing = controller.busy and controller.task is Task.FANTASY
+        self.fantasy_button.setText(
+            text("editor.fantasy_stop", percent=round(100 * controller.fraction))
+            if inventing
+            else text("editor.fantasy")
+        )
+        self.fantasy_button.setEnabled(
+            inventing or (ready and not self.working and not controller.busy)
+        )
         self.export_button.setEnabled(ready and not empty)
         self.clear_button.setEnabled(ready and not empty)
         self.template_button.setEnabled(
@@ -1488,6 +1507,32 @@ class LandEditorDialog(QDialog):
 
     # -- pictures --------------------------------------------------------------------------------
 
+    def _invent(self) -> None:
+        """Invent a fantasy land (``rnw.fantasy_land``) as a task of the generator, or stop the
+        one being invented; a finished one comes onto the sheet as a layer (``_lay_fantasy``)."""
+        controller = self.controller
+        if controller.busy and controller.task is Task.FANTASY:
+            controller.cancel()
+            return
+        seed = secrets.randbelow(1 << 31)
+        problem = controller.make_fantasy_land(seed)
+        if problem:
+            self._tell(problem)
+            return
+        self._awaited = controller.runs, seed
+        self._refresh_buttons()
+
+    def _lay_fantasy(self) -> None:
+        awaited = self._awaited
+        controller = self.controller
+        if awaited is None or controller.busy or controller.runs != awaited[0]:
+            return
+        self._awaited = None
+        if controller.task is Task.FANTASY and controller.phase is Phase.FINISHED:
+            self.bring(Path(controller.task_target), text("editor.fantasy_layer", seed=awaited[1]))
+        elif controller.phase is Phase.FAILED:
+            self._tell(controller.message)
+
     def _import_picture(self) -> None:
         chosen, _ = QFileDialog.getOpenFileName(
             self, text("land_image_title"), str(Path.home()), text("land_image_files")
@@ -1495,13 +1540,14 @@ class LandEditorDialog(QDialog):
         if chosen:
             self.bring(Path(chosen))
 
-    def bring(self, path: Path) -> None:
-        """A picture dropped on the editor, or chosen, goes onto the sheet as a layer of its own."""
+    def bring(self, path: Path, name: str = "") -> None:
+        """A picture dropped on the editor, or chosen, goes onto the sheet as a layer of its own,
+        named ``name`` or after its file."""
         area = self.area
         if area is None or self.working or self.stage != "ready":
             return
         self.working = True
-        _ = self._work.submit("import", lambda: studio.layer_of(area, path), path)
+        _ = self._work.submit("import", lambda: studio.layer_of(area, path), name or path.stem)
         self._refresh_buttons()
 
     def _use_as_is(self) -> None:
@@ -1597,7 +1643,7 @@ class LandEditorDialog(QDialog):
             self._tell(explain(payload))
         self._refresh_buttons()
 
-    def _imported(self, payload: object, path: object) -> None:
+    def _imported(self, payload: object, name: object) -> None:
         """A picture from a file comes onto a layer of its own, at its own size, where the
         generator would lay it on the sheet; it can be moved and resized from there."""
         self.working = False
@@ -1608,8 +1654,8 @@ class LandEditorDialog(QDialog):
             kinds, how, rect = cast(
                 "tuple[NDArray[np.uint8], str, tuple[int, int, int, int]]", payload
             )
-            name = Path(str(path)).stem or self._layer_name(len(doc.layers) + 1)
-            made = doc.add_layer(name, LayerInit(without_sea(kinds), *rect))
+            title = str(name) or self._layer_name(len(doc.layers) + 1)
+            made = doc.add_layer(title, LayerInit(without_sea(kinds), *rect))
             if self._layered(made) and how in {"stretched", "centered"}:
                 self._tell(text(f"editor.fit.{how}"))
         self._refresh_buttons()
