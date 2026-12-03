@@ -31,7 +31,7 @@ curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) ha
     - Two calibration gaps remain at fine scale. Enclosed seas are 1.9 times the owner's,
       compounding over the upper stages. Sea narrower than 5 px is 0.75 of the owner's.
   - **It is in the generator (2026-12-03).** The land editor's *Invent a fantasy land* makes one
-    on the processor in about 28 s on six cores, with 32 network calls instead of 395
+    on the processor in about 31 s on six cores, with 32 network calls instead of 395
     ([ADR 0014](adr/0014-fantasy-lands.md)).
 - **The twins test.** Two networks trained on disjoint 200 masks make nearly the same mask from the
   same noise at 5k steps. Recall comes with the steps.
@@ -258,8 +258,8 @@ fails the fjord row [V-EXEC 2026-11-30].
   image ([generator guide](generator-guide.md)). A world's reproduction therefore does not depend
   on the network's arithmetic, and no existing world changes.
 - **Runtime.** The trained model ships in the package (`rnw/models/fantasy-*.npz`). The runtime is
-  our own: NumPy's products and kernels of the native module, with no new dependency, and few
-  steps a stage from the level below ([ADR 0014](adr/0014-fantasy-lands.md)).
+  our own kernels of the native module, the same bit for bit on every machine, with no new
+  dependency, and few steps a stage from the level below ([ADR 0014](adr/0014-fantasy-lands.md)).
 - **Training** stays offline, in an isolated environment under `local_data/`.
 - **Records.** `legal.md` records the model asset and its provenance: the owner's masks, made with
   an image generator. ADR 0014 records the chosen form.

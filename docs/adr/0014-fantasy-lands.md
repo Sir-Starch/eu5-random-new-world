@@ -22,19 +22,26 @@ ships no machine-learning runtime, and players have no GPU to count on.
   made from it is a drawn-land world and carries its picture, so nothing of a world depends on the
   network's arithmetic and no epoch changes.
 - **The runtime** (`rnw.fantasy_land`) runs experiment 074's U-Net channels last, one mask at a
-  time, and adds no dependency:
-  - NumPy's matrix products (its own BLAS) do the arithmetic of every convolution;
-  - three kernels of the native module (`native/src/fantasy.rs`) do the passes around them on
-    every thread: the 3 x 3 neighbourhoods of a strip of output rows, gathered side by side with
-    the zero border, the stride of 2 and the doubling of an upsampling layer read in place;
-    group normalisation's statistics over the whole picture; and its scaling, with a block's
-    modulation and SiLU, in one pass;
+  time, and adds no dependency. Every float operation of a network is the native module's
+  (`native/src/fantasy.rs`), on every thread; NumPy only moves pictures and adds or multiplies
+  them value by value:
+  - the matrix products of every convolution, linear layer and attention: a tile of 6 rows by 16
+    columns of AVX2 fused multiply-adds over the depth, the right factor packed once;
+  - the 3 x 3 neighbourhoods of a strip of output rows, gathered side by side with the zero
+    border, the stride of 2 and the doubling of an upsampling layer read in place;
+  - group normalisation's statistics over the whole picture, and its scaling with a block's
+    modulation and SiLU in one pass; softmax; the time features; the noise;
   - the residual and the skip convolution are added to each strip while it is in the cache; the
     picture kept on the way down is never joined to the one on the way up.
-- **Float kernels outside ADR 0005's contract.** They work on floats and equal their NumPy
-  reference (`tests/reference/fantasy.py`) to float rounding. Their sums are taken over chunks of a
-  fixed size and added in order, so the number of threads changes nothing; a world never asks for
-  the mask again, so its last bits may differ between machines.
+- **Float kernels with an exact contract.** A world can take its land's shape from a mask
+  (`new_world.fantasy_permille`), so a mask must be the same bit for bit wherever its code is
+  made. Each value is a fixed sequence of IEEE operations: a product's sum runs over its depth in
+  order, one fused multiply-add a term (exactly rounded, the same in a vector lane as alone),
+  whatever the blocking and the threads; normalisation sums are taken over chunks of a fixed size,
+  added in order; `exp`, `ln`, `sin` and `cos` are the module's own, of additions,
+  multiplications and bit operations, never a system library's. A processor without fused
+  multiply-adds (none sold in the last decade) is refused (`FantasyError`), not served by other
+  arithmetic. They equal their NumPy reference (`tests/reference/fantasy.py`) to float rounding.
 - **The model is part of the source** (`rnw/models/fantasy-0.npz` to `fantasy-4.npz`, 167 MiB):
   each stage's shape and steps, and the float16 weights of its network, checked against that
   shape when read. The repository holds it in parts of at most 40 MiB of weights, since GitHub
@@ -61,35 +68,32 @@ ships no machine-learning runtime, and players have no GPU to count on.
   and 219); two or three steps on any grid gave 38 to 45 and 208 to 216. The generator reads a
   land picture as land or sea by each pixel's brightness (`landmask.decode_kinds`), so the edge
   reaches no world; it is the look of the saved picture.
-- **Noise** comes from numpy's PCG64, seeded by the seed, the stage and the use, so a seed makes
-  the same mask on one machine. The night's masks came from torch's generator and are not made
-  again.
+- **Noise** is the module's own: standard normal pairs by Box and Muller from the SplitMix64 hash
+  of a key and a counter, the key derived from the seed, the stage and the use
+  (`rnw.rng.derive_seed`). The night's masks came from torch's generator and are not made again.
 
 ## Consequences
 
+- **The same everywhere.** Seed 5 makes the same five levels, bit for bit, on 1 thread and on 12,
+  and from the Linux build and the Windows hub under Wine [V-EXEC, 2026-12-03]; the kernels' tests
+  hold every product equal to the sum taken term by term in order, and the noise and the
+  normalisation equal on one thread and many; `test_the_packaged_model_makes_the_same_masks_everywhere`
+  holds the real model's first two levels to their digests on Linux and Windows CI.
 - **Equal to torch.** From the same noise and the file's steps, the runtime and torch differ in
-  0, 0, 0, 2 and 16 grey pixels of the five stages (the last of 1,572,516); float16 weights change
+  0, 0, 0, 4 and 35 grey pixels of the five stages (the last of 1,572,516); float16 weights change
   2,003 of 262,144 grey pixels of `up512`, each by 1 [V-EXEC, `export.py check` and `fp16`, seed 1].
-- **Speed.** A network call on six threads, against torch on six threads [V-EXEC, 2026-12-03]:
-
-  | Stage | Runtime | Torch |
-  |---|---|---|
-  | `base64` | 0.06 s | 0.03 s |
-  | `up128` | 0.20 s | 0.09 s |
-  | `up256` | 0.68 s | 0.42 s |
-  | `up512` | 2.5 s | 2.55 s |
-  | `native` | 18 s | 16.5 s |
-
-  **A whole mask takes 28 s on six cores of twelve threads**, the minimum specification's class
-  (Ryzen 5 3600, i7-8700K), emulated by the process's affinity on a larger processor with the
-  generator's own thread counts; 31 s on six cores without their second threads; 23 s on 14
-  threads [V-EXEC, 2026-12-03]. OpenBLAS's AVX2 kernels, which those processors use, take the same
-  28.6 s (`OPENBLAS_CORETYPE=Haswell`); the emulation keeps the larger processor's cache and memory
-  bandwidth [INFERRED: a little slower there]. The native stage is about two thirds of it.
-  Through the bridge (Tauri window) the task takes 23.5 s on 12 threads; the bar moves by each
-  call's pixels and the window hears about 80 updates (at most one each half per cent).
-- **Quality.** 48 masks of seed 1 through the generator's runtime, beside the owner's 620 and the
-  night's 48 [V-EXEC, `chain.py`]:
+- **Speed.** **A whole mask takes 31 s on six cores of twelve threads**, the minimum
+  specification's class (Ryzen 5 3600, i7-8700K), emulated by the process's affinity on a larger
+  processor with the generator's own thread counts; 36 s on six cores without their second
+  threads; 26 s on 12 threads, as long from the Windows hub under Wine, and 128 s on one
+  [V-EXEC, 2026-12-03]. The emulation keeps the larger processor's cache and memory bandwidth
+  [INFERRED: a little slower there]. The native stage is about two thirds of it. The first runtime,
+  with NumPy's BLAS for the products, took 28 s and 31 s and differed between systems. The bar
+  moves by each call's pixels and the window hears about 80 updates (at most one each half per
+  cent).
+- **Quality.** 48 masks of seed 1 through the first runtime (NumPy's products and noise), beside
+  the owner's 620 and the night's 48 [V-EXEC, `chain.py`]; the kernels change only rounding and
+  the noise is another draw of the same distribution [INFERRED: the same statistics]:
 
   | Level | Enclosed seas (owner's, night's) | Thin sea (owner's, night's) | Specks of sea/land under 30 px (owner's, night's) |
   |---|---|---|---|
@@ -106,12 +110,9 @@ ships no machine-learning runtime, and players have no GPU to count on.
   and 13, and 110, 113, 109 and 64 in the owner's masks 1, 100, 200 and 300; 1 to 3 per cent of
   the land falls outside the area (the owner's 2 to 6) and none is refused [V-EXEC, the real
   bridge, 2026-12-03].
-- **Memory.** The process peaks at 3.9 GiB while it makes a mask and holds 0.4 GiB after.
-- **Threads.** The kernels use the generator's pool (`parallel.configure`, ADR 0006); NumPy's BLAS
-  keeps its own count (every logical processor). OpenBLAS's threads spin after each product, which
-  took the kernels' processors; the package sets `OPENBLAS_THREAD_TIMEOUT=4` before NumPy loads
-  (37 s a mask without it on six cores of twelve threads, 34 s on six of six). The task is short
-  and started by the player.
+- **Memory.** The process peaks at 3.8 GiB while it makes a mask and holds 0.3 GiB after.
+- **Threads.** The kernels use the generator's pool (`parallel.configure`, ADR 0006) and nothing
+  else.
 - **Distribution.** The model is in the Workshop hub itself, so a player downloads one item of
   337 MiB and nothing from elsewhere (owner, 2026-12-03). The release workflow builds from the
   repository and carries it like any file of the package. Each new export adds about 155 MB to

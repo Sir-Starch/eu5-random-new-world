@@ -187,7 +187,8 @@ The fix belongs to the upper stages' training, not to the data and not to making
 
 The owner asked for the cascade in the generator itself at a normal speed. The land editor's
 *Invent a fantasy land* runs it on the processor ([ADR 0014](../../docs/adr/0014-fantasy-lands.md)):
-`rnw.fantasy_land` with NumPy's products and the native module's gathering and normalisation.
+`rnw.fantasy_land`, every float operation in the native module's kernels (bit for bit the same on
+every system and processor with fused multiply-adds).
 
 - **`export.py`** writes the model (`src/rnw/models/fantasy-*.npz`, float16, 167 MiB in five parts
   the repository holds) with each stage's steps, and checks the runtime against torch from the
@@ -223,6 +224,7 @@ The owner asked for the cascade in the generator itself at a normal speed. The l
 
   Nearest owner's mask at 64 px: median 0.474, max 0.549. Few steps bring both calibration gaps of
   the night nearer the owner's; enclosed seas are still 1.8 times the owner's at the native size.
-- **Equal to torch and fast.** From the same noise the runtime and torch differ in at most 16 grey
-  pixels of a native mask. A mask takes 28 s on six cores of twelve threads (32 calls instead of
-  395) and peaks at 3.9 GiB.
+- **Equal to torch and fast.** From the same noise the runtime and torch differ in at most 35 grey
+  pixels of a native mask. A mask takes 31 s on six cores of twelve threads (32 calls instead of
+  395) and peaks at 3.8 GiB (the first runtime, with NumPy's BLAS, 16 pixels, 28 s and 3.9 GiB;
+  the measurements of the chain above are of it).

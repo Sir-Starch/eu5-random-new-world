@@ -392,18 +392,3 @@ def test_numpy_does_not_ask_for_huge_pages() -> None:
     # NumPy only enables madvise(MADV_HUGEPAGE) on Linux; other platforms always report False.
     expected = "1 True" if sys.platform.startswith("linux") else "1 False"
     assert result.stdout.strip() == expected
-
-
-def test_openblas_threads_sleep_soon_unless_the_user_says_otherwise() -> None:
-    # The fantasy land networks alternate BLAS products with the native kernels (ADR 0014).
-    code = "import os, rnw\nprint(os.environ.get('OPENBLAS_THREAD_TIMEOUT'))"
-    env = {key: value for key, value in os.environ.items() if key != "OPENBLAS_THREAD_TIMEOUT"}
-    result = subprocess.run(  # noqa: S603 - our own interpreter and a fixed program
-        [sys.executable, "-c", code], capture_output=True, text=True, check=True, env=env
-    )
-    assert result.stdout.strip() == "4"
-    env["OPENBLAS_THREAD_TIMEOUT"] = "20"
-    result = subprocess.run(  # noqa: S603 - our own interpreter and a fixed program
-        [sys.executable, "-c", code], capture_output=True, text=True, check=True, env=env
-    )
-    assert result.stdout.strip() == "20"

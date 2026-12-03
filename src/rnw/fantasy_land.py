@@ -3,19 +3,20 @@
 A cascade of flow-matching networks, trained once on the owner's fantasy-continent masks
 (experiment 075, [fantasy land plan](docs/fantasy-land-plan.md)), makes a new mask of their kind:
 a 1254 px grey picture, white land on black sea with the masks' own grey edge. The land editor
-lays it on its sheet as a picture layer, exactly as a picture the player brings, so a world made
-from it is a drawn-land world and carries its picture; nothing of the world depends on this
-module's arithmetic.
+lays it on its sheet as a picture layer, as a picture the player brings, and a continent's land
+can take its shape (``rnw.fantasy_shape``).
 
 Each stage makes one size from noise: the first from noise alone, every other from noise and the
 stage below, enlarged to its size. The networks are experiment 074's U-Net (``net.py``), run here
-channels last, one mask at a time: the generator ships no machine-learning runtime. NumPy's matrix
-products do the arithmetic of the convolutions; the generator's own kernels (``_native``,
-``native/src/fantasy.rs``) gather their inputs and normalise, on every thread. Their weights are
-data files of the package (``models/fantasy-*.npz``, ``pack``), which the repository holds.
+channels last, one mask at a time: the generator ships no machine-learning runtime. Every product,
+normalisation, ``exp``, sine and noise value is the generator's own kernel (``_native``,
+``native/src/fantasy.rs``), on every thread; NumPy only moves the pictures and adds or multiplies
+them value by value. Their weights are data files of the package (``models/fantasy-*.npz``,
+``pack``), which the repository holds.
 
-Everything comes from the seed: the same seed and model make the same mask on one machine (the
-last bits of a convolution may differ between machines; a world never asks for the mask again).
+Everything comes from the seed: the same seed and model make the same mask, bit for bit, on any
+processor with fused multiply-adds, any system and any number of threads (one without them is
+refused), so a world code that asks for a fantasy land makes the same world everywhere.
 """
 
 # NumPy stubs type array shapes and arithmetic as Any.
@@ -35,6 +36,7 @@ import numpy as np
 from numpy.typing import NDArray
 
 from rnw import _native, parallel
+from rnw.rng import derive_seed
 
 if TYPE_CHECKING:
     from collections.abc import Callable, Mapping
@@ -105,10 +107,15 @@ def _groups(channels: int) -> int:
 
 
 def _silu(x: Array) -> Array:
-    out = np.negative(x)
-    _ = np.exp(out, out=out)
-    out += 1
-    _ = np.divide(x, out, out=out)
+    """SiLU of a vector (``_native.fantasy_affine``, the kernels' own ``exp``)."""
+    ones = np.ones(x.shape[0], np.float32)
+    return _native.fantasy_affine(x[None, :], None, ones, ones * 0, silu=True)[0]
+
+
+def _product(a: Array, packed: Array, columns: int) -> Array:
+    """``a`` (rows, depth) times the packed factor of ``columns`` (``_native.fantasy_matmul``)."""
+    out = np.empty((a.shape[0], columns), np.float32)
+    _native.fantasy_matmul(np.ascontiguousarray(a), packed, out, accumulate=False)
     return out
 
 
@@ -206,6 +213,14 @@ class Network:
             elif array.ndim == LINEAR_AXES:  # a linear layer, (out, in) -> (in, out)
                 array = array.T
             self._w[key] = np.ascontiguousarray(array)
+        # The products' right factors, packed once (``_native.fantasy_pack``); the parts of a
+        # skip's weights a picture's channels take are packed when first asked for.
+        self._packed: dict[str, Array] = {
+            key: _native.fantasy_pack(array)
+            for key, array in self._w.items()
+            if array.ndim == 2  # noqa: PLR2004 - a matrix
+        }
+        self._skip_parts: dict[tuple[str, int, int], Array] = {}
         self._conditioned: Final = "condition.mlp.0.weight" in self._w
         layers = _layers(stage)
         self._down: list[Block | Resample] = layers[0]
@@ -215,15 +230,19 @@ class Network:
         self._strip: Array = np.empty(0, np.float32)
 
     def _linear(self, name: str, x: Array) -> Array:
-        return x @ self._w[f"{name}.weight"] + self._w[f"{name}.bias"]
+        bias = self._w[f"{name}.bias"]
+        return _product(x[None, :], self._packed[f"{name}.weight"], bias.shape[0])[0] + bias
+
+    def _skip_part(self, name: str, first: int, count: int) -> Array:
+        key = (name, first, count)
+        if key not in self._skip_parts:
+            rows = np.ascontiguousarray(self._w[f"{name}.weight"][first : first + count])
+            self._skip_parts[key] = _native.fantasy_pack(rows)
+        return self._skip_parts[key]
 
     def _embedding(self, name: str, value: float) -> Array:
         half = self.stage.channels[0] // 2
-        frequencies = np.exp(
-            np.float32(-math.log(EMBEDDING_PERIOD)) * np.arange(half, dtype=np.float32) / half
-        )
-        angles = np.float32(EMBEDDING_SCALE) * np.float32(value) * frequencies
-        features = np.concatenate([np.sin(angles), np.cos(angles)])
+        features = _native.fantasy_features(value, half, EMBEDDING_PERIOD, EMBEDDING_SCALE)
         return self._linear(f"{name}.mlp.2", _silu(self._linear(f"{name}.mlp.0", features)))
 
     def _conv(  # noqa: PLR0913 - a convolution's own options, all by keyword
@@ -243,19 +262,20 @@ class Network:
         side by side (``_native.fantasy_gather``), then multiplied at once; the residual and the
         skip are added to the strip while it is in the cache."""
         weight, bias = self._w[f"{name}.weight"], self._w[f"{name}.bias"]
+        packed = self._packed[f"{name}.weight"]
         skipped: list[tuple[Array, Array]] = []
         if skip is not None:
             pictures, skip_name = skip
             bias = bias + self._w[f"{skip_name}.bias"]
-            joined = self._w[f"{skip_name}.weight"]
             first = 0
             for picture in pictures:
-                skipped.append((picture, joined[first : first + picture.shape[2]]))
-                first += picture.shape[2]
+                count = picture.shape[2]
+                skipped.append((picture, self._skip_part(f"{skip_name}", first, count)))
+                first += count
         height, width, inputs = x.shape
         outputs = weight.shape[1]
         if weight.shape[0] == inputs:
-            out = (x.reshape(-1, inputs) @ weight).reshape(height, width, outputs)
+            out = _product(x.reshape(-1, inputs), packed, outputs).reshape(height, width, outputs)
             out += bias
             if residual is not None:
                 out += residual
@@ -272,13 +292,13 @@ class Network:
             part = self._strip[: count * floats].reshape(count * columns, TAPS * inputs)
             _native.fantasy_gather(x, stride, doubled, top, part)
             target = out[top : top + count].reshape(count * columns, outputs)
-            _ = np.matmul(part, weight, out=target)
+            _native.fantasy_matmul(part, packed, target, accumulate=False)
             target += bias
             if residual is not None:
                 target += residual[top : top + count].reshape(count * columns, outputs)
             for picture, part_weight in skipped:
                 rows_of = picture[top : top + count].reshape(count * columns, picture.shape[2])
-                target += rows_of @ part_weight
+                _native.fantasy_matmul(rows_of, part_weight, target, accumulate=True)
         return out
 
     def _normed(
@@ -330,15 +350,16 @@ class Network:
         heads = max(1, channels // 64)
         each = channels // heads
         qkv = self._conv(f"{name}.qkv", self._normed(f"{name}.norm", (x,), silu=False))
-        qkv = qkv.reshape(height * width, 3, heads, each).transpose(1, 2, 0, 3)
-        q, k, v = qkv[0], qkv[1], qkv[2]
-        logits = q @ k.transpose(0, 2, 1)
-        logits *= np.float32(1.0 / math.sqrt(each))
-        logits -= logits.max(axis=-1, keepdims=True)
-        _ = np.exp(logits, out=logits)
-        logits /= logits.sum(axis=-1, keepdims=True)
-        out = np.ascontiguousarray((logits @ v).transpose(1, 0, 2).reshape(height, width, channels))
-        return self._conv(f"{name}.project", out, residual=x)
+        pixels = height * width
+        qkv = qkv.reshape(pixels, 3, heads, each)
+        out = np.empty((pixels, heads, each), np.float32)
+        for head in range(heads):
+            keys = _native.fantasy_pack(np.ascontiguousarray(qkv[:, 1, head].T))
+            logits = _product(qkv[:, 0, head], keys, pixels)
+            _native.fantasy_softmax(logits, 1.0 / math.sqrt(each))
+            values = _native.fantasy_pack(np.ascontiguousarray(qkv[:, 2, head]))
+            out[:, head] = _product(logits, values, each)
+        return self._conv(f"{name}.project", out.reshape(height, width, channels), residual=x)
 
     def velocity(
         self,
@@ -533,9 +554,9 @@ def _padding(stage: Stage) -> tuple[int, int]:
 
 def _noise(seed: int, stage: int, use: int, side: int) -> Array:
     """Gaussian noise of one stage and one use (the flow's start, the conditioning), from the
-    seed alone."""
-    generator = np.random.Generator(np.random.PCG64(np.random.SeedSequence([seed, stage, use])))
-    return generator.standard_normal((side, side), dtype=np.float32)
+    seed alone (``_native.fantasy_noise``)."""
+    key = derive_seed(seed, "fantasy-noise", str(stage), str(use))
+    return _native.fantasy_noise(key, side * side).reshape(side, side)
 
 
 def flow(
@@ -588,6 +609,9 @@ def make(
     after every layer of every network call (and may raise to stop it); ``levels`` receives every
     stage's picture, smallest first (for measuring the cascade)."""
     _ = parallel.configure()
+    if not _native.fantasy_fused():
+        message = "Fantasy lands need a processor with fused multiply-adds (FMA, any since 2013)"
+        raise FantasyError(message)
     total = sum(model.work(stage) for stage in model.stages)
     done = 0.0
     below: NDArray[np.uint8] | None = None

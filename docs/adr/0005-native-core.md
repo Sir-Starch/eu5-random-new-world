@@ -30,6 +30,8 @@ Building the project needs a Rust toolchain (rustup, stable); the application's 
 The first Rust export held whole-map arrays in every stage and peaked at 21.8 GiB. [ADR 0006](0006-machine-resources.md) sets the memory target, the banded and stripped forms of the kernels' callers, the spool and the reading of the machine; the determinism contract above covers band height and thread count as well.
 
 The fantasy land networks ([ADR 0014](0014-fantasy-lands.md), 2026-12-03) add float kernels
-(`native/src/fantasy.rs`) outside this contract: they make a picture the land editor lays on its
-sheet, not a world's bytes, and equal their NumPy reference to float rounding, independent of the
-thread count.
+(`native/src/fantasy.rs`) under a contract of their own: each value is a fixed sequence of IEEE
+operations (products summed over their depth in order by fused multiply-adds, the module's own
+`exp`, `ln`, `sin` and `cos`), so a mask is the same bit for bit on any processor with fused
+multiply-adds, any system and any thread count, and a world may depend on it. They equal their
+NumPy reference to float rounding.

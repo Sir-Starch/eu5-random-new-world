@@ -6,6 +6,8 @@ trained one), and the editor's task that writes one."""
 
 from __future__ import annotations
 
+import dataclasses
+import hashlib
 import itertools
 import json
 from pathlib import Path
@@ -173,6 +175,24 @@ def test_the_packaged_model_is_in_parts_git_and_github_take() -> None:
     assert config["parts"] == len(names)
     assert config["format"] == fantasy_land.MODEL_FORMAT
     assert fantasy_land.available()
+
+
+# The packaged model's first two stages from seed 1, as the kernels make them on every system,
+# processor with fused multiply-adds and number of threads (a world with a fantasy land depends
+# on every bit; CI runs this on Linux and Windows).
+GOLDEN_LEVELS: tuple[str, ...] = (
+    "2e4752dcf6162c4edfc0fa5eb7fc700e14f9fbfd067eca68869170c157c654d6",
+    "49acb191f9bbd377417250df47803f00953a4d6f7ab092567eb5e351944edc33",
+)
+
+
+def test_the_packaged_model_makes_the_same_masks_everywhere() -> None:
+    model = fantasy_land.read()
+    short = dataclasses.replace(model, side=model.stages[1].size, stages=model.stages[:2])
+    levels: list[NDArray[np.uint8]] = []
+    _ = fantasy_land.make(short, 1, levels=levels)
+    found = tuple(hashlib.sha256(level.tobytes()).hexdigest() for level in levels)
+    assert found == GOLDEN_LEVELS
 
 
 def test_enlarging_interpolates_between_pixel_centres() -> None:

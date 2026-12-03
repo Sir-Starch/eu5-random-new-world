@@ -2040,4 +2040,85 @@ mod _native {
         let out = py.detach(|| fantasy::affine(&parts, pixels, scale, shift, silu));
         shaped(py, (pixels, channels), out)
     }
+
+    /// Whether this processor makes the fused multiply-adds the products need (`fantasy::fused`).
+    #[pyfunction]
+    fn fantasy_fused() -> bool {
+        fantasy::fused()
+    }
+
+    /// The right factor (depth, columns) of a product in panels (`fantasy::pack`).
+    #[pyfunction]
+    fn fantasy_pack<'py>(
+        py: Python<'py>,
+        b: PyReadonlyArray2<'py, f32>,
+    ) -> PyResult<Bound<'py, PyArray1<f32>>> {
+        let (depth, columns) = b.as_array().dim();
+        let b = b.as_slice()?;
+        Ok(py
+            .detach(|| fantasy::pack(b, depth, columns))
+            .into_pyarray(py))
+    }
+
+    /// `out = a b` (or `out += a b`) with `b` packed (`fantasy::matmul`): every value is the same
+    /// on any processor that has fused multiply-adds and for any number of threads.
+    #[pyfunction]
+    fn fantasy_matmul<'py>(
+        py: Python<'py>,
+        a: PyReadonlyArray2<'py, f32>,
+        packed: PyReadonlyArray1<'py, f32>,
+        mut out: PyReadwriteArray2<'py, f32>,
+        accumulate: bool,
+    ) -> PyResult<()> {
+        let (rows, depth) = a.as_array().dim();
+        let (out_rows, columns) = out.as_array().dim();
+        let packed = packed.as_slice()?;
+        if out_rows != rows
+            || packed.len() != columns.div_ceil(fantasy::COLUMNS) * depth * fantasy::COLUMNS
+        {
+            return Err(pyo3::exceptions::PyValueError::new_err(
+                "the factors do not fit the product",
+            ));
+        }
+        if !fantasy::fused() {
+            return Err(pyo3::exceptions::PyRuntimeError::new_err(
+                "this processor makes no fused multiply-adds (FMA)",
+            ));
+        }
+        let a = a.as_slice()?;
+        let out = out.as_slice_mut()?;
+        py.detach(|| fantasy::matmul(a, depth, packed, columns, out, accumulate));
+        Ok(())
+    }
+
+    /// The sine and cosine features of a time or a noise level (`fantasy::features`).
+    #[pyfunction]
+    fn fantasy_features<'py>(
+        py: Python<'py>,
+        value: f64,
+        half: usize,
+        period: f64,
+        scale: f64,
+    ) -> Bound<'py, PyArray1<f32>> {
+        fantasy::features(value, half, period, scale).into_pyarray(py)
+    }
+
+    /// `count` standard normal values of the stream `key` (`fantasy::noise`).
+    #[pyfunction]
+    fn fantasy_noise<'py>(py: Python<'py>, key: u64, count: usize) -> Bound<'py, PyArray1<f32>> {
+        py.detach(|| fantasy::noise(key, count)).into_pyarray(py)
+    }
+
+    /// Softmax of each row after scaling by `scale`, in place (`fantasy::softmax_rows`).
+    #[pyfunction]
+    fn fantasy_softmax<'py>(
+        py: Python<'py>,
+        mut values: PyReadwriteArray2<'py, f32>,
+        scale: f32,
+    ) -> PyResult<()> {
+        let (_, width) = values.as_array().dim();
+        let values = values.as_slice_mut()?;
+        py.detach(|| fantasy::softmax_rows(values, width, scale));
+        Ok(())
+    }
 }
