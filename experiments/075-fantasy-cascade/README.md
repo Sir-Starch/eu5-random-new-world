@@ -72,6 +72,9 @@ bash experiments/075-fantasy-cascade/night.sh   # train every stage, then make 4
 $X make 48 --seed 2         # more masks: local_data/fantasy-cascade/made/seed2/
 ```
 
+`stagecheck.py` remakes one stage from saved levels and measures a level's enclosed seas and thin
+water beside the owner's (its docstring has the commands).
+
 Models, data and made masks stay in `local_data/fantasy-cascade/`.
 
 ## Results
@@ -144,9 +147,20 @@ pixel into the land, in both. The masks are 1254 px greyscale, as the owner's ar
 
 ### Where the gaps come from (2026-12-03, about 20 min on the GPU) [V-EXEC]
 
-1. **Not from cut channels or new holes.** At every level, the enclosed seas that come from the
-   level below's open sea or its land are at the owner's rate. The excess is seas the level keeps
-   enclosed from the level below.
+1. **From 256 px up, not from cut channels or new holes.** There, the enclosed seas that come
+   from the level below's open sea or its land are at the owner's rate. The excess is seas the
+   level keeps enclosed from the level below (`stagecheck.py split`):
+
+   | Level | Cut off, made (owner's) | Kept | New holes |
+   |---|---|---|---|
+   | 128 from 64 | 0.19 (0.15) | 1.08 (1.03) | 0.60 (0.50) |
+   | 256 from 128 | 0.15 (0.12) | 1.29 (0.97) | 0.02 (0.01) |
+   | 512 from 256 | 0.04 (0.06) | 1.21 (0.73) | 0.00 (0.00) |
+   | 1254 from 512 | 0.00 (0.00) | 1.15 (0.60) | 0.00 (0.00) |
+
+   `up128` is the exception: of its excess of 0.19, 0.14 is cut-off seas and new holes, as in 074.
+   How many enclosed seas a level opens differs between sets of 48 of the owner's masks by as much
+   as the gap does (0.21 against 0.33 of all of them at 512 px), so it is no measure at 48.
 2. **Not from making.** `up512` was remade from the night's 256 px level:
    - `BELOW_SAMPLE` at 0, 0.1 and 0.3 gives 1.21 to 1.25 enclosed seas and the same thin water.
    - 80 Heun steps give the same as 40.
@@ -156,8 +170,15 @@ pixel into the land, in both. The masks are 1254 px greyscale, as the owner's ar
    - the owner's enclosed seas (0.85 against 0.81 on the same masks);
    - 0.88 of their thin water, the same at step 5k as at 10k.
 
-   More steps of the same training would not close it. If every upper stage loses as much, three
+   These 48 masks were among `up512`'s training masks, so the stage loses thin water even on
+   masks it learned. More steps of the same training would not close it. `native` was not run on
+   the owner's 512 px levels. If every upper stage loses as much, three
    of them leave 0.68 at 512 px (measured 0.70), and a level with fewer channels keeps more of its
    seas enclosed [INFERRED].
 
 The fix belongs to the upper stages' training, not to the data and not to making.
+- Its test is `stagecheck.py`: retrain `up512` alone and remake it from the night's 256 px levels
+  and from the owner's.
+- Thin water at 512 px should rise from 0.70, and from 0.88 on the owner's levels, and enclosed
+  seas should fall from 1.25.
+- Only if both move are `up256` and `native` retrained.
