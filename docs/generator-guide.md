@@ -227,6 +227,15 @@ land) is ringed on the sheet, and the drawing cannot be used until it is closed 
 **Use this land** builds the new world on the drawing; the window keeps the last drawing for next
 time.
 
+**Invent a fantasy land** (under *Picture*) makes a continent of the kind of a collection of
+fantasy-continent maps the generator learned from: whole continents, archipelagos and broken
+coasts with fjords, inland seas and curling bays, a new one each time. It takes about half a
+minute on a six-core processor (a bar shows how far it is, and **Stop** ends it), then
+comes onto the sheet as a layer named *Fantasy land* and a number, as an imported picture does:
+move it, resize it, paint on it or **Add terrain** to it. The last twenty stay as pictures in the
+generator's data folder (`fantasy-lands`). A world made from one is a drawn-land world, so its
+world file carries the picture.
+
 Pictures come and go inside the editor too. Drop a picture on the window (on the new world's page
 or on the editor) or choose **Import a picture as a layer…** to add it as a layer at its own size
 (its sea is nothing, so it lies over what is below) and go on painting;

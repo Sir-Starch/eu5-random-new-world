@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Invent a fantasy land** in the land editor (both windows, under *Picture*). The generator
+  makes a new continent of the kind of a collection of fantasy-continent maps it learned from:
+  whole continents, archipelagos and broken coasts with fjords, inland seas and curling bays, a
+  new one each time. It comes onto the sheet as a layer, like an imported picture, to move,
+  resize and paint on. It takes about half a minute on a six-core processor, with no graphics
+  card, and shows a bar and **Stop**; the last twenty stay as pictures in the generator's data
+  folder (`fantasy-lands`). A world made from one is an ordinary drawn-land world and keeps its
+  picture, so no world and no epoch changes. A build without the model file hides the button.
+
 - **World resource pool and non-native resources (epoch 65):** each generated continent
   (America, Africa, Oceania) now has an **All world resources** switch on the World tab and a
   collapsible **Non-native resources** section in **Advanced → Resources**. Leaving it off

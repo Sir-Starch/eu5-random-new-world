@@ -182,3 +182,46 @@ The fix belongs to the upper stages' training, not to the data and not to making
 - Thin water at 512 px should rise from 0.70, and from 0.88 on the owner's levels, and enclosed
   seas should fall from 1.25.
 - Only if both move are `up256` and `native` retrained.
+
+## Delivery: the generator's own runtime (2026-12-03) [V-EXEC]
+
+The owner asked for the cascade in the generator itself at a normal speed. The land editor's
+*Invent a fantasy land* runs it on the processor ([ADR 0014](../../docs/adr/0014-fantasy-lands.md)):
+`rnw.fantasy_land` with NumPy's products and the native module's gathering and normalisation.
+
+- **`export.py`** writes the model file (`src/rnw/models/fantasy.npz`, float16, 167 MiB, kept out
+  of git) with each stage's steps, and checks the runtime against torch from the same noise.
+- **`chain.py`** makes masks through the runtime as the editor does and measures the whole chain
+  beside the owner's masks and the night's.
+- **Steps.** The schedule was chosen stage by stage on the night's levels (scratch sweeps of 24 to
+  48 masks, torch on the processor). An upper stage starts from the level below at an earlier
+  time and takes few steps:
+  - `base64`: 10 Heun steps make what 40 make (nearest owner's mask 0.475 against 0.473 at the
+    median).
+  - `up128`, `up256`: from 0.7, 3 Heun steps keep 0.97 and 1.00 of the thin water. One Euler step
+    from 0.3 keeps 0.80 and 0.92.
+  - `up512`: from 0.5, 2 Euler steps keep 0.92 of it, with fewer enclosed seas (1.17 against
+    1.25).
+  - `native`: one Euler step from 0.5 keeps 0.86 of the thin water and the land (IoU 0.987 with
+    the night's). The grey edge is softer (41/214 one pixel into the sea and the land, against
+    34/219); late-heavy grids of two and three steps did not restore it (best 40/213). The
+    generator reads land by brightness, so no world sees it.
+- **Starts from 0.3 leave a grain.** They kept more thin water on each stage (1.00 at `up512`,
+  0.94 at `native`), but the first whole chain (`probe/chain/v1`, `up512` and `native` from 0.3)
+  had 177 pieces of sea and 574 of land under 30 px a native mask, against the night's 4 and 66:
+  speckled coasts. `chain.py measure` now counts these specks. From 0.5 (`probe/chain/v2`, the
+  shipped file) they are 17 and 150 (the owner's 11 and 81).
+- **The whole chain** (`probe/chain/v2`, 48 masks of seed 1):
+
+  | Level | Enclosed seas (owner's, night's) | Thin sea (owner's, night's) |
+  |---|---|---|
+  | 128 | 1.71 (1.68, 1.88) | 27.2k (28.7k, 26.3k) |
+  | 256 | 1.25 (1.10, 1.46) | 14.6k (14.0k, 11.6k) |
+  | 512 | 1.12 (0.79, 1.25) | 6.2k (6.4k, 4.5k) |
+  | 1254 | 1.06 (0.60, 1.15) | 4.6k (4.1k, 3.1k) |
+
+  Nearest owner's mask at 64 px: median 0.474, max 0.549. Few steps bring both calibration gaps of
+  the night nearer the owner's; enclosed seas are still 1.8 times the owner's at the native size.
+- **Equal to torch and fast.** From the same noise the runtime and torch differ in at most 16 grey
+  pixels of a native mask. A mask takes 28 s on six cores of twelve threads (32 calls instead of
+  395) and peaks at 3.9 GiB.

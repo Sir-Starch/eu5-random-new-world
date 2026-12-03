@@ -30,6 +30,9 @@ curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) ha
     - No stage drifts from the level it is made from: native on 512 has a land IoU of 0.985.
     - Two calibration gaps remain at fine scale. Enclosed seas are 1.9 times the owner's,
       compounding over the upper stages. Sea narrower than 5 px is 0.75 of the owner's.
+  - **It is in the generator (2026-12-03).** The land editor's *Invent a fantasy land* makes one
+    on the processor in about 28 s on six cores, with 32 network calls instead of 395
+    ([ADR 0014](adr/0014-fantasy-lands.md)).
 - **The twins test.** Two networks trained on disjoint 200 masks make nearly the same mask from the
   same noise at 5k steps. Recall comes with the steps.
 - **The 128 px cascade.** Its subcontinent row and classifier pass, and its copies are the level
@@ -254,10 +257,9 @@ fails the fjord row [V-EXEC 2026-11-30].
 - **Worlds.** The world is then a drawn-land world, and those travel in `.rnworld` with their land
   image ([generator guide](generator-guide.md)). A world's reproduction therefore does not depend
   on the network's arithmetic, and no existing world changes.
-- **Runtime.** The trained model ships as an asset. Its inference runtime is chosen in phase 6:
-  our own kernel in the native module, or a packaged runtime. A new runtime dependency goes
-  through the distribution review (AGENTS). The time on the minimum specification is measured
-  there.
+- **Runtime.** The trained model ships as an asset (`rnw/models/fantasy.npz`). The runtime is
+  our own: NumPy's products and kernels of the native module, with no new dependency, and few
+  steps a stage from the level below ([ADR 0014](adr/0014-fantasy-lands.md)).
 - **Training** stays offline, in an isolated environment under `local_data/`.
 - **Records.** `legal.md` records the model asset and its provenance: the owner's masks, made with
   an image generator. ADR 0014 records the chosen form.
@@ -282,7 +284,7 @@ fails the fjord row [V-EXEC 2026-11-30].
 | 3 | Whole shape | coarse levels with codes and labels | arrangement rows, whole-mask test at 128 and 256 px and novelty in their bands; the owner's sheet |
 | 4 | Detail | levels to the native 1254 px with the grey edge | patch tests, detail rows (strait bends, branching inlets, curls) and the whole-mask test at 1254 px in their bands; the owner's sheet |
 | 5 | Mixing and variants | code maps across examples, longer, wider, built from parts | each in its rows' and patch tests' bands; the owner's sheet |
-| 6 | Delivery | runtime, editor action in both windows, catalogues, guide, `legal.md`, ADR 0014, tests, hub | `make check`, worlds made offline from generated masks |
+| 6 | Delivery (**in the generator 2026-12-03**, ADR 0014) | runtime, editor action in both windows, catalogues, guide, `legal.md`, ADR 0014, tests, hub | `make check`, worlds made offline from generated masks |
 
 **If a gate fails.**
 
@@ -296,5 +298,4 @@ fails the fjord row [V-EXEC 2026-11-30].
   built. More masks are the cheap fix, since the owner can make them.
 - **The classifier is only as strong as we train it.** The owner's blind sheet is the last judge.
 - **The range of character is the set's.** A new kind of continent needs new masks.
-- **The run time on the minimum specification** (phase 6).
 - **Training load.** About 16 threads in all, at `nice` 10 (owner's rule); the GPU is used.
