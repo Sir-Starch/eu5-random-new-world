@@ -56,8 +56,17 @@ ships no machine-learning runtime, and players have no GPU to count on.
     decides the threshold of the density); the noise of the land scale, octaves and persistence
     inside the shape, the centre, the coast margin, the smallest island, lakes, inland seas and
     every later stage. Where the world asks for less land than the mask, the shape bounds where
-    land lies and the world type decides what fills it: a world of islands is an archipelago in
-    the fantasy coast.
+    land lies and the world type decides what fills it.
+  - **A scattered world stays scattered.** Gathered inside the fantasy coast, the land of islands
+    or an archipelago would fill the shape at about twice its share (0.46 and 0.51 of the shape on
+    America's canvas), where its noise joins up: at full strength islands became a few large
+    masses. Growing the mask to cover two, three or four times the share did not help (0.81, 0.75
+    and 0.85 of the land in large masses). So when the world's own land, at its share, has no
+    piece holding 15 % of it, the plateau is lowered (`fantasy_shape._plateau`) until the land
+    inside the shape is no denser than the fill at which the world's own relief is still such a
+    scatter, measured on about 512 samples across the area; the strength then weighs that
+    plateau. Its islands lie three to five times thicker inside the fantasy coast than outside
+    it. A world whose own land joins up (small continents and larger) keeps the full plateau.
 - **The runtime** (`rnw.fantasy_land`) runs experiment 074's U-Net channels last, one mask at a
   time, and adds no dependency. Every float operation of a network is the native module's
   (`native/src/fantasy.rs`), on every thread; NumPy only moves pictures and adds or multiplies
@@ -119,18 +128,32 @@ ships no machine-learning runtime, and players have no GPU to count on.
   | Supercontinent | 0.460 | 0.435 / 0.436 | 41 / 53 | 0.98 / 0.96 | 0.66 (mask 1.27 times the area's height) |
   | Continents | 0.340 | 0.317 / 0.323 | 45 / 105 | 0.97 / 0.92 | 0.77 |
   | Small continents | 0.255 | 0.240 / 0.244 | 68 / 55 | 0.95 / 0.92 | 0.73 |
-  | Archipelago | 0.170 | 0.164 / 0.164 | 364 / 157 | 0.61 / 0.83 | 0.49 |
-  | Islands | 0.153 | 0.149 / 0.148 | 683 / 268 | 0.35 / 0.81 | 0.44 |
+  | Archipelago | 0.170 | 0.164 / 0.164 | 364 / 319 | 0.61 / 0.68 | 0.30 (0.16 off) |
+  | Islands | 0.153 | 0.149 / 0.148 | 683 / 588 | 0.35 / 0.59 | 0.34 (0.15 off) |
 
   The land share is the world type's within one per cent. The overlap of the raw density's land
   with the mask is 0.96 to 0.98 where the shares agree; the coast margin against the Old World,
-  lakes and the smallest island take the rest. Islands and archipelagos keep many pieces, but
-  inside the fantasy coast they join into larger masses than on open sea. The strength moves the
+  lakes and the smallest island take the rest. The largest island of the world of islands holds
+  0.11 of its land (0.06 off) and of the archipelago 0.14 (0.11); at seed 11, 0.14 (0.07) and
+  0.17 (0.08), with 483 and 290 pieces. Both stay within their types' own range (C116: islands'
+  largest mass 13 to 25 %, the archipelago's 21 to 42 %); with the full plateau they had made
+  0.46 and 0.51 of the shape land and 268 and 157 pieces. The strength moves the
   continents' overlap with the mask from 0.28 (off) through 0.32, 0.39, 0.51, 0.67 and 0.75 at
   125, 250, 375, 500 and 750 to 0.77 at 1000: the noise has most of the say below a third, the
   shape most of it above two thirds.
 - **A world of America and Africa, both at full strength** (`continents`, seed 1203), took 267 s
-  and peaked at 10.8 GiB, as a world of two continents does without the shape [V-EXEC].
+  and peaked at 10.8 GiB, as a world of two continents does without the shape [V-EXEC]. Six
+  sketches with a fantasy Oceania took 216 s at the 14.7 GiB of three continents.
+- **Memory floor.** With one thread and 1,500 MiB of working memory (`RNW_THREADS=1
+  RNW_MEMORY=1500`), the same America peaks at 7.70 GiB with the shape and 7.73 GiB without it:
+  the mask's own peak (5.6 GiB, from 1.8 GiB before it) stays under the export's later one, and
+  the model is read for each mask (0.2 s) and let go, not held through the export (holding it
+  had cost 0.15 GiB) [V-EXEC, VmHWM, 2026-12-04]. Both are above the 7.3 GiB that the 8 GB figure
+  allows (ADR 0006); the shape does not raise it, and the floor without the shape is outside this
+  decision.
+- **Reproduced.** America at full strength (`continents`, seed 1204) made on 16 threads and on one
+  (`RNW_THREADS=1`) gives the same 912 files byte for byte; only the record's time differs
+  [V-EXEC].
 - **The model is part of the epoch.** A world with the setting depends on the network's
   arithmetic and on its weights. When epoch 65 is frozen, a new export of the model changes those
   worlds: it needs a new epoch, and the parts that epoch 65 read stay in the package.

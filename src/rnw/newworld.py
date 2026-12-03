@@ -355,7 +355,7 @@ def land_stage(
         shape = _template(domain, seed, settings, template)
         omerika.add_to(relief, shape)
     if settings.fantasy_permille:
-        omerika.add_to(relief, fantasy_shape.prepare(domain, seed, settings))
+        omerika.add_to(relief, fantasy_shape.prepare(domain, seed, settings, relief))
     land, ocean, lakes, elevation = _natural_land(
         domain, seed, settings, relief, outside_land=outside_land
     )

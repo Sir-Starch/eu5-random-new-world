@@ -6,11 +6,11 @@
   America, Africa and Oceania alike: its **Fantasy shape** gives the continent the shape of a
   fantasy land invented from the world's seed, from a hint at low values to the shape itself at
   100 %. The world type and the other land settings still apply: the amount of land is the world
-  type's, its noise roughens the coasts and fills the shape, so a world of islands becomes an
-  archipelago inside the fantasy coast and a supercontinent a larger fantasy land; lakes, margins
-  and everything after the land are made as always. It is off by default, and a world code
-  carries it. It adds about half a minute a continent. Not with The Wall, Omerika, the real
-  Americas or a drawn land.
+  type's, its noise roughens the coasts and fills the shape, so islands and archipelagos gather
+  inside the fantasy coast without joining into a great landmass and a supercontinent becomes a
+  larger fantasy land; lakes, margins and everything after the land are made as always. It is
+  off by default, and a world code carries it. It adds about half a minute a continent. Not with
+  The Wall, Omerika, the real Americas or a drawn land.
 
 - **Invent a fantasy land** in the land editor (both windows, under *Picture*). The generator
   makes a new continent of the kind of a collection of fantasy-continent maps it learned from:

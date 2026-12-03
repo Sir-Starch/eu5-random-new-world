@@ -8,13 +8,18 @@ the world type's: the land share, the noise of its land scale, octaves and persi
 the coast's detail, the centre, the coast margin, the smallest island and lake, and every stage
 after the land.
 
-The mask is laid on the continent's canvas as the land editor lays a picture, centred at the
-canvas's height. Its coast is moved first to the level that gives the world type's land share, so
-that the land grows from the fantasy coast or shrinks to its heart, as the sea would rise or fall
-on it, instead of the noise making up the difference far from it. Beside the coast the profile is
-linear over ``REACH_PX``: the strength (``fantasy_permille``) is the slope the noise has to
-overcome, so at full strength the coast keeps the fantasy land's bays, fjords and capes, and the
-noise only roughens it, and less strength gives the noise more of the say.
+The mask is centred on the continent's domain and as large as the square that fits it, larger only
+when the world has more land than the mask covers (``place``). The field rises from the sea's floor
+to the land's plateau over ``SLOPE_PX`` on either side of the fantasy coast; the strength weighs it
+by its square. The threshold still takes the world's land share, so with less land than the shape
+the noise cuts the land inside it.
+
+A world whose own land makes no great landmass (islands, an archipelago) keeps that: gathered
+inside the fantasy coast its land would fill the shape far denser than its own share and join up.
+Its plateau is lowered until the shape is filled no denser than the fill at which the world's own
+relief is still scattered, no piece holding ``GREAT_PERMILLE`` of its land (``_plateau``); its
+islands lie thicker inside the fantasy coast and thinner outside it. A world whose own land
+already joins up fills the whole shape.
 
 The mask is the same bit for bit on every machine (``rnw.fantasy_land``); from it everything here is
 integer arithmetic, so equal inputs give equal land everywhere.
@@ -40,7 +45,7 @@ from rnw import _native, fantasy_land, omerika
 from rnw.noise import NOISE_SCALE
 from rnw.progress import checkpoint
 from rnw.rng import derive_seed
-from rnw.topology import euclidean_distance
+from rnw.topology import euclidean_distance, label_components
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -68,6 +73,13 @@ FRACTION_BITS: Final[int] = 8
 GROWTH_PERCENT: Final[int] = 3
 MAX_GROWTH: Final[int] = 3
 SEARCH_STEP: Final[int] = 32
+# Land joins up when one piece holds GREAT_PERMILLE of it. A world whose own land does not keeps
+# it so (``_plateau``); the fills are measured on about COARSE_SAMPLES samples across the domain's
+# bounds, to FILL_TOLERANCE of the domain, and the plateau to PLATEAU_TOLERANCE.
+GREAT_PERMILLE: Final[int] = 150
+COARSE_SAMPLES: Final[int] = 512
+FILL_TOLERANCE: Final[int] = 5
+PLATEAU_TOLERANCE: Final[int] = NOISE_SCALE // 1024
 # The masks kept made in this process (a sketch's land, then its world's, ask for the same one).
 KEPT_MASKS: Final[int] = 8
 # A land sketch, drawn at an eighth of the map, lays the cascade's first stages only (256 px, a
@@ -88,14 +100,12 @@ class FantasyShapeError(ValueError):
     """The fantasy land cannot be made here (no model in this build, or no fused multiply-adds)."""
 
 
-@cache
-def _model() -> fantasy_land.Model:
-    return fantasy_land.read()
-
-
-@cache
-def _draft_model() -> fantasy_land.Model:
-    model = _model()
+def _model(*, draft: bool = False) -> fantasy_land.Model:
+    """The model, or its draft's first stages. It is read for each mask (0.2 s) and let go after,
+    so its 167 MiB of weights are not held through the rest of a world's export."""
+    model = fantasy_land.read()
+    if not draft:
+        return model
     return dataclasses.replace(
         model, side=model.stages[DRAFT_STAGES - 1].size, stages=model.stages[:DRAFT_STAGES]
     )
@@ -136,7 +146,7 @@ def mask_land(seed: int, *, draft: bool = False) -> NDArray[np.bool_]:
             return _kept[key]
     try:
         grey = fantasy_land.make(
-            _draft_model() if draft else _model(),
+            _model(draft=draft),
             derive_seed(seed, "fantasy-land"),
             tick=lambda _share: checkpoint(),
         )
@@ -233,21 +243,111 @@ def place(signed: NDArray[np.int64], domain: NDArray[np.bool_], land_permille: i
     return found
 
 
-def prepare(domain: NDArray[np.bool_], seed: int, settings: NewWorldSettings) -> omerika.Template:
+def _unit(laid: NDArray[np.int64]) -> NDArray[np.int64]:
+    """The profile across the fantasy coast in permille: -1000 at the sea's floor, 1000 on the
+    plateau."""
+    return np.clip(laid, -SLOPE_PX, SLOPE_PX) * PERMILLE // SLOPE_PX
+
+
+def _top(values: NDArray[np.int64], permille: int) -> int:
+    """The value that ``permille`` of ``values`` reach or pass (at least one of them)."""
+    count = len(values)
+    index = count - max(1, count * permille // PERMILLE)
+    return int(np.partition(values, index)[index])
+
+
+def _largest(land: NDArray[np.bool_]) -> int:
+    """The pixels of the largest 4-connected piece of ``land``."""
+    if not land.any():
+        return 0
+    return int(np.bincount(label_components(land.astype(np.int32))[land]).max())
+
+
+def _scattered_fill(relief: NDArray[np.int64], domain: NDArray[np.bool_], share: int) -> int | None:
+    """The largest fill of ``domain`` (permille) at which the world's own ``relief`` is still
+    scattered, its land in pieces none of which holds ``GREAT_PERMILLE`` of that land, or None when
+    the world's own ``share`` already joins up. Inside the fantasy coast the land is the relief at
+    that fill, so it stays a scatter of islands as the world's own land is."""
+    values = relief[domain]
+
+    def joined(fill: int) -> bool:
+        land = (relief >= _top(values, fill)) & domain
+        return _largest(land) * PERMILLE >= GREAT_PERMILLE * int(np.count_nonzero(land))
+
+    if joined(share):
+        return None
+    low, high = share, PERMILLE
+    while high - low > FILL_TOLERANCE:
+        middle = (low + high) // 2
+        if joined(middle):
+            high = middle
+        else:
+            low = middle
+    return low
+
+
+def _plateau(
+    relief: NDArray[np.int32],
+    domain: NDArray[np.bool_],
+    signed: NDArray[np.int64],
+    placement: Placement,
+    share: int,
+) -> int:
+    """The plateau of the field at full strength: ``GAIN``, or less for a world whose own land
+    makes no great landmass, so that the land inside the fantasy coast fills it no denser than
+    the world's own relief stays in pieces (``_scattered_fill``)."""
+    top, bottom, left, right = _bounds(domain)
+    step = max(1, min(bottom - top, right - left) // COARSE_SAMPLES)
+    coarse = np.ascontiguousarray(relief[::step, ::step], dtype=np.int64)
+    sampled = np.ascontiguousarray(domain[::step, ::step])
+    fill = _scattered_fill(coarse, sampled, share)
+    if fill is None:
+        return GAIN
+    rows, columns = sampled.shape
+    unit = _unit(_laid(signed, (int(domain.shape[0]), int(domain.shape[1])), placement, step))
+    unit = unit[:rows, :columns][sampled]
+    values = coarse[sampled]
+    inside = unit > 0
+    count = int(np.count_nonzero(inside))
+    if not count:
+        return GAIN
+
+    def filled(plateau: int) -> int:
+        density = values + unit * plateau // PERMILLE
+        land = density >= _top(density, share)
+        return int(np.count_nonzero(land & inside)) * PERMILLE // count
+
+    if filled(GAIN) <= fill:
+        return GAIN
+    low, high = 0, GAIN
+    while high - low > PLATEAU_TOLERANCE:
+        checkpoint()
+        middle = (low + high) // 2
+        if filled(middle) <= fill:
+            low = middle
+        else:
+            high = middle
+    return low
+
+
+def prepare(
+    domain: NDArray[np.bool_], seed: int, settings: NewWorldSettings, relief: NDArray[np.int32]
+) -> omerika.Template:
     """The fantasy land of the continent's ``seed`` as a field on the grid of ``STEP`` pixels of
-    the ``domain``'s canvas, for ``omerika.add_to``. The strength (``fantasy_permille``) weighs
-    the field by its square, as Omerika's likeness: the noise loses its say quickly."""
+    the ``domain``'s canvas, for ``omerika.add_to`` to the world's own ``relief``. Its plateau is
+    the one the world's land allows (``_plateau``), and the strength (``fantasy_permille``) weighs
+    it by its square, as Omerika's likeness: the noise loses its say quickly."""
     height, width = (int(size) for size in domain.shape)
     land = mask_land(seed, draft=_drafting.get())
     top, bottom, left, right = _bounds(domain)
     # Deep enough that the profile's sea floor lies within the mask at its smallest.
     limit = SLOPE_PX * int(land.shape[0]) // min(bottom - top, right - left) + 2
     signed = _signed_distance(land, limit)
-    laid = _laid(signed, (height, width), place(signed, domain, settings.land_permille), STEP)
-    unit = np.clip(laid, -SLOPE_PX, SLOPE_PX) * PERMILLE // SLOPE_PX
-    del laid
+    placement = place(signed, domain, settings.land_permille)
+    plateau = _plateau(relief, domain, signed, placement, settings.land_permille)
+    unit = _unit(_laid(signed, (height, width), placement, STEP))
     strength = settings.fantasy_permille
-    field = unit * (GAIN * strength * strength // PERMILLE // PERMILLE) // PERMILLE
+    field = unit * (plateau * strength * strength // PERMILLE // PERMILLE) // PERMILLE
     empty = np.zeros(0, dtype=np.int64)
     return omerika.Template(
         field.astype(np.int32), (), (empty, empty), (height, width), promised=False

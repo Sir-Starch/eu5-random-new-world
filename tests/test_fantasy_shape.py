@@ -9,7 +9,7 @@ from typing import TYPE_CHECKING, cast
 import numpy as np
 import pytest
 
-from rnw import fantasy_shape
+from rnw import fantasy_shape, newworld
 from rnw.app import controls, worldcode
 from rnw.app.worldcode import CHANGE_FIELDS, WorldCode, decode, encode
 from rnw.epoch import FANTASY_LANDS
@@ -21,6 +21,7 @@ if TYPE_CHECKING:
 
 HEIGHT, WIDTH = 1200, 1500
 SIDE = 256
+FLAT = np.zeros((HEIGHT, WIDTH), dtype=np.int32)  # a relief whose land joins up
 
 
 def _mask() -> NDArray[np.bool_]:
@@ -146,8 +147,8 @@ def test_the_field_is_the_same_every_time_land_inside_and_sea_outside(
 ) -> None:
     domain = np.ones((HEIGHT, WIDTH), dtype=bool)
     settings = replace(PRESETS["continents"].new_world, fantasy_permille=1000)
-    first = fantasy_shape.prepare(domain, 7, settings)
-    again = fantasy_shape.prepare(domain, 7, settings)
+    first = fantasy_shape.prepare(domain, 7, settings, FLAT)
+    again = fantasy_shape.prepare(domain, 7, settings, FLAT)
     assert np.array_equal(first.field, again.field)
     laid = _laid_mask(mask, domain, settings.land_permille)
     step = fantasy_shape.STEP
@@ -158,7 +159,7 @@ def test_the_field_is_the_same_every_time_land_inside_and_sea_outside(
     assert int(samples.min()) == -fantasy_shape.GAIN
     assert (samples[on_grid] > -fantasy_shape.GAIN).all()
     assert (samples[~on_grid] < fantasy_shape.GAIN).all()
-    weaker = fantasy_shape.prepare(domain, 7, replace(settings, fantasy_permille=500))
+    weaker = fantasy_shape.prepare(domain, 7, replace(settings, fantasy_permille=500), FLAT)
     assert int(weaker.field.max()) == fantasy_shape.GAIN // 4
 
 
@@ -180,14 +181,29 @@ def test_the_land_takes_the_fantasy_shape_at_the_world_types_land_share(
     assert abs(int(shaped.sum()) - int(plain.sum())) * 20 < int(plain.sum())
 
 
-def test_a_world_of_islands_scatters_its_islands_within_the_fantasy_coast(
-    mask: NDArray[np.bool_],
-) -> None:
-    domain = np.ones((HEIGHT, WIDTH), dtype=bool)
-    base = replace(PRESETS["islands"].new_world, fantasy_permille=1000)
-    land = land_stage(domain.copy(), 7, base)[0]
-    laid = _laid_mask(mask, domain, base.land_permille)
-    # Nearly all the land lies inside the fantasy coast, and it is less than the shape: the
-    # world's own noise has cut it into islands rather than filling the whole shape.
-    assert int((land & ~laid).sum()) * 20 < int(land.sum())
-    assert int(land.sum()) * 10 < int(laid.sum()) * 8
+def test_a_scattered_world_fills_the_shape_no_denser_than_it_stays_scattered() -> None:
+    side, share = 600, 153
+    domain = np.ones((side, side), dtype=bool)
+    # Fine relief: at its own share its land is a scatter of islands.
+    relief = newworld._field(  # pyright: ignore[reportPrivateUsage]
+        7, "test", shape=(side, side), period=12, octaves=3, persistence_permille=500
+    )
+    signed = fantasy_shape._signed_distance(_mask(), 8)  # pyright: ignore[reportPrivateUsage]
+    placement = fantasy_shape.place(signed, domain, share)
+    fill = fantasy_shape._scattered_fill(relief.astype(np.int64), domain, share)  # pyright: ignore[reportPrivateUsage]
+    assert fill is not None
+    assert share < fill < 600
+    plateau = fantasy_shape._plateau(relief, domain, signed, placement, share)  # pyright: ignore[reportPrivateUsage]
+    assert 0 < plateau < fantasy_shape.GAIN
+    laid = fantasy_shape._laid(signed, (side, side), placement, 1)[:side, :side]  # pyright: ignore[reportPrivateUsage]
+    unit = fantasy_shape._unit(laid)  # pyright: ignore[reportPrivateUsage]
+    density = (relief + unit * plateau // 1000).ravel()
+    land = density >= fantasy_shape._top(density, share)  # pyright: ignore[reportPrivateUsage]
+    inside = (unit > 0).ravel()
+    within = int(np.count_nonzero(land & inside)) * 1000 // int(np.count_nonzero(inside))
+    beyond = int(np.count_nonzero(land & ~inside)) * 1000 // int(np.count_nonzero(~inside))
+    assert within <= fill + fantasy_shape.FILL_TOLERANCE
+    assert within > 3 * beyond
+    # Relief whose land joins up at its own share fills the whole shape.
+    flat = np.zeros_like(relief)
+    assert fantasy_shape._plateau(flat, domain, signed, placement, share) == fantasy_shape.GAIN  # pyright: ignore[reportPrivateUsage]

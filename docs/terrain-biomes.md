@@ -1121,8 +1121,10 @@ area's bounds at the side of the square that fits them, and enlarged only while 
 less of the area than the world's land share. Its signed distance becomes a step of +-1.5 noise
 scales over 32 px either side of the coast, weighted by the strength squared. The land share, the
 noise, the edge ramp and every later layer are the world type's: a world with less land than the
-mask fills it with its own islands, and the coast along the area's edge is the ordinary ramp's
-(C571).
+mask fills it with its own islands, and the coast along the area's edge is the ordinary ramp's.
+A world whose own land stays scattered (islands, archipelago) gets a lower plateau, so the shape
+is filled no denser than its relief stays a scatter of islands; they lie thicker inside the
+fantasy coast than outside it (C571).
 
 ## The Wall
 
