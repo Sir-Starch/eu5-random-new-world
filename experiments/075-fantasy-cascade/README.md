@@ -138,3 +138,26 @@ Tiled inference and a larger native crop are not needed.
    owner's.
 
 On the sheet the made masks show fewer of the owner's dendritic cracks.
+
+**The grey edge is the owner's.** The mean grey is 34 to 35 one pixel into the sea and 219 one
+pixel into the land, in both. The masks are 1254 px greyscale, as the owner's are.
+
+### Where the gaps come from (2026-12-03, about 20 min on the GPU) [V-EXEC]
+
+1. **Not from cut channels or new holes.** At every level, the enclosed seas that come from the
+   level below's open sea or its land are at the owner's rate. The excess is seas the level keeps
+   enclosed from the level below.
+2. **Not from making.** `up512` was remade from the night's 256 px level:
+   - `BELOW_SAMPLE` at 0, 0.1 and 0.3 gives 1.21 to 1.25 enclosed seas and the same thin water.
+   - 80 Heun steps give the same as 40.
+   - At 0.1 the remake equals the night's level bit for bit.
+3. **Each stage loses some thin water on its own.** Given the owner's own 256 px levels of 48
+   masks, `up512` makes:
+   - the owner's enclosed seas (0.85 against 0.81 on the same masks);
+   - 0.88 of their thin water, the same at step 5k as at 10k.
+
+   More steps of the same training would not close it. If every upper stage loses as much, three
+   of them leave 0.68 at 512 px (measured 0.70), and a level with fewer channels keeps more of its
+   seas enclosed [INFERRED].
+
+The fix belongs to the upper stages' training, not to the data and not to making.
