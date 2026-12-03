@@ -81,7 +81,11 @@ ships no machine-learning runtime, and players have no GPU to count on.
   **A whole mask takes 28 s on six cores of twelve threads**, the minimum specification's class
   (Ryzen 5 3600, i7-8700K), emulated by the process's affinity on a larger processor with the
   generator's own thread counts; 31 s on six cores without their second threads; 23 s on 14
-  threads [V-EXEC, 2026-12-03]. The native stage is about two thirds of it.
+  threads [V-EXEC, 2026-12-03]. OpenBLAS's AVX2 kernels, which those processors use, take the same
+  28.6 s (`OPENBLAS_CORETYPE=Haswell`); the emulation keeps the larger processor's cache and memory
+  bandwidth [INFERRED: a little slower there]. The native stage is about two thirds of it.
+  Through the bridge (Tauri window) the task takes 23.5 s on 12 threads; the bar moves by each
+  call's pixels and the window hears about 80 updates (at most one each half per cent).
 - **Quality.** 48 masks of seed 1 through the generator's runtime, beside the owner's 620 and the
   night's 48 [V-EXEC, `chain.py`]:
 
@@ -94,8 +98,12 @@ ships no machine-learning runtime, and players have no GPU to count on.
 
   The nearest owner's mask lies 0.474 away at the median and 0.549 at most (the owner's masks to
   each other 0.473 and 0.579). Against the night's 40 steps, the few steps bring enclosed seas and
-  thin water nearer the owner's, and leave about twice the owner's islets under 30 px, which the
-  generator drops as smaller than the smallest island.
+  thin water nearer the owner's, and leave about twice the owner's islets under 30 px. Brought
+  onto America's sheet as a layer (centred), the editor's report counts the land pieces the
+  generator drops as smaller than the smallest island: 81, 149 and 117 in the lands of seeds 7, 11
+  and 13, and 110, 113, 109 and 64 in the owner's masks 1, 100, 200 and 300; 1 to 3 per cent of
+  the land falls outside the area (the owner's 2 to 6) and none is refused [V-EXEC, the real
+  bridge, 2026-12-03].
 - **Memory.** The process peaks at 3.9 GiB while it makes a mask and holds 0.4 GiB after.
 - **Threads.** The kernels use the generator's pool (`parallel.configure`, ADR 0006); NumPy's BLAS
   keeps its own count (every logical processor). OpenBLAS's threads spin after each product, which
