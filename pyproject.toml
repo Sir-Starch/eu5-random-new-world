@@ -60,6 +60,8 @@ manifest-path = "native/Cargo.toml"
 python-source = "src"
 module-name = "rnw._native"
 profile = "release"
+# The fantasy land model (ADR 0014) is kept out of git, which maturin otherwise follows.
+include = [{ path = "src/rnw/models/*.npz", format = "wheel" }]
 
 [tool.uv]
 cache-keys = [
