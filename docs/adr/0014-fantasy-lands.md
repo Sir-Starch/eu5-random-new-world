@@ -104,6 +104,7 @@ ships no machine-learning runtime, and players have no GPU to count on.
   and started by the player.
 - **Distribution.** The release workflow builds from the repository, which does not hold the
   model; the owner decides how a public release gets it (a pinned download in the workflow, or a
-  smaller model). A local build and the local hub carry it.
+  smaller model). A local build and the local hub carry it (the hub is 337 MiB with it); the wheel
+  includes it explicitly, since maturin leaves out what git ignores.
 - A cheaper native network (trained at night) would shorten the native stage, which is most of the
   time; the same file format carries it.
