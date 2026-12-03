@@ -6,10 +6,19 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-04, **1.4.0 development / epoch 65 — scattered worlds stay scattered in a fantasy shape**
+(C571, 0b9efd7). [V-EXEC] The updated `rnw_exp_hub` passed both offscreen Wine self-tests and the
+installed-file check. Candidate `local_data/hub-updates/1.4.0-1796341524703884451/rnw_exp_hub`.
+Backup `.rnw-hub-backups/1.4.0-1796341578323474549`. Windows wheel SHA-256
+`bac93e4c479a6613d90295a2cd3c5e96262e0fb681a90bbf266bac967f5706b3`. The installed world
+`rnw_exp_world_bpm3icf5i5` (continents) comes out of 0b9efd7 byte for byte but the record's time,
+so it stays the current candidate. No EU5 launch or control by the agent.
+
 2026-12-03, **1.4.0 development / epoch 65 — a fantasy shape for every continent** (C571, ADR 0014).
 [V-EXEC] Installed `RNW: America & Africa BPM3` in `rnw_exp_world_bpm3icf5i5` for EU5 1.4.9 /
 build 26655995: Continents, seed 1203, generated America and Africa both with **Fantasy shape**
-100 %, made by f1e1308 in 267 s at a 10.8 GiB peak. The installed copy verifies all 1,380 files;
+100 %, made in 267 s at a 10.8 GiB peak; f1e1308 and its follow-up make it again byte for byte
+but the record's time. The installed copy verifies all 1,380 files;
 the eight existing mods and the profile's root files are unchanged. Code
 `RNW1-040G0-00000-00015-K0420-00808-XWDNA-TP9B7-CYAY9-SH5WT-AS9AT-SAMNJ-A9GNW-MK2E0-JRZ4M-PBWF5-Z72VJ-A909S-D64QJ-9C9RP-AZ21D-98PWS-JE9RN-155D1-G60W3-VBD5M-7F2TG-0G18Q-44MK8-AX4G`.
 No playset, save or preference edit; no EU5 launch or control by the agent. NOT GAME VALIDATED.
