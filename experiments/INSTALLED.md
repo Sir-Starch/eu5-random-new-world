@@ -8,12 +8,13 @@ actual Workshop download and separate local library were checked in C441.
 
 2026-12-03, **1.4.0 development — fantasy lands in the land editor** (C569, ADR 0014).
 [V-EXEC] Updated `rnw_exp_hub` only; no world changes, so no world was installed. The hub carries
-the fantasy land model (`generator/site/rnw/models/fantasy.npz`, 337 MiB in all) and passed both
-offscreen Wine self-tests and the installed-file check. Under Wine its Windows build made the
-fantasy land of seed 5 in 29.5 s on 12 threads, with the same mean grey as the Linux build (98.054).
-Candidate `local_data/hub-updates/1.4.0-1796326583299610118/rnw_exp_hub`. Backup
-`.rnw-hub-backups/1.4.0-1796326649724826154`. Windows wheel SHA-256
-`ad41bccff6f86ce7542713f16535cf399fe8d32a640d5514a5e301259143ced4`.
+the fantasy land model from the repository in five parts (`generator/site/rnw/models/fantasy-*.npz`,
+337 MiB in all; the build checks them) and passed both offscreen Wine self-tests and the
+installed-file check. Under Wine its Windows build made the fantasy land of seed 5 in 30.7 s on 12
+threads, the same mask as from the earlier single model file, with the same mean grey as the Linux
+build (98.054). Candidate `local_data/hub-updates/1.4.0-1796330804556010126/rnw_exp_hub`. Backup
+`.rnw-hub-backups/1.4.0-1796330858997836898`. Windows wheel SHA-256
+`eb99fc249d724586705c0dcde6b55e90fb620b5ccbb88dd6286b783f83f24657`.
 
 2026-11-20, **1.3.0 development / epoch 64 — M55D terrain and navigation** (C548).
 [V-EXEC] Installed `RNW: M55D Seamless Coasts` in `rnw_exp_world_d6mcidopta`
