@@ -78,3 +78,20 @@ A machine that lagged during exports showed, in a sampler of `/proc/pressure` an
 | `NUMPY_MADVISE_HUGEPAGE=0` | 0 | 0 | 2 ms | 212 s |
 
 `rnw/__init__.py` sets the variable before numpy is imported (a value the user has set stays); the output is unchanged. This removes one measured source of stalls; it does not claim to be the whole of what a user feels as lag.
+
+## Amendment, 2026-12-04: the floor is over the 8 GiB figure again
+
+Measured as on 2026-11-11, `main` at 0b9efd7 (1.4.0 development, pending epoch 65) peaks above
+the 7.3 GiB that the 8 GiB figure allows. [V-EXEC: `RNW_THREADS=1 RNW_MEMORY=1500 --ignore-memory`,
+VmHWM, installed EU5 1.4.9 / build 26655995, Linux]
+
+| Run (`RNW_THREADS=1 RNW_MEMORY=1500`) | Peak |
+|---|---|
+| continents, seed 42 (the reference above: 6.81 GiB, 6.88 at C538 on 2026-11-15) | 7.74 GiB |
+| continents, seed 1204 | 7.73 GiB |
+| the same with America's fantasy shape at full strength (ADR 0014) | 7.70 GiB |
+
+The fantasy shape does not raise it (it is off in the first two). The rise of about 0.9 GiB since
+C538 is not yet traced to a change; until it is, either the floor comes down again or the figure
+goes to 9 GB (7.74 + 0.7, rounded up) before 1.4.0 is released.
+

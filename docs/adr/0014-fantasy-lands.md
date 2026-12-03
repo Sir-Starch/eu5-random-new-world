@@ -67,6 +67,11 @@ ships no machine-learning runtime, and players have no GPU to count on.
     scatter, measured on about 512 samples across the area; the strength then weighs that
     plateau. Its islands lie three to five times thicker inside the fantasy coast than outside
     it. A world whose own land joins up (small continents and larger) keeps the full plateau.
+    Over 20 seeds of each type on America's canvas [V-EXEC], small continents, continents and
+    supercontinent always kept it; islands got 5 to 17 % of it (two seeds, whose relief stays
+    scattered up to the shape's fill, the whole), archipelagos 2.4 to 15 % (one seed the whole,
+    five under 3.5 %: their islands are on the verge of joining, and the shape is a hint there).
+    The fantasy coast becomes the outline of where the islands gather, not a coast of its own.
 - **The runtime** (`rnw.fantasy_land`) runs experiment 074's U-Net channels last, one mask at a
   time, and adds no dependency. Every float operation of a network is the native module's
   (`native/src/fantasy.rs`), on every thread; NumPy only moves pictures and adds or multiplies
@@ -143,14 +148,14 @@ ships no machine-learning runtime, and players have no GPU to count on.
   shape most of it above two thirds.
 - **A world of America and Africa, both at full strength** (`continents`, seed 1203), took 267 s
   and peaked at 10.8 GiB, as a world of two continents does without the shape [V-EXEC]. Six
-  sketches with a fantasy Oceania took 216 s at the 14.7 GiB of three continents.
+  sketches with a fantasy Oceania took 216 s and peaked at 14.7 GiB; a world of three continents
+  without the shape was not sketched beside it.
 - **Memory floor.** With one thread and 1,500 MiB of working memory (`RNW_THREADS=1
   RNW_MEMORY=1500`), the same America peaks at 7.70 GiB with the shape and 7.73 GiB without it:
   the mask's own peak (5.6 GiB, from 1.8 GiB before it) stays under the export's later one, and
   the model is read for each mask (0.2 s) and let go, not held through the export (holding it
   had cost 0.15 GiB) [V-EXEC, VmHWM, 2026-12-04]. Both are above the 7.3 GiB that the 8 GB figure
-  allows (ADR 0006); the shape does not raise it, and the floor without the shape is outside this
-  decision.
+  allows; the shape does not raise it (the floor's rise is ADR 0006's amendment of 2026-12-04).
 - **Reproduced.** America at full strength (`continents`, seed 1204) made on 16 threads and on one
   (`RNW_THREADS=1`) gives the same 912 files byte for byte; only the record's time differs
   [V-EXEC].

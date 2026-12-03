@@ -173,9 +173,11 @@ has its own, invented from its own seed, so a world may have a fantasy Africa be
 America. The rest of the settings still apply: the amount of land is the world type's, a world
 with less land than the fantasy one fills it with its own islands or continents, and one with
 more gets a larger fantasy land; the coasts' roughness, lakes and the coast margin are as always.
-Islands and archipelagos stay islands: they gather inside the fantasy coast, thicker there than
-outside it, without joining into a great landmass. Below about a third the generator's own land
-has most of the say; above two thirds the shape does. Inventing the land adds about half a
+Below about a third the generator's own land has most of the say; above two thirds the shape
+does. Islands and archipelagos stay islands: they gather inside the fantasy coast, thicker there
+than outside it, without joining into a great landmass, so the shape is the outline of where they
+lie and shows mostly near the top of the slider; where a world's own islands are close to joining
+it is only a hint. Inventing the land adds about half a
 minute a continent to a world; land sketches draw a rougher draft of it, which adds a few seconds
 a sketch. It is not offered with The Wall, Omerika or the real Americas, nor for a continent
 whose land you drew (drawing one clears it).
