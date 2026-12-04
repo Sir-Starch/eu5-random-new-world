@@ -240,6 +240,23 @@ def require_same_land(code: WorldCode) -> None:
         raise WorldCodeError(message)
 
 
+def customised(code: WorldCode, *, names: int | None = None, edits: int | None = None) -> WorldCode:
+    """The code of the same world with the ids of the player's name lists and edits (0 for none)
+    set where given: the land, the rolls and every other setting stay as they are."""
+    changes = code.resolved_changes()
+    section = cast("dict[str, object]", changes.setdefault("custom", {}))
+    for field, value in (("names", names), ("edits", edits)):
+        if value is None:
+            continue
+        if value:
+            section[field] = value
+        else:
+            _ = section.pop(field, None)
+    if not section:
+        _ = changes.pop("custom")
+    return _checked(code.preset, code.seed, changes, origin=code.origin)
+
+
 def rolled(code: WorldCode, part: str) -> WorldCode:
     """The code of the same world with ``part`` (``rnw.layers``) made again: its roll one higher.
 

@@ -101,6 +101,11 @@ def _bool(params: Params, name: str) -> bool:
     return value
 
 
+def _optional(params: Params, name: str) -> str | None:
+    """Text, or None when the parameter is missing or null."""
+    return None if params.get(name) is None else _str(params, name)
+
+
 def _continent(params: Params) -> str:
     """The continent a land editor request is about; America when it names none."""
     return _str(params, "continent") if "continent" in params else AMERICA
@@ -214,6 +219,13 @@ class Bridge:
             "reroll": lambda p: c.reroll_selected(_str(p, "part"), keep_both=_bool(p, "keep_both")),
             "undo": lambda _p: c.undo_selected(),
             "like": self.like,
+            # the player's own names and marks
+            "set_name_list": lambda p: c.set_name_list(_str(p, "kind"), _str(p, "text")),
+            "clear_name_lists": lambda _p: c.clear_name_lists(),
+            "mark_locations": lambda p: c.mark_locations(_ids(p, "keys"), _optional(p, "material")),
+            "rename_place": lambda p: c.rename_place(_str(p, "key"), _optional(p, "name")),
+            "discard_edits": lambda _p: c.discard_edits(),
+            "apply_edits": lambda p: c.apply_edits(keep_both=_bool(p, "keep_both")),
             "edit": lambda _p: c.edit_selected(),
             "export_file": self.export_file,
             "send_built": self.send_built,

@@ -3913,3 +3913,71 @@ text = '''Starten Sie EU5. {tick} Starten Sie dann ein neues Spiel {year}.'''
 ["next_unknown.year"]
 source = "db8d6905f30db99d"
 text = '''{tick} Wurde seit dem Start von EU5 noch kein Spiel begonnen, wechseln Sie dann zu einer anderen Gruppe und zurück und starten Sie ein neues Spiel {year}; andernfalls starten Sie EU5 zuerst neu.'''
+
+["error.customs.gone"]
+source = "cbc5a260b3fa4b6b"
+text = '''Diese Welt wurde mit Ihren eigenen Namenslisten oder Änderungen erstellt, und die Bibliothek hat sie nicht mehr. Öffnen Sie die Weltdatei erneut, um die Welt zu erstellen.'''
+
+["error.custom.empty"]
+source = "03ca7ff7473b0bb9"
+text = '''Ein Name darf nicht leer sein.'''
+
+["error.custom.long"]
+source = "68195e4e172659cc"
+text = '''Ein Name hat höchstens {limit} Zeichen: {name}…'''
+
+["error.custom.char"]
+source = "18213c11c3e064b2"
+text = '''Ein Name erlaubt Buchstaben, Ziffern, Leerzeichen, Bindestriche, Apostrophe und Punkte, aber nicht {char} ({name}…).'''
+
+["error.custom.letter"]
+source = "3d605465e739e82a"
+text = '''Ein Name braucht einen Buchstaben: {name}'''
+
+["error.custom.edge"]
+source = "4db0a51de2d8a0f8"
+text = '''Ein Name darf nicht mit einem Bindestrich, Apostroph oder Punkt beginnen oder enden: {name}'''
+
+["error.custom.marks_elsewhere"]
+source = "61de0ca84301556a"
+text = '''Ihre Markierungen nennen {count} Orte, die in dieser Welt kein gewöhnliches Land sind, etwa {place}: Sie wurden für ein anderes Land gemacht. Erstellen Sie diese Welt aus der Welt, zu der sie gehören.'''
+
+["error.custom.renames_elsewhere"]
+source = "221a3b7fae623e0a"
+text = '''Ihre Umbenennungen betreffen {count} Orte, die diese Welt nicht hat, etwa {place}: Sie wurden für ein anderes Land gemacht. Erstellen Sie diese Welt aus der Welt, zu der sie gehören.'''
+
+["part.edits"]
+source = "1792d45fa8050bf2"
+text = '''Ihre Markierungen und Namen'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''Gold'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''Silber'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''Edelsteine'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''Perlen'''
+
+["custom.missing"]
+source = "a9abd084e3999f44"
+text = '''Der Code nennt Namenslisten oder Änderungen, die nicht in Ihrer Bibliothek sind; sie bleiben deshalb weg.'''
+
+["custom.real_americas"]
+source = "8b59129bdb0d83a0"
+text = '''Das echte Amerika behält die Namen und Ressourcen des Spiels: Es gibt nichts, wohin Ihre eigenen kämen.'''
+
+["custom.old_epoch"]
+source = "048884f85382dc2e"
+text = '''Markierungen und Umbenennungen brauchen eine Welt des aktuellen Generators (Epoche {needed}); diese Welt stammt aus Epoche {epoch}.'''
+
+["custom.nothing"]
+source = "36ca59f0cd4042ff"
+text = '''Noch nichts geändert: Markieren Sie zuerst einen Ort oder benennen Sie einen Ort um.'''

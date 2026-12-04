@@ -3913,3 +3913,71 @@ text = '''Lancez EU5. {tick} Commencez ensuite une nouvelle partie en {year}.'''
 ["next_unknown.year"]
 source = "db8d6905f30db99d"
 text = '''{tick} Ensuite, si aucune partie n'a été commencée depuis le lancement d'EU5, passez à un autre playset puis revenez, et commencez une nouvelle partie en {year} ; sinon, relancez d'abord EU5.'''
+
+["error.customs.gone"]
+source = "cbc5a260b3fa4b6b"
+text = '''Ce monde a été créé avec vos propres listes de noms ou modifications, et la bibliothèque ne les a plus. Rouvrez le fichier du monde pour créer le monde.'''
+
+["error.custom.empty"]
+source = "03ca7ff7473b0bb9"
+text = '''Un nom ne peut pas être vide.'''
+
+["error.custom.long"]
+source = "68195e4e172659cc"
+text = '''Un nom compte au plus {limit} caractères : {name}…'''
+
+["error.custom.char"]
+source = "18213c11c3e064b2"
+text = '''Un nom accepte des lettres, des chiffres, des espaces, des traits d'union, des apostrophes et des points, mais pas {char} ({name}…).'''
+
+["error.custom.letter"]
+source = "3d605465e739e82a"
+text = '''Un nom doit contenir une lettre : {name}'''
+
+["error.custom.edge"]
+source = "4db0a51de2d8a0f8"
+text = '''Un nom ne peut ni commencer ni finir par un trait d'union, une apostrophe ou un point : {name}'''
+
+["error.custom.marks_elsewhere"]
+source = "61de0ca84301556a"
+text = '''Vos marques désignent {count} lieux qui ne sont pas des terres ordinaires de ce monde, comme {place} : elles ont été faites pour d'autres terres. Créez ce monde à partir de celui auquel elles appartiennent.'''
+
+["error.custom.renames_elsewhere"]
+source = "221a3b7fae623e0a"
+text = '''Vos renommages désignent {count} lieux que ce monde n'a pas, comme {place} : ils ont été faits pour d'autres terres. Créez ce monde à partir de celui auquel ils appartiennent.'''
+
+["part.edits"]
+source = "1792d45fa8050bf2"
+text = '''vos marques et noms'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''Or'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''Argent'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''Pierres précieuses'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''Perles'''
+
+["custom.missing"]
+source = "a9abd084e3999f44"
+text = '''Le code cite des listes de noms ou des modifications absentes de votre bibliothèque ; elles sont donc laissées de côté.'''
+
+["custom.real_americas"]
+source = "8b59129bdb0d83a0"
+text = '''Les vraies Amériques gardent les noms et ressources du jeu : il n'y a rien où écrire les vôtres.'''
+
+["custom.old_epoch"]
+source = "048884f85382dc2e"
+text = '''Les marques et renommages exigent un monde créé par le générateur actuel (époque {needed}) ; ce monde l'a été par l'époque {epoch}.'''
+
+["custom.nothing"]
+source = "36ca59f0cd4042ff"
+text = '''Rien n'a encore changé : marquez d'abord un lieu ou renommez un endroit.'''

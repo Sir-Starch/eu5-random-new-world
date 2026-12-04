@@ -23,15 +23,24 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 from PIL import Image
 
-from rnw import __version__, epoch, history_presenter, parallel, scenarios, worldname
+from rnw import __version__, customs, epoch, history_presenter, parallel, scenarios, worldname
 from rnw import atlas as atlas_module
-from rnw.app import controls, library, quick, random_types, surroundings
+from rnw.app import controls, custom_draft, library, quick, random_types, surroundings
 from rnw.app.gamenames import game_names
 from rnw.app.library import Placement
 from rnw.app.worldcode import WorldCode, WorldCodeError, decode, encode
 from rnw.gui import mapstyle
 from rnw.gui.controller import NEW, STRAY, Controller, Phase, Task
-from rnw.gui.text import GROUPING, LANGUAGE_NAMES, TITLE, grouped, language, table, text
+from rnw.gui.text import (
+    ERROR,
+    GROUPING,
+    LANGUAGE_NAMES,
+    TITLE,
+    grouped,
+    language,
+    table,
+    text,
+)
 from rnw.layers import PARTS
 from rnw.png import COLOR_RGB, encode_png
 from rnw.settings import WORLD_TYPES, SettingsError
@@ -89,8 +98,28 @@ def _control_info(
         "advanced": control.field not in controls.PAGE_OPTIONS,
         "toggle": control.low == 0 and control.high == 1,
         "extra": extra,
+        "family": controls.resource_family(control),
         "default": control.shown(default),
     }
+
+
+def _materials() -> list[dict[str, str]]:
+    """The raw materials a location can be marked with, by family and in the order the Resources
+    tab lists them; the precious ones last."""
+    found = [
+        {"key": name, "family": family, "label": text(f"control.resources.{name}")}
+        for family, names in controls.RESOURCE_FAMILIES
+        for name in names
+    ]
+    found.extend(
+        {
+            "key": name,
+            "family": controls.PRECIOUS_FAMILY,
+            "label": text(f"material.{name}"),
+        }
+        for name in customs.PRECIOUS_MATERIALS
+    )
+    return found
 
 
 def static(controller: Controller) -> dict[str, object]:
@@ -106,6 +135,10 @@ def static(controller: Controller) -> dict[str, object]:
         "modes": list(random_types.MODES),
         "world_types": list(controls.offered_types(WORLD_TYPES)),
         "groups": list(controls.GROUPS),
+        "resource_families": [
+            *(family for family, _names in controls.RESOURCE_FAMILIES),
+            controls.PRECIOUS_FAMILY,
+        ],
         "controls": [
             _control_info(
                 control,
@@ -130,6 +163,9 @@ def static(controller: Controller) -> dict[str, object]:
         "parts": list(PARTS),
         "destinations": list(DESTINATIONS),
         "name_limit": worldname.MAX_NAME,
+        "custom_name_limit": customs.MAX_NAME_LENGTH,
+        "name_kinds": list(customs.NAME_KINDS),
+        "materials": _materials(),
     }
 
 
@@ -399,6 +435,7 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
             if key in c.drawable_continents()
         },
         "keeps_geography": keeps,
+        "customs": _customs(c),
         "candidates_enabled": not busy and sketch_problem is None,
         "sketch_problem": sketch_problem,
         "template_enabled": not busy and editor_problem is None,
@@ -412,6 +449,32 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
         "queue_follows": c.queue_follows,
         "retry": c.phase is Phase.FAILED and c.task is Task.GENERATE,
         "retry_enabled": c.problem() is None,
+    }
+
+
+def _customs(c: Controller) -> dict[str, object]:
+    """The player's name lists as the new-world page shows them."""
+    return {
+        "problem": c.customs_problem(),
+        "lists": {kind: list(c.name_lists.of(kind)) for kind in customs.NAME_KINDS},
+        "edits": {"marks": len(c.edits.materials), "renames": len(c.edits.names)},
+    }
+
+
+def _edits(c: Controller, world: World) -> dict[str, object]:
+    """The marks and renames being made on ``world``: what is wrong with making them, the marks
+    and names as the draft has them, which of them differ from the world's own, and the counts."""
+    problem = c.edits_problem(world)
+    draft = c.edit_draft(world) if problem is None else None
+    if draft is None:
+        return {"problem": problem or text(ERROR + "customs.gone"), "marks": {}, "names": {}}
+    return {
+        "problem": None,
+        "marks": draft.materials,
+        "names": draft.names,
+        "pending": custom_draft.pending(draft),
+        "counts": draft.counts(),
+        "changed": draft.changed,
     }
 
 
@@ -601,6 +664,7 @@ def _world(c: Controller, choices: Choices) -> dict[str, object] | None:
         "can_change": not c.busy and c.game is not None,
         "version_problem": c.version_problem(world),
         "resources_problem": c.resources_problem(world),
+        "edits": _edits(c, world),
         "task": _world_task(c) if mine else None,
         "told": choices.told.get(world.id, ""),
         "compare": len(comparable_worlds(c)) >= 2,  # noqa: PLR2004 - two worlds are compared

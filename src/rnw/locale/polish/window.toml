@@ -3913,3 +3913,71 @@ text = '''Uruchom EU5. {tick} Potem rozpocznij nową grę w {year} r.'''
 ["next_unknown.year"]
 source = "db8d6905f30db99d"
 text = '''{tick} Następnie, jeśli od uruchomienia EU5 nie rozpoczęto żadnej gry, przełącz się na inny zestaw modów i z powrotem, a potem rozpocznij nową grę w {year} r.; w przeciwnym razie najpierw uruchom EU5 ponownie.'''
+
+["error.customs.gone"]
+source = "cbc5a260b3fa4b6b"
+text = '''Ten świat powstał z Twoich list nazw lub edycji, a biblioteka już ich nie ma. Otwórz ponownie plik świata, aby utworzyć świat.'''
+
+["error.custom.empty"]
+source = "03ca7ff7473b0bb9"
+text = '''Nazwa nie może być pusta.'''
+
+["error.custom.long"]
+source = "68195e4e172659cc"
+text = '''Nazwa ma najwyżej {limit} znaków: {name}…'''
+
+["error.custom.char"]
+source = "18213c11c3e064b2"
+text = '''Nazwa może zawierać litery, cyfry, spacje, łączniki, apostrofy i kropki, ale nie {char} ({name}…).'''
+
+["error.custom.letter"]
+source = "3d605465e739e82a"
+text = '''Nazwa musi zawierać literę: {name}'''
+
+["error.custom.edge"]
+source = "4db0a51de2d8a0f8"
+text = '''Nazwa nie może zaczynać się ani kończyć łącznikiem, apostrofem lub kropką: {name}'''
+
+["error.custom.marks_elsewhere"]
+source = "61de0ca84301556a"
+text = '''Twoje oznaczenia wskazują {count} lokacji, które nie są zwykłym lądem tego świata, np. {place}: zrobiono je dla innego lądu. Utwórz ten świat z tego, do którego należą.'''
+
+["error.custom.renames_elsewhere"]
+source = "221a3b7fae623e0a"
+text = '''Twoje zmiany nazw dotyczą {count} miejsc, których ten świat nie ma, np. {place}: zrobiono je dla innego lądu. Utwórz ten świat z tego, do którego należą.'''
+
+["part.edits"]
+source = "1792d45fa8050bf2"
+text = '''Twoje oznaczenia i nazwy'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''Złoto'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''Srebro'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''Kamienie szlachetne'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''Perły'''
+
+["custom.missing"]
+source = "a9abd084e3999f44"
+text = '''Kod wskazuje listy nazw lub edycje, których nie ma w Twojej bibliotece, więc zostają pominięte.'''
+
+["custom.real_americas"]
+source = "8b59129bdb0d83a0"
+text = '''Prawdziwe Ameryki zachowują nazwy i surowce z gry: nie ma gdzie wpisać własnych.'''
+
+["custom.old_epoch"]
+source = "048884f85382dc2e"
+text = '''Oznaczanie i zmiana nazw wymagają świata z obecnego generatora (epoka {needed}); ten świat powstał w epoce {epoch}.'''
+
+["custom.nothing"]
+source = "36ca59f0cd4042ff"
+text = '''Nic się jeszcze nie zmieniło: najpierw oznacz lokację albo zmień nazwę miejsca.'''

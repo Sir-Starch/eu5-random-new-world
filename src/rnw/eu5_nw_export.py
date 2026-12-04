@@ -5145,7 +5145,7 @@ def lay_customs(prepared: _ExportGeography, customs: Customs, *, peoples_seed: i
     try:
         custom_plan.check(prepared.plan, customs)
     except CustomError as error:
-        raise NewWorldExportError(str(error)) from error
+        raise NewWorldExportError(*error.args) from error
     prepared.plan.customs = customs
     prepared.plan.custom_seed = peoples_seed
     prepared.biomes = custom_plan.marked_materials(prepared.plan, prepared.biomes)

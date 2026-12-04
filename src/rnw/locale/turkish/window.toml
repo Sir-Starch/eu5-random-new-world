@@ -3913,3 +3913,71 @@ text = '''EU5'i başlatın. {tick} Ardından {year} yılında yeni bir oyun baş
 ["next_unknown.year"]
 source = "db8d6905f30db99d"
 text = '''{tick} Ardından EU5 açıldığından beri hiç oyun başlatılmadıysa başka bir oynanış setine geçip geri dönün ve {year} yılında yeni bir oyun başlatın; başlatıldıysa önce EU5'i yeniden başlatın.'''
+
+["error.customs.gone"]
+source = "cbc5a260b3fa4b6b"
+text = '''Bu dünya kendi ad listelerinizle ya da düzenlemelerinizle oluşturuldu ve kütüphane bunları artık barındırmıyor. Dünyayı oluşturmak için dünya dosyasını yeniden açın.'''
+
+["error.custom.empty"]
+source = "03ca7ff7473b0bb9"
+text = '''Bir ad boş olamaz.'''
+
+["error.custom.long"]
+source = "68195e4e172659cc"
+text = '''Bir ad en çok {limit} karakter olabilir: {name}…'''
+
+["error.custom.char"]
+source = "18213c11c3e064b2"
+text = '''Bir adda harf, rakam, boşluk, tire, kesme işareti ve nokta olabilir; {char} olamaz ({name}…).'''
+
+["error.custom.letter"]
+source = "3d605465e739e82a"
+text = '''Bir adda en az bir harf olmalı: {name}'''
+
+["error.custom.edge"]
+source = "4db0a51de2d8a0f8"
+text = '''Bir ad tire, kesme işareti ya da nokta ile başlayamaz veya bitemez: {name}'''
+
+["error.custom.marks_elsewhere"]
+source = "61de0ca84301556a"
+text = '''İşaretleriniz bu dünyanın sıradan karası olmayan {count} konumu gösteriyor, örneğin {place}: bunlar başka bir kara için yapılmış. Bu dünyayı, ait oldukları dünyadan oluşturun.'''
+
+["error.custom.renames_elsewhere"]
+source = "221a3b7fae623e0a"
+text = '''Yeniden adlandırmalarınız bu dünyada olmayan {count} yeri gösteriyor, örneğin {place}: bunlar başka bir kara için yapılmış. Bu dünyayı, ait oldukları dünyadan oluşturun.'''
+
+["part.edits"]
+source = "1792d45fa8050bf2"
+text = '''işaretleriniz ve adlarınız'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''Altın'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''Gümüş'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''Değerli Taşlar'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''İnci'''
+
+["custom.missing"]
+source = "a9abd084e3999f44"
+text = '''Kod, kütüphanenizde olmayan ad listelerine ya da düzenlemelere atıfta bulunuyor; bu yüzden dışarıda bırakıldı.'''
+
+["custom.real_americas"]
+source = "8b59129bdb0d83a0"
+text = '''Gerçek Amerika'lar oyunun kendi adlarını ve kaynaklarını korur; kendi adlarınızı yazacak yer yok.'''
+
+["custom.old_epoch"]
+source = "048884f85382dc2e"
+text = '''İşaretlemek ve yeniden adlandırmak için güncel oluşturucuyla (dönem {needed}) yapılmış bir dünya gerekir; bu dünya {epoch}. dönemde yapılmış.'''
+
+["custom.nothing"]
+source = "36ca59f0cd4042ff"
+text = '''Henüz bir şey değişmedi: önce bir konumu işaretleyin ya da bir yeri yeniden adlandırın.'''

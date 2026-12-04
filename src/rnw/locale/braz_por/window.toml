@@ -3913,3 +3913,71 @@ text = '''Abra o EU5. {tick} Depois comece um novo jogo em {year}.'''
 ["next_unknown.year"]
 source = "db8d6905f30db99d"
 text = '''{tick} Depois, se nenhum jogo foi iniciado desde que o EU5 foi aberto, troque para outra Condição de Jogo e volte, e comece um novo jogo em {year}; caso contrário, reinicie o EU5 primeiro.'''
+
+["error.customs.gone"]
+source = "cbc5a260b3fa4b6b"
+text = '''Este mundo foi criado com suas próprias listas de nomes ou edições, e a biblioteca não as tem mais. Abra de novo o arquivo do mundo para criar o mundo.'''
+
+["error.custom.empty"]
+source = "03ca7ff7473b0bb9"
+text = '''Um nome não pode ficar vazio.'''
+
+["error.custom.long"]
+source = "68195e4e172659cc"
+text = '''Um nome tem no máximo {limit} caracteres: {name}…'''
+
+["error.custom.char"]
+source = "18213c11c3e064b2"
+text = '''Um nome aceita letras, dígitos, espaços, hífens, apóstrofos e pontos, mas não {char} ({name}…).'''
+
+["error.custom.letter"]
+source = "3d605465e739e82a"
+text = '''Um nome precisa de uma letra: {name}'''
+
+["error.custom.edge"]
+source = "4db0a51de2d8a0f8"
+text = '''Um nome não pode começar nem terminar com hífen, apóstrofo ou ponto: {name}'''
+
+["error.custom.marks_elsewhere"]
+source = "61de0ca84301556a"
+text = '''Suas marcações apontam {count} localizações que não são terra comum deste mundo, como {place}: foram feitas para outra terra. Crie este mundo a partir daquele a que pertencem.'''
+
+["error.custom.renames_elsewhere"]
+source = "221a3b7fae623e0a"
+text = '''Seus novos nomes apontam {count} lugares que este mundo não tem, como {place}: foram feitos para outra terra. Crie este mundo a partir daquele a que pertencem.'''
+
+["part.edits"]
+source = "1792d45fa8050bf2"
+text = '''suas marcações e nomes'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''Ouro'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''Prata'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''Pedras Preciosas'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''Pérolas'''
+
+["custom.missing"]
+source = "a9abd084e3999f44"
+text = '''O código cita listas de nomes ou edições que não estão na sua biblioteca, então ficam de fora.'''
+
+["custom.real_americas"]
+source = "8b59129bdb0d83a0"
+text = '''As Américas reais mantêm os nomes e recursos do próprio jogo: não há onde escrever os seus.'''
+
+["custom.old_epoch"]
+source = "048884f85382dc2e"
+text = '''Marcações e novos nomes exigem um mundo criado pelo gerador atual (época {needed}); este mundo foi criado pela época {epoch}.'''
+
+["custom.nothing"]
+source = "36ca59f0cd4042ff"
+text = '''Nada mudou ainda: marque uma localização ou renomeie um lugar primeiro.'''

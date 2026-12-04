@@ -3913,3 +3913,71 @@ text = '''启动EU5。{tick} 然后开始一局{year}年的新游戏。'''
 ["next_unknown.year"]
 source = "db8d6905f30db99d"
 text = '''{tick} 然后，如果启动EU5以来还没开始过游戏，就切换到另一个播放集再切换回来，并开始一局{year}年的新游戏；否则请先重启EU5。'''
+
+["error.customs.gone"]
+source = "cbc5a260b3fa4b6b"
+text = '''这个世界是用你自己的名称列表或编辑生成的，库中已不存在它们。请重新打开世界文件，以生成世界。'''
+
+["error.custom.empty"]
+source = "03ca7ff7473b0bb9"
+text = '''名称不能为空。'''
+
+["error.custom.long"]
+source = "68195e4e172659cc"
+text = '''名称最多{limit}个字符：{name}…'''
+
+["error.custom.char"]
+source = "18213c11c3e064b2"
+text = '''名称只能包含字母、数字、空格、连字符、撇号和句点，不能包含{char}（{name}…）。'''
+
+["error.custom.letter"]
+source = "3d605465e739e82a"
+text = '''名称必须包含一个字母：{name}'''
+
+["error.custom.edge"]
+source = "4db0a51de2d8a0f8"
+text = '''名称不能以连字符、撇号或句点开头或结尾：{name}'''
+
+["error.custom.marks_elsewhere"]
+source = "61de0ca84301556a"
+text = '''你的标记指向了{count}个不是本世界普通陆地的地点，例如{place}：它们是为另一块陆地做的。请基于它们所属的世界来生成此世界。'''
+
+["error.custom.renames_elsewhere"]
+source = "221a3b7fae623e0a"
+text = '''你的重命名涉及本世界没有的{count}个地方，例如{place}：它们是为另一块陆地做的。请基于它们所属的世界来生成此世界。'''
+
+["part.edits"]
+source = "1792d45fa8050bf2"
+text = '''你的标记和名称'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''黄金'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''白银'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''宝石'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''珍珠'''
+
+["custom.missing"]
+source = "a9abd084e3999f44"
+text = '''代码引用的名称列表或编辑不在你的库中，因此被略去。'''
+
+["custom.real_americas"]
+source = "8b59129bdb0d83a0"
+text = '''真实的美洲保留游戏自带的名称和资源，没有地方写入你自己的内容。'''
+
+["custom.old_epoch"]
+source = "048884f85382dc2e"
+text = '''标记和重命名需要由当前生成器（纪元{needed}）生成的世界；这个世界生成于纪元{epoch}。'''
+
+["custom.nothing"]
+source = "36ca59f0cd4042ff"
+text = '''还没有任何改动：请先标记一个地点或重命名一个地方。'''

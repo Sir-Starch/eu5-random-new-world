@@ -34,6 +34,22 @@ MESSAGES: Final[dict[str, str]] = {
         "This world was made with your own name lists or edits, and the library no longer has "
         "them. Open the world's file again to make the world."
     ),
+    # the player's own names and marks
+    "custom.empty": "A name cannot be empty.",
+    "custom.long": "A name is at most {limit} characters: {name}…",
+    "custom.char": (
+        "A name takes letters, digits, spaces, hyphens, apostrophes and dots, not {char} ({name}…)."
+    ),
+    "custom.letter": "A name needs a letter: {name}",
+    "custom.edge": "A name cannot begin or end with a hyphen, an apostrophe or a dot: {name}",
+    "custom.marks_elsewhere": (
+        "Your marks name {count} locations that are no ordinary land of this world, such as "
+        "{place}: they were made for another land. Make this world from the one they belong to."
+    ),
+    "custom.renames_elsewhere": (
+        "Your renames name {count} places this world does not have, such as {place}: they were "
+        "made for another land. Make this world from the one they belong to."
+    ),
     "check.no_record": (
         "This world has no reproducibility record, so its original output cannot be checked."
     ),

@@ -20,6 +20,7 @@ from dataclasses import replace
 from typing import TYPE_CHECKING
 
 from rnw.customs import CustomError, Customs
+from rnw.messages import say
 from rnw.model import CellClass
 from rnw.rng import derive_seed
 
@@ -86,18 +87,10 @@ def check(plan: Plan, customs: Customs) -> None:
     named = {key for keys in places.values() for key in keys}
     wrong = sorted(key for key, _ in customs.edits.materials if key not in land)
     if wrong:
-        message = (
-            f"The edits mark {len(wrong)} place(s) that are no location of ordinary land in this "
-            f"world, such as {wrong[0]}; they belong to another land"
-        )
-        raise CustomError(message)
+        raise CustomError(say("custom.marks_elsewhere", count=len(wrong), place=wrong[0]))
     unknown = sorted(key for key, _ in customs.edits.names if key not in named)
     if unknown:
-        message = (
-            f"The edits rename {len(unknown)} place(s) this world does not have, such as "
-            f"{unknown[0]}; they belong to another land"
-        )
-        raise CustomError(message)
+        raise CustomError(say("custom.renames_elsewhere", count=len(unknown), place=unknown[0]))
 
 
 def marked_materials(plan: Plan, biomes: CellBiomes) -> CellBiomes:

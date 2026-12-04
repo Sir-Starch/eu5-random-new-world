@@ -44,6 +44,7 @@ from rnw.customs import (
     EDITS_FILE,
     NAMES_FILE,
     CustomError,
+    Customs,
     Edits,
     NameLists,
     parse_edits,
@@ -60,6 +61,7 @@ from rnw.record import Manifest, NewerFormatError, Record, RecordError, output_e
 from rnw.settings import AMERICA, SettingsError, build_settings
 
 if TYPE_CHECKING:
+    from collections.abc import Iterable
     from pathlib import Path
 
 RECORD: Final[str] = "world.json"
@@ -398,6 +400,23 @@ def custom_edits(data: Path, world: World) -> Edits | None:
     with contextlib.suppress(OSError, CustomError):
         return parse_edits((folder(data, world) / EDITS_FILE).read_bytes())
     return None
+
+
+def find_custom(data: Path, worlds: Iterable[World], *, names: int = 0, edits: int = 0) -> Customs:
+    """The name lists with id ``names`` and the edits with id ``edits`` that some world of the
+    library holds, for a code that names them but whose document is not at hand; each part is
+    empty when none holds it (or its id is 0)."""
+    found_names, found_edits = NameLists(), Edits()
+    for world in worlds:
+        if names and not found_names:
+            held = custom_names(data, world)
+            if held is not None and held.id == names:
+                found_names = held
+        if edits and not found_edits:
+            held_edits = custom_edits(data, world)
+            if held_edits is not None and held_edits.id == edits:
+                found_edits = held_edits
+    return Customs(found_names, found_edits)
 
 
 def regional_masks(data: Path, world: World) -> dict[str, LandMask]:

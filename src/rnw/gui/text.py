@@ -864,6 +864,23 @@ STRINGS: Final[dict[str, str]] = {
     ),
     "part.peoples": "new peoples",
     "part.resources": "new resources",
+    "part.edits": "your marks and names",
+    "material.goods_gold": "Gold",
+    "material.silver": "Silver",
+    "material.gems": "Gems",
+    "material.pearls": "Pearls",
+    "custom.missing": (
+        "The code names name lists or edits that are not in your library, so they are left out."
+    ),
+    "custom.real_americas": (
+        "The real Americas keep the game's own names and resources: there is nothing to write "
+        "your own into."
+    ),
+    "custom.old_epoch": (
+        "Marks and renames need a world made by the current generator (epoch {needed}); this "
+        "world was made by epoch {epoch}."
+    ),
+    "custom.nothing": "Nothing has changed yet: mark a location or rename a place first.",
     "part.peoples.button": "New peoples",
     "part.resources.button": "New resources",
     "part.peoples.tip": (

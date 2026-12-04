@@ -92,3 +92,25 @@ def test_the_widest_wall_still_fits_the_location_budget() -> None:
     assert controls.estimated_locations(narrow) == controls.estimated_locations(
         build_settings("wall", {"new_world": {"wall_width_permille": 100}})
     )
+
+
+def test_every_ordinary_resource_is_in_exactly_one_family() -> None:
+    from rnw.settings import ALL_RESOURCE_FIELDS  # noqa: PLC0415
+
+    listed = [name for _family, names in controls.RESOURCE_FAMILIES for name in names]
+    assert sorted(listed) == sorted(ALL_RESOURCE_FIELDS)
+    assert len(listed) == len(set(listed))
+    assert all(names for _family, names in controls.RESOURCE_FAMILIES)
+
+
+def test_a_resource_slider_knows_its_family_and_other_settings_have_none() -> None:
+    families = {
+        control.key: controls.resource_family(control)
+        for control in controls.CONTROLS
+        if control.section == "resources"
+    }
+    assert families["resources.iron"] == "mines"
+    assert families["resources.wheat"] == "food"
+    assert set(families.values()) == {family for family, _ in controls.RESOURCE_FAMILIES}
+    assert controls.resource_family(controls.BY_KEY["new_world.precious_permille"]) == "precious"
+    assert controls.resource_family(controls.BY_KEY["new_world.land_permille"]) is None

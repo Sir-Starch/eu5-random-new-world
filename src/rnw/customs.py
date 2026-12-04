@@ -29,6 +29,7 @@ import unicodedata
 from dataclasses import dataclass
 from typing import Final, cast
 
+from rnw.messages import say
 from rnw.names import name_key
 from rnw.settings import ALL_RESOURCE_FIELDS
 
@@ -52,18 +53,18 @@ _EDGE_MARKS: Final[str] = "-'\u2019"
 
 
 class CustomError(ValueError):
-    """A document that is damaged, too large, or not one this generator reads."""
+    """A document that is damaged, too large, or not one this generator reads, or a name that
+    cannot be written. What a player can fix (a name, an edit of another land) carries a
+    ``messages.say`` message, so that the window tells it in its own language."""
 
 
 def clean_name(text: str) -> str:
     """A name as the world writes it: one line, single spaces, composed form; or raise."""
     name = " ".join(unicodedata.normalize("NFC", text).split())
     if not name:
-        message = "A name cannot be empty"
-        raise CustomError(message)
+        raise CustomError(say("custom.empty"))
     if len(name) > MAX_NAME_LENGTH:
-        message = f"A name is at most {MAX_NAME_LENGTH} characters: {name[:12]}…"
-        raise CustomError(message)
+        raise CustomError(say("custom.long", name=name[:12], limit=MAX_NAME_LENGTH))
     for char in name:
         if not (
             char.isalpha()
@@ -71,16 +72,11 @@ def clean_name(text: str) -> str:
             or char in _ALLOWED_PUNCTUATION
             or unicodedata.category(char).startswith("M")
         ):
-            message = (
-                f"A name takes letters, digits, spaces, hyphens, apostrophes and dots, not {char!r}"
-            )
-            raise CustomError(message)
+            raise CustomError(say("custom.char", char=char, name=name[:12]))
     if not any(char.isalpha() for char in name):
-        message = f"A name needs a letter: {name}"
-        raise CustomError(message)
+        raise CustomError(say("custom.letter", name=name[:12]))
     if name[0] in _EDGE_MARKS + "." or name[-1] in _EDGE_MARKS:
-        message = f"A name cannot begin or end with a mark: {name}"
-        raise CustomError(message)
+        raise CustomError(say("custom.edge", name=name[:12]))
     return name
 
 

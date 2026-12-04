@@ -3913,3 +3913,71 @@ text = '''EU5を起動してください。{tick} そのあと{year}年で新し
 ["next_unknown.year"]
 source = "db8d6905f30db99d"
 text = '''{tick} EU5を起動してからまだゲームを始めていなければ、別のプレイセットに切り替えて戻し、{year}年で新しいゲームを始めてください。始めていた場合は、先にEU5を再起動してください。'''
+
+["error.customs.gone"]
+source = "cbc5a260b3fa4b6b"
+text = '''このワールドは独自の名前リストまたは編集で作られましたが、ライブラリにはもうありません。ワールドを作るには、ワールドファイルを開き直してください。'''
+
+["error.custom.empty"]
+source = "03ca7ff7473b0bb9"
+text = '''名前は空にできません。'''
+
+["error.custom.long"]
+source = "68195e4e172659cc"
+text = '''名前は{limit}文字までです：{name}…'''
+
+["error.custom.char"]
+source = "18213c11c3e064b2"
+text = '''名前に使えるのは文字、数字、スペース、ハイフン、アポストロフィ、ピリオドです。{char}は使えません（{name}…）。'''
+
+["error.custom.letter"]
+source = "3d605465e739e82a"
+text = '''名前には文字が1つ必要です：{name}'''
+
+["error.custom.edge"]
+source = "4db0a51de2d8a0f8"
+text = '''名前の先頭と末尾にハイフン、アポストロフィ、ピリオドは使えません：{name}'''
+
+["error.custom.marks_elsewhere"]
+source = "61de0ca84301556a"
+text = '''あなたの印は、このワールドの通常の陸地ではない{count}か所のロケーション（例：{place}）を指しています。これらは別の陸地用に作られたものです。それらが属するワールドから作り直してください。'''
+
+["error.custom.renames_elsewhere"]
+source = "221a3b7fae623e0a"
+text = '''あなたの名前変更は、このワールドにない{count}か所（例：{place}）を指しています。これらは別の陸地用に作られたものです。それらが属するワールドから作り直してください。'''
+
+["part.edits"]
+source = "1792d45fa8050bf2"
+text = '''あなたの印と名前'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''金'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''銀'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''宝石'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''真珠'''
+
+["custom.missing"]
+source = "a9abd084e3999f44"
+text = '''コードが指す名前リストまたは編集がライブラリにないため、除外されます。'''
+
+["custom.real_americas"]
+source = "8b59129bdb0d83a0"
+text = '''実在のアメリカ大陸はゲーム本来の名前と資源のままなので、独自のものを書き込む先がありません。'''
+
+["custom.old_epoch"]
+source = "048884f85382dc2e"
+text = '''印と名前変更には、現在のジェネレーター（エポック{needed}）で作られたワールドが必要です。このワールドはエポック{epoch}で作られました。'''
+
+["custom.nothing"]
+source = "36ca59f0cd4042ff"
+text = '''まだ何も変更されていません。先にロケーションに印を付けるか、場所の名前を変更してください。'''

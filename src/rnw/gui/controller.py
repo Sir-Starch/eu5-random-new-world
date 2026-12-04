@@ -31,6 +31,9 @@ from rnw import (
     worldfile,
     worldname,
 )
+from rnw import (
+    customs as customs_module,
+)
 from rnw.african_realms import REALM_TAGS, REALMS
 from rnw.app import (
     candidates,
@@ -53,12 +56,14 @@ from rnw.app import (
     surroundings,
     transfer,
 )
+from rnw.app.custom_draft import Draft
 from rnw.app.discovery import GameInstall, Profile
 from rnw.app.library import Placement
 from rnw.app.session import GameState
 from rnw.app.worldcode import (
     WorldCode,
     WorldCodeError,
+    customised,
     decode,
     encode,
     random_seed,
@@ -66,6 +71,7 @@ from rnw.app.worldcode import (
     rolled,
     with_new_seed,
 )
+from rnw.customs import NAME_KINDS, CustomError, Customs, Edits, NameLists
 from rnw.eu5_map import DEFINITIONS
 from rnw.geography import read_locations
 from rnw.gui import mapstyle, phases
@@ -117,6 +123,8 @@ if TYPE_CHECKING:
 SEED_MAX: Final[int] = (1 << 64) - 1
 ERROR_LOG: Final[str] = "last-error.log"
 NEW: Final[str] = "new"
+# What a version made by marks and renames is called (the other versions' are ``rnw.layers.PARTS``).
+EDITS_PART: Final[str] = "edits"
 # The target of the task that cuts the editor's area (the template's target is its file).
 EDITOR: Final[str] = "editor"
 # The editor's fantasy lands (``Controller.make_fantasy_land``), in the data folder, and how many
@@ -302,6 +310,13 @@ class Controller:
         self._comparing: set[tuple[str, str]] = set()
         self._playset: dict[tuple[str, str], tuple[float, playset.Check | None]] = {}
         self.runs: int = 0
+        # What the player writes into the world (``rnw.customs``): the name lists belong to the
+        # new world's settings; the edits belong to one land and are loaded with a world's
+        # settings (``edit_selected``), never kept across a new land.
+        self.name_lists: NameLists = NameLists()
+        self.edits: Edits = Edits()
+        # The marks and renames being made on the selected world (``rnw.app.custom_draft``).
+        self._draft: Draft | None = None
         self.land_mask: LandMask | None = None
         # The images the other continents' lands are drawn from, by the continent's key.
         self.regional_masks: dict[str, LandMask] = {}
@@ -730,6 +745,7 @@ class Controller:
             self.mode = None
             self.origin = ""
             self.preset = name
+            self.edits = Edits()
             continents = self._continent_document()
             scenario = self.scenario()
             self.changes = (
@@ -746,6 +762,7 @@ class Controller:
         """Choose Random or Total Chaos: a world type is drawn now and with each new seed."""
         if mode in random_types.MODES:
             self.mode = mode
+            self.edits = Edits()
             self.other_changes, self.notice = self._keep_continents(), ""
             self._forget_drawings()
             self._draw()
@@ -791,6 +808,8 @@ class Controller:
             return text("bad_seed")
         if not 0 <= seed <= SEED_MAX:
             return text("bad_seed")
+        if seed != self.seed:
+            self.edits = Edits()
         self.seed = seed
         _ = self.other_changes.pop("rolls", None)
         self.notice = ""
@@ -801,6 +820,7 @@ class Controller:
         """A new random seed, on a land of its own: every roll goes back to 0. Random draws its
         world type again; Total Chaos keeps its values, which it draws only when chosen."""
         self.seed = random_seed()
+        self.edits = Edits()
         _ = self.other_changes.pop("rolls", None)
         self.notice = ""
         if self.mode == random_types.RANDOM:
@@ -820,6 +840,7 @@ class Controller:
         while seed in previous:
             seed = (seed + 1) % (SEED_MAX + 1)
         self.seed = seed
+        self.edits = Edits()
         _ = self.other_changes.pop("rolls", None)
         self.notice = ""
         self._changed()
@@ -838,9 +859,10 @@ class Controller:
             return text("outside_range", names=names)
         self.mode, self.preset, self.seed = None, code.preset, code.seed
         self._use_origin(code)
+        notices: list[str] = []
+        self._take_customs(code, other, keep_edits=True, notices=notices)
         self.other_changes = other
         self._regional_drafts.clear()
-        notices: list[str] = []
         self.algorithm = epoch.CURRENT
         if reproduces(code):
             pass
@@ -1036,6 +1058,14 @@ class Controller:
                 merged.update(cast("dict[str, object]", fields))
         if not self.continent_selection()["america"]:
             _ = document.pop("mask", None)
+        _ = document.pop("custom", None)
+        held = {
+            name: found
+            for name, found in (("names", self.name_lists.id), ("edits", self.edits.id))
+            if found
+        }
+        if held:
+            document["custom"] = held
         return document or None
 
     def world_code(self) -> WorldCode:
@@ -1281,6 +1311,8 @@ class Controller:
         self.mode, self.preset = None, code.preset
         self._use_origin(code)
         self.changes = {k: v for k, v in shown.items() if controls.BY_KEY[k].allows(v)}
+        # A new seed is another land: the name lists come along, the marks and renames do not.
+        self._take_customs(code, other, keep_edits=False, world=world)
         self.other_changes = other
         _ = self.other_changes.pop("rolls", None)
         self.land_mask = library.land_mask(self.data, world)
@@ -1342,14 +1374,192 @@ class Controller:
         self.algorithm = self.world_epoch(world) or epoch.CURRENT
         self._use_origin(code)
         self.changes = {k: v for k, v in shown.items() if controls.BY_KEY[k].allows(v)}
+        notices: list[str] = []
+        self._take_customs(code, other, keep_edits=True, world=world, notices=notices)
         self.other_changes = other
         self._regional_drafts.clear()
         self.land_mask = library.land_mask(self.data, world)
         self.regional_masks = library.regional_masks(self.data, world)
-        self.notice = ""
+        self.notice = " ".join(notices)
         self.selection = NEW
         self._changed()
         return None
+
+    # -- the player's names and marks (rnw.customs) --------------------------------------------
+
+    def _take_customs(
+        self,
+        code: WorldCode,
+        other: dict[str, object],
+        *,
+        keep_edits: bool,
+        world: World | None = None,
+        notices: list[str] | None = None,
+    ) -> None:
+        """Take the name lists, and the edits when ``keep_edits``, that ``code`` names out of
+        ``other`` (its sections the controls do not hold) and into the page. Their documents are
+        in ``world``'s folder or in some other world's of the library; one that is nowhere is
+        left out, and the notice says so (the code the page makes then names no such document)."""
+        _ = other.pop("custom", None)
+        held = code.settings().custom
+        found = library.find_custom(
+            self.data,
+            [*([world] if world is not None else []), *self.worlds],
+            names=held.names,
+            edits=held.edits if keep_edits else 0,
+        )
+        self.name_lists, self.edits = found.names, found.edits
+        missing = (held.names and not found.names) or (
+            keep_edits and held.edits and not found.edits
+        )
+        if missing and notices is not None:
+            notices.append(text("custom.missing"))
+
+    def customs_problem(self) -> str | None:
+        """Why the player's names and marks cannot go into the world chosen now, or None: the real
+        Americas keep the game's own names and resources."""
+        others = any(on for key, on in self.continent_selection().items() if key != AMERICA)
+        if self.value("new_world.keep_geography") and not others:
+            return text("custom.real_americas")
+        return None
+
+    def set_name_list(self, kind: str, raw: str) -> str | None:
+        """Take the names typed for one kind of place (one a line); returns what is wrong with
+        them, or None. A list with a name that cannot be written is not taken."""
+        if kind not in NAME_KINDS:
+            return None
+        lines = {name_kind: list(self.name_lists.of(name_kind)) for name_kind in NAME_KINDS}
+        lines[kind] = raw.splitlines()
+        try:
+            self.name_lists = customs_module.name_lists(lines)
+        except CustomError as error:
+            return explain(error)
+        self.notice = ""
+        self._changed()
+        return None
+
+    def clear_name_lists(self) -> None:
+        """Take every name list back: the peoples invent all their names again."""
+        if self.name_lists:
+            self.name_lists = NameLists()
+            self._changed()
+
+    def edits_problem(self, world: World) -> str | None:
+        """Why marks and renames cannot be made on ``world``, or None: a world is edited by
+        making a version of it, which needs its land, the epoch that has them and its own edits."""
+        problem = self.version_problem(world) or self.resources_problem(world)
+        if problem is not None:
+            return problem
+        made = self.world_epoch(world) or epoch.CURRENT
+        if made < epoch.CUSTOM_WORDS:
+            return text("custom.old_epoch", epoch=made, needed=epoch.CUSTOM_WORDS)
+        try:
+            _ = service.required_customs(self.data, world)
+        except service.CustomsError as error:
+            return explain(error)
+        return None
+
+    def edit_draft(self, world: World) -> Draft | None:
+        """The marks and renames being made on ``world``: the world's own edits until the player
+        changes something; None when the world's edits are gone from the library."""
+        if self._draft is not None and self._draft.world == world.id:
+            return self._draft
+        try:
+            held = service.required_customs(self.data, world).edits
+        except service.CustomsError:
+            return None
+        self._draft = Draft.of(world.id, held)
+        return self._draft
+
+    def mark_locations(self, keys: Collection[str], material: str | None) -> str | None:
+        """Mark locations of the selected world with a raw material, or (None) take their marks
+        back; returns what is wrong, or None."""
+        world = self.selected_world()
+        draft = None if world is None else self.edit_draft(world)
+        if draft is None:
+            return None
+        try:
+            _ = draft.mark(keys, material)
+        except CustomError as error:
+            return explain(error)
+        self._changed()
+        return None
+
+    def rename_place(self, key: str, name: str | None) -> str | None:
+        """Rename a place of the selected world, or (empty or None) take its rename back."""
+        world = self.selected_world()
+        draft = None if world is None else self.edit_draft(world)
+        if draft is None:
+            return None
+        try:
+            draft.rename(key, name)
+        except CustomError as error:
+            return explain(error)
+        self._changed()
+        return None
+
+    def discard_edits(self) -> None:
+        """Take back every mark and rename made since the world was opened."""
+        if self._draft is not None:
+            self._draft.discard()
+            self._changed()
+
+    def apply_edits(self, *, keep_both: bool = False) -> str | None:
+        """Make a version of the selected world with the marks and renames of the draft, on the
+        same land and rolls; returns why not, or None. As a new version of any kind, a world in
+        the game is replaced in the game by it unless ``keep_both``."""
+        world = self.selected_world()
+        if self.busy:
+            return text("ready_busy")
+        if world is None:
+            return None
+        request = self._edits_request(world)
+        if isinstance(request, str):
+            return request
+        profile, generator = request.profile, self.generator
+
+        def work(progress: Progress) -> service.Result:
+            result = generator(request, progress)
+            if profile is not None and not keep_both and result.world.id != world.id:
+                service.remove_from_game(world.folder, profile)
+            return result
+
+        return self._run(Task.REROLL, world.id, work)
+
+    def _edits_request(self, world: World) -> service.Request | str:
+        """The version of ``world`` the draft makes, or why it cannot be made."""
+        if self.game is None:
+            return text("ready_no_game")
+        draft = self.edit_draft(world)
+        problem = self.edits_problem(world)
+        if problem is not None or draft is None:
+            return problem or text(ERROR + "customs.gone")
+        if not draft.changed:
+            return text("custom.nothing")
+        made = self.world_epoch(world) or epoch.CURRENT
+        try:
+            held = service.required_customs(self.data, world)
+            changed = draft.edits()
+            code = self._in_epoch(customised(decode(world.code), edits=changed.id), made)
+            drawn = service.required_land_mask(self.data, world)
+            regional = service.required_regional_masks(self.data, world)
+        except (WorldCodeError, service.LandImageError, CustomError) as error:
+            return explain(error)
+        profile = self.profile if self.placement(world) is Placement.IN_GAME else None
+        return service.Request(
+            game=self.game,
+            code=code,
+            data=self.data,
+            profile=profile,
+            install=profile is not None,
+            show_new_world=self.shown(world),
+            parent=world.id,
+            part=EDITS_PART,
+            land_mask=drawn,
+            regional_masks=regional,
+            customs=Customs(held.names, changed),
+            algorithm=made,
+        )
 
     # -- versions of a world -------------------------------------------------------------------
 
@@ -1502,6 +1712,8 @@ class Controller:
             return text("ready_no_game")
         if self.install and self.profile is None:
             return text("ready_no_profile")
+        if code is None and (self.name_lists or self.edits):
+            return self.customs_problem() or self._choices_problem(code)
         return self._choices_problem(code)
 
     def _choices_problem(self, code: WorldCode | None = None) -> str | None:
@@ -2085,6 +2297,7 @@ class Controller:
             show_new_world=self.preferences.show_new_world,
             land_mask=drawn.get(AMERICA),
             regional_masks={key: mask for key, mask in drawn.items() if key != AMERICA},
+            customs=Customs(self.name_lists, self.edits),
             output_folder=self.output_folder,
             world_file=self.world_file,
             algorithm=self.algorithm,

@@ -209,6 +209,50 @@ GROUPS: Final[tuple[str, ...]] = (
     "peoples",
     "resources",
 )
+# The ordinary resources by what they are, as the game's own goods files group them (the
+# ``03_food`` goods; the plantation and luxury goods of ``00_raw_materials`` and
+# ``01_plantation_goods``; what is mined; what is felled or gathered) [V-LOCAL 1.4.9]. The Resources
+# tab and the picker that marks a location show them in these families, in this order, and the
+# precious ones (``PRECIOUS_FAMILY``) after them. Every ordinary resource is in exactly one.
+RESOURCE_FAMILIES: Final[tuple[tuple[str, tuple[str, ...]], ...]] = (
+    (
+        "food",
+        (
+            "wheat", "rice", "millet", "maize", "potato", "legumes", "fruit", "olives", "fish",
+            "livestock", "horses", "wool", "beeswax", "wild_game", "fur",
+        ),
+    ),
+    (
+        "luxury",
+        (
+            "cotton", "sugar", "tobacco", "tea", "coffee", "cocoa", "pepper", "cloves", "chili",
+            "saffron", "wine", "silk", "dyes", "fiber_crops", "incense", "camels", "elephants",
+        ),
+    ),
+    (
+        "mines",
+        (
+            "iron", "copper", "tin", "lead", "coal", "marble", "stone", "alum", "mercury",
+            "saltpeter",
+        ),
+    ),
+    ("gathered", ("lumber", "clay", "sand", "salt", "amber", "ivory", "medicaments")),
+)  # fmt: skip
+PRECIOUS_FAMILY: Final[str] = "precious"
+RESOURCE_FAMILY_OF: Final[dict[str, str]] = {
+    name: family for family, names in RESOURCE_FAMILIES for name in names
+}
+
+
+def resource_family(control: Control) -> str | None:
+    """The family a resource's slider belongs to, or None for a setting that is no resource."""
+    if control.key == "new_world.precious_permille":
+        return PRECIOUS_FAMILY
+    if control.section == "resources":
+        return RESOURCE_FAMILY_OF[control.field]
+    return None
+
+
 # The checkboxes the new-world page holds itself: the oceans, the reveal and the resource pool.
 PAGE_OPTIONS: Final[frozenset[str]] = frozenset(
     {"expand_oceans", "reveal_at_start", "keep_geography", "world_resources", "scenario"}
