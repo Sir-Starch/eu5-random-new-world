@@ -5,6 +5,7 @@
   import { onDestroy, onMount, untrack, type Snippet } from "svelte";
   import { app, grouped, t } from "../lib/app.svelte";
   import { LAND, developmentText, type Facts } from "../lib/atlas";
+  import { landKeys, pinColour, placeIndex, strokeMode } from "../lib/editing";
   import { loadAtlas, releaseAtlas } from "../lib/atlasCache";
   import {
     between,
@@ -63,12 +64,21 @@
   let frame = 0;
   let animation = 0;
   let drag = $state<{ x: number; y: number; cam: Camera; moved: boolean } | null>(null);
+  // A brush stroke: the locations it has crossed (by key), and whether it paints or takes marks back.
+  let stroke: { keys: Set<string>; mode: "paint" | "erase"; x: number; y: number } | null = null;
   let observer: ResizeObserver | null = null;
   let theme: Theme = { ink: [10, 12, 16], accent: [220, 174, 90], ground: [20, 23, 27], rule: [85, 88, 94] };
 
   const atlas = $derived(session.atlas);
   const facts = $derived<Facts | null>(atlas ? atlas.facts(session.pinned >= 0 ? session.pinned : hover) : null);
   const hoverFacts = $derived<Facts | null>(atlas && hover >= 0 ? atlas.facts(hover) : null);
+
+  // Editing a finished world: the edit tab paints raw materials with a brush; the marks stay on the
+  // map as pins (applied ones filled, those not applied yet ringed).
+  const edits = $derived(!compact && app.worldTab === "edit" ? (app.now?.world?.edits ?? null) : null);
+  const editing = $derived(!!edits && !edits.problem);
+  const painting = $derived(editing && !!session.brush);
+  const pins = $derived(editing ? edits : null);
 
   // The card of a pinned location: its facts, and for a revealed world the society behind its
   // country (traits, chronicle, relations) and the history of its region.
@@ -190,7 +200,10 @@
     if (!renderer || !atlas) return;
     renderer.draw(cam, session.overlays, theme);
     const context = labelCanvas?.getContext("2d");
-    if (context) drawLabels(context, cam, view, window.devicePixelRatio || 1);
+    if (context) {
+      drawLabels(context, cam, view, window.devicePixelRatio || 1);
+      drawPins(context, cam, view);
+    }
     drawMinimapView();
   }
 
@@ -434,6 +447,39 @@
     }
   }
 
+  /** The marks of the world being edited, over the map: filled once applied, ringed until then. */
+  function drawPins(context: CanvasRenderingContext2D, camera: Camera, size: { width: number; height: number }): void {
+    const shown = pins;
+    if (!atlas || !shown) return;
+    const index = placeIndex(atlas);
+    const waiting = new Set(shown.pending?.marks ?? []);
+    const materials = app.info?.materials ?? [];
+    const r = Math.max(4, Math.min(8, 3 + camera.scale * 1.8));
+    context.lineJoin = "round";
+    for (const [key, material] of Object.entries(shown.marks)) {
+      const at = index.get(key);
+      if (!at) continue;
+      const [x, y] = atlas.centre(at.cell);
+      const [sx, sy] = toScreen(camera, x, y);
+      if (sx < -10 || sy < -10 || sx > size.width + 10 || sy > size.height + 10) continue;
+      const colour = pinColour(materials, material);
+      context.beginPath();
+      context.arc(sx, sy, r, 0, Math.PI * 2);
+      if (waiting.has(key)) {
+        context.fillStyle = "rgba(255, 251, 240, 0.78)";
+        context.fill();
+        context.lineWidth = 3;
+        context.strokeStyle = colour;
+      } else {
+        context.fillStyle = colour;
+        context.fill();
+        context.lineWidth = 1.4;
+        context.strokeStyle = "rgba(20, 16, 10, 0.9)";
+      }
+      context.stroke();
+    }
+  }
+
   // -- the minimap -------------------------------------------------------------------------------
 
   const MINI = 196;
@@ -557,16 +603,69 @@
     setCamera(zoomAt(cam, Math.exp(-delta * 0.0018), sx, sy));
   }
 
+  /** The key of the location under a screen point if it is ordinary land, else null. */
+  function landAt(sx: number, sy: number): string | null {
+    if (!atlas) return null;
+    const [ax, ay] = toAtlas(cam, sx, sy);
+    return landKeys(atlas, [atlas.cellAt(ax, ay)])[0] ?? null;
+  }
+
   function down(event: PointerEvent): void {
-    if (event.button !== 0) return;
+    // With a brush the left button paints and the right or middle one moves the map.
+    const paint = painting && event.button === 0;
+    if (event.button !== 0 && !(painting && (event.button === 1 || event.button === 2))) return;
     host.setPointerCapture(event.pointerId);
     cancelAnimationFrame(animation);
+    if (paint && edits) {
+      const [sx, sy] = local(event);
+      const key = landAt(sx, sy);
+      stroke = { keys: new Set(), mode: key ? strokeMode(edits.marks, key, session.brush) : "paint", x: sx, y: sy };
+      if (key) stroke.keys.add(key);
+      session.preview = stroke.keys.size ? paintedCells(stroke.keys) : null;
+      return;
+    }
     drag = { x: event.clientX, y: event.clientY, cam, moved: false };
+  }
+
+  /** The cells to light while a stroke is under way. */
+  function paintedCells(keys: Set<string>): Set<number> {
+    const index = atlas ? placeIndex(atlas) : null;
+    const cells = new Set<number>();
+    for (const key of keys) {
+      const at = index?.get(key);
+      if (at) cells.add(at.cell);
+    }
+    return cells;
+  }
+
+  /** Cross the locations between the last point of the stroke and this one, so a fast drag leaves no gaps. */
+  function extend(sx: number, sy: number): void {
+    if (!stroke) return;
+    const steps = Math.max(1, Math.ceil(Math.hypot(sx - stroke.x, sy - stroke.y) / 3));
+    for (let step = 1; step <= steps; step++) {
+      const key = landAt(stroke.x + ((sx - stroke.x) * step) / steps, stroke.y + ((sy - stroke.y) * step) / steps);
+      if (key) stroke.keys.add(key);
+    }
+    stroke.x = sx;
+    stroke.y = sy;
+    session.preview = paintedCells(stroke.keys);
+  }
+
+  function finishStroke(): void {
+    const done = stroke;
+    stroke = null;
+    session.preview = null;
+    if (!done?.keys.size) return;
+    void app.act("mark_locations", { keys: [...done.keys], material: done.mode === "paint" ? session.brush : null });
   }
 
   function move(event: PointerEvent): void {
     const [sx, sy] = local(event);
     pointer = { x: sx, y: sy };
+    if (stroke) {
+      extend(sx, sy);
+      return;
+    }
     if (drag) {
       const dx = event.clientX - drag.x;
       const dy = event.clientY - drag.y;
@@ -583,7 +682,11 @@
   }
 
   function up(event: PointerEvent): void {
-    if (drag && !drag.moved && atlas) {
+    if (stroke) {
+      finishStroke();
+      return;
+    }
+    if (drag && !drag.moved && atlas && !painting) {
       const [sx, sy] = local(event);
       const [ax, ay] = toAtlas(cam, sx, sy);
       const cell = atlas.cellAt(ax, ay);
@@ -623,6 +726,13 @@
         request();
       });
     }
+  });
+
+  // A mark painted or taken back, or another set of pins: draw again.
+  $effect(() => {
+    void $state.snapshot(pins?.marks);
+    void $state.snapshot(pins?.pending);
+    request();
   });
 
   $effect(() => {
@@ -729,8 +839,9 @@
     else if (event.key.toLowerCase() === "f" && !event.ctrlKey) fitAll();
     else if (event.key.toLowerCase() === "l" && !event.ctrlKey) session.overlays.labels = !session.overlays.labels;
     else if (event.key.toLowerCase() === "b" && !event.ctrlKey && !event.metaKey) session.overlays.political = !session.overlays.political;
-    else if (event.key === "Escape" && (session.pinned >= 0 || session.match)) {
-      if (session.pinned >= 0) session.pinned = -1;
+    else if (event.key === "Escape" && (painting || session.pinned >= 0 || session.match)) {
+      if (painting) session.brush = "";
+      else if (session.pinned >= 0) session.pinned = -1;
       else session.match = null;
     } else return;
     event.preventDefault();
@@ -827,7 +938,9 @@
     <div
       class="canvas-host"
       class:dragging={drag?.moved}
+      class:painting
       bind:this={host}
+      oncontextmenu={(event) => painting && event.preventDefault()}
       onwheel={wheel}
       onpointerdown={down}
       onpointermove={move}

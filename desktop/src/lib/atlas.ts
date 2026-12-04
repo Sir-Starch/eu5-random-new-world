@@ -33,6 +33,9 @@ export interface Facts {
   kind: string;
   area: string;
   region: string;
+  /** What can be renamed at this location, by the key the rename is made with: the location
+   *  itself, and (when the world names them) its province, area and region. */
+  places: Place[];
   /** The base game's region whose rules apply here, when the world names it otherwise. */
   rule: string;
   country: CountryInfo | null;
@@ -48,6 +51,12 @@ export interface Facts {
   /** Start development as the game sums its development rules, in thousandths; null in a world
    *  made before it was recorded. */
   development: number | null;
+}
+
+export interface Place {
+  kind: "location" | "province" | "area" | "region";
+  key: string;
+  name: string;
 }
 
 export interface Label {
@@ -245,6 +254,7 @@ export class WorldAtlas {
       kind: d.kinds[d.kind[cell]] ?? "land",
       area: d.area[cell],
       region: d.region[cell],
+      places: this.places(cell),
       rule: d.rule?.[cell] ?? "",
       country: owner >= 0 ? d.countries[owner] : null,
       culture: this.word("culture", d.culture[cell]),
@@ -258,6 +268,25 @@ export class WorldAtlas {
       population: d.population[cell],
       development: d.development ? d.development[cell] : null,
     };
+  }
+
+  /** The places of a location the player can rename: always the land location, and the province,
+   *  area and region the world names itself. */
+  private places(cell: number): Place[] {
+    const d = this.data;
+    const kind = d.kinds[d.kind[cell]] ?? "land";
+    if (kind !== "land" && kind !== "wasteland") return [];
+    const found: Place[] = [{ kind: "location", key: d.keys[cell], name: d.names[cell] || d.keys[cell] }];
+    const r = d.rename;
+    if (!r) return found;
+    for (const [name, key, written] of [
+      ["province", r.province_key[cell], r.province[cell]],
+      ["area", r.area_key[cell], d.area[cell]],
+      ["region", r.region_key[cell], d.region[cell]],
+    ] as const) {
+      if (key) found.push({ kind: name, key, name: written });
+    }
+    return found;
   }
 
   /** Cells sharing a lens's legend entry with ``cell`` (its country, culture...). */

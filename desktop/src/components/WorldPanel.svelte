@@ -4,6 +4,7 @@
   import { app, grouped, t, when, type WorldTab } from "../lib/app.svelte";
   import { copyImage, copyText, openPath, pickFolder, saveFile } from "../lib/native";
   import { picture } from "../lib/pictures";
+  import EditPanel from "./EditPanel.svelte";
   import Icon from "./Icon.svelte";
   import MapLegend from "./MapLegend.svelte";
   import Check from "./ui/Check.svelte";
@@ -28,8 +29,12 @@
   const tabs = $derived<{ value: WorldTab; label: string }[]>([
     { value: "world", label: t("tab.world") },
     { value: "maps", label: t("tab.maps") },
+    ...(w?.edits ? [{ value: "edit" as WorldTab, label: t("tab.edit") }] : []),
     { value: "notes", label: t("tab.notes") },
   ]);
+
+  // A world without edits to offer (a stray, the real Americas' marks) has no edit tab.
+  const tab = $derived<WorldTab>(tabs.some((entry) => entry.value === app.worldTab) ? app.worldTab : "world");
 
   const place = $derived(
     w?.placement === "in_game" ? t("list.in_game") : w?.placement === "kept" ? t("list.kept") : t("list.code_only"),
@@ -130,10 +135,10 @@
 
 {#if w}
   <div class="pane-head">
-    <Tabs label={w.name} options={tabs} value={app.worldTab} onchange={(tab) => (app.worldTab = tab)} />
+    <Tabs label={w.name} options={tabs} value={tab} onchange={(tab) => (app.worldTab = tab)} />
   </div>
 
-  {#if app.worldTab === "world"}
+  {#if tab === "world"}
     {#key w.id}
     <div class="body scroll">
       <div class="identity">
@@ -266,7 +271,7 @@
       </div>
     </div>
     {/key}
-  {:else if app.worldTab === "maps"}
+  {:else if tab === "maps"}
     {#if w.atlas && w.revealed}
       <MapLegend />
     {:else}
@@ -277,6 +282,8 @@
         {/if}
       </div>
     {/if}
+  {:else if tab === "edit"}
+    <EditPanel />
   {:else if notes}
     <div class="body notes">
       <label class="field">

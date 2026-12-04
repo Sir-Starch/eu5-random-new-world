@@ -50,10 +50,11 @@ it("shows the world resource pool checkbox on the World tab and collapsible non-
   app.newTab = "world";
   app.info = {
     groups: ["resources"],
+    resource_families: ["food"],
     controls: [
       { key: "new_world.world_resources", group: "resources", low: 0, high: 1, decimals: 0, unit: "", steps: 1000, logarithmic: false, advanced: false, toggle: true, default: 0 },
-      { key: "resources.maize", group: "resources", low: 0, high: 3, decimals: 2, unit: "×", steps: 1000, logarithmic: false, advanced: true, extra: false, default: 1 },
-      { key: "resources.wheat", group: "resources", low: 0, high: 3, decimals: 2, unit: "×", steps: 1000, logarithmic: false, advanced: true, extra: true, default: 0 },
+      { key: "resources.maize", group: "resources", low: 0, high: 3, decimals: 2, unit: "×", steps: 1000, logarithmic: false, advanced: true, extra: false, family: "food", default: 1 },
+      { key: "resources.wheat", group: "resources", low: 0, high: 3, decimals: 2, unit: "×", steps: 1000, logarithmic: false, advanced: true, extra: true, family: "food", default: 0 },
     ],
     strings: {
       "control.new_world.world_resources": "All world resources",
@@ -63,6 +64,9 @@ it("shows the world resource pool checkbox on the World tab and collapsible non-
       "control.resources.maize.about": "Weight",
       "control.resources.wheat": "Wheat",
       "control.resources.wheat.about": "Weight",
+      "family.food": "Food and animals",
+      "resources.find": "Find a resource",
+      "resources.reset_family": "Reset this group",
       "group.resources": "Resources",
       "group.resources.about": "About",
       "resources.missing": "Non-native resources",
@@ -91,7 +95,7 @@ it("shows the world resource pool checkbox on the World tab and collapsible non-
           preset: "archipelago", morocco: "", mamluks: "", require_asia_connection: false, require_vanilla_asia_connection: false,
           iberia_connection: "off", keep: [], realm_options: [], realm_names: {},
           controls: [
-            { key: "resources.alum", label: "Alum", help: "Weight", group: "resources", low: 0, high: 3, decimals: 2, unit: "×", steps: 1000, logarithmic: false, advanced: true, extra: true, default: 0 },
+            { key: "resources.alum", label: "Alum", help: "Weight", group: "resources", low: 0, high: 3, decimals: 2, unit: "×", steps: 1000, logarithmic: false, advanced: true, extra: true, family: "food", default: 0 },
           ],
           values: {
             "resources.alum": { shown: 0, position: 0, default: 0, default_position: 0, changed: false },
@@ -115,11 +119,20 @@ it("shows the world resource pool checkbox on the World tab and collapsible non-
 
   app.newTab = "advanced";
   flushSync();
-  const toggle = Array.from(document.querySelectorAll("button.extra-toggle")).find((b) => b.textContent?.includes("Non-native resources"));
+  const toggle = Array.from(document.querySelectorAll("button.more")).find((b) => b.textContent?.includes("Non-native resources"));
   expect(toggle).toBeDefined();
   expect(toggle?.textContent).toContain("1");
   expect(document.body.textContent).not.toContain("Wheat");
   (toggle as HTMLButtonElement).click();
   flushSync();
   expect(document.body.textContent).toContain("Wheat");
+  // The family names its sliders and counts the one that differs from the world type.
+  expect(document.body.textContent).toContain("Food and animals");
+  const filter = document.querySelector<HTMLInputElement>("input[type='search']");
+  expect(filter).not.toBeNull();
+  filter!.value = "mai";
+  filter!.dispatchEvent(new Event("input", { bubbles: true }));
+  flushSync();
+  expect(document.body.textContent).toContain("Maize");
+  expect(document.body.textContent).not.toContain("Wheat");
 });

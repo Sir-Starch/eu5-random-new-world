@@ -6,6 +6,8 @@
   import type { ControlInfo, ValueState } from "../lib/types";
   import { copyText, pickFolder, readText, saveFile } from "../lib/native";
   import Icon from "./Icon.svelte";
+  import NamesSection from "./NamesSection.svelte";
+  import ResourceGroup from "./ResourceGroup.svelte";
   import Check from "./ui/Check.svelte";
   import Section from "./ui/Section.svelte";
   import Tabs from "./ui/Tabs.svelte";
@@ -37,7 +39,6 @@
   const enabledKeys = $derived(Object.keys(n?.changed_by ?? {}));
   const showCover = $derived(!!n && (!n.keeps_geography || Object.keys(n.regions ?? {}).length > 0));
   let pickedContinent = $state("america");
-  let extraResourcesOpen = $state<Record<string, boolean>>({});
   const advancedContinent = $derived(
     enabledKeys.includes(pickedContinent) ? pickedContinent : (enabledKeys[0] ?? "america"),
   );
@@ -119,17 +120,12 @@
 {/snippet}
 
 {#snippet controlFields(
-  continent: string,
   members: ControlInfo[],
   values: Record<string, ValueState>,
   region?: string,
 )}
-  {@const nativeMembers = members.filter((c) => !c.extra)}
-  {@const extraMembers = members.filter((c) => c.extra)}
-  {@const extraActive = extraMembers.filter((c) => (values[c.key]?.shown ?? 0) > 0).length}
-  {@const extraOpen = !!extraResourcesOpen[continent]}
   <div class="values">
-    {#each nativeMembers as control (control.key)}
+    {#each members as control (control.key)}
       {#if values[control.key]}
         {#if control.toggle}
           <Check checked={values[control.key].shown > 0} disabled={locked}
@@ -141,26 +137,6 @@
       {/if}
     {/each}
   </div>
-  {#if extraMembers.length}
-    <div class="extra-resources">
-      <button type="button" class="extra-toggle" aria-expanded={extraOpen}
-        onclick={() => (extraResourcesOpen[continent] = !extraOpen)}>
-        <Icon name={extraOpen ? "chevronDown" : "chevronRight"} />
-        <span>{t("resources.missing")}</span>
-        {#if extraActive}<span class="count num">{extraActive}</span>{/if}
-      </button>
-      {#if extraOpen}
-        <p class="hint">{t("resources.missing.about")}</p>
-        <div class="values">
-          {#each extraMembers as control (control.key)}
-            {#if values[control.key]}
-              <ValueField {control} value={values[control.key]} disabled={locked} {region} />
-            {/if}
-          {/each}
-        </div>
-      {/if}
-    </div>
-  {/if}
 {/snippet}
 
 <div class="pane-head">
@@ -388,6 +364,8 @@
       </Section>
     {/if}
 
+    <NamesSection {locked} />
+
     <Section id="new.identity" title={t("world_identity")}>
       <label class="field">
         <span class="key">{t("seed")}</span>
@@ -460,8 +438,12 @@
         {#if members.length}
         <Section id={`new.group.${group}`} title={t(`group.${group}`)}>
           {#snippet aside()}{#if changed}<span class="changed">{t("custom_some", { count: changed })}</span>{/if}{/snippet}
-          {#if group === "resources"}<p class="hint">{t("group.resources.about")}</p>{/if}
-          {@render controlFields("america", members, n.values)}
+          {#if group === "resources"}
+            <p class="hint">{t("group.resources.about")}</p>
+            <ResourceGroup scope="america" {members} values={n.values} disabled={locked} />
+          {:else}
+            {@render controlFields(members, n.values)}
+          {/if}
         </Section>
         {/if}
       {/each}
@@ -474,8 +456,12 @@
         {#if members.length}
           <Section id={`new.advanced.${name}.${group}`} title={t(`group.${group}`)}>
             {#snippet aside()}{#if changed}<span class="changed">{t("custom_some", { count: changed })}</span>{/if}{/snippet}
-            {#if group === "resources"}<p class="hint">{t("group.resources.about")}</p>{/if}
-            {@render controlFields(name, members, region.values, name)}
+            {#if group === "resources"}
+              <p class="hint">{t("group.resources.about")}</p>
+              <ResourceGroup scope={name} {members} values={region.values} disabled={locked} region={name} />
+            {:else}
+              {@render controlFields(members, region.values, name)}
+            {/if}
           </Section>
         {/if}
       {/each}
@@ -680,31 +666,6 @@
   .values {
     display: grid;
     gap: 4px;
-  }
-  .extra-resources {
-    display: grid;
-    gap: 6px;
-    margin-top: 4px;
-    padding-top: 6px;
-    border-top: 1px solid var(--line);
-  }
-  .extra-toggle {
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    padding: 2px 0;
-    border: 0;
-    background: transparent;
-    color: var(--text-2);
-    font: 600 12px var(--font);
-    text-align: left;
-    cursor: pointer;
-  }
-  .extra-toggle:hover {
-    color: var(--text);
-  }
-  .extra-toggle :global(svg) {
-    color: var(--text-3);
   }
   .changed {
     color: var(--accent-text);

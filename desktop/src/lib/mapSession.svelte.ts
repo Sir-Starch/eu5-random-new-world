@@ -45,6 +45,8 @@ export class MapSession {
   /** What the pointer rests on in the legend or the search results, lit for a moment. */
   preview = $state.raw<Set<number> | null>(null);
   pinned = $state(-1);
+  /** The raw material the brush paints with while a world is edited ("" for none). */
+  brush = $state("");
   /** The viewer's way to bring cells into view; nothing while no viewer is shown. */
   zoomTo: (cells: Iterable<number>) => void = () => {};
 

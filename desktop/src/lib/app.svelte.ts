@@ -32,7 +32,7 @@ export type Modal =
       resolve: (answer: string | null) => void;
     };
 
-export type WorldTab = "world" | "maps" | "notes";
+export type WorldTab = "world" | "maps" | "edit" | "notes";
 export type NewTab = "world" | "advanced" | "output";
 
 /** Which side panes are shown and how wide they are; kept per machine like the theme. */

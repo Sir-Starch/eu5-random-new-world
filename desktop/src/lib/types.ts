@@ -14,7 +14,16 @@ export interface ControlInfo {
   logarithmic: boolean;
   advanced: boolean;
   extra?: boolean;
+  /** The family a resource slider belongs to (``Static.resource_families``), null for any other. */
+  family?: string | null;
   default: number;
+}
+
+/** A raw material a location can be marked with, in the order the Resources tab lists them. */
+export interface Material {
+  key: string;
+  family: string;
+  label: string;
 }
 
 export interface Static {
@@ -28,6 +37,13 @@ export interface Static {
   modes: string[];
   world_types: string[];
   groups: string[];
+  /** The families the resources are shown in, in order; the precious ones last. */
+  resource_families: string[];
+  /** Every raw material a location can be marked with. */
+  materials: Material[];
+  /** The kinds of place a name list serves, and the longest name that can be written. */
+  name_kinds: string[];
+  custom_name_limit: number;
   controls: ControlInfo[];
   quick: { name: string; levels: string[]; geography: boolean; fantasy: boolean }[];
   budget: number;
@@ -70,6 +86,7 @@ export interface NewState {
   values: Record<string, ValueState>;
   quick: Record<string, string | null>;
   keeps_geography: boolean;
+  customs: CustomsState;
   /** Exact values changed from the type's, of all continents switched on and of each. */
   changed: number;
   changed_by: Record<string, number>;
@@ -107,6 +124,27 @@ export interface NewState {
   queue_follows: boolean;
   retry: boolean;
   retry_enabled: boolean;
+}
+
+/** The player's own names on the new-world page: why they cannot be used, the name lists by kind
+ *  of place and the marks and renames the page carries from a world. */
+export interface CustomsState {
+  problem: string | null;
+  lists: Record<string, string[]>;
+  edits: { marks: number; renames: number };
+  /** The page carries edits of another land than the one chosen now; they are left out. */
+  edits_left_out: boolean;
+}
+
+/** The marks and renames being made on a world (``Controller.edit_draft``). */
+export interface EditsState {
+  /** Why none can be made now (another epoch, the real Americas, gone files), or null. */
+  problem: string | null;
+  marks: Record<string, string>;
+  names: Record<string, string>;
+  pending?: { marks: string[]; names: string[] };
+  counts?: { marks: number; renames: number; marks_changed: number; renames_changed: number };
+  changed?: boolean;
 }
 
 export interface LibraryEntry {
@@ -186,6 +224,7 @@ export interface WorldState {
   /** Why no version of this world can be made (another algorithm epoch), or null. */
   version_problem: string | null;
   resources_problem: string | null;
+  edits: EditsState;
   task: WorldTask | null;
   told: string;
   compare: boolean;
@@ -341,6 +380,10 @@ export interface AtlasBundle {
   kind: number[];
   area: string[];
   region: string[];
+  /** The places the player can rename: each location's province name and the keys of its
+   *  province, area and region ("" where the world does not name it); null in a world made before
+   *  they were recorded. */
+  rename?: { province: string[]; province_key: string[]; area_key: string[]; region_key: string[] } | null;
   /** Each location's region by the base game's name, whose rules apply there, when the world
    *  names it otherwise; empty strings in a world made before region keys were recorded. */
   rule?: string[];
