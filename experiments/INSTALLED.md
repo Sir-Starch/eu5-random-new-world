@@ -6,6 +6,19 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-04, **1.4.0 development / epoch 65 — the Fantasy continent world type** (C572, 1aaf5f5).
+[V-EXEC] Installed `rnw_exp_world_nmbzkqpmkh` for EU5 1.4.9 / build 26655995: Fantasy continent,
+America only, seed 7, code `RNW1-04400-00000-00000-70420-0040B-3F0`, made in 233 s; the invented
+continent lies whole with sea all round, 3,384 generated locations (26,869 in all). The installed
+copy verifies all 911 files; the ten existing mods and the profile's root files are unchanged.
+No playset, save or preference edit; no EU5 launch or control by the agent. NOT GAME VALIDATED.
+
+The updated `rnw_exp_hub` (the world type and the editor's Fantasy continent block in both
+windows) passed both offscreen Wine self-tests and the installed-file check. Candidate
+`local_data/hub-updates/1.4.0-1796346638796034711/rnw_exp_hub`. Backup
+`.rnw-hub-backups/1.4.0-1796346692601049122`. Windows wheel SHA-256
+`cdf6988ee897670c6d900d041316b5b7acefd8486bc16248e0dd35737e23d743`.
+
 2026-12-04, **1.4.0 development / epoch 65 — scattered worlds stay scattered in a fantasy shape**
 (C571, 0b9efd7). [V-EXEC] The updated `rnw_exp_hub` passed both offscreen Wine self-tests and the
 installed-file check. Candidate `local_data/hub-updates/1.4.0-1796341524703884451/rnw_exp_hub`.
