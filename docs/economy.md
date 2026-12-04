@@ -118,6 +118,29 @@ the 1.1.0 cycle has epoch 60. The weighted candidate and generator hub are
 installed as recorded in [INSTALLED](../experiments/INSTALLED.md). These are offline
 construction/output checks, with no EU5 launch or gameplay observation.
 
+## Marks on single locations (1.4.0, epoch 65)
+
+A player can give a location another raw material after the world is made
+([guide](generator-guide.md#mark-resources-and-rename-places-on-a-finished-world)). The mark is
+kept with the land it was made on (`Edits.land`, `layers.land_key`) and applied once, in
+`lay_customs`, where the biomes are still a plan of cells, so every reader after it (the location
+templates, the places, the peoples, the atlas) sees the marked material and no repair layer follows.
+A mark overrides the draw for that location only: the material is accepted on any ordinary land
+location, so inland fish and pearls pass the validators; the weights of the Resources sliders still
+shape every other location, and marks are not counted when a pool is calibrated. A key the world does
+not have, or edits of another land, stop the export with the key or `custom.other_land`. Without
+marks the output is unchanged.
+
+[V-EXEC, 2026-12-04] On EU5 1.4.9 / Steam build 26655995, continents seed 424242 was exported
+three times: without edits (909 files), and twice with name lists of 90 names, eight marks (fish,
+pearls, gold, silver, gems, camels, lumber, saltpeter on locations that drew other materials) and
+six renames (two locations, two provinces, an area and a region in Cyrillic and Japanese
+scripts), 911 files each. The two edited exports are equal in every file but `.metadata`, which names the
+folder; every mark reads in `location_templates.txt`; a renamed location reads as typed in the
+localization of every language; and the atlas names the renamed places. With no edits the pending epoch-65 reference world
+and the frozen epoch-64 reference are byte for byte unchanged. Offline construction and output
+checks, with no EU5 launch.
+
 ## Research limits and possible refinements
 
 - Additional authored buildings and more detailed economy behavior are possible future scope. Existing technology, empires and royal roads are implemented; vanilla institutions spread through the normal game mechanisms.

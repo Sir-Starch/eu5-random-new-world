@@ -195,7 +195,14 @@ bar); their widths are kept per machine. The status bar shows the game and profi
 task and the machine's resources. For a world, the middle is its map, or its mod picture with
 Reveal while the map is covered; the inspector's tabs are World (name, favourite, place in the
 game with add/remove and folder, advice, then folding sections for details and check,
-visibility, Create a version, Share and export; delete last), Maps and Notes. For the new world,
+visibility, Create a version, Share and export; delete last), Maps, Edit and Notes. The Edit tab
+(`EditPanel.svelte`) holds a brush chosen from the raw materials by family, the names of the pinned
+location's places to change, the list of changes not applied yet, and **Apply as a new version**;
+the map (`MapViewer.svelte`) paints a stroke of locations with the brush (right or middle button
+pans) and draws the marks as pins, filled once applied and ringed until then. The new world's World
+tab has a **Your names and marks** section (`NamesSection.svelte`, a list for each kind of place),
+and Advanced → Resources (`ResourceGroup.svelte`, `ui/Fold.svelte`) folds its sliders by family
+with a filter and a reset for each family. For the new world,
 the middle shows its land: continent sketches to pick from (the chosen one is marked, each has
 Add to queue; with Africa or Oceania switched on each sketch is the whole map, the generated
 continents in the colours of a world's picture over the darker lands kept from the game, planned

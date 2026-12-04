@@ -334,6 +334,14 @@ does), segment into the source's digraphs (`tl`, `tz`, `ts`, `ch`, `sh`, `kw`, `
 agreement and, more importantly, read by eye for naturalness; the measured agreement is recorded
 as a claim, not used as a gate.
 
+**Names the player writes (epoch 65, `rnw.customs`).** A name from the player's lists or a rename
+is written as typed in every language, not transliterated as a whole: a word of another script or
+made of digits stays as typed (`translit.kept_as_typed`), and a Latin word goes through the
+language's transliteration as a generated name does. A name is cleaned to NFC with single spaces,
+at most 32 characters of letters, digits, spaces, hyphens, apostrophes and dots, and the characters
+the game's text format reads as markup (`$ [ ] # @ |`, quotes, a backslash and control characters)
+are refused, so a name cannot alter a localization file.
+
 ## 5. Implementation record (2026-10-24)
 
 Done (2026-10-24):

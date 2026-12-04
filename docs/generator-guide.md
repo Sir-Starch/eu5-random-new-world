@@ -360,6 +360,11 @@ Climate and terrain still guide placement. These settings change resource distri
 production per location stays the same. If none of the enabled resources suits a
 location, generation stops and explains the problem.
 
+The sliders stand in families (food and animals, cash crops and luxuries, metals, stone and fuel,
+forest and gathered goods, precious goods). Each family folds, shows how many of its sliders differ
+from the world type and puts them back with one button; the box above them finds a resource by
+name.
+
 **Reset** restores one slider to 1× (or 0× for a non-native resource when **All world resources**
 is off). **Reset all to the world type** restores the chosen world type's settings. Resource
 settings are included in the world code.
@@ -370,6 +375,35 @@ Horses in America), either tick **All world resources** for that continent on th
 **Non-native resources** inside **Advanced → Resources** to turn on only specific goods. Added
 goods are still placed according to their worldwide vanilla climates, vegetation, topography,
 and coastal/inland habitats.
+
+### Your own names
+
+**World → Your names and marks** takes a list of names for each kind of place: locations,
+provinces, areas and regions, one name on each line (**Import a text file…** adds the lines of a
+file). The peoples draw from your list first, in an order the seed decides, before the generator
+invents any; places beyond your list keep generated names. A name has up to 32 characters:
+letters, digits, spaces, hyphens, apostrophes and dots. It is written as you type it in every
+language (letters of other scripts stay as they are; Latin letters are written in each language's
+script as generated names are). A list with a name the game could misread is not taken, and the
+page says which. The lists are part of the settings: a new seed, the queue and **New world with
+these settings** keep them, and a world's file and a transfer carry them. They do not work with the
+real Americas, and a world made by an older algorithm epoch cannot take them.
+
+### Mark resources and rename places on a finished world
+
+A finished world's **Edit** tab (the classic window's tab of the same name) changes single
+places. In the Tauri window choose a raw material under **Resource to paint**, then click or drag
+over locations of the revealed map to give them that material; a stroke that starts on a location
+already marked with it takes the marks back. Marked locations show as pins, filled once applied and
+ringed until then. With no brush chosen, pin a location to rename it and the province, area and
+region around it. The classic window finds a location by name, marks the chosen ones with a raw
+material and renames the places of the first of them. **Not applied yet** lists every change with
+a button to take it back; nothing is written until **Apply as a new version**, which makes a
+version of the world on the same land, replacing the installed one unless **Keep this one in the
+game too** is ticked. Marks and renames belong to the land they were made on: versions keep them,
+a new seed or other land settings drop them, and **New world with these settings** says it carries
+them and lets you drop them. The generator accepts any raw material on any ordinary land
+location, inland fish and pearls included.
 
 ### The Omerika preset
 
@@ -699,6 +733,8 @@ replace the example paths with your own.
 
 ```sh
 uv run rnw world-code --preset small_continents --seed 42
+uv run rnw world-code --seed 42 --names name_lists.json --edits edits.json
+uv run rnw world CODE --names name_lists.json --edits edits.json
 uv run rnw world CODE --out /path/to/mods
 uv run rnw world CODE --world-file /path/to/world.rnworld
 uv run rnw reroll CODE --part peoples

@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+- **Your own names and raw materials (epoch 65).** The **World** tab has a **Your names and
+  marks** section: a list of names for each of locations, provinces, areas and regions, one name on
+  each line (or imported from a text file), which the peoples draw first before the generator
+  invents any. The lists belong to the settings: a new seed, the queue and *New world with these
+  settings* keep them. A finished world has an **Edit** tab: in the Tauri window pick a raw
+  material and paint locations on the map (a stroke that starts on a marked location takes the marks
+  back), and rename the location, province, area and region around a pinned location; the classic
+  window finds locations by name. Nothing changes until **Apply as a new version**, which makes a
+  version of the world on the same land. Marks and renames belong to one land: a version keeps
+  them, a new seed or other land settings drop them, and a page opened from an edited world says it
+  carries them. A name is written as typed in every language (letters of other scripts stay
+  as they are; Latin letters are written in each language's script as generated names are) and
+  cannot contain characters the game reads as markup. The documents are kept in the world's
+  folder, its world file and a transfer; the world code carries only their ids, and the command
+  line takes them with `--names` and `--edits`. Not with the real Americas. Worlds made without
+  either are byte for byte unchanged.
+
+- **Resources by family.** **Advanced → Resources** groups the sliders into food and animals,
+  cash crops and luxuries, metals, stone and fuel, forest and gathered goods, and precious goods;
+  each group folds, counts the sliders that differ from the world type and puts them back in one
+  click, a filter finds a resource by name, and a continent's non-native resources fold inside
+  their family. The classic window shows the same families.
+
 - **Fantasy continent world type (epoch 65).** A continent invented for the world, with the ragged
   coasts, inland seas and island chains of a hand-drawn fantasy map, becomes the land itself,
   every bay and island of it: no land share, noise or centre reshapes it. It is laid whole inside

@@ -227,6 +227,11 @@ scope when chosen.
   `location_names`; the installed Spanish file names American locations too. Names
   adapted for the main colonizing languages would be generated at construction and
   translated into every official language. This is the first candidate after 1.2.0.
+- **Custom placement of resources and your own name lists (done in 1.4.0 development):** a
+  finished world's **Edit** tab marks locations with a raw material and renames places, and the
+  World tab takes lists of names for locations, provinces, areas and regions
+  ([guide](generator-guide.md#your-own-names), [economy](economy.md#marks-on-single-locations-140-epoch-65)).
+  Names for countries and for colonizers' languages remain candidates below.
 - **An option to put all organized land into settled states:** this revises the fixed
   tenure partition ([history plan §21.4](history-plan.md#214-unchanged-commitments)).
 - **Renaming generated countries** in the generator, written at construction.
