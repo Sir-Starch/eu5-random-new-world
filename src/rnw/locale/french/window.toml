@@ -4123,8 +4123,8 @@ source = "6331be6f084d0560"
 text = '''Appliquer comme nouvelle version'''
 
 ["edit.apply_tip"]
-source = "469e38ca9d19feda"
-text = '''Refait ce monde sur les mêmes terres avec vos marques et noms ; la nouvelle version se range sous ce monde.'''
+source = "d7b8fdd17c0379ae"
+text = '''Applique vos marques et vos noms comme une nouvelle version de ce monde, sur les mêmes terres ; la nouvelle version se range sous ce monde.'''
 
 ["edit.discard"]
 source = "f9bfa3dc7c8fcdea"
@@ -4185,3 +4185,59 @@ text = '''Matière première'''
 ["edit.mark_selected"]
 source = "d3ce450e83d1b85d"
 text = '''Marquer les localités choisies'''
+
+["edit.how"]
+source = "cdefc722bee33181"
+text = '''Comment appliquer'''
+
+["edit.mode_patch"]
+source = "3d85ddf6120faf86"
+text = '''Modifier le monde terminé'''
+
+["edit.mode_patch_tip"]
+source = "b91ca350803970a1"
+text = '''Écrit les nouvelles ressources dans les fichiers mêmes de ce monde : la ressource des localités marquées et la liste des ressources de la carte. Cela prend quelques secondes et donne les mêmes fichiers qu'une régénération. Les peuples, les pays et l'histoire sont placés selon le climat, la végétation et le relief, pas selon la ressource ; ils restent donc tels quels. Les renommages, ainsi que les mondes créés par une autre version ou aux fichiers modifiés, demandent une régénération.'''
+
+["edit.mode_rebuild"]
+source = "d8439c80eb61e219"
+text = '''Régénérer le monde'''
+
+["edit.mode_rebuild_tip"]
+source = "0d0498b7d1a255e7"
+text = '''Relance le générateur sur les mêmes terres et refait chaque couche à partir de vos ressources et de vos noms. Cela prend des minutes.'''
+
+["edit.how_note"]
+source = "999c7401871599b2"
+text = '''Changer une ressource à la main dans les fichiers d'un mod n'en fait qu'une partie : les données de la carte, le rapport et les sommes de contrôle décrivent toujours l'ancienne ressource, et le monde ne passe plus sa propre vérification.'''
+
+["error.custom.place_marked"]
+source = "1674bd93dee0547a"
+text = '''{count} de vos marques se trouvent sur des localités qui abritent un des lieux de ressource exceptionnels du monde, comme {place} : un riche filon ou une pêcherie garde sa ressource d'origine. Retirez ces marques.'''
+
+["error.patch.gone"]
+source = "cba27bd865c86494"
+text = '''Les fichiers de ce monde ne sont plus là ; il ne peut donc qu'être refait.'''
+
+["error.patch.changed"]
+source = "f9cd4a68609910df"
+text = '''Les fichiers de ce monde ne sont plus ceux avec lesquels il a été créé ; il ne peut donc qu'être refait.'''
+
+["error.patch.names"]
+source = "08da09aa09f6b9d1"
+text = '''Un renommage s'écrit dans les textes de chaque langue ; un brouillon avec des renommages est donc refait.'''
+
+["error.patch.old"]
+source = "0ac4295d166138ee"
+text = '''Ce monde a été créé avant que le générateur ne conserve les ressources qu'il avait tirées ; seule une régénération peut donc retirer ses marques.'''
+
+["error.patch.build"]
+source = "ed3a23b8c6ae97f8"
+text = '''Ce monde a été créé par une autre version du générateur ; il ne peut donc qu'être refait.'''
+
+["error.patch.same"]
+source = "a8c8d275c93850ce"
+text = '''Ces marques sont déjà celles de ce monde.'''
+
+["stage.patch"]
+source = "018a0dc42213da92"
+text = '''Écriture des marques dans les fichiers du monde'''

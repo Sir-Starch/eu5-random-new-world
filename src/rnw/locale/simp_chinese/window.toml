@@ -4123,8 +4123,8 @@ source = "6331be6f084d0560"
 text = '''应用为新版本'''
 
 ["edit.apply_tip"]
-source = "469e38ca9d19feda"
-text = '''在同一块陆地上带着你的标记和名称重新生成这个世界；新版本位于此世界之下。'''
+source = "d7b8fdd17c0379ae"
+text = '''把你的标记和名称应用为这个世界在同一块陆地上的新版本；新版本排在这个世界之下。'''
 
 ["edit.discard"]
 source = "f9bfa3dc7c8fcdea"
@@ -4185,3 +4185,59 @@ text = '''原料'''
 ["edit.mark_selected"]
 source = "d3ce450e83d1b85d"
 text = '''标记所选地点'''
+
+["edit.how"]
+source = "cdefc722bee33181"
+text = '''应用方式'''
+
+["edit.mode_patch"]
+source = "3d85ddf6120faf86"
+text = '''编辑已生成的世界'''
+
+["edit.mode_patch_tip"]
+source = "b91ca350803970a1"
+text = '''把新资源直接写进这个世界自己的文件：被标记地点的资源和地图的资源列表。只需几秒，得到的文件与重新生成时完全相同。民族、国家和历史是按气候、植被和地形而不是按资源来安排的，所以保持原样。重命名，以及由其他版本生成或文件已被改动的世界，需要重新生成。'''
+
+["edit.mode_rebuild"]
+source = "d8439c80eb61e219"
+text = '''重新生成世界'''
+
+["edit.mode_rebuild_tip"]
+source = "0d0498b7d1a255e7"
+text = '''在同一块陆地上重新运行生成器，根据你的资源和名称重新生成每一层。需要几分钟。'''
+
+["edit.how_note"]
+source = "999c7401871599b2"
+text = '''在模组文件里手动改资源，只完成了其中一部分：地图数据、报告和校验和仍然描述着旧资源，世界也就无法通过自身的检查。'''
+
+["error.custom.place_marked"]
+source = "1674bd93dee0547a"
+text = '''你的标记中有{count}个落在了含有本世界特殊资源地（例如{place}）的地点上：富矿或渔场会保留它被选定时的资源。请去掉这些标记。'''
+
+["error.patch.gone"]
+source = "cba27bd865c86494"
+text = '''这个世界的文件已经不在了，所以只能重新生成。'''
+
+["error.patch.changed"]
+source = "f9cd4a68609910df"
+text = '''这个世界的文件已不是生成时的样子，所以只能重新生成。'''
+
+["error.patch.names"]
+source = "08da09aa09f6b9d1"
+text = '''重命名会写进每种语言的文本，所以含有重命名的草稿要重新生成。'''
+
+["error.patch.old"]
+source = "0ac4295d166138ee"
+text = '''这个世界生成时，生成器还不会保存它抽取的资源，所以只有重新生成才能撤销它的标记。'''
+
+["error.patch.build"]
+source = "ed3a23b8c6ae97f8"
+text = '''这个世界由生成器的另一个版本生成，所以只能重新生成。'''
+
+["error.patch.same"]
+source = "a8c8d275c93850ce"
+text = '''这些标记这个世界已经有了。'''
+
+["stage.patch"]
+source = "018a0dc42213da92"
+text = '''正在把标记写入世界的文件'''

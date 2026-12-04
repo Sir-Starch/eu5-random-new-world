@@ -87,7 +87,7 @@ def test_a_world_is_marked_renamed_and_applied_through_the_bridge(tmp_path: Path
     assert edits["names"] == {"rnw_loc_00001": "Ferro"}
     assert edits["pending"] == {"marks": ["rnw_loc_00001"], "names": ["rnw_loc_00001"]}
     assert edits["changed"] is True
-    assert bridge.call("apply_edits", {"keep_both": False}) is None
+    assert bridge.call("apply_edits", {"keep_both": False, "rebuild": True}) is None
     bridge.controller.wait(10)
     version = bridge.controller.selected_world()
     assert version is not None
@@ -121,7 +121,7 @@ def test_the_edits_a_page_carries_are_shown_and_dropped_through_the_bridge(
     bridge.controller.select(_made(bridge))
     _ = bridge.call("mark_locations", {"keys": ["rnw_loc_00001"], "material": "iron"})
     _ = bridge.call("rename_place", {"key": "rnw_loc_00001", "name": "Ferro"})
-    assert bridge.call("apply_edits", {"keep_both": False}) is None
+    assert bridge.call("apply_edits", {"keep_both": False, "rebuild": True}) is None
     bridge.controller.wait(10)
     assert bridge.controller.edit_selected() is None
     carried = cast("Row", _customs(bridge)["edits"])

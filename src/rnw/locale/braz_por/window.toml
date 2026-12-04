@@ -4123,8 +4123,8 @@ source = "6331be6f084d0560"
 text = '''Aplicar como nova versão'''
 
 ["edit.apply_tip"]
-source = "469e38ca9d19feda"
-text = '''Refaz este mundo na mesma terra com suas marcações e nomes; a nova versão fica abaixo deste mundo.'''
+source = "d7b8fdd17c0379ae"
+text = '''Aplica suas marcações e nomes como uma nova versão deste mundo, na mesma terra; a nova versão fica sob este mundo.'''
 
 ["edit.discard"]
 source = "f9bfa3dc7c8fcdea"
@@ -4185,3 +4185,59 @@ text = '''Matéria-prima'''
 ["edit.mark_selected"]
 source = "d3ce450e83d1b85d"
 text = '''Marcar as localizações escolhidas'''
+
+["edit.how"]
+source = "cdefc722bee33181"
+text = '''Como aplicar'''
+
+["edit.mode_patch"]
+source = "3d85ddf6120faf86"
+text = '''Editar o mundo pronto'''
+
+["edit.mode_patch_tip"]
+source = "b91ca350803970a1"
+text = '''Grava os novos recursos nos próprios arquivos deste mundo: o recurso das localizações marcadas e a lista de recursos do mapa. Leva alguns segundos e dá os mesmos arquivos que uma recriação. Os povos, países e a história são colocados por clima, vegetação e relevo, não por recurso, então ficam como estão. Renomeações, e mundos feitos por outra versão ou com arquivos alterados, exigem recriação.'''
+
+["edit.mode_rebuild"]
+source = "d8439c80eb61e219"
+text = '''Recriar o mundo'''
+
+["edit.mode_rebuild_tip"]
+source = "0d0498b7d1a255e7"
+text = '''Executa o gerador de novo na mesma terra e refaz cada camada a partir dos seus recursos e nomes. Leva minutos.'''
+
+["edit.how_note"]
+source = "999c7401871599b2"
+text = '''Trocar um recurso à mão nos arquivos de um mod faz só uma parte disso: os dados do mapa, o relatório e as somas de verificação continuam descrevendo o recurso antigo, e o mundo deixa de passar na própria verificação.'''
+
+["error.custom.place_marked"]
+source = "1674bd93dee0547a"
+text = '''{count} das suas marcações estão em localizações que abrigam um dos lugares de recurso excepcionais do mundo, como {place}: uma veia rica ou uma pesqueira mantém o recurso para o qual foi escolhida. Retire essas marcações.'''
+
+["error.patch.gone"]
+source = "cba27bd865c86494"
+text = '''Os arquivos deste mundo não estão mais aqui, então ele só pode ser refeito.'''
+
+["error.patch.changed"]
+source = "f9cd4a68609910df"
+text = '''Os arquivos deste mundo já não são aqueles com que ele foi feito, então ele só pode ser refeito.'''
+
+["error.patch.names"]
+source = "08da09aa09f6b9d1"
+text = '''Uma renomeação é gravada nos textos de todos os idiomas, então um rascunho com renomeações é refeito.'''
+
+["error.patch.old"]
+source = "0ac4295d166138ee"
+text = '''Este mundo foi feito antes de o gerador guardar os recursos que sorteou, então só refazê-lo pode desfazer as marcações.'''
+
+["error.patch.build"]
+source = "ed3a23b8c6ae97f8"
+text = '''Este mundo foi feito por outra versão do gerador, então ele só pode ser refeito.'''
+
+["error.patch.same"]
+source = "a8c8d275c93850ce"
+text = '''Estas marcações já estão neste mundo.'''
+
+["stage.patch"]
+source = "018a0dc42213da92"
+text = '''Gravando as marcações nos arquivos do mundo'''

@@ -4123,8 +4123,8 @@ source = "6331be6f084d0560"
 text = '''Als neue Version anwenden'''
 
 ["edit.apply_tip"]
-source = "469e38ca9d19feda"
-text = '''Erzeugt diese Welt auf demselben Land mit Ihren Markierungen und Namen neu; die neue Version steht unter dieser Welt.'''
+source = "d7b8fdd17c0379ae"
+text = '''Wendet Ihre Markierungen und Namen als neue Version dieser Welt auf demselben Land an; die neue Version steht unter dieser Welt.'''
 
 ["edit.discard"]
 source = "f9bfa3dc7c8fcdea"
@@ -4185,3 +4185,59 @@ text = '''Rohstoff'''
 ["edit.mark_selected"]
 source = "d3ce450e83d1b85d"
 text = '''Gewählte Orte markieren'''
+
+["edit.how"]
+source = "cdefc722bee33181"
+text = '''So wird angewendet'''
+
+["edit.mode_patch"]
+source = "3d85ddf6120faf86"
+text = '''Fertige Welt bearbeiten'''
+
+["edit.mode_patch_tip"]
+source = "b91ca350803970a1"
+text = '''Schreibt die neuen Ressourcen direkt in die Dateien dieser Welt: die Ressource der markierten Orte und die Ressourcenliste der Karte. Das dauert wenige Sekunden und ergibt dieselben Dateien wie eine Neuerzeugung. Völker, Länder und Geschichte werden nach Klima, Vegetation und Relief platziert, nicht nach Ressource, und bleiben deshalb unverändert. Umbenennungen sowie Welten einer anderen Version oder mit veränderten Dateien erfordern eine Neuerzeugung.'''
+
+["edit.mode_rebuild"]
+source = "d8439c80eb61e219"
+text = '''Welt neu erzeugen'''
+
+["edit.mode_rebuild_tip"]
+source = "0d0498b7d1a255e7"
+text = '''Führt den Generator auf demselben Land erneut aus und erzeugt jede Ebene neu aus Ihren Ressourcen und Namen. Das dauert Minuten.'''
+
+["edit.how_note"]
+source = "999c7401871599b2"
+text = '''Eine Ressource von Hand in den Dateien eines Mods zu ändern, erledigt nur einen Teil davon: Kartendaten, Bericht und Prüfsummen beschreiben weiter die alte Ressource, und die Welt besteht ihre eigene Prüfung nicht mehr.'''
+
+["error.custom.place_marked"]
+source = "1674bd93dee0547a"
+text = '''{count} Ihrer Markierungen liegen auf Orten mit einem der außergewöhnlichen Ressourcenplätze der Welt, etwa {place}: Eine reiche Ader oder Fischerei behält die Ressource, für die sie gewählt wurde. Entfernen Sie diese Markierungen.'''
+
+["error.patch.gone"]
+source = "cba27bd865c86494"
+text = '''Die Dateien dieser Welt sind nicht mehr da, sie kann also nur neu erzeugt werden.'''
+
+["error.patch.changed"]
+source = "f9cd4a68609910df"
+text = '''Die Dateien dieser Welt sind nicht mehr die, mit denen sie erzeugt wurde, sie kann also nur neu erzeugt werden.'''
+
+["error.patch.names"]
+source = "08da09aa09f6b9d1"
+text = '''Eine Umbenennung wird in die Texte jeder Sprache geschrieben, ein Entwurf mit Umbenennungen wird daher neu erzeugt.'''
+
+["error.patch.old"]
+source = "0ac4295d166138ee"
+text = '''Diese Welt entstand, bevor der Generator die gezogenen Ressourcen aufbewahrte; nur eine Neuerzeugung kann ihre Markierungen daher zurücknehmen.'''
+
+["error.patch.build"]
+source = "ed3a23b8c6ae97f8"
+text = '''Diese Welt wurde mit einer anderen Version des Generators erzeugt, sie kann also nur neu erzeugt werden.'''
+
+["error.patch.same"]
+source = "a8c8d275c93850ce"
+text = '''Diese Markierungen hat diese Welt bereits.'''
+
+["stage.patch"]
+source = "018a0dc42213da92"
+text = '''Schreibe die Markierungen in die Dateien der Welt'''

@@ -14,6 +14,7 @@ from rnw.customs import Customs
 from rnw.gui.controller import NEW, Controller
 from rnw.gui.text import text
 from tests.test_controller import _controller, _finish  # pyright: ignore[reportPrivateUsage]
+from tests.test_patching import PatchableExport
 from tests.test_service import FakeExport
 
 if TYPE_CHECKING:
@@ -79,7 +80,7 @@ def test_a_world_is_edited_by_a_version_that_keeps_land_rolls_and_name_lists(
     [first] = controller.worlds
     assert controller.mark_locations(["rnw_loc_00001", "rnw_loc_00002"], "iron") is None
     assert controller.rename_place("rnw_loc_00001", "  Ferro   Alto ") is None
-    assert controller.apply_edits() is None
+    assert controller.apply_edits(rebuild=True) is None
     _finish(controller)
     version = next(world for world in controller.worlds if world.id != first.id)
     assert (version.parent, version.part, version.seed) == (first.id, "edits", first.seed)
@@ -117,7 +118,7 @@ def test_the_draft_starts_as_the_worlds_edits_and_each_change_can_be_taken_back(
 def test_a_version_of_a_version_starts_from_its_edits_and_adds_to_them(tmp_path: Path) -> None:
     controller, _export = _world(tmp_path)
     _ = controller.mark_locations(["rnw_loc_00001"], "iron")
-    assert controller.apply_edits() is None
+    assert controller.apply_edits(rebuild=True) is None
     _finish(controller)
     second = controller.selected_world()
     assert second is not None
@@ -125,7 +126,7 @@ def test_a_version_of_a_version_starts_from_its_edits_and_adds_to_them(tmp_path:
     assert draft is not None
     assert draft.materials == {"rnw_loc_00001": "iron"}
     _ = controller.mark_locations(["rnw_loc_00001"], "copper")
-    assert controller.apply_edits(keep_both=True) is None
+    assert controller.apply_edits(keep_both=True, rebuild=True) is None
     _finish(controller)
     latest = controller.selected_world()
     assert latest is not None
@@ -138,7 +139,7 @@ def test_an_edit_that_changes_nothing_or_names_no_material_is_refused_in_words(
     tmp_path: Path,
 ) -> None:
     controller, _export = _world(tmp_path)
-    assert controller.apply_edits() == text("custom.nothing")
+    assert controller.apply_edits(rebuild=True) == text("custom.nothing")
     problem = controller.mark_locations(["rnw_loc_00001"], "unobtainium")
     assert problem is not None
     assert "unobtainium" in problem
@@ -146,7 +147,7 @@ def test_an_edit_that_changes_nothing_or_names_no_material_is_refused_in_words(
     assert problem is not None
     controller.game = None
     _ = controller.mark_locations(["rnw_loc_00001"], "iron")
-    assert controller.apply_edits() == text("ready_no_game")
+    assert controller.apply_edits(rebuild=True) == text("ready_no_game")
 
 
 def test_a_world_of_an_older_epoch_cannot_be_edited_and_the_refusal_says_why(
@@ -166,7 +167,7 @@ def test_a_new_seed_keeps_the_name_lists_and_drops_the_edits(tmp_path: Path) -> 
     controller, _export = _world(tmp_path)
     _ = controller.set_name_list("provinces", "Norte")
     _ = controller.mark_locations(["rnw_loc_00001"], "iron")
-    assert controller.apply_edits() is None
+    assert controller.apply_edits(rebuild=True) is None
     _finish(controller)
     edited = controller.selected_world()
     assert edited is not None
@@ -185,7 +186,7 @@ def test_a_new_seed_keeps_the_name_lists_and_drops_the_edits(tmp_path: Path) -> 
 def test_the_page_lets_go_of_the_edits_it_carries(tmp_path: Path) -> None:
     controller, _export = _world(tmp_path)
     _ = controller.mark_locations(["rnw_loc_00001"], "iron")
-    assert controller.apply_edits() is None
+    assert controller.apply_edits(rebuild=True) is None
     _finish(controller)
     assert controller.edit_selected() is None
     assert controller.edits
@@ -200,7 +201,7 @@ def test_a_code_with_documents_the_library_holds_brings_them_back(tmp_path: Path
     controller, _export = _world(tmp_path)
     _ = controller.set_name_list("areas", "Beru")
     _ = controller.mark_locations(["rnw_loc_00001"], "iron")
-    assert controller.apply_edits() is None
+    assert controller.apply_edits(rebuild=True) is None
     _finish(controller)
     edited = controller.selected_world()
     assert edited is not None
@@ -249,7 +250,7 @@ def test_edits_are_left_out_of_the_code_when_the_land_settings_change_on_the_sam
 ) -> None:
     controller, _export = _world(tmp_path)
     _ = controller.mark_locations(["rnw_loc_00001"], "iron")
-    assert controller.apply_edits() is None
+    assert controller.apply_edits(rebuild=True) is None
     _finish(controller)
     assert controller.edit_selected() is None
     assert controller.world_code().settings().custom.edits == controller.edits.id
@@ -288,7 +289,7 @@ def test_the_documents_of_a_world_are_read_once_while_nothing_changes(
 ) -> None:
     controller, _export = _world(tmp_path)
     _ = controller.mark_locations(["rnw_loc_00001"], "iron")
-    assert controller.apply_edits() is None
+    assert controller.apply_edits(rebuild=True) is None
     _finish(controller)
     world = controller.selected_world()
     assert world is not None
@@ -328,3 +329,65 @@ def test_each_world_keeps_its_own_unapplied_marks(tmp_path: Path) -> None:
     again = controller.edit_draft(second)
     assert again is not None
     assert again.materials == {"rnw_loc_00002": "tin"}
+
+
+def _patchable(tmp_path: Path, *, place: str | None = None) -> tuple[Controller, library.World]:
+    controller = _controller(tmp_path, PatchableExport(place))
+    assert controller.start() is None
+    _finish(controller)
+    [world] = controller.worlds
+    return controller, world
+
+
+def test_marks_are_written_into_the_world_in_the_game_and_replace_it_there(tmp_path: Path) -> None:
+    controller, parent = _patchable(tmp_path)
+    profile = controller.profile
+    assert profile is not None
+    assert controller.mark_locations(["rnw_loc_1"], "iron") is None
+    assert controller.edits_patch_problem(parent) is None
+    assert controller.apply_edits() is None
+    _finish(controller)
+    version = controller.selected_world()
+    assert version is not None
+    assert version.id != parent.id
+    assert (version.parent, version.part) == (parent.id, "edits")
+    assert library.installed(profile.directory, version) is not None
+    assert library.installed(profile.directory, parent) is None
+    assert service.required_customs(controller.data, version).edits.materials == (
+        ("rnw_loc_1", "iron"),
+    )
+
+
+def test_a_world_that_cannot_take_its_marks_by_patch_says_why_and_is_made_again_on_request(
+    tmp_path: Path,
+) -> None:
+    export = FakeExport()
+    controller, _export = _world(tmp_path, export)
+    [world] = controller.worlds
+    assert controller.mark_locations(["rnw_loc_00001"], "iron") is None
+    reason = controller.edits_patch_problem(world)
+    assert reason == text("error.patch.build")
+    assert controller.apply_edits() == reason
+    assert controller.apply_edits(rebuild=True) is None
+    _finish(controller)
+    assert len(export.customs) == 2
+
+
+def test_a_rename_is_made_again_not_written_into_the_files(tmp_path: Path) -> None:
+    controller, parent = _patchable(tmp_path)
+    assert controller.rename_place("rnw_loc_1", "Alto") is None
+    assert controller.edits_patch_problem(parent) == text("error.patch.names")
+    assert controller.apply_edits() == text("error.patch.names")
+
+
+def test_a_location_with_an_exceptional_place_cannot_be_marked(tmp_path: Path) -> None:
+    controller, parent = _patchable(tmp_path, place="rnw_loc_2")
+    assert controller.held_places(parent) == {"rnw_loc_2"}
+    problem = controller.mark_locations(["rnw_loc_1", "rnw_loc_2"], "iron")
+    assert problem is not None
+    assert "rnw_loc_2" in problem
+    draft = controller.edit_draft(parent)
+    assert draft is not None
+    assert not draft.changed
+    assert controller.mark_locations(["rnw_loc_2"], None) is None
+    assert controller.mark_locations(["rnw_loc_1"], "iron") is None

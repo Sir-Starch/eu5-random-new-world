@@ -943,8 +943,27 @@ STRINGS: Final[dict[str, str]] = {
     "edit.summary": "{marks} marked \u00b7 {renames} renamed",
     "edit.apply": "Apply as a new version",
     "edit.apply_tip": (
-        "Make this world again on the same land with your marks and names; the new version "
-        "stands under this world."
+        "Apply your marks and names as a new version of this world, on the same land; the new "
+        "version stands under this world."
+    ),
+    "edit.how": "How to apply",
+    "edit.mode_patch": "Edit the finished world",
+    "edit.mode_patch_tip": (
+        "Writes the new resources into this world's own files: the marked locations' resource "
+        "and the map's resource list. It takes a few seconds and gives the same files a rebuild "
+        "would write. The peoples, countries and history are placed by climate, vegetation and "
+        "relief, not by resource, so they stay as they are. Renames, and worlds made by "
+        "another release or with changed files, need a rebuild."
+    ),
+    "edit.mode_rebuild": "Rebuild the world",
+    "edit.mode_rebuild_tip": (
+        "Runs the generator again on the same land and makes every layer anew from your "
+        "resources and names. It takes minutes."
+    ),
+    "edit.how_note": (
+        "Changing a resource by hand in a mod's files does only part of this: the map data, "
+        "the report and the checksums keep describing the old resource, and the world no "
+        "longer passes its own check."
     ),
     "edit.discard": "Discard changes",
     "edit.take_back": "Take this back",

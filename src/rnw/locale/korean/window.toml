@@ -4123,8 +4123,8 @@ source = "6331be6f084d0560"
 text = '''새 버전으로 적용'''
 
 ["edit.apply_tip"]
-source = "469e38ca9d19feda"
-text = '''같은 땅 위에서 표시와 이름을 반영해 이 월드를 다시 만듭니다. 새 버전은 이 월드 아래에 놓입니다.'''
+source = "d7b8fdd17c0379ae"
+text = '''표시와 이름을 같은 땅 위의 이 월드의 새 버전으로 적용합니다. 새 버전은 이 월드 아래에 놓입니다.'''
 
 ["edit.discard"]
 source = "f9bfa3dc7c8fcdea"
@@ -4185,3 +4185,59 @@ text = '''원자재'''
 ["edit.mark_selected"]
 source = "d3ce450e83d1b85d"
 text = '''선택한 로케이션에 표시'''
+
+["edit.how"]
+source = "cdefc722bee33181"
+text = '''적용 방법'''
+
+["edit.mode_patch"]
+source = "3d85ddf6120faf86"
+text = '''완성된 월드 편집'''
+
+["edit.mode_patch_tip"]
+source = "b91ca350803970a1"
+text = '''새 자원을 이 월드의 파일에 직접 기록합니다. 표시한 로케이션의 자원과 지도의 자원 목록이 대상입니다. 몇 초 걸리며, 다시 만들 때와 같은 파일이 만들어집니다. 민족, 국가, 역사는 자원이 아니라 기후, 식생, 지형에 따라 배치되므로 그대로 유지됩니다. 이름 변경, 그리고 다른 릴리스로 만든 월드나 파일이 바뀐 월드는 다시 만들어야 합니다.'''
+
+["edit.mode_rebuild"]
+source = "d8439c80eb61e219"
+text = '''월드 다시 만들기'''
+
+["edit.mode_rebuild_tip"]
+source = "0d0498b7d1a255e7"
+text = '''같은 땅에서 생성기를 다시 실행해 당신의 자원과 이름으로 모든 레이어를 새로 만듭니다. 몇 분 걸립니다.'''
+
+["edit.how_note"]
+source = "999c7401871599b2"
+text = '''모드 파일에서 자원을 직접 바꾸면 이 작업의 일부만 이루어집니다. 지도 데이터, 보고서, 체크섬은 여전히 이전 자원을 설명하고, 월드는 자체 검사를 통과하지 못하게 됩니다.'''
+
+["error.custom.place_marked"]
+source = "1674bd93dee0547a"
+text = '''표시 {count}개가 이 월드의 특별한 자원 장소(예: {place})가 있는 로케이션에 찍혀 있습니다. 풍부한 광맥이나 어장은 선택된 자원을 그대로 유지합니다. 그 표시를 빼 주세요.'''
+
+["error.patch.gone"]
+source = "cba27bd865c86494"
+text = '''이 월드의 파일이 더는 없으므로 다시 만드는 수밖에 없습니다.'''
+
+["error.patch.changed"]
+source = "f9cd4a68609910df"
+text = '''이 월드의 파일이 만들 때와 달라졌으므로 다시 만드는 수밖에 없습니다.'''
+
+["error.patch.names"]
+source = "08da09aa09f6b9d1"
+text = '''이름 변경은 모든 언어의 텍스트에 기록되므로, 이름 변경이 들어 있는 초안은 다시 만들어집니다.'''
+
+["error.patch.old"]
+source = "0ac4295d166138ee"
+text = '''이 월드는 생성기가 뽑은 자원을 보관하기 전에 만들어졌으므로, 표시를 되돌리려면 다시 만드는 수밖에 없습니다.'''
+
+["error.patch.build"]
+source = "ed3a23b8c6ae97f8"
+text = '''이 월드는 생성기의 다른 릴리스로 만들어졌으므로 다시 만드는 수밖에 없습니다.'''
+
+["error.patch.same"]
+source = "a8c8d275c93850ce"
+text = '''이 표시는 이미 이 월드에 있습니다.'''
+
+["stage.patch"]
+source = "018a0dc42213da92"
+text = '''표시를 월드 파일에 기록하는 중'''

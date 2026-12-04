@@ -183,6 +183,10 @@ class Plan:
     # (``rnw.custom_plan``): the peoples' seed, as the peoples are who name the places.
     customs: Customs = field(default_factory=Customs)
     custom_seed: int = 0
+    # The raw material of every cell as the resources were drawn, before the player's marks
+    # (``rnw.custom_plan``); empty when nothing is marked. The exceptional places are chosen over
+    # it, so a mark never moves one, and a mark can be taken back.
+    drawn_materials: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True, eq=False)

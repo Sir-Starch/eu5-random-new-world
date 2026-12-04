@@ -476,6 +476,10 @@ def _edits(c: Controller, world: World) -> dict[str, object]:
         "pending": custom_draft.pending(draft),
         "counts": draft.counts(),
         "changed": draft.changed,
+        # Locations that keep their resource, and why the marks cannot be written into the
+        # world's files (they are then made again): None when they can.
+        "places": sorted(c.held_places(world)),
+        "patch_problem": c.edits_patch_problem(world) if draft.changed else None,
     }
 
 

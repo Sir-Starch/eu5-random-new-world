@@ -226,7 +226,9 @@ class Bridge:
             "mark_locations": lambda p: c.mark_locations(_ids(p, "keys"), _optional(p, "material")),
             "rename_place": lambda p: c.rename_place(_str(p, "key"), _optional(p, "name")),
             "discard_edits": lambda _p: c.discard_edits(),
-            "apply_edits": lambda p: c.apply_edits(keep_both=_bool(p, "keep_both")),
+            "apply_edits": lambda p: c.apply_edits(
+                keep_both=_bool(p, "keep_both"), rebuild=_bool(p, "rebuild")
+            ),
             "edit": lambda _p: c.edit_selected(),
             "export_file": self.export_file,
             "send_built": self.send_built,

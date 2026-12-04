@@ -50,6 +50,28 @@ MESSAGES: Final[dict[str, str]] = {
         "Your renames name {count} places this world does not have, such as {place}: they were "
         "made for another land. Make this world from the one they belong to."
     ),
+    "custom.place_marked": (
+        "{count} of your marks are on locations that hold one of the world's exceptional resource "
+        "places, such as {place}: a rich lode or fishery keeps the resource it was chosen for. "
+        "Take those marks off."
+    ),
+    "patch.gone": "The files of this world are not here any more, so it can only be made again.",
+    "patch.changed": (
+        "The files of this world are no longer the ones it was made with, so it can only be "
+        "made again."
+    ),
+    "patch.names": (
+        "A rename is written into the texts of every language, so a draft with renames is made "
+        "again."
+    ),
+    "patch.old": (
+        "This world was made before the generator kept the resources it had drawn, so only making "
+        "it again can take its marks back."
+    ),
+    "patch.build": (
+        "This world was made by another release of the generator, so it can only be made again."
+    ),
+    "patch.same": "These marks are the ones this world already has.",
     "custom.other_land": (
         "Your marks and renames were made for another land than this world's (a new seed or "
         "other land settings makes other places), so they cannot be used here."

@@ -2506,6 +2506,27 @@ def _gone_setup_places(
     return removed | (removed_provinces - kept_provinces) | set(plan.dropped_areas) | retired
 
 
+def _choose_places(
+    plan: Plan, biomes: CellBiomes, world: NewWorld, resources_seed: int
+) -> dict[int, Spec]:
+    """The exceptional places, chosen over the materials as the resources drew them, so that a
+    mark of the player never moves one; a mark on a place's own location is refused."""
+    places = choose(
+        Cells(
+            land=[cell.kind is CellClass.LAND for cell in plan.cells],
+            material=plan.drawn_materials or biomes.raw_material,
+            topography=biomes.topography,
+            coastal=_coastal(world).tolist(),
+        ),
+        resources_seed,
+    )
+    try:
+        custom_plan.refuse_marked_places(plan, (plan.cells[index].key for index in places))
+    except CustomError as error:
+        raise NewWorldExportError(*error.args) from error
+    return places
+
+
 def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the shared plan.
     game_dir: GameSource,
     *,
@@ -2539,15 +2560,7 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
         bodies=bodies,
     )
     port_rows, port_pixels = ports
-    places = choose(
-        Cells(
-            land=[cell.kind is CellClass.LAND for cell in plan.cells],
-            material=biomes.raw_material,
-            topography=biomes.topography,
-            coastal=_coastal(world).tolist(),
-        ),
-        resources_seed,
-    )
+    places = _choose_places(plan, biomes, world, resources_seed)
     used = [spec for spec in SPECS if spec in places.values()]
     towns = plan_towns(game_dir, natives.ranks, development.initial, natives.population)
     instances = _locator_instances(plan, world, canvas, port_pixels, water.zones)
@@ -6742,6 +6755,8 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
                         "name_list_names": sum(len(names) for _, names in customs.names.lists),
                         "marked_locations": len(customs.edits.materials),
                         "renamed_places": len(customs.edits.names),
+                        # What the marked locations were drawn with, to take a mark back.
+                        **({"drawn": custom_plan.drawn(plan)} if customs.edits.materials else {}),
                     }
                 }
                 if customs

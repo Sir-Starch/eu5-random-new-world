@@ -15,7 +15,7 @@ from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Final, Protocol, cast
 
 from rnw import __version__, epoch, landarea, scenarios, worldname
-from rnw.app import estimates, exchange, install, library, logs, playset, recovery
+from rnw.app import estimates, exchange, install, library, logs, patching, playset, recovery
 from rnw.app.paths import workspace
 from rnw.app.worldcode import decode, encode
 from rnw.customs import Customs, Edits, NameLists
@@ -208,6 +208,57 @@ def _require_epoch(request: Request) -> None:
         raise install.InstallError(message)
 
 
+def _new_world(request: Request, text: str) -> library.World:
+    """The record of the world ``request`` makes, before it is made: a world made again keeps the
+    player's name, notes and star."""
+    world = library.World(
+        id=library.world_id(text, request.game.build_id),
+        code=text,
+        preset=request.code.preset,
+        seed=request.code.seed,
+        generator=__version__,
+        game_build=request.game.build_id,
+        created=library.now(),
+        seconds=0.0,
+        name=worldname.clean_name(request.name),
+        parent=request.parent,
+        part=request.part,
+        show_new_world=request.show_new_world,
+    )
+    previous = library.load_one(library.folder(request.data, world))
+    if previous is None:
+        return world
+    return replace(
+        world,
+        name=request.name or previous.name,
+        notes=previous.notes,
+        starred=previous.starred,
+        user_tag=previous.user_tag,
+        revealed=previous.revealed,
+        show_new_world=request.show_new_world,
+    )
+
+
+def _deliver(
+    request: Request, world: library.World, output: Path, progress: Progress | None
+) -> Path | None:
+    """Record a made world, keep its recovery receipt, show it if asked, and put it where the
+    request says; returns where it was installed, if it was."""
+    library.save(request.data, world)
+    mod = output / world.folder
+    recovery.write(request.data, world, mod)
+    if request.show_new_world:
+        library.show(request.data, world, mod, shown=True)
+    if request.output_folder is not None:
+        _ = exchange.copy_mod(mod, request.output_folder)
+    if request.world_file is not None:
+        _ = exchange.export_world(request.data, world, request.world_file)
+        shutil.rmtree(mod)
+    if request.install and request.profile is not None:
+        return _install(mod, request.profile.directory, progress)
+    return None
+
+
 def generate(
     request: Request, progress: Progress | None = None, exporter: Exporter | None = None
 ) -> Result:
@@ -243,32 +294,8 @@ def generate(
         request.install,
         request.show_new_world,
     )
-    world = library.World(
-        id=library.world_id(text, build),
-        code=text,
-        preset=request.code.preset,
-        seed=request.code.seed,
-        generator=__version__,
-        game_build=build,
-        created=library.now(),
-        seconds=0.0,
-        name=worldname.clean_name(request.name),
-        parent=request.parent,
-        part=request.part,
-        show_new_world=request.show_new_world,
-    )
+    world = _new_world(request, text)
     output = library.folder(request.data, world)
-    previous = library.load_one(output)
-    if previous is not None:
-        world = replace(
-            world,
-            name=request.name or previous.name,
-            notes=previous.notes,
-            starred=previous.starred,
-            user_tag=previous.user_tag,
-            revealed=previous.revealed,
-            show_new_world=request.show_new_world,
-        )
     output.parent.mkdir(parents=True, exist_ok=True)
     profile_dir = None if request.profile is None else request.profile.directory
     report = (
@@ -313,19 +340,7 @@ def generate(
         seconds=round(time.monotonic() - started, 1),
         record=Record.from_json(report["record"]) if "record" in report else None,
     )
-    library.save(request.data, world)
-    installed = None
-    mod = output / world.folder
-    recovery.write(request.data, world, mod)
-    if request.show_new_world:
-        library.show(request.data, world, mod, shown=True)
-    if request.output_folder is not None:
-        _ = exchange.copy_mod(mod, request.output_folder)
-    if request.world_file is not None:
-        _ = exchange.export_world(request.data, world, request.world_file)
-        shutil.rmtree(mod)
-    if request.install and request.profile is not None:
-        installed = _install(mod, request.profile.directory, progress)
+    installed = _deliver(request, world, output, progress)
     keys = ("status", "canvas", "generated", "invariants")
     summary = {key: report[key] for key in keys if key in report}
     logs.get().info(
@@ -337,6 +352,44 @@ def generate(
     if progress is not None:
         estimates.save(request.data, timing_key, progress.stage_costs())
     return Result(world, output, installed, time.monotonic() - started, summary)
+
+
+def patch(request: Request, progress: Progress | None = None) -> Result:
+    """Make the version of a world that ``request`` names by writing its marks into the world's
+    own files (``rnw.app.patching``), instead of making the world again.
+
+    The result is the world ``generate`` makes from the same code, file for file. Raises
+    ``patching.PatchError`` when the world cannot take the marks, and ``Cancelled`` when
+    ``progress`` was cancelled; then nothing is recorded.
+    """
+    _require_profile(request)
+    _require_epoch(request)
+    started = time.monotonic()
+    parent = library.load_one(workspace(request.data) / f"{library.FOLDER_PREFIX}{request.parent}")
+    if parent is None:
+        raise patching.PatchError(say("patch.gone"))
+    held = required_customs(request.data, parent)
+    world = _new_world(request, encode(request.code))
+    profile_dir = None if request.profile is None else request.profile.directory
+    logs.get().info("patch %s into %s, install=%s", parent.id, world.id, request.install)
+    with active(progress), running("patch"):
+        made = patching.apply(
+            request.data,
+            parent,
+            profile=profile_dir,
+            code=request.code,
+            algorithm=request.algorithm,
+            held=held,
+            customs=request.customs,
+            made=world,
+        )
+    world = replace(made.world, seconds=round(time.monotonic() - started, 1))
+    installed = _deliver(request, world, made.mod.parent, progress)
+    keys = ("status", "canvas", "generated", "invariants")
+    summary = {key: made.report[key] for key in keys if key in made.report}
+    return Result(
+        world, library.folder(request.data, world), installed, time.monotonic() - started, summary
+    )
 
 
 class Maker(Protocol):

@@ -95,7 +95,7 @@ PHASES: Final[dict[str, PhaseInfo]] = {
     "install": PhaseInfo("Installing into your profile", ("install", "waiting for the game")),
 }
 # Stages that the windows never list: a wrapper whose parts are listed, the work of other tasks.
-UNLISTED: Final[frozenset[str]] = frozenset({"terrain", "candidates", "compare inputs"})
+UNLISTED: Final[frozenset[str]] = frozenset({"terrain", "candidates", "compare inputs", "patch"})
 # Stages that run only sometimes and are listed while they run, but are not counted.
 OPTIONAL: Final[frozenset[str]] = frozenset({"waiting for the game"})
 # The parts of the world's geography: announced inside ``generate world``.

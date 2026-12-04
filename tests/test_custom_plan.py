@@ -134,6 +134,30 @@ def test_a_mark_changes_only_the_marked_location() -> None:
     assert marked.climate == biomes.climate
 
 
+def test_the_materials_as_drawn_are_kept_and_the_marked_locations_are_listed_with_them() -> None:
+    _world, plan, biomes, _natives, _mask = synthetic_world()
+    plan.customs = Customs(edits=customs.edits({"rnw_loc_2": "iron"}, {}, "landkey"))
+    assert plan.drawn_materials == ()
+    _ = custom_plan.marked_materials(plan, biomes)
+    assert plan.drawn_materials == biomes.raw_material
+    assert custom_plan.drawn(plan) == {"rnw_loc_2": biomes.raw_material[2]}
+
+
+def test_nothing_marked_keeps_no_drawn_materials() -> None:
+    _world, plan, biomes, _natives, _mask = synthetic_world()
+    assert custom_plan.marked_materials(plan, biomes) is biomes
+    assert plan.drawn_materials == ()
+    assert custom_plan.drawn(plan) == {}
+
+
+def test_a_mark_on_the_location_of_an_exceptional_place_is_refused_with_its_key() -> None:
+    _world, plan, _biomes, _natives, _mask = synthetic_world()
+    plan.customs = Customs(edits=customs.edits({"rnw_loc_2": "fish", "rnw_loc_3": "iron"}, {}, "k"))
+    custom_plan.refuse_marked_places(plan, ["rnw_loc_5"])
+    with pytest.raises(CustomError, match="rnw_loc_3"):
+        custom_plan.refuse_marked_places(plan, ["rnw_loc_3", "rnw_loc_5"])
+
+
 def test_edits_of_another_land_are_refused_with_a_key() -> None:
     _world, plan, _biomes, _natives, _mask = synthetic_world()
     with pytest.raises(CustomError, match="rnw_loc_77"):

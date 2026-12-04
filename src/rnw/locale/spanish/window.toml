@@ -4123,8 +4123,8 @@ source = "6331be6f084d0560"
 text = '''Aplicar como nueva versión'''
 
 ["edit.apply_tip"]
-source = "469e38ca9d19feda"
-text = '''Rehace este mundo sobre la misma tierra con tus marcas y nombres; la nueva versión queda bajo este mundo.'''
+source = "d7b8fdd17c0379ae"
+text = '''Aplica tus marcas y nombres como una nueva versión de este mundo, sobre la misma tierra; la nueva versión queda bajo este mundo.'''
 
 ["edit.discard"]
 source = "f9bfa3dc7c8fcdea"
@@ -4185,3 +4185,59 @@ text = '''Materia prima'''
 ["edit.mark_selected"]
 source = "d3ce450e83d1b85d"
 text = '''Marcar las localidades elegidas'''
+
+["edit.how"]
+source = "cdefc722bee33181"
+text = '''Cómo aplicar'''
+
+["edit.mode_patch"]
+source = "3d85ddf6120faf86"
+text = '''Editar el mundo terminado'''
+
+["edit.mode_patch_tip"]
+source = "b91ca350803970a1"
+text = '''Escribe los nuevos recursos en los propios archivos de este mundo: el recurso de las localizaciones marcadas y la lista de recursos del mapa. Tarda unos segundos y da los mismos archivos que una regeneración. Los pueblos, los países y la historia se colocan por clima, vegetación y relieve, no por recurso, así que se quedan como están. Los cambios de nombre, y los mundos hechos por otra versión o con archivos modificados, piden una regeneración.'''
+
+["edit.mode_rebuild"]
+source = "d8439c80eb61e219"
+text = '''Regenerar el mundo'''
+
+["edit.mode_rebuild_tip"]
+source = "0d0498b7d1a255e7"
+text = '''Vuelve a ejecutar el generador sobre la misma tierra y rehace cada capa a partir de tus recursos y nombres. Tarda minutos.'''
+
+["edit.how_note"]
+source = "999c7401871599b2"
+text = '''Cambiar un recurso a mano en los archivos de un mod solo hace una parte de esto: los datos del mapa, el informe y las sumas de comprobación siguen describiendo el recurso antiguo, y el mundo deja de pasar su propia comprobación.'''
+
+["error.custom.place_marked"]
+source = "1674bd93dee0547a"
+text = '''{count} de tus marcas están en localizaciones que albergan uno de los lugares de recurso excepcionales del mundo, como {place}: un filón rico o una pesquería conserva su recurso de origen. Quita esas marcas.'''
+
+["error.patch.gone"]
+source = "cba27bd865c86494"
+text = '''Los archivos de este mundo ya no están aquí, así que solo se puede rehacer.'''
+
+["error.patch.changed"]
+source = "f9cd4a68609910df"
+text = '''Los archivos de este mundo ya no son aquellos con los que se hizo, así que solo se puede rehacer.'''
+
+["error.patch.names"]
+source = "08da09aa09f6b9d1"
+text = '''Un cambio de nombre se escribe en los textos de cada idioma, así que un borrador con cambios de nombre se rehace.'''
+
+["error.patch.old"]
+source = "0ac4295d166138ee"
+text = '''Este mundo se hizo antes de que el generador guardara los recursos que había sorteado, así que solo regenerarlo puede quitar sus marcas.'''
+
+["error.patch.build"]
+source = "ed3a23b8c6ae97f8"
+text = '''Este mundo lo hizo otra versión del generador, así que solo se puede rehacer.'''
+
+["error.patch.same"]
+source = "a8c8d275c93850ce"
+text = '''Estas marcas ya las tiene este mundo.'''
+
+["stage.patch"]
+source = "018a0dc42213da92"
+text = '''Escribiendo las marcas en los archivos del mundo'''

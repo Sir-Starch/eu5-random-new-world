@@ -81,6 +81,7 @@ STAGES: Final[dict[str, StageInfo]] = {
     "candidates": StageInfo("Sketching continents", 0),
     "install": StageInfo("Installing the world into your profile", 0),
     "compare inputs": StageInfo("Comparing the game's files with the ones this world read", 0),
+    "patch": StageInfo("Writing the marks into the world's files", 0),
     "waiting for the game": StageInfo(
         (
             "Waiting for the game to let go of the previous world: untick it in the game's "

@@ -45,6 +45,7 @@ from rnw.app import (
     install,
     library,
     logs,
+    patching,
     paths,
     playset,
     preferences,
@@ -275,6 +276,8 @@ class Controller:
         self.data: Path = paths.data_directory(program=program_folder) if data is None else data
         self.environment: discovery.Environment = environment or discovery.Environment()
         self.generator: Generator = generator
+        # Writes the marks of an edit into the world's own files instead of making it again.
+        self.patcher: Generator = service.patch
         self.checker: Checker = checker
         self.program_folder: Path | None = program_folder
         self.games: list[GameInstall] = []
@@ -1548,8 +1551,11 @@ class Controller:
         back; returns what is wrong, or None."""
         world = self.selected_world()
         draft = None if world is None else self.edit_draft(world)
-        if draft is None:
+        if world is None or draft is None:
             return None
+        locked = sorted(set(keys) & self.held_places(world)) if material is not None else []
+        if locked:
+            return text(ERROR + "custom.place_marked", count=len(locked), place=locked[0])
         try:
             _ = draft.mark(keys, material)
         except CustomError as error:
@@ -1578,10 +1584,35 @@ class Controller:
             draft.discard()
             self._changed()
 
-    def apply_edits(self, *, keep_both: bool = False) -> str | None:
+    def held_places(self, world: World) -> frozenset[str]:
+        """The locations of ``world`` that hold one of its exceptional resource places, which keep
+        their resource; none for a world that does not say."""
+        try:
+            return patching.facts(library.folder(self.data, world))[1]
+        except patching.PatchError:
+            return frozenset()
+
+    def edits_patch_problem(self, world: World) -> str | None:
+        """Why the draft's marks cannot be written into the world's own files, or None: only marks
+        can (a rename is written into the texts of every language), into a world made by this
+        release whose files are as it made them. The window offers making the world again then."""
+        held, draft = self.held_customs(world), self.edit_draft(world)
+        if held is None or draft is None:
+            return text(ERROR + "customs.gone")
+        try:
+            wanted = Customs(held.names, draft.edits())
+        except CustomError as error:
+            return explain(error)
+        profile = self.profile.directory if self.profile is not None else None
+        said = patching.problem(self.data, world, profile=profile, held=held, wanted=wanted)
+        return None if said is None else text(ERROR + said.key, **said.values)
+
+    def apply_edits(self, *, keep_both: bool = False, rebuild: bool = False) -> str | None:
         """Make a version of the selected world with the marks and renames of the draft, on the
-        same land and rolls; returns why not, or None. As a new version of any kind, a world in
-        the game is replaced in the game by it unless ``keep_both``."""
+        same land and rolls; returns why not, or None. By default the marks are written into the
+        world's own files (``rebuild`` makes the world again, which renames need). As a new
+        version of any kind, a world in the game is replaced in the game by it unless
+        ``keep_both``."""
         world = self.selected_world()
         if self.busy:
             return text("ready_busy")
@@ -1590,10 +1621,12 @@ class Controller:
         request = self._edits_request(world)
         if isinstance(request, str):
             return request
-        profile, generator = request.profile, self.generator
+        if not rebuild and (problem := self.edits_patch_problem(world)) is not None:
+            return problem
+        profile, make = request.profile, self.generator if rebuild else self.patcher
 
         def work(progress: Progress) -> service.Result:
-            result = generator(request, progress)
+            result = make(request, progress)
             if profile is not None and not keep_both and result.world.id != world.id:
                 service.remove_from_game(world.folder, profile)
             _ = self._drafts.pop(world.id, None)
