@@ -1950,6 +1950,14 @@ text = '''No se puede leer {name} ({error}).'''
 source = "ec2c2a21a1b9bad6"
 text = '''La imagen es {given} veces más ancha que alta; la zona del Nuevo Mundo, {wanted} veces. Dibújala con esa proporción, por ejemplo {width} × {height} píxeles.'''
 
+["error.fantasy.no_room"]
+source = "1ed07f2f4f3ceec4"
+text = '''El continente de fantasía no cabe en el área del continente. Elige otro tipo de mundo para este continente, u otra semilla.'''
+
+["error.fantasy.cut"]
+source = "f20e42df61a3085a"
+text = '''El continente de fantasía de esta semilla se sale del borde de su imagen. Elige otra semilla.'''
+
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"
 text = '''Elige entre 1 y {count} bocetos.'''
@@ -3235,8 +3243,8 @@ source = "985b7b893fdef411"
 text = '''Continente de fantasía {seed}'''
 
 ["editor.fantasy_missing"]
-source = "9018c9113ff6a2ff"
-text = '''Esta versión del generador no puede inventar tierras de fantasía.'''
+source = "587c74e16ea93e3b"
+text = '''Esta versión del generador no puede inventar continentes de fantasía.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

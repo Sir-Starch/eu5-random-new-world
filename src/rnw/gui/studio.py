@@ -332,7 +332,7 @@ def _fitted(
     try:
         placed = fantasy_shape.fit(guard, land, margin=landeditor.margin_for(settings))
     except fantasy_shape.FantasyShapeError as error:
-        raise StudioError(str(error)) from error
+        raise StudioError(explain(error)) from error
     side = placed.side
     return placed.column - side // 2, placed.row - side // 2, side, side
 

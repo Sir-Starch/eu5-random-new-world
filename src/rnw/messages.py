@@ -100,6 +100,14 @@ MESSAGES: Final[dict[str, str]] = {
     "candidates.count": "Choose between 1 and {count} sketches.",
     "candidates.drawn": "Sketches need generated land. Go back to generated land first.",
     "candidates.real": "A world that keeps the real Americas has no land to sketch.",
+    # a fantasy continent
+    "fantasy.no_room": (
+        "The fantasy continent does not fit inside the continent's area. Choose another world "
+        "type for this continent, or another seed."
+    ),
+    "fantasy.cut": (
+        "The fantasy continent of this seed runs off the edge of its picture. Choose another seed."
+    ),
     # compatible scenario mods
     "scenario.missing": (
         "Could not find {mod} (Workshop ID {workshop_id}). Install or subscribe to the mod, "

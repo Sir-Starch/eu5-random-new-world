@@ -6,7 +6,9 @@
   coasts, inland seas and island chains of a hand-drawn fantasy map, becomes the land itself,
   every bay and island of it: no land share, noise or centre reshapes it. It is laid whole inside
   the continent's area, as large as fits a coast margin from the area's edge and the map's frame,
-  so nothing of it is cut off, and it holds at most 46 % of the area for the location budget.
+  so nothing of it is cut off, and it holds at most 46 % of the area for the location budget. An
+  invented continent whose land would run into the edge of its own picture is passed over for
+  the next one, here and in the land editor.
   America, Africa and Oceania may each be one. **Advanced** hides the settings that do not shape
   it and the World tab its quick **Land** choice; Random and Total Chaos never draw it. Inventing
   it takes about half a minute a continent.

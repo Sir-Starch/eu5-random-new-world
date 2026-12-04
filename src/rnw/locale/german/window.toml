@@ -1950,6 +1950,14 @@ text = '''{name} kann nicht gelesen werden ({error}).'''
 source = "ec2c2a21a1b9bad6"
 text = '''Das Bild ist {given}-mal so breit wie hoch; das Gebiet der Neuen Welt {wanted}-mal. Zeichnen Sie es in diesem Verhältnis, zum Beispiel {width} × {height} Pixel.'''
 
+["error.fantasy.no_room"]
+source = "1ed07f2f4f3ceec4"
+text = '''Der Fantasy-Kontinent passt nicht in das Gebiet des Kontinents. Wähle für diesen Kontinent einen anderen Welttyp oder einen anderen Startwert.'''
+
+["error.fantasy.cut"]
+source = "f20e42df61a3085a"
+text = '''Der Fantasy-Kontinent dieses Startwerts reicht über den Rand seines Bildes hinaus. Wähle einen anderen Startwert.'''
+
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"
 text = '''Wählen Sie zwischen 1 und {count} Skizzen.'''
@@ -3235,8 +3243,8 @@ source = "985b7b893fdef411"
 text = '''Fantasy-Kontinent {seed}'''
 
 ["editor.fantasy_missing"]
-source = "9018c9113ff6a2ff"
-text = '''Dieser Build des Generators kann keine Fantasy-Länder erfinden.'''
+source = "587c74e16ea93e3b"
+text = '''Diese Version des Generators kann keine Fantasy-Kontinente erfinden.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

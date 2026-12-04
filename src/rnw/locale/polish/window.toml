@@ -1950,6 +1950,14 @@ text = '''Nie da się odczytać {name} ({error}).'''
 source = "ec2c2a21a1b9bad6"
 text = '''Obraz jest {given} razy szerszy niż wyższy, a obszar Nowego Świata {wanted} razy. Narysuj go w tych proporcjach, na przykład {width} × {height} pikseli.'''
 
+["error.fantasy.no_room"]
+source = "1ed07f2f4f3ceec4"
+text = '''Kontynent fantasy nie mieści się w obszarze kontynentu. Wybierz dla tego kontynentu inny typ świata albo inne ziarno.'''
+
+["error.fantasy.cut"]
+source = "f20e42df61a3085a"
+text = '''Kontynent fantasy tego ziarna wychodzi poza krawędź swojego obrazu. Wybierz inne ziarno.'''
+
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"
 text = '''Wybierz od 1 do {count} szkiców.'''
@@ -3235,8 +3243,8 @@ source = "985b7b893fdef411"
 text = '''Kontynent fantasy {seed}'''
 
 ["editor.fantasy_missing"]
-source = "9018c9113ff6a2ff"
-text = '''Ta wersja generatora nie potrafi wymyślać krain fantasy.'''
+source = "587c74e16ea93e3b"
+text = '''Ta wersja generatora nie potrafi wymyślać kontynentów fantasy.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

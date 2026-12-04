@@ -187,7 +187,8 @@ The **Fantasy continent** world type goes all the way: the continent's land is t
 continent itself, every bay, inland sea and island of it, with no other land setting in its way.
 It is laid whole inside the continent's area, as large as fits a coast margin from the area's edge
 and the map's frame, so nothing of it is cut off; how large that is depends on the room between
-the Old World's coasts. It never takes more than 46 % of the area, which keeps the world inside
+the Old World's coasts. An invented continent whose land would run into the edge of its own
+picture is never used: the generator invents the next one instead, here and in the land editor. It never takes more than 46 % of the area, which keeps the world inside
 the location budget. **Advanced** hides what does not shape it (land share, centre, noise and
 the Fantasy shape slider), and the World tab hides the quick **Land** choice; the smallest
 island, lakes, wastelands, climate, peoples and everything after the land are as in any world.

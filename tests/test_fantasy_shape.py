@@ -39,8 +39,8 @@ def _mask() -> NDArray[np.bool_]:
 def mask(monkeypatch: pytest.MonkeyPatch) -> NDArray[np.bool_]:
     land = _mask()
 
-    def made(_seed: int, *, draft: bool = False) -> NDArray[np.bool_]:
-        _ = draft
+    def made(_seed: int, *, draft: bool = False, draw: int = 0) -> NDArray[np.bool_]:
+        _ = draft, draw
         return land
 
     monkeypatch.setattr(fantasy_shape, "mask_land", made)
@@ -279,7 +279,7 @@ def test_a_fitted_land_holds_no_more_than_its_share_and_a_land_that_fits_nowhere
     assert most * 9 // 10 < held <= most * 21 // 20
     closed = np.ones((height, width), dtype=bool)
     closed[200:210, 400:410] = False
-    with pytest.raises(fantasy_shape.FantasyShapeError, match="does not fit"):
+    with pytest.raises(fantasy_shape.FantasyShapeError, match="does not fit inside"):
         _ = fantasy_shape.fit(closed, land, margin=12)
 
 
@@ -337,3 +337,48 @@ def test_a_random_world_never_draws_the_fantasy_world_type() -> None:
     for _ in range(300):
         preset, _changes = random_types.draw(random_types.RANDOM, source)
         assert preset != "fantasy"
+
+
+def test_a_whole_continent_is_the_first_draw_that_stands_clear_of_its_pictures_edge(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    clear = _mask()
+    cut = clear.copy()
+    cut[-3:, 100:160] = True  # land that runs off the bottom of the network's picture
+    assert fantasy_shape.clear_of_frame(clear, fantasy_shape.FRAME_CLEAR)
+    assert not fantasy_shape.clear_of_frame(cut, 1)
+    asked: list[tuple[int, bool]] = []
+
+    def made(_seed: int, *, draft: bool = False, draw: int = 0) -> NDArray[np.bool_]:
+        asked.append((draw, draft))
+        return cut if draw < 2 else clear
+
+    monkeypatch.setattr(fantasy_shape, "mask_land", made)
+    assert fantasy_shape.whole_draw(7) == 2
+    domain = np.ones((HEIGHT, WIDTH), dtype=bool)
+    asked.clear()
+    laid = fantasy_shape.whole_land(domain, 7, PRESETS["fantasy"].new_world)
+    assert laid.any()
+    assert asked[-1] == (2, False)
+    assert fantasy_shape.model_seed(7, 2) not in {
+        fantasy_shape.model_seed(7),
+        fantasy_shape.model_seed(7, 1),
+    }
+
+    # A draft clear of its edge whose full picture still reaches it fails loudly.
+    def refined(_seed: int, *, draft: bool = False, draw: int = 0) -> NDArray[np.bool_]:
+        _ = draw
+        return clear if draft else cut
+
+    monkeypatch.setattr(fantasy_shape, "mask_land", refined)
+    with pytest.raises(fantasy_shape.FantasyShapeError, match="runs off the edge"):
+        _ = fantasy_shape.whole_land(domain, 7, PRESETS["fantasy"].new_world)
+
+    # Every draw cut: refused, never laid cut.
+    def always_cut(_seed: int, *, draft: bool = False, draw: int = 0) -> NDArray[np.bool_]:
+        _ = draft, draw
+        return cut
+
+    monkeypatch.setattr(fantasy_shape, "mask_land", always_cut)
+    with pytest.raises(fantasy_shape.FantasyShapeError, match="runs off the edge"):
+        _ = fantasy_shape.whole_draw(7)

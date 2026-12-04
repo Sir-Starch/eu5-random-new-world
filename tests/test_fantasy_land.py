@@ -17,7 +17,7 @@ import numpy as np
 import pytest
 from PIL import Image
 
-from rnw import fantasy_land
+from rnw import fantasy_land, fantasy_shape
 from rnw.app.discovery import Environment
 from rnw.fantasy_land import FantasyError, Stage
 from rnw.gui.controller import FANTASY_FOLDER, Controller, Phase, Task
@@ -313,6 +313,12 @@ def test_the_editor_task_writes_the_land_where_it_says(
     model = fantasy_land.read(*_model_parts())
     monkeypatch.setattr(fantasy_land, "available", lambda: True)
     monkeypatch.setattr(fantasy_land, "read", lambda: model)
+
+    # The editor invents a whole continent: the draw the Fantasy world type would take.
+    def whole_draw(seed: int) -> int:
+        return 3 if seed == 5 else 0
+
+    monkeypatch.setattr(fantasy_shape, "whole_draw", whole_draw)
     controller = _controller(tmp_path)
     assert controller.make_fantasy_land(5) is None
     controller.wait(30)
@@ -324,6 +330,8 @@ def test_the_editor_task_writes_the_land_where_it_says(
     with Image.open(path) as picture:
         assert picture.mode == "L"
         assert picture.size == (SIDE, SIDE)
+        drawn = np.asarray(picture)
+    assert np.array_equal(drawn, fantasy_land.make(model, fantasy_shape.model_seed(5, 3)))
 
 
 def test_a_build_without_the_model_says_so(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

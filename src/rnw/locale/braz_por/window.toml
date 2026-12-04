@@ -1950,6 +1950,14 @@ text = '''Não foi possível ler {name} ({error}).'''
 source = "ec2c2a21a1b9bad6"
 text = '''A imagem é {given} vezes mais larga que alta; a área do Novo Mundo, {wanted} vezes. Desenhe nessa proporção, por exemplo {width} × {height} pixels.'''
 
+["error.fantasy.no_room"]
+source = "1ed07f2f4f3ceec4"
+text = '''O continente de fantasia não cabe na área do continente. Escolha outro tipo de mundo para este continente, ou outra semente.'''
+
+["error.fantasy.cut"]
+source = "f20e42df61a3085a"
+text = '''O continente de fantasia desta semente sai da borda da sua imagem. Escolha outra semente.'''
+
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"
 text = '''Escolha entre 1 e {count} esboços.'''
@@ -3235,8 +3243,8 @@ source = "985b7b893fdef411"
 text = '''Continente de fantasia {seed}'''
 
 ["editor.fantasy_missing"]
-source = "9018c9113ff6a2ff"
-text = '''Esta versão do gerador não pode inventar terras de fantasia.'''
+source = "587c74e16ea93e3b"
+text = '''Esta versão do gerador não consegue inventar continentes de fantasia.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

@@ -1715,7 +1715,11 @@ class Controller:
                     self.fraction = share
                 self._changed()
 
-            mask = fantasy_land.make(fantasy_land.read(), seed, tick=tick)
+            # a whole continent, as the Fantasy world type takes: not one its picture's edge cuts
+            draw = fantasy_shape.whole_draw(seed)
+            mask = fantasy_land.make(
+                fantasy_land.read(), fantasy_shape.model_seed(seed, draw), tick=tick
+            )
             output.parent.mkdir(parents=True, exist_ok=True)
             partial = output.with_suffix(".partial")
             _ = partial.write_bytes(encode_png(mask, color_type=COLOR_GRAY, compression="zlib"))

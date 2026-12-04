@@ -1950,6 +1950,14 @@ text = '''{name} okunamıyor ({error}).'''
 source = "ec2c2a21a1b9bad6"
 text = '''Resmin genişliği yüksekliğinin {given} katı; Yeni Dünya alanınınki ise {wanted} katı. Onu bu oranda çizin, örneğin {width} × {height} piksel.'''
 
+["error.fantasy.no_room"]
+source = "1ed07f2f4f3ceec4"
+text = '''Fantastik kıta, kıtanın alanına sığmıyor. Bu kıta için başka bir dünya türü ya da başka bir tohum seç.'''
+
+["error.fantasy.cut"]
+source = "f20e42df61a3085a"
+text = '''Bu tohumun fantastik kıtası resminin kenarından taşıyor. Başka bir tohum seç.'''
+
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"
 text = '''1 ile {count} arasında taslak seçin.'''
@@ -3235,8 +3243,8 @@ source = "985b7b893fdef411"
 text = '''Fantastik kıta {seed}'''
 
 ["editor.fantasy_missing"]
-source = "9018c9113ff6a2ff"
-text = '''Oluşturucunun bu sürümü fantastik kara icat edemez.'''
+source = "587c74e16ea93e3b"
+text = '''Üreticinin bu sürümü fantastik kıta icat edemez.'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"

@@ -611,7 +611,7 @@ STRINGS: Final[dict[str, str]] = {
     "editor.fantasy_tip": "Takes about half a minute; each press invents a new continent.",
     "editor.fantasy_stop": "Stop inventing ({percent}%)",
     "editor.fantasy_layer": "Fantasy continent {seed}",
-    "editor.fantasy_missing": "This build of the generator cannot invent fantasy lands.",
+    "editor.fantasy_missing": "This build of the generator cannot invent fantasy continents.",
     "editor.import": "Import a picture as a layer…",
     "editor.export": "Save the drawing…",
     "editor.clear": "Clear the sheet",

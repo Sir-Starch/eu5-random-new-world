@@ -43,6 +43,7 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 
 from rnw import _native, fantasy_land, omerika
+from rnw.messages import say
 from rnw.noise import NOISE_SCALE
 from rnw.progress import checkpoint
 from rnw.rng import derive_seed
@@ -91,6 +92,13 @@ KEPT_MASKS: Final[int] = 8
 # A land sketch, drawn at an eighth of the map, lays the cascade's first stages only (256 px, a
 # third of the time); the upper stages refine that land's coast and keep its shape (ADR 0014).
 DRAFT_STAGES: Final[int] = 3
+# A whole fantasy continent (the Fantasy world type, the editor's) must stand clear of its
+# picture's frame: land that reaches it runs off the network's canvas and ends in a straight cut.
+# About one draft in six does (49 seeds, 2026-12-04); such a draw is passed over for the next
+# (``whole_draw``), judged on the draft at FRAME_CLEAR of its pixels (about 10 at the full size), so
+# a land sketch and its world take the same draw.
+FRAME_CLEAR: Final[int] = 2
+WHOLE_DRAWS: Final[int] = 16
 
 
 @dataclass(frozen=True, slots=True)
@@ -112,9 +120,8 @@ def _model(*, draft: bool = False) -> fantasy_land.Model:
     model = fantasy_land.read()
     if not draft:
         return model
-    return dataclasses.replace(
-        model, side=model.stages[DRAFT_STAGES - 1].size, stages=model.stages[:DRAFT_STAGES]
-    )
+    stages = model.stages[:DRAFT_STAGES]
+    return dataclasses.replace(model, side=stages[-1].size, stages=stages)
 
 
 _drafting: ContextVar[bool] = ContextVar("fantasy_drafting", default=False)
@@ -138,14 +145,38 @@ def offered() -> bool:
     return fantasy_land.available() and _native.fantasy_fused()
 
 
-_kept: OrderedDict[tuple[int, bool], NDArray[np.bool_]] = OrderedDict()
+_kept: OrderedDict[tuple[int, int, bool], NDArray[np.bool_]] = OrderedDict()
 _kept_lock = threading.Lock()
 
 
-def mask_land(seed: int, *, draft: bool = False) -> NDArray[np.bool_]:
-    """The land of the fantasy mask of a continent's ``seed`` (``fantasy_land.make`` of a seed
-    derived from it), or its draft, read-only; the last few are kept."""
-    key = (seed, draft)
+def model_seed(seed: int, draw: int = 0) -> int:
+    """The network's seed for the ``draw``-th fantasy land of a continent's ``seed``."""
+    if not draw:
+        return derive_seed(seed, "fantasy-land")
+    return derive_seed(seed, "fantasy-land", f"draw-{draw}")
+
+
+def clear_of_frame(land: NDArray[np.bool_], clear: int) -> bool:
+    """Whether no land of a picture lies within ``clear`` pixels of its frame."""
+    return not (
+        land[:clear].any() or land[-clear:].any() or land[:, :clear].any() or land[:, -clear:].any()
+    )
+
+
+def whole_draw(seed: int) -> int:
+    """The first of a continent's fantasy lands (``model_seed``) whose draft stands
+    ``FRAME_CLEAR`` pixels clear of its frame: a whole continent, not one the network's canvas
+    cuts. One that fits none of ``WHOLE_DRAWS`` draws is refused."""
+    for draw in range(WHOLE_DRAWS):
+        if clear_of_frame(mask_land(seed, draft=True, draw=draw), FRAME_CLEAR):
+            return draw
+    raise FantasyShapeError(say("fantasy.cut"))
+
+
+def mask_land(seed: int, *, draft: bool = False, draw: int = 0) -> NDArray[np.bool_]:
+    """The land of the ``draw``-th fantasy mask of a continent's ``seed`` (``fantasy_land.make``
+    of ``model_seed``), or its draft, read-only; the last few are kept."""
+    key = (seed, draw, draft)
     with _kept_lock:
         if key in _kept:
             _kept.move_to_end(key)
@@ -153,7 +184,7 @@ def mask_land(seed: int, *, draft: bool = False) -> NDArray[np.bool_]:
     try:
         grey = fantasy_land.make(
             _model(draft=draft),
-            derive_seed(seed, "fantasy-land"),
+            model_seed(seed, draw),
             tick=lambda _share: checkpoint(),
         )
     except fantasy_land.FantasyError as error:
@@ -351,8 +382,7 @@ def fit(
 
     best = found(smallest)
     if best is None or smallest > largest:
-        message = "The fantasy land does not fit the continent's area"
-        raise FantasyShapeError(message)
+        raise FantasyShapeError(say("fantasy.no_room"))
     low, high = smallest, largest
     while high - low > max(1, low // 200):
         middle = (low + high + 1) // 2
@@ -369,8 +399,11 @@ def whole_land(
 ) -> NDArray[np.bool_]:
     """The land of the Fantasy world type: the fantasy land of the continent's ``seed`` itself, as
     large as fits the ``domain`` a coast margin from its edge (``fit``), holding at most the
-    world's land share (``land_permille``, the location budget's bound), and nothing of it cut."""
-    land = mask_land(seed, draft=_drafting.get())
+    world's land share (``land_permille``, the location budget's bound), and nothing of it cut:
+    the first of its fantasy lands that stands clear of its own picture's frame (``whole_draw``)."""
+    land = mask_land(seed, draft=_drafting.get(), draw=whole_draw(seed))
+    if not clear_of_frame(land, 1):
+        raise FantasyShapeError(say("fantasy.cut"))
     guard = ~domain
     guard[:, [0, -1]] = True
     most = int(np.count_nonzero(domain)) * settings.land_permille // PERMILLE

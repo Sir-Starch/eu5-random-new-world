@@ -1128,7 +1128,8 @@ fantasy coast than outside it (C571).
 
 The **Fantasy continent** world type (`new_world.fantasy_whole`) skips the density: its land is
 the mask laid whole by `fantasy_shape.fit`, as large as fits the area a coast margin from its edge
-and the canvas's frame, at most 46 % of the area, then the drawn-land path; relief, climate,
+and the canvas's frame, at most 46 % of the area, of the first draw whose land stands clear of
+its own picture's frame, then the drawn-land path; relief, climate,
 wastelands and the rest are made on it as on any drawn land (C572).
 
 ## The Wall

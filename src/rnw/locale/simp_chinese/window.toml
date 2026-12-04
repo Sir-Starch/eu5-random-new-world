@@ -1950,6 +1950,14 @@ text = '''无法读取{name}（{error}）。'''
 source = "ec2c2a21a1b9bad6"
 text = '''图片的宽度是高度的{given}倍，而新大陆区域是{wanted}倍。请按此比例绘制，例如{width} × {height}像素。'''
 
+["error.fantasy.no_room"]
+source = "1ed07f2f4f3ceec4"
+text = '''奇幻大陆放不进该大陆的区域。请为这个大陆选择另一种世界类型，或换一个种子。'''
+
+["error.fantasy.cut"]
+source = "f20e42df61a3085a"
+text = '''这个种子的奇幻大陆超出了其图片的边缘。请换一个种子。'''
+
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"
 text = '''请选择1到{count}幅草图。'''
@@ -3235,7 +3243,7 @@ source = "985b7b893fdef411"
 text = '''奇幻大陆 {seed}'''
 
 ["editor.fantasy_missing"]
-source = "9018c9113ff6a2ff"
+source = "587c74e16ea93e3b"
 text = '''此版本的生成器无法创造奇幻大陆。'''
 
 ["editor.import"]

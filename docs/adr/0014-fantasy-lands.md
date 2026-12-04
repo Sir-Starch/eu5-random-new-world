@@ -87,14 +87,27 @@ ships no machine-learning runtime, and players have no GPU to count on.
   frame, found by halving the side between an eighth of the open bounds and the largest the
   bounds allow, the centre the first of 24 by 24 places across them, nearest the middle first. It
   holds at most `land_permille` (460) of the area, as the location budget does for a
-  supercontinent. A mask that fits nowhere is refused (`FantasyShapeError`), never cropped. The
+  supercontinent. A mask that fits nowhere is refused (`FantasyShapeError`, a translated message),
+  never cropped. A whole continent must also stand clear of its own picture's frame: over 49 seeds
+  about one draft in six ran its land into the network's canvas edge, a straight cut (one
+  Oceania's 34 px of land lay on the picture's last row). `fantasy_shape.whole_draw` passes over
+  such a draw for the next (`model_seed(seed, draw)`, at most 16), judged on the draft at 2 of
+  its 256 px (about 10 at the full size), so a land sketch and its world take the same draw; the
+  full mask is checked again and refused if it still reaches the frame, and the editor's
+  *Invent* takes the same draw. Masks that fill their square to 13 px or more of the frame (the
+  fragmented style of the data) are kept: they are not cut, and such a continent has a squarish
+  outline. The Fantasy shape setting keeps each seed's first draw. The
   land then takes the drawn-land path (`newworld._land_from_mask`: specks under the smallest
   island go, straits narrower than a location are cut, the Old World's island groups it reaches
   move), and every later stage is the world's own. On America's canvas of EU5 1.4.9 [V-EXEC,
-  `local_data/fantasy-shape/whole.py`] seeds 7, 11 and 13 were laid at sides 6691, 6480 and
-  6238 px (fit 0.6 to 1.0 s), held 0.225, 0.200 and 0.231 of the area, had no laid pixel in the
-  margin or outside the area, and lost 0.16 to 0.25 % of the laid land to specks and straits; the
-  side is bound by the Old World's coasts. The window hides the controls that do not shape that
+  `local_data/fantasy-shape/whole.py`] seeds 7, 11 and 13 (13 on its second draw) were laid at
+  sides 6691, 6480 and 6753 px (fit under a second), held 0.225, 0.200 and 0.274 of the area, had
+  no laid pixel in the margin or outside the area, and lost 0.08 to 0.19 % of the laid land to
+  specks and straits; the side is bound by the Old World's coasts. A world of America, Africa and
+  Oceania all of the type (seed 11, `local_data/fantasy-type/logged_world.py`) was made in 400 s
+  with their land at 0.182, 0.221 and 0.161 of each area and no laid pixel in a margin or outside
+  an area; the window's estimate for it is 28,973 locations against the budget of 31,200, and
+  three land sketches of the type took 53 s. The window hides the controls that do not shape that
   land (land share, centre, feature size, persistence, octaves, the Fantasy shape) and the quick
   **Land** choice (`controls.type_shows`, `quick_shown`); Random and Total Chaos never draw it
   (half a minute a world, and a draw keeps its old odds); a code carries it; an epoch before 65

@@ -1950,6 +1950,14 @@ text = '''{name}を読み込めません（{error}）。'''
 source = "ec2c2a21a1b9bad6"
 text = '''画像の幅は高さの{given}倍ですが、新世界の範囲は{wanted}倍です。その比率で描いてください（例: {width} × {height}ピクセル）。'''
 
+["error.fantasy.no_room"]
+source = "1ed07f2f4f3ceec4"
+text = '''ファンタジー大陸が大陸の領域に収まりません。この大陸に別の世界のタイプか、別のシードを選んでください。'''
+
+["error.fantasy.cut"]
+source = "f20e42df61a3085a"
+text = '''このシードのファンタジー大陸は画像の端からはみ出しています。別のシードを選んでください。'''
+
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"
 text = '''スケッチは1〜{count}個の間で選んでください。'''
@@ -3235,8 +3243,8 @@ source = "985b7b893fdef411"
 text = '''ファンタジー大陸 {seed}'''
 
 ["editor.fantasy_missing"]
-source = "9018c9113ff6a2ff"
-text = '''このビルドの生成器はファンタジーの大地を創れません。'''
+source = "587c74e16ea93e3b"
+text = '''このバージョンの生成器はファンタジー大陸を創れません。'''
 
 ["editor.import"]
 source = "fefcb13660ca5f68"
