@@ -21,10 +21,12 @@ NOT GAME VALIDATED.
 
 The updated `rnw_exp_hub` (the choice on the Edit tab, marks written into the world's files) passed
 both offscreen Wine self-tests and the installed-file check. Candidate
-`local_data/hub-updates/1.4.0-1796423580861124756/rnw_exp_hub`. Backup
-`.rnw-hub-backups/1.4.0-1796423650456042667`. Windows wheel SHA-256
-`0a090dd508bfb87bd84d5863e085a229b98abeef26105729828a212807629c42`. Locked checks passed: 4,273
-Python tests (29 skipped), 98 window tests and a clean `svelte-check`.
+`local_data/hub-updates/1.4.0-1796424171340381646/rnw_exp_hub` (built from 2ba4b21). Backup
+`.rnw-hub-backups/1.4.0-1796424237162284520`. Windows wheel SHA-256
+`a9e8f80a308f895027defe2d3220686a6f1e1d085cb28943c3adb8dbe2b6c0aa`. `uv sync --locked --group dev &&
+make check` passed (4,274 Python tests with 29 skipped, 58 Rust tests, format, lint and strict
+types), as did 98 window tests and `svelte-check`; the source window was rebuilt with
+`npx tauri build --no-bundle --ci`.
 
 2026-12-04, **1.4.0 development / epoch 65 — the player's name lists, marks and renames** (C573, C574, 22814dc).
 [V-EXEC] Installed `rnw_exp_world_z3tilnurqf` for EU5 1.4.9 / build 26655995: continents, America only,
