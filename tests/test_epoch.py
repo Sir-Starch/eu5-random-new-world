@@ -7,7 +7,7 @@ import hashlib
 import pytest
 
 from rnw import __version__, epoch
-from rnw.settings import PRESETS, canonical_json, preset_settings
+from rnw.settings import canonical_json, preset_settings, presets_of
 
 # The digest of every preset's resolved settings, by epoch. A preset's value is part of the
 # algorithm (a short code resolves to it): changing one without a new epoch would make an old
@@ -77,13 +77,14 @@ PRESET_DIGESTS = {
     62: "ff6684d5cfa720d8a12cc828e9020ce482ea2d0f4e6649363c31e058ccbecc92",
     63: "ff6684d5cfa720d8a12cc828e9020ce482ea2d0f4e6649363c31e058ccbecc92",
     64: "bccf8c318f9b2de2f6dcdd72a61e3d37b7cfcef211beef6e09745eb9476f8ec2",
-    65: "bccf8c318f9b2de2f6dcdd72a61e3d37b7cfcef211beef6e09745eb9476f8ec2",
+    65: "b1712b61899132b6bda86095684d26f14797e74050cf00dc026387ca9a06fc79",
 }
 
 
 def _preset_digest(algorithm: int) -> str:
     document = {
-        name: preset_settings(name, algorithm=algorithm).to_json_data() for name in sorted(PRESETS)
+        name: preset_settings(name, algorithm=algorithm).to_json_data()
+        for name in sorted(presets_of(algorithm))
     }
     return hashlib.sha256(canonical_json(document).encode("ascii")).hexdigest()
 

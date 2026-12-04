@@ -3,6 +3,7 @@
 # pyright: reportAny=false
 from __future__ import annotations
 
+import random
 from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
@@ -10,11 +11,12 @@ import numpy as np
 import pytest
 
 from rnw import fantasy_shape, newworld
-from rnw.app import controls, worldcode
+from rnw.app import controls, random_types, worldcode
 from rnw.app.worldcode import CHANGE_FIELDS, WorldCode, decode, encode
 from rnw.epoch import FANTASY_LANDS
 from rnw.newworld import land_stage
-from rnw.settings import PRESETS, SettingsError, build_settings
+from rnw.settings import PRESETS, WORLD_TYPES, SettingsError, build_settings, presets_of
+from rnw.topology import distance_from
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
@@ -103,7 +105,7 @@ def test_a_fantasy_shape_needs_its_epoch_and_the_generators_own_land() -> None:
 
 
 def test_a_world_code_carries_the_fantasy_shape() -> None:
-    assert CHANGE_FIELDS[-1] == "new_world.fantasy_permille"
+    assert CHANGE_FIELDS[-2:] == ("new_world.fantasy_permille", "new_world.fantasy_whole")
     code = WorldCode("archipelago", 42, "1.4.0", {"new_world": {"fantasy_permille": 850}})
     assert decode(encode(code)).settings().new_world.fantasy_permille == 850
     # A compact code: two or three bytes for the change, not a packed document.
@@ -120,7 +122,8 @@ def test_the_control_is_offered_beside_the_land_but_not_to_the_wall_or_omerika()
         for preset in PRESETS
         if controls.visible(control, preset, keeps=False, algorithm=FANTASY_LANDS)
     }
-    assert shown == set(PRESETS) - {"wall", "omerika"} or not fantasy_shape.offered()
+    # The Fantasy world type's land is a fantasy land whole: it takes no Fantasy shape besides.
+    assert shown == set(PRESETS) - {"wall", "omerika", "fantasy"} or not fantasy_shape.offered()
     assert not controls.visible(control, "continents", keeps=True, algorithm=FANTASY_LANDS)
     assert not controls.visible(control, "continents", keeps=False, algorithm=FANTASY_LANDS - 1)
     for region in ("africa", "oceania"):
@@ -207,3 +210,130 @@ def test_a_scattered_world_fills_the_shape_no_denser_than_it_stays_scattered() -
     # Relief whose land joins up at its own share fills the whole shape.
     flat = np.zeros_like(relief)
     assert fantasy_shape._plateau(flat, domain, signed, placement, share) == fantasy_shape.GAIN  # pyright: ignore[reportPrivateUsage]
+
+
+def _laid_whole(
+    land: NDArray[np.bool_], shape: tuple[int, int], placed: fantasy_shape.Placement
+) -> NDArray[np.bool_]:
+    signed = fantasy_shape._signed_distance(land, 2)  # pyright: ignore[reportPrivateUsage]
+    return fantasy_shape._laid_land(signed, shape, placed)  # pyright: ignore[reportPrivateUsage]
+
+
+def _room(height: int, width: int) -> NDArray[np.bool_]:
+    """A continent's area with an old world's coast on its west: blocked where it is not."""
+    rows, columns = np.mgrid[:height, :width]
+    blocked = columns < 150 + 40 * np.sin(rows / 37)
+    blocked[:, -1] = True
+    return blocked
+
+
+def test_the_fantasy_world_type_is_the_fantasy_land_whole() -> None:
+    preset = PRESETS["fantasy"]
+    assert preset.new_world.fantasy_whole == 1
+    assert preset.new_world.fantasy_permille == 0
+    assert worldcode.PRESET_IDS["fantasy"] == 8
+    assert "fantasy" in presets_of(FANTASY_LANDS)
+    assert "fantasy" not in presets_of(FANTASY_LANDS - 1)
+    with pytest.raises(SettingsError, match="epoch"):
+        _ = build_settings("fantasy", algorithm=FANTASY_LANDS - 1)
+    with pytest.raises(SettingsError, match="no Fantasy shape"):
+        _ = build_settings("fantasy", {"new_world": {"fantasy_permille": 500}})
+    code = WorldCode("fantasy", 42, "1.4.0", {})
+    assert decode(encode(code)).settings().new_world.fantasy_whole == 1
+    # Every other world type leaves the field out of its document, so its codes are unchanged.
+    for name, other in PRESETS.items():
+        document = cast("dict[str, dict[str, int]]", other.to_json_data())
+        assert ("fantasy_whole" in document["new_world"]) == (name == "fantasy")
+
+
+def test_a_fitted_land_lies_whole_a_margin_inside_its_area() -> None:
+    height, width, margin = 500, 900, 12
+    blocked = _room(height, width)
+    land = _mask()
+    placed = fantasy_shape.fit(blocked, land, margin=margin)
+    laid = _laid_whole(land, (height, width), placed)
+    assert laid.any()
+    rows, columns = np.nonzero(laid)
+    # The canvas's frame is an edge too: the land keeps its margin from it as from the area's.
+    frame = np.minimum(
+        np.minimum(rows, height - 1 - rows), np.minimum(columns, width - 1 - columns)
+    )
+    edge = np.minimum(distance_from(blocked, 4 * margin, octagonal=True)[laid], frame)
+    assert int(edge.min()) > margin
+    # As large as the area allows: the land comes close to its edge somewhere.
+    assert int(edge.min()) < 3 * margin
+    assert int(rows.max() - rows.min()) > height * 7 // 10
+
+
+def test_a_fitted_land_holds_no_more_than_its_share_and_a_land_that_fits_nowhere_is_refused() -> (
+    None
+):
+    height, width = 500, 900
+    blocked = _room(height, width)
+    land = _mask()
+    free = fantasy_shape.fit(blocked, land)
+    most = int(np.count_nonzero(_laid_whole(land, (height, width), free))) // 3
+    capped = fantasy_shape.fit(blocked, land, most_px=most)
+    assert capped.side < free.side
+    held = int(np.count_nonzero(_laid_whole(land, (height, width), capped)))
+    assert most * 9 // 10 < held <= most * 21 // 20
+    closed = np.ones((height, width), dtype=bool)
+    closed[200:210, 400:410] = False
+    with pytest.raises(fantasy_shape.FantasyShapeError, match="does not fit"):
+        _ = fantasy_shape.fit(closed, land, margin=12)
+
+
+def test_the_fantasy_world_types_land_is_the_fantasy_land_uncut(
+    mask: NDArray[np.bool_],
+) -> None:
+    domain = _room(HEIGHT, WIDTH)
+    domain = ~domain
+    settings = PRESETS["fantasy"].new_world
+    land = land_stage(domain.copy(), 7, settings)[0]
+    whole = fantasy_shape.whole_land(domain, 7, settings)
+    assert np.array_equal(whole, fantasy_shape.whole_land(domain, 7, settings))
+    guard = ~domain
+    guard[:, [0, -1]] = True
+    margin = settings.coast_margin_px
+    near = distance_from(guard, margin + 1, octagonal=True) <= margin
+    assert not (whole & near).any()
+    # The land is the fantasy land: only specks and straits narrower than a location go.
+    assert int(np.count_nonzero(land & ~whole)) == 0
+    assert int(np.count_nonzero(whole & ~land)) * 100 < int(np.count_nonzero(whole))
+    assert (
+        int(np.count_nonzero(land)) * 1000 <= int(np.count_nonzero(domain)) * settings.land_permille
+    )
+    _ = mask
+
+
+def test_the_fantasy_world_type_hides_what_does_not_shape_its_land() -> None:
+    hidden = {
+        key
+        for key, control in controls.BY_KEY.items()
+        if not controls.type_shows(control, "fantasy")
+    }
+    assert hidden >= {
+        "new_world.land_permille",
+        "new_world.centre_permille",
+        "new_world.feature_px",
+        "new_world.persistence_permille",
+        "new_world.octaves",
+        "new_world.fantasy_permille",
+    }
+    land = controls.BY_KEY["new_world.land_permille"]
+    assert not controls.visible(land, "fantasy", keeps=False)
+    assert controls.visible(land, "continents", keeps=False)
+    assert not controls.quick_shown("land", "fantasy")
+    assert controls.quick_shown("land", "continents")
+    assert not controls.quick_shown("land", "continents", keeps=True)
+    assert "fantasy" not in controls.offered_types(WORLD_TYPES, FANTASY_LANDS - 1)
+    assert ("fantasy" in controls.offered_types(WORLD_TYPES)) == fantasy_shape.offered()
+
+
+def test_a_random_world_never_draws_the_fantasy_world_type() -> None:
+    assert "fantasy" not in random_types.DRAWN_TYPES
+    assert set(random_types.DRAWN_TYPES) == set(WORLD_TYPES) - {"fantasy"}
+    source = random.Random(5)  # noqa: S311 - a reproducible draw, not a secret
+    for _ in range(300):
+        preset, _changes = random_types.draw(random_types.RANDOM, source)
+        assert preset != "fantasy"

@@ -142,7 +142,8 @@ def sketch(
             # draft (``fantasy_shape.drafting``), so that land is not the world's to keep.
             with fantasy_shape.drafting():
                 land, ocean, lakes = land_stage(domain.copy(), seed, shape, template)[:3]
-            if cache is not None and digest is not None and not shape.fantasy_permille:
+            fantasy = shape.fantasy_permille or shape.fantasy_whole
+            if cache is not None and digest is not None and not fantasy:
                 key = landcache.stage_key(digest, seed, shape)
                 landcache.keep_stage(cache, key, (land, ocean, lakes))
             return _draw(seed, domain, land, lakes)

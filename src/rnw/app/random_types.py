@@ -26,6 +26,9 @@ CHAOS: Final[str] = "chaos"
 MODES: Final[tuple[str, ...]] = (RANDOM, CHAOS)
 # The window's list: the two draws first, then the world types in their own order.
 CHOICES: Final[tuple[str, ...]] = (*MODES, *WORLD_TYPES)
+# The world types a draw takes: a fantasy land is the player's choice, never a random draw's (it
+# takes half a minute to invent).
+DRAWN_TYPES: Final[tuple[str, ...]] = tuple(preset for preset in WORLD_TYPES if preset != "fantasy")
 # Measured on every world type, about one draw in seven goes over the location budget (C118
 # estimate); the bound is only a guard, so a draw that is refused every time fails loudly.
 ATTEMPTS: Final[int] = 1000
@@ -42,7 +45,7 @@ def draw(
     """A world type and the changes of its controls that ``mode`` draws; the changes are the
     values that differ from the type's own, as the window keeps them."""
     source = rng if rng is not None else secrets.SystemRandom()
-    preset = source.choice(WORLD_TYPES)
+    preset = source.choice(DRAWN_TYPES)
     include_extra = world_resources and algorithm >= EXTRA_RESOURCES
     if mode == CHAOS:
         return preset, _advanced_changes(
@@ -97,6 +100,7 @@ def _advanced_changes(
             # a fantasy land is the player's choice, never a random draw's (it takes half a minute)
             if (control.group not in {"wall", "omerika"} or control.group == _own_group(preset))
             and control.group != "fantasy"
+            and controls.type_shows(control, preset)
         }
         overrides = controls.nested(values) or {}
         if world_resources:

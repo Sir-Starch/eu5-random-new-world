@@ -155,7 +155,8 @@ adjust the broad choices on the World tab or individual values in Advanced.
 | **Scattered islands** | A sea of small islands with no great landmass. |
 | **Omerika** | A familiar New World, reimagined: the general shape of the Americas, entirely different geography. [More below](#the-omerika-preset). |
 | **The Wall** | A long north-south barrier, with optional sea passages. [More below](#the-wall-preset). |
-| **Random** | Picks one of the world types for you. |
+| **Fantasy continent** | A continent invented for this world, with the ragged coasts, inland seas and island chains of a hand-drawn fantasy map, as large as fits its area. More below. |
+| **Random** | Picks one of the world types for you (never Fantasy continent). |
 | **Total Chaos** | Picks a world type and randomizes its detailed settings within the allowed ranges. |
 
 The quick choices for land, native peoples, native states, extraordinary peoples,
@@ -168,7 +169,7 @@ size** in **Advanced → Land and sea** adjusts it between 40 and 90 px.
 
 **Advanced → Fantasy land** gives a continent the shape of a fantasy land: **Fantasy shape**
 weighs, from 0 (off) to 100 %, how closely its land follows a continent invented from the
-world's seed by the same network as the land editor's **Invent a fantasy land**. Each continent
+world's seed, of the kind the land editor's **Invent a fantasy continent** makes. Each continent
 has its own, invented from its own seed, so a world may have a fantasy Africa beside a generated
 America. The rest of the settings still apply: the amount of land is the world type's, a world
 with less land than the fantasy one fills it with its own islands or continents, and one with
@@ -179,8 +180,18 @@ than outside it, without joining into a great landmass, so the shape is the outl
 lie and shows mostly near the top of the slider; where a world's own islands are close to joining
 it is only a hint. Inventing the land adds about half a
 minute a continent to a world; land sketches draw a rougher draft of it, which adds a few seconds
-a sketch. It is not offered with The Wall, Omerika or the real Americas, nor for a continent
-whose land you drew (drawing one clears it).
+a sketch. It is not offered with The Wall, Omerika, the real Americas or the Fantasy continent
+world type, nor for a continent whose land you drew (drawing one clears it).
+
+The **Fantasy continent** world type goes all the way: the continent's land is the invented
+continent itself, every bay, inland sea and island of it, with no other land setting in its way.
+It is laid whole inside the continent's area, as large as fits a coast margin from the area's edge
+and the map's frame, so nothing of it is cut off; how large that is depends on the room between
+the Old World's coasts. It never takes more than 46 % of the area, which keeps the world inside
+the location budget. **Advanced** hides what does not shape it (land share, centre, noise and
+the Fantasy shape slider), and the World tab hides the quick **Land** choice; the smallest
+island, lakes, wastelands, climate, peoples and everything after the land are as in any world.
+Each continent may be one, from its own seed, and inventing it takes about half a minute.
 
 In **Total Chaos**, **Randomize settings again** draws another world type and another set
 of Advanced values, keeping the seed. **Random** beside the seed changes only the seed.
@@ -243,14 +254,15 @@ land) is ringed on the sheet, and the drawing cannot be used until it is closed 
 **Use this land** builds the new world on the drawing; the window keeps the last drawing for next
 time.
 
-**Invent a fantasy land** (under *Picture*) makes a continent of the kind of a collection of
-fantasy-continent maps the generator learned from: whole continents, archipelagos and broken
-coasts with fjords, inland seas and curling bays, a new one each time. It takes about half a
-minute on a six-core processor (a bar shows how far it is, and **Stop** ends it), then
-comes onto the sheet as a layer named *Fantasy land* and a number, as an imported picture does:
-move it, resize it, paint on it or **Add terrain** to it. The last twenty stay as pictures in the
-generator's data folder (`fantasy-lands`). A world made from one is a drawn-land world, so its
-world file carries the picture.
+**Fantasy continent**, the block at the top of the side panel, invents a continent no map has:
+ragged coasts, inland seas, island chains, fjords and curling bays, a new one at each press of
+**Invent a fantasy continent**. It takes about half a minute on a six-core processor (a bar shows
+how far it is, and **Cancel** stops it), then comes onto the sheet as a layer named *Fantasy
+continent* and a number, laid whole inside the area a coast margin from its edge and as large as
+fits, as the Fantasy continent world type lays it: move it, resize it, paint on it or **Add
+terrain** to it. The last twenty stay as pictures in the generator's data folder
+(`fantasy-lands`). A world made from one is a drawn-land world, so its world file carries the
+picture.
 
 Pictures come and go inside the editor too. Drop a picture on the window (on the new world's page
 or on the editor) or choose **Import a picture as a layer…** to add it as a layer at its own size

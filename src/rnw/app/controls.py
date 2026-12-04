@@ -238,6 +238,41 @@ NATIVE_ADVANCED: Final[tuple[Control, ...]] = tuple(
 REGION_TYPES: Final[tuple[str, ...]] = tuple(
     preset for preset in WORLD_TYPES if preset not in {"omerika", "wall"}
 )
+# The Fantasy world type's land is a fantasy land whole (``fantasy_shape.whole_land``): the land
+# share, the noise and the centre do not shape it, and it takes no Fantasy shape besides.
+FANTASY_TYPE: Final[str] = "fantasy"
+FANTASY_TYPE_HIDDEN: Final[frozenset[str]] = frozenset(
+    {"land_permille", "centre_permille", "feature_px", "persistence_permille", "octaves"}
+)
+
+
+# The quick setting the Fantasy world type has no use for: its land is the fantasy land's.
+FANTASY_TYPE_QUICK: Final[frozenset[str]] = frozenset({"land"})
+
+
+def quick_shown(name: str, preset: str, *, keeps: bool = False) -> bool:
+    """Whether the window asks the quick question ``name`` of the world type ``preset``;
+    ``keeps``: the world keeps the real Americas."""
+    if keeps and name in REAL_AMERICAS_QUICK:
+        return False
+    return not (preset == FANTASY_TYPE and name in FANTASY_TYPE_QUICK)
+
+
+def offered_types(types: tuple[str, ...], algorithm: int = CURRENT) -> tuple[str, ...]:
+    """The world types of ``types`` this build can make by epoch ``algorithm``: the Fantasy world
+    type only where the fantasy lands are made (``fantasy_shape.offered``) and from their epoch."""
+    fantasy = fantasy_shape.offered() and algorithm >= FANTASY_LANDS
+    return tuple(preset for preset in types if preset != FANTASY_TYPE or fantasy)
+
+
+def type_shows(control: Control, preset: str) -> bool:
+    """Whether the world type ``preset`` (America's or a continent's) has a use for ``control``."""
+    return not (
+        preset == FANTASY_TYPE
+        and (control.group == "fantasy" or control.field in FANTASY_TYPE_HIDDEN)
+    )
+
+
 # Ordinary materials present in the supported installed reference (EU5 1.4.9).
 # Precious metals already have their own control.
 REGION_RESOURCES: Final[dict[str, frozenset[str]]] = NATIVE_REGION_RESOURCES
@@ -298,7 +333,9 @@ def visible(control: Control, preset: str, *, keeps: bool, algorithm: int = CURR
         return False
     if control.field == "keep_geography":
         return preset == "omerika" or keeps
-    if control.group in {"wall", "omerika"} and control.group != preset:
+    if (control.group in {"wall", "omerika"} and control.group != preset) or not type_shows(
+        control, preset
+    ):
         return False
     if control.group == "fantasy" and (
         preset in {"wall", "omerika"} or algorithm < FANTASY_LANDS or not fantasy_shape.offered()

@@ -627,8 +627,8 @@ source = "562fb1abc40a9754"
 text = '''Şablon çiziliyor…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
-text = '''Fantastik bir kara icat ediliyor…'''
+source = "e6a6e2a4b270091f"
+text = '''Fantastik kıta icat ediliyor…'''
 
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''Tanıdık bir Yeni Dünya, yeniden hayal edilmiş. Aynı genel biçim, tamamen farklı bir coğrafya.'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''Fantastik kıta'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''Bu dünya için icat edilmiş, elle çizilmiş bir fantastik haritadaki gibi girintili çıkıntılı kıyıları, iç denizleri ve ada zincirleri olan, alanına sığabildiği kadar büyük bir kıta. İcat etmek yaklaşık yarım dakika sürer.'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''Fantastik biçim'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''Daha yüksek: kara, bu tohum için icat edilen fantastik bir kıtanın biçimini alır; üreticinin öğrendiği fantastik haritalar gibi. Dünya türü ve diğer kara ayarları geçerli kalır. İcat etmek yaklaşık yarım dakika daha sürer.'''
+source = "2bdc643024186504"
+text = '''Kıtaya bu dünya için icat edilmiş fantastik bir kıtanın hatlarını verir: girintili çıkıntılı kıyılar, iç denizler, ada zincirleri. Düşük değerler yalnızca ima eder; %100'de kıyı bu hatları izler. Ne kadar kara olacağına yine dünya türü karar verir; adalar ada kalır ve hatların içinde toplanır. İcat etmek yaklaşık yarım dakika sürer.'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,21 +3210,29 @@ text = '''Karanın eriştiği Eski Dünya ada grupları: {count}. Her biri tek p
 source = "9a1c54f55e7cfb1c"
 text = '''Resim'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''Fantastik kıta'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''Hiçbir haritada olmayan bir kıta: girintili çıkıntılı kıyılar, iç denizler ve ada zincirleri, her seferinde yeni. Alanın içine sığan bir katman olarak gelir; taşınabilir, boyutlandırılabilir ya da üzerine boyanabilir.'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
-text = '''Fantastik bir kara icat et'''
+source = "9405ad341fd59db0"
+text = '''Fantastik kıta icat et'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''Oluşturucunun öğrendiği fantastik haritalar gibi yeni bir kıta; rastgele icat edilir ve sayfaya ayrı bir katman olarak yerleştirilir.'''
+source = "cc41a0bc3f6b2aa0"
+text = '''Yaklaşık yarım dakika sürer; her tıklama yeni bir kıta icat eder.'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''İcadı durdur (%{percent})'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
-text = '''Fantastik kara {seed}'''
+source = "985b7b893fdef411"
+text = '''Fantastik kıta {seed}'''
 
 ["editor.fantasy_missing"]
 source = "9018c9113ff6a2ff"

@@ -31,6 +31,7 @@ integer arithmetic, so equal inputs give equal land everywhere.
 from __future__ import annotations
 
 import dataclasses
+import math
 import threading
 from collections import OrderedDict
 from contextlib import contextmanager
@@ -45,7 +46,7 @@ from rnw import _native, fantasy_land, omerika
 from rnw.noise import NOISE_SCALE
 from rnw.progress import checkpoint
 from rnw.rng import derive_seed
-from rnw.topology import euclidean_distance, label_components
+from rnw.topology import distance_from, euclidean_distance, label_components
 
 if TYPE_CHECKING:
     from collections.abc import Generator
@@ -80,6 +81,11 @@ GREAT_PERMILLE: Final[int] = 150
 COARSE_SAMPLES: Final[int] = 512
 FILL_TOLERANCE: Final[int] = 5
 PLATEAU_TOLERANCE: Final[int] = NOISE_SCALE // 1024
+# The Fantasy world type's fit (``fit``): blocks of FIT_BLOCK mask pixels stand for its land, and
+# FIT_POSITIONS by FIT_POSITIONS centres are tried, FIT_CHUNK of them at a time.
+FIT_BLOCK: Final[int] = 8
+FIT_POSITIONS: Final[int] = 24
+FIT_CHUNK: Final[int] = 32
 # The masks kept made in this process (a sketch's land, then its world's, ask for the same one).
 KEPT_MASKS: Final[int] = 8
 # A land sketch, drawn at an eighth of the map, lays the cascade's first stages only (256 px, a
@@ -178,13 +184,12 @@ def _signed_distance(land: NDArray[np.bool_], limit: int) -> NDArray[np.int64]:
     return inside - euclidean_distance(land, limit)
 
 
-def _laid(
+def _strips(
     signed: NDArray[np.int64], shape: tuple[int, int], place: Placement, step: int
-) -> NDArray[np.int64]:
+) -> Generator[tuple[int, NDArray[np.int64], NDArray[np.bool_]]]:
     """The mask's signed distance at every ``step`` pixels of a canvas of ``shape`` (and two
-    samples beyond, for ``fields.upsample``), in pixels of the canvas: the mask laid at
-    ``place``, read bilinearly, and the deepest sea of the mask beyond it. A sample ``(i, j)`` is
-    the canvas's pixel ``(i * step, j * step)``."""
+    samples beyond), read bilinearly from the mask laid at ``place``, a strip of rows at a time:
+    the strip's first row, its values (eighths of a mask pixel) and where it lies on the mask."""
     height, width = shape
     size = int(signed.shape[0])
     side = place.side
@@ -204,8 +209,6 @@ def _laid(
 
     row, row_part, row_in = axis(rows, top)
     column, column_part, column_in = axis(columns, left)
-    out = np.empty((rows, columns), dtype=np.int64)
-    deepest = int(signed.min())
     strip = 256
     for first in range(0, rows, strip):
         checkpoint()
@@ -214,10 +217,168 @@ def _laid(
         upper = signed[r, c] * (one - cp) + signed[r, c + 1] * cp
         lower = signed[r + 1, c] * (one - cp) + signed[r + 1, c + 1] * cp
         value = (upper * (one - rp) + lower * rp) >> (2 * FRACTION_BITS)
-        inside = row_in[first : first + strip, None] & column_in[None, :]
-        out[first : first + strip] = np.where(inside, value, deepest)
+        yield first, value, row_in[first : first + strip, None] & column_in[None, :]
+
+
+def _laid(
+    signed: NDArray[np.int64], shape: tuple[int, int], place: Placement, step: int
+) -> NDArray[np.int64]:
+    """The mask's signed distance at every ``step`` pixels of a canvas of ``shape`` (and two
+    samples beyond, for ``fields.upsample``), in pixels of the canvas: the mask laid at
+    ``place``, read bilinearly, and the deepest sea of the mask beyond it. A sample ``(i, j)`` is
+    the canvas's pixel ``(i * step, j * step)``."""
+    height, width = shape
+    out = np.empty((-(-height // step) + 2, -(-width // step) + 2), dtype=np.int64)
+    deepest = int(signed.min())
+    for first, value, inside in _strips(signed, shape, place, step):
+        out[first : first + len(value)] = np.where(inside, value, deepest)
     # eighths of a mask pixel to pixels of the canvas
-    return out * side // (8 * size)
+    return out * place.side // (8 * int(signed.shape[0]))
+
+
+def _laid_land(
+    signed: NDArray[np.int64], shape: tuple[int, int], place: Placement
+) -> NDArray[np.bool_]:
+    """The mask's land laid at ``place`` on a canvas of ``shape``, pixel by pixel: where its
+    signed distance, read bilinearly, is land's. Its coast is the mask's, smooth at the canvas's
+    scale."""
+    height, width = shape
+    land = np.zeros((height, width), dtype=np.bool_)
+    for first, value, inside in _strips(signed, shape, place, 1):
+        if first >= height:
+            break
+        rows = min(len(value), height - first)
+        land[first : first + rows] = (inside & (value >= 0))[:rows, :width]
+    return land
+
+
+def _land_blocks(land: NDArray[np.bool_]) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    """The centres of the mask's blocks of ``FIT_BLOCK`` pixels that hold land, or touch it
+    within a pixel, in halves of a mask pixel from its corner (rows, columns)."""
+    size = int(land.shape[0])
+    grown = land.copy()
+    grown[1:] |= land[:-1]
+    grown[:-1] |= land[1:]
+    grown[:, 1:] |= grown[:, :-1].copy()
+    grown[:, :-1] |= grown[:, 1:].copy()
+    cells = -(-size // FIT_BLOCK)
+    padded = np.zeros((cells * FIT_BLOCK, cells * FIT_BLOCK), dtype=np.bool_)
+    padded[:size, :size] = grown
+    blocks = padded.reshape(cells, FIT_BLOCK, cells, FIT_BLOCK).any(axis=(1, 3))
+    block_rows, block_columns = (index.astype(np.int64) for index in np.nonzero(blocks))
+    return 2 * block_rows * FIT_BLOCK + FIT_BLOCK, 2 * block_columns * FIT_BLOCK + FIT_BLOCK
+
+
+def _centres(top: int, bottom: int, left: int, right: int) -> NDArray[np.int64]:
+    """``FIT_POSITIONS`` by ``FIT_POSITIONS`` centres across the bounds, nearest their middle
+    first."""
+    middle_row, middle_column = (top + bottom) // 2, (left + right) // 2
+    places = [
+        (
+            top + index * (bottom - top) // (FIT_POSITIONS - 1),
+            left + other * (right - left) // (FIT_POSITIONS - 1),
+        )
+        for index in range(FIT_POSITIONS)
+        for other in range(FIT_POSITIONS)
+    ]
+    places.sort(key=lambda at: ((at[0] - middle_row) ** 2 + (at[1] - middle_column) ** 2, at))
+    return np.array(places, dtype=np.int64)
+
+
+def fit(
+    blocked: NDArray[np.bool_], land: NDArray[np.bool_], *, margin: int = 0, most_px: int = 0
+) -> Placement:
+    """The largest placement of the mask ``land`` on the canvas of ``blocked`` at which none of its
+    land lies on or within ``margin`` pixels of a ``blocked`` pixel or of the canvas's frame, and it
+    holds at most ``most_px`` pixels of land (0: no limit); of those, the one centred nearest the
+    middle of the open canvas's bounds.
+
+    The mask's land is read in blocks of ``FIT_BLOCK`` pixels (each one grown by a pixel, for the
+    bilinear coast): a block's centre must be clear of every blocked pixel by the block's
+    half-diagonal on the canvas. The side is found by halving between an eighth of the open
+    bounds and the largest the bounds and ``most_px`` allow, the centre among ``FIT_POSITIONS``
+    by ``FIT_POSITIONS`` places across the bounds. A land that fits nowhere is refused.
+    """
+    height, width = (int(size) for size in blocked.shape)
+    top, bottom, left, right = _bounds(~blocked)
+    size = int(land.shape[0])
+    total = int(np.count_nonzero(land))
+    if not total:
+        message = "The fantasy land has no land"
+        raise FantasyShapeError(message)
+    centre_rows, centre_columns = _land_blocks(land)
+    rows_of_land, columns_of_land = np.nonzero(land)
+    extent = max(
+        int(rows_of_land.max()) - int(rows_of_land.min()) + 1,
+        int(columns_of_land.max()) - int(columns_of_land.min()) + 1,
+    )
+    largest = max(bottom - top, right - left) * size // extent
+    if most_px:
+        largest = min(largest, math.isqrt(most_px * size * size // total))
+    smallest = max(FIT_BLOCK, min(bottom - top, right - left) // 8)
+
+    def clearance(side: int) -> int:
+        # the block's half-diagonal on the canvas, with a tenth for the octagonal distance
+        return (FIT_BLOCK + 2) * side * 781 // (size * 1000) + 2
+
+    reach = margin + clearance(max(largest, smallest)) + 1
+    room = distance_from(blocked, reach, octagonal=True)
+    centres = _centres(top, bottom, left, right)
+
+    def found(side: int) -> Placement | None:
+        checkpoint()
+        need = margin + clearance(side)
+        offset_rows = centre_rows * side // (2 * size) - side // 2
+        offset_columns = centre_columns * side // (2 * size) - side // 2
+        for first in range(0, len(centres), FIT_CHUNK):
+            chunk = centres[first : first + FIT_CHUNK]
+            rows = chunk[:, :1] + offset_rows[None, :]
+            columns = chunk[:, 1:] + offset_columns[None, :]
+            # clear of the frame as of a blocked pixel: the frame's distance is a straight line's
+            on = (
+                (rows > need)
+                & (rows < height - 1 - need)
+                & (columns > need)
+                & (columns < width - 1 - need)
+            )
+            clear = np.zeros(rows.shape, dtype=np.bool_)
+            clear[on] = room[rows[on], columns[on]] > need
+            fits = np.flatnonzero(clear.all(axis=1))
+            if len(fits):
+                row, column = chunk[int(fits[0])]
+                return Placement(int(row), int(column), side)
+        return None
+
+    best = found(smallest)
+    if best is None or smallest > largest:
+        message = "The fantasy land does not fit the continent's area"
+        raise FantasyShapeError(message)
+    low, high = smallest, largest
+    while high - low > max(1, low // 200):
+        middle = (low + high + 1) // 2
+        placed = found(middle)
+        if placed is None:
+            high = middle - 1
+        else:
+            low, best = middle, placed
+    return best
+
+
+def whole_land(
+    domain: NDArray[np.bool_], seed: int, settings: NewWorldSettings
+) -> NDArray[np.bool_]:
+    """The land of the Fantasy world type: the fantasy land of the continent's ``seed`` itself, as
+    large as fits the ``domain`` a coast margin from its edge (``fit``), holding at most the
+    world's land share (``land_permille``, the location budget's bound), and nothing of it cut."""
+    land = mask_land(seed, draft=_drafting.get())
+    guard = ~domain
+    guard[:, [0, -1]] = True
+    most = int(np.count_nonzero(domain)) * settings.land_permille // PERMILLE
+    placement = fit(guard, land, margin=settings.coast_margin_px, most_px=most)
+    del guard
+    return _laid_land(
+        _signed_distance(land, 2), (int(domain.shape[0]), int(domain.shape[1])), placement
+    )
 
 
 def place(signed: NDArray[np.int64], domain: NDArray[np.bool_], land_permille: int) -> Placement:

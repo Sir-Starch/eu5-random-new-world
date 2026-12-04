@@ -69,7 +69,7 @@ def test_canonical_json_is_sorted_compact_ascii() -> None:
         {"coast": {"window": [5, 5, 4, 9]}},
         {"surprise": {}},
         {"schema": 2},
-        {"preset": "fantasy"},
+        {"preset": "atlantis"},
         {"synthetic": {"width": 64, "old_world_columns": 40}},
     ],
 )

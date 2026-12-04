@@ -102,9 +102,9 @@ def static(controller: Controller) -> dict[str, object]:
         "languages": [{"key": key, "name": name} for key, name in LANGUAGE_NAMES.items()],
         "grouping": GROUPING.get(language(), ","),
         "strings": table(),
-        "choices": list(random_types.CHOICES),
+        "choices": [*random_types.MODES, *controls.offered_types(WORLD_TYPES)],
         "modes": list(random_types.MODES),
-        "world_types": list(WORLD_TYPES),
+        "world_types": list(controls.offered_types(WORLD_TYPES)),
         "groups": list(controls.GROUPS),
         "controls": [
             _control_info(
@@ -119,6 +119,7 @@ def static(controller: Controller) -> dict[str, object]:
                 "name": item.name,
                 "levels": [level.name for level in item.levels],
                 "geography": item.name in controls.REAL_AMERICAS_QUICK,
+                "fantasy": item.name in controls.FANTASY_TYPE_QUICK,
             }
             for item in quick.QUICK
         ],
@@ -366,7 +367,8 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
         ],
         "scenario_about": text(f"scenario.{scenarios.spec_of(c.scenario()).key}.about"),
         "sea_circumnavigation": c.sea_circumnavigation(),
-        "regional_types": controls.REGION_TYPES,
+        "choices": [*random_types.MODES, *controls.offered_types(WORLD_TYPES, c.algorithm)],
+        "regional_types": controls.offered_types(controls.REGION_TYPES, c.algorithm),
         "regions": _regions(c, continents, changed),
         "choice": c.mode or c.preset,
         "preset": c.preset,
@@ -425,7 +427,8 @@ def _regions(
         members = tuple(
             control
             for control in controls.regional_controls(name, algorithm=c.algorithm)
-            if control.group != "fantasy" or c.fantasy_offered(name)
+            if (control.group != "fantasy" or c.fantasy_offered(name))
+            and controls.type_shows(control, settings.preset)
         )
         values = {
             control.key: _value_state(

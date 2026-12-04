@@ -581,6 +581,7 @@ class LandEditorDialog(QDialog):
         column.addWidget(self._stack_box())
         column.addWidget(self._place_box())
         column.addWidget(self._world_box())
+        column.addWidget(self._fantasy_box())
         column.addWidget(self._start_box())
         column.addWidget(self._decorate_box())
         column.addWidget(self._check_box())
@@ -664,6 +665,29 @@ class LandEditorDialog(QDialog):
         self.world_box.setVisible(False)
         return self.world_box
 
+    def _fantasy_box(self) -> QGroupBox:
+        """Inventing a fantasy continent: what it does, and the button that starts or stops it."""
+        box = QGroupBox(text("editor.fantasy_head"))
+        box.setVisible(fantasy_land.available())
+        column = QVBoxLayout(box)
+        about = self._note(text("editor.fantasy_about"))
+        column.addWidget(about)
+        self.fantasy_button: QPushButton = QPushButton(text("editor.fantasy"))
+        self.fantasy_button.setToolTip(text("editor.fantasy_tip"))
+        self.fantasy_button.setMinimumHeight(self.fantasy_button.sizeHint().height() * 3 // 2)
+        font = self.fantasy_button.font()
+        font.setBold(True)
+        self.fantasy_button.setFont(font)
+        column.addWidget(self.fantasy_button)
+        self.fantasy_progress: QProgressBar = QProgressBar()
+        self.fantasy_progress.setRange(0, 100)
+        self.fantasy_progress.setTextVisible(False)
+        self.fantasy_progress.setMaximumHeight(6)
+        self.fantasy_progress.setVisible(False)
+        column.addWidget(self.fantasy_progress)
+        _ = self.fantasy_button.clicked.connect(self._invent)
+        return box
+
     def _start_box(self) -> QGroupBox:
         box = QGroupBox(text("editor.start"))
         column = QVBoxLayout(box)
@@ -726,9 +750,6 @@ class LandEditorDialog(QDialog):
     def _picture_box(self) -> QGroupBox:
         box = QGroupBox(text("editor.picture"))
         grid = QGridLayout(box)
-        self.fantasy_button: QPushButton = QPushButton(text("editor.fantasy"))
-        self.fantasy_button.setToolTip(text("editor.fantasy_tip"))
-        self.fantasy_button.setVisible(fantasy_land.available())
         self.import_button: QPushButton = QPushButton(text("editor.import"))
         self.as_is_button: QPushButton = QPushButton(text("editor.as_is"))
         self.as_is_button.setToolTip(text("editor.as_is_tip"))
@@ -738,7 +759,6 @@ class LandEditorDialog(QDialog):
         self.clear_button: QPushButton = QPushButton(text("editor.clear"))
         for number, button in enumerate(
             (
-                self.fantasy_button,
                 self.import_button,
                 self.as_is_button,
                 self.export_button,
@@ -747,7 +767,6 @@ class LandEditorDialog(QDialog):
             )
         ):
             grid.addWidget(button, number, 0)
-        _ = self.fantasy_button.clicked.connect(self._invent)
         _ = self.import_button.clicked.connect(self._import_picture)
         _ = self.as_is_button.clicked.connect(self._use_as_is)
         _ = self.export_button.clicked.connect(self._export_picture)
@@ -1290,6 +1309,8 @@ class LandEditorDialog(QDialog):
         self.fantasy_button.setEnabled(
             inventing or (ready and not self.working and not controller.busy)
         )
+        self.fantasy_progress.setVisible(inventing)
+        self.fantasy_progress.setValue(round(100 * controller.fraction) if inventing else 0)
         self.export_button.setEnabled(ready and not empty)
         self.clear_button.setEnabled(ready and not empty)
         self.template_button.setEnabled(
@@ -1529,7 +1550,11 @@ class LandEditorDialog(QDialog):
             return
         self._awaited = None
         if controller.task is Task.FANTASY and controller.phase is Phase.FINISHED:
-            self.bring(Path(controller.task_target), text("editor.fantasy_layer", seed=awaited[1]))
+            self.bring(
+                Path(controller.task_target),
+                text("editor.fantasy_layer", seed=awaited[1]),
+                fitted=True,
+            )
         elif controller.phase is Phase.FAILED:
             self._tell(controller.message)
 
@@ -1540,14 +1565,18 @@ class LandEditorDialog(QDialog):
         if chosen:
             self.bring(Path(chosen))
 
-    def bring(self, path: Path, name: str = "") -> None:
+    def bring(self, path: Path, name: str = "", *, fitted: bool = False) -> None:
         """A picture dropped on the editor, or chosen, goes onto the sheet as a layer of its own,
-        named ``name`` or after its file."""
+        named ``name`` or after its file; an invented fantasy land (``fitted``) is laid inside
+        the area, nothing of it cut."""
         area = self.area
         if area is None or self.working or self.stage != "ready":
             return
         self.working = True
-        _ = self._work.submit("import", lambda: studio.layer_of(area, path), name or path.stem)
+        settings = self.controller.land_settings(self.continent) if fitted else None
+        _ = self._work.submit(
+            "import", lambda: studio.layer_of(area, path, settings), name or path.stem
+        )
         self._refresh_buttons()
 
     def _use_as_is(self) -> None:

@@ -139,6 +139,7 @@ CHANGE_FIELDS: Final[tuple[str, ...]] = (
     "resources.wine",
     "new_world.scenario",
     "new_world.fantasy_permille",
+    "new_world.fantasy_whole",
 )
 FIELD_NUMBERS: Final[dict[str, int]] = {name: number for number, name in enumerate(CHANGE_FIELDS)}
 ALPHABET: Final[str] = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"
@@ -156,6 +157,7 @@ PRESET_IDS: Final[dict[str, int]] = {
     "islands": 5,
     "wall": 6,
     "omerika": 7,
+    "fantasy": 8,
 }
 HEAD: Final[struct.Struct] = struct.Struct(">BBQBBBB")
 SEPARATORS: Final[re.Pattern[str]] = re.compile(r"[\s\-_]+")

@@ -541,3 +541,27 @@ def test_the_bridge_draws_the_land_of_a_continent_other_than_america(
     # A continent the world does not generate has no sheet to draw on.
     with pytest.raises(BridgeError, match="not ready"):
         _ = bridge.call("land_editor", {"continent": "oceania"})
+
+
+def test_an_invented_fantasy_land_is_laid_whole_inside_the_area(tmp_path: Path) -> None:
+    """Unlike a picture from a file, it is not laid over the whole sheet but fitted a coast margin
+    inside the area, so nothing of it is dropped (``rnw.fantasy_shape.fit``)."""
+    area = _sheet()
+    settings = PRESETS["continents"].new_world
+    laid = studio.imported_layer(area, _grey(tmp_path / "fantasy.png", (256, 256)), settings)
+    assert laid["fit"] == "fitted"
+    left, top, width, height = cast("list[int]", laid["rect"])
+    assert width == height
+    kinds = _decoded_picture(cast("str", laid["image"]))
+    rows, columns = np.nonzero(kinds != SEA)
+    # the picture's land, where the layer's rectangle lays it on the sheet
+    sheet_rows = top + rows * height // kinds.shape[0]
+    sheet_columns = left + columns * width // kinds.shape[1]
+    assert sheet_rows.min() >= 0
+    assert sheet_columns.min() >= 0
+    assert sheet_rows.max() < area.picture_shape[0]
+    assert sheet_columns.max() < area.picture_shape[1]
+    assert not landeditor.shore_of(area, settings)[sheet_rows, sheet_columns].any()
+    assert area.area[sheet_rows, sheet_columns].all()
+    # As large as fits: larger than the sheet's shorter side would leave it.
+    assert width > min(area.picture_shape) // 2

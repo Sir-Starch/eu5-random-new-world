@@ -976,7 +976,7 @@
     const now = s;
     if (!wanted || !now || now.busy || now.runs <= wanted.runs || now.task !== "fantasy") return;
     awaited = null;
-    if (now.phase === "finished" && now.target) void bring(now.target, t("editor.fantasy_layer", { seed: wanted.seed }));
+    if (now.phase === "finished" && now.target) void bring(now.target, t("editor.fantasy_layer", { seed: wanted.seed }), true);
   });
   // The sheet's frame on the whole map; across the map's right edge it goes on at the left.
   const frames = $derived.by((): [number, number, number, number][] => {
@@ -1032,11 +1032,12 @@
   }
 
   /** A picture dropped on the window, or chosen, goes onto the sheet (named after its file). */
-  async function bring(path: string, title = ""): Promise<void> {
+  async function bring(path: string, title = "", fantasy = false): Promise<void> {
     if (!info || working) return;
     working = true;
     try {
-      const got = await app.call<{ image: string; fit: string; rect: [number, number, number, number] }>("land_layer", { path, continent });
+      // An invented fantasy land is laid inside the area, nothing of it cut ("fitted").
+      const got = await app.call<{ image: string; fit: string; rect: [number, number, number, number] }>("land_layer", { path, continent, fantasy });
       if (!got || !doc) return;
       // The picture keeps its own size: its sea is nothing, and it lies where the generator would lay
       // it on the sheet (stretched, or centred), to be moved and resized from there.
@@ -1344,6 +1345,22 @@
             <p class="faint note">{worldTip(info.world)}</p>
           </section>
         {/if}
+        {#if info?.fantasy}
+          <section class="feature">
+            <div class="head"><h3><Icon name="sparkle" size={13} />{t("editor.fantasy_head")}</h3></div>
+            <p class="note">{t("editor.fantasy_about")}</p>
+            {#if inventing}
+              <div class="progress"><span style:width={`${Math.round((s?.fraction ?? 0) * 100)}%`}></span></div>
+              <div class="inventing">
+                <span class="spinner"></span>
+                <span>{t("task.fantasy")} {Math.round((s?.fraction ?? 0) * 100)}%</span>
+                <button class="btn" disabled={s?.phase === "cancelling"} onclick={() => app.act("cancel")}><Icon name="x" />{t("cancel")}</button>
+              </div>
+            {:else}
+              <button class="btn primary invent" disabled={working || !!s?.busy} title={t("editor.fantasy_tip")} onclick={invent}><Icon name="sparkle" />{t("editor.fantasy")}</button>
+            {/if}
+          </section>
+        {/if}
         <section>
           <div class="head">
             <h3>{t("editor.start")}</h3>
@@ -1407,17 +1424,6 @@
         <section>
           <div class="head"><h3>{t("editor.picture")}</h3></div>
           <div class="commands">
-            {#if info?.fantasy}
-              {#if inventing}
-                <div class="inventing">
-                  <span class="spinner"></span>
-                  <span>{t("task.fantasy")} {Math.round((s?.fraction ?? 0) * 100)}%</span>
-                  <button class="btn" disabled={s?.phase === "cancelling"} onclick={() => app.act("cancel")}><Icon name="x" />{t("cancel")}</button>
-                </div>
-              {:else}
-                <button class="btn" disabled={working || !!s?.busy} title={t("editor.fantasy_tip")} onclick={invent}><Icon name="sparkle" />{t("editor.fantasy")}</button>
-              {/if}
-            {/if}
             <button class="btn" disabled={working} onclick={importPicture}><Icon name="open" />{t("editor.import")}</button>
             <button class="btn" disabled={working} title={t("editor.as_is_tip")} onclick={useAsIs}><Icon name="image" />{t("editor.as_is")}</button>
             <button class="btn" disabled={empty} onclick={exportPicture}><Icon name="download" />{t("editor.export")}</button>
@@ -1907,6 +1913,37 @@
     display: flex;
     align-items: center;
     gap: 8px;
+  }
+  /* Inventing a fantasy continent: a feature of its own, not one of the picture's commands. */
+  .side section.feature {
+    background: linear-gradient(180deg, var(--accent-soft), transparent 85%);
+    box-shadow: inset 3px 0 0 var(--accent);
+  }
+  .feature .head h3 {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--text);
+  }
+  .feature .note {
+    color: var(--text-2);
+  }
+  .btn.invent {
+    justify-content: center;
+    min-height: 34px;
+    font-size: 13px;
+  }
+  .progress {
+    height: 4px;
+    border-radius: 2px;
+    background: var(--field);
+    overflow: hidden;
+  }
+  .progress span {
+    display: block;
+    height: 100%;
+    background: var(--accent);
+    transition: width 0.3s;
   }
   .inventing > span:nth-child(2) {
     flex: 1;

@@ -627,8 +627,8 @@ source = "562fb1abc40a9754"
 text = '''Zeichne die Vorlage…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
-text = '''Erfinde ein Fantasy-Land…'''
+source = "e6a6e2a4b270091f"
+text = '''Fantasy-Kontinent wird erfunden…'''
 
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''Eine vertraute Neue Welt, neu gedacht. Gleiche Grundform, völlig andere Geografie.'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''Fantasy-Kontinent'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''Ein für diese Welt erfundener Kontinent mit den zerklüfteten Küsten, Binnenmeeren und Inselketten einer handgezeichneten Fantasy-Karte, so groß, wie er in sein Gebiet passt. Das Erfinden dauert etwa eine halbe Minute.'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''Fantasy-Form'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''Höher: Das Land nimmt die Form eines Fantasy-Kontinents an, der für diesen Startwert erfunden wird, wie die Fantasy-Karten, aus denen der Generator gelernt hat. Welttyp und übrige Landeinstellungen gelten weiter. Das Erfinden dauert etwa eine halbe Minute länger.'''
+source = "2bdc643024186504"
+text = '''Gibt dem Kontinent die Umrisse eines für diese Welt erfundenen Fantasy-Kontinents: zerklüftete Küsten, Binnenmeere, Inselketten. Niedrige Werte deuten sie nur an; bei 100 % folgt die Küste ihnen. Wie viel Land es gibt, bestimmt weiter der Welttyp, Inseln bleiben also Inseln und sammeln sich innerhalb der Umrisse. Das Erfinden dauert etwa eine halbe Minute.'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,21 +3210,29 @@ text = '''Inselgruppen der Alten Welt, die das Land erreicht: {count}. Jede wird
 source = "9a1c54f55e7cfb1c"
 text = '''Bild'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''Fantasy-Kontinent'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''Ein Kontinent, den keine Karte kennt: zerklüftete Küsten, Binnenmeere und Inselketten, jedes Mal neu. Er kommt als Ebene, die ins Gebiet passt, und lässt sich verschieben, skalieren und übermalen.'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
-text = '''Fantasy-Land erfinden'''
+source = "9405ad341fd59db0"
+text = '''Fantasy-Kontinent erfinden'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''Ein neuer Kontinent wie die Fantasy-Karten, aus denen der Generator gelernt hat, zufällig erfunden und als eigene Ebene auf das Blatt gelegt.'''
+source = "cc41a0bc3f6b2aa0"
+text = '''Dauert etwa eine halbe Minute; jeder Klick erfindet einen neuen Kontinent.'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''Erfinden abbrechen ({percent} %)'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
-text = '''Fantasy-Land {seed}'''
+source = "985b7b893fdef411"
+text = '''Fantasy-Kontinent {seed}'''
 
 ["editor.fantasy_missing"]
 source = "9018c9113ff6a2ff"

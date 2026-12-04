@@ -92,11 +92,13 @@
   levels: Record<string, string | null>,
   choose: (name: string, level: string) => void,
   hideGeography: boolean,
+  preset: string,
 )}
   <!-- The same questions for every continent; a world that keeps the real Americas hides the
-       ones about land it does not make (America's only). -->
+       ones about land it does not make (America's only), and the Fantasy world type the one
+       about the land's amount (its land is the fantasy continent's). -->
   <div class="props">
-    {#each (app.info?.quick ?? []).filter((item) => !(hideGeography && item.geography)) as item (item.name)}
+    {#each (app.info?.quick ?? []).filter((item) => !(hideGeography && item.geography) && !(preset === "fantasy" && item.fantasy)) as item (item.name)}
       <label class="key" for={`quick-${owner}-${item.name}`} title={t(`quick.${item.name}.about`)}>{t(`quick.${item.name}`)}</label>
       <select
         id={`quick-${owner}-${item.name}`}
@@ -202,7 +204,7 @@
             {#if enabled && key === "america"}
               <select class="input type" aria-label={t("type")} title={t("type")} value={n?.choice} disabled={locked}
                 onchange={(event) => app.call("set_choice", { choice: event.currentTarget.value })}>
-                {#each app.info?.choices ?? [] as choice (choice)}
+                {#each n?.choices ?? app.info?.choices ?? [] as choice (choice)}
                   <option value={choice}>{t(`type.${choice}`)}</option>
                 {/each}
               </select>
@@ -232,6 +234,7 @@
                 n.quick,
                 (name, level) => app.call("set_quick", { name, level }),
                 !!n.keeps_geography,
+                n.preset,
               )}
               {#if n.values["new_world.keep_geography"]}
                 <Check
@@ -280,6 +283,7 @@
                 region.quick,
                 (name, level) => app.call("set_region_quick", { region: key, name, level }),
                 false,
+                region.preset,
               )}
               {#if region.morocco}
                 <label class="field">

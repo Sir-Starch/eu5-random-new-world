@@ -627,8 +627,8 @@ source = "562fb1abc40a9754"
 text = '''Rysowanie szablonu…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
-text = '''Wymyślanie krainy fantasy…'''
+source = "e6a6e2a4b270091f"
+text = '''Wymyślanie kontynentu fantasy…'''
 
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''Znajomy Nowy Świat, wymyślony na nowo. Ten sam ogólny kształt, zupełnie inna geografia.'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''Kontynent fantasy'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''Kontynent wymyślony dla tego świata, z poszarpanymi wybrzeżami, morzami śródlądowymi i łańcuchami wysp jak na ręcznie rysowanej mapie fantasy, tak duży, jak mieści się w jego obszarze. Wymyślenie go trwa około pół minuty.'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''Kształt fantasy'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''Wyżej: ląd przybiera kształt kontynentu fantasy wymyślonego dla tego ziarna, jak mapy fantasy, na których uczył się generator. Typ świata i pozostałe ustawienia lądu nadal obowiązują. Wymyślenie go trwa około pół minuty dłużej.'''
+source = "2bdc643024186504"
+text = '''Nadaje kontynentowi zarys kontynentu fantasy wymyślonego dla tego świata: poszarpane wybrzeża, morza śródlądowe, łańcuchy wysp. Niskie wartości tylko go sugerują; przy 100 % wybrzeże idzie jego śladem. O ilości lądu nadal decyduje typ świata, więc wyspy pozostają wyspami i gromadzą się w obrębie zarysu. Wymyślenie go trwa około pół minuty.'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,21 +3210,29 @@ text = '''Grupy wysp Starego Świata, do których sięga ląd: {count}. Każda p
 source = "9a1c54f55e7cfb1c"
 text = '''Obraz'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''Kontynent fantasy'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''Kontynent, którego nie ma na żadnej mapie: poszarpane wybrzeża, morza śródlądowe i łańcuchy wysp, za każdym razem inne. Trafia na arkusz jako warstwa mieszcząca się w obszarze, gotowa do przesuwania, skalowania i zamalowywania.'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
-text = '''Wymyśl krainę fantasy'''
+source = "9405ad341fd59db0"
+text = '''Wymyśl kontynent fantasy'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''Nowy kontynent na wzór map fantasy, na których uczył się generator, wymyślony losowo i położony na arkuszu na osobnej warstwie.'''
+source = "cc41a0bc3f6b2aa0"
+text = '''Trwa około pół minuty; każde kliknięcie wymyśla nowy kontynent.'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''Przerwij wymyślanie ({percent}%)'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
-text = '''Kraina fantasy {seed}'''
+source = "985b7b893fdef411"
+text = '''Kontynent fantasy {seed}'''
 
 ["editor.fantasy_missing"]
 source = "9018c9113ff6a2ff"

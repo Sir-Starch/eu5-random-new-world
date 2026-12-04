@@ -294,6 +294,12 @@ STRINGS: Final[dict[str, str]] = {
     "type.omerika.about": (
         "A familiar New World, reimagined. Same general shape, entirely different geography."
     ),
+    "type.fantasy": "Fantasy continent",
+    "type.fantasy.about": (
+        "A continent invented for this world, with the ragged coasts, inland seas and island "
+        "chains of a hand-drawn fantasy map, as large as fits its area. Inventing it takes about "
+        "half a minute."
+    ),
     "group.omerika": "Omerika",
     "control.new_world.template_permille": "Likeness to the Americas",
     "control.new_world.template_permille.about": (
@@ -304,9 +310,10 @@ STRINGS: Final[dict[str, str]] = {
     "group.fantasy": "Fantasy land",
     "control.new_world.fantasy_permille": "Fantasy shape",
     "control.new_world.fantasy_permille.about": (
-        "Higher: the land takes the shape of a fantasy continent invented for this seed, like "
-        "the fantasy maps the generator learned from. The world type and the other land "
-        "settings still apply. Inventing it takes about half a minute more."
+        "Gives the continent the outline of a fantasy continent invented for this world: ragged "
+        "coasts, inland seas, island chains. Low values only hint at it; at 100 % the coast "
+        "follows it. The world type still decides how much land there is, so islands stay "
+        "islands and gather inside the outline. Inventing it takes about half a minute."
     ),
     "type.islands": "Scattered islands",
     "type.islands.about": "A sea full of small islands, with no great landmass.",
@@ -391,7 +398,7 @@ STRINGS: Final[dict[str, str]] = {
         "island groups."
     ),
     "task.template": "Drawing the template…",
-    "task.fantasy": "Inventing a fantasy land…",
+    "task.fantasy": "Inventing a fantasy continent…",
     "land_image_chosen": "The land is drawn in an image ({id}).",
     "land_image_of": "The land of {continent} is drawn in an image ({id}).",
     "land_image_clear": "Back to generated land",
@@ -595,13 +602,15 @@ STRINGS: Final[dict[str, str]] = {
         "piece, to the nearest open sea."
     ),
     "editor.picture": "Picture",
-    "editor.fantasy": "Invent a fantasy land",
-    "editor.fantasy_tip": (
-        "A new continent like the fantasy maps the generator learned from, invented by chance "
-        "and laid on the sheet as a layer of its own."
+    "editor.fantasy_head": "Fantasy continent",
+    "editor.fantasy_about": (
+        "A continent no map has: ragged coasts, inland seas and island chains, new every time. "
+        "It comes in as a layer that fits inside the area, ready to move, resize or paint over."
     ),
+    "editor.fantasy": "Invent a fantasy continent",
+    "editor.fantasy_tip": "Takes about half a minute; each press invents a new continent.",
     "editor.fantasy_stop": "Stop inventing ({percent}%)",
-    "editor.fantasy_layer": "Fantasy land {seed}",
+    "editor.fantasy_layer": "Fantasy continent {seed}",
     "editor.fantasy_missing": "This build of the generator cannot invent fantasy lands.",
     "editor.import": "Import a picture as a layer…",
     "editor.export": "Save the drawing…",

@@ -82,7 +82,7 @@ from rnw.gui.text import LANGUAGE_NAMES, TITLE, grouped, text
 from rnw.gui.theme import install as install_theme
 from rnw.gui.view import control_name
 from rnw.languages import SOURCE
-from rnw.settings import AMERICA, REGIONAL_PRESETS, MamlukPolicy, MoroccoPolicy
+from rnw.settings import AMERICA, REGIONAL_PRESETS, WORLD_TYPES, MamlukPolicy, MoroccoPolicy
 
 if TYPE_CHECKING:
     from collections.abc import Callable
@@ -492,6 +492,13 @@ class _ControlRow:
             grid.addWidget(self.slider, row, 1)
             grid.addWidget(self.number, row, 2)
         grid.addWidget(self.reset, row, 3)
+
+    def show(self, shown: bool) -> None:  # noqa: FBT001 - one flag, as Qt's setVisible
+        """Show or hide the row, whether the world type has a use for its control."""
+        widgets: list[QWidget] = [self.label, self.reset]
+        widgets.extend([self.check] if self.check is not None else [self.slider, self.number])
+        for widget in widgets:
+            widget.setVisible(shown)
 
     def refresh(self, value: int, *, changed: bool, enabled: bool) -> None:
         """Show ``value``; mark a value changed from the world type."""
@@ -977,12 +984,12 @@ class MainWindow(QMainWindow):
                 layout.addRow(switch)
                 continue
             preset = QComboBox()
-            for option in controls.REGION_TYPES:
+            for option in controls.offered_types(controls.REGION_TYPES):
                 preset.addItem(text(f"type.{option}"), option)
 
-            def picked(index: int, key: str = name) -> None:
+            def picked(index: int, key: str = name, box: QComboBox = preset) -> None:
                 if index >= 0:
-                    self.controller.set_region_preset(key, controls.REGION_TYPES[index])
+                    self.controller.set_region_preset(key, cast("str", box.itemData(index)))
 
             _ = preset.currentIndexChanged.connect(picked)
             layout.addRow(switch, preset)
@@ -1302,7 +1309,7 @@ class MainWindow(QMainWindow):
         types = QGroupBox(text("type"))
         layout = QVBoxLayout(types)
         self.type_choice = QComboBox()
-        for name in random_types.CHOICES:
+        for name in (*random_types.MODES, *controls.offered_types(WORLD_TYPES)):
             self.type_choice.addItem(text(f"type.{name}"), name)
         self.type_about = QLabel()
         self.type_about.setWordWrap(True)
@@ -2243,12 +2250,13 @@ class MainWindow(QMainWindow):
         preset = self.regional_presets[name]
         settings = self.controller.region_settings(name)
         _ = preset.blockSignals(True)  # noqa: FBT003 - Qt synchronization
-        preset.setCurrentIndex(controls.REGION_TYPES.index(settings.preset))
+        preset.setCurrentIndex(preset.findData(settings.preset))
         _ = preset.blockSignals(False)  # noqa: FBT003 - Qt synchronization
         preset.setEnabled(enabled and not busy)
         box, quick_rows = self.regional_quick[name]
         box.setVisible(enabled)
         for quick_row in quick_rows:
+            quick_row.show(shown=controls.quick_shown(quick_row.quick.name, settings.preset))
             quick_row.refresh(
                 self.controller.region_quick_level(name, quick_row.quick.name),
                 enabled=not busy,
@@ -2270,7 +2278,9 @@ class MainWindow(QMainWindow):
                 self.controller.algorithm >= epoch.EXTRA_RESOURCES
             )
         if name in self.regional_fantasy:
-            self.regional_fantasy[name].setVisible(self.controller.fantasy_offered(name))
+            self.regional_fantasy[name].setVisible(
+                self.controller.fantasy_offered(name) and settings.preset != controls.FANTASY_TYPE
+            )
         parent = page.parentWidget()
         if parent is not None:
             parent.setVisible(enabled)
@@ -2283,6 +2293,7 @@ class MainWindow(QMainWindow):
                 value = controls.region_value(row.control, settings)
                 default = controls.region_value(row.control, defaults)
                 row.refresh(value, changed=value != default, enabled=not busy)
+                row.show(controls.type_shows(row.control, settings.preset))
 
     def _refresh_regions(self, *, busy: bool) -> None:
         scenario = self._refresh_scenario(busy=busy)
@@ -2317,7 +2328,7 @@ class MainWindow(QMainWindow):
         self.land_tools.refresh(busy=busy)
         _ = self.type_choice.blockSignals(True)  # noqa: FBT003 - Qt synchronization
         shown = controller.mode or controller.preset
-        self.type_choice.setCurrentIndex(random_types.CHOICES.index(shown))
+        self.type_choice.setCurrentIndex(self.type_choice.findData(shown))
         _ = self.type_choice.blockSignals(False)  # noqa: FBT003 - Qt synchronization
         self.type_about.setText(text(f"type.{shown}.about"))
         self.randomize_settings_button.setVisible(controller.mode == random_types.CHAOS)
@@ -2346,9 +2357,10 @@ class MainWindow(QMainWindow):
         for row in self.rows:
             key = row.control.key
             row.refresh(controller.value(key), changed=key in controller.changes, enabled=not busy)
+            row.show(controls.type_shows(row.control, controller.preset))
         for quick_row in self.quick_rows:
             quick_row.show(
-                shown=not (keeps and quick_row.quick.name in controls.REAL_AMERICAS_QUICK)
+                shown=controls.quick_shown(quick_row.quick.name, controller.preset, keeps=keeps)
             )
             quick_row.refresh(controller.quick_level(quick_row.quick.name), enabled=not busy)
         count = sum(controller.changed_values().values())
@@ -2723,8 +2735,8 @@ class MainWindow(QMainWindow):
         _ = AboutDialog(self).exec()
 
     def _pick_type(self, index: int) -> None:
-        if 0 <= index < len(random_types.CHOICES):
-            choice = random_types.CHOICES[index]
+        if index >= 0:
+            choice = cast("str", self.type_choice.itemData(index))
             if choice in random_types.MODES:
                 self.controller.set_mode(choice)
             else:

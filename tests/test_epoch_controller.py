@@ -5,7 +5,7 @@ from __future__ import annotations
 from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
-from rnw import __version__, epoch
+from rnw import __version__, epoch, fantasy_shape
 from rnw.app import library, preferences
 from rnw.app.worldcode import decode, encode, new_code
 from rnw.gui.controller import Controller, Phase
@@ -271,3 +271,25 @@ def test_the_library_keeps_the_stamp_the_world_was_made_under(
     stored = library.load(controller.data)
     assert [item.code for item in stored] == [world.code]
     assert epoch.epoch_of(decode(stored[0].code).generator) == OLDER
+
+
+def test_an_epoch_before_the_fantasy_lands_takes_the_fantasy_world_type_and_shapes_away(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    if not fantasy_shape.offered():
+        return
+    controller = _controller(tmp_path, fake_export)
+    controller.set_experimental(True)
+    controller.set_preset("fantasy")
+    controller.set_continent("africa", enabled=True)
+    controller.set_region_preset("africa", "fantasy")
+    assert (controller.preset, controller.region_settings("africa").preset) == ("fantasy",) * 2
+    assert controller.set_algorithm(epoch.FANTASY_LANDS - 1) is None
+    assert controller.preset == "continents"
+    assert controller.region_settings("africa").preset == "continents"
+    # Nor can it be chosen again in that epoch.
+    controller.set_preset("fantasy")
+    controller.set_region_preset("africa", "fantasy")
+    assert controller.preset == "continents"
+    assert controller.region_settings("africa").preset == "continents"
+    assert decode(controller.code).settings().algorithm == epoch.FANTASY_LANDS - 1

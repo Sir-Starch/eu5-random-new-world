@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **Fantasy continent world type (epoch 65).** A continent invented for the world, with the ragged
+  coasts, inland seas and island chains of a hand-drawn fantasy map, becomes the land itself,
+  every bay and island of it: no land share, noise or centre reshapes it. It is laid whole inside
+  the continent's area, as large as fits a coast margin from the area's edge and the map's frame,
+  so nothing of it is cut off, and it holds at most 46 % of the area for the location budget.
+  America, Africa and Oceania may each be one. **Advanced** hides the settings that do not shape
+  it and the World tab its quick **Land** choice; Random and Total Chaos never draw it. Inventing
+  it takes about half a minute a continent.
+
 - **Fantasy shape for every continent (epoch 65).** **Advanced** has a **Fantasy land** group for
   America, Africa and Oceania alike: its **Fantasy shape** gives the continent the shape of a
   fantasy land invented from the world's seed, from a hint at low values to the shape itself at
@@ -10,14 +19,14 @@
   inside the fantasy coast without joining into a great landmass and a supercontinent becomes a
   larger fantasy land; lakes, margins and everything after the land are made as always. It is
   off by default, and a world code carries it. It adds about half a minute a continent. Not with
-  The Wall, Omerika, the real Americas or a drawn land.
+  The Wall, Omerika, the real Americas, the Fantasy continent world type or a drawn land.
 
-- **Invent a fantasy land** in the land editor (both windows, under *Picture*). The generator
-  makes a new continent of the kind of a collection of fantasy-continent maps it learned from:
-  whole continents, archipelagos and broken coasts with fjords, inland seas and curling bays, a
-  new one each time. It comes onto the sheet as a layer, like an imported picture, to move,
+- **Invent a fantasy continent** in the land editor (both windows), a block of its own at the
+  top of the side panel. The generator invents a continent no map has: whole continents,
+  archipelagos and broken coasts with fjords, inland seas and curling bays, a new one each time.
+  It comes onto the sheet as a layer laid whole inside the area, as large as fits, to move,
   resize and paint on. It takes about half a minute on a six-core processor, with no graphics
-  card, and shows a bar and **Stop**; the last twenty stay as pictures in the generator's data
+  card, and shows a bar and **Cancel**; the last twenty stay as pictures in the generator's data
   folder (`fantasy-lands`). A world made from one is an ordinary drawn-land world and keeps its
   picture, so no world and no epoch changes. The model comes with the generator, which makes the
   Workshop item about 337 MiB.

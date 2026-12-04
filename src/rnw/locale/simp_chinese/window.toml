@@ -627,7 +627,7 @@ source = "562fb1abc40a9754"
 text = '''正在绘制模板…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
+source = "e6a6e2a4b270091f"
 text = '''正在创造奇幻大陆…'''
 
 ["land_image_chosen"]
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''熟悉的新世界，焕然重塑。总体形状相同，地理却截然不同。'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''奇幻大陆'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''为这个世界创造的大陆，拥有手绘奇幻地图般曲折的海岸、内海和岛链，并以区域能容纳的最大尺寸放置。创造它大约需要半分钟。'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''奇幻轮廓'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''越高，陆地越接近为此种子创造的奇幻大陆的形状，就像生成器学习过的奇幻地图。世界类型和其他陆地设置依然生效。创造它大约多需半分钟。'''
+source = "2bdc643024186504"
+text = '''为大陆赋予为这个世界创造的奇幻大陆的轮廓：曲折的海岸、内海、岛链。低数值只是略有暗示；在 100 % 时海岸沿着轮廓走。陆地多少仍由世界类型决定，因此岛屿仍是岛屿，并聚集在轮廓之内。创造它大约需要半分钟。'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,20 +3210,28 @@ text = '''陆地触及的旧世界岛群：{count} 组。每组都会作为一�
 source = "9a1c54f55e7cfb1c"
 text = '''图片'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''奇幻大陆'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''任何地图上都没有的大陆：曲折的海岸、内海和岛链，每次都不一样。它作为一个适合区域的图层放入，可以移动、缩放或在上面涂画。'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
+source = "9405ad341fd59db0"
 text = '''创造奇幻大陆'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''随机创造一块新大陆，风格如同生成器所学的奇幻地图，并放在画布的单独图层上。'''
+source = "cc41a0bc3f6b2aa0"
+text = '''大约需要半分钟；每次点击都会创造一个新的大陆。'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''停止创造（{percent}%）'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
+source = "985b7b893fdef411"
 text = '''奇幻大陆 {seed}'''
 
 ["editor.fantasy_missing"]

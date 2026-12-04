@@ -627,8 +627,8 @@ source = "562fb1abc40a9754"
 text = '''Dessin du modèle…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
-text = '''Invention d’une terre de fantasy…'''
+source = "e6a6e2a4b270091f"
+text = '''Invention d'un continent de fantasy…'''
 
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''Un Nouveau Monde familier, réinventé. Même forme générale, géographie entièrement différente.'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''Continent de fantasy'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''Un continent inventé pour ce monde, avec les côtes découpées, les mers intérieures et les chapelets d'îles d'une carte de fantasy dessinée à la main, aussi grand que sa zone le permet. L'inventer prend environ une demi-minute.'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''Forme de fantasy'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''Plus haut : la terre prend la forme d'un continent de fantasy inventé pour cette graine, à la manière des cartes de fantasy dont le générateur a appris. Le type de monde et les autres réglages de la terre s'appliquent toujours. L'inventer prend environ une demi-minute de plus.'''
+source = "2bdc643024186504"
+text = '''Donne au continent le contour d'un continent de fantasy inventé pour ce monde : côtes découpées, mers intérieures, chapelets d'îles. Les valeurs basses ne font que l'esquisser ; à 100 % la côte le suit. Le type de monde décide toujours de la quantité de terre : les îles restent des îles et se rassemblent dans le contour. L'inventer prend environ une demi-minute.'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,21 +3210,29 @@ text = '''Groupes d'îles de l'Ancien Monde que les terres atteignent : {count}.
 source = "9a1c54f55e7cfb1c"
 text = '''Image'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''Continent de fantasy'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''Un continent qu'aucune carte ne connaît : côtes découpées, mers intérieures et chapelets d'îles, nouveaux à chaque fois. Il arrive comme un calque qui tient dans la zone, prêt à être déplacé, redimensionné ou repeint.'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
-text = '''Inventer une terre de fantasy'''
+source = "9405ad341fd59db0"
+text = '''Inventer un continent de fantasy'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''Un nouveau continent à la manière des cartes de fantasy dont le générateur a appris, inventé au hasard et posé sur la feuille sur un calque à part.'''
+source = "cc41a0bc3f6b2aa0"
+text = '''Environ une demi-minute ; chaque clic invente un nouveau continent.'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''Arrêter l’invention ({percent} %)'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
-text = '''Terre de fantasy {seed}'''
+source = "985b7b893fdef411"
+text = '''Continent de fantasy {seed}'''
 
 ["editor.fantasy_missing"]
 source = "9018c9113ff6a2ff"

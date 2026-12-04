@@ -16,7 +16,7 @@ from typing import TYPE_CHECKING, Final, cast
 
 import numpy as np
 
-from rnw import knownlands, landeditor, landmask
+from rnw import fantasy_shape, knownlands, landeditor, landmask
 from rnw.app import candidates as sketches
 from rnw.gui import view
 from rnw.gui.text import explain
@@ -294,7 +294,7 @@ def decorated(kinds: NDArray[np.uint8], seed: int, parts: Collection[str]) -> ND
 
 
 def layer_of(
-    area: LandArea, path: Path
+    area: LandArea, path: Path, fitted: NewWorldSettings | None = None
 ) -> tuple[NDArray[np.uint8], str, tuple[int, int, int, int]]:
     """A picture from a file as a layer of its own: its kinds at their own size, how the generator
     would lay it on the sheet (``rnw.landeditor.placement``) and the rectangle (left, top, width,
@@ -315,14 +315,35 @@ def layer_of(
     if step > 1:
         kinds = np.ascontiguousarray(kinds[::step, ::step])
         rows, columns = cast("tuple[int, int]", kinds.shape)
+    if fitted is not None and rows == columns:
+        return kinds, "fitted", _fitted(area, kinds, fitted)
     how, rect = landeditor.placement((rows, columns), area.picture_shape)
     return kinds, how, rect
 
 
-def imported_layer(area: LandArea, path: Path) -> dict[str, object]:
+def _fitted(
+    area: LandArea, kinds: NDArray[np.uint8], settings: NewWorldSettings
+) -> tuple[int, int, int, int]:
+    """Where an invented fantasy land lies on the sheet: as large as fits the area a coast margin
+    from its edge, nothing of it cut (``fantasy_shape.fit``, as the Fantasy world type lays it)."""
+    land = np.asarray(landmask.IS_LAND, dtype=np.bool_)[kinds]
+    guard = ~area.area
+    guard[:, [0, -1]] = True
+    try:
+        placed = fantasy_shape.fit(guard, land, margin=landeditor.margin_for(settings))
+    except fantasy_shape.FantasyShapeError as error:
+        raise StudioError(str(error)) from error
+    side = placed.side
+    return placed.column - side // 2, placed.row - side // 2, side, side
+
+
+def imported_layer(
+    area: LandArea, path: Path, fitted: NewWorldSettings | None = None
+) -> dict[str, object]:
     """A picture from a file as a layer of its own, for the Tauri window: ``{"image", "fit",
-    "rect", "width", "height"}`` (``layer_of``, the picture as a PNG at its own size)."""
-    kinds, how, rect = layer_of(area, path)
+    "rect", "width", "height"}`` (``layer_of``, the picture as a PNG at its own size); with
+    ``fitted`` (an invented fantasy land) laid inside the area, nothing of it cut."""
+    kinds, how, rect = layer_of(area, path, fitted)
     rows, columns = cast("tuple[int, int]", kinds.shape)
     return {
         "image": kinds_url(kinds),

@@ -1126,6 +1126,11 @@ A world whose own land stays scattered (islands, archipelago) gets a lower plate
 is filled no denser than its relief stays a scatter of islands; they lie thicker inside the
 fantasy coast than outside it (C571).
 
+The **Fantasy continent** world type (`new_world.fantasy_whole`) skips the density: its land is
+the mask laid whole by `fantasy_shape.fit`, as large as fits the area a coast margin from its edge
+and the canvas's frame, at most 46 % of the area, then the drawn-land path; relief, climate,
+wastelands and the rest are made on it as on any drawn land (C572).
+
 ## The Wall
 
 The 1.1.0 / epoch 60 cycle adds `--preset wall` (The Wall; Russian: Стена).

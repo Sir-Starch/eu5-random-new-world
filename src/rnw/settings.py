@@ -162,6 +162,11 @@ class NewWorldSettings:
     # weight of that shape in the land density, in permille of the weight at which the shape
     # alone draws the coast and the noise only roughens it.
     fantasy_permille: int = 0
+    # 1: the land is that fantasy land itself, whole (the Fantasy world type, epoch 65): laid as
+    # large as fits the area a coast margin from its edge, nothing of it cut, holding at most
+    # ``land_permille`` of the area (``fantasy_shape.whole_land``); the land share, noise and
+    # centre settings are then without effect. 0: the land is the generator's own.
+    fantasy_whole: int = 0
 
 
 @dataclass(frozen=True, slots=True)
@@ -431,12 +436,10 @@ class RegionalSettings:
 
     def document(self) -> dict[str, object]:
         world = asdict(self.new_world)
-        if world["world_resources"] == 0:
-            del world["world_resources"]
-        if world["scenario"] == 0:
-            del world["scenario"]
-        if world["fantasy_permille"] == 0:
-            del world["fantasy_permille"]
+        # Settings that came later are written only when they are set.
+        for later in ("world_resources", "scenario", "fantasy_permille", "fantasy_whole"):
+            if world[later] == 0:
+                del world[later]
         data: dict[str, object] = {
             "preset": self.preset,
             "new_world": world,
@@ -524,6 +527,7 @@ class Settings:
             "world_resources": 0,
             "scenario": 0,
             "fantasy_permille": 0,
+            "fantasy_whole": 0,
         }
         for key in (
             "landform",
@@ -539,6 +543,7 @@ class Settings:
             "world_resources",
             "scenario",
             "fantasy_permille",
+            "fantasy_whole",
         ):
             if world[key] == defaults[key]:
                 del world[key]
@@ -604,6 +609,7 @@ RANGES: Final[dict[str, tuple[int, int]]] = {
     "reveal_at_start": (0, 1),
     "template_permille": (0, 1000),
     "fantasy_permille": (0, 1000),
+    "fantasy_whole": (0, 1),
     "keep_geography": (0, 1),
     "world_resources": (0, 1),
     "scenario": (scenarios.VANILLA_CODE, max(scenarios.BY_CODE)),
@@ -801,6 +807,15 @@ PRESETS["omerika"] = replace(
         min_island_px=400,
     ),
 )
+# The Fantasy world type: the land is a fantasy land the networks of ``rnw.fantasy_land`` invent
+# from the seed, whole and as large as fits the area (``fantasy_shape.whole_land``). Its land share
+# is not a share the land is cut to but the most it may hold, that of a supercontinent, so that the
+# locations stay within the game's budget; the rest is the continents preset's.
+PRESETS["fantasy"] = replace(
+    PRESETS["continents"],
+    preset="fantasy",
+    new_world=replace(PRESETS["continents"].new_world, fantasy_whole=1, land_permille=460),
+)
 _LEGACY_PRESETS = PRESETS.copy()
 # Calibrated against passable land locations in EU5 1.4.9. Larger land presets
 # use more space per cell. The location slider still sets the spacing directly.
@@ -811,6 +826,7 @@ _AMERICAN_LOCATION_PX: Final[dict[str, int]] = {
     "archipelago": 51,
     "islands": 51,
     "omerika": 57,
+    "fantasy": 66,
 }
 _REGIONAL_LOCATION_PX: Final[dict[str, int]] = {
     "america": 51,
@@ -820,6 +836,15 @@ _REGIONAL_LOCATION_PX: Final[dict[str, int]] = {
 for _name, _spacing in _AMERICAN_LOCATION_PX.items():
     _preset = PRESETS[_name]
     PRESETS[_name] = replace(_preset, new_world=replace(_preset.new_world, location_px=_spacing))
+
+
+# The epoch from which a world type is made; the others are as old as the epochs.
+PRESET_SINCE: Final[dict[str, int]] = {"fantasy": FANTASY_LANDS}
+
+
+def presets_of(algorithm: int) -> tuple[str, ...]:
+    """The world types epoch ``algorithm`` makes."""
+    return tuple(name for name in PRESETS if algorithm >= PRESET_SINCE.get(name, 0))
 
 
 def preset_settings(preset: str, *, algorithm: int = ALGORITHM, composed: bool = False) -> Settings:
@@ -847,6 +872,7 @@ def _regional_location_px(key: str, preset: str, default: str) -> int:
 TITLES: Final[dict[str, str]] = {
     "omerika": "Omerika",
     "wall": "The Wall",
+    "fantasy": "Fantasy continent",
     "supercontinent": "Supercontinent",
     "continents": "Continents",
     "small_continents": "Small continents",
@@ -857,6 +883,7 @@ TITLES: Final[dict[str, str]] = {
 WORLD_TYPES: Final[tuple[str, ...]] = (
     "omerika",
     "wall",
+    "fantasy",
     "supercontinent",
     "continents",
     "small_continents",
@@ -1223,14 +1250,18 @@ def build_settings(
 
 
 def _check_fantasy(land: NewWorldSettings, algorithm: int) -> None:
-    """A fantasy land's shape needs its epoch and the generator's own land to give it to."""
-    if not land.fantasy_permille:
+    """A fantasy land's shape needs its epoch and the generator's own land to give it to; the
+    Fantasy world type's land is the fantasy land whole and takes no shape besides."""
+    if not land.fantasy_permille and not land.fantasy_whole:
         return
     if algorithm < FANTASY_LANDS:
         message = f"A fantasy land needs algorithm epoch {FANTASY_LANDS} or later, not {algorithm}"
         raise SettingsError(message)
     if land.landform or land.template_permille or land.keep_geography:
         message = "A fantasy land cannot be combined with The Wall, Omerika or the real Americas"
+        raise SettingsError(message)
+    if land.fantasy_whole and land.fantasy_permille:
+        message = "The Fantasy world type's land is the fantasy land itself, with no Fantasy shape"
         raise SettingsError(message)
 
 

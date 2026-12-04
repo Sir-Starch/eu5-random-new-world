@@ -627,7 +627,7 @@ source = "562fb1abc40a9754"
 text = '''견본을 그리는 중…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
+source = "e6a6e2a4b270091f"
 text = '''판타지 대륙을 만드는 중…'''
 
 ["land_image_chosen"]
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''익숙한 신세계를 새롭게 다시 그린 세계. 전체적인 모양은 같지만 지리는 완전히 다릅니다.'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''판타지 대륙'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''이 세계를 위해 만든 대륙입니다. 손으로 그린 판타지 지도처럼 들쭉날쭉한 해안, 내해, 섬의 사슬을 지니며, 영역에 들어가는 만큼 크게 놓입니다. 만드는 데 30초 정도 걸립니다.'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''판타지 형태'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''높을수록 육지가 이 시드로 만든 판타지 대륙의 모양을 따릅니다. 생성기가 학습한 판타지 지도와 비슷한 모양입니다. 세계 유형과 다른 육지 설정은 그대로 적용됩니다. 만드는 데 30초 정도 더 걸립니다.'''
+source = "2bdc643024186504"
+text = '''이 세계를 위해 만든 판타지 대륙의 윤곽을 대륙에 입힙니다. 들쭉날쭉한 해안, 내해, 섬의 사슬. 낮은 값에서는 암시만 하고, 100 %에서는 해안이 윤곽을 따릅니다. 육지의 양은 여전히 세계 유형이 정하므로 섬은 섬으로 남아 윤곽 안에 모입니다. 만드는 데 30초 정도 걸립니다.'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,20 +3210,28 @@ text = '''육지가 닿는 구세계의 섬 무리: {count}개. 각각 한 덩�
 source = "9a1c54f55e7cfb1c"
 text = '''그림'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''판타지 대륙'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''어느 지도에도 없는 대륙: 들쭉날쭉한 해안, 내해, 섬의 사슬이 매번 새롭게 만들어집니다. 영역 안에 맞는 레이어로 들어오며, 옮기거나 크기를 바꾸거나 덧칠할 수 있습니다.'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
+source = "9405ad341fd59db0"
 text = '''판타지 대륙 만들기'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''생성기가 학습한 판타지 지도 같은 새 대륙을 무작위로 만들어 시트에 별도의 레이어로 놓습니다.'''
+source = "cc41a0bc3f6b2aa0"
+text = '''30초 정도 걸립니다. 누를 때마다 새 대륙이 만들어집니다.'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''만들기 중지 ({percent}%)'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
+source = "985b7b893fdef411"
 text = '''판타지 대륙 {seed}'''
 
 ["editor.fantasy_missing"]

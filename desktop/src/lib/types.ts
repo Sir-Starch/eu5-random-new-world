@@ -29,7 +29,7 @@ export interface Static {
   world_types: string[];
   groups: string[];
   controls: ControlInfo[];
-  quick: { name: string; levels: string[]; geography: boolean }[];
+  quick: { name: string; levels: string[]; geography: boolean; fantasy: boolean }[];
   budget: number;
   layers: string[];
   ramps: string[];
@@ -54,6 +54,7 @@ export interface NewState {
   scenarios?: { code: number; key: string; label: string; year: number }[];
   scenario_about?: string;
   sea_circumnavigation?: boolean | null;
+  choices?: string[];
   regional_types: string[];
   regions: Record<string, { preset: string; morocco: string; mamluks: string; require_asia_connection: boolean; require_vanilla_asia_connection: boolean; iberia_connection: string; keep: string[]; realm_options: string[]; realm_names: Record<string, string>; controls: ControlInfo[]; values: Record<string, ValueState>; quick: Record<string, string | null>; changed: number; reveal: boolean; world_resources?: boolean; has_world_resources?: boolean }>;
   choice: string;

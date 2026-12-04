@@ -17,11 +17,17 @@ ships no machine-learning runtime, and players have no GPU to count on.
 
 ## Decision
 
-- **The action.** *Invent a fantasy land* in the land editor of both windows, under *Picture*,
-  as the plan's first form of delivery. It runs as a task of the controller (`Task.FANTASY`) with
-  a bar and **Stop**, writes the mask to the data folder (`fantasy-lands/<seed>.png`, the last 20
-  kept), and the editor lays it on the sheet through the route of an imported picture. A world
-  made from it is a drawn-land world and carries its picture.
+- **The action.** *Invent a fantasy continent* in the land editor of both windows, in a block of
+  its own at the top of the side panel (*Fantasy continent*: what it does, the button, a bar and
+  **Cancel** in place), as the plan's first form of delivery; it began among the *Picture*
+  commands, where the owner found it read as a utility, not a feature (2026-12-04). It runs as a
+  task of the controller (`Task.FANTASY`), writes the mask to the data folder
+  (`fantasy-lands/<seed>.png`, the last 20 kept), and the editor lays it on the sheet as a layer
+  fitted inside the area a coast margin from its edge (`studio.layer_of` with the continent's
+  settings, `fantasy_shape.fit`, the placement *fitted*), not over the whole sheet as an imported
+  picture is, which pushed land past the area for the player to shrink. A world made from it is
+  a drawn-land world and carries its picture. The texts say what the player gets, not what the
+  network learned from.
 - **The setting** (epoch 65). `new_world.fantasy_permille` of each continent (America, Africa,
   Oceania; 0 by default, off) gives its land the shape of a mask made from the continent's seed
   (`rnw.fantasy_shape`), as Omerika's template gives the Americas' (`rnw.omerika`): the mask's
@@ -72,6 +78,29 @@ ships no machine-learning runtime, and players have no GPU to count on.
     scattered up to the shape's fill, the whole), archipelagos 2.4 to 15 % (one seed the whole,
     five under 3.5 %: their islands are on the verge of joining, and the shape is a hint there).
     The fantasy coast becomes the outline of where the islands gather, not a coast of its own.
+- **The Fantasy continent world type** (`fantasy`, epoch 65, code id 8): the land is the mask
+  itself, with no world type's noise or share in its way (owner, 2026-12-04: the model's continent
+  "100 %", and in a generated world nothing of it may be cut). `new_world.fantasy_whole`
+  (`fantasy_shape.whole_land`) lays the mask whole through `fit`: the largest square at which
+  every 8 px block of the mask's land (grown by a pixel for the bilinear coast) lies the coast
+  margin plus the block's half-diagonal from the area's outside, the canvas's side columns and its
+  frame, found by halving the side between an eighth of the open bounds and the largest the
+  bounds allow, the centre the first of 24 by 24 places across them, nearest the middle first. It
+  holds at most `land_permille` (460) of the area, as the location budget does for a
+  supercontinent. A mask that fits nowhere is refused (`FantasyShapeError`), never cropped. The
+  land then takes the drawn-land path (`newworld._land_from_mask`: specks under the smallest
+  island go, straits narrower than a location are cut, the Old World's island groups it reaches
+  move), and every later stage is the world's own. On America's canvas of EU5 1.4.9 [V-EXEC,
+  `local_data/fantasy-shape/whole.py`] seeds 7, 11 and 13 were laid at sides 6691, 6480 and
+  6238 px (fit 0.6 to 1.0 s), held 0.225, 0.200 and 0.231 of the area, had no laid pixel in the
+  margin or outside the area, and lost 0.16 to 0.25 % of the laid land to specks and straits; the
+  side is bound by the Old World's coasts. The window hides the controls that do not shape that
+  land (land share, centre, feature size, persistence, octaves, the Fantasy shape) and the quick
+  **Land** choice (`controls.type_shows`, `quick_shown`); Random and Total Chaos never draw it
+  (half a minute a world, and a draw keeps its old odds); a code carries it; an epoch before 65
+  turns it into Continents and drops the Fantasy shapes in the window (`Controller._drop_fantasy`).
+  Pinned presets cover the types of each epoch (`settings.presets_of`), so adding it changed no
+  released epoch's pin.
 - **The runtime** (`rnw.fantasy_land`) runs experiment 074's U-Net channels last, one mask at a
   time, and adds no dependency. Every float operation of a network is the native module's
   (`native/src/fantasy.rs`), on every thread; NumPy only moves pictures and adds or multiplies

@@ -388,7 +388,8 @@ class Bridge:
         )
 
     def land_layer(self, params: Params) -> dict[str, object]:
-        return studio.imported_layer(self._sheet(params), Path(_str(params, "path")))
+        fitted = self._new_world(params) if params.get("fantasy") is True else None
+        return studio.imported_layer(self._sheet(params), Path(_str(params, "path")), fitted)
 
     def land_check(self, params: Params) -> dict[str, object]:
         return studio.report(self._sheet(params), _str(params, "image"), self._new_world(params))

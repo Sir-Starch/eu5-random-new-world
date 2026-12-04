@@ -627,8 +627,8 @@ source = "562fb1abc40a9754"
 text = '''テンプレートを描いています…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
-text = '''ファンタジーの大地を創っています…'''
+source = "e6a6e2a4b270091f"
+text = '''ファンタジー大陸を創っています…'''
 
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''見慣れた新世界を、新たに描き直す。全体の形はそのままに、地理はまったく別物。'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''ファンタジー大陸'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''この世界のために創られた大陸。手描きのファンタジー地図のような入り組んだ海岸、内海、島の連なりを持ち、領域に収まる最大の大きさで置かれます。創るのに30秒ほどかかります。'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''ファンタジーの形'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''高いほど、陸地はこのシードのために創られたファンタジー大陸の形になります。生成器が学んだファンタジー地図のような形です。世界のタイプとほかの陸地の設定はそのまま効きます。創るのに30秒ほど余分にかかります。'''
+source = "2bdc643024186504"
+text = '''この世界のために創られたファンタジー大陸の輪郭を大陸に与えます。入り組んだ海岸、内海、島の連なり。低い値ではほのめかす程度で、100 %では海岸がその輪郭に沿います。陸地の量は引き続き世界のタイプが決めるので、島々は島のまま輪郭の内側に集まります。創るのに30秒ほどかかります。'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,21 +3210,29 @@ text = '''陸地が届く旧世界の島嶼群：{count} 組。それぞれが�
 source = "9a1c54f55e7cfb1c"
 text = '''画像'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''ファンタジー大陸'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''どの地図にもない大陸：入り組んだ海岸、内海、島の連なりが毎回新しく生まれます。領域内に収まるレイヤーとして置かれ、移動・拡大縮小・上塗りができます。'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
-text = '''ファンタジーの大地を創る'''
+source = "9405ad341fd59db0"
+text = '''ファンタジー大陸を創る'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''生成器が学んだファンタジー地図のような新しい大陸を偶然から創り、専用のレイヤーとしてシートに置きます。'''
+source = "cc41a0bc3f6b2aa0"
+text = '''30秒ほどかかります。押すたびに新しい大陸が生まれます。'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''創作を中止（{percent}%）'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
-text = '''ファンタジーの大地 {seed}'''
+source = "985b7b893fdef411"
+text = '''ファンタジー大陸 {seed}'''
 
 ["editor.fantasy_missing"]
 source = "9018c9113ff6a2ff"

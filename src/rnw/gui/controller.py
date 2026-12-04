@@ -523,7 +523,9 @@ class Controller:
     def set_region_preset(self, key: str, preset: str) -> None:
         """Choose a continent's type; its exact values go back to the type's own, and its reveal,
         a choice of the World tab, stays."""
-        if key in REGIONAL_PRESETS and preset in controls.REGION_TYPES:
+        if key in REGIONAL_PRESETS and preset in controls.offered_types(
+            controls.REGION_TYPES, self.algorithm
+        ):
             self._edit_region(
                 key,
                 {
@@ -720,7 +722,11 @@ class Controller:
 
     def set_preset(self, name: str) -> None:
         """Choose a world type; the changed values go back to the type's own."""
-        if name in PRESETS and name in WORLD_TYPES and (name != self.preset or self.mode):
+        if (
+            name in controls.offered_types(WORLD_TYPES, self.algorithm)
+            and name in PRESETS
+            and (name != self.preset or self.mode)
+        ):
             self.mode = None
             self.origin = ""
             self.preset = name
@@ -1079,6 +1085,9 @@ class Controller:
             first, last = epoch.OLDEST_SELECTABLE, epoch.CURRENT
             return text("epoch.unavailable", epoch=number, first=first, last=last)
         if number != self.algorithm:
+            if number < epoch.FANTASY_LANDS:
+                # while the fantasy lands' epoch still reads them
+                self._drop_fantasy()
             self.algorithm = number
             if number < epoch.HABITABLE_AFRICAN_HOLDINGS and self._african_realms_chosen():
                 self._edit_region("africa", {"keep": None})  # the epoch has no African realms
@@ -1092,6 +1101,29 @@ class Controller:
                 _ = self.changes.pop("new_world.scenario", None)
             self._changed()
         return None
+
+    def _drop_fantasy(self) -> None:
+        """An epoch before the fantasy lands: the Fantasy world type becomes Continents and the
+        Fantasy shapes go."""
+        _ = self.changes.pop("new_world.fantasy_permille", None)
+        if self.preset == controls.FANTASY_TYPE and not self.mode:
+            self.set_preset("continents")
+        for region in REGIONAL_PRESETS:
+            raw = self._continent_document().get(region)
+            if not isinstance(raw, dict):
+                continue
+            entry = cast("dict[str, object]", raw)
+            if entry.get("preset") == controls.FANTASY_TYPE:
+                self.set_region_preset(region, "continents")
+                continue
+            world = entry.get("new_world")
+            if isinstance(world, dict) and "fantasy_permille" in world:
+                kept = {
+                    k: v
+                    for k, v in cast("dict[str, object]", world).items()
+                    if k != "fantasy_permille"
+                }
+                self._edit_region(region, {"new_world": kept or None})
 
     def _drop_extra_resources(self, region: str) -> None:
         raw = self._continent_document().get(region)

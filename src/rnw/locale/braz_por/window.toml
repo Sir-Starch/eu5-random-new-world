@@ -627,8 +627,8 @@ source = "562fb1abc40a9754"
 text = '''Desenhando o modelo…'''
 
 ["task.fantasy"]
-source = "8d88f2918ad88ea1"
-text = '''Inventando uma terra de fantasia…'''
+source = "e6a6e2a4b270091f"
+text = '''Inventando um continente de fantasia…'''
 
 ["land_image_chosen"]
 source = "4d9e51e05f272e57"
@@ -2822,6 +2822,14 @@ text = '''Omerika'''
 source = "6ac6e66a11361f4c"
 text = '''Um Novo Mundo familiar, reimaginado. A mesma forma geral, uma geografia totalmente diferente.'''
 
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''Continente de fantasia'''
+
+["type.fantasy.about"]
+source = "8e0f9ceb0aa05cc6"
+text = '''Um continente inventado para este mundo, com as costas recortadas, os mares interiores e as cadeias de ilhas de um mapa de fantasia desenhado à mão, tão grande quanto cabe na sua área. Inventá-lo leva cerca de meio minuto.'''
+
 ["group.omerika"]
 source = "1c3f4a5d97195341"
 text = '''Omerika'''
@@ -2843,8 +2851,8 @@ source = "7843a803a4841364"
 text = '''Forma de fantasia'''
 
 ["control.new_world.fantasy_permille.about"]
-source = "12e59b8e8ed96f74"
-text = '''Mais alto: a terra toma a forma de um continente de fantasia inventado para esta semente, como os mapas de fantasia com que o gerador aprendeu. O tipo de mundo e as outras configurações de terra continuam valendo. Inventá-lo leva cerca de meio minuto a mais.'''
+source = "2bdc643024186504"
+text = '''Dá ao continente o contorno de um continente de fantasia inventado para este mundo: costas recortadas, mares interiores, cadeias de ilhas. Valores baixos apenas o sugerem; em 100 % a costa o segue. O tipo de mundo ainda decide quanta terra há, então as ilhas continuam ilhas e se reúnem dentro do contorno. Inventá-lo leva cerca de meio minuto.'''
 
 ["stage.vanilla Americas"]
 source = "ccb3c0aa64b52c69"
@@ -3202,21 +3210,29 @@ text = '''Grupos de ilhas do Velho Mundo que a terra alcança: {count}. Cada um 
 source = "9a1c54f55e7cfb1c"
 text = '''Imagem'''
 
+["editor.fantasy_head"]
+source = "8bed700ef887c9fc"
+text = '''Continente de fantasia'''
+
+["editor.fantasy_about"]
+source = "b1f77d1278419ae8"
+text = '''Um continente que nenhum mapa tem: costas recortadas, mares interiores e cadeias de ilhas, diferentes a cada vez. Ele chega como uma camada que cabe dentro da área, pronta para mover, redimensionar ou pintar por cima.'''
+
 ["editor.fantasy"]
-source = "cb3d0921f9e13a95"
-text = '''Inventar uma terra de fantasia'''
+source = "9405ad341fd59db0"
+text = '''Inventar um continente de fantasia'''
 
 ["editor.fantasy_tip"]
-source = "f6bc8ee2ef7c46c3"
-text = '''Um novo continente como os mapas de fantasia com os quais o gerador aprendeu, inventado ao acaso e colocado na folha em uma camada própria.'''
+source = "cc41a0bc3f6b2aa0"
+text = '''Leva cerca de meio minuto; cada clique inventa um continente novo.'''
 
 ["editor.fantasy_stop"]
 source = "0e00c3ca86ec47cb"
 text = '''Parar de inventar ({percent}%)'''
 
 ["editor.fantasy_layer"]
-source = "92003fd4ba16c316"
-text = '''Terra de fantasia {seed}'''
+source = "985b7b893fdef411"
+text = '''Continente de fantasia {seed}'''
 
 ["editor.fantasy_missing"]
 source = "9018c9113ff6a2ff"

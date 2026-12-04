@@ -341,6 +341,12 @@ def land_stage(
     """
     if settings.landform:
         return _wall_land(domain, seed, settings)
+    if settings.fantasy_whole:
+        # The Fantasy world type: the fantasy land itself, laid whole where it fits, is the land as
+        # a drawing would be; it has no relief of its own here (``fantasy_shape.whole_land``).
+        drawn = fantasy_shape.whole_land(domain, seed, settings)
+        land, ocean, lakes = _land_from_mask(domain, drawn, settings)
+        return land, ocean, lakes, np.zeros(domain.shape, dtype=np.int32)
     relief = _field(
         seed,
         "new_world_elevation",
