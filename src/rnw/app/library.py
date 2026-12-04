@@ -40,6 +40,15 @@ from rnw.atlas import Atlas, AtlasError
 from rnw.atlas import from_files as atlas_from_files
 from rnw.atlas import totals as atlas_totals
 from rnw.bundle import COVER_COPY
+from rnw.customs import (
+    EDITS_FILE,
+    NAMES_FILE,
+    CustomError,
+    Edits,
+    NameLists,
+    parse_edits,
+    parse_name_lists,
+)
 from rnw.landmask import DRAWN_FILES, LandMask, LandMaskError
 from rnw.landmask import read as read_land_mask
 from rnw.layers import land_key
@@ -374,6 +383,20 @@ def land_mask(data: Path, world: World) -> LandMask | None:
     path = folder(data, world) / LAND_MASK
     with contextlib.suppress(OSError, LandMaskError):
         return read_land_mask(path)
+    return None
+
+
+def custom_names(data: Path, world: World) -> NameLists | None:
+    """The name lists the world was made with, if its folder still holds them and they read."""
+    with contextlib.suppress(OSError, CustomError):
+        return parse_name_lists((folder(data, world) / NAMES_FILE).read_bytes())
+    return None
+
+
+def custom_edits(data: Path, world: World) -> Edits | None:
+    """The edits made on the world's land, if its folder still holds them and they read."""
+    with contextlib.suppress(OSError, CustomError):
+        return parse_edits((folder(data, world) / EDITS_FILE).read_bytes())
     return None
 
 

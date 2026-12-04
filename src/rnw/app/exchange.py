@@ -20,6 +20,7 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 
 from rnw import atlas as atlas_module
+from rnw import customs as customs_module
 from rnw import landmask as land_mask_module
 from rnw import pictures, worldfile
 from rnw.app import install, library
@@ -81,8 +82,15 @@ def export_world(data: Path, world: World, output: Path) -> Path:
     record = library.document(replace(world, revealed=False))
     image = library.folder(data, world) / library.LAND_MASK
     drawn = image.read_bytes() if image.is_file() else None
-    regional = regional_files(library.folder(data, world))
-    return worldfile.write(output, record, atlas_files(data, world), drawn, regional)
+    folder = library.folder(data, world)
+    return worldfile.write(
+        output,
+        record,
+        atlas_files(data, world),
+        drawn,
+        regional_files(folder),
+        customs=custom_files(folder),
+    )
 
 
 def regional_files(folder: Path) -> dict[str, bytes]:
@@ -92,6 +100,42 @@ def regional_files(folder: Path) -> dict[str, bytes]:
         for key, name in worldfile.REGIONAL_LAND_MASKS.items()
         if (folder / name).is_file()
     }
+
+
+def custom_files(folder: Path) -> dict[str, bytes]:
+    """The player's name lists and edits the world's folder holds, by the file's name."""
+    return {
+        name: (folder / name).read_bytes()
+        for name in worldfile.CUSTOM_FILES
+        if (folder / name).is_file()
+    }
+
+
+def check_customs(found: worldfile.WorldFile, world: World) -> None:
+    """The name lists and edits of a file must be readable and the ones the world's code names."""
+    held = decode(world.code).settings().custom
+    wanted = {customs_module.NAMES_FILE: held.names, customs_module.EDITS_FILE: held.edits}
+    for name, data in found.customs.items():
+        try:
+            parsed = (
+                customs_module.parse_name_lists(data)
+                if name == customs_module.NAMES_FILE
+                else customs_module.parse_edits(data)
+            )
+        except customs_module.CustomError as error:
+            message = f"{name} in the file is not usable: {error}"
+            raise ExchangeError(message) from error
+        if parsed.id != wanted[name]:
+            message = f"{name} in the file is not the one the world's code names"
+            raise ExchangeError(message)
+
+
+def keep_customs(target: Path, found: worldfile.WorldFile) -> None:
+    """Write a file's name lists and edits into a world's folder where it has none."""
+    for name, data in found.customs.items():
+        if not (target / name).is_file():
+            target.mkdir(parents=True, exist_ok=True)
+            _ = (target / name).write_bytes(data)
 
 
 def atlas_files(data: Path, world: World) -> tuple[bytes, bytes] | None:
@@ -142,6 +186,7 @@ def import_world(data: Path, path: Path) -> Imported:
     if found.atlas is not None:
         check_atlas(found.atlas)
     check_land_masks(found, world)
+    check_customs(found, world)
     target = library.folder(data, world)
     existing = library.load_one(target)
     if existing is None:
@@ -149,6 +194,7 @@ def import_world(data: Path, path: Path) -> Imported:
     if found.atlas is not None:
         keep_atlas(target, found.atlas)
     keep_land_masks(target, found)
+    keep_customs(target, found)
     draw_previews(target)
     return Imported(existing or world, created=existing is None)
 

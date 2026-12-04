@@ -15,6 +15,7 @@ from rnw.app.library import Placement
 from rnw.app.service import Request, generate
 from rnw.app.worldcode import decode, encode, new_code
 from rnw.bundle import COVER_COPY
+from rnw.customs import EDITS_FILE, NAMES_FILE
 from rnw.eu5_lobby import SCRIPTED_GUI_FILE
 from rnw.pictures import TERRA_INCOGNITA
 from rnw.png import COLOR_RGB, encode_png
@@ -26,6 +27,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
     from pathlib import Path
 
+    from rnw.customs import Customs
     from rnw.landmask import LandMask
     from rnw.settings import Settings
     from rnw.worldname import Label
@@ -51,6 +53,7 @@ class FakeExport:
         self.labels: list[Label | None] = []
         self.masks: list[LandMask | None] = []
         self.regional: list[dict[str, LandMask]] = []
+        self.customs: list[Customs | None] = []
         self.algorithms: list[int] = []
 
     def __call__(  # noqa: PLR0913
@@ -70,9 +73,16 @@ class FakeExport:
         land_mask: LandMask | None = None,
         regional_masks: Mapping[str, LandMask] | None = None,
         cache_dir: Path | None = None,
+        customs: Customs | None = None,
     ) -> dict[str, object]:
         del settings_file, accept_build, replace, check_memory, cache_dir
         self.regional.append(dict(regional_masks or {}))
+        self.customs.append(customs)
+        if customs is not None:
+            for name, held in ((NAMES_FILE, customs.names), (EDITS_FILE, customs.edits)):
+                if held:
+                    output.mkdir(parents=True, exist_ok=True)
+                    _ = (output / name).write_bytes(held.dump())
         algorithm = cast("Settings", settings).algorithm
         self.algorithms.append(algorithm)
         self.calls.append((seed, world_code))

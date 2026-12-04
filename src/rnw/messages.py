@@ -30,6 +30,10 @@ MESSAGES: Final[dict[str, str]] = {
         "This world's land is drawn on a picture the library no longer has. Open the world's "
         "file again, or choose the picture, to make the world."
     ),
+    "customs.gone": (
+        "This world was made with your own name lists or edits, and the library no longer has "
+        "them. Open the world's file again to make the world."
+    ),
     "check.no_record": (
         "This world has no reproducibility record, so its original output cannot be checked."
     ),

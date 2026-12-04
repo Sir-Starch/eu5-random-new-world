@@ -18,6 +18,7 @@ from rnw import __version__, epoch, landarea, scenarios, worldname
 from rnw.app import estimates, exchange, install, library, logs, playset, recovery
 from rnw.app.paths import workspace
 from rnw.app.worldcode import decode, encode
+from rnw.customs import Customs, Edits, NameLists
 from rnw.eu5_overlay import extra_roots_for_manifest, find_scenario_mod
 from rnw.eu5_world_export import export_world
 from rnw.inputs import compare
@@ -91,6 +92,7 @@ class Exporter(Protocol):
         land_mask: LandMask | None = None,
         regional_masks: Mapping[str, LandMask] | None = None,
         cache_dir: Path | None = None,
+        customs: Customs | None = None,
     ) -> dict[str, object]: ...
 
 
@@ -112,6 +114,8 @@ class Request:
     land_mask: LandMask | None = None
     # The images the other continents' lands are drawn from, by the continent's key.
     regional_masks: Mapping[str, LandMask] = field(default_factory=dict[str, LandMask])
+    # The player's name lists and edits (``rnw.customs``), whose ids the code names.
+    customs: Customs = field(default_factory=Customs)
     output_folder: Path | None = None
     world_file: Path | None = None
     # Optional explicit folders for scenario mod layers (key or Workshop ID -> Path).
@@ -284,6 +288,7 @@ def generate(
             cache_dir=land_cache(request.data),
             profile=profile_dir,
             scenario_mods=request.scenario_mods,
+            customs=request.customs,
         )
         if exporter is None
         else run(
@@ -300,6 +305,7 @@ def generate(
             land_mask=request.land_mask,
             regional_masks=request.regional_masks,
             cache_dir=land_cache(request.data),
+            customs=request.customs,
         )
     )
     world = replace(
@@ -415,6 +421,7 @@ def add_to_game(  # noqa: PLR0913 - a world, where it goes and how the work is s
         name=world.name if world.game_build == game.build_id else "",
         land_mask=required_land_mask(data, world),
         regional_masks=required_regional_masks(data, world),
+        customs=required_customs(data, world),
         scenario_mods=scenario_mods,
     )
     return make(request, progress) if make is not None else generate(request, progress, exporter)
@@ -504,6 +511,25 @@ def required_regional_masks(data: Path, world: World) -> dict[str, LandMask]:
             raise LandImageError(message)
         chosen[key] = found
     return chosen
+
+
+class CustomsError(LandImageError):
+    """A world made with the player's own words that the library no longer has."""
+
+
+def required_customs(data: Path, world: World) -> Customs:
+    """The name lists and edits the world is made with: nothing for a world made without.
+
+    Raises ``CustomsError`` when the world's code names a document and the world's folder no
+    longer holds it (or holds another), since the world cannot be made again without it.
+    """
+    held = decode(world.code).settings().custom
+    names = library.custom_names(data, world) if held.names else NameLists()
+    edits = library.custom_edits(data, world) if held.edits else Edits()
+    if names is None or names.id != held.names or edits is None or edits.id != held.edits:
+        message = say("customs.gone")
+        raise CustomsError(message)
+    return Customs(names, edits)
 
 
 def land_area(
@@ -665,6 +691,7 @@ def check(  # noqa: PLR0913 - a world, the game and where the work is shown
                 regional_masks=required_regional_masks(data, world),
                 profile=profile,
                 scenario_mods=scenario_mods,
+                customs=required_customs(data, world),
             )
             if exporter is None
             else run(
@@ -680,6 +707,7 @@ def check(  # noqa: PLR0913 - a world, the game and where the work is shown
                 world_label=None,
                 land_mask=required_land_mask(data, world),
                 regional_masks=required_regional_masks(data, world),
+                customs=required_customs(data, world),
             )
         )
     finally:

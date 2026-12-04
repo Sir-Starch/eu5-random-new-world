@@ -19,6 +19,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from rnw.app.service import Exporter
+    from rnw.customs import Customs
     from rnw.landmask import LandMask
     from rnw.progress import Progress
     from rnw.worldname import Label
@@ -54,9 +55,10 @@ def fake_export() -> Exporter:
         land_mask: LandMask | None = None,
         regional_masks: Mapping[str, LandMask] | None = None,
         cache_dir: Path | None = None,
+        customs: Customs | None = None,
     ) -> dict[str, object]:
         del settings, accept_build, settings_file, replace, check_memory, land_mask, cache_dir
-        del regional_masks
+        del regional_masks, customs
         title = world_label.title if world_label is not None else f"seed {seed}"
         if progress is not None:
             progress.begin("generate world")

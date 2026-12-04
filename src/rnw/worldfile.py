@@ -5,7 +5,8 @@ Two kinds, both ZIP archives read as hostile input:
 * **``.rnworld``, compact.** ``world.json`` (the record of how the world was made, its code,
   name and version), the atlas (``atlas.json``, ``atlas_labels.png``) and the land drawn in the
   editor when the world has any (``land_mask.png`` for America, ``land_mask_africa.png`` and
-  ``land_mask_oceania.png`` for the others). A few megabytes.
+  ``land_mask_oceania.png`` for the others), and the player's name lists and edits when it has
+  any (``name_lists.json``, ``edits.json``; ``rnw.customs``). A few megabytes.
   Whoever opens it gets the world's maps at once and, with the game, the world made again byte for
   byte from its code. Everything in it is ours (``rnw.atlas``, H): it can be shared.
 * **``.rnworld-mod``, a built world transferred.** The same, and the mod's files under ``mod/``,
@@ -40,6 +41,7 @@ from rnw import __version__
 from rnw.atlas import JSON_FILE as ATLAS_JSON
 from rnw.atlas import LABELS_FILE as ATLAS_LABELS
 from rnw.bundle import COVER_COPY
+from rnw.customs import EDITS_FILE, NAMES_FILE
 from rnw.landmask import DRAWN_FILES
 
 if TYPE_CHECKING:
@@ -56,6 +58,8 @@ LAND_MASK: Final[str] = "land_mask.png"
 REGIONAL_LAND_MASKS: Final[dict[str, str]] = {
     key: name for key, name in DRAWN_FILES.items() if name != LAND_MASK
 }
+# The player's own words (``rnw.customs``): their documents travel with the world's drawn land.
+CUSTOM_FILES: Final[tuple[str, ...]] = (NAMES_FILE, EDITS_FILE)
 MOD_FOLDER: Final[str] = "mod"
 BUNDLE_FILES: Final[tuple[str, ...]] = ("manifest.json", "inputs.json")
 KIND_WORLD: Final[str] = "world"
@@ -68,6 +72,7 @@ LIMITS: Final[dict[str, int]] = {
     ATLAS_LABELS: 64 * MEBIBYTE,
     LAND_MASK: 32 * MEBIBYTE,
     **dict.fromkeys(REGIONAL_LAND_MASKS.values(), 32 * MEBIBYTE),
+    **dict.fromkeys(CUSTOM_FILES, 5 * MEBIBYTE),
     "manifest.json": 64 * MEBIBYTE,
     "inputs.json": 64 * MEBIBYTE,
 }
@@ -108,6 +113,8 @@ class WorldFile:
     land_mask: bytes | None = None
     # The pictures the other continents are drawn from, by the continent's key.
     regional_masks: Mapping[str, bytes] = field(default_factory=dict[str, bytes])
+    # The player's name lists and edits, by the file's name (``CUSTOM_FILES``).
+    customs: Mapping[str, bytes] = field(default_factory=dict[str, bytes])
 
 
 def sha256(data: bytes) -> str:
@@ -240,7 +247,15 @@ def read(path: Path) -> WorldFile:
         meta = _header(archive, members)
         listed = _listing(meta)
         kind = str(meta["kind"])
-        allowed = {META, WORLD, ATLAS_JSON, ATLAS_LABELS, LAND_MASK, *REGIONAL_LAND_MASKS.values()}
+        allowed = {
+            META,
+            WORLD,
+            ATLAS_JSON,
+            ATLAS_LABELS,
+            LAND_MASK,
+            *REGIONAL_LAND_MASKS.values(),
+            *CUSTOM_FILES,
+        }
         if kind == KIND_MOD:
             allowed |= set(BUNDLE_FILES)
         stray = sorted(
@@ -282,15 +297,18 @@ def read(path: Path) -> WorldFile:
             regional_masks={
                 key: loaded[name] for key, name in REGIONAL_LAND_MASKS.items() if name in loaded
             },
+            customs={name: loaded[name] for name in CUSTOM_FILES if name in loaded},
         )
 
 
-def write(
+def write(  # noqa: PLR0913 - the parts of a world
     output: Path,
     record: Mapping[str, object],
     atlas: tuple[bytes, bytes] | None,
     land_mask: bytes | None = None,
     regional_masks: Mapping[str, bytes] | None = None,
+    *,
+    customs: Mapping[str, bytes] | None = None,
 ) -> Path:
     """Write a compact world file at ``output`` (replaced); returns it."""
     parts: dict[str, bytes] = {WORLD: _dump(record)}
@@ -300,6 +318,7 @@ def write(
         parts[LAND_MASK] = land_mask
     for key, data in (regional_masks or {}).items():
         parts[REGIONAL_LAND_MASKS[key]] = data
+    parts.update({name: data for name, data in (customs or {}).items() if name in CUSTOM_FILES})
     meta = _meta(KIND_WORLD, {name: sha256(data) for name, data in parts.items()})
     output.parent.mkdir(parents=True, exist_ok=True)
     scratch = output.with_name(f".{output.name}.new")
@@ -344,6 +363,7 @@ def write_mod(  # noqa: PLR0913 - the parts of a built world
     *,
     land_mask: bytes | None = None,
     regional_masks: Mapping[str, bytes] | None = None,
+    customs: Mapping[str, bytes] | None = None,
 ) -> Path:
     """Write a transferred built world at ``output`` (replaced); returns it.
 
@@ -356,6 +376,7 @@ def write_mod(  # noqa: PLR0913 - the parts of a built world
         parts[LAND_MASK] = land_mask
     for key, data in (regional_masks or {}).items():
         parts[REGIONAL_LAND_MASKS[key]] = data
+    parts.update({name: data for name, data in (customs or {}).items() if name in CUSTOM_FILES})
     parts.update(bundle)
     listing = {name: sha256(data) for name, data in parts.items()}
     relatives = mod_files(mod)

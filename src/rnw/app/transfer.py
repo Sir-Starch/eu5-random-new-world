@@ -63,6 +63,7 @@ def send_mod(data: Path, world: World, mod: Path, output: Path) -> Path:
         mod,
         land_mask=drawn,
         regional_masks=exchange.regional_files(folder),
+        customs=exchange.custom_files(folder),
     )
 
 
@@ -85,6 +86,7 @@ def receive_mod(data: Path, path: Path, game: GameInstall) -> Imported:
     if found.atlas is not None:
         exchange.check_atlas(found.atlas)
     exchange.check_land_masks(found, world)
+    exchange.check_customs(found, world)
     bundle = worldfile.read_bundle(path)
     _same_game(game, record.game.fingerprint_sha256, bundle.get("inputs.json"))
     target = library.folder(data, world)
@@ -107,6 +109,7 @@ def receive_mod(data: Path, path: Path, game: GameInstall) -> Imported:
     if found.atlas is not None:
         exchange.keep_atlas(target, found.atlas)
     exchange.keep_land_masks(target, found)
+    exchange.keep_customs(target, found)
     if found.record.get("mod_folder") and found.record["mod_folder"] != world.folder:
         metadata = final / install.METADATA
         value = cast("object", json.loads(metadata.read_text(encoding="utf-8-sig")))
