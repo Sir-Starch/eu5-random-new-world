@@ -3981,3 +3981,7 @@ text = '''Les marques et renommages exigent un monde créé par le générateur 
 ["custom.nothing"]
 source = "36ca59f0cd4042ff"
 text = '''Rien n'a encore changé : marquez d'abord un lieu ou renommez un endroit.'''
+
+["error.custom.other_land"]
+source = "75fc7ede04e5d6ea"
+text = '''Vos marques et renommages ont été faits pour d'autres terres que celles de ce monde (une autre graine ou d'autres réglages de terres créent d'autres lieux) ; ils ne peuvent donc pas servir ici.'''

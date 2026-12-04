@@ -109,7 +109,9 @@ def test_a_rename_is_the_last_word_and_a_wasteland_keeps_its_term() -> None:
     )
     before = _place_names(world, plan, cells, culture, PlaceNamer(_vanilla(), seed=3))
     plan.customs = Customs(
-        edits=customs.edits({}, {"rnw_loc_1": "Mine", waste.key: "Wilds End", "region": "Tera"})
+        edits=customs.edits(
+            {}, {"rnw_loc_1": "Mine", waste.key: "Wilds End", "region": "Tera"}, "landkey"
+        )
     )
     found = _place_names(world, plan, cells, culture, PlaceNamer(_vanilla(), seed=3))
     assert found["rnw_loc_1"] == "Mine"
@@ -123,7 +125,7 @@ def test_a_rename_is_the_last_word_and_a_wasteland_keeps_its_term() -> None:
 
 def test_a_mark_changes_only_the_marked_location() -> None:
     _world, plan, biomes, _natives, _mask = synthetic_world()
-    plan.customs = Customs(edits=customs.edits({"rnw_loc_2": "iron"}, {}))
+    plan.customs = Customs(edits=customs.edits({"rnw_loc_2": "iron"}, {}, "landkey"))
     marked = custom_plan.marked_materials(plan, biomes)
     assert marked.raw_material[2] == "iron"
     assert [m for i, m in enumerate(marked.raw_material) if i != 2] == [
@@ -135,9 +137,9 @@ def test_a_mark_changes_only_the_marked_location() -> None:
 def test_edits_of_another_land_are_refused_with_a_key() -> None:
     _world, plan, _biomes, _natives, _mask = synthetic_world()
     with pytest.raises(CustomError, match="rnw_loc_77"):
-        custom_plan.check(plan, Customs(edits=customs.edits({"rnw_loc_77": "iron"}, {})))
+        custom_plan.check(plan, Customs(edits=customs.edits({"rnw_loc_77": "iron"}, {}, "landkey")))
     with pytest.raises(CustomError, match="elsewhere"):
-        custom_plan.check(plan, Customs(edits=customs.edits({}, {"elsewhere": "Name"})))
+        custom_plan.check(plan, Customs(edits=customs.edits({}, {"elsewhere": "Name"}, "landkey")))
     sea = next(cell for cell in plan.cells if cell.kind is CellClass.SEA)
     with pytest.raises(CustomError, match="ordinary land"):
-        custom_plan.check(plan, Customs(edits=customs.edits({sea.key: "iron"}, {})))
+        custom_plan.check(plan, Customs(edits=customs.edits({sea.key: "iron"}, {}, "landkey")))

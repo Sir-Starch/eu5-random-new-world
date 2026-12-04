@@ -3981,3 +3981,7 @@ text = '''标记和重命名需要由当前生成器（纪元{needed}）生成�
 ["custom.nothing"]
 source = "36ca59f0cd4042ff"
 text = '''还没有任何改动：请先标记一个地点或重命名一个地方。'''
+
+["error.custom.other_land"]
+source = "75fc7ede04e5d6ea"
+text = '''你的标记和重命名是为另一块陆地做的，不是这个世界的陆地（不同的种子或陆地设置会生成不同的地点），所以无法在这里使用。'''

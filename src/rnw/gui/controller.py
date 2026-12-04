@@ -88,7 +88,7 @@ from rnw.gui.text import (
     text,
 )
 from rnw.landarea import EDITOR_STEP
-from rnw.layers import PARTS, rolls_of
+from rnw.layers import PARTS, land_key, rolls_of
 from rnw.messages import Said, say
 from rnw.png import COLOR_GRAY, COLOR_RGB, encode_png
 from rnw.pngread import read_rgb
@@ -125,6 +125,8 @@ ERROR_LOG: Final[str] = "last-error.log"
 NEW: Final[str] = "new"
 # What a version made by marks and renames is called (the other versions' are ``rnw.layers.PARTS``).
 EDITS_PART: Final[str] = "edits"
+# The worlds whose documents are held in memory (``Controller.held_customs``).
+HELD_KEPT: Final[int] = 32
 # The target of the task that cuts the editor's area (the template's target is its file).
 EDITOR: Final[str] = "editor"
 # The editor's fantasy lands (``Controller.make_fantasy_land``), in the data folder, and how many
@@ -226,6 +228,15 @@ class Checker(Protocol):
     ) -> service.Check: ...
 
 
+def _stamp_of(path: Path) -> tuple[int, int]:
+    """What changes when a file does: its time and size; nothing for a file that is not there."""
+    try:
+        found = path.stat()
+    except OSError:
+        return (0, 0)
+    return (found.st_mtime_ns, found.st_size)
+
+
 def _generate(request: service.Request, progress: Progress | None = None) -> service.Result:
     return service.generate(request, progress)
 
@@ -315,8 +326,10 @@ class Controller:
         # settings (``edit_selected``), never kept across a new land.
         self.name_lists: NameLists = NameLists()
         self.edits: Edits = Edits()
-        # The marks and renames being made on the selected world (``rnw.app.custom_draft``).
-        self._draft: Draft | None = None
+        # The marks and renames being made on each world (``rnw.app.custom_draft``), and the
+        # documents a world holds, read again only when its code or its files change.
+        self._drafts: dict[str, Draft] = {}
+        self._held: dict[str, tuple[tuple[object, ...], Customs | None]] = {}
         self.land_mask: LandMask | None = None
         # The images the other continents' lands are drawn from, by the continent's key.
         self.regional_masks: dict[str, LandMask] = {}
@@ -1050,7 +1063,8 @@ class Controller:
         selected = self._continent_document()
         return {"continents": selected} if selected else {}
 
-    def _change_document(self) -> dict[str, object] | None:
+    def _base_document(self) -> dict[str, object]:
+        """The changed settings of the code, without the player's name lists and edits."""
         document = controls.nested(self.changes) or {}
         for section, fields in self.other_changes.items():
             merged = cast("dict[str, object]", document.setdefault(section, {}))
@@ -1059,14 +1073,39 @@ class Controller:
         if not self.continent_selection()["america"]:
             _ = document.pop("mask", None)
         _ = document.pop("custom", None)
-        held = {
-            name: found
-            for name, found in (("names", self.name_lists.id), ("edits", self.edits.id))
-            if found
-        }
+        return document
+
+    def _change_document(self) -> dict[str, object] | None:
+        document = self._base_document()
+        held: dict[str, object] = {}
+        if self.name_lists:
+            held["names"] = self.name_lists.id
+        if self.edits and self._edits_fit(document):
+            held["edits"] = self.edits.id
         if held:
             document["custom"] = held
         return document or None
+
+    def _edits_fit(self, document: dict[str, object]) -> bool:
+        """Whether the edits the page holds were made on the land the settings in ``document`` and
+        the seed make: a key counts the places of one land, so edits of another are left out of the
+        code rather than laid on other places."""
+        try:
+            code = WorldCode(
+                self.preset,
+                self.seed,
+                epoch.stamp_of(self.algorithm),
+                document or None,
+                self.origin,
+            )
+            return land_key(code.settings(), self.seed) == self.edits.land
+        except (SettingsError, WorldCodeError):
+            return False
+
+    def edits_left_out(self) -> bool:
+        """Whether the page holds marks and renames its settings no longer name, because the land
+        they were made on is not the one chosen now."""
+        return bool(self.edits) and not self._edits_fit(self._base_document())
 
     def world_code(self) -> WorldCode:
         """The code of the new world as chosen now."""
@@ -1217,6 +1256,8 @@ class Controller:
         previous_stray = self.selected_stray()
         _ = recovery.adopt(self.data, self._profile_dir())
         self.worlds = library.load(self.data)
+        listed = {world.id for world in self.worlds}
+        self._drafts = {key: draft for key, draft in self._drafts.items() if key in listed}
         self.strays = library.strays(self._profile_dir(), self.worlds)
         if previous_stray is not None:
             adopted = next((w for w in self.worlds if w.folder == previous_stray.name), None)
@@ -1453,23 +1494,47 @@ class Controller:
         made = self.world_epoch(world) or epoch.CURRENT
         if made < epoch.CUSTOM_WORDS:
             return text("custom.old_epoch", epoch=made, needed=epoch.CUSTOM_WORDS)
-        try:
-            _ = service.required_customs(self.data, world)
-        except service.CustomsError as error:
-            return explain(error)
+        if self.held_customs(world) is None:
+            return text(ERROR + "customs.gone")
         return None
+
+    def held_customs(self, world: World) -> Customs | None:
+        """The name lists and edits ``world`` was made with: read once and kept while its code and
+        its files stay as they are (the window asks at every refresh); None when its code names a
+        document its folder no longer holds."""
+        folder = library.folder(self.data, world)
+        stamp: tuple[object, ...] = (
+            world.code,
+            *map(_stamp_of, (folder / name for name in worldfile.CUSTOM_FILES)),
+        )
+        kept = self._held.get(world.id)
+        if kept is not None and kept[0] == stamp:
+            return kept[1]
+        try:
+            found: Customs | None = service.required_customs(self.data, world)
+        except service.CustomsError:
+            found = None
+        if len(self._held) >= HELD_KEPT:
+            self._held.clear()
+        self._held[world.id] = (stamp, found)
+        return found
 
     def edit_draft(self, world: World) -> Draft | None:
         """The marks and renames being made on ``world``: the world's own edits until the player
-        changes something; None when the world's edits are gone from the library."""
-        if self._draft is not None and self._draft.world == world.id:
-            return self._draft
+        changes something, kept for each world until it is applied or the world goes; None when the
+        world's edits are gone from the library or its code cannot be read."""
+        draft = self._drafts.get(world.id)
+        if draft is not None:
+            return draft
+        held = self.held_customs(world)
         try:
-            held = service.required_customs(self.data, world).edits
-        except service.CustomsError:
+            land = land_key(decode(world.code).settings(), world.seed)
+        except (SettingsError, WorldCodeError):
             return None
-        self._draft = Draft.of(world.id, held)
-        return self._draft
+        if held is None:
+            return None
+        self._drafts[world.id] = draft = Draft.of(world.id, held.edits, land)
+        return draft
 
     def mark_locations(self, keys: Collection[str], material: str | None) -> str | None:
         """Mark locations of the selected world with a raw material, or (None) take their marks
@@ -1500,8 +1565,10 @@ class Controller:
 
     def discard_edits(self) -> None:
         """Take back every mark and rename made since the world was opened."""
-        if self._draft is not None:
-            self._draft.discard()
+        world = self.selected_world()
+        draft = self._drafts.get(world.id) if world is not None else None
+        if draft is not None:
+            draft.discard()
             self._changed()
 
     def apply_edits(self, *, keep_both: bool = False) -> str | None:
@@ -1522,6 +1589,7 @@ class Controller:
             result = generator(request, progress)
             if profile is not None and not keep_both and result.world.id != world.id:
                 service.remove_from_game(world.folder, profile)
+            _ = self._drafts.pop(world.id, None)
             return result
 
         return self._run(Task.REROLL, world.id, work)
@@ -1537,8 +1605,10 @@ class Controller:
         if not draft.changed:
             return text("custom.nothing")
         made = self.world_epoch(world) or epoch.CURRENT
+        held = self.held_customs(world)
+        if held is None:
+            return text(ERROR + "customs.gone")
         try:
-            held = service.required_customs(self.data, world)
             changed = draft.edits()
             code = self._in_epoch(customised(decode(world.code), edits=changed.id), made)
             drawn = service.required_land_mask(self.data, world)
@@ -2297,10 +2367,20 @@ class Controller:
             show_new_world=self.preferences.show_new_world,
             land_mask=drawn.get(AMERICA),
             regional_masks={key: mask for key, mask in drawn.items() if key != AMERICA},
-            customs=Customs(self.name_lists, self.edits),
+            customs=self._customs_named_by(code),
             output_folder=self.output_folder,
             world_file=self.world_file,
             algorithm=self.algorithm,
+        )
+
+    def _customs_named_by(self, code: WorldCode) -> Customs:
+        """The name lists and edits the page holds, as far as ``code`` names them: a code made
+        before they were typed (a queued sketch) names none, and the export refuses a document the
+        code does not name."""
+        held = code.settings().custom
+        return Customs(
+            self.name_lists if held.names and held.names == self.name_lists.id else NameLists(),
+            self.edits if held.edits and held.edits == self.edits.id else Edits(),
         )
 
     def start(self) -> str | None:

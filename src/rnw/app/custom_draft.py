@@ -26,13 +26,15 @@ class Draft:
 
     world: str
     committed: customs.Edits
+    land: str
     materials: dict[str, str] = field(default_factory=dict)
     names: dict[str, str] = field(default_factory=dict)
 
     @classmethod
-    def of(cls, world: str, committed: customs.Edits) -> Draft:
-        """A draft that has changed nothing: it holds the world's edits."""
-        return cls(world, committed, dict(committed.materials), dict(committed.names))
+    def of(cls, world: str, committed: customs.Edits, land: str) -> Draft:
+        """A draft that has changed nothing: it holds the world's edits. ``land`` is the key of
+        the world's land (``layers.land_key``), which the edits made of the draft carry."""
+        return cls(world, committed, land, dict(committed.materials), dict(committed.names))
 
     def mark(self, keys: Iterable[str], material: str | None) -> int:
         """Mark each location of ``keys`` with ``material``, or with None take its mark back (the
@@ -64,7 +66,7 @@ class Draft:
 
     def edits(self) -> customs.Edits:
         """The draft as edits, every key and text checked."""
-        return customs.edits(self.materials, self.names)
+        return customs.edits(self.materials, self.names, self.land)
 
     def discard(self) -> None:
         """Go back to the edits the world was made with."""

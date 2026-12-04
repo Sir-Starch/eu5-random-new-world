@@ -76,8 +76,8 @@ def test_the_id_is_zero_for_nothing_and_follows_the_content() -> None:
     assert 0 < one.id < 1 << customs.ID_BITS
     assert one.id != two.id
     assert one.id == customs.name_lists({"locations": ["Alta"]}).id
-    marks = customs.edits({"rnw_loc_00001": "iron"}, {})
-    renamed = customs.edits({"rnw_loc_00001": "iron"}, {"rnw_loc_00001": "Alta"})
+    marks = customs.edits({"rnw_loc_00001": "iron"}, {}, "landkey")
+    renamed = customs.edits({"rnw_loc_00001": "iron"}, {"rnw_loc_00001": "Alta"}, "landkey")
     assert marks.id != renamed.id
 
 
@@ -88,7 +88,7 @@ def test_name_lists_round_trip_through_their_document() -> None:
 
 
 def test_edits_round_trip_through_their_document() -> None:
-    made = customs.edits({"b": "iron", "a": "goods_gold"}, {"a": "Alta"})
+    made = customs.edits({"b": "iron", "a": "goods_gold"}, {"a": "Alta"}, "landkey")
     assert made.materials == (("a", "goods_gold"), ("b", "iron"))
     assert customs.parse_edits(made.dump()) == made
     assert made.material_of("b") == "iron"
@@ -97,12 +97,12 @@ def test_edits_round_trip_through_their_document() -> None:
 
 def test_edits_refuse_a_material_the_generator_does_not_know_and_odd_keys() -> None:
     with pytest.raises(CustomError, match="raw material"):
-        _ = customs.edits({"a": "unobtainium"}, {})
+        _ = customs.edits({"a": "unobtainium"}, {}, "landkey")
     for key in ("", "a b", "a$", "é", "x" * 200):
         with pytest.raises(CustomError):
-            _ = customs.edits({key: "iron"}, {})
+            _ = customs.edits({key: "iron"}, {}, "landkey")
         with pytest.raises(CustomError):
-            _ = customs.edits({}, {key: "Alta"})
+            _ = customs.edits({}, {key: "Alta"}, "landkey")
 
 
 @pytest.mark.parametrize(
@@ -199,3 +199,28 @@ def test_latin_names_are_written_as_they_always_were() -> None:
     assert wording.render("Tenochtitlan", "japanese") == "テノチティトラン"
     assert wording.render("Sacha-p-qulla", "russian") == translit.cyrillic("Sacha-p-qulla")
     assert not translit.kept_as_typed("Ça")
+
+
+def test_edits_belong_to_a_land_and_the_land_is_part_of_the_id() -> None:
+    with pytest.raises(CustomError, match="belong to a land"):
+        _ = customs.edits({"rnw_loc_00001": "iron"}, {})
+    here = customs.edits({"rnw_loc_00001": "iron"}, {}, "landone")
+    there = customs.edits({"rnw_loc_00001": "iron"}, {}, "landtwo")
+    assert here.land == "landone"
+    assert here.id != there.id
+    assert customs.parse_edits(here.dump()) == here
+    assert customs.edits({}, {}, "landone").land == ""
+    assert not customs.edits({}, {})
+
+
+@pytest.mark.parametrize(
+    "data",
+    [
+        b'{"format": 1, "materials": {"a": "iron"}}',
+        b'{"format": 1, "materials": {"a": "iron"}, "land": 5}',
+        b'{"format": 1, "materials": {"a": "iron"}, "land": "a b"}',
+    ],
+)
+def test_edits_without_a_usable_land_are_refused(data: bytes) -> None:
+    with pytest.raises(CustomError):
+        _ = customs.parse_edits(data)

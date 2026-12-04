@@ -3981,3 +3981,7 @@ text = '''Oznaczanie i zmiana nazw wymagają świata z obecnego generatora (epok
 ["custom.nothing"]
 source = "36ca59f0cd4042ff"
 text = '''Nic się jeszcze nie zmieniło: najpierw oznacz lokację albo zmień nazwę miejsca.'''
+
+["error.custom.other_land"]
+source = "75fc7ede04e5d6ea"
+text = '''Twoje oznaczenia i zmiany nazw powstały dla innego lądu niż ląd tego świata (inne ziarno albo inne ustawienia lądu dają inne miejsca), więc nie można ich tu użyć.'''

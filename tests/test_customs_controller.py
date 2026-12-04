@@ -2,7 +2,10 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING
+
+import pytest
 
 from rnw import customs, epoch
 from rnw.app import library, service
@@ -146,16 +149,17 @@ def test_an_edit_that_changes_nothing_or_names_no_material_is_refused_in_words(
     assert controller.apply_edits() == text("ready_no_game")
 
 
-def test_a_world_of_an_older_epoch_cannot_be_edited(tmp_path: Path) -> None:
+def test_a_world_of_an_older_epoch_cannot_be_edited_and_the_refusal_says_why(
+    tmp_path: Path,
+) -> None:
     controller, _export = _world(tmp_path)
+    controller.set_experimental(True)
     [world] = controller.worlds
     assert world.record is not None
     older = epoch.CUSTOM_WORDS - 1
-    from dataclasses import replace  # noqa: PLC0415
-
     held = replace(world, record=replace(world.record, algorithm=older))
-    problem = controller.edits_problem(held)
-    assert problem is not None or controller.version_problem(held) is not None
+    assert controller.version_problem(held) is None
+    assert controller.edits_problem(held) == text("custom.old_epoch", epoch=older, needed=65)
 
 
 def test_a_new_seed_keeps_the_name_lists_and_drops_the_edits(tmp_path: Path) -> None:
@@ -205,3 +209,108 @@ def test_the_real_americas_take_neither_names_nor_marks(tmp_path: Path) -> None:
     assert controller.customs_problem() == text("custom.real_americas")
     assert controller.problem() is not None
     assert Customs(controller.name_lists, controller.edits)
+
+
+def test_the_export_refuses_edits_made_on_another_land() -> None:
+    from rnw.eu5_nw_export import NewWorldExportError, require_customs  # noqa: PLC0415
+    from rnw.layers import land_key  # noqa: PLC0415
+    from rnw.settings import build_settings  # noqa: PLC0415
+
+    plain = build_settings("continents")
+    here = land_key(plain, 5)
+    own = customs.edits({"rnw_loc_00001": "iron"}, {}, here)
+    settings = build_settings("continents", {"custom": {"edits": own.id}})
+    require_customs(settings, Customs(edits=own), 5)
+    with pytest.raises(NewWorldExportError, match="another land"):
+        require_customs(settings, Customs(edits=own), 6)
+    moved = build_settings(
+        "continents", {"custom": {"edits": own.id}, "new_world": {"land_permille": 300}}
+    )
+    with pytest.raises(NewWorldExportError, match="another land"):
+        require_customs(moved, Customs(edits=own), 5)
+
+
+def test_edits_are_left_out_of_the_code_when_the_land_settings_change_on_the_same_seed(
+    tmp_path: Path,
+) -> None:
+    controller, _export = _world(tmp_path)
+    _ = controller.mark_locations(["rnw_loc_00001"], "iron")
+    assert controller.apply_edits() is None
+    _finish(controller)
+    assert controller.edit_selected() is None
+    assert controller.world_code().settings().custom.edits == controller.edits.id
+    assert not controller.edits_left_out()
+    # peoples and resources are not the land: the edits stay in the code
+    controller.set_value("natives.population_permille", 2000)
+    controller.set_value("resources.iron", 2000)
+    assert controller.world_code().settings().custom.edits == controller.edits.id
+    controller.set_value("new_world.land_permille", 300)
+    assert controller.world_code().settings().custom.edits == 0
+    assert controller.edits_left_out()
+    assert controller.edits  # kept, so that putting the setting back brings them back
+    controller.reset_value("new_world.land_permille")
+    assert controller.world_code().settings().custom.edits == controller.edits.id
+    assert not controller.edits_left_out()
+
+
+def test_a_queued_code_without_the_ids_gets_no_documents(tmp_path: Path) -> None:
+    export = FakeExport()
+    controller = _controller(tmp_path, export)
+    controller.install = False
+    assert controller.enqueue() is None
+    _ = controller.set_name_list("locations", "Alta")
+    assert controller.enqueue() is None
+    assert controller.start_queue() is None
+    _finish(controller)
+    first, second = export.customs
+    assert first is not None
+    assert second is not None
+    assert not first
+    assert second.names.of("locations") == ("Alta",)
+
+
+def test_the_documents_of_a_world_are_read_once_while_nothing_changes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    controller, _export = _world(tmp_path)
+    _ = controller.mark_locations(["rnw_loc_00001"], "iron")
+    assert controller.apply_edits() is None
+    _finish(controller)
+    world = controller.selected_world()
+    assert world is not None
+    reads: list[str] = []
+    real = service.required_customs
+
+    def counting(data: Path, found: library.World) -> Customs:
+        reads.append(found.id)
+        return real(data, found)
+
+    monkeypatch.setattr(service, "required_customs", counting)
+    for _ in range(5):
+        assert controller.edits_problem(world) is None
+        assert controller.edit_draft(world) is not None
+    assert len(reads) <= 1
+    folder = library.folder(controller.data, world)
+    (folder / customs.EDITS_FILE).unlink()
+    assert controller.edits_problem(world) == text("error.customs.gone")
+    assert controller.edit_draft(world) is not None  # the draft the player is making stays
+
+
+def test_each_world_keeps_its_own_unapplied_marks(tmp_path: Path) -> None:
+    controller, _export = _world(tmp_path)
+    [first] = controller.worlds
+    _ = controller.mark_locations(["rnw_loc_00001"], "iron")
+    assert controller.reroll_selected("peoples") is None
+    _finish(controller)
+    second = controller.selected_world()
+    assert second is not None
+    assert second.id != first.id
+    assert controller.mark_locations(["rnw_loc_00002"], "tin") is None
+    controller.select(first.id)
+    draft = controller.edit_draft(first)
+    assert draft is not None
+    assert draft.materials == {"rnw_loc_00001": "iron"}
+    controller.select(second.id)
+    again = controller.edit_draft(second)
+    assert again is not None
+    assert again.materials == {"rnw_loc_00002": "tin"}

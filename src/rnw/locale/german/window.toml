@@ -3981,3 +3981,7 @@ text = '''Markierungen und Umbenennungen brauchen eine Welt des aktuellen Genera
 ["custom.nothing"]
 source = "36ca59f0cd4042ff"
 text = '''Noch nichts geändert: Markieren Sie zuerst einen Ort oder benennen Sie einen Ort um.'''
+
+["error.custom.other_land"]
+source = "75fc7ede04e5d6ea"
+text = '''Ihre Markierungen und Umbenennungen wurden für ein anderes Land als das dieser Welt gemacht (ein anderer Seed oder andere Landeinstellungen erzeugen andere Orte) und lassen sich hier nicht verwenden.'''

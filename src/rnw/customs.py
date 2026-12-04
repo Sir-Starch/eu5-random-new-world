@@ -90,6 +90,10 @@ def _key(value: object) -> str:
     return value
 
 
+def _land(value: str) -> bool:
+    return 0 < len(value) <= MAX_KEY_LENGTH and value.isascii() and value.isalnum()
+
+
 def document_id(document: dict[str, object]) -> int:
     """The id the settings keep of a document: 48 bits of the hash of its canonical text."""
     text = _canonical(document)
@@ -203,6 +207,9 @@ class Edits:
 
     materials: tuple[tuple[str, str], ...] = ()
     names: tuple[tuple[str, str], ...] = ()
+    # The land they were made on (``layers.land_key``): a key counts the places of one land, so
+    # edits of another would land on other places, and the export refuses them.
+    land: str = ""
 
     def __bool__(self) -> bool:
         return bool(self.materials or self.names)
@@ -214,6 +221,8 @@ class Edits:
     def document(self) -> dict[str, object]:
         """The canonical document: keys sorted, an empty part left out."""
         data: dict[str, object] = {"format": FORMAT}
+        if self:
+            data["land"] = self.land
         if self.materials:
             data["materials"] = dict(self.materials)
         if self.names:
@@ -230,8 +239,11 @@ class Edits:
         return _canonical(self.document())
 
 
-def edits(materials: dict[str, str], names: dict[str, str]) -> Edits:
-    """Edits from raw values: every key and name checked, every material one the game has."""
+def edits(materials: dict[str, str], names: dict[str, str], land: str = "") -> Edits:
+    """Edits from raw values: every key and name checked, every material one the game has.
+
+    ``land`` names the land they were made on (``layers.land_key``); edits without a mark or a
+    rename have none."""
     marks: list[tuple[str, str]] = []
     for key, material in sorted(materials.items()):
         if material not in MATERIALS:
@@ -242,7 +254,10 @@ def edits(materials: dict[str, str], names: dict[str, str]) -> Edits:
     if len(marks) > MAX_MARKS or len(renames) > MAX_MARKS:
         message = f"A land takes at most {MAX_MARKS} marks and {MAX_MARKS} renames"
         raise CustomError(message)
-    return Edits(tuple(marks), tuple(renames))
+    if (marks or renames) and not _land(land):
+        message = "Edits belong to a land: its key is a short text of letters and digits"
+        raise CustomError(message)
+    return Edits(tuple(marks), tuple(renames), land if marks or renames else "")
 
 
 def parse_edits(data: bytes) -> Edits:
@@ -257,11 +272,15 @@ def parse_edits(data: bytes) -> Edits:
             message = f"The edits' {part} must map keys to texts"
             raise CustomError(message)
         parts[part] = cast("dict[str, str]", found)
-    unknown = sorted(set(document) - {"format", *parts})
+    unknown = sorted(set(document) - {"format", "land", *parts})
     if unknown:
         message = f"Unknown part of the edits: {', '.join(unknown)}"
         raise CustomError(message)
-    return edits(parts["materials"], parts["names"])
+    land = document.get("land", "")
+    if not isinstance(land, str):
+        message = "The edits' land must be a text"
+        raise CustomError(message)
+    return edits(parts["materials"], parts["names"], land)
 
 
 def check_id(held: int, found: int, what: str) -> None:

@@ -50,6 +50,10 @@ MESSAGES: Final[dict[str, str]] = {
         "Your renames name {count} places this world does not have, such as {place}: they were "
         "made for another land. Make this world from the one they belong to."
     ),
+    "custom.other_land": (
+        "Your marks and renames were made for another land than this world's (a new seed or "
+        "other land settings makes other places), so they cannot be used here."
+    ),
     "check.no_record": (
         "This world has no reproducibility record, so its original output cannot be checked."
     ),

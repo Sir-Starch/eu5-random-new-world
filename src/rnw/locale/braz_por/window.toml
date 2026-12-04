@@ -3981,3 +3981,7 @@ text = '''Marcações e novos nomes exigem um mundo criado pelo gerador atual (�
 ["custom.nothing"]
 source = "36ca59f0cd4042ff"
 text = '''Nada mudou ainda: marque uma localização ou renomeie um lugar primeiro.'''
+
+["error.custom.other_land"]
+source = "75fc7ede04e5d6ea"
+text = '''Suas marcações e novos nomes foram feitos para outra terra que não a deste mundo (outra semente ou outras configurações de terra criam outros lugares), então não podem ser usados aqui.'''

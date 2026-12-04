@@ -3981,3 +3981,7 @@ text = '''Las marcas y los cambios de nombre requieren un mundo creado por el ge
 ["custom.nothing"]
 source = "36ca59f0cd4042ff"
 text = '''Todavía no ha cambiado nada: primero marca una localización o cambia el nombre de un lugar.'''
+
+["error.custom.other_land"]
+source = "75fc7ede04e5d6ea"
+text = '''Tus marcas y cambios de nombre se hicieron para otra tierra distinta de la de este mundo (otra semilla u otros ajustes de tierra crean otros lugares), así que no se pueden usar aquí.'''

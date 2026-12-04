@@ -408,8 +408,9 @@ from rnw.history_plan_checks import validate_projection
 from rnw.land_contact import ContactTerrain, contact_box
 from rnw.landmask import DRAWN_FILES, Fitted, LandMask, fit_drawing
 from rnw.languages import official_languages
-from rnw.layers import PEOPLES, RESOURCES, layer_seed
+from rnw.layers import PEOPLES, RESOURCES, land_key, layer_seed
 from rnw.loc_keys import KeySpace, key_hash, key_hashes
+from rnw.messages import say
 from rnw.model import CellClass
 from rnw.newworld import (
     ArabianApproach,
@@ -5115,8 +5116,9 @@ def require_drawings(
             raise NewWorldExportError(message)
 
 
-def require_customs(settings: Settings, customs: Customs) -> None:
-    """The name lists and edits given are the ones the settings name, and no others."""
+def require_customs(settings: Settings, customs: Customs, seed: int) -> None:
+    """The name lists and edits given are the ones the settings name, and no others, and the
+    edits were made on the land these settings and this seed make."""
     for what, held, given in (
         ("name lists", settings.custom.names, customs.names.id),
         ("edits", settings.custom.edits, customs.edits.id),
@@ -5130,6 +5132,8 @@ def require_customs(settings: Settings, customs: Customs) -> None:
                 else f"{what.capitalize()} were given that the settings do not name"
             )
             raise NewWorldExportError(message)
+    if customs.edits and customs.edits.land != land_key(settings, seed):
+        raise NewWorldExportError(say("custom.other_land"))
 
 
 def lay_customs(prepared: _ExportGeography, customs: Customs, *, peoples_seed: int) -> None:
@@ -6130,7 +6134,7 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
     game_dir = overlay.game_dir
     _require_algorithm(settings)
     require_drawings(settings, land_mask, regional_masks)
-    require_customs(settings, customs)
+    require_customs(settings, customs, seed)
     digest, build_label, accepted = resolve_build(game_dir, accept_build)
     spec = run_spec(seed, settings)
     resources_seed = layer_seed(seed, RESOURCES, settings.rolls.resources)

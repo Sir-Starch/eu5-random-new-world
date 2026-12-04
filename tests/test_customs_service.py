@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 def _own_words() -> Customs:
     return Customs(
         customs.name_lists({"locations": ["Alta", "Москва"], "areas": ["Beru"]}),
-        customs.edits({"rnw_loc_00001": "iron"}, {"rnw_loc_00001": "Ferro"}),
+        customs.edits({"rnw_loc_00001": "iron"}, {"rnw_loc_00001": "Ferro"}, "landkey"),
     )
 
 
@@ -60,7 +60,7 @@ def test_a_version_keeps_the_ids_and_a_missing_document_is_refused_in_words(
     with pytest.raises(service.CustomsError, match="library no longer has"):
         _ = service.required_customs(tmp_path / "data", made.world)
     _ = (folder / customs.EDITS_FILE).write_bytes(
-        customs.edits({"rnw_loc_00001": "tin"}, {}).dump()
+        customs.edits({"rnw_loc_00001": "tin"}, {}, "landkey").dump()
     )
     with pytest.raises(service.CustomsError):
         _ = service.required_customs(tmp_path / "data", made.world)
@@ -85,7 +85,7 @@ def test_a_world_file_whose_edits_are_not_the_ones_the_code_names_is_refused(
     own = _own_words()
     made = generate(_request_with(tmp_path, own), Progress(), FakeExport())
     record = library.document(replace(made.world, revealed=False))
-    forged = customs.edits({"rnw_loc_00001": "tin"}, {})
+    forged = customs.edits({"rnw_loc_00001": "tin"}, {}, "landkey")
     output = worldfile.write(
         tmp_path / "forged.rnworld",
         record,

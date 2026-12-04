@@ -3981,3 +3981,7 @@ text = '''İşaretlemek ve yeniden adlandırmak için güncel oluşturucuyla (d�
 ["custom.nothing"]
 source = "36ca59f0cd4042ff"
 text = '''Henüz bir şey değişmedi: önce bir konumu işaretleyin ya da bir yeri yeniden adlandırın.'''
+
+["error.custom.other_land"]
+source = "75fc7ede04e5d6ea"
+text = '''İşaretleriniz ve yeniden adlandırmalarınız bu dünyanınkinden başka bir kara için yapılmış (başka bir tohum ya da başka kara ayarları başka yerler oluşturur); bu yüzden burada kullanılamaz.'''

@@ -458,6 +458,7 @@ def _customs(c: Controller) -> dict[str, object]:
         "problem": c.customs_problem(),
         "lists": {kind: list(c.name_lists.of(kind)) for kind in customs.NAME_KINDS},
         "edits": {"marks": len(c.edits.materials), "renames": len(c.edits.names)},
+        "edits_left_out": c.edits_left_out(),
     }
 
 
