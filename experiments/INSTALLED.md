@@ -6,23 +6,26 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
-2026-12-04, **1.4.0 development / epoch 65 — the player's name lists, marks and renames** (C573, C574, ba8eebd).
+2026-12-04, **1.4.0 development / epoch 65 — the player's name lists, marks and renames** (C573, C574, 22814dc).
 [V-EXEC] Installed `rnw_exp_world_z3tilnurqf` for EU5 1.4.9 / build 26655995: continents, America only,
 seed 424242, code `RNW1-080G0-00000-00CY9-J0420-0082C-28FH0-PKQES-38RD8-XPBED-QNM3N-TGM50`, made in
 213 s from `rnw world CODE --names FILE --edits FILE`: 90 listed names, eight marked locations
 (fish, pearls, gold, silver, gems, camels, lumber, saltpeter) and six renames in Cyrillic and Japanese
-scripts. The installed copy matches its manifest (885 files, 26 library-only) and every game file
-equals the earlier real export of the same code; only `.metadata` differs. The mod's recovery
-receipt holds both documents, and a throwaway library restores the world from it with the
-code's ids. A first install of the same id, made before the receipt carried the documents, was
-replaced by this one; the world is the agent's own candidate, no other mod, save, playset or
-preference was touched. No EU5 launch or control by the agent. NOT GAME VALIDATED.
+scripts. The installed copy matches its manifest (885 files, 26 library-only). Against the earlier real
+export of the same code only four Simplified Chinese localization files differ (a name of another
+script keeps a space there, 22814dc). The stored atlas holds the renamed location, provinces, area and
+region; `rnw verify-world` rebuilds the world from its record and finds every file identical; the world
+file exported from the library imports into a fresh library with both documents, and the mod's recovery
+receipt restores the world from a throwaway library with the code's ids. Two earlier installs of the same
+id (the first before the receipt carried the documents, the second before the Chinese fix) were replaced by
+this one; the world is the agent's own candidate, no other mod, save, playset or preference was touched.
+No EU5 launch or control by the agent. NOT GAME VALIDATED.
 
-The updated `rnw_exp_hub` (Edit tab, name lists, resource families, `--names`/`--edits`) passed both
-offscreen Wine self-tests and the installed-file check. Candidate
-`local_data/hub-updates/1.4.0-1796400428098873497/rnw_exp_hub`. Backup
-`.rnw-hub-backups/1.4.0-1796400490132511711`. Windows wheel SHA-256
-`c6f418a6e2c84e140e3e07849f777b40d4667e306b10149cfd245472412d5b86`.
+The updated `rnw_exp_hub` (Edit tab, name lists, resource families, `--names`/`--edits`, the recovery
+receipt) passed both offscreen Wine self-tests and the installed-file check. Candidate
+`local_data/hub-updates/1.4.0-1796401505982007622/rnw_exp_hub`. Backup
+`.rnw-hub-backups/1.4.0-1796401565179897429`. Windows wheel SHA-256
+`a5dc44e6d56fa9bf84874e3c0402708f3b2a2138e2b167d5d87c694513ca08ab`.
 
 2026-12-04, **1.4.0 development / epoch 65 — whole fantasy continents** (C572, 3d6bc12).
 [V-EXEC] The updated `rnw_exp_hub` (the Fantasy continent world type and the editor's Invent pass
