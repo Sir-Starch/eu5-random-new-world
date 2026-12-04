@@ -19,6 +19,7 @@ from rnw.epoch import (
     CURRENT as ALGORITHM,
 )
 from rnw.epoch import (
+    CUSTOM_WORDS,
     DAWN_OF_DISCOVERY,
     DISPERSED_STATES,
     EXTRA_RESOURCES,
@@ -375,6 +376,20 @@ class MaskSettings:
 
 
 MASK: Final[MaskSettings] = MaskSettings()
+
+
+@dataclass(frozen=True, slots=True)
+class CustomSettings:
+    """What the player wrote into the world (``rnw.customs``): the id of the name lists the
+    peoples draw from and the id of the edits made on the land (marks and renames), 48 bits of
+    the hash of each document, or 0 for none. The documents are not in the settings, only their
+    ids; the world's folder and a world file carry them."""
+
+    names: int = 0
+    edits: int = 0
+
+
+CUSTOM: Final[CustomSettings] = CustomSettings()
 # The key of America among the continents a world is made of (``eu5_canvas.NEW_WORLD``).
 AMERICA: Final[str] = "america"
 NATIVES: Final[NativeSettings] = NativeSettings(
@@ -494,6 +509,7 @@ class Settings:
     rolls: RollSettings = ROLLS
     mask: MaskSettings = MASK
     resources: ResourceSettings = RESOURCES
+    custom: CustomSettings = CUSTOM
     # The algorithm epoch the world is made by (``rnw.epoch``): never a setting of the world
     # (a code and a record carry it as the release and the ``algorithm``), so it is no part of
     # the document and of no digest of it. Whoever asks for an older epoch passes it here.
@@ -551,6 +567,9 @@ class Settings:
             del data["rolls"]
         if self.mask == MASK:
             del data["mask"]
+        held = {name: value for name, value in asdict(self.custom).items() if value}
+        _ = data.pop("custom")
+        data.update({"custom": held} if held else {})
         expected_resources = american_resources(
             world_resources=bool(self.new_world.world_resources)
         )
@@ -630,6 +649,8 @@ RANGES: Final[dict[str, tuple[int, int]]] = {
     "resources": (0, 65_535),
     "peoples": (0, 65_535),
     "id": (0, (1 << 48) - 1),
+    "names": (0, (1 << 48) - 1),
+    "edits": (0, (1 << 48) - 1),
     **dict.fromkeys(ALL_RESOURCE_FIELDS, (0, 5000)),
 }
 PRESETS: Final[dict[str, Settings]] = {
@@ -923,6 +944,7 @@ def _merge[
         NativeSettings,
         RollSettings,
         MaskSettings,
+        CustomSettings,
         ResourceSettings,
     )
 ](base: T, section: str, override: object) -> T:
@@ -1183,6 +1205,7 @@ def build_settings(
             "rolls",
             "mask",
             "resources",
+            "custom",
             "continents",
         }
     )
@@ -1209,6 +1232,13 @@ def build_settings(
         )
         raise SettingsError(message)
     _check_fantasy(new_world, algorithm)
+    custom = _merge(base.custom, "custom", data.get("custom", {}))
+    if (custom.names or custom.edits) and algorithm < CUSTOM_WORDS:
+        message = (
+            f"Name lists and marks on locations need algorithm epoch {CUSTOM_WORDS} or later, "
+            f"not {algorithm}"
+        )
+        raise SettingsError(message)
     resource_overrides = data.get("resources", {})
     resources = _merge(
         american_resources(world_resources=bool(new_world.world_resources)),
@@ -1241,6 +1271,7 @@ def build_settings(
         rolls=_merge(base.rolls, "rolls", data.get("rolls", {})),
         mask=_merge(base.mask, "mask", data.get("mask", {})),
         resources=resources,
+        custom=custom,
         continents=continents,
         algorithm=algorithm,
     )
@@ -1285,6 +1316,13 @@ def _validate_resolved_settings(resolved: Settings) -> None:
         raise SettingsError(message)
     if resolved.new_world.keep_geography and (resolved.mask.id or resolved.new_world.landform):
         message = "The real Americas cannot be combined with a drawn land mask or The Wall"
+        raise SettingsError(message)
+    if (
+        (resolved.custom.names or resolved.custom.edits)
+        and resolved.new_world.keep_geography
+        and not resolved.continents.regions
+    ):
+        message = "The real Americas have no generated names or resources to change"
         raise SettingsError(message)
     if resolved.new_world.scenario and (
         not resolved.continents.america or resolved.continents.regions

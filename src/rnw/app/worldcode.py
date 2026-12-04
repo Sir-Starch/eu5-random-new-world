@@ -140,6 +140,8 @@ CHANGE_FIELDS: Final[tuple[str, ...]] = (
     "new_world.scenario",
     "new_world.fantasy_permille",
     "new_world.fantasy_whole",
+    "custom.names",
+    "custom.edits",
 )
 FIELD_NUMBERS: Final[dict[str, int]] = {name: number for number, name in enumerate(CHANGE_FIELDS)}
 ALPHABET: Final[str] = "0123456789ABCDEFGHJKMNPQRSTVWXYZ"

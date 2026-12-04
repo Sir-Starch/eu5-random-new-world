@@ -164,6 +164,16 @@ def _words(name: str) -> list[str]:
     return [part for part in name.replace("-", " ").split() if part]
 
 
+def kept_as_typed(word: str) -> bool:
+    """Whether a word of a name the player wrote stays as written: a letter of another script
+    than Latin (*Москва*, *東京*) or a digit has no reading here, so no language rewrites it.
+    Generated names are Latin only and never come here."""
+    return any(
+        (char.isalpha() and "LATIN" not in unicodedata.name(char, "")) or char.isdigit()
+        for char in word
+    )
+
+
 # --- Cyrillic -----------------------------------------------------------------------------------
 
 CYRILLIC: Final[dict[str, str]] = {
@@ -247,7 +257,7 @@ def cyrillic(name: str) -> str:
     """
     parts = re.split(r"([ -]+)", name)
     written = [
-        part if index % 2 else _keep_case(part, _cyrillic_word(part))
+        part if index % 2 or kept_as_typed(part) else _keep_case(part, _cyrillic_word(part))
         for index, part in enumerate(parts)
     ]
     text = "".join(written).strip(" -")
@@ -396,7 +406,7 @@ def _katakana_word(word: str) -> str:
 
 def katakana(name: str) -> str:
     """A name in katakana, words joined by a middle dot, as the game's Japanese writes them."""
-    return "・".join(_katakana_word(word) for word in _words(name))
+    return "・".join(word if kept_as_typed(word) else _katakana_word(word) for word in _words(name))
 
 
 # --- Hangul -------------------------------------------------------------------------------------
@@ -517,7 +527,7 @@ def _hangul_word(word: str) -> str:
 
 def hangul(name: str) -> str:
     """A name in hangul, words apart, as the game's Korean writes them."""
-    return " ".join(_hangul_word(word) for word in _words(name))
+    return " ".join(word if kept_as_typed(word) else _hangul_word(word) for word in _words(name))
 
 
 # --- Chinese characters -------------------------------------------------------------------------
@@ -687,4 +697,4 @@ def _hanzi_word(word: str) -> str:
 
 def hanzi(name: str) -> str:
     """A name in transliteration characters, words run together, as the game's Chinese does."""
-    return "".join(_hanzi_word(word) for word in _words(name))
+    return "".join(word if kept_as_typed(word) else _hanzi_word(word) for word in _words(name))

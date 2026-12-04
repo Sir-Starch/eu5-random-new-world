@@ -171,6 +171,7 @@ DAWN_OF_DISCOVERY: Final[int] = (
     65  # 1.4.0: optional 1444 - The Dawn of Discovery scenario compatibility.
 )
 FANTASY_LANDS: Final[int] = 65  # 1.4.0: a continent's land may take an invented fantasy shape.
+CUSTOM_WORDS: Final[int] = 65  # 1.4.0: the player's name lists and marks on single locations.
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -200,6 +201,7 @@ SWITCHES: Final[dict[str, int]] = {
     "EXTRA_RESOURCES": EXTRA_RESOURCES,
     "DAWN_OF_DISCOVERY": DAWN_OF_DISCOVERY,
     "FANTASY_LANDS": FANTASY_LANDS,
+    "CUSTOM_WORDS": CUSTOM_WORDS,
 }
 
 
