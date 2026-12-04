@@ -12,7 +12,7 @@ over draws that run into their picture's edge) passed both offscreen Wine self-t
 installed-file check. Candidate `local_data/hub-updates/1.4.0-1796348873391912217/rnw_exp_hub`.
 Backup `.rnw-hub-backups/1.4.0-1796348925683081079`. Windows wheel SHA-256
 `400c4521b002e906e57248b1c835c55ae1f6653560bf257d6aed37698a90c950`. The installed world
-`rnw_exp_world_nmbzkqpmkh` (seed 7) keeps its first draw, whose draft stands 4 px clear of its
+`rnw_exp_world_nmbzkqpmkh` (seed 7) keeps its first draw, whose draft stands 5 px clear of its
 frame, and is laid at the same place, so it stays the current candidate. No EU5 launch or
 control by the agent.
 
