@@ -20,6 +20,7 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from rnw.app.service import Exporter
+    from rnw.customs import Customs
     from rnw.landmask import LandMask
     from rnw.progress import Progress
     from rnw.settings import Settings
@@ -47,6 +48,7 @@ def _noting(fake_export: Exporter, asked: list[int]) -> Exporter:
         land_mask: LandMask | None = None,
         regional_masks: Mapping[str, LandMask] | None = None,
         cache_dir: Path | None = None,
+        customs: Customs | None = None,
     ) -> dict[str, object]:
         algorithm = cast("Settings", settings).algorithm
         asked.append(algorithm)
@@ -65,6 +67,7 @@ def _noting(fake_export: Exporter, asked: list[int]) -> Exporter:
             land_mask=land_mask,
             regional_masks=regional_masks,
             cache_dir=cache_dir,
+            customs=customs,
         )
         record = dict(cast("dict[str, object]", report["record"]))
         record["algorithm"] = algorithm
