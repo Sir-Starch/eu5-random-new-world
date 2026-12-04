@@ -951,9 +951,9 @@ STRINGS: Final[dict[str, str]] = {
     "edit.mode_patch_tip": (
         "Writes the new resources into this world's own files: the marked locations' resource "
         "and the map's resource list. It takes a few seconds and gives the same files a rebuild "
-        "would write. The peoples, countries and history are placed by climate, vegetation and "
-        "relief, not by resource, so they stay as they are. Renames, and worlds made by "
-        "another release or with changed files, need a rebuild."
+        "would write. The population, peoples, countries and history are placed by climate, "
+        "vegetation and relief, not by resource, so they stay as they are. Renames, and worlds "
+        "made by another release or with changed files, need a rebuild."
     ),
     "edit.mode_rebuild": "Rebuild the world",
     "edit.mode_rebuild_tip": (

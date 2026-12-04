@@ -65,8 +65,8 @@ MESSAGES: Final[dict[str, str]] = {
         "again."
     ),
     "patch.old": (
-        "This world was made before the generator kept the resources it had drawn, so only making "
-        "it again can take its marks back."
+        "This world was made before the generator kept the resources it had drawn, so its marks "
+        "can only be changed by making it again."
     ),
     "patch.build": (
         "This world was made by another release of the generator, so it can only be made again."

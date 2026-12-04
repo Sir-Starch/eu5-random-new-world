@@ -11,9 +11,9 @@
   back), and rename the location, province, area and region around a pinned location; the classic
   window finds locations by name. Nothing changes until **Apply as a new version**, which makes a
   version of the world on the same land. By default marks are written into the finished world's
-  own files in a couple of seconds, giving the very files a rebuild would write (the peoples,
-  countries and history do not read the resource); **How to apply** offers making the world again
-  instead, which renames, worlds of another release and changed files need, and says why when the
+  own files in a couple of seconds, giving the very files a rebuild would write (the population,
+  peoples, countries and history do not read the resource); **How to apply** offers making the
+  world again instead, which renames, worlds of another release and changed files need, and says why when the
   first is off. A location that holds one of the exceptional resource places (a rich lode or
   fishery) keeps its resource and cannot be marked. Marks and renames belong to one land: a version keeps
   them, a new seed or other land settings drop them, and a page opened from an edited world says it

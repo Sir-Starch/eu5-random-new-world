@@ -368,6 +368,30 @@ def test_a_world_of_another_release_can_only_be_made_again(tmp_path: Path) -> No
     assert said.key == "patch.build"
 
 
+def test_a_marked_world_that_did_not_keep_its_drawn_resources_can_only_be_made_again(
+    tmp_path: Path,
+) -> None:
+    """A world marked before the report held the resources the generator drew chose its places over
+    the marked ones: any change to its marks, not only taking one back, needs a rebuild."""
+    parent, request = _first(tmp_path)
+    marked = service.patch(_version(request, parent, {"rnw_loc_1": "iron"})).world
+    path = library.folder(request.data, marked) / "report.json"
+    report = _report(request.data, marked)
+    custom = cast("dict[str, object]", report["custom"])
+    del custom["drawn"]
+    _ = path.write_text(json.dumps(report), encoding="utf-8")
+    held = Customs(edits=_edits({"rnw_loc_1": "iron"}))
+    for marks in ({"rnw_loc_1": "iron", "rnw_loc_2": "tin"}, {}):
+        said = patching.problem(
+            request.data, marked, profile=None, held=held, wanted=Customs(edits=_edits(marks))
+        )
+        assert said is not None
+        assert said.key == "patch.old"
+    with pytest.raises(patching.PatchError) as error:
+        _ = service.patch(_version(request, marked, {"rnw_loc_1": "iron", "rnw_loc_2": "tin"}))
+    assert _said(error) == "patch.old"
+
+
 def test_a_world_in_the_game_is_patched_from_its_installed_mod_in_a_covered_state(
     tmp_path: Path,
 ) -> None:

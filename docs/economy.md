@@ -149,7 +149,7 @@ The window's default way to apply marks is to write them into the finished world
 code and checked by differences between exports: the location's line in
 `location_templates.txt`, the atlas's resource column and vocabulary (and the report and checksums
 that describe the files), and `eu5_places.choose`, which picks the world's five exceptional
-resource places. The peoples, countries and history read climate,
+resource places. The population, peoples, countries and history read climate,
 vegetation and topography, not the resource. A mark therefore never moves or creates an
 exceptional place: the places are chosen over the resources the generator drew
 (`Plan.drawn_materials`, kept in the report's `custom.drawn` so a mark can be taken back), and a

@@ -4195,8 +4195,8 @@ source = "3d85ddf6120faf86"
 text = '''Bitmiş dünyayı düzenle'''
 
 ["edit.mode_patch_tip"]
-source = "b91ca350803970a1"
-text = '''Yeni kaynakları bu dünyanın kendi dosyalarına yazar: işaretli lokasyonların kaynağını ve haritanın kaynak listesini. Birkaç saniye sürer ve yeniden oluşturmanın yazacağı dosyaların aynısını verir. Halklar, ülkeler ve tarih kaynağa göre değil iklime, bitki örtüsüne ve kabartıya göre yerleştirilir; bu yüzden olduğu gibi kalır. Yeniden adlandırmalar ile başka bir sürümle yapılmış ya da dosyaları değiştirilmiş dünyalar yeniden oluşturmayı gerektirir.'''
+source = "bd518268448643a4"
+text = '''Yeni kaynakları bu dünyanın kendi dosyalarına yazar: işaretli lokasyonların kaynağını ve haritanın kaynak listesini. Birkaç saniye sürer ve yeniden oluşturmanın yazacağı dosyaların aynısını verir. Nüfus, halklar, ülkeler ve tarih kaynağa göre değil iklime, bitki örtüsüne ve kabartıya göre yerleştirilir; bu yüzden olduğu gibi kalır. Yeniden adlandırmalar ile başka bir sürümle yapılmış ya da dosyaları değiştirilmiş dünyalar yeniden oluşturmayı gerektirir.'''
 
 ["edit.mode_rebuild"]
 source = "d8439c80eb61e219"
@@ -4227,8 +4227,8 @@ source = "08da09aa09f6b9d1"
 text = '''Yeniden adlandırma her dilin metnine yazılır; bu yüzden yeniden adlandırma içeren bir taslak baştan yapılır.'''
 
 ["error.patch.old"]
-source = "0ac4295d166138ee"
-text = '''Bu dünya, üreticinin çektiği kaynakları saklamaya başlamasından önce yapıldı; bu yüzden işaretlerini ancak yeniden oluşturmak geri alabilir.'''
+source = "4bdb15c2ba2315d6"
+text = '''Bu dünya, üreticinin çektiği kaynakları saklamaya başlamasından önce yapıldı; bu yüzden işaretlerini ancak yeniden oluşturarak değiştirebilirsiniz.'''
 
 ["error.patch.build"]
 source = "ed3a23b8c6ae97f8"

@@ -4195,8 +4195,8 @@ source = "3d85ddf6120faf86"
 text = '''Edytuj gotowy świat'''
 
 ["edit.mode_patch_tip"]
-source = "b91ca350803970a1"
-text = '''Zapisuje nowe zasoby w plikach tego świata: zasób oznaczonych lokacji i listę zasobów mapy. Trwa kilka sekund i daje te same pliki co odbudowa. Ludy, państwa i historia są rozmieszczane według klimatu, roślinności i ukształtowania terenu, a nie według zasobu, więc zostają bez zmian. Zmiany nazw oraz światy z innego wydania albo ze zmienionymi plikami wymagają odbudowy.'''
+source = "bd518268448643a4"
+text = '''Zapisuje nowe zasoby w plikach tego świata: zasób oznaczonych lokacji i listę zasobów mapy. Trwa kilka sekund i daje te same pliki co odbudowa. Ludność, ludy, państwa i historia są rozmieszczane według klimatu, roślinności i ukształtowania terenu, a nie według zasobu, więc zostają bez zmian. Zmiany nazw oraz światy z innego wydania albo ze zmienionymi plikami wymagają odbudowy.'''
 
 ["edit.mode_rebuild"]
 source = "d8439c80eb61e219"
@@ -4227,8 +4227,8 @@ source = "08da09aa09f6b9d1"
 text = '''Zmiana nazwy jest zapisywana w tekstach każdego języka, więc szkic ze zmianami nazw powstaje na nowo.'''
 
 ["error.patch.old"]
-source = "0ac4295d166138ee"
-text = '''Ten świat powstał, zanim generator zaczął zapamiętywać wylosowane zasoby, więc oznaczenia cofnie tylko odbudowa.'''
+source = "4bdb15c2ba2315d6"
+text = '''Ten świat powstał, zanim generator zaczął zapamiętywać wylosowane zasoby, więc jego oznaczenia zmieni tylko odbudowa.'''
 
 ["error.patch.build"]
 source = "ed3a23b8c6ae97f8"
