@@ -21,6 +21,7 @@ from rnw.app import install, library, logs
 from rnw.app.exchange import checked_world
 from rnw.app.worldcode import IN_TEXT, decode
 from rnw.bundle import COVER_COPY
+from rnw.customs import EDITS_FILE, NAMES_FILE
 from rnw.epoch import REGIONAL_LOCATION_DEFAULTS, parse
 from rnw.landmask import DRAWN_FILES
 from rnw.pngread import read_rgb
@@ -44,6 +45,8 @@ ASSETS: Final[tuple[str, ...]] = (
     atlas.JSON_FILE,
     atlas.LABELS_FILE,
     *DRAWN_FILES.values(),
+    NAMES_FILE,
+    EDITS_FILE,
 )
 Signature = tuple[tuple[str, int, int], ...]
 
@@ -195,6 +198,7 @@ def _verify_assets(data: Path, world: library.World) -> None:
             if mask is None or mask.id != wanted:
                 message = "The recovery land image is missing or does not match the world code"
                 raise ValueError(message)
+        _verify_customs(data, world)
     if (
         (target / atlas.JSON_FILE).exists() or (target / atlas.LABELS_FILE).exists()
     ) and library.atlas(data, world) is None:
@@ -203,6 +207,17 @@ def _verify_assets(data: Path, world: library.World) -> None:
     for name in (library.PREVIEW, library.PREVIEW_HIDDEN):
         if (target / name).is_file():
             _ = read_rgb(target / name)
+
+
+def _verify_customs(data: Path, world: library.World) -> None:
+    """The name lists and edits the world's code names are in the bundle and are those documents."""
+    held = decode(world.code).settings().custom
+    names, edits = library.custom_names(data, world), library.custom_edits(data, world)
+    if (held.names and (names is None or names.id != held.names)) or (
+        held.edits and (edits is None or edits.id != held.edits)
+    ):
+        message = "The recovery name lists or edits are missing or do not match the world code"
+        raise ValueError(message)
 
 
 def _verify_bundle_files(target: Path) -> None:

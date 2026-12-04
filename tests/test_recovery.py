@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import shutil
 from dataclasses import replace
@@ -9,10 +10,10 @@ from typing import TYPE_CHECKING, cast
 
 import pytest
 
-from rnw import __version__, atlas, epoch
+from rnw import __version__, atlas, customs, epoch
 from rnw.app import library, recovery, service
 from rnw.app.discovery import GameInstall, Profile
-from rnw.app.worldcode import encode, new_code
+from rnw.app.worldcode import decode, encode, new_code
 from rnw.gui.controller import Controller
 from tests.fakes import synthetic_atlas
 from tests.test_service import FakeExport
@@ -135,6 +136,90 @@ def test_a_generated_mod_restores_atlas_record_and_previews_after_library_loss(
     assert library.picture(data, restored, revealed=True) is not None
     assert (library.folder(data, restored) / library.INPUTS).is_file()
     assert library.placement(data, profile, restored) is library.Placement.IN_GAME
+
+
+def _made_with_customs(tmp_path: Path) -> tuple[Path, Path, library.World, Path]:
+    """A world made with name lists and edits whose manifest lists both documents, as the real
+    export's does, and whose mod carries its recovery receipt: data, profile, world, mod."""
+    profile, data = tmp_path / "profile", tmp_path / "data"
+    profile.mkdir()
+    lists = customs.name_lists({"locations": ["Alta", "Beru"]})
+    marks = customs.edits({"rnw_loc_00001": "iron"}, {"rnw_loc_00001": "Cinu"}, "landkey")
+    code = new_code("continents", 42, {"custom": {"names": lists.id, "edits": marks.id}})
+    made = service.generate(
+        service.Request(
+            game=GameInstall(tmp_path / "game", None, "26043558"),
+            code=code,
+            data=data,
+            profile=Profile(profile, "chosen", has_mods=False),
+            install=True,
+            customs=customs.Customs(lists, marks),
+        ),
+        exporter=FakeExport(),
+    )
+    assert made.installed is not None
+    assert made.world.record is not None
+    record = made.world.record
+    # The real export records the settings of its code, ids of the documents included.
+    settings = code.settings(algorithm=record.algorithm).to_json_data()
+    world = replace(
+        made.world, record=replace(record, release=made.world.generator, settings=settings)
+    )
+    bundle = library.folder(data, world)
+    listing = cast(
+        "dict[str, list[dict[str, object]]]", json.loads((bundle / "manifest.json").read_text())
+    )
+    for name in (customs.NAMES_FILE, customs.EDITS_FILE):
+        listing["files"].append(
+            {
+                "path": name,
+                "size": (bundle / name).stat().st_size,
+                "sha256": hashlib.sha256((bundle / name).read_bytes()).hexdigest(),
+            }
+        )
+    _ = (bundle / "manifest.json").write_text(json.dumps(listing), encoding="utf-8")
+    recovery.write(data, world, made.installed)
+    return data, profile, world, bundle
+
+
+def test_a_world_with_name_lists_and_edits_is_restored_with_them(tmp_path: Path) -> None:
+    """The documents the code names ride in the mod's receipt and are put back with the world."""
+    _, profile, world, bundle = _made_with_customs(tmp_path)
+    receipt = next((profile / "mod").glob(f"*/{recovery.RECEIPT}"))
+    assert (receipt / customs.NAMES_FILE).is_file()
+    assert (receipt / customs.EDITS_FILE).is_file()
+    shutil.rmtree(bundle)
+    fresh = tmp_path / "recovered"
+    [restored] = recovery.adopt(fresh, profile)
+    assert restored.code == world.code
+    names, marks = library.custom_names(fresh, restored), library.custom_edits(fresh, restored)
+    held = decode(world.code).settings().custom
+    assert names is not None
+    assert names.id == held.names
+    assert marks is not None
+    assert marks.id == held.edits
+
+
+def test_a_receipt_whose_documents_are_not_the_ones_the_code_names_is_refused(
+    tmp_path: Path,
+) -> None:
+    _, profile, _, bundle = _made_with_customs(tmp_path)
+    shutil.rmtree(bundle)
+    receipt = next((profile / "mod").glob(f"*/{recovery.RECEIPT}"))
+    other = customs.edits({"rnw_loc_00002": "iron"}, {}, "landkey")
+    # A document of another id whose hash the manifest was made to match: only the code's id
+    # can tell it is not the one the world was made with.
+    listing = cast(
+        "dict[str, list[dict[str, object]]]", json.loads((receipt / "manifest.json").read_text())
+    )
+    for entry in listing["files"]:
+        if entry["path"] == customs.EDITS_FILE:
+            entry["sha256"] = hashlib.sha256(other.dump()).hexdigest()
+    _ = (receipt / "manifest.json").write_text(json.dumps(listing), encoding="utf-8")
+    _ = (receipt / customs.EDITS_FILE).write_bytes(other.dump())
+    assert recovery.adopt(tmp_path / "recovered", profile) == []
+    (receipt / customs.EDITS_FILE).unlink()
+    assert recovery.adopt(tmp_path / "recovered", profile) == []
 
 
 def test_existing_library_records_are_never_overwritten(tmp_path: Path) -> None:
