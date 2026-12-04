@@ -6,6 +6,26 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-04, **1.4.0 development / epoch 65 — marks written into a finished world** (C575, 311d476, 342f3a0).
+[V-EXEC] Installed `rnw_exp_world_scxqc4jz6y` (a new folder; no other world, save, playset or preference
+was touched) for EU5 1.4.9 / build 26655995: continents, America only, seed 424242, a version of the
+base world `gft4aq6lbv` with two marked locations (iron). It was made by the window's own path (the
+Edit tab in the browser stand, then the bridge, the controller and `service.patch`) in 1.7 s, not by
+a regeneration. `rnw verify-world` made it again from its record and found every file identical
+(243.6 s); 903 of its game files match the manifest, the rest are library-only. The same marks
+patched into the base world (1.9 s) and a world made again from the same code with them (1 min 52 s)
+have the same 941 files but a timestamp, and patching eight marks back gives the base world's 939
+files again. The window offers *Edit the finished world* by default and *Rebuild the world*; a draft
+with a rename greys out the first with its reason. No EU5 launch or control by the agent.
+NOT GAME VALIDATED.
+
+The updated `rnw_exp_hub` (the choice on the Edit tab, marks written into the world's files) passed
+both offscreen Wine self-tests and the installed-file check. Candidate
+`local_data/hub-updates/1.4.0-1796423580861124756/rnw_exp_hub`. Backup
+`.rnw-hub-backups/1.4.0-1796423650456042667`. Windows wheel SHA-256
+`0a090dd508bfb87bd84d5863e085a229b98abeef26105729828a212807629c42`. Locked checks passed: 4,273
+Python tests (29 skipped), 98 window tests and a clean `svelte-check`.
+
 2026-12-04, **1.4.0 development / epoch 65 — the player's name lists, marks and renames** (C573, C574, 22814dc).
 [V-EXEC] Installed `rnw_exp_world_z3tilnurqf` for EU5 1.4.9 / build 26655995: continents, America only,
 seed 424242, code `RNW1-080G0-00000-00CY9-J0420-0082C-28FH0-PKQES-38RD8-XPBED-QNM3N-TGM50`, made in

@@ -4083,8 +4083,8 @@ source = "464c4ffd019e1e96"
 text = '''Editar'''
 
 ["edit.intro"]
-source = "634ddaf12a62e930"
-text = '''Da a las localidades otra materia prima o a los lugares un nombre nuevo. Nada cambia hasta que lo apliques: el mundo se rehace sobre esta misma tierra, como una versión suya.'''
+source = "556ffcc6556dabda"
+text = '''Da a las localidades otra materia prima o a los lugares un nombre nuevo. Nada cambia hasta que lo apliques; el resultado es una versión de este mundo sobre la misma tierra.'''
 
 ["edit.brush"]
 source = "e85def87579ad87c"

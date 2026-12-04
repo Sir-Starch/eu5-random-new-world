@@ -4083,8 +4083,8 @@ source = "464c4ffd019e1e96"
 text = '''Editar'''
 
 ["edit.intro"]
-source = "634ddaf12a62e930"
-text = '''Dê às localizações outra matéria-prima ou aos lugares um novo nome. Nada muda até você aplicar: o mundo é refeito nesta mesma terra, como uma versão dele.'''
+source = "556ffcc6556dabda"
+text = '''Dê às localizações outra matéria-prima ou aos lugares um novo nome. Nada muda até você aplicar; o resultado é uma versão deste mundo na mesma terra.'''
 
 ["edit.brush"]
 source = "e85def87579ad87c"

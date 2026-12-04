@@ -4083,8 +4083,8 @@ source = "464c4ffd019e1e96"
 text = '''Düzenle'''
 
 ["edit.intro"]
-source = "634ddaf12a62e930"
-text = '''Lokasyonlara başka bir hammadde ya da yerlere yeni bir ad verin. Uygulayana kadar hiçbir şey değişmez: dünya aynı kara üzerinde, kendi bir sürümü olarak yeniden yapılır.'''
+source = "556ffcc6556dabda"
+text = '''Lokasyonlara başka bir hammadde ya da yerlere yeni bir ad verin. Uygulayana kadar hiçbir şey değişmez; sonuç, bu dünyanın aynı kara üzerindeki bir sürümüdür.'''
 
 ["edit.brush"]
 source = "e85def87579ad87c"

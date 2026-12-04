@@ -923,7 +923,7 @@ STRINGS: Final[dict[str, str]] = {
     "tab.edit": "Edit",
     "edit.intro": (
         "Give locations another raw material or places a new name. Nothing changes until you "
-        "apply: the world is made again on this very land, as a version of it."
+        "apply; the result is a version of this world on the very same land."
     ),
     "edit.find": "Find a location by name",
     "edit.material": "Raw material",
