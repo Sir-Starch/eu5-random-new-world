@@ -40,7 +40,8 @@ from rnw.eu5_regionkeys import RegionKeyError
 from rnw.eu5_remap import RemapError
 from rnw.eu5_world_export import export_world as make_world
 from rnw.geography import GeographyError, color_summary, read_locations, summary
-from rnw.layers import rolls_of
+from rnw.layers import land_key, rolls_of
+from rnw.messages import say
 from rnw.parallel import ResourceError
 from rnw.png import PngFormatError
 from rnw.progress import Cancelled, Progress, Update
@@ -315,6 +316,7 @@ def world_code(  # noqa: PLR0913 - the options of the command
                     "custom": {"names": held.names.id, "edits": held.edits.id},
                 }
             code = worldcode.new_code(preset, seed, changes)
+            _require_land(code, held)
     except (
         worldcode.WorldCodeError,
         SettingsError,
@@ -333,6 +335,12 @@ def _read_customs(names: Path | None, edits: Path | None) -> customs.Customs:
         customs.NameLists() if names is None else customs.parse_name_lists(names.read_bytes()),
         customs.Edits() if edits is None else customs.parse_edits(edits.read_bytes()),
     )
+
+
+def _require_land(code: worldcode.WorldCode, held: customs.Customs) -> None:
+    """The edits given were made on the land this code makes, or the command stops."""
+    if held.edits and held.edits.land != land_key(code.settings(), code.seed):
+        raise customs.CustomError(say("custom.other_land"))
 
 
 def _code_document(code: worldcode.WorldCode) -> dict[str, object]:

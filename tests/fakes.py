@@ -15,6 +15,7 @@ from rnw.app.discovery import GameInstall
 from rnw.app.worldcode import decode, encode, new_code
 from rnw.atlas import JSON_FILE, LABELS_FILE
 from rnw.atlas import to_files as atlas_files
+from rnw.customs import EDITS_FILE, NAMES_FILE
 from rnw.eu5_atlas import build_atlas
 from rnw.eu5_biomes import (
     OCTAVE_PARTS,
@@ -55,6 +56,17 @@ def write_bundle_record(
         }
         for path in sorted(item for item in mod.rglob("*") if item.is_file())
     ]
+    # The real export lists the player's documents beside the mod's files, by their own names
+    # (``recovery`` must know them): the fake lists whichever the export wrote.
+    files.extend(
+        {
+            "path": name,
+            "size": (output / name).stat().st_size,
+            "sha256": hashlib.sha256((output / name).read_bytes()).hexdigest(),
+        }
+        for name in (NAMES_FILE, EDITS_FILE)
+        if (output / name).is_file()
+    )
     names = (
         sorted(
             path.relative_to(game_dir).as_posix() for path in game_dir.rglob("*") if path.is_file()

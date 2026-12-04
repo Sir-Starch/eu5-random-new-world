@@ -12,6 +12,7 @@ from rnw import customs, epoch, parallel
 from rnw.app import library, service
 from rnw.app.worldcode import decode, encode, new_code
 from rnw.cli import app
+from rnw.layers import land_key
 from rnw.record import FORMAT, GameRecord, Record, Verdict
 from rnw.settings import build_settings
 
@@ -107,7 +108,7 @@ def test_newworld_refuses_to_start_without_the_memory_it_needs(
 def test_a_world_code_names_the_name_lists_and_edits_given(tmp_path: Path) -> None:
     """``--names`` and ``--edits`` put the documents' ids into the code, as the window does."""
     names = customs.name_lists({"locations": ["Alta", "Beru"]})
-    edits = customs.edits({"rnw_loc_00001": "iron"}, {}, "landkey")
+    edits = customs.edits({"rnw_loc_00001": "iron"}, {}, land_key(build_settings("continents"), 7))
     names_file = tmp_path / "name_lists.json"
     edits_file = tmp_path / "edits.json"
     _ = names_file.write_bytes(names.dump())
@@ -120,6 +121,9 @@ def test_a_world_code_names_the_name_lists_and_edits_given(tmp_path: Path) -> No
     printed = cast("dict[str, object]", json.loads(made.output))
     held = decode(str(printed["code"])).settings().custom
     assert (held.names, held.edits) == (names.id, edits.id)
+    elsewhere = CliRunner().invoke(app, ["world-code", "--seed", "8", "--edits", str(edits_file)])
+    assert elsewhere.exit_code == 2
+    assert "land" in elsewhere.output
     plain = CliRunner().invoke(app, ["world-code", "--seed", "7"])
     shown = cast("dict[str, object]", json.loads(plain.output))
     assert decode(str(shown["code"])).settings().custom.names == 0

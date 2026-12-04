@@ -139,8 +139,9 @@ def test_a_generated_mod_restores_atlas_record_and_previews_after_library_loss(
 
 
 def _made_with_customs(tmp_path: Path) -> tuple[Path, Path, library.World, Path]:
-    """A world made with name lists and edits whose manifest lists both documents, as the real
-    export's does, and whose mod carries its recovery receipt: data, profile, world, mod."""
+    """A world made with name lists and edits (the fake export lists both documents in its
+    manifest, as the real one does) whose mod carries its recovery receipt: data, profile, world,
+    bundle."""
     profile, data = tmp_path / "profile", tmp_path / "data"
     profile.mkdir()
     lists = customs.name_lists({"locations": ["Alta", "Beru"]})
@@ -166,18 +167,6 @@ def _made_with_customs(tmp_path: Path) -> tuple[Path, Path, library.World, Path]
         made.world, record=replace(record, release=made.world.generator, settings=settings)
     )
     bundle = library.folder(data, world)
-    listing = cast(
-        "dict[str, list[dict[str, object]]]", json.loads((bundle / "manifest.json").read_text())
-    )
-    for name in (customs.NAMES_FILE, customs.EDITS_FILE):
-        listing["files"].append(
-            {
-                "path": name,
-                "size": (bundle / name).stat().st_size,
-                "sha256": hashlib.sha256((bundle / name).read_bytes()).hexdigest(),
-            }
-        )
-    _ = (bundle / "manifest.json").write_text(json.dumps(listing), encoding="utf-8")
     recovery.write(data, world, made.installed)
     return data, profile, world, bundle
 
