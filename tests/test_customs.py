@@ -47,7 +47,7 @@ def test_a_clean_name_is_one_line_in_composed_form(name: str) -> None:
 )
 def test_a_name_that_could_alter_a_localization_file_is_refused(name: str) -> None:
     with pytest.raises(CustomError):
-        customs.clean_name(name)
+        _ = customs.clean_name(name)
 
 
 def test_whitespace_of_any_kind_becomes_one_space() -> None:
@@ -65,7 +65,7 @@ def test_name_lists_drop_repeats_by_case_and_accent_and_keep_the_order() -> None
 
 def test_a_list_of_an_unknown_kind_is_refused() -> None:
     with pytest.raises(CustomError, match="Unknown kind"):
-        customs.name_lists({"seas": ["Mare"]})
+        _ = customs.name_lists({"seas": ["Mare"]})
 
 
 def test_the_id_is_zero_for_nothing_and_follows_the_content() -> None:
@@ -97,12 +97,12 @@ def test_edits_round_trip_through_their_document() -> None:
 
 def test_edits_refuse_a_material_the_generator_does_not_know_and_odd_keys() -> None:
     with pytest.raises(CustomError, match="raw material"):
-        customs.edits({"a": "unobtainium"}, {})
+        _ = customs.edits({"a": "unobtainium"}, {})
     for key in ("", "a b", "a$", "é", "x" * 200):
         with pytest.raises(CustomError):
-            customs.edits({key: "iron"}, {})
+            _ = customs.edits({key: "iron"}, {})
         with pytest.raises(CustomError):
-            customs.edits({}, {key: "Alta"})
+            _ = customs.edits({}, {key: "Alta"})
 
 
 @pytest.mark.parametrize(
@@ -121,7 +121,7 @@ def test_edits_refuse_a_material_the_generator_does_not_know_and_odd_keys() -> N
 )
 def test_a_damaged_name_list_document_is_refused(data: bytes) -> None:
     with pytest.raises(CustomError):
-        customs.parse_name_lists(data)
+        _ = customs.parse_name_lists(data)
 
 
 @pytest.mark.parametrize(
@@ -137,13 +137,13 @@ def test_a_damaged_name_list_document_is_refused(data: bytes) -> None:
 )
 def test_a_damaged_edits_document_is_refused(data: bytes) -> None:
     with pytest.raises(CustomError):
-        customs.parse_edits(data)
+        _ = customs.parse_edits(data)
 
 
 def test_a_document_over_the_size_limit_is_refused() -> None:
     big = json.dumps({"format": 1, "lists": {"locations": ["a"]}, "pad": "x" * (5 << 20)})
     with pytest.raises(CustomError, match="larger"):
-        customs.parse_name_lists(big.encode())
+        _ = customs.parse_name_lists(big.encode())
 
 
 def test_the_settings_carry_only_the_ids_and_default_worlds_keep_their_document() -> None:
@@ -158,13 +158,22 @@ def test_the_settings_carry_only_the_ids_and_default_worlds_keep_their_document(
 
 def test_the_ids_need_the_epoch_that_made_them() -> None:
     with pytest.raises(SettingsError, match="epoch"):
-        build_settings("continents", {"custom": {"names": 7}}, algorithm=64)
+        _ = build_settings("continents", {"custom": {"names": 7}}, algorithm=64)
     assert build_settings("continents", {"custom": {}}, algorithm=64).custom.names == 0
 
 
 def test_the_real_americas_have_nothing_of_their_own_to_change() -> None:
     with pytest.raises(SettingsError, match="real Americas"):
-        build_settings("continents", {"new_world": {"keep_geography": 1}, "custom": {"edits": 9}})
+        _ = build_settings(
+            "continents", {"new_world": {"keep_geography": 1}, "custom": {"edits": 9}}
+        )
+
+
+def test_the_code_fields_are_appended_after_the_fantasy_ones() -> None:
+    from rnw.app.worldcode import CHANGE_FIELDS  # noqa: PLC0415
+
+    after = CHANGE_FIELDS.index("new_world.fantasy_whole") + 1
+    assert CHANGE_FIELDS[after : after + 2] == ("custom.names", "custom.edits")
 
 
 def test_a_world_code_carries_the_ids() -> None:

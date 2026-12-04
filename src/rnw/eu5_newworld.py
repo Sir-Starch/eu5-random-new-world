@@ -28,6 +28,7 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 
 from rnw import wording
+from rnw.customs import Customs
 from rnw.epoch import CURRENT, NATURAL_WASTELANDS, SUBCONTINENT_WAISTS
 from rnw.eu5_canvas import NEW_WORLD, OCEANS
 from rnw.eu5_regionkeys import (
@@ -178,6 +179,10 @@ class Plan:
     anchored_sea_areas: list[str] = field(default_factory=list)
     physical_keys: list[dict[str, object]] = field(default_factory=list)
     oceans: OceanPlan | None = None
+    # The player's own names and marks (``rnw.customs``) and the seed their lists are dealt by
+    # (``rnw.custom_plan``): the peoples' seed, as the peoples are who name the places.
+    customs: Customs = field(default_factory=Customs)
+    custom_seed: int = 0
 
 
 @dataclass(frozen=True, slots=True, eq=False)

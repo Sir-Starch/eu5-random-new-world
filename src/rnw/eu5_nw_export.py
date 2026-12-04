@@ -27,6 +27,7 @@ import numpy as np
 from rnw import (
     __version__,
     _native,
+    custom_plan,
     epoch,
     eu5_history_text,
     eu5_memories,
@@ -74,6 +75,7 @@ from rnw.continent_world import (
     compose_regions,
     relocated_canvas,
 )
+from rnw.customs import EDITS_FILE, NAMES_FILE, CustomError, Customs
 from rnw.eu5_africa_start import (
     CAIRO,
     IBERIAN_HOLDINGS,
@@ -4300,6 +4302,7 @@ def export_new_world(  # noqa: PLR0913 - the CLI contract names each input.
     cache_dir: Path | None = None,
     profile: Path | None = None,
     scenario_mods: Mapping[str, Path] | None = None,
+    customs: Customs | None = None,
 ) -> dict[str, object]:
     """Generate, validate and stage one New World mod bundle; return its report.
 
@@ -4313,6 +4316,8 @@ def export_new_world(  # noqa: PLR0913 - the CLI contract names each input.
     titled by its type and a tag made from its code. ``land_mask`` is the land drawn in an image
     (``rnw.landmask``): the settings' mask id must be its id, and the world is made on it;
     ``regional_masks`` are the same for the other continents drawn, by the continent's key.
+    ``customs`` are the player's name lists and edits (``rnw.customs``): the ids in the settings
+    must be theirs.
     """
     overlay = resolve_scenario_overlay(
         game_dir, settings, profile=profile, scenario_mods=scenario_mods
@@ -4340,6 +4345,7 @@ def export_new_world(  # noqa: PLR0913 - the CLI contract names each input.
             land_mask=land_mask,
             regional_masks=regional_masks or {},
             cache_dir=cache_dir,
+            customs=customs or Customs(),
         )
 
 
@@ -5107,6 +5113,42 @@ def require_drawings(
                 else f"The land image of {key} is not the one the settings name (its id differs)"
             )
             raise NewWorldExportError(message)
+
+
+def require_customs(settings: Settings, customs: Customs) -> None:
+    """The name lists and edits given are the ones the settings name, and no others."""
+    for what, held, given in (
+        ("name lists", settings.custom.names, customs.names.id),
+        ("edits", settings.custom.edits, customs.edits.id),
+    ):
+        if held != given:
+            message = (
+                f"The settings name {what} that were not given"
+                if not given
+                else f"The {what} given are not the ones the settings name (their ids differ)"
+                if held
+                else f"{what.capitalize()} were given that the settings do not name"
+            )
+            raise NewWorldExportError(message)
+
+
+def lay_customs(prepared: _ExportGeography, customs: Customs, *, peoples_seed: int) -> None:
+    """Put the player's marks and names into the planned world, before anything reads them.
+
+    The raw materials of marked locations are set where the biomes are still a plan of cells,
+    so every reader after (the location templates, the places, the peoples, the atlas) sees them;
+    the lists and renames reach the peoples' naming through the plan. An edit that names a place
+    this world does not have is refused with its key (``rnw.custom_plan.check``).
+    """
+    if not customs:
+        return
+    try:
+        custom_plan.check(prepared.plan, customs)
+    except CustomError as error:
+        raise NewWorldExportError(str(error)) from error
+    prepared.plan.customs = customs
+    prepared.plan.custom_seed = peoples_seed
+    prepared.biomes = custom_plan.marked_materials(prepared.plan, prepared.biomes)
 
 
 def regional_coasts(domain: Domain, inputs: ContinentLand) -> FinishedLand:
@@ -6067,7 +6109,7 @@ def _campaign_scripts(  # noqa: PLR0913 - scenario scope, startup data and the f
     return checked.stats()
 
 
-def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every stage of the export.
+def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over every stage of the export.
     spool: Spool,
     recorder: inputs.InputRecorder,
     overlay: Overlay,
@@ -6082,11 +6124,13 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
     land_mask: LandMask | None,
     regional_masks: Mapping[str, LandMask],
     cache_dir: Path | None,
+    customs: Customs,
 ) -> dict[str, object]:
     _ = configure()
     game_dir = overlay.game_dir
     _require_algorithm(settings)
     require_drawings(settings, land_mask, regional_masks)
+    require_customs(settings, customs)
     digest, build_label, accepted = resolve_build(game_dir, accept_build)
     spec = run_spec(seed, settings)
     resources_seed = layer_seed(seed, RESOURCES, settings.rolls.resources)
@@ -6137,6 +6181,7 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                 cache_dir=cache_dir,
             )
         )
+        lay_customs(prepared, customs, peoples_seed=peoples_seed)
         game_map, canvas, clean = prepared.game_map, prepared.canvas, prepared.cover_canvas
         shapes, final_labels, moved_groups = prepared.shape, prepared.final, prepared.moved
         coast = shapes.coast
@@ -6648,6 +6693,10 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
             write_bytes(stage, DRAWN_FILES[key], regional_masks[key].png())
             for key in sorted(regional_masks)
         )
+        if customs.names:
+            atlas_records.append(write_bytes(stage, NAMES_FILE, customs.names.dump()))
+        if customs.edits:
+            atlas_records.append(write_bytes(stage, EDITS_FILE, customs.edits.dump()))
         record, inputs_record = _reproducibility(
             stage,
             recorder,
@@ -6681,6 +6730,17 @@ def _export_new_world(  # noqa: C901, PLR0913, PLR0915 - one pass over every sta
                     }
                 }
                 if regional_masks
+                else {}
+            ),
+            **(
+                {
+                    "custom": {
+                        "name_list_names": sum(len(names) for _, names in customs.names.lists),
+                        "marked_locations": len(customs.edits.materials),
+                        "renamed_places": len(customs.edits.names),
+                    }
+                }
+                if customs
                 else {}
             ),
             "spec": spec,

@@ -16,6 +16,7 @@ if TYPE_CHECKING:
     from collections.abc import Mapping
     from pathlib import Path
 
+    from rnw.customs import Customs
     from rnw.landmask import LandMask
     from rnw.progress import Progress
     from rnw.settings import Settings
@@ -40,6 +41,7 @@ def export_world(  # noqa: PLR0913 - the CLI contract names each input.
     cache_dir: Path | None = None,
     profile: Path | None = None,
     scenario_mods: Mapping[str, Path] | None = None,
+    customs: Customs | None = None,
 ) -> dict[str, object]:
     """Generate, validate and stage one world's mod bundle; return its report."""
     keeps_america = settings.continents.america and bool(settings.new_world.keep_geography)
@@ -80,4 +82,5 @@ def export_world(  # noqa: PLR0913 - the CLI contract names each input.
         cache_dir=cache_dir,
         profile=profile,
         scenario_mods=scenario_mods,
+        customs=customs,
     )

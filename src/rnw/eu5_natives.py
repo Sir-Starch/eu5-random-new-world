@@ -38,6 +38,7 @@ from rnw.archetypes import (
     plan_archetypes,
     rival_pairs,
 )
+from rnw.custom_plan import pooled_names, words_to_keep_free
 from rnw.eu5_archetypes import (
     ArchetypeCalibration,
     american_includes,
@@ -1995,8 +1996,12 @@ def _place_names(
     """Names of land and wasteland locations, provinces, areas and regions in local languages:
     a province, an area or a region after the culture most of its land speaks."""
     culture: dict[int, str] = dict(zip(cells.cells, culture_of, strict=True))
+    # The player's lists first: a place with a name of theirs does not draw one of ours.
+    dealt = pooled_names(plan)
+    namer.reserve(words_to_keep_free(plan))
     names: dict[str, Name] = {
-        plan.cells[cell].key: namer.name(culture[cell]) for cell in cells.cells
+        plan.cells[cell].key: dealt.get(plan.cells[cell].key) or namer.name(culture[cell])
+        for cell in cells.cells
     }
     near: dict[int, list[str]] = {}
     for first, second in world.edges:
@@ -2008,7 +2013,8 @@ def _place_names(
         # the planned name's term stays (a highland, a wild or a desert); its word is local
         planned = plan.cells[waste].name
         term = planned.term if isinstance(planned, Phrase) else wording.HIGHLANDS
-        names[plan.cells[waste].key] = Phrase(term, namer.name(culture[waste]))
+        key = plan.cells[waste].key
+        names[key] = Phrase(term, dealt.get(key) or namer.name(culture[waste]))
     members: dict[str, list[str]] = {}
     regions: dict[str, list[str]] = {}
     for cell, value in sorted(culture.items()):
@@ -2017,10 +2023,17 @@ def _place_names(
         regions.setdefault(plan.cells[cell].region, []).append(value)
     for key in sorted(set(plan.province_names) | set(plan.display_overrides)):
         if members.get(key):
-            names[key] = namer.name(_majority(members[key]))
+            names[key] = dealt.get(key) or namer.name(_majority(members[key]))
     # Regions last, so the names drawn before them stay as they were.
     for key in sorted(regions.keys() & plan.display_overrides.keys()):
-        names[key] = namer.name(_majority(regions[key]))
+        names[key] = dealt.get(key) or namer.name(_majority(regions[key]))
+    # What the player renamed by hand is the last word: a wasteland keeps its term.
+    for key, written in plan.customs.edits.names:
+        if key in names:
+            old = names[key]
+            names[key] = (
+                Phrase(old.term, written, old.sectors) if isinstance(old, Phrase) else written
+            )
     return names
 
 

@@ -567,7 +567,11 @@ class Settings:
             del data["rolls"]
         if self.mask == MASK:
             del data["mask"]
-        held = {name: value for name, value in asdict(self.custom).items() if value}
+        held = {
+            name: value
+            for name, value in cast("dict[str, int]", asdict(self.custom)).items()
+            if value
+        }
         _ = data.pop("custom")
         data.update({"custom": held} if held else {})
         expected_resources = american_resources(

@@ -105,7 +105,11 @@ def test_a_fantasy_shape_needs_its_epoch_and_the_generators_own_land() -> None:
 
 
 def test_a_world_code_carries_the_fantasy_shape() -> None:
-    assert CHANGE_FIELDS[-2:] == ("new_world.fantasy_permille", "new_world.fantasy_whole")
+    first = CHANGE_FIELDS.index("new_world.fantasy_permille")
+    assert CHANGE_FIELDS[first : first + 2] == (
+        "new_world.fantasy_permille",
+        "new_world.fantasy_whole",
+    )
     code = WorldCode("archipelago", 42, "1.4.0", {"new_world": {"fantasy_permille": 850}})
     assert decode(encode(code)).settings().new_world.fantasy_permille == 850
     # A compact code: two or three bytes for the change, not a packed document.

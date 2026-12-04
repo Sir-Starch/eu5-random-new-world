@@ -192,7 +192,9 @@ def parse_name_lists(data: bytes) -> NameLists:
         if kind not in NAME_KINDS:
             message = f"Unknown kind of place: {kind!r}"
             raise CustomError(message)
-        if not isinstance(names, list) or not all(isinstance(name, str) for name in names):
+        if not isinstance(names, list) or not all(
+            isinstance(name, str) for name in cast("list[object]", names)
+        ):
             message = f"The list of {kind} must be a list of names"
             raise CustomError(message)
         raw[kind] = cast("list[str]", names)
