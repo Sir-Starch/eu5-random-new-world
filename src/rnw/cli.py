@@ -10,7 +10,7 @@ from typing import Annotated, Final, cast
 
 import typer
 
-from rnw import __version__, cli_library, landmask, scenarios, worldfile
+from rnw import __version__, cli_library, customs, landmask, scenarios, worldfile
 from rnw.app import (
     diagnostics,
     discovery,
@@ -54,6 +54,22 @@ MAX_EXAMPLES: Final[int] = 3
 SYNTH_NAME: Final[re.Pattern[str]] = re.compile(r"rnw_synth_[a-z0-9_]{1,48}")
 ISLAND_PX: Final[int] = 400
 SEED_MAX: Final[int] = (1 << 64) - 1
+NamesOption = Annotated[
+    Path | None,
+    typer.Option(
+        exists=True,
+        dir_okay=False,
+        help="A file of name lists (``name_lists.json``): names the peoples draw first.",
+    ),
+]
+EditsOption = Annotated[
+    Path | None,
+    typer.Option(
+        exists=True,
+        dir_okay=False,
+        help="A file of marks and renames (``edits.json``) made on this world's land.",
+    ),
+]
 FAILURES: Final[tuple[type[Exception], ...]] = (
     Cancelled,
     InstallError,
@@ -265,7 +281,7 @@ def find_game() -> None:
 
 
 @app.command()
-def world_code(
+def world_code(  # noqa: PLR0913 - the options of the command
     text: Annotated[str | None, typer.Argument(help="A world code to read.")] = None,
     *,
     preset: PresetOption = "continents",
@@ -275,11 +291,15 @@ def world_code(
         Path | None,
         typer.Option(exists=True, dir_okay=False, help="Draw the land in this picture."),
     ] = None,
+    names: NamesOption = None,
+    edits: EditsOption = None,
 ) -> None:
     """Print a world code for a preset and seed, or read the one given.
 
     ``--land-image`` puts the id of a picture of land (white) and sea (black) into the code; the
-    world is then made with ``rnw world CODE --land-image FILE``.
+    world is then made with ``rnw world CODE --land-image FILE``. ``--names`` and ``--edits`` do
+    the same for a file of name lists and a file of marks and renames (``rnw.customs``); the world
+    is then made with ``rnw world CODE --names FILE --edits FILE``.
     """
     try:
         if text is not None:
@@ -288,11 +308,31 @@ def world_code(
             changes = None if settings is None else _read_changes(settings)
             if land_image is not None:
                 changes = {**(changes or {}), "mask": {"id": landmask.read(land_image).id}}
+            held = _read_customs(names, edits)
+            if held:
+                changes = {
+                    **(changes or {}),
+                    "custom": {"names": held.names.id, "edits": held.edits.id},
+                }
             code = worldcode.new_code(preset, seed, changes)
-    except (worldcode.WorldCodeError, SettingsError, landmask.LandMaskError) as error:
+    except (
+        worldcode.WorldCodeError,
+        SettingsError,
+        landmask.LandMaskError,
+        customs.CustomError,
+        OSError,
+    ) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(code=2) from error
     typer.echo(json.dumps(_code_document(code), indent=2))
+
+
+def _read_customs(names: Path | None, edits: Path | None) -> customs.Customs:
+    """The name lists and edits files given, read and checked; nothing for a file not given."""
+    return customs.Customs(
+        customs.NameLists() if names is None else customs.parse_name_lists(names.read_bytes()),
+        customs.Edits() if edits is None else customs.parse_edits(edits.read_bytes()),
+    )
 
 
 def _code_document(code: worldcode.WorldCode) -> dict[str, object]:
@@ -401,6 +441,8 @@ def world(  # noqa: PLR0913 - the options of the command
             ),
         ),
     ] = None,
+    names: NamesOption = None,
+    edits: EditsOption = None,
 ) -> None:
     """Generate the world of a code the way the application does; install only on request.
 
@@ -427,6 +469,7 @@ def world(  # noqa: PLR0913 - the options of the command
                 check_memory=not ignore_memory,
                 show_new_world=preferences.load(data).show_new_world,
                 land_mask=None if land_image is None else landmask.read(land_image),
+                customs=_read_customs(names, edits),
                 world_file=world_file,
                 scenario_mods=_mod_overrides(mod_dir, scenario),
             ),
@@ -436,7 +479,13 @@ def world(  # noqa: PLR0913 - the options of the command
         if out is not None:
             kept = library.kept(data, result.world) or result.installed
             copied = None if kept is None else exchange.copy_mod(kept, out)
-    except (*FAILURES, exchange.ExchangeError, landmask.LandMaskError) as error:
+    except (
+        *FAILURES,
+        exchange.ExchangeError,
+        landmask.LandMaskError,
+        customs.CustomError,
+        OSError,
+    ) as error:
         typer.echo(f"Error: {error}", err=True)
         raise typer.Exit(code=2) from error
     typer.echo(
