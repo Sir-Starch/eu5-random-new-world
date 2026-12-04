@@ -3985,3 +3985,191 @@ text = '''まだ何も変更されていません。先にロケーションに�
 ["error.custom.other_land"]
 source = "75fc7ede04e5d6ea"
 text = '''あなたの印と名前変更は、このワールドとは別の陸地用に作られています（シードや陸地の設定が変わると別の場所になります）。そのため、ここでは使えません。'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''食料と動物'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''商品作物と贅沢品'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''金属・石材・燃料'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''森林と採集品'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''貴重品'''
+
+["resources.find"]
+source = "1abf3cb9193c83a4"
+text = '''資源を探す'''
+
+["resources.find_none"]
+source = "fe37ad2a29c246d2"
+text = '''「{query}」に一致する資源はありません。'''
+
+["resources.reset_family"]
+source = "0ab0d1df9e06377c"
+text = '''このグループをワールドタイプの値に戻す'''
+
+["customs.title"]
+source = "ca653058409c4f67"
+text = '''あなたの名前と印'''
+
+["names.intro"]
+source = "a2d582789b2968bf"
+text = '''ジェネレーターが名前を作る前に、民族が最初に使う名前です。1行に1つ入力してください。リストを超える場所には生成された名前が付きます。'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''ロケーション'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''プロヴィンス'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''エリア'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''リージョン'''
+
+["names.placeholder"]
+source = "4fce119346a3164e"
+text = '''1行に1つの名前'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} 件の名前'''
+
+["names.rules"]
+source = "e7d0a457bb2a26f3"
+text = '''最大{limit}文字：文字、数字、スペース、ハイフン、アポストロフィ、ピリオド。ラテン文字は生成された名前と同じく各言語の文字で表記され、他の文字体系の文字は入力どおりになります。'''
+
+["names.import"]
+source = "374c109b0d5b202c"
+text = '''テキストファイルを読み込む…'''
+
+["names.import_tip"]
+source = "f3692afe7921ef35"
+text = '''テキストファイルの名前を追加します（1行に1つ）。'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''すべてのリストを消去'''
+
+["customs.carried"]
+source = "143e9af8485545c6"
+text = '''このページには、開いたワールドの印{marks}件と名前変更{renames}件が引き継がれています。それらはその陸地にだけ合います。'''
+
+["customs.left_out"]
+source = "c6fea453ce493c89"
+text = '''陸地の設定が変わったため、印と名前変更はこのワールドに反映されません。使うには陸地の設定を元に戻してください。'''
+
+["customs.drop"]
+source = "6d593baf6c5f6b4b"
+text = '''印と名前変更を破棄'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''編集'''
+
+["edit.intro"]
+source = "634ddaf12a62e930"
+text = '''ロケーションに別の原料を割り当てたり、場所に新しい名前を付けたりできます。適用するまで何も変わりません。ワールドは同じ陸地の上で、その1バージョンとして作り直されます。'''
+
+["edit.brush"]
+source = "e85def87579ad87c"
+text = '''塗るリソース'''
+
+["edit.brush_none"]
+source = "cda69cc905ae0429"
+text = '''リソース未選択'''
+
+["edit.paint_hint"]
+source = "35cc5e617b282f07"
+text = '''ロケーションの上をクリックまたはドラッグすると、選んだリソースが割り当てられます。すでに割り当てたロケーションをクリックすると印を外せます。マップの移動は右ボタンでドラッグします。'''
+
+["edit.names_hint"]
+source = "42359824ec7a2457"
+text = '''マップ上でロケーションを選ぶと、その名前と周囲のプロヴィンス・エリア・リージョンの名前を変更できます。'''
+
+["edit.names"]
+source = "0b0fee7e87326fc9"
+text = '''この場所の名前'''
+
+["edit.pending"]
+source = "72470b1c47af02e2"
+text = '''未適用'''
+
+["edit.pending_none"]
+source = "b702bcc20f70e1ed"
+text = '''まだありません。リソースを塗るか、場所の名前を変更してください。'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''印 {marks} · 名前変更 {renames}'''
+
+["edit.apply"]
+source = "6331be6f084d0560"
+text = '''新しいバージョンとして適用'''
+
+["edit.apply_tip"]
+source = "469e38ca9d19feda"
+text = '''同じ陸地の上で、あなたの印と名前を使ってこのワールドを作り直します。新しいバージョンはこのワールドの下に並びます。'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''変更を破棄'''
+
+["edit.take_back"]
+source = "6ad0e986cb0c4f52"
+text = '''これを取り消す'''
+
+["edit.locate"]
+source = "a2cb714a928755c0"
+text = '''マップで表示'''
+
+["edit.pins"]
+source = "03f2c477fc024235"
+text = '''適用済みの印は塗りつぶし、未適用の印は輪郭のみで表示されます。'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place} の新しい名前'''
+
+["edit.rename_back"]
+source = "1915367368162fab"
+text = '''名前変更を取り消す'''
+
+["edit.renamed"]
+source = "51ceb3bec70db100"
+text = '''変更済みの名前'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''塗るのをやめる'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''ロケーション'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''プロヴィンス'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''エリア'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''リージョン'''

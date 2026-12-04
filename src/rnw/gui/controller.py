@@ -1485,6 +1485,13 @@ class Controller:
             self.name_lists = NameLists()
             self._changed()
 
+    def clear_edits(self) -> None:
+        """Let go of the marks and renames the page carries from the world it opened: the new
+        world is then made without them."""
+        if self.edits:
+            self.edits = Edits()
+            self._changed()
+
     def edits_problem(self, world: World) -> str | None:
         """Why marks and renames cannot be made on ``world``, or None: a world is edited by
         making a version of it, which needs its land, the epoch that has them and its own edits."""

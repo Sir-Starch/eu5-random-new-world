@@ -182,6 +182,20 @@ def test_a_new_seed_keeps_the_name_lists_and_drops_the_edits(tmp_path: Path) -> 
     assert not controller.edits
 
 
+def test_the_page_lets_go_of_the_edits_it_carries(tmp_path: Path) -> None:
+    controller, _export = _world(tmp_path)
+    _ = controller.mark_locations(["rnw_loc_00001"], "iron")
+    assert controller.apply_edits() is None
+    _finish(controller)
+    assert controller.edit_selected() is None
+    assert controller.edits
+    controller.clear_edits()
+    assert not controller.edits
+    assert controller.world_code().settings().custom.edits == 0
+    controller.clear_edits()
+    assert not controller.edits
+
+
 def test_a_code_with_documents_the_library_holds_brings_them_back(tmp_path: Path) -> None:
     controller, _export = _world(tmp_path)
     _ = controller.set_name_list("areas", "Beru")

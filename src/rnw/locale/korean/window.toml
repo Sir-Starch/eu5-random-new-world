@@ -3985,3 +3985,191 @@ text = '''아직 바뀐 것이 없습니다. 먼저 지역에 표시하거나 �
 ["error.custom.other_land"]
 source = "75fc7ede04e5d6ea"
 text = '''표시와 이름 변경은 이 월드와 다른 땅을 위해 만든 것입니다(시드나 땅 설정이 바뀌면 다른 장소가 만들어집니다). 그래서 여기서는 쓸 수 없습니다.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''식량과 동물'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''환금작물과 사치품'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''금속, 석재, 연료'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''숲과 채집물'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''귀중품'''
+
+["resources.find"]
+source = "1abf3cb9193c83a4"
+text = '''자원 찾기'''
+
+["resources.find_none"]
+source = "fe37ad2a29c246d2"
+text = '''“{query}”에 맞는 자원이 없습니다.'''
+
+["resources.reset_family"]
+source = "0ab0d1df9e06377c"
+text = '''이 묶음을 월드 유형 값으로 되돌리기'''
+
+["customs.title"]
+source = "ca653058409c4f67"
+text = '''나만의 이름과 표시'''
+
+["names.intro"]
+source = "a2d582789b2968bf"
+text = '''생성기가 이름을 만들기 전에 민족이 먼저 가져다 쓰는 이름입니다. 한 줄에 하나씩 적으세요. 목록을 넘는 장소에는 생성된 이름이 붙습니다.'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''로케이션'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''프로빈스'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''지역'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''권역'''
+
+["names.placeholder"]
+source = "4fce119346a3164e"
+text = '''한 줄에 이름 하나'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''이름 {count}개'''
+
+["names.rules"]
+source = "e7d0a457bb2a26f3"
+text = '''최대 {limit}자: 문자, 숫자, 공백, 하이픈, 아포스트로피, 마침표. 라틴 문자는 생성된 이름처럼 각 언어의 문자로 표기되고, 다른 문자 체계의 글자는 입력한 그대로 유지됩니다.'''
+
+["names.import"]
+source = "374c109b0d5b202c"
+text = '''텍스트 파일 가져오기…'''
+
+["names.import_tip"]
+source = "f3692afe7921ef35"
+text = '''텍스트 파일의 이름을 한 줄에 하나씩 추가합니다.'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''모든 목록 지우기'''
+
+["customs.carried"]
+source = "143e9af8485545c6"
+text = '''이 페이지에는 열어 둔 월드의 표시 {marks}개와 이름 변경 {renames}개가 들어 있습니다. 그 땅에서만 맞습니다.'''
+
+["customs.left_out"]
+source = "c6fea453ce493c89"
+text = '''땅 설정이 바뀌어 표시와 이름 변경은 이 월드에서 제외됩니다. 쓰려면 땅 설정을 되돌리세요.'''
+
+["customs.drop"]
+source = "6d593baf6c5f6b4b"
+text = '''표시와 이름 변경 버리기'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''편집'''
+
+["edit.intro"]
+source = "634ddaf12a62e930"
+text = '''로케이션에 다른 원자재를 주거나 장소에 새 이름을 붙일 수 있습니다. 적용하기 전에는 아무것도 바뀌지 않으며, 월드는 같은 땅 위에서 한 버전으로 다시 만들어집니다.'''
+
+["edit.brush"]
+source = "e85def87579ad87c"
+text = '''칠할 자원'''
+
+["edit.brush_none"]
+source = "cda69cc905ae0429"
+text = '''선택한 자원 없음'''
+
+["edit.paint_hint"]
+source = "35cc5e617b282f07"
+text = '''로케이션 위를 클릭하거나 끌면 선택한 자원이 지정됩니다. 이미 지정된 로케이션을 클릭하면 표시가 취소됩니다. 지도를 옮기려면 오른쪽 버튼으로 끄세요.'''
+
+["edit.names_hint"]
+source = "42359824ec7a2457"
+text = '''지도에서 로케이션을 고르면 그 이름과 둘러싼 프로빈스, 지역, 권역의 이름을 바꿀 수 있습니다.'''
+
+["edit.names"]
+source = "0b0fee7e87326fc9"
+text = '''이곳의 이름'''
+
+["edit.pending"]
+source = "72470b1c47af02e2"
+text = '''아직 적용 안 됨'''
+
+["edit.pending_none"]
+source = "b702bcc20f70e1ed"
+text = '''아직 없습니다. 자원을 칠하거나 장소의 이름을 바꿔 보세요.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''표시 {marks} · 이름 변경 {renames}'''
+
+["edit.apply"]
+source = "6331be6f084d0560"
+text = '''새 버전으로 적용'''
+
+["edit.apply_tip"]
+source = "469e38ca9d19feda"
+text = '''같은 땅 위에서 표시와 이름을 반영해 이 월드를 다시 만듭니다. 새 버전은 이 월드 아래에 놓입니다.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''변경 취소'''
+
+["edit.take_back"]
+source = "6ad0e986cb0c4f52"
+text = '''이것 취소'''
+
+["edit.locate"]
+source = "a2cb714a928755c0"
+text = '''지도에서 보기'''
+
+["edit.pins"]
+source = "03f2c477fc024235"
+text = '''적용된 표시는 채워진 점, 아직 적용되지 않은 표시는 테두리만 있는 점입니다.'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place}의 새 이름'''
+
+["edit.rename_back"]
+source = "1915367368162fab"
+text = '''이름 변경 취소'''
+
+["edit.renamed"]
+source = "51ceb3bec70db100"
+text = '''직접 바꾼 이름'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''칠하기 중지'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''로케이션'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''프로빈스'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''지역'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''권역'''

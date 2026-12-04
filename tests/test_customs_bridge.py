@@ -2,11 +2,13 @@
 
 from __future__ import annotations
 
+from dataclasses import replace
 from typing import TYPE_CHECKING, cast
 
-from rnw import customs
-from rnw.app import controls
+from rnw import atlas, customs
+from rnw.app import controls, library
 from rnw.gui.bridge import Bridge, BridgeError
+from tests.fakes import synthetic_atlas
 from tests.test_bridge import _bridge, _made  # pyright: ignore[reportPrivateUsage]
 from tests.test_service import FakeExport
 
@@ -110,6 +112,52 @@ def test_the_marks_can_be_taken_back_and_discarded_through_the_bridge(tmp_path: 
     _ = bridge.call("discard_edits", {})
     edits = _edits(bridge)
     assert edits["marks"] == {}
+
+
+def test_the_edits_a_page_carries_are_shown_and_dropped_through_the_bridge(
+    tmp_path: Path,
+) -> None:
+    bridge = _bridge(tmp_path, FakeExport())
+    bridge.controller.select(_made(bridge))
+    _ = bridge.call("mark_locations", {"keys": ["rnw_loc_00001"], "material": "iron"})
+    _ = bridge.call("rename_place", {"key": "rnw_loc_00001", "name": "Ferro"})
+    assert bridge.call("apply_edits", {"keep_both": False}) is None
+    bridge.controller.wait(10)
+    assert bridge.controller.edit_selected() is None
+    carried = cast("Row", _customs(bridge)["edits"])
+    assert carried == {"marks": 1, "renames": 1}
+    assert bridge.call("clear_edits", {}) is None
+    assert _customs(bridge)["edits"] == {"marks": 0, "renames": 0}
+    assert not bridge.controller.edits
+
+
+def test_the_atlas_sent_to_the_window_names_the_places_that_can_be_renamed(
+    tmp_path: Path,
+) -> None:
+    bridge = _bridge(tmp_path, FakeExport())
+    world_id = _made(bridge)
+    base = synthetic_atlas()
+    folder = library.folder(bridge.controller.data, bridge.controller.worlds[0])
+
+    def bundle(built: atlas.Atlas) -> dict[str, object]:
+        document, labels = atlas.to_files(built)
+        _ = (folder / atlas.JSON_FILE).write_bytes(document)
+        _ = (folder / atlas.LABELS_FILE).write_bytes(labels)
+        return cast("dict[str, object]", bridge.call("atlas", {"id": world_id}))
+
+    cells = len(base.keys)
+    named = replace(
+        base,
+        provinces=("",) * cells,
+        province_keys=("",) * cells,
+        area_keys=("",) * cells,
+        region_edit_keys=("",) * cells,
+    )
+    rename = cast("dict[str, list[str]]", bundle(named)["rename"])
+    assert set(rename) == {"province", "province_key", "area_key", "region_key"}
+    assert all(len(column) == cells for column in rename.values())
+    # An atlas made before the places were recorded offers no renames.
+    assert bundle(replace(base, provinces=None))["rename"] is None
 
 
 def test_a_request_with_the_wrong_kind_of_parameter_is_refused(tmp_path: Path) -> None:

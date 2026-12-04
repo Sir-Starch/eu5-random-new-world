@@ -3985,3 +3985,191 @@ text = '''Henüz bir şey değişmedi: önce bir konumu işaretleyin ya da bir y
 ["error.custom.other_land"]
 source = "75fc7ede04e5d6ea"
 text = '''İşaretleriniz ve yeniden adlandırmalarınız bu dünyanınkinden başka bir kara için yapılmış (başka bir tohum ya da başka kara ayarları başka yerler oluşturur); bu yüzden burada kullanılamaz.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''Yiyecek ve hayvanlar'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''Ticari ürünler ve lüks mallar'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''Madenler, taş ve yakıt'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''Orman ve toplayıcılık ürünleri'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''Değerli mallar'''
+
+["resources.find"]
+source = "1abf3cb9193c83a4"
+text = '''Kaynak bul'''
+
+["resources.find_none"]
+source = "fe37ad2a29c246d2"
+text = '''“{query}” ile eşleşen kaynak yok.'''
+
+["resources.reset_family"]
+source = "0ab0d1df9e06377c"
+text = '''Bu grubu dünya türüne geri döndür'''
+
+["customs.title"]
+source = "ca653058409c4f67"
+text = '''Adlarınız ve işaretleriniz'''
+
+["names.intro"]
+source = "a2d582789b2968bf"
+text = '''Halkların, üreteç kendi adlarını uydurmadan önce ilk olarak seçeceği adlar: her satıra bir ad. Listenizi aşan yerler üretilmiş adlarını korur.'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''Lokasyonlar'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''Eyaletler'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''Alanlar'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''Bölgeler'''
+
+["names.placeholder"]
+source = "4fce119346a3164e"
+text = '''Her satıra bir ad'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} ad'''
+
+["names.rules"]
+source = "e7d0a457bb2a26f3"
+text = '''En çok {limit} karakter: harfler, rakamlar, boşluklar, tireler, kesme işaretleri ve noktalar. Latin harfleri, üretilen adlar gibi her dilin yazısıyla yazılır; diğer yazı sistemlerinin harfleri yazdığınız gibi kalır.'''
+
+["names.import"]
+source = "374c109b0d5b202c"
+text = '''Metin dosyası içe aktar…'''
+
+["names.import_tip"]
+source = "f3692afe7921ef35"
+text = '''Bir metin dosyasındaki adları ekler; her satıra bir ad.'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''Tüm listeleri temizle'''
+
+["customs.carried"]
+source = "143e9af8485545c6"
+text = '''Bu sayfa, açtığınız dünyadan {marks} işaret ve {renames} yeniden adlandırma taşıyor. Yalnızca o karaya uyarlar.'''
+
+["customs.left_out"]
+source = "c6fea453ce493c89"
+text = '''Kara ayarları değişti; bu yüzden işaretler ve yeniden adlandırmalar bu dünyanın dışında bırakıldı. Kullanmak için karayı eski haline getirin.'''
+
+["customs.drop"]
+source = "6d593baf6c5f6b4b"
+text = '''İşaretleri ve yeniden adlandırmaları bırak'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''Düzenle'''
+
+["edit.intro"]
+source = "634ddaf12a62e930"
+text = '''Lokasyonlara başka bir hammadde ya da yerlere yeni bir ad verin. Uygulayana kadar hiçbir şey değişmez: dünya aynı kara üzerinde, kendi bir sürümü olarak yeniden yapılır.'''
+
+["edit.brush"]
+source = "e85def87579ad87c"
+text = '''Boyanacak kaynak'''
+
+["edit.brush_none"]
+source = "cda69cc905ae0429"
+text = '''Kaynak seçilmedi'''
+
+["edit.paint_hint"]
+source = "35cc5e617b282f07"
+text = '''Seçilen kaynağı vermek için lokasyonların üzerine tıklayın ya da sürükleyin; kaynağa zaten sahip bir lokasyona tıklamak işareti geri alır. Haritayı kaydırmak için sağ tuşla sürükleyin.'''
+
+["edit.names_hint"]
+source = "42359824ec7a2457"
+text = '''Haritada bir lokasyon seçerek onu ve çevresindeki eyaleti, alanı ve bölgeyi yeniden adlandırın.'''
+
+["edit.names"]
+source = "0b0fee7e87326fc9"
+text = '''Buradaki adlar'''
+
+["edit.pending"]
+source = "72470b1c47af02e2"
+text = '''Henüz uygulanmadı'''
+
+["edit.pending_none"]
+source = "b702bcc20f70e1ed"
+text = '''Henüz bir şey yok: bir kaynak boyayın ya da bir yeri yeniden adlandırın.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''{marks} işaretli · {renames} yeniden adlandırıldı'''
+
+["edit.apply"]
+source = "6331be6f084d0560"
+text = '''Yeni sürüm olarak uygula'''
+
+["edit.apply_tip"]
+source = "469e38ca9d19feda"
+text = '''Bu dünyayı aynı kara üzerinde işaretleriniz ve adlarınızla yeniden yapar; yeni sürüm bu dünyanın altında durur.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''Değişiklikleri at'''
+
+["edit.take_back"]
+source = "6ad0e986cb0c4f52"
+text = '''Bunu geri al'''
+
+["edit.locate"]
+source = "a2cb714a928755c0"
+text = '''Haritada göster'''
+
+["edit.pins"]
+source = "03f2c477fc024235"
+text = '''İşaretleriniz: dolu. Henüz uygulanmamış olanlar: halkalı.'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place} için yeni ad'''
+
+["edit.rename_back"]
+source = "1915367368162fab"
+text = '''Yeniden adlandırmayı geri al'''
+
+["edit.renamed"]
+source = "51ceb3bec70db100"
+text = '''Sizin verdiğiniz ad'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''Boyamayı bırak'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''Lokasyon'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''Eyalet'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''Alan'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''Bölge'''

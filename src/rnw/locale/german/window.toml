@@ -3985,3 +3985,191 @@ text = '''Noch nichts geändert: Markieren Sie zuerst einen Ort oder benennen Si
 ["error.custom.other_land"]
 source = "75fc7ede04e5d6ea"
 text = '''Ihre Markierungen und Umbenennungen wurden für ein anderes Land als das dieser Welt gemacht (ein anderer Seed oder andere Landeinstellungen erzeugen andere Orte) und lassen sich hier nicht verwenden.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''Nahrung und Tiere'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''Handelspflanzen und Luxusgüter'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''Metalle, Stein und Brennstoffe'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''Wald und Sammelgut'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''Kostbare Güter'''
+
+["resources.find"]
+source = "1abf3cb9193c83a4"
+text = '''Ressource suchen'''
+
+["resources.find_none"]
+source = "fe37ad2a29c246d2"
+text = '''Keine Ressource passt zu „{query}“.'''
+
+["resources.reset_family"]
+source = "0ab0d1df9e06377c"
+text = '''Diese Gruppe auf die Weltart zurücksetzen'''
+
+["customs.title"]
+source = "ca653058409c4f67"
+text = '''Ihre Namen und Markierungen'''
+
+["names.intro"]
+source = "a2d582789b2968bf"
+text = '''Namen, die die Völker zuerst ziehen, bevor der Generator welche erfindet: ein Name pro Zeile. Orte jenseits Ihrer Liste behalten erzeugte Namen.'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''Orte'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''Provinzen'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''Gebiete'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''Regionen'''
+
+["names.placeholder"]
+source = "4fce119346a3164e"
+text = '''Ein Name pro Zeile'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} Namen'''
+
+["names.rules"]
+source = "e7d0a457bb2a26f3"
+text = '''Bis zu {limit} Zeichen: Buchstaben, Ziffern, Leerzeichen, Bindestriche, Apostrophe und Punkte. Lateinische Buchstaben werden wie die erzeugten Namen in der Schrift jeder Sprache geschrieben; Buchstaben anderer Schriften bleiben, wie Sie sie tippen.'''
+
+["names.import"]
+source = "374c109b0d5b202c"
+text = '''Textdatei importieren …'''
+
+["names.import_tip"]
+source = "f3692afe7921ef35"
+text = '''Fügt die Namen einer Textdatei hinzu, einen pro Zeile.'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''Alle Listen leeren'''
+
+["customs.carried"]
+source = "143e9af8485545c6"
+text = '''Diese Seite übernimmt {marks} Markierungen und {renames} Umbenennungen aus der geöffneten Welt. Sie passen nur zu diesem Land.'''
+
+["customs.left_out"]
+source = "c6fea453ce493c89"
+text = '''Die Landeinstellungen haben sich geändert, daher bleiben Markierungen und Umbenennungen in dieser Welt außen vor. Stellen Sie das Land zurück, um sie zu nutzen.'''
+
+["customs.drop"]
+source = "6d593baf6c5f6b4b"
+text = '''Markierungen und Umbenennungen verwerfen'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''Bearbeiten'''
+
+["edit.intro"]
+source = "634ddaf12a62e930"
+text = '''Geben Sie Orten einen anderen Rohstoff oder Plätzen einen neuen Namen. Nichts ändert sich, bis Sie es anwenden: Die Welt wird auf demselben Land neu erzeugt, als Version ihrer selbst.'''
+
+["edit.brush"]
+source = "e85def87579ad87c"
+text = '''Ressource zum Malen'''
+
+["edit.brush_none"]
+source = "cda69cc905ae0429"
+text = '''Keine Ressource gewählt'''
+
+["edit.paint_hint"]
+source = "35cc5e617b282f07"
+text = '''Klicken oder ziehen Sie über Orte, um ihnen die gewählte Ressource zu geben; ein Klick auf einen Ort, der sie schon hat, nimmt die Markierung zurück. Mit der rechten Maustaste ziehen, um die Karte zu verschieben.'''
+
+["edit.names_hint"]
+source = "42359824ec7a2457"
+text = '''Wählen Sie einen Ort auf der Karte, um ihn und die umgebende Provinz, das Gebiet und die Region umzubenennen.'''
+
+["edit.names"]
+source = "0b0fee7e87326fc9"
+text = '''Namen hier'''
+
+["edit.pending"]
+source = "72470b1c47af02e2"
+text = '''Noch nicht angewendet'''
+
+["edit.pending_none"]
+source = "b702bcc20f70e1ed"
+text = '''Noch nichts: Malen Sie eine Ressource oder benennen Sie einen Ort um.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''{marks} markiert · {renames} umbenannt'''
+
+["edit.apply"]
+source = "6331be6f084d0560"
+text = '''Als neue Version anwenden'''
+
+["edit.apply_tip"]
+source = "469e38ca9d19feda"
+text = '''Erzeugt diese Welt auf demselben Land mit Ihren Markierungen und Namen neu; die neue Version steht unter dieser Welt.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''Änderungen verwerfen'''
+
+["edit.take_back"]
+source = "6ad0e986cb0c4f52"
+text = '''Das zurücknehmen'''
+
+["edit.locate"]
+source = "a2cb714a928755c0"
+text = '''Auf der Karte zeigen'''
+
+["edit.pins"]
+source = "03f2c477fc024235"
+text = '''Ihre Markierungen: gefüllt. Noch nicht angewendet: umrandet.'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''Neuer Name für {place}'''
+
+["edit.rename_back"]
+source = "1915367368162fab"
+text = '''Umbenennung zurücknehmen'''
+
+["edit.renamed"]
+source = "51ceb3bec70db100"
+text = '''Von Ihnen umbenannt'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''Malen beenden'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''Ort'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''Provinz'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''Gebiet'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''Region'''

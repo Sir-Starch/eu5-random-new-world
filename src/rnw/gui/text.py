@@ -881,6 +881,80 @@ STRINGS: Final[dict[str, str]] = {
         "world was made by epoch {epoch}."
     ),
     "custom.nothing": "Nothing has changed yet: mark a location or rename a place first.",
+    # the resources, by family
+    "family.food": "Food and animals",
+    "family.luxury": "Cash crops and luxuries",
+    "family.mines": "Metals, stone and fuel",
+    "family.gathered": "Forest and gathered goods",
+    "family.precious": "Precious goods",
+    "resources.find": "Find a resource",
+    "resources.find_none": "No resource matches \u201c{query}\u201d.",
+    "resources.reset_family": "Put this group back to the world type",
+    # the player's own names, before the world is made
+    "customs.title": "Your names and marks",
+    "names.intro": (
+        "Names the peoples draw first, before the generator invents any: one name on each line. "
+        "Places beyond your list keep generated names."
+    ),
+    "names.kind.locations": "Locations",
+    "names.kind.provinces": "Provinces",
+    "names.kind.areas": "Areas",
+    "names.kind.regions": "Regions",
+    "names.placeholder": "One name on each line",
+    "names.count": "{count} names",
+    "names.rules": (
+        "Up to {limit} characters: letters, digits, spaces, hyphens, apostrophes and dots. Latin "
+        "letters are written in each language's script as the generated names are; letters of "
+        "other scripts stay as you type them."
+    ),
+    "names.import": "Import a text file\u2026",
+    "names.import_tip": "Add the names of a text file, one on each line.",
+    "names.clear": "Clear all lists",
+    "customs.carried": (
+        "This page carries {marks} marks and {renames} renames from the world you opened. They "
+        "fit that land only."
+    ),
+    "customs.left_out": (
+        "The land settings changed, so the marks and renames are left out of this world. Put the "
+        "land back to use them."
+    ),
+    "customs.drop": "Drop the marks and renames",
+    # editing a finished world
+    "tab.edit": "Edit",
+    "edit.intro": (
+        "Give locations another raw material or places a new name. Nothing changes until you "
+        "apply: the world is made again on this very land, as a version of it."
+    ),
+    "edit.brush": "Resource to paint",
+    "edit.brush_none": "No resource chosen",
+    "edit.paint_hint": (
+        "Click or drag over locations to give them the chosen resource; click a location that "
+        "has it to take the mark back. Drag with the right mouse button to move the map."
+    ),
+    "edit.names_hint": (
+        "Pick a location on the map to rename it, and the province, area and region around it."
+    ),
+    "edit.names": "Names here",
+    "edit.pending": "Not applied yet",
+    "edit.pending_none": "Nothing yet: paint a resource or rename a place.",
+    "edit.summary": "{marks} marked \u00b7 {renames} renamed",
+    "edit.apply": "Apply as a new version",
+    "edit.apply_tip": (
+        "Make this world again on the same land with your marks and names; the new version "
+        "stands under this world."
+    ),
+    "edit.discard": "Discard changes",
+    "edit.take_back": "Take this back",
+    "edit.locate": "Show on the map",
+    "edit.pins": "Your marks: filled. Not applied yet: ringed.",
+    "edit.rename_field": "New name for {place}",
+    "edit.rename_back": "Take the rename back",
+    "edit.renamed": "Renamed by you",
+    "edit.stop_paint": "Stop painting",
+    "edit.place.location": "Location",
+    "edit.place.province": "Province",
+    "edit.place.area": "Area",
+    "edit.place.region": "Region",
     "part.peoples.button": "New peoples",
     "part.resources.button": "New resources",
     "part.peoples.tip": (

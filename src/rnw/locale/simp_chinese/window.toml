@@ -3985,3 +3985,191 @@ text = '''还没有任何改动：请先标记一个地点或重命名一个地�
 ["error.custom.other_land"]
 source = "75fc7ede04e5d6ea"
 text = '''你的标记和重命名是为另一块陆地做的，不是这个世界的陆地（不同的种子或陆地设置会生成不同的地点），所以无法在这里使用。'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''食物与动物'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''经济作物与奢侈品'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''金属、石材与燃料'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''森林与采集品'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''贵重货物'''
+
+["resources.find"]
+source = "1abf3cb9193c83a4"
+text = '''查找资源'''
+
+["resources.find_none"]
+source = "fe37ad2a29c246d2"
+text = '''没有与“{query}”匹配的资源。'''
+
+["resources.reset_family"]
+source = "0ab0d1df9e06377c"
+text = '''将此组恢复为世界类型的值'''
+
+["customs.title"]
+source = "ca653058409c4f67"
+text = '''你的名称与标记'''
+
+["names.intro"]
+source = "a2d582789b2968bf"
+text = '''各民族会优先使用这些名称，之后才由生成器自行编造：每行一个。超出列表的地点沿用生成的名称。'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''地点'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''省份'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''区域'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''大区'''
+
+["names.placeholder"]
+source = "4fce119346a3164e"
+text = '''每行一个名称'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} 个名称'''
+
+["names.rules"]
+source = "e7d0a457bb2a26f3"
+text = '''最多 {limit} 个字符：字母、数字、空格、连字符、撇号和句点。拉丁字母会像生成的名称一样按各语言的文字书写；其他文字的字母保持你输入的样子。'''
+
+["names.import"]
+source = "374c109b0d5b202c"
+text = '''导入文本文件…'''
+
+["names.import_tip"]
+source = "f3692afe7921ef35"
+text = '''添加文本文件中的名称，每行一个。'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''清空所有列表'''
+
+["customs.carried"]
+source = "143e9af8485545c6"
+text = '''此页面带有你打开的世界中的 {marks} 个标记和 {renames} 个重命名，它们只适用于那块陆地。'''
+
+["customs.left_out"]
+source = "c6fea453ce493c89"
+text = '''陆地设置已更改，因此标记和重命名不会用于这个世界。把陆地改回去即可继续使用。'''
+
+["customs.drop"]
+source = "6d593baf6c5f6b4b"
+text = '''舍弃标记和重命名'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''编辑'''
+
+["edit.intro"]
+source = "634ddaf12a62e930"
+text = '''给地点换一种原料，或给场所起新名字。点击应用之前不会有任何改变：世界会在同一块陆地上重新生成，作为它的一个版本。'''
+
+["edit.brush"]
+source = "e85def87579ad87c"
+text = '''要涂画的资源'''
+
+["edit.brush_none"]
+source = "cda69cc905ae0429"
+text = '''未选择资源'''
+
+["edit.paint_hint"]
+source = "35cc5e617b282f07"
+text = '''在地点上点击或拖动即可赋予所选资源；点击已有该资源的地点可取消标记。用鼠标右键拖动来移动地图。'''
+
+["edit.names_hint"]
+source = "42359824ec7a2457"
+text = '''在地图上选择一个地点，即可重命名它以及周围的省份、区域和大区。'''
+
+["edit.names"]
+source = "0b0fee7e87326fc9"
+text = '''此处的名称'''
+
+["edit.pending"]
+source = "72470b1c47af02e2"
+text = '''尚未应用'''
+
+["edit.pending_none"]
+source = "b702bcc20f70e1ed"
+text = '''目前没有：涂画一种资源或重命名一个地点吧。'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''已标记 {marks} · 已重命名 {renames}'''
+
+["edit.apply"]
+source = "6331be6f084d0560"
+text = '''应用为新版本'''
+
+["edit.apply_tip"]
+source = "469e38ca9d19feda"
+text = '''在同一块陆地上带着你的标记和名称重新生成这个世界；新版本位于此世界之下。'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''放弃更改'''
+
+["edit.take_back"]
+source = "6ad0e986cb0c4f52"
+text = '''撤销此项'''
+
+["edit.locate"]
+source = "a2cb714a928755c0"
+text = '''在地图上显示'''
+
+["edit.pins"]
+source = "03f2c477fc024235"
+text = '''你的标记：实心。尚未应用的：带圆环。'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place} 的新名称'''
+
+["edit.rename_back"]
+source = "1915367368162fab"
+text = '''撤销重命名'''
+
+["edit.renamed"]
+source = "51ceb3bec70db100"
+text = '''由你重命名'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''停止涂画'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''地点'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''省份'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''区域'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''大区'''

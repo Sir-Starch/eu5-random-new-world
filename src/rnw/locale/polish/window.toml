@@ -3985,3 +3985,191 @@ text = '''Nic się jeszcze nie zmieniło: najpierw oznacz lokację albo zmień n
 ["error.custom.other_land"]
 source = "75fc7ede04e5d6ea"
 text = '''Twoje oznaczenia i zmiany nazw powstały dla innego lądu niż ląd tego świata (inne ziarno albo inne ustawienia lądu dają inne miejsca), więc nie można ich tu użyć.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''Żywność i zwierzęta'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''Uprawy towarowe i dobra luksusowe'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''Metale, kamień i paliwa'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''Las i zbieractwo'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''Dobra cenne'''
+
+["resources.find"]
+source = "1abf3cb9193c83a4"
+text = '''Znajdź zasób'''
+
+["resources.find_none"]
+source = "fe37ad2a29c246d2"
+text = '''Żaden zasób nie pasuje do „{query}”.'''
+
+["resources.reset_family"]
+source = "0ab0d1df9e06377c"
+text = '''Przywróć tę grupę do ustawień typu świata'''
+
+["customs.title"]
+source = "ca653058409c4f67"
+text = '''Twoje nazwy i oznaczenia'''
+
+["names.intro"]
+source = "a2d582789b2968bf"
+text = '''Nazwy, które ludy wybierają w pierwszej kolejności, zanim generator wymyśli własne: jedna nazwa w wierszu. Miejsca spoza listy dostają wygenerowane nazwy.'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''Lokacje'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''Prowincje'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''Obszary'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''Regiony'''
+
+["names.placeholder"]
+source = "4fce119346a3164e"
+text = '''Jedna nazwa w wierszu'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''Nazw: {count}'''
+
+["names.rules"]
+source = "e7d0a457bb2a26f3"
+text = '''Do {limit} znaków: litery, cyfry, spacje, łączniki, apostrofy i kropki. Litery łacińskie zapisywane są pismem każdego języka, tak jak wygenerowane nazwy; litery innych alfabetów zostają tak, jak je wpiszesz.'''
+
+["names.import"]
+source = "374c109b0d5b202c"
+text = '''Importuj plik tekstowy…'''
+
+["names.import_tip"]
+source = "f3692afe7921ef35"
+text = '''Dodaje nazwy z pliku tekstowego, po jednej w wierszu.'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''Wyczyść wszystkie listy'''
+
+["customs.carried"]
+source = "143e9af8485545c6"
+text = '''Ta strona niesie {marks} oznaczeń i {renames} zmian nazw ze świata, który otworzyłeś. Pasują tylko do tamtego lądu.'''
+
+["customs.left_out"]
+source = "c6fea453ce493c89"
+text = '''Ustawienia lądu się zmieniły, więc oznaczenia i zmiany nazw są pominięte w tym świecie. Przywróć ląd, aby z nich korzystać.'''
+
+["customs.drop"]
+source = "6d593baf6c5f6b4b"
+text = '''Odrzuć oznaczenia i zmiany nazw'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''Edycja'''
+
+["edit.intro"]
+source = "634ddaf12a62e930"
+text = '''Nadaj lokacjom inny surowiec albo miejscom nową nazwę. Nic się nie zmieni, dopóki nie zastosujesz: świat powstaje na nowo na tym samym lądzie, jako jego wersja.'''
+
+["edit.brush"]
+source = "e85def87579ad87c"
+text = '''Zasób do malowania'''
+
+["edit.brush_none"]
+source = "cda69cc905ae0429"
+text = '''Nie wybrano zasobu'''
+
+["edit.paint_hint"]
+source = "35cc5e617b282f07"
+text = '''Kliknij lub przeciągnij po lokacjach, aby nadać im wybrany zasób; kliknięcie lokacji, która go już ma, cofa oznaczenie. Mapę przesuwasz, przeciągając prawym przyciskiem myszy.'''
+
+["edit.names_hint"]
+source = "42359824ec7a2457"
+text = '''Wybierz lokację na mapie, aby zmienić jej nazwę oraz nazwy otaczającej prowincji, obszaru i regionu.'''
+
+["edit.names"]
+source = "0b0fee7e87326fc9"
+text = '''Nazwy tutaj'''
+
+["edit.pending"]
+source = "72470b1c47af02e2"
+text = '''Jeszcze nie zastosowano'''
+
+["edit.pending_none"]
+source = "b702bcc20f70e1ed"
+text = '''Na razie nic: namaluj zasób albo zmień nazwę miejsca.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''Oznaczone: {marks} · zmienione nazwy: {renames}'''
+
+["edit.apply"]
+source = "6331be6f084d0560"
+text = '''Zastosuj jako nową wersję'''
+
+["edit.apply_tip"]
+source = "469e38ca9d19feda"
+text = '''Tworzy ten świat na nowo na tym samym lądzie z twoimi oznaczeniami i nazwami; nowa wersja trafia pod ten świat.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''Odrzuć zmiany'''
+
+["edit.take_back"]
+source = "6ad0e986cb0c4f52"
+text = '''Cofnij to'''
+
+["edit.locate"]
+source = "a2cb714a928755c0"
+text = '''Pokaż na mapie'''
+
+["edit.pins"]
+source = "03f2c477fc024235"
+text = '''Twoje oznaczenia: wypełnione. Jeszcze niezastosowane: z obwódką.'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''Nowa nazwa dla: {place}'''
+
+["edit.rename_back"]
+source = "1915367368162fab"
+text = '''Cofnij zmianę nazwy'''
+
+["edit.renamed"]
+source = "51ceb3bec70db100"
+text = '''Zmieniona przez ciebie'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''Przestań malować'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''Lokacja'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''Prowincja'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''Obszar'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''Region'''

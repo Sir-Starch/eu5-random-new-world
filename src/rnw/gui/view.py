@@ -833,6 +833,16 @@ def atlas_bundle(
         "kind": found.kinds.tolist(),
         "area": [name(value) for value in found.areas],
         "region": [name(value) for value in found.regions],
+        # The places the player can rename and the keys that name them (``rnw.customs``); None
+        # for a world whose atlas was made before they were recorded.
+        "rename": None
+        if found.provinces is None
+        else {
+            "province": [name(value) for value in found.provinces],
+            "province_key": list(found.province_keys or ()),
+            "area_key": list(found.area_keys or ()),
+            "region_key": list(found.region_edit_keys or ()),
+        },
         "rule": mapstyle.rules(found, words),
         "owner": found.owner.tolist(),
         "culture": found.culture.tolist(),

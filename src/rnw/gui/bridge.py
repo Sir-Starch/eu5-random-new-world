@@ -222,6 +222,7 @@ class Bridge:
             # the player's own names and marks
             "set_name_list": lambda p: c.set_name_list(_str(p, "kind"), _str(p, "text")),
             "clear_name_lists": lambda _p: c.clear_name_lists(),
+            "clear_edits": lambda _p: c.clear_edits(),
             "mark_locations": lambda p: c.mark_locations(_ids(p, "keys"), _optional(p, "material")),
             "rename_place": lambda p: c.rename_place(_str(p, "key"), _optional(p, "name")),
             "discard_edits": lambda _p: c.discard_edits(),

@@ -3985,3 +3985,191 @@ text = '''Пока ничего не изменено: сначала помет
 ["error.custom.other_land"]
 source = "75fc7ede04e5d6ea"
 text = '''Ваши пометки и переименования сделаны для другой суши, не для суши этого мира (другое зерно или другие настройки суши дают другие места), поэтому здесь их применить нельзя.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''Еда и животные'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''Товарные культуры и роскошь'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''Металлы, камень и топливо'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''Лес и собирательство'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''Драгоценные товары'''
+
+["resources.find"]
+source = "1abf3cb9193c83a4"
+text = '''Найти ресурс'''
+
+["resources.find_none"]
+source = "fe37ad2a29c246d2"
+text = '''Нет ресурсов, подходящих под «{query}».'''
+
+["resources.reset_family"]
+source = "0ab0d1df9e06377c"
+text = '''Вернуть эту группу к значениям типа мира'''
+
+["customs.title"]
+source = "ca653058409c4f67"
+text = '''Ваши названия и пометки'''
+
+["names.intro"]
+source = "a2d582789b2968bf"
+text = '''Названия, которые народы берут первыми, прежде чем генератор придумает свои: по одному в строке. Места сверх вашего списка получают сгенерированные названия.'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''Локации'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''Провинции'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''Области'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''Регионы'''
+
+["names.placeholder"]
+source = "4fce119346a3164e"
+text = '''По одному названию в строке'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''Названий: {count}'''
+
+["names.rules"]
+source = "e7d0a457bb2a26f3"
+text = '''До {limit} знаков: буквы, цифры, пробелы, дефисы, апострофы и точки. Латинские буквы записываются письмом каждого языка, как и сгенерированные названия; буквы других письменностей остаются как вы их введёте.'''
+
+["names.import"]
+source = "374c109b0d5b202c"
+text = '''Импорт из текстового файла…'''
+
+["names.import_tip"]
+source = "f3692afe7921ef35"
+text = '''Добавляет названия из текстового файла, по одному в строке.'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''Очистить все списки'''
+
+["customs.carried"]
+source = "143e9af8485545c6"
+text = '''На этой странице {marks} пометок и {renames} переименований из открытого вами мира. Они подходят только к той суше.'''
+
+["customs.left_out"]
+source = "c6fea453ce493c89"
+text = '''Настройки суши изменились, поэтому пометки и переименования в этот мир не попадут. Верните сушу, чтобы их использовать.'''
+
+["customs.drop"]
+source = "6d593baf6c5f6b4b"
+text = '''Отказаться от пометок и переименований'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''Правка'''
+
+["edit.intro"]
+source = "634ddaf12a62e930"
+text = '''Дайте локациям другое сырьё, а местам — новое название. Ничего не меняется, пока вы не примените: мир создаётся заново на той же суше, как его версия.'''
+
+["edit.brush"]
+source = "e85def87579ad87c"
+text = '''Ресурс для рисования'''
+
+["edit.brush_none"]
+source = "cda69cc905ae0429"
+text = '''Ресурс не выбран'''
+
+["edit.paint_hint"]
+source = "35cc5e617b282f07"
+text = '''Щёлкайте или проводите по локациям, чтобы назначить им выбранный ресурс; щелчок по локации, где он уже есть, снимает пометку. Карту двигайте правой кнопкой мыши.'''
+
+["edit.names_hint"]
+source = "42359824ec7a2457"
+text = '''Выберите локацию на карте, чтобы переименовать её, а также провинцию, область и регион вокруг неё.'''
+
+["edit.names"]
+source = "0b0fee7e87326fc9"
+text = '''Названия здесь'''
+
+["edit.pending"]
+source = "72470b1c47af02e2"
+text = '''Ещё не применено'''
+
+["edit.pending_none"]
+source = "b702bcc20f70e1ed"
+text = '''Пока ничего: нарисуйте ресурс или переименуйте место.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''Помечено: {marks} · переименовано: {renames}'''
+
+["edit.apply"]
+source = "6331be6f084d0560"
+text = '''Применить как новую версию'''
+
+["edit.apply_tip"]
+source = "469e38ca9d19feda"
+text = '''Создаёт этот мир заново на той же суше с вашими пометками и названиями; новая версия встаёт под этим миром.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''Отменить изменения'''
+
+["edit.take_back"]
+source = "6ad0e986cb0c4f52"
+text = '''Снять это'''
+
+["edit.locate"]
+source = "a2cb714a928755c0"
+text = '''Показать на карте'''
+
+["edit.pins"]
+source = "03f2c477fc024235"
+text = '''Ваши пометки: закрашенные. Ещё не применённые: с кольцом.'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''Новое название для: {place}'''
+
+["edit.rename_back"]
+source = "1915367368162fab"
+text = '''Снять переименование'''
+
+["edit.renamed"]
+source = "51ceb3bec70db100"
+text = '''Переименовано вами'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''Перестать рисовать'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''Локация'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''Провинция'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''Область'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''Регион'''
