@@ -103,7 +103,7 @@ def _control_info(
     }
 
 
-def _materials() -> list[dict[str, str]]:
+def materials() -> list[dict[str, str]]:
     """The raw materials a location can be marked with, by family and in the order the Resources
     tab lists them; the precious ones last."""
     found = [
@@ -165,7 +165,7 @@ def static(controller: Controller) -> dict[str, object]:
         "name_limit": worldname.MAX_NAME,
         "custom_name_limit": customs.MAX_NAME_LENGTH,
         "name_kinds": list(customs.NAME_KINDS),
-        "materials": _materials(),
+        "materials": materials(),
     }
 
 

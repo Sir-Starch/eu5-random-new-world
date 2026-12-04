@@ -4173,3 +4173,15 @@ text = '''エリア'''
 ["edit.place.region"]
 source = "d3a008ef1335692d"
 text = '''リージョン'''
+
+["edit.find"]
+source = "68be6c9163336e8a"
+text = '''ロケーションを名前で探す'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''原料'''
+
+["edit.mark_selected"]
+source = "d3ce450e83d1b85d"
+text = '''選んだロケーションに印を付ける'''

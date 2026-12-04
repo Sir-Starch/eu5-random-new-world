@@ -4173,3 +4173,15 @@ text = '''Obszar'''
 ["edit.place.region"]
 source = "d3a008ef1335692d"
 text = '''Region'''
+
+["edit.find"]
+source = "68be6c9163336e8a"
+text = '''Znajdź lokację po nazwie'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''Surowiec'''
+
+["edit.mark_selected"]
+source = "d3ce450e83d1b85d"
+text = '''Oznacz wybrane lokacje'''

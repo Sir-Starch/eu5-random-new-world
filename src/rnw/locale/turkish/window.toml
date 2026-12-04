@@ -4173,3 +4173,15 @@ text = '''Alan'''
 ["edit.place.region"]
 source = "d3a008ef1335692d"
 text = '''Bölge'''
+
+["edit.find"]
+source = "68be6c9163336e8a"
+text = '''Lokasyonu adına göre bul'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''Hammadde'''
+
+["edit.mark_selected"]
+source = "d3ce450e83d1b85d"
+text = '''Seçilen lokasyonları işaretle'''

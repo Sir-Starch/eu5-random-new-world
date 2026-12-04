@@ -31,11 +31,12 @@ from rnw.gui.text import LANGUAGE_NAMES, set_language, text
 from rnw.history_presenter import Reader
 from rnw.record import Verdict
 from rnw.settings import ALL_RESOURCE_FIELDS
-from tests.fakes import made_by_older_generator
+from tests.fakes import made_by_older_generator, synthetic_atlas
 from tests.history_fixtures import divided_valley
 from tests.test_history_archive import history_atlas
 from tests.test_history_plan import inputs_for
 from tests.test_recovery import _mod  # pyright: ignore[reportPrivateUsage]
+from tests.test_service import FakeExport
 
 try:  # the window needs PySide6 and the system's graphics libraries
     from PySide6.QtCore import QMimeData, QPoint, QPointF, Qt, QTimer, QUrl
@@ -361,7 +362,10 @@ def test_notes_and_favourite_are_saved_from_the_world_page(
     window = _window(tmp_path, fake_export)
     window.generate_button.click()
     pump(lambda: window.controller.selected_world() is not None)
-    window.world_tabs.setCurrentIndex(2)
+    tabs = window.world_tabs
+    tabs.setCurrentIndex(
+        next(i for i in range(tabs.count()) if tabs.tabText(i) == text("tab.notes"))
+    )
     window.notes_edit.setPlainText("Try this one with friends")
     window.user_tag_edit.setText("multiplayer")
     window.starred_box.setChecked(True)
@@ -1693,3 +1697,102 @@ def test_classic_world_resources_switches_and_extra_boxes_follow_epoch(
         assert window.regional_extra_resources["oceania"].isHidden()
     finally:
         _ = window.close()
+
+
+def _pick_first_land(window: MainWindow, world: library.World) -> None:
+    """Search the edit tab for the first ordinary-land location of the world and select it."""
+    controller = window.controller
+    found = controller.atlas(world)
+    assert found is not None
+    land = next(
+        cell
+        for cell in range(found.cells)
+        if found.kinds.tolist()[cell] == atlas.KINDS.index("land")
+    )
+    window.edit_panel.query.setText(controller.words(found).name(found.names[land])[:3])
+    assert window.edit_panel.found.count() >= 1
+    window.edit_panel.found.setCurrentRow(0)
+    window.edit_panel.found.item(0).setSelected(True)
+
+
+@pytest.mark.usefixtures("application")
+def test_the_edit_tab_marks_renames_discards_and_applies(tmp_path: Path) -> None:
+    """Find a location by name, mark it with a raw material, rename its places, see them wait in
+    the list, take them back, and make a version of the world with them."""
+    window = _window(tmp_path, FakeExport())
+    controller = window.controller
+    window.generate_button.click()
+    pump(lambda: controller.phase is Phase.FINISHED and bool(controller.worlds))
+    pump(lambda: window.stack.currentWidget() is window.world_page)
+    panel = window.edit_panel
+    assert window.world_tabs.tabText(2) == text("tab.edit")
+    assert panel.problem.isVisibleTo(panel), "a covered world has nothing to edit yet"
+    world = controller.selected_world()
+    assert world is not None
+    folder = library.folder(controller.data, world)
+    document, labels = atlas.to_files(synthetic_atlas())
+    _ = (folder / atlas.JSON_FILE).write_bytes(document)
+    _ = (folder / atlas.LABELS_FILE).write_bytes(labels)
+    window.maps.reveal_button.click()
+    pump(lambda: not panel.problem.isVisibleTo(panel))
+    _pick_first_land(window, world)
+    panel.material.setCurrentIndex(panel.material.findData("iron"))
+    panel.mark_button.click()
+    draft = controller.edit_draft(world)
+    assert draft is not None
+    assert list(draft.materials.values()) == ["iron"]
+    pump(lambda: panel.pending.count() == 1)
+    assert "Iron" in panel.pending.item(0).text()
+    assert panel.apply_button.isEnabled()
+    location = panel.name_edits["location"]
+    assert location.isEnabled()
+    location.setText("Ferro")
+    location.editingFinished.emit()
+    assert list(draft.names.values()) == ["Ferro"]
+    pump(lambda: panel.pending.count() == 2)
+    panel.pending.item(1).setSelected(True)
+    panel.back_button.click()
+    assert not draft.names
+    panel.unmark_button.click()
+    assert not draft.materials
+    assert not panel.apply_button.isEnabled()
+    panel.mark_button.click()
+    panel.discard_button.click()
+    assert not draft.materials
+    panel.mark_button.click()
+    panel.apply_button.click()
+    pump(lambda: controller.phase is Phase.FINISHED and len(controller.worlds) == 2, timeout=90.0)
+    version = controller.selected_world()
+    assert version is not None
+    assert version.id != world.id
+    assert controller.held_customs(version) is not None
+    _ = window.close()
+
+
+@pytest.mark.usefixtures("application")
+def test_the_resources_group_names_each_family_and_the_names_group_takes_lists(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    window = _window(tmp_path, fake_export)
+    controller = window.controller
+    labels = [label.text() for label in window.control_sections["resources"].findChildren(QLabel)]
+    for family in ("food", "luxury", "mines", "gathered", "precious"):
+        assert any(text(f"family.{family}") in label for label in labels), family
+    box = window.name_lists_box
+    box.edits["locations"].setPlainText("Alta\nBeru")
+    box.edits["locations"].left.emit()
+    assert controller.name_lists.of("locations") == ("Alta", "Beru")
+    box.refresh(busy=False)
+    assert "(2)" in box.tabs.tabText(0)
+    box.edits["provinces"].setPlainText("Nor[te]")
+    box.edits["provinces"].left.emit()
+    assert not box.note.isHidden()
+    assert controller.name_lists.of("provinces") == ()
+    box.edits["provinces"].setPlainText("Norte")
+    box.edits["provinces"].left.emit()
+    assert box.note.isHidden()
+    assert controller.name_lists.of("provinces") == ("Norte",)
+    box.clear_button.click()
+    assert not controller.name_lists
+    assert box.edits["locations"].toPlainText() == ""
+    _ = window.close()

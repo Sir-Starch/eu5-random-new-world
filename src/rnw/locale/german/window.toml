@@ -4173,3 +4173,15 @@ text = '''Gebiet'''
 ["edit.place.region"]
 source = "d3a008ef1335692d"
 text = '''Region'''
+
+["edit.find"]
+source = "68be6c9163336e8a"
+text = '''Ort nach Namen suchen'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''Rohstoff'''
+
+["edit.mark_selected"]
+source = "d3ce450e83d1b85d"
+text = '''Gewählte Orte markieren'''

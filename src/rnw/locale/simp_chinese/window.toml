@@ -4173,3 +4173,15 @@ text = '''区域'''
 ["edit.place.region"]
 source = "d3a008ef1335692d"
 text = '''大区'''
+
+["edit.find"]
+source = "68be6c9163336e8a"
+text = '''按名称查找地点'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''原料'''
+
+["edit.mark_selected"]
+source = "d3ce450e83d1b85d"
+text = '''标记所选地点'''

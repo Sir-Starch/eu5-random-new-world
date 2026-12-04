@@ -4173,3 +4173,15 @@ text = '''Área'''
 ["edit.place.region"]
 source = "d3a008ef1335692d"
 text = '''Región'''
+
+["edit.find"]
+source = "68be6c9163336e8a"
+text = '''Buscar una localidad por su nombre'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''Materia prima'''
+
+["edit.mark_selected"]
+source = "d3ce450e83d1b85d"
+text = '''Marcar las localidades elegidas'''

@@ -925,6 +925,9 @@ STRINGS: Final[dict[str, str]] = {
         "Give locations another raw material or places a new name. Nothing changes until you "
         "apply: the world is made again on this very land, as a version of it."
     ),
+    "edit.find": "Find a location by name",
+    "edit.material": "Raw material",
+    "edit.mark_selected": "Mark the chosen locations",
     "edit.brush": "Resource to paint",
     "edit.brush_none": "No resource chosen",
     "edit.paint_hint": (

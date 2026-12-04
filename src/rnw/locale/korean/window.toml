@@ -4173,3 +4173,15 @@ text = '''지역'''
 ["edit.place.region"]
 source = "d3a008ef1335692d"
 text = '''권역'''
+
+["edit.find"]
+source = "68be6c9163336e8a"
+text = '''이름으로 로케이션 찾기'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''원자재'''
+
+["edit.mark_selected"]
+source = "d3ce450e83d1b85d"
+text = '''선택한 로케이션에 표시'''

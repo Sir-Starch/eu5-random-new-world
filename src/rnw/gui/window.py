@@ -73,9 +73,11 @@ from rnw.app import quick as quick_settings
 from rnw.app.library import Placement
 from rnw.gui.candidates import CandidatesDialog
 from rnw.gui.controller import NEW, STRAY, Controller, Phase, Task
+from rnw.gui.edit_panel import EditPanel
 from rnw.gui.land_editor import LandEditorDialog
 from rnw.gui.land_tools import LandTools
 from rnw.gui.maps import CompareDialog, MapsPanel
+from rnw.gui.name_lists import NameListsBox
 from rnw.gui.preview import PreviewView
 from rnw.gui.queue_list import QueueList
 from rnw.gui.text import LANGUAGE_NAMES, TITLE, grouped, text
@@ -104,6 +106,23 @@ DATE: Final[str] = "%Y-%m-%d %H:%M"
 VERSION_MARK: Final[str] = "\u21b3 "
 # The width, in pixels, that a long explanation in a tooltip wraps at.
 TIP_WIDTH: Final[int] = 380
+
+
+def _by_family(members: list[controls.Control]) -> list[tuple[str | None, list[controls.Control]]]:
+    """The sliders of a group by resource family in the order the Resources tab lists them; sliders
+    that belong to no family (every group but the resources) stay as one block without a name."""
+    order = [*(family for family, _ in controls.RESOURCE_FAMILIES), controls.PRECIOUS_FAMILY]
+    blocks: dict[str | None, list[controls.Control]] = {}
+    for control in members:
+        blocks.setdefault(controls.resource_family(control), []).append(control)
+    named = [(family, blocks[family]) for family in order if family in blocks]
+    return [*named, *((None, found) for family, found in blocks.items() if family is None)]
+
+
+def _family_caption(family: str) -> QLabel:
+    caption = QLabel(f"<b>{escape(text(f'family.{family}'))}</b>")
+    caption.setContentsMargins(0, 6, 0, 0)
+    return caption
 
 
 def _wrapped_tip(message: str) -> str:
@@ -664,6 +683,8 @@ class MainWindow(QMainWindow):
     save_button: QPushButton
     compare_button: QPushButton
     world_tabs: QTabWidget
+    edit_panel: EditPanel
+    name_lists_box: NameListsBox
     maps: MapsPanel
     delete_button: QPushButton
     task_line: QLabel
@@ -931,6 +952,8 @@ class MainWindow(QMainWindow):
         self.american_reveal: QWidget = QWidget()
         self.american_reveal.setLayout(self._reveal_row())
         layout.addWidget(self.american_reveal)
+        self.name_lists_box = NameListsBox(self.controller)
+        layout.addWidget(self.name_lists_box)
         for region in REGIONAL_PRESETS:
             box, rows = self._quick_group(
                 f"{text(f'continent.{region}')} — {text('quick')}", region
@@ -1441,6 +1464,23 @@ class MainWindow(QMainWindow):
         _ = self.customize_button.toggled.connect(self._toggle_customize)
         return holder
 
+    def _place_by_family(
+        self, grid: QGridLayout, members: list[controls.Control], row: int, region: str
+    ) -> tuple[list[_ControlRow], int]:
+        """Put the sliders of ``members`` into ``grid`` from ``row``, a caption over each family;
+        returns them and the first free row."""
+        placed: list[_ControlRow] = []
+        for family, family_members in _by_family(members):
+            if family is not None:
+                grid.addWidget(_family_caption(family), row, 0, 1, 4)
+                row += 1
+            for control in family_members:
+                line = _ControlRow(control, self, region=region)
+                line.place(grid, row)
+                placed.append(line)
+                row += 1
+        return placed, row
+
     def _populate_group(
         self, box: QGroupBox, members: list[controls.Control], *, region: str = ""
     ) -> tuple[list[_ControlRow], QWidget | None]:
@@ -1454,11 +1494,7 @@ class MainWindow(QMainWindow):
             offset = 1
         native = [c for c in members if not controls.is_extra_resource(c, region=region)]
         extra = [c for c in members if controls.is_extra_resource(c, region=region)]
-        rows: list[_ControlRow] = []
-        for row, control in enumerate(native):
-            line = _ControlRow(control, self, region=region)
-            line.place(grid, row + offset)
-            rows.append(line)
+        rows, row = self._place_by_family(grid, native, offset, region)
         extra_holder: QWidget | None = None
         if extra:
             extra_holder = QWidget()
@@ -1480,10 +1516,8 @@ class MainWindow(QMainWindow):
             details_layout.addWidget(about)
             extra_grid = QGridLayout()
             extra_grid.setColumnStretch(1, 1)
-            for row, control in enumerate(extra):
-                line = _ControlRow(control, self, region=region)
-                line.place(extra_grid, row)
-                rows.append(line)
+            extra_rows, _next = self._place_by_family(extra_grid, extra, 0, region)
+            rows.extend(extra_rows)
             details_layout.addLayout(extra_grid)
 
             def toggled(checked: bool) -> None:  # noqa: FBT001 - Qt toggle signal
@@ -1492,7 +1526,7 @@ class MainWindow(QMainWindow):
 
             _ = toggle.toggled.connect(toggled)
             extra_layout.addWidget(details)
-            grid.addWidget(extra_holder, offset + len(native), 0, 1, 4)
+            grid.addWidget(extra_holder, row, 0, 1, 4)
         return rows, extra_holder
 
     def _world_page(self) -> QWidget:
@@ -1517,6 +1551,13 @@ class MainWindow(QMainWindow):
         _ = self.world_tabs.addTab(self._overview_page(), text("tab.world"))
         self.maps = MapsPanel()
         _ = self.world_tabs.addTab(self.maps, text("tab.maps"))
+        self.edit_panel = EditPanel(self.controller)
+        # In a scroll area, so that its lists do not raise the smallest height of the window.
+        edit_scroll = QScrollArea()
+        edit_scroll.setWidgetResizable(True)
+        edit_scroll.setFrameShape(QFrame.Shape.NoFrame)
+        edit_scroll.setWidget(self.edit_panel)
+        _ = self.world_tabs.addTab(edit_scroll, text("tab.edit"))
         _ = self.world_tabs.addTab(self._notes_page(), text("tab.notes"))
         _ = self.world_tabs.addTab(self._tools_page(), text("tab.tools"))
         self.task_line = QLabel()
@@ -2326,6 +2367,7 @@ class MainWindow(QMainWindow):
         busy = controller.busy and not controller.can_prepare
         self._refresh_regions(busy=busy)
         self.land_tools.refresh(busy=busy)
+        self.name_lists_box.refresh(busy=busy)
         _ = self.type_choice.blockSignals(True)  # noqa: FBT003 - Qt synchronization
         shown = controller.mode or controller.preset
         self.type_choice.setCurrentIndex(self.type_choice.findData(shown))
@@ -2568,6 +2610,7 @@ class MainWindow(QMainWindow):
         )
         placement = controller.placement(world)
         self._show_maps(world)
+        self.edit_panel.refresh(world)
         self.maps.set_summary(controller.summary(world))
         changed = controller.changed_count(world)
         mod = None
