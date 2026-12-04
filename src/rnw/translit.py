@@ -19,6 +19,7 @@ from __future__ import annotations
 import re
 import unicodedata
 from dataclasses import dataclass
+from itertools import pairwise
 from typing import Final
 
 VOWELS: Final[str] = "aeiou"
@@ -695,6 +696,21 @@ def _hanzi_word(word: str) -> str:
     return "".join(out)
 
 
+def _runs_on(word: str) -> bool:
+    """Whether Chinese runs a word into its neighbour: it is made of ideographs or kana."""
+    return all(
+        unicodedata.name(char, "").startswith(("CJK UNIFIED IDEOGRAPH", "HIRAGANA", "KATAKANA"))
+        for char in word
+    )
+
+
 def hanzi(name: str) -> str:
-    """A name in transliteration characters, words run together, as the game's Chinese does."""
-    return "".join(word if kept_as_typed(word) else _hanzi_word(word) for word in _words(name))
+    """A name in transliteration characters, words run together, as the game's Chinese does.
+
+    A word the player typed in another script (*Новый*, *Fort 7*'s digit) keeps a space from its
+    neighbours: run together, letters of two scripts would not read as words."""
+    words = [word if kept_as_typed(word) else _hanzi_word(word) for word in _words(name)]
+    out = words[:1]
+    for before, word in pairwise(words):
+        out.append(word if _runs_on(before) and _runs_on(word) else f" {word}")
+    return "".join(out)

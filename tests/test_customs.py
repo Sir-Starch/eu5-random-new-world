@@ -194,6 +194,14 @@ def test_a_name_in_another_script_is_written_as_typed_in_every_language(language
                 assert word in written
 
 
+def test_chinese_runs_ideographs_together_and_keeps_a_space_round_other_scripts() -> None:
+    assert wording.render("東京 京", "simp_chinese") == "東京京"
+    assert wording.render("Новый Город", "simp_chinese") == "Новый Город"
+    assert wording.render("Fort 7", "simp_chinese") == f"{translit.hanzi('Fort')} 7"
+    # Generated names have no word of another script, so they run together as ever.
+    assert " " not in wording.render("Tenochtitlan Chel", "simp_chinese")
+
+
 def test_latin_names_are_written_as_they_always_were() -> None:
     assert wording.render("Tenochtitlan", "russian") == "Теночтитлан"
     assert wording.render("Tenochtitlan", "japanese") == "テノチティトラン"
