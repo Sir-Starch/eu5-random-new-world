@@ -6,6 +6,16 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-04, **1.4.0 development / epoch 65 — whole fantasy continents** (C572, 3d6bc12).
+[V-EXEC] The updated `rnw_exp_hub` (the Fantasy continent world type and the editor's Invent pass
+over draws that run into their picture's edge) passed both offscreen Wine self-tests and the
+installed-file check. Candidate `local_data/hub-updates/1.4.0-1796348873391912217/rnw_exp_hub`.
+Backup `.rnw-hub-backups/1.4.0-1796348925683081079`. Windows wheel SHA-256
+`400c4521b002e906e57248b1c835c55ae1f6653560bf257d6aed37698a90c950`. The installed world
+`rnw_exp_world_nmbzkqpmkh` (seed 7) keeps its first draw, whose draft stands 4 px clear of its
+frame, and is laid at the same place, so it stays the current candidate. No EU5 launch or
+control by the agent.
+
 2026-12-04, **1.4.0 development / epoch 65 — the Fantasy continent world type** (C572, 1aaf5f5).
 [V-EXEC] Installed `rnw_exp_world_nmbzkqpmkh` for EU5 1.4.9 / build 26655995: Fantasy continent,
 America only, seed 7, code `RNW1-04400-00000-00000-70420-0040B-3F0`, made in 233 s; the invented
