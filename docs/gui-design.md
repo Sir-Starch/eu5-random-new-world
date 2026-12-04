@@ -197,9 +197,12 @@ Reveal while the map is covered; the inspector's tabs are World (name, favourite
 game with add/remove and folder, advice, then folding sections for details and check,
 visibility, Create a version, Share and export; delete last), Maps, Edit and Notes. The Edit tab
 (`EditPanel.svelte`) holds a brush chosen from the raw materials by family, the names of the pinned
-location's places to change, the list of changes not applied yet, and **Apply as a new version**;
-the map (`MapViewer.svelte`) paints a stroke of locations with the brush (right or middle button
-pans) and draws the marks as pins, filled once applied and ringed until then. The new world's World
+location's places to change, the list of changes not applied yet, **How to apply** (*Edit the
+finished world*, the default, or *Rebuild the world*, with the reason the first is off when the
+world cannot take it; `edits.patch_problem`) and **Apply as a new version**; the map (`MapViewer.svelte`) paints a stroke of locations with the brush (right or middle button
+pans, and a stroke passes over locations of the exceptional resource places, `edits.places`) and
+draws the marks as pins, filled once applied and ringed until then. The classic window's tab
+(`gui/edit_panel.py`) has the same two radio buttons. The new world's World
 tab has a **Your names and marks** section (`NamesSection.svelte`, a list for each kind of place),
 and Advanced → Resources (`ResourceGroup.svelte`, `ui/Fold.svelte`) folds its sliders by family
 with a filter and a reset for each family. For the new world,

@@ -404,7 +404,27 @@ a button to take it back; nothing is written until **Apply as a new version**, w
 version of the world on the same land, replacing the installed one unless **Keep this one in the
 game too** is ticked. Marks and renames belong to the land they were made on: versions keep them,
 a new seed or other land settings drop them, and **New world with these settings** says it carries
-them and lets you drop them. A mark takes any raw material on any ordinary land location.
+them and lets you drop them. A mark takes any raw material on any ordinary land location, except
+a location that holds one of the world's exceptional resource places (a rich lode or fishery):
+it keeps the resource it was chosen for, and the map's brush passes over it.
+
+**How to apply.** Once something is waiting, the tab offers two ways:
+
+- **Edit the finished world** (the default) writes the marks into the world's own files: the
+  resource line of each marked location, the map's resource column and list, and the world's
+  records (its id, report, checksums). It takes a few seconds and gives the very files a rebuild
+  would write. The peoples, countries and history are placed by climate, vegetation and relief,
+  not by resource, so nothing else depends on a mark.
+- **Rebuild the world** runs the generator again on the same land and makes every layer anew; it
+  takes minutes. Renames need it (a name is written into the texts of every language), and so does
+  a world made by another release of the generator, a world whose files were changed, and a
+  world made before the generator kept the resources it had drawn when a mark is to be taken
+  back. When the finished world cannot take the change, the first choice is greyed out with
+  the reason and the second is chosen.
+
+Changing a resource by hand in a mod's files is not the same as either: the map data, the report
+and the checksums keep describing the old resource, and the world no longer passes `rnw
+verify-world`.
 
 ### The Omerika preset
 

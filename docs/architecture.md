@@ -76,7 +76,7 @@ Paths below are relative to `src/rnw/` unless stated otherwise.
 The original `eu5_export.py` and D0 commands remain diagnostic/synthetic tooling.
 They do not define the capabilities or output set of `eu5_nw_export.py`.
 
-| The player's name lists, marks and renames | `customs.py` (the two documents, their ids and every name check; reads no game file), `custom_plan.py` (checks the keys against the world's plan and sets the marked raw materials where the biomes are still a plan of cells), `app/custom_draft.py` (the marks and renames being made, before they are applied), `app/custom_places.py` (the places a window finds and renames), `lay_customs` in `eu5_nw_export.py`; `app/recovery.py`, `app/exchange.py`, `app/transfer.py` and `worldfile.py` carry the documents with a world; the Tauri window: `desktop/src/components/EditPanel.svelte`, `NamesSection.svelte`, `lib/editing.ts`; the classic window: `gui/edit_panel.py`, `gui/name_lists.py` |
+| The player's name lists, marks and renames | `customs.py` (the two documents, their ids and every name check; reads no game file), `custom_plan.py` (checks the keys against the world's plan and sets the marked raw materials where the biomes are still a plan of cells), `app/custom_draft.py` (the marks and renames being made, before they are applied), `app/custom_places.py` (the places a window finds and renames), `app/patching.py` (writes the marks of a finished world into its own files, `service.patch`), `lay_customs` in `eu5_nw_export.py`; `app/recovery.py`, `app/exchange.py`, `app/transfer.py` and `worldfile.py` carry the documents with a world; the Tauri window: `desktop/src/components/EditPanel.svelte`, `NamesSection.svelte`, `lib/editing.ts`; the classic window: `gui/edit_panel.py`, `gui/name_lists.py` |
 
 ## Invariants when changing code
 
@@ -88,6 +88,13 @@ They do not define the capabilities or output set of `eu5_nw_export.py`.
   plan; no later layer repairs or overrides them. A world code carries only the ids of the two
   documents (`Settings.custom`); every place that keeps or moves a world's files must carry the
   documents too and check their ids against the code (`recovery.ASSETS`, `exchange.check_customs`).
+- `app/patching.py` writes marks into a finished world's files, and only where a regeneration from
+  the new code would write the same bytes (`tests/test_patching.py`; the exceptional places are
+  chosen over the resources the generator drew, `Plan.drawn_materials`, so a mark neither moves nor
+  creates one and a mark on such a location is refused everywhere). It does not repair: a world it
+  cannot patch (renames, another release, changed files, no drawn resources in its report) fails
+  with a reason and the window offers the rebuild. Anything that adds a reader of the raw material
+  (a layer that would read it) must extend the patch or make the world rebuild-only.
 - Large-map algorithms use strips/bands or bounded native kernels; verify equal
   output against references. Thread count must not change the world.
 - Keep game inputs, abstract world data and public distributable assets separate.

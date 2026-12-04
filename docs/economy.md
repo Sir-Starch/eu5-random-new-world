@@ -142,6 +142,29 @@ from the stored file, names the renamed locations, provinces, area and region. W
 and the frozen epoch-64 reference are byte for byte unchanged. Offline construction and output
 checks, with no EU5 launch.
 
+### Writing marks into a finished world (patch)
+
+The window's default way to apply marks is to write them into the finished world's files
+(`app/patching.py`) rather than to make it again. What reads the raw material was counted from the
+code and checked by differences between exports: the location's line in
+`location_templates.txt`, the atlas's resource column and vocabulary (and the report and checksums
+that describe the files), and `eu5_places.choose`, which picks the world's five exceptional
+resource places. The peoples, countries and history read climate,
+vegetation and topography, not the resource. A mark therefore never moves or creates an
+exceptional place: the places are chosen over the resources the generator drew
+(`Plan.drawn_materials`, kept in the report's `custom.drawn` so a mark can be taken back), and a
+mark on a location that holds one is refused by the export, the patch and the window. Renames
+touch the area, region, `rnw_new_world` and story texts of every language, so a draft with
+renames is made again, as is a world of another release or with changed files.
+
+[V-EXEC, 2026-12-04] On EU5 1.4.9 / Steam build 26655995, continents seed 424242 (941 files) was
+made, then made again with eight marks (fish, pearls, gold, silver, gems, camels, lumber,
+saltpeter): the regeneration took 1 min 52 s. The finished base world, patched with the same eight
+marks, took 1.9 s and has the same 941 files: every file is byte for byte the regeneration's but
+`world.json` and the library receipt (a timestamp). Taking all eight marks back by patch (1.7 s)
+gives the base world's 939 files again, identical but for the same timestamp, under the base
+world's id. Offline construction and output checks, with no EU5 launch.
+
 ## Research limits and possible refinements
 
 - Additional authored buildings and more detailed economy behavior are possible future scope. Existing technology, empires and royal roads are implemented; vanilla institutions spread through the normal game mechanisms.
