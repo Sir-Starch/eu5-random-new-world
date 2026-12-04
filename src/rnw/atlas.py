@@ -187,6 +187,12 @@ class Facts:
     # The game's identifier of the region (``alaska_region``), whose rules apply here; empty in
     # a world made before it was recorded, whose ``region`` is that identifier.
     region_key: str = ""
+    # What the player can rename here (``rnw.customs``): a place carries the key when the peoples
+    # named it and nothing when the game's own name stands (or the world predates the columns).
+    province: Name | None = None
+    province_key: str = ""
+    area_key: str = ""
+    region_edit_key: str = ""
 
 
 @dataclass(frozen=True, slots=True)
@@ -230,6 +236,12 @@ class Atlas:
     # writes for it. None in a world made before it was recorded, where ``regions`` holds the
     # identifiers themselves.
     region_keys: tuple[str, ...] | None = None
+    # The places the player can rename, by location: the key of the location's province, area and
+    # region when the peoples named it, "" when not; None in a world made before they were recorded.
+    provinces: tuple[Name, ...] | None = None
+    province_keys: tuple[str, ...] | None = None
+    area_keys: tuple[str, ...] | None = None
+    region_edit_keys: tuple[str, ...] | None = None
     # Where the box lies on the game's map: the map's row and column of its first pixel and the
     # map's height and width; the box's pixel (r, c) is the map's (row + r * scale,
     # (column + c * scale) mod width). None in a world made before it was recorded.
@@ -739,6 +751,10 @@ def describe(atlas: Atlas, cell: int) -> Facts | None:
         complexity=int(atlas.complexity[cell]),
         development=None if atlas.development is None else int(atlas.development[cell]),
         region_key="" if atlas.region_keys is None else atlas.region_keys[cell],
+        province=None if atlas.provinces is None else atlas.provinces[cell],
+        province_key="" if atlas.province_keys is None else atlas.province_keys[cell],
+        area_key="" if atlas.area_keys is None else atlas.area_keys[cell],
+        region_edit_key="" if atlas.region_edit_keys is None else atlas.region_edit_keys[cell],
     )
 
 
@@ -806,6 +822,16 @@ def to_files(atlas: Atlas) -> tuple[bytes, bytes]:
             "area": [_write_name(name) for name in atlas.areas],
             "region": [_write_name(name) for name in atlas.regions],
             **({"region_key": list(atlas.region_keys)} if atlas.region_keys is not None else {}),
+            **(
+                {
+                    "province": [_write_name(name) for name in atlas.provinces],
+                    "province_key": list(atlas.province_keys or ()),
+                    "area_key": list(atlas.area_keys or ()),
+                    "region_edit_key": list(atlas.region_edit_keys or ()),
+                }
+                if atlas.provinces is not None
+                else {}
+            ),
             "owner": atlas.owner.tolist(),
             "culture": atlas.culture.tolist(),
             "religion": atlas.religion.tolist(),
@@ -895,6 +921,16 @@ def _parse(document: bytes, labels_png: bytes) -> Atlas:
         development=_int64(columns["development"]) if "development" in columns else None,
         region_keys=tuple(str(v) for v in columns["region_key"])
         if "region_key" in columns
+        else None,
+        provinces=tuple(_read_name(v) for v in columns["province"])
+        if "province" in columns
+        else None,
+        province_keys=tuple(str(v) for v in columns["province_key"])
+        if "province_key" in columns
+        else None,
+        area_keys=tuple(str(v) for v in columns["area_key"]) if "area_key" in columns else None,
+        region_edit_keys=tuple(str(v) for v in columns["region_edit_key"])
+        if "region_edit_key" in columns
         else None,
         origin=_origin(data.get("origin"), labels.shape),
     )

@@ -272,6 +272,40 @@ def test_regions_and_areas_carry_the_names_the_world_writes_beside_the_game_keys
     assert made.region_key == ""
 
 
+def test_the_atlas_says_which_places_the_player_can_rename() -> None:
+    """A location carries the key of its province, area and region only when the peoples named
+    them, so the window offers a rename exactly where it reaches (``rnw.customs``)."""
+    world, plan, biomes, natives, mask = synthetic_world()
+    plan.province_names.update({"p1": "Pone"})
+    plan.display_overrides.update({"area1": "Aone", "region": "Rone"})
+    built = build_atlas(world=world, plan=plan, biomes=biomes, natives=natives, mask=mask)
+    first = atlas.describe(built, built.keys.index("rnw_loc_1"))
+    second = atlas.describe(built, built.keys.index("rnw_loc_2"))
+    sea = atlas.describe(built, built.keys.index("rnw_loc_0"))
+    assert first is not None
+    assert second is not None
+    assert sea is not None
+    assert (first.province_key, first.area_key, first.region_edit_key) == ("p1", "area1", "region")
+    assert first.province == "Pone"
+    assert (second.province_key, second.area_key) == ("", "")
+    assert second.region_edit_key == "region"
+    assert (sea.province_key, sea.area_key, sea.region_edit_key) == ("", "", "")
+    document, picture = atlas.to_files(built)
+    again = atlas.from_files(document, picture)
+    assert again.province_keys == built.province_keys
+    assert again.area_keys == built.area_keys
+    assert again.region_edit_keys == built.region_edit_keys
+    assert again.provinces == built.provinces
+    older = json.loads(document)
+    for column in ("province", "province_key", "area_key", "region_edit_key"):
+        del older["locations"][column]
+    before = atlas.from_files(json.dumps(older).encode(), picture)
+    assert before.province_keys is None
+    made = atlas.describe(before, 1)
+    assert made is not None
+    assert (made.province, made.province_key, made.area_key) == (None, "", "")
+
+
 def test_held_countries_enter_atlas_with_owner_capital_colour_and_cultures() -> None:
     """Preserved countries passed to ``build_atlas`` own their generated land, keep their
     ``state`` kind, colour, relocated capital and culture/religion vocabularies."""

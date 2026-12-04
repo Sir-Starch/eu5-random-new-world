@@ -18,11 +18,13 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 
 from rnw.atlas import KINDS, Atlas, Country, history_links
+from rnw.custom_plan import eligible
 from rnw.eu5_country_names import Standing, country_names
 from rnw.eu5_natives import vanilla_country_definitions
 from rnw.eu5_rewrite import owned_locations
 from rnw.history_archive import build as build_history
 from rnw.history_archive_checks import validate as validate_history
+from rnw.model import CellClass
 from rnw.pdx import Block, parse
 from rnw.timing import measured
 
@@ -32,7 +34,7 @@ if TYPE_CHECKING:
     from numpy.typing import NDArray
 
     from rnw.eu5_biomes import CellBiomes
-    from rnw.eu5_newworld import Plan
+    from rnw.eu5_newworld import Plan, PlannedCell
     from rnw.eu5_overlay import GameSource
     from rnw.eu5_start import Country as StartCountry
     from rnw.eu5_start import FinalStartPlan, PopCohort
@@ -184,6 +186,11 @@ def _centres(labels: NDArray[np.int32], count: int) -> NDArray[np.int32]:
 
 
 @measured
+def _key_if(cell: PlannedCell, key: str, named: set[str]) -> str:
+    """The key of a land location's province, area or region when the peoples named it."""
+    return key if cell.kind in {CellClass.LAND, CellClass.WASTELAND} and key in named else ""
+
+
 def build_atlas(  # noqa: PLR0913 - the atlas gathers what the export holds
     *,
     world: NewWorld,
@@ -231,6 +238,12 @@ def build_atlas(  # noqa: PLR0913 - the atlas gathers what the export holds
 
     areas = tuple(written(cell.area) for cell in plan.cells)
     regions = tuple(written(cell.region) for cell in plan.cells)
+    # The places the player can rename (``rnw.custom_plan``), as the peoples name them.
+    named = {kind: set(keys) for kind, keys in eligible(plan).items()}
+    provinces = tuple(
+        natives.names.get(cell.province) or plan.province_names.get(cell.province) or cell.province
+        for cell in plan.cells
+    )
     index_of = {key: number for number, key in enumerate(keys)}
     pops = [_main_pop(natives.pops.get(key, ())) for key in keys]
     all_countries: tuple[StartCountry | HeldCountry, ...] = (*natives.countries, *held)
@@ -296,6 +309,10 @@ def build_atlas(  # noqa: PLR0913 - the atlas gathers what the export holds
         complexity=complexity,
         development=started,
         region_keys=tuple(cell.region for cell in plan.cells),
+        provinces=provinces,
+        province_keys=tuple(_key_if(c, c.province, named["provinces"]) for c in plan.cells),
+        area_keys=tuple(_key_if(c, c.area, named["areas"]) for c in plan.cells),
+        region_edit_keys=tuple(_key_if(c, c.region, named["regions"]) for c in plan.cells),
         origin=origin,
         centre=_centres(labels, count),
         countries=tuple(countries),
