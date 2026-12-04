@@ -383,8 +383,10 @@ provinces, areas and regions, one name on each line (**Import a text file…** a
 file). The peoples draw from your list first, in an order the seed decides, before the generator
 invents any; places beyond your list keep generated names. A name has up to 32 characters:
 letters, digits, spaces, hyphens, apostrophes and dots. It is written as you type it in every
-language (letters of other scripts stay as they are; Latin letters are written in each language's
-script as generated names are). A list with a name the game could misread is not taken, and the
+language: letters of other scripts stay as they are, Latin letters are written in each language's
+script as generated names are, and the words of a name are joined as each language joins words (a
+middle dot in Japanese, a space in Korean, ideographs run together in Chinese with a space beside
+a word of another script). A list with a name the game could misread is not taken, and the
 page says which. The lists are part of the settings: a new seed, the queue and **New world with
 these settings** keep them, and a world's file and a transfer carry them. They do not work with the
 real Americas, and a world made by an older algorithm epoch cannot take them.
@@ -402,8 +404,7 @@ a button to take it back; nothing is written until **Apply as a new version**, w
 version of the world on the same land, replacing the installed one unless **Keep this one in the
 game too** is ticked. Marks and renames belong to the land they were made on: versions keep them,
 a new seed or other land settings drop them, and **New world with these settings** says it carries
-them and lets you drop them. The generator accepts any raw material on any ordinary land
-location, inland fish and pearls included.
+them and lets you drop them. A mark takes any raw material on any ordinary land location.
 
 ### The Omerika preset
 

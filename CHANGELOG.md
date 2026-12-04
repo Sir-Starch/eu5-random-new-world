@@ -13,7 +13,8 @@
   version of the world on the same land. Marks and renames belong to one land: a version keeps
   them, a new seed or other land settings drop them, and a page opened from an edited world says it
   carries them. A name is written as typed in every language (letters of other scripts stay
-  as they are; Latin letters are written in each language's script as generated names are) and
+  as they are; Latin letters are written in each language's script as generated names are; its
+  words are joined as each language joins words) and
   cannot contain characters the game reads as markup. The documents are kept in the world's
   folder, its world file and a transfer; the world code carries only their ids, and the command
   line takes them with `--names` and `--edits`. Not with the real Americas. Worlds made without

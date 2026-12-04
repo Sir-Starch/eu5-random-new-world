@@ -337,7 +337,10 @@ as a claim, not used as a gate.
 **Names the player writes (epoch 65, `rnw.customs`).** A name from the player's lists or a rename
 is written as typed in every language, not transliterated as a whole: a word of another script or
 made of digits stays as typed (`translit.kept_as_typed`), and a Latin word goes through the
-language's transliteration as a generated name does. A name is cleaned to NFC with single spaces,
+language's transliteration as a generated name does. The words are joined as the language joins
+words: Japanese with a middle dot, Korean with a space, Chinese run together when both are
+ideographs or kana and with a space beside a word of another script (*Новый Город* stays two
+words; run together the letters of two scripts would not read as words). A name is cleaned to NFC with single spaces,
 at most 32 characters of letters, digits, spaces, hyphens, apostrophes and dots, and the characters
 the game's text format reads as markup (`$ [ ] # @ |`, quotes, a backslash and control characters)
 are refused, so a name cannot alter a localization file.

@@ -126,7 +126,7 @@ kept with the land it was made on (`Edits.land`, `layers.land_key`) and applied 
 `lay_customs`, where the biomes are still a plan of cells, so every reader after it (the location
 templates, the places, the peoples, the atlas) sees the marked material and no repair layer follows.
 A mark overrides the draw for that location only: the material is accepted on any ordinary land
-location, so inland fish and pearls pass the validators; the weights of the Resources sliders still
+location, with no check of its coast; the weights of the Resources sliders still
 shape every other location, and marks are not counted when a pool is calibrated. A key the world does
 not have, or edits of another land, stop the export with the key or `custom.other_land`. Without
 marks the output is unchanged.
@@ -136,8 +136,9 @@ three times: without edits (909 files), and twice with name lists of 90 names, e
 pearls, gold, silver, gems, camels, lumber, saltpeter on locations that drew other materials) and
 six renames (two locations, two provinces, an area and a region in Cyrillic and Japanese
 scripts), 911 files each. The two edited exports are equal in every file but `.metadata`, which names the
-folder; every mark reads in `location_templates.txt`; a renamed location reads as typed in the
-localization of every language; and the atlas names the renamed places. With no edits the pending epoch-65 reference world
+folder; every mark reads in `location_templates.txt`; a renamed location reads in the
+localization of every language (words joined as each language joins them); and the atlas, read
+from the stored file, names the renamed locations, provinces, area and region. With no edits the pending epoch-65 reference world
 and the frozen epoch-64 reference are byte for byte unchanged. Offline construction and output
 checks, with no EU5 launch.
 
