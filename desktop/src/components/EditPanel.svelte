@@ -18,6 +18,11 @@
   const places = $derived(atlas && map.pinned >= 0 ? (atlas.facts(map.pinned)?.places ?? []) : []);
   const changed = $derived(!!edits?.changed);
   let keepBoth = $state(false);
+  // How the changes are applied: written into the world's own files, or the world made again. The
+  // player's choice stands unless the files cannot take it.
+  let chosen = $state<"patch" | "rebuild">("patch");
+  const patchProblem = $derived(edits?.patch_problem ?? null);
+  const mode = $derived<"patch" | "rebuild">(patchProblem ? "rebuild" : chosen);
   // What the player typed in a rename box and has not sent, by place key.
   let typed = $state<Record<string, string | undefined>>({});
 
@@ -157,6 +162,23 @@
             <p class="hint">{t("edit.pending_none")}</p>
           {/if}
         </section>
+
+        {#if changed}
+          <section>
+            <h3>{t("edit.how")}</h3>
+            <div class="choices" role="radiogroup" aria-label={t("edit.how")}>
+              <label class="check" class:disabled={!!patchProblem}>
+                <input type="radio" name="how" checked={mode === "patch"} disabled={!!patchProblem || busy} onchange={() => (chosen = "patch")} />
+                <span>{t("edit.mode_patch")}<span class="about">{t("edit.mode_patch_tip")}</span>{#if patchProblem}<span class="about reason">{patchProblem}</span>{/if}</span>
+              </label>
+              <label class="check">
+                <input type="radio" name="how" checked={mode === "rebuild"} disabled={busy} onchange={() => (chosen = "rebuild")} />
+                <span>{t("edit.mode_rebuild")}<span class="about">{t("edit.mode_rebuild_tip")}</span></span>
+              </label>
+            </div>
+            <p class="hint">{t("edit.how_note")}</p>
+          </section>
+        {/if}
       </div>
     {/if}
   </div>
@@ -169,7 +191,7 @@
       {/if}
       <div class="acts">
         <button class="btn" disabled={!changed || busy} onclick={() => app.act("discard_edits")}>{t("edit.discard")}</button>
-        <button class="btn primary" disabled={!changed || busy} title={t("edit.apply_tip")} onclick={() => app.act("apply_edits", { keep_both: keepBoth })}>{t("edit.apply")}</button>
+        <button class="btn primary" disabled={!changed || busy} title={t("edit.apply_tip")} onclick={() => app.act("apply_edits", { keep_both: keepBoth, rebuild: mode === "rebuild" })}>{t("edit.apply")}</button>
       </div>
     </div>
   {/if}
@@ -222,6 +244,13 @@
     height: 12px;
     border-radius: 50%;
     box-shadow: inset 0 0 0 1px rgba(0, 0, 0, 0.35);
+  }
+  .choices {
+    display: grid;
+    gap: 8px;
+  }
+  .reason {
+    color: var(--text-2);
   }
   .names {
     display: grid;

@@ -77,6 +77,8 @@
   // map as pins (applied ones filled, those not applied yet ringed).
   const edits = $derived(!compact && app.worldTab === "edit" ? (app.now?.world?.edits ?? null) : null);
   const editing = $derived(!!edits && !edits.problem);
+  // A rich lode or fishery keeps its resource: a stroke passes over it.
+  const locked = $derived(new Set(edits?.places ?? []));
   const painting = $derived(editing && !!session.brush);
   const pins = $derived(editing ? edits : null);
 
@@ -607,7 +609,8 @@
   function landAt(sx: number, sy: number): string | null {
     if (!atlas) return null;
     const [ax, ay] = toAtlas(cam, sx, sy);
-    return landKeys(atlas, [atlas.cellAt(ax, ay)])[0] ?? null;
+    const key = landKeys(atlas, [atlas.cellAt(ax, ay)])[0] ?? null;
+    return key && !locked.has(key) ? key : null;
   }
 
   function down(event: PointerEvent): void {

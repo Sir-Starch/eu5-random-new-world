@@ -38,6 +38,11 @@ function open(edits: Record<string, unknown>): ReturnType<typeof vi.spyOn> {
       "edit.pending": "Not applied yet",
       "edit.pending_none": "Nothing yet",
       "edit.apply": "Apply as a new version",
+      "edit.how": "How to apply",
+      "edit.mode_patch": "Write into this world",
+      "edit.mode_patch_tip": "Rewrites only the marked locations.",
+      "edit.mode_rebuild": "Make the world again",
+      "edit.mode_rebuild_tip": "Runs the whole generator again.",
       "edit.discard": "Discard changes",
       "edit.take_back": "Take this back",
       "edit.names": "Names here",
@@ -81,7 +86,7 @@ it("lists what is not applied and applies or discards it", () => {
   expect(document.body.textContent).toContain("Beru");
   expect(document.body.textContent).toContain("Iron → Fish");
   button("Apply as a new version")!.click();
-  expect(call).toHaveBeenCalledWith("apply_edits", { keep_both: false });
+  expect(call).toHaveBeenCalledWith("apply_edits", { keep_both: false, rebuild: false });
   button("Discard changes")!.click();
   expect(call).toHaveBeenCalledWith("discard_edits", {});
   // Each row can be taken back by itself.
@@ -135,4 +140,48 @@ it("keeps the brush while the bridge sends new states of the same world", () => 
   app.now = { ...app.now!, world: { ...app.now!.world!, id: "other" } } as unknown as State;
   flushSync();
   expect(map.brush).toBe("");
+});
+
+const changedEdits = {
+  problem: null,
+  marks: { rnw_loc_00001: "iron" },
+  names: {},
+  pending: { marks: ["rnw_loc_00001"], names: [] },
+  counts: { marks: 1, renames: 0, marks_changed: 1, renames_changed: 0 },
+  changed: true,
+};
+
+const radio = (label: string): HTMLInputElement =>
+  Array.from(document.querySelectorAll("label"))
+    .find((l) => l.textContent?.includes(label))!
+    .querySelector<HTMLInputElement>("input[type=radio]")!;
+
+it("offers writing into the world's files first and makes it again on request", () => {
+  const call = open({ ...changedEdits, patch_problem: null });
+  expect(radio("Write into this world").checked).toBe(true);
+  expect(radio("Write into this world").disabled).toBe(false);
+  expect(document.body.textContent).toContain("Rewrites only the marked locations.");
+  expect(document.body.textContent).toContain("Runs the whole generator again.");
+  button("Apply as a new version")!.click();
+  expect(call).toHaveBeenLastCalledWith("apply_edits", { keep_both: false, rebuild: false });
+  radio("Make the world again").click();
+  flushSync();
+  expect(radio("Make the world again").checked).toBe(true);
+  button("Apply as a new version")!.click();
+  expect(call).toHaveBeenLastCalledWith("apply_edits", { keep_both: false, rebuild: true });
+});
+
+it("says why the world cannot take its marks into its files and makes it again", () => {
+  const call = open({ ...changedEdits, patch_problem: "A rename is written into the texts of every language." });
+  expect(radio("Write into this world").disabled).toBe(true);
+  expect(radio("Write into this world").checked).toBe(false);
+  expect(radio("Make the world again").checked).toBe(true);
+  expect(document.body.textContent).toContain("A rename is written into the texts of every language.");
+  button("Apply as a new version")!.click();
+  expect(call).toHaveBeenLastCalledWith("apply_edits", { keep_both: false, rebuild: true });
+});
+
+it("shows no choice while nothing has changed", () => {
+  open({ ...changedEdits, marks: {}, pending: { marks: [], names: [] }, changed: false, patch_problem: null });
+  expect(document.querySelector("input[type=radio]")).toBeNull();
 });

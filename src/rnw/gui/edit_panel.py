@@ -25,6 +25,7 @@ from PySide6.QtWidgets import (
     QListWidget,
     QListWidgetItem,
     QPushButton,
+    QRadioButton,
     QVBoxLayout,
     QWidget,
 )
@@ -58,6 +59,10 @@ class EditPanel(QWidget):
     pending: QListWidget
     pending_none: QLabel
     back_button: QPushButton
+    how_box: QGroupBox
+    patch_radio: QRadioButton
+    patch_reason: QLabel
+    rebuild_radio: QRadioButton
     summary: QLabel
     keep_both: QCheckBox
     discard_button: QPushButton
@@ -72,6 +77,8 @@ class EditPanel(QWidget):
         self._rows: list[custom_places.Row] = []
         self._pinned: int = -1
         self._place_keys: list[str] = []
+        # The player asked for the world to be made again, whatever the files could take.
+        self._rebuild_chosen: bool = False
         layout = QVBoxLayout(self)
         self.intro: QLabel = QLabel(text("edit.intro"))
         self.intro.setWordWrap(True)
@@ -87,6 +94,7 @@ class EditPanel(QWidget):
         body.addWidget(self._find_box())
         body.addWidget(self._names_box())
         body.addWidget(self._pending_box(), 1)
+        body.addWidget(self._how_box())
         body.addLayout(self._footer())
 
     # -- construction --------------------------------------------------------------------------
@@ -165,6 +173,31 @@ class EditPanel(QWidget):
         _ = self.back_button.clicked.connect(self._back)
         return box
 
+    def _how_box(self) -> QGroupBox:
+        """How the changes are applied: written into the world's own files, or the world made
+        again; each with what it does, and why the first is not offered when it is not."""
+        self.how_box = QGroupBox(text("edit.how"))
+        layout = QVBoxLayout(self.how_box)
+        self.patch_radio = QRadioButton(text("edit.mode_patch"))
+        self.rebuild_radio = QRadioButton(text("edit.mode_rebuild"))
+        self.patch_reason = _note(style=RED)
+        for radio, tip in (
+            (self.patch_radio, "edit.mode_patch_tip"),
+            (self.rebuild_radio, "edit.mode_rebuild_tip"),
+        ):
+            layout.addWidget(radio)
+            layout.addWidget(_note(text(tip)))
+            if radio is self.patch_radio:
+                layout.addWidget(self.patch_reason)
+        layout.addWidget(_note(text("edit.how_note")))
+        self.patch_radio.setChecked(True)
+        _ = self.patch_radio.clicked.connect(lambda: self._chose(rebuild=False))
+        _ = self.rebuild_radio.clicked.connect(lambda: self._chose(rebuild=True))
+        return self.how_box
+
+    def _chose(self, *, rebuild: bool) -> None:
+        self._rebuild_chosen = rebuild
+
     def _footer(self) -> QVBoxLayout:
         layout = QVBoxLayout()
         self.summary = QLabel()
@@ -196,6 +229,7 @@ class EditPanel(QWidget):
             self.found.clear()
             self._cells = []
             self._pinned = -1
+            self._rebuild_chosen = False
         problem = controller.edits_problem(world)
         draft = controller.edit_draft(world) if problem is None else None
         revealed = controller.revealed(world)
@@ -237,7 +271,20 @@ class EditPanel(QWidget):
         self.discard_button.setEnabled(draft.changed and not busy)
         self.apply_button.setEnabled(draft.changed and not busy)
         self.back_button.setEnabled(bool(self._rows) and not busy)
+        self._show_how(world, changed=draft.changed, busy=busy)
         self._show_places(draft.names)
+
+    def _show_how(self, world: World, *, changed: bool, busy: bool) -> None:
+        """Offer the two ways to apply once there is something to apply; the files' way only when
+        they can take it, with the reason when they cannot."""
+        reason = self.controller.edits_patch_problem(world) if changed else None
+        self.how_box.setVisible(changed)
+        self.patch_radio.setEnabled(reason is None and not busy)
+        self.rebuild_radio.setEnabled(not busy)
+        self.patch_reason.setText(reason or "")
+        self.patch_reason.setVisible(reason is not None)
+        remade = reason is not None or self._rebuild_chosen
+        (self.rebuild_radio if remade else self.patch_radio).setChecked(True)
 
     def _selected_rows(self) -> list[custom_places.Row]:
         keys = {str(item.data(Qt.ItemDataRole.UserRole)) for item in self.pending.selectedItems()}
@@ -331,8 +378,22 @@ class EditPanel(QWidget):
         self._tell(None)
 
     def _apply(self) -> None:
-        self._tell(self.controller.apply_edits(keep_both=self.keep_both.isChecked()))
+        self._tell(
+            self.controller.apply_edits(
+                keep_both=self.keep_both.isChecked(), rebuild=self.rebuild_radio.isChecked()
+            )
+        )
 
     def _tell(self, message: str | None) -> None:
         self.names_note.setText(message or "")
         self.names_note.setVisible(bool(message))
+
+
+def _note(content: str = "", *, style: str = "") -> QLabel:
+    """A line of explanation under a choice: wrapped, and indented to stand under its label."""
+    label = QLabel(content)
+    label.setWordWrap(True)
+    label.setContentsMargins(22, 0, 0, 4)
+    if style:
+        label.setStyleSheet(style)
+    return label

@@ -145,6 +145,10 @@ export interface EditsState {
   pending?: { marks: string[]; names: string[] };
   counts?: { marks: number; renames: number; marks_changed: number; renames_changed: number };
   changed?: boolean;
+  /** The locations that hold a rich lode or fishery: they keep their resource and cannot be marked. */
+  places?: string[];
+  /** Why the marks cannot be written into the world's own files (it is made again then), or null. */
+  patch_problem?: string | null;
 }
 
 export interface LibraryEntry {

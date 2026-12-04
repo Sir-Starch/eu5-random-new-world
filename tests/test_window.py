@@ -1770,6 +1770,56 @@ def test_the_edit_tab_marks_renames_discards_and_applies(tmp_path: Path) -> None
 
 
 @pytest.mark.usefixtures("application")
+def test_the_edit_tab_offers_the_world_s_files_first_and_keeps_the_players_choice(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    window = _window(tmp_path, FakeExport())
+    controller = window.controller
+    window.generate_button.click()
+    pump(lambda: controller.phase is Phase.FINISHED and bool(controller.worlds))
+    pump(lambda: window.stack.currentWidget() is window.world_page)
+    panel = window.edit_panel
+    world = controller.selected_world()
+    assert world is not None
+    folder = library.folder(controller.data, world)
+    document, labels = atlas.to_files(synthetic_atlas())
+    _ = (folder / atlas.JSON_FILE).write_bytes(document)
+    _ = (folder / atlas.LABELS_FILE).write_bytes(labels)
+    window.maps.reveal_button.click()
+    pump(lambda: not panel.problem.isVisibleTo(panel))
+    assert not panel.how_box.isVisibleTo(panel), "nothing to apply, nothing to choose"
+    _pick_first_land(window, world)
+    panel.mark_button.click()
+    pump(lambda: panel.pending.count() == 1)
+    # A world of another release cannot take the marks into its files: it says why, and the
+    # world is made again.
+    world = controller.selected_world()
+    assert world is not None
+    assert panel.how_box.isVisibleTo(panel)
+    assert not panel.patch_radio.isEnabled()
+    assert panel.patch_reason.text() == text("error.patch.build")
+    assert panel.rebuild_radio.isChecked()
+    monkeypatch.setattr(controller, "edits_patch_problem", lambda _world: None)  # pyright: ignore[reportUnknownLambdaType, reportUnknownArgumentType]
+    panel.refresh(world)
+    assert panel.patch_radio.isEnabled()
+    assert panel.patch_radio.isChecked()
+    assert panel.patch_reason.isHidden()
+    asked: list[tuple[bool, bool]] = []
+
+    def apply(*, keep_both: bool = False, rebuild: bool = False) -> None:
+        asked.append((keep_both, rebuild))
+
+    monkeypatch.setattr(controller, "apply_edits", apply)
+    panel.apply_button.click()
+    panel.rebuild_radio.click()
+    panel.refresh(world)
+    assert panel.rebuild_radio.isChecked(), "a refresh keeps what the player chose"
+    panel.apply_button.click()
+    assert asked == [(False, False), (False, True)]
+    _ = window.close()
+
+
+@pytest.mark.usefixtures("application")
 def test_the_resources_group_names_each_family_and_the_names_group_takes_lists(
     tmp_path: Path, fake_export: Exporter
 ) -> None:
