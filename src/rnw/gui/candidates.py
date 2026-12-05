@@ -27,7 +27,7 @@ class CandidatesDialog(QDialog):
         super().__init__(parent)
         self.controller: Controller = controller
         self.setWindowTitle(text("candidates"))
-        self.resize(720, 480)
+        self.resize(1040, 680)
         layout = QVBoxLayout(self)
         hint = QLabel(text("candidates_hint"))
         hint.setWordWrap(True)
@@ -35,7 +35,7 @@ class CandidatesDialog(QDialog):
         self.choices: QListWidget = QListWidget()
         self.choices.setViewMode(QListWidget.ViewMode.IconMode)
         self.choices.setResizeMode(QListWidget.ResizeMode.Adjust)
-        self.choices.setIconSize(QSize(192, 96))
+        self.choices.setIconSize(QSize(320, 160))
         self.choices.setWordWrap(True)
         # Several sketches can be taken to the queue at once; one is chosen with OK.
         self.choices.setSelectionMode(QListWidget.SelectionMode.ExtendedSelection)

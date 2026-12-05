@@ -3,6 +3,7 @@
   // image of the land, or nothing yet), the progress of a world being made and how it ended.
   import { app, clock, t } from "../lib/app.svelte";
   import { copyText } from "../lib/native";
+  import { GAP, sketchGrid } from "../lib/sketchGrid";
   import Icon from "./Icon.svelte";
   import QueueList from "./QueueList.svelte";
 
@@ -46,6 +47,14 @@
     const index = phaseRows.findIndex((row) => row.state !== "done");
     return index < 0 ? 0 : index + 1;
   });
+  // The sketches take the pane: as many columns as make the pictures largest. What the queue
+  // needs is kept below them, whatever it holds, so that the grid does not move with each world
+  // added.
+  const QUEUE_ROOM = 120;
+  let stageWidth = $state(0);
+  let stageHeight = $state(0);
+  let hintHeight = $state(0);
+  const grid = $derived(sketchGrid(s?.candidates.length ?? 0, stageWidth, stageHeight - hintHeight - QUEUE_ROOM - 10));
   let dismissed = $state(-1);
   let pictures = $state<string[]>([]);
   let sketches = "";
@@ -71,7 +80,7 @@
     </div>
   </div>
 
-  <div class="stage scroll">
+  <div class="stage scroll" bind:clientWidth={stageWidth} bind:clientHeight={stageHeight}>
     {#if running}
       <div class="run" aria-live="polite">
         <div class="run-top">
@@ -131,8 +140,14 @@
 
     {#if sketched}
       <div class="sketches">
-        <p class="hint">{t("candidates_hint")}</p>
-        <div class="grid" role="listbox" aria-label={t("candidates")}>
+        <p class="hint" bind:clientHeight={hintHeight}>{t("candidates_hint")}</p>
+        <div
+          class="grid"
+          role="listbox"
+          aria-label={t("candidates")}
+          style:grid-template-columns={`repeat(${grid.columns}, minmax(0, 1fr))`}
+          style:max-width={`${grid.columns * grid.card + (grid.columns - 1) * GAP}px`}
+        >
           {#each s?.candidates ?? [] as candidate, index (candidate.seed)}
             {@const chosen = candidate.seed === n?.seed}
             <div class="card" class:on={chosen}>
@@ -428,7 +443,8 @@
   }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    width: 100%;
+    margin: 0 auto;
     gap: 8px;
   }
   .card {
