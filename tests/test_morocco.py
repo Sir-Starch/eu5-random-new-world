@@ -12,6 +12,7 @@ from rnw.eu5_africa_start import (
     COUNTRIES_BLOCK,
     COUNTRIES_FILE,
     IBERIAN_HOLDINGS,
+    SEA_REACH,
     AfricanLand,
     AfricanStartError,
     algeciras,
@@ -200,6 +201,71 @@ def test_habitable_border_anchor_prefers_fertile_crossing_over_closer_desert() -
 
     habitable = plan_morocco(land, ORIGINAL, capacity=capacity, potential=potential)
     assert habitable.africa[0] == "green_gate"
+
+
+def _strait_land(
+    sea_steps: int, isle_rows: int = 5
+) -> tuple[AfricanLand, dict[str, int], dict[str, int]]:
+    """A green mainland joined by land to a long desert, and a green island nearer Iberia across a
+    strait of ``sea_steps`` wet cells (with ``isle_rows`` rows of six locations)."""
+    points: dict[str, tuple[int, int]] = {}
+    routes: list[Route] = []
+    capacity: dict[str, int] = {}
+    potential: dict[str, int] = {}
+
+    def block(name: str, row0: int, rows: int, *, green: bool) -> None:
+        for r in range(rows):
+            for c in range(6):
+                key = f"{name}_{r:02d}_{c}"
+                points[key] = (row0 + r, 4 + c)
+                capacity[key] = 125_000 if green else 10_000
+                potential[key] = 850 if green else 100
+                if c:
+                    routes.append(Route(f"{name}_{r:02d}_{c - 1}", key))
+                if r:
+                    routes.append(Route(f"{name}_{r - 1:02d}_{c}", key))
+
+    block("isle", 5, isle_rows, green=True)
+    block("main", 11, 5, green=True)
+    block("waste", 16, 10, green=False)
+    for c in range(6):
+        routes.append(Route(f"main_04_{c}", f"waste_00_{c}"))
+        routes.append(Route(f"isle_{isle_rows - 1:02d}_{c}", f"main_00_{c}", sea_steps=sea_steps))
+    return AfricanLand(points, 1000, tuple(routes)), capacity, potential
+
+
+def test_habitable_reservation_crosses_a_strait_to_a_good_island_before_poor_land() -> None:
+    land, capacity, potential = _strait_land(1)
+    habitable = plan_morocco(land, ORIGINAL, capacity=capacity, potential=potential)
+    assert len(habitable.africa) == AFRICAN_HOLDINGS
+    assert sum(key.startswith("isle_") for key in habitable.africa) == 30
+    assert sum(key.startswith("main_") for key in habitable.africa) == 30
+    assert sum(key.startswith("waste_") for key in habitable.africa) == 26
+
+    legacy = plan_morocco(land, ORIGINAL)
+    assert not any(key.startswith("isle_") for key in legacy.africa)
+
+
+def test_habitable_reservation_does_not_cross_more_wet_cells_than_the_reach() -> None:
+    land, capacity, potential = _strait_land(SEA_REACH + 1)
+    habitable = plan_morocco(land, ORIGINAL, capacity=capacity, potential=potential)
+    assert not any(key.startswith("isle_") for key in habitable.africa)
+    assert sum(key.startswith("waste_") for key in habitable.africa) == 56
+
+
+def test_a_crossing_prefers_an_island_of_three_locations_to_an_islet() -> None:
+    land, capacity, potential = _strait_land(1, isle_rows=1)
+    points = {**land.points, "islet": (5, 20)}
+    routes = (*land.routes, Route("islet", "main_00_0", sea_steps=1))
+    capacity["islet"] = 125_000
+    potential["islet"] = 850
+    land = AfricanLand(points, land.width, routes)
+    # The 30 mainland and the island's 6 locations are cheaper than anything else; the islet, one
+    # location by itself, comes last of the green ground and loses to the cost of its crossing.
+    origin = dict.fromkeys(IBERIAN_HOLDINGS, (4, 4))
+    holding = land.holdings(origin, 36, capacity=capacity, potential=potential)
+    assert "islet" not in holding
+    assert sum(key.startswith("isle_") for key in holding) == 6
 
 
 def test_african_shore_votes_anchor_maghreb_and_replace_dry_sinai_border_votes() -> None:

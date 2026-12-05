@@ -115,15 +115,17 @@ generated land only if needed.
 When generating Africa, **Morocco's Iberian holdings** offers four outcomes for
 Ronda, Algeciras, Gibraltar and Marbella.
 
-- **Keep Morocco** keeps the Iberian holdings and grows a connected territory of
+- **Keep Morocco** keeps the Iberian holdings and grows a territory of
   86 passable locations in the new Africa. A border with its Iberian holdings
-  guides the choice where one exists. Its capital is the holding closest to Fez.
+  guides the choice where one exists. It prefers habitable ground and takes
+  islands and far shores within two wet cells of itself when they are better
+  ground than the land beyond. Its capital is the holding closest to Fez.
 - **Independent Algeciras** gives the four holdings to an Andalusi Sunni emirate.
 - **Join Castile** or **Join Granada** gives all four to the chosen country.
 
 **Mamluk holdings in Asia** offers two outcomes.
 
-- **Keep Mamluks** keeps all 75 Asian holdings and grows a connected territory
+- **Keep Mamluks** keeps all 75 Asian holdings and grows a territory
   of 68 passable African locations, joining the Asian holdings where possible.
   Its capital is the new holding closest to Cairo.
 - **Independent Sultanate of Damascus** gives all 75 Asian holdings to a new

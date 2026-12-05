@@ -51,6 +51,9 @@ _DESERT_CAPACITY_K: Final[int] = 25
 _ANCHOR_WINDOW_PX: Final[int] = 200
 _CAP_CAP_K: Final[int] = 125
 _COHESION_WEIGHT: Final[int] = 120
+SEA_REACH: Final[int] = 2  # widest crossing, in wet cells, that a holding grows across
+_SEA_STEP_COST: Final[int] = 300  # what one wet cell costs, in points of habitability penalty
+_MIN_ISLAND: Final[int] = 3  # an island of fewer locations pays the crossing cost again for each
 COUNTRIES_FILE: Final[str] = "10_countries.txt"
 COUNTRIES_BLOCK: Final[tuple[str, ...]] = ("countries", "countries")
 type Point = tuple[int, int]
@@ -131,7 +134,7 @@ class AfricanLand:
         potential: Mapping[str, int] | None = None,
         target_capacity: int = MOROCCO_TARGET_CAPACITY,
     ) -> tuple[str, ...]:
-        """Grow one connected holding, starting at an owned border where possible."""
+        """Grow one holding within sea reach of itself, from an owned border where possible."""
         available = self.points.keys() - reserved
         distance = {
             key: min(_distance(self.points[key], point, self.width) for point in origins.values())
@@ -202,12 +205,24 @@ def _habitable_holdings(  # noqa: PLR0913 - graph, habitability inputs and expan
     potential: Mapping[str, int] | None,
     target_capacity: int,
     site: Mapping[str, int] | None = None,
+    pieces: Mapping[str, int] | None = None,
 ) -> dict[str, None]:
-    """Expand one cohesive connected holding from ``anchor``, favouring habitable ground.
+    """Expand one cohesive holding from ``anchor``, favouring habitable ground.
 
-    ``site`` adds a penalty to the locations that do not suit the realm the holding is for."""
+    Land costs its habitability, its distance from Iberia and from the anchor, less a bonus for
+    each land neighbour already taken. A sea crossing is not a lower tier that is used only when
+    the land runs out: each wet cell between the holding and a location costs ``_SEA_STEP_COST``
+    more, so a habitable island near the holding competes with far or poor land. An island of
+    fewer than ``_MIN_ISLAND`` locations pays that cost again for each location it lacks. No
+    crossing is wider than ``max(limit, SEA_REACH)`` wet cells, so every location of the holding
+    stays within that reach of one already taken. ``site`` adds a penalty to the locations that
+    do not suit the realm the holding is for; ``pieces`` gives the size of the land stretch of
+    each location (``_piece_sizes``), made here when the caller grows many holdings from one graph
+    and has not made it."""
     anchor_px = math.isqrt(distance[anchor])
     base_cache: dict[str, int] = {}
+    reach = max(limit, SEA_REACH)
+    sizes = _piece_sizes(neighbours) if pieces is None else pieces
 
     def node_base(key: str) -> int:
         cached = base_cache.get(key)
@@ -221,20 +236,28 @@ def _habitable_holdings(  # noqa: PLR0913 - graph, habitability inputs and expan
         base_cache[key] = value
         return value
 
-    frontier = [(0, node_base(anchor), 0, anchor)]
+    frontier = [(node_base(anchor), 0, anchor)]
     added: dict[str, None] = {}
-    in_degree: dict[str, int] = {}
+    touching: dict[str, int] = {}
+    crossing: dict[str, int] = {}
     while frontier and len(added) < count:
-        _, _, _, key = heapq.heappop(frontier)
+        _, _, key = heapq.heappop(frontier)
         if key in added:
             continue
         added[key] = None
         for steps, cost, other in neighbours[key]:
-            if steps <= limit and other not in added:
-                degree = in_degree.get(other, 0) + 1
-                in_degree[other] = degree
-                score = node_base(other) - degree * _COHESION_WEIGHT
-                heapq.heappush(frontier, (steps, score, cost, other))
+            if steps > reach or other in added:
+                continue
+            if steps:
+                crossing[other] = min(steps, crossing.get(other, steps))
+            else:
+                touching[other] = touching.get(other, 0) + 1
+            if touching.get(other):
+                score = node_base(other) - touching[other] * _COHESION_WEIGHT
+            else:
+                small = max(0, _MIN_ISLAND - sizes[other])
+                score = node_base(other) + (crossing[other] + small) * _SEA_STEP_COST
+            heapq.heappush(frontier, (score, cost, other))
     return added
 
 
@@ -372,7 +395,7 @@ def plan_morocco(
     capacity: Mapping[str, int] | None = None,
     potential: Mapping[str, int] | None = None,
 ) -> MoroccoStart:
-    """Reserve connected land by the Iberian holdings and put the capital near Fez."""
+    """Reserve land for Morocco by the Iberian holdings and put the capital near Fez."""
     if policy is not MoroccoPolicy.RESTORE:
         return MoroccoStart(policy)
     missing = {*IBERIAN_HOLDINGS, "fez"} - original.keys()
@@ -952,6 +975,13 @@ def _land_components(
     return found
 
 
+def _piece_sizes(neighbours: Mapping[str, Sequence[tuple[int, int, str]]]) -> dict[str, int]:
+    """The number of free locations in the stretch of land (no sea crossing) of each location."""
+    return {
+        key: len(component) for component in _land_components(neighbours, 0) for key in component
+    }
+
+
 def _realm_site(  # noqa: PLR0913 - the land, the realm, the ground and what is taken.
     africa: AfricanLand,
     row: RealmRow,
@@ -961,7 +991,7 @@ def _realm_site(  # noqa: PLR0913 - the land, the realm, the ground and what is 
     ground: AfricanGround,
     count: int,
 ) -> tuple[tuple[str, ...], int, int]:
-    """Grow the best connected site for the realm; the holdings and how well the ground suits.
+    """Grow the best site for the realm; the holdings and how well the ground suits.
 
     Every location that stands on the realm's ground is tried as the seed of a holding of
     ``count`` locations, grown as Morocco's is (habitable ground, cohesion). The sites that meet
@@ -982,6 +1012,7 @@ def _realm_site(  # noqa: PLR0913 - the land, the realm, the ground and what is 
             neighbours[route.first].append((route.sea_steps, route.cost, route.second))
             neighbours[route.second].append((route.sea_steps, route.cost, route.first))
     site = _site_penalties(profile, ground, available)
+    pieces = _piece_sizes(neighbours)
     seeds = sorted(
         key
         for key in available
@@ -1010,6 +1041,7 @@ def _realm_site(  # noqa: PLR0913 - the land, the realm, the ground and what is 
                     potential=ground.potential,
                     target_capacity=row.target_capacity,
                     site=site,
+                    pieces=pieces,
                 )
             )
             if len(added) != count:

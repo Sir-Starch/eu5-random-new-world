@@ -318,12 +318,20 @@ The offline setup trial exercised all four choices on the same map.
 their tag, government and all 75 Asian holdings, including conquered Iskenderun.
 Their 68 original African holdings are replaced by a connected territory of
 68 passable generated locations. For both countries the reservation prefers a
-direct border with retained holdings, then a validated strait. It grows along
-land borders and uses short navigable water routes when the component needs
-them to reach its full size. Wrapped distance ranks the eligible locations in
-epochs 61–64; from epoch 65 (`HABITABLE_AFRICAN_HOLDINGS`), anchor choice and
+direct border with retained holdings, then a validated strait. In epochs 61–64 it
+grows along land borders and uses short navigable water routes only when the
+component needs them to reach its full size; wrapped distance ranks the eligible
+locations. From epoch 65 (`HABITABLE_AFRICAN_HOLDINGS`), anchor choice and
 frontier expansion combine distance with terrain-derived population capacity
-(`eu5_held_society.capacity_report`), farming `potential` and neighbour cohesion.
+(`eu5_held_society.capacity_report`), farming `potential` and neighbour cohesion,
+and a sea crossing is a cost, not a last resort: each wet cell between the holding
+and a location (at most `SEA_REACH` = 2, more only if the anchor's land needs it)
+adds the cost of a middling stretch of ground, and an island of fewer than three
+locations pays that again for each location it lacks. A habitable island or far
+shore near the holding or Iberia therefore beats distant or poor land (on the
+reference world Morocco's mean habitability penalty fell from 518 to 92 and the
+corridor into the interior disappeared), while every location stays within that
+reach of one already taken.
 Morocco's reservation takes priority if both claims reach the same location.
 The 54 holdings nearest the original Cairo become cores, including the new
 capital, and the other 14 start integrated. Both reservations are made before
@@ -411,8 +419,9 @@ start, the population its seat should be able to carry, and a **site profile**).
   what the earlier ones took. `reserve_realm` tries every free location that stands on the realm's
   ground as the seed of a territory, grows it as Morocco's is (terrain capacity, farming potential,
   cohesion) with a further cost for each location off the profile, and keeps the territory that
-  meets the profile at the lowest cost, then nearest to where the realm lay. Land joined without a
-  sea crossing wins over a site that needs one. The profile is the ground the realm stood on:
+  meets the profile at the lowest cost, then nearest to where the realm lay. A seed on land that
+  has room for the realm without a sea crossing wins over one that needs a crossing, and the holding
+  grown from it takes islands within reach by the same sea cost as Morocco's. The profile is the ground the realm stood on:
   Ethiopia 70 % hills, plateau or mountains and away from the sea (a preference), Kilwa 60 % tropical
   and half of its holdings on a sea shore, Mali 60 % flat tropical land and away from the sea
   (a preference). A world with no such site stops with an `AfricanStartError` that names the realm
