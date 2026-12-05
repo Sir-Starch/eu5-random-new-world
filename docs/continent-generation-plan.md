@@ -329,7 +329,7 @@ and a location (at most `SEA_REACH` = 2, more only if the anchor's land needs it
 adds the cost of a middling stretch of ground, and an island of fewer than three
 locations pays that again for each location it lacks. A habitable island or far
 shore near the holding or Iberia therefore beats distant or poor land (on the
-reference world Morocco's mean habitability penalty fell from 518 to 92 and the
+owner's seed-1007 world Morocco's mean habitability penalty fell from 518 to 92 and the
 corridor into the interior disappeared), while every location stays within that
 reach of one already taken.
 Morocco's reservation takes priority if both claims reach the same location.
