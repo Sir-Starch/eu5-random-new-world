@@ -10,9 +10,9 @@
   margin holds it off the shore, so the continent's mass forms beside Asia or Iberia, and the
   Fantasy continent is laid with its coast against the shore and may reach it. A bridge is left
   only for the last locations: of 107 bridges measured (the four noise presets and the Fantasy
-  continent, four seeds each, joining Asia, Iberia or both) 96 are no length at all; none in the
-  noise worlds is longer than 0.8 locations, and three of the Fantasy continent's are longer than
-  3 (3.2, 8.5 and 11.9: its mask fits nowhere against that shore at any size, and the bridge
+  continent, four seeds each, joining Asia, Iberia or both) 93 are no length at all; none in the
+  noise worlds is longer than 1.2 locations, and three of the Fantasy continent's are longer than
+  3 (6.2, 8.5 and 11.9: its mask fits nowhere against that shore at any size, and the bridge
   reaches the rest of the way). The price is size for the Fantasy continent: about two thirds to the whole of its
   usual side when it is pressed against the shore. A landing
   the seed may add (the Arabian one beside the original border, a strait's) is made only where the
@@ -22,12 +22,12 @@
 
   The land also no longer leaves slits of sea along the shore it joins. A generated coast is
   ragged and the retained shore is straight, so pressing one against the other left pockets and
-  channels a few pixels wide: no sea, and no way to a location. Water within two reaches of the
-  retained land that no disc of half a location fits in is now land (the closing of the land and
-  the retained land together), after the coasts, after each strait and after the bridges. The
-  edge of the zone the shore pulls the land from is no longer cut along the coast margin's hard
-  edge: that cut made one-pixel seas that a strait could not remove, so the strait was cut again
-  and again (Africa's land took 31 s instead of 8).
+  channels a few pixels wide: no sea, and no way to a location. Water that no disc of 6 pixels
+  fits in, within 12 pixels of both the land and the retained land, is now land (the closing of
+  the two together), after the coasts, after each strait and after the bridges; a gulf, a strait or
+  a lake between them is wider and stays. The edge of the zone the shore pulls the land from is no
+  longer cut along the coast margin's hard edge: that cut made one-pixel seas that a strait could
+  not remove, so the strait was cut again and again (Africa's land took 31 s instead of 8).
 
 - **Continent sketches are larger and show their progress.** The sketches fill the window's middle
   in as many columns as make them largest. Each shows its share while it is made, and for several

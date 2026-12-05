@@ -104,9 +104,10 @@ BRIDGE_TRIES: Final[int] = 12
 # landing) is made only where the continent lies within this many locations of its site, from
 # ``epoch.NATURAL_LINKS``: farther, a bridge is a long worm, and a world is as good without it.
 OPTIONAL_LINK_LOCATIONS: Final[int] = 3
-# A channel between the land and the retained land it joins that is narrower than a location
-# (twice this fraction's reach) holds no sea: it is closed (``_weld``).
-WELD_DIVISOR: Final[int] = 2
+# A slit of sea between the land and the retained land it joins that no disc of this many pixels
+# fits in (water about twice as wide, at most) is no sea: it is closed (``_weld``). The gulfs,
+# straits and lakes between them stay as they are made.
+WELD_REACH_PX: Final[int] = 6
 # How far a land's construction has come (``rnw.landprogress``) when its relief is made, and the
 # shares of the rest of ``_natural_land``: the setup, the coasts, the straits and the shaping.
 RELIEF_DONE: Final[float] = 0.03
@@ -495,7 +496,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
         )
     welded_to = retained if pull is not None else None
     if welded_to is not None:
-        land = _weld(land, domain, welded_to, shore, settings)
+        land = _weld(land, domain, welded_to, shore)
     for _ in range(MAX_STRAITS):
         checkpoint()
         path = stray_strait(domain, land, shore=shore, open_shore=open_shore)
@@ -516,7 +517,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
                 pull=pull,
             )
         if welded_to is not None:
-            land = _weld(land, domain, welded_to, shore, settings)
+            land = _weld(land, domain, welded_to, shore)
     landprogress.report(STRAITS_DONE)
     del relief, offset, guard, open_shore, contact, pull
     # Isthmuses, inland seas and then lakes are made before islands are counted, so none
@@ -732,22 +733,25 @@ def _weld(
     domain: NDArray[np.bool_],
     retained: NDArray[np.bool_],
     shore: NDArray[np.bool_],
-    settings: NewWorldSettings,
 ) -> NDArray[np.bool_]:
-    """``land`` with the channels closed that it leaves between itself and the ``retained`` land.
+    """``land`` with the slits closed that it leaves between itself and the ``retained`` land.
 
     Land that meets the retained shore ends in a ragged coast that the shore's own straight edge
     does not follow, so slits and pockets of sea a few pixels wide are left between them: no
-    sea, and no way to a location. Water within two reaches of the retained land that no disc of
-    ``reach`` pixels (half a location) fits in is land: the closing of the land and the
-    retained land together, kept off the ``shore`` (the coast margin) as the land is.
+    sea, and no way to a location. Water within two reaches (``WELD_REACH_PX`` pixels each) of both
+    the land and the retained land that no disc of one reach fits in is land: the closing of the
+    land and the retained land together, kept off the ``shore`` (the coast margin) as the land is.
+    A gulf, a strait or a lake is wider than that and stays.
     """
-    reach = max(1, settings.location_px // WELD_DIVISOR)
+    reach = WELD_REACH_PX
     both = land | retained
     grown = distance_from(both, reach + 1, octagonal=True) <= reach
     closed = distance_from(~grown, reach + 1, octagonal=True) > reach
     del grown
     near = distance_from(retained, 2 * reach + 1, octagonal=True) <= 2 * reach
+    # A slit lies between the two lands: water that only the retained land is near (a strip
+    # between its coast and the domain's edge) stays, so no ribbon of land lines a vanilla coast.
+    near &= distance_from(land, 2 * reach + 1, octagonal=True) <= 2 * reach
     return land | (domain & closed & near & ~retained & ~shore)
 
 
@@ -785,7 +789,7 @@ def _land_from_mask(  # noqa: PLR0913 - the domain, the drawing, the lakes and w
     land = wanted & ~shore
     asked, kept = int(np.count_nonzero(wanted)), int(np.count_nonzero(land))
     if contact is not None and retained is not None:
-        land = _weld(land, domain, retained, shore, settings)
+        land = _weld(land, domain, retained, shore)
     if not asked or kept * PERCENT < asked * MIN_KEPT_PERCENT:
         share = kept * PERCENT // max(1, asked)
         message = (
@@ -2164,7 +2168,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
     if algorithm >= epoch.NATURAL_LINKS and outside_land is not None and approaches:
         # The land and a bridge's end meet the retained shore along a ragged coast: no slit of
         # sea is left between them and the retained land.
-        land = _weld(land, domain, outside_land, shore, settings)
+        land = _weld(land, domain, outside_land, shore)
         ocean &= ~land
     landprogress.report(landprogress.WELDED)
     land, ocean, _ = pinch(land, ocean, shore)

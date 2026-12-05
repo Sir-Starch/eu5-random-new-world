@@ -587,3 +587,42 @@ def test_island_placement_is_published_once_before_relief_and_cell_stages() -> N
     assert placements == [tuple((int(r), int(c)) for r, c in made.moves.tolist())]
     for name in ("relief", "land cells", "sea cells"):
         assert events.index("placed") < events.index(name)
+
+
+def _weld_scene() -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_]]:
+    """Land on the left, retained land on the right, a domain of both and the water between."""
+    domain = np.ones((90, 240), dtype=np.bool_)
+    land = np.zeros_like(domain)
+    retained = np.zeros_like(domain)
+    retained[:, 180:] = True
+    domain[:, 180:] = False
+    return domain, land, retained
+
+
+def test_the_weld_closes_a_slit_of_sea_between_the_land_and_the_retained_land() -> None:
+    domain, land, retained = _weld_scene()
+    land[:, :173] = True  # a slit 7 pixels wide along the retained coast
+    land[40:44, 173:176] = False  # and a pocket in the land's coast beside it
+    welded = newworld._weld(land, domain, retained, np.zeros_like(domain))  # pyright: ignore[reportPrivateUsage]
+    assert welded[:, 173:180].all()
+    assert welded[land].all()
+    assert not (welded & ~domain).any()
+
+
+def test_the_weld_leaves_a_gulf_wider_than_its_reach_and_a_far_coast_alone() -> None:
+    domain, land, retained = _weld_scene()
+    land[:30, :160] = True  # a strip of the retained coast has land near it
+    gulf = (slice(30, 90), slice(100, 180))  # but the rest is open water 20 pixels wide and more
+    welded = newworld._weld(land, domain, retained, np.zeros_like(domain))  # pyright: ignore[reportPrivateUsage]
+    assert not welded[gulf].any()
+    # No ribbon of land lines the retained coast beyond a reach of the land.
+    assert not welded[45:, 174:180].any()
+
+
+def test_the_weld_keeps_off_the_coast_margin() -> None:
+    domain, land, retained = _weld_scene()
+    land[:, :173] = True
+    shore = np.zeros_like(domain)
+    shore[:, 176:180] = True
+    welded = newworld._weld(land, domain, retained, shore)  # pyright: ignore[reportPrivateUsage]
+    assert not welded[shore].any()

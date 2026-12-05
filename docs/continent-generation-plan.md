@@ -72,26 +72,28 @@ corner of the canvas is about two thirds to the whole of the size it has in the 
 shore's coast is concave to (Sinai) loses the most. The land bridge stays as the guarantee, and in
 the worlds measured (seeds 1000, 1007, 1014, 1021; the four noise presets and the Fantasy
 continent, each joining Asia, Iberia or both; every bridge counted, of a required link or a
-landing the seed made) 84 of 88 in the noise presets are no length at all (the others at most 0.8
-locations), and 12 of 19 in the Fantasy continent (the others 0.5, 0.7, 2.3, 2.4, 3.2, 8.5 and
-11.9: the longest are the mask that fits nowhere against its shore). The links the seed may make or not (the Arabian landing beside the original
+landing the seed made) 83 of 88 in the noise presets are no length at all (the others 0.4, 0.6 and
+1.2 three times), and 10 of 19 in the Fantasy continent (the others 0.7, 1.0, 2.0 twice, 2.3, 2.4,
+6.2, 8.5 and 11.9: the longest are the mask that fits nowhere against its shore). The links the seed may make or not (the Arabian landing beside the original
 border, a strait's landing) are made only where the continent lies within `OPTIONAL_LINK_LOCATIONS`
 locations of the shore, in every Africa of epoch 65 (so a world that must join neither changes too,
 its far landings dropped, 1376 px and more in the worlds measured): farther, they were the longest
 worms, and the continent stays separated by sea, as the option "Require a land connection to
 Asia" being off allows.
 
-**No sea between the land and the shore it joins** (epoch 65). A generated coast is ragged and
-the retained shore is straight, so pressing one against the other left slits and pockets of sea a
-few pixels wide, no sea and no way to a location. `newworld._weld` makes land of the water within
-two reaches (`WELD_DIVISOR`: half a location each) of the retained land that no disc of one reach
-fits in: the closing of the land and the retained land together, kept off the coast margin as the
-land is. It is applied after the first coasts and after each strait of a noise land
-(`_natural_land`), to a drawn mask (`_land_from_mask`), and after the bridges and landings
-(`finished_land`). The zone the shore pulls the land from ends where the coast ramp has risen to
-its strength, not at the margin's edge (`_coasts`): the hard edge made one-pixel seas that a strait
-could not remove, so the strait was cut again, up to `MAX_STRAITS` times (Africa's noise land
-took 31 s instead of 8 s).
+**No slits of sea between the land and the shore it joins** (epoch 65). A generated coast is
+ragged and the retained shore is straight, so pressing one against the other left slits and
+pockets of sea a few pixels wide, no sea and no way to a location. `newworld._weld` makes land of
+the water within `2 * WELD_REACH_PX` pixels of both the land and the retained land that no disc of
+`WELD_REACH_PX` (6) pixels fits in: the closing of the land and the retained land together, kept
+off the coast margin as the land is. A gulf, a strait or a lake is wider and stays (the sweep on
+Fantasy seed 1007: 97 px added at 4 pixels, 217 at 6, 2 477 at 16 and bays of over 2 000 px at
+28, which is why the reach is not half a location). It is applied after the first coasts and
+after each strait of a noise land (`_natural_land`), to a drawn mask (`_land_from_mask`), and after
+the bridges and landings (`finished_land`). The zone the shore pulls the land from ends where the
+coast ramp has risen to its strength, not at the margin's edge (`_coasts`): the hard edge made
+one-pixel seas that a strait could not remove, so the strait was cut again, up to `MAX_STRAITS`
+times (Africa's noise land took 31 s instead of 8 s).
 
 A bridge starts at a seeded site and reaches the main generated land by routing
 over a noisy landscape (`land_bridge.py`). Waypoints bend its axis, and its
