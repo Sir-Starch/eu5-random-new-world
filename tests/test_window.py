@@ -179,7 +179,7 @@ def test_a_queue_world_that_failed_is_marked_in_the_queue_box_and_the_next_is_ma
     # The queue label can already match during the per-world library refresh;
     # let the terminal notification reach the window too.
     pump(window.run_queue_button.isEnabled)
-    assert "1 could not be made" in window.status.text()
+    assert "1 failed" in window.status.text()
     _ = window.close()
 
 
@@ -1022,7 +1022,7 @@ def test_a_world_page_says_whether_it_comes_out_the_same_and_checks_on_request(
     pump(window.check_button.isEnabled)
     window.check_button.click()
     pump(lambda: controller.phase is Phase.FINISHED and controller.task is Task.CHECK)
-    pump(lambda: "files are the same" in window.details["reproduce"].text())
+    pump(lambda: "match byte for byte" in window.details["reproduce"].text())
     controller.game = None
     controller.refresh_library()
     pump(lambda: not window.check_button.isEnabled())

@@ -28,7 +28,7 @@ SOURCES: Final[dict[str, str]] = {
     "history.profile": "Society in 1337",
     "history.profile.year": "Society in {year}",
     "history.chronicle": "Chronicle",
-    "history.relations": "Opinions on the first day",
+    "history.relations": "Starting opinions",
     "history.inheritance": "Shared inheritances",
     "history.opinion_of": "{name}: {total}",
     "history.opinion_line": "{label}: {value}",
@@ -45,8 +45,8 @@ SOURCES: Final[dict[str, str]] = {
     "history.fractured_realm": "Divided realm",
     "history.ambitions": "Extraordinary peoples",
     "history.ambition": "{kind} — {name}: {status}",
-    "history.fulfilled": "took shape and survived to 1337",
-    "history.fulfilled.year": "took shape and survived to {year}",
+    "history.fulfilled": "formed and survived to 1337",
+    "history.fulfilled.year": "formed and survived to {year}",
     "history.unfulfilled": "did not survive to 1337",
     "history.unfulfilled.year": "did not survive to {year}",
     # The Tauri window's society panel (structured data, `dossier` and `place`).
@@ -55,27 +55,25 @@ SOURCES: Final[dict[str, str]] = {
     "history.tab_relations": "Relations",
     "history.origin": "Origin",
     "history.society_note": (
-        "Its government, rank and societal values in 1337 as the game shows them, and the event "
-        "that last shaped each value."
+        "Government, rank, and societal values in 1337, "
+        "with the latest event that shaped each value."
     ),
     "history.society_note.year": (
-        "Its government, rank and societal values in {year} as the game shows them, and the event "
-        "that last shaped each value."
+        "Government, rank, and societal values in {year}, "
+        "with the latest event that shaped each value."
     ),
-    "history.chronicle_note": "The most significant recorded events, oldest first.",
+    "history.chronicle_note": "Major recorded events, oldest first.",
     "history.relations_note": (
-        "Its opinion of other countries on the first day, line by line as the game lists it: "
-        "the opinions its treaties give and those of its recorded past. The game adds its own "
-        "for culture, religion, language, borders and more."
+        "Starting opinion of other countries from treaties and past events. EU5 adds modifiers "
+        "for culture, religion, language, and borders."
     ),
-    "history.total": "The sum of these lines",
+    "history.total": "Total",
     "history.yearly": "{value} a year",
-    "history.no_relations": "No opinion of another country is set at the start",
+    "history.no_relations": "No preset opinions at campaign start",
     "history.owner_changes": "Locations changing historical owner",
     "history.values": "Societal values",
     "history.no_values": (
-        "This world was made before its societal values were recorded. "
-        "Make a new world to see them."
+        "Societal values were not recorded for this older world. Generate a new world to view them."
     ),
 }
 

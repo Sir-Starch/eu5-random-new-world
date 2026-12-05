@@ -79,15 +79,17 @@ def test_build_notes_do_not_wait_for_or_repeat_a_background_comparison(
     monkeypatch.setattr(service, "compatible", compare)
     controller.subscribe(changed.set)
     try:
-        assert "Comparing" in controller.build_note(world)
+        assert "Checking changed game files" in controller.build_note(world)
         assert started.wait(10)
-        assert "Comparing" in controller.build_note(replace(world, id="another-world"))
-        assert "Comparing" in controller.build_note(world)
+        assert "Checking changed game files" in controller.build_note(
+            replace(world, id="another-world")
+        )
+        assert "Checking changed game files" in controller.build_note(world)
         assert calls == [1]
     finally:
         release.set()
     assert changed.wait(10)
-    assert "works as it is" in controller.build_note(world)
+    assert "works as-is" in controller.build_note(world)
     assert calls == [1]
 
 
@@ -179,7 +181,7 @@ def test_a_failed_world_stays_in_the_queue_with_its_error_and_the_next_one_start
     assert (job.code.seed, running) == (20, False)
     assert "world 20 failed" in error
     assert controller.queue_failed == 1
-    assert "1 could not be made" in controller.finished_line()
+    assert "1 failed" in controller.finished_line()
     # Run queue tries the failed world again, and the error goes when it is made.
     controller.generator = original
     assert controller.start_queue() is None
@@ -786,7 +788,7 @@ def test_batch_delete_stops_on_error_and_keeps_unprocessed_records(
     controller.wait(10)
     assert controller.phase is Phase.FAILED
     assert controller.name(second) in controller.message
-    assert "after deleting 1 worlds" in controller.message
+    assert "after 1 worlds" in controller.message
     assert "permission denied" in controller.message
     assert {world.id for world in controller.worlds} == {second.id, third.id}
     assert controller.placement(third) is Placement.IN_GAME
@@ -891,7 +893,7 @@ def test_a_failure_is_explained_and_logged(tmp_path: Path, fake_export: Exporter
     _ = controller.start()
     controller.wait(10)
     assert controller.phase is Phase.FAILED
-    assert "unexpected error" in controller.message
+    assert "Unexpected error" in controller.message
     assert "the map is gone" in controller.message
     assert "RuntimeError" in (controller.data / "last-error.log").read_text(encoding="utf-8")
 
@@ -1135,7 +1137,7 @@ def test_a_name_the_game_does_not_let_us_write_is_saved_and_the_player_is_told(
     _ = metadata.write_text("{", encoding="utf-8")
     problem = controller.rename(world, "Vinland")
     assert problem is not None
-    assert "name is saved" in problem
+    assert "Name saved" in problem
     assert controller.worlds[0].name == "Vinland"
 
 
@@ -1176,9 +1178,9 @@ def test_what_is_known_of_a_world_being_made_again_follows_its_record(
     assert world.record is not None
     assert "byte for byte" in controller.reproduction(world)
     other = replace(world, record=replace(world.record, algorithm=epoch.CURRENT + 1))
-    assert "differs from this one" in controller.reproduction(other)
+    assert "different world" in controller.reproduction(other)
     assert world.record.release in controller.reproduction(other)
-    assert "no reproducibility record" in controller.reproduction(replace(world, record=None))
+    assert "No reproducibility record" in controller.reproduction(replace(world, record=None))
 
 
 def _answer(
@@ -1196,9 +1198,9 @@ def test_a_check_runs_in_the_background_and_its_answer_is_kept(
 ) -> None:
     """The three answers (reproduced, different, game changed) each have their sentence."""
     answers = (
-        (_answer(Verdict.IDENTICAL, reproduced=True), "files are the same"),
+        (_answer(Verdict.IDENTICAL, reproduced=True), "match byte for byte"),
         (_answer(Verdict.OTHER_INPUTS, reproduced=False, differing=["a.txt", "b.txt"]), "a.txt"),
-        (_answer(Verdict.OTHER_INPUTS, reproduced=None, changed=["game/x"]), "files have changed"),
+        (_answer(Verdict.OTHER_INPUTS, reproduced=None, changed=["game/x"]), "Game files changed"),
     )
     for number, (found, sentence) in enumerate(answers):
         controller, calls = _checked_controller(tmp_path / str(number), fake_export, found)
@@ -1221,7 +1223,7 @@ def test_a_check_is_refused_without_a_game_or_a_record_and_a_failure_is_shown(
     assert controller.check_selected() is not None
     controller.game = GameInstall(tmp_path / "game", None, "26043558")
     controller.worlds = [replace(world, record=None)]
-    assert "no reproducibility record" in (controller.check_selected() or "")
+    assert "No reproducibility record" in (controller.check_selected() or "")
     assert calls == []
     controller.worlds = [world]
     assert controller.check_selected() is None
@@ -1335,7 +1337,7 @@ def test_no_version_is_made_of_a_world_of_another_algorithm_epoch_and_the_refusa
     problem = controller.version_problem(older)
     assert problem is not None
     assert "1.1.0" in problem
-    assert "would not be on the same land" in problem
+    assert "not match the same land" in problem
     task = controller.task
     assert controller.reroll_selected("peoples") == problem
     assert controller.reroll_selected("resources", keep_both=True) == problem
@@ -1369,7 +1371,7 @@ def test_the_record_and_not_the_stamp_of_the_code_tells_what_made_the_world(
     )
     problem = controller.version_problem(old_record)
     assert problem is not None
-    assert "Generator 1.1.0 made this world" in problem
+    assert "Generated with 1.1.0" in problem
     assert controller.version_problem(replace(world, record=None)) is None
     assert controller.version_problem(replace(old_stamp, record=None)) is not None
     library.save(controller.data, old_stamp)
@@ -1410,7 +1412,7 @@ def test_the_settings_of_a_world_open_on_the_new_world_page_with_its_seed_and_ro
     assert controller.set_seed("12") is None
     assert decode(controller.code).settings().rolls.peoples == 0
     assert controller.use_code(version.code) is None
-    assert "version of its continent" in controller.notice
+    assert "Version of this continent" in controller.notice
     assert "peoples 1" in controller.notice
     assert "does not show" not in controller.notice
     controller.randomize()
@@ -1429,7 +1431,9 @@ def test_a_world_is_covered_until_it_is_revealed_and_its_maps_can_be_saved(
     assert controller.atlas(world) is not None
     assert not controller.revealed(world)
     assert controller.maps_to_compare() == []
-    assert "covered" in (controller.save_map(world, "land", tmp_path / "x.png") or "")
+    assert "hidden under terra incognita" in (
+        controller.save_map(world, "land", tmp_path / "x.png") or ""
+    )
     assert controller.summary(world) == ""
     assert controller.history_reader(world) is None
     controller.reveal_world(world)
@@ -1609,7 +1613,7 @@ def test_the_land_can_be_drawn_in_an_image_and_the_world_is_made_on_it(
     assert controller.choose_land_image(tmp_path / "missing.png") is not None
     junk = tmp_path / "junk.png"
     _ = junk.write_bytes(b"x")
-    assert "cannot be read" in (controller.choose_land_image(junk) or "")
+    assert "Could not read image" in (controller.choose_land_image(junk) or "")
 
 
 def test_the_land_of_africa_can_be_drawn_in_the_editor_and_the_world_is_made_on_it(

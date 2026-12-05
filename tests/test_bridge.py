@@ -230,7 +230,7 @@ def test_a_failed_queue_world_is_listed_with_its_error_and_the_next_one_is_made(
     assert new["queue_failed"] == 1
     # The run ended well: a world was made, and the status counts the one that stays queued.
     assert state["phase"] == "finished"
-    assert "1 could not be made" in cast("str", state["status"])
+    assert "1 failed" in cast("str", state["status"])
     _ = json.dumps(state)
     assert bridge.call("dequeue", {"code": queue[0]["code"]}) is None
     new = cast("dict[str, object]", bridge.state()["new"])
@@ -367,7 +367,7 @@ def test_the_viewer_is_told_why_a_world_of_another_epoch_has_no_versions(
     problem = state["version_problem"]
     assert isinstance(problem, str)
     assert "1.1.0" in problem
-    assert "would not be on the same land" in problem
+    assert "not match the same land" in problem
     assert json.dumps(state)
     for part in ("peoples", "resources"):
         assert bridge.call("reroll", {"part": part, "keep_both": False}) == problem

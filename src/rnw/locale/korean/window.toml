@@ -1,13 +1,145 @@
+["continent.title"]
+source = "6c048f26d3b8b473"
+text = '''대륙'''
+
+["whole_world"]
+source = "f33596d01e818615"
+text = '''세계 전체'''
+
+["continent.america"]
+source = "98d7f113aa13e672"
+text = '''아메리카'''
+
+["continent.america_real"]
+source = "58756ba7fdaa70c6"
+text = '''게임 그대로의 아메리카'''
+
+["continent.africa"]
+source = "c4a371acd7c3df8b"
+text = '''아프리카'''
+
+["continent.oceania"]
+source = "4773281fa64f3446"
+text = '''오세아니아'''
+
+["continent.choose"]
+source = "6c2ae46b1a7ee90a"
+text = '''대륙을 하나 이상 선택하세요.'''
+
+["continent.morocco"]
+source = "ead901867c258d8d"
+text = '''모로코의 이베리아 영토'''
+
+["continent.morocco.restore"]
+source = "6af853c1bac1ff29"
+text = '''모로코 유지'''
+
+["continent.morocco.emirate"]
+source = "fd5a738503ffb1fc"
+text = '''알헤시라스 독립'''
+
+["continent.morocco.castile"]
+source = "2a7ea7589f95b0fb"
+text = '''카스티야에 편입'''
+
+["continent.morocco.granada"]
+source = "6f3054c413324372"
+text = '''그라나다에 편입'''
+
+["continent.mamluks"]
+source = "0c2904920c905cc4"
+text = '''맘루크의 아시아 영토'''
+
+["continent.mamluks.restore"]
+source = "a9fb6aa8de82c155"
+text = '''맘루크 유지'''
+
+["continent.mamluks.damascus"]
+source = "063f2a9ba88d6b2d"
+text = '''독립 다마스쿠스 술탄국'''
+
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''아프리카 국가'''
+
+["continent.realms.about"]
+source = "353ab6af7b2aeca4"
+text = '''생성된 땅에서 기본 게임의 국가명, 통치자, 민족, 이벤트를 유지합니다.'''
+
+["continent.africa.asia_connection"]
+source = "f8854c5929ab6647"
+text = '''아시아와의 육로 연결 필수'''
+
+["continent.africa.asia_connection.info"]
+source = "9faaa4a1da77a7b0"
+text = '''아프리카는 아라비아 해안이나 원래 경계에서 아시아와 이어질 수 있습니다. 끄면 바다로 분리될 수 있습니다.'''
+
+["continent.africa.asia_connection.vanilla"]
+source = "434c2cf9eb099eaa"
+text = '''원래 아프리카–아시아 경계 필수'''
+
+["continent.africa.asia_connection.vanilla.info"]
+source = "f77ae3a91b273304"
+text = '''원래 시나이 경계의 육교를 필수로 둡니다(아라비아 쪽 추가 연결도 생길 수 있음). 맘루크를 유지할 때 권장합니다.'''
+
+["continent.africa.iberia_connection"]
+source = "3ee0213a4bff2262"
+text = '''이베리아와의 육교 허용(해협 없음)'''
+
+["continent.africa.iberia_connection.about"]
+source = "1c96822b6f9df2c2"
+text = '''지브롤터 해협이 닫힐 수 있음'''
+
+["continent.africa.iberia_connection.info"]
+source = "d2841c587efd8d1a"
+text = '''지브롤터에서 아프리카와 이베리아가 육지로 연결되는 것을 허용해 지중해를 대양으로부터 닫습니다. 끄면 해협이 열려 있습니다. '세계 일주 항로 유지'가 켜져 있고 다른 항로가 없으면 다른 곳에 좁은 수로가 열립니다.'''
+
+["continent.africa.iberia_connection.required"]
+source = "135db0f5b91c3b0f"
+text = '''이베리아와의 육교 필수'''
+
+["continent.sea_circumnavigation"]
+source = "53af14619d0e417c"
+text = '''세계 일주 항로 유지'''
+
+["control.natives.turbulence_permille"]
+source = "c767486ed60a9a9f"
+text = '''역사의 격동'''
+
+["control.natives.turbulence_permille.about"]
+source = "0b3e13991e459dd4"
+text = '''1337년 이전 3세기 동안의 분쟁과 정치적 변화 빈도.'''
+
+["quick.turbulence"]
+source = "c767486ed60a9a9f"
+text = '''역사의 격동'''
+
+["quick.turbulence.about"]
+source = "985b3e367ddf5700"
+text = '''1337년 이전의 분쟁과 정치적 변화.'''
+
+["quick.turbulence.calm"]
+source = "38f6b83e2dc175c7"
+text = '''평온'''
+
+["quick.turbulence.varied"]
+source = "bceec6185b968230"
+text = '''다양'''
+
+["quick.turbulence.turbulent"]
+source = "434f9e629dbfd65a"
+text = '''격동'''
+
 ["undo_roll"]
 source = "d3ba4753973fc1f9"
 text = '''다시 굴리기 취소'''
 
 ["task.undo"]
-source = "3ca5c54e7c549b10"
-text = '''이전 버전으로 되돌리는 중'''
+source = "b4a04cc8ab8d4323"
+text = '''이전 버전을 복원하는 중…'''
 
 ["task.reroll"]
-source = "51224f1a5edee274"
+source = "b962f3a7ef0139ff"
 text = '''새 버전을 만드는 중…'''
 
 ["copy_tag"]
@@ -15,24 +147,24 @@ source = "6d38d2a846422e7f"
 text = '''태그 복사'''
 
 ["copy_picture"]
-source = "05decf94ea187240"
+source = "3cb27ae0fbca8ae3"
 text = '''그림 복사'''
 
 ["destination.library"]
-source = "09a9c9fa074db7d9"
-text = '''모드를 라이브러리에 보관'''
+source = "c2a5bbbdc2fb314d"
+text = '''라이브러리에 저장'''
 
 ["destination.mod"]
-source = "0ad3383f1dce480d"
-text = '''모드를 폴더에 복사'''
+source = "9551c9f8aea02772"
+text = '''모드를 폴더로 내보내기'''
 
 ["destination.world"]
 source = "172c07cba6c2dd6c"
 text = '''월드 파일만'''
 
 ["destination_choose"]
-source = "9772ff884d42d946"
-text = '''저장 위치 선택...'''
+source = "427b72deceaa0aa3"
+text = '''대상 선택…'''
 
 ["destination_missing"]
 source = "dd64b96d7c6d9026"
@@ -63,12 +195,12 @@ source = "04965e23cd9e8fb9"
 text = '''메모를 저장했습니다.'''
 
 ["candidates"]
-source = "0e7b026bc70eba63"
-text = '''대륙 고르기...'''
+source = "aa002b245ec13eaa"
+text = '''대륙 고르기…'''
 
 ["candidates_hint"]
-source = "3058778ded719ecd"
-text = '''월드를 만들기 전에 대륙 스케치 여섯 개를 미리 볼 수 있습니다. 스케치를 보면 그 땅이 드러납니다. 하나를 고르면 그 시드와 설정을 쓰고, 마음에 드는 것들은 대기열에 추가할 수 있습니다. 지역이 만들어지면서 최종 해안선이 조금 달라질 수 있습니다.'''
+source = "f3ef7eb0311a71ca"
+text = '''생성하기 전에 여섯 개의 간단한 대륙 스케치를 미리 봅니다. 지형도 함께 표시됩니다. 하나를 골라 시드와 설정을 적용하거나 마음에 드는 대륙을 대기열에 넣으세요. 지역을 생성할 때 최종 해안선이 약간 이동할 수 있습니다.'''
 
 ["candidate_item"]
 source = "82a3979eef3cad60"
@@ -91,44 +223,44 @@ source = "dd95d861c51b5f8b"
 text = '''먼저 대기열에 월드를 추가하세요.'''
 
 ["queue_count"]
-source = "bc608dfbf45c2100"
-text = '''대기 중: {count}'''
+source = "a1602ae91079640e"
+text = '''대기열 {count}개'''
 
 ["queue_added"]
-source = "062d1d74e6832c40"
-text = '''대기열에 추가했습니다: 시드 {seed}'''
+source = "0d0d32a4c8623228"
+text = '''대기열에 추가함: 시드 {seed}.'''
 
 ["queue_duplicate"]
-source = "cc963cb486f50f9f"
-text = '''이 월드는 이미 대기열에 있거나 만드는 중입니다.'''
+source = "42f4cbd191956569"
+text = '''이 월드는 이미 대기열에 있거나 생성 중입니다.'''
 
 ["queue_follows"]
-source = "31f0553787b04419"
-text = '''만드는 중인 월드가 끝나면 대기열이 자동으로 시작됩니다.'''
+source = "8a9d195c0d3d25bd"
+text = '''현재 생성이 끝나면 대기열이 자동으로 시작됩니다.'''
 
 ["queue_remove"]
-source = "b7ff8baa60675423"
-text = '''대기열에서 빼기'''
+source = "c0b9d9e9ac1df5dc"
+text = '''대기열에서 제거'''
 
 ["queue_making"]
-source = "c5b71ca57f800d0a"
-text = '''지금 만드는 중'''
+source = "3607d4f487c6bde6"
+text = '''생성 중'''
 
 ["queue_failed_count"]
-source = "83f4e4bf337d63cb"
-text = '''만들지 못함: {count}'''
+source = "cd8f5051cba3686a"
+text = '''{count}개 실패'''
 
 ["queue_failed_hint"]
-source = "cc0fb58bc56dc804"
-text = '''만들지 못한 월드는 오류와 함께 대기열에 남고, 다음 월드가 시작됩니다. 다시 시도하려면 대기열을 실행하거나, 해당 월드를 대기열에서 빼세요.'''
+source = "0469ab19a564f45d"
+text = '''실패한 월드는 오류 메시지와 함께 대기열에 남고 다음 월드가 시작됩니다. 대기열을 실행해 다시 시도하거나 제거하세요.'''
 
 ["queue_all_failed"]
-source = "48e071ce6cca7cbf"
-text = '''월드 {count}개 중 하나도 만들지 못했습니다. 마지막 오류: {message}'''
+source = "a89ddf0c6a3ccf4e"
+text = '''월드 {count}개가 모두 실패했습니다. 마지막 오류: {message}'''
 
 ["finished_queue_failed"]
-source = "00c97fcbb87461c4"
-text = '''{seconds}초 만에 끝났습니다. 만들지 못함: {count}. 오류와 함께 대기열에 남아 있습니다.'''
+source = "33e128abf53b0a2b"
+text = '''{seconds}초 만에 완료. {count}개 실패(오류와 함께 대기열에 남음).'''
 
 ["game"]
 source = "5c412a262086b970"
@@ -143,12 +275,12 @@ source = "a4fe65264ef7dbb3"
 text = '''언어'''
 
 ["language.game"]
-source = "3bbba19c86874410"
-text = '''게임과 같게: {language}'''
+source = "4a82856f74b27748"
+text = '''게임과 같게({language})'''
 
 ["language.restart"]
-source = "0a1870181520b1b9"
-text = '''새 언어는 생성기를 다음에 실행할 때부터 적용됩니다.'''
+source = "88ac01f74d756b0c"
+text = '''다음에 시작할 때 적용됩니다.'''
 
 ["browse"]
 source = "93c6b664dce6c207"
@@ -191,32 +323,60 @@ source = "244bfdc5f13ec886"
 text = '''땅의 출처와 미리보기'''
 
 ["output"]
-source = "1eeb900ab78c39cb"
-text = '''저장 위치'''
+source = "b2439bcb8dee14b6"
+text = '''출력'''
 
 ["output_hint"]
-source = "fbb6fdcf5f923bd7"
-text = '''모든 월드는 라이브러리에 남습니다. 모드를 지금 EU5에 추가하거나, 나중을 위해 보관하거나, 다른 폴더에 사본을 저장하세요. 월드 파일에는 만드는 법과 지도가 들어 있습니다.'''
+source = "9d47ecf941c53083"
+text = '''모든 월드는 라이브러리에 저장됩니다. 지금 바로 모드를 EU5에 추가하거나, 나중에 쓰도록 두거나, 사본을 내보낼 수 있습니다. 월드 파일에는 레시피와 미리보기 지도가 담깁니다.'''
 
 ["queue_title"]
-source = "a27578fd3a7a3f5e"
-text = '''월드 여러 개 만들기'''
+source = "0314eb6ca964d894"
+text = '''일괄 생성'''
 
 ["queue_hint"]
-source = "55c445d7af0996fb"
-text = '''지금 설정을 대기열에 넣은 다음, 다음 월드의 시드나 옵션을 바꾸세요. 월드를 만드는 중에도 다음 월드를 준비해 넣을 수 있으며, 대기열은 자동으로 이어집니다. 그렇지 않으면 다 넣은 뒤에 대기열을 실행하세요.'''
+source = "b5945923c25afc52"
+text = '''현재 설정을 대기열에 넣은 뒤 다음 월드를 위해 시드나 옵션을 바꾸세요. 생성 중에도 계속 추가할 수 있으며 대기열이 순서대로 처리합니다.'''
 
 ["progress_details"]
 source = "a7d418eaf220511e"
 text = '''단계 자세히 보기'''
+
+["retry_new_seed"]
+source = "2f1784ddca3e3725"
+text = '''새 시드로 다시 시도'''
+
+["generation_unsupported_build"]
+source = "c3ee42b149e54a2b"
+text = '''이 버전의 Random New World는 설치된 EU5의 지도 파일을 지원하지 않습니다. 생성기를 업데이트하거나 지원되는 EU5 버전으로 전환하세요.'''
+
+["generation_sea_error"]
+source = "e9917a66d5e99e5a"
+text = '''일관된 해양 배치를 만들지 못했습니다. 세부 정보: {detail}'''
+
+["generation_file_error"]
+source = "76bc69a75e9faa6c"
+text = '''파일을 읽거나 쓸 수 없습니다. 경로, 권한, 디스크 공간을 확인하세요. 세부 정보: {detail}'''
+
+["generation_location_limit"]
+source = "e38283f1efad1e78"
+text = '''이 월드의 지역 수는 {count}개로 안전 상한인 {limit}개를 넘습니다. 고급에서 육지나 바다 지역 크기를 늘리거나 다른 시드를 시도하세요.'''
+
+["generation_river_error"]
+source = "c85902e49d50efe5"
+text = '''올바른 강망을 만들지 못했습니다. 세부 정보: {detail}'''
+
+["generation_unexpected_error"]
+source = "d376355ba7f23bd7"
+text = '''생성 중 예기치 않은 오류가 발생했습니다. 세부 정보: {detail}'''
 
 ["generation_install"]
 source = "ed7ffaf064794ac2"
 text = '''완성된 모드는 EU5 프로필에 추가됩니다.'''
 
 ["generation_keep"]
-source = "92b157d42d51b4a1"
-text = '''완성된 월드는 라이브러리에 남습니다.'''
+source = "90f345884324f5fb"
+text = '''완성된 월드는 라이브러리에 저장됩니다.'''
 
 ["generation_copy"]
 source = "c59824bd5b1eaa91"
@@ -231,19 +391,19 @@ source = "2764b4c1b7b57015"
 text = '''플레이하기 전에'''
 
 ["world_visibility_hint"]
-source = "6a31a45fb98a79a3"
-text = '''이 월드에만 적용됩니다. 다시 생성하지 않고 모드 그림과 국가 선택 지도를 갱신합니다. EU5가 변경 사항을 다시 불러오도록 주 메뉴에서 모드 관리자를 닫았다가 다시 여세요.'''
+source = "80fd0f758e93cedd"
+text = '''이 월드에만 적용됩니다. 다시 생성하지 않고 모드 미리보기 그림과 국가 선택 지도를 갱신합니다. 새로 불러오려면 EU5 주 메뉴에서 모드 관리자를 다시 여세요.'''
 
 ["visibility_updated"]
-source = "83ddb4528c0c8352"
-text = '''이 월드의 공개 여부를 변경했습니다. EU5가 변경 사항을 다시 불러오도록 주 메뉴에서 모드 관리자를 닫았다가 다시 여세요.'''
+source = "3f3b7702a9865ca4"
+text = '''표시 상태를 갱신했습니다. 새로 불러오려면 EU5 주 메뉴에서 모드 관리자를 다시 여세요.'''
 
 ["tab.tools"]
 source = "f692ca48462027a8"
 text = '''버전과 파일'''
 
 ["world_versions"]
-source = "7ce072f0da5cf56e"
+source = "8575fabb8fa63687"
 text = '''버전 만들기'''
 
 ["world_share"]
@@ -251,8 +411,8 @@ source = "39a5a934252b2aaa"
 text = '''공유와 내보내기'''
 
 ["world_details"]
-source = "29af469824c1ee6b"
-text = '''월드 정보와 검사'''
+source = "7533a6dd9cc15cf0"
+text = '''세부 정보 및 검증'''
 
 ["close"]
 source = "7d9eb7acb13e2462"
@@ -271,36 +431,36 @@ source = "0029a3aa08ba73e8"
 text = '''프로필 · {profile}'''
 
 ["game_missing"]
-source = "a61a4349f0cb79c8"
-text = '''EU5를 찾지 못했습니다. 월드 파일을 열어 지도를 보는 것은 여전히 가능하지만, 월드를 만들려면 게임 자체의 파일이 필요합니다. 설정을 열어 게임 폴더를 고르세요.'''
+source = "b68fc2b1c82b147d"
+text = '''EU5를 찾지 못했습니다. 월드 파일을 열어 지도를 볼 수는 있지만 생성하려면 게임 파일이 필요합니다. 설정에서 EU5 폴더를 지정하세요.'''
 
 ["profile_missing"]
-source = "b303732828e02c48"
-text = '''EU5 프로필을 찾지 못했습니다. 게임을 한 번 실행해 프로필을 만들거나, 설정에서 프로필 폴더를 고르세요.'''
+source = "38cca0eb49f3b114"
+text = '''EU5 프로필을 찾지 못했습니다. 게임을 한 번 실행해 만들거나 설정에서 프로필 폴더를 지정하세요.'''
 
 ["not_a_game"]
-source = "a17bf5986615747f"
-text = '''그 폴더는 EU5 설치 폴더가 아닙니다 (game/in_game/map_data 없음).'''
+source = "ad7475e1bbf027ac"
+text = '''올바른 EU5 폴더가 아닙니다(game/in_game/map_data 없음).'''
 
 ["not_a_profile"]
-source = "534de3c12b965d56"
-text = '''그 폴더는 없습니다.'''
+source = "3706cce557e5dd20"
+text = '''폴더가 존재하지 않습니다.'''
 
 ["lobby_cover"]
 source = "44c59194df93c574"
 text = '''로비에서 테라 인코그니타'''
 
 ["lobby_cover_about"]
-source = "5581fdbe9e88ca24"
-text = '''플레이 전에 생성된 땅을 가립니다'''
+source = "b6ca534fe259093d"
+text = '''플레이 전까지 생성된 땅 가리기'''
 
 ["lobby_cover_hint"]
-source = "337d031e6fe83e3e"
-text = '''국가 선택 지도와 이 월드의 그림에서 생성된 대륙을 테라 인코그니타로 가려, 플레이 전에는 보이지 않게 합니다. 체크를 해제하면 그곳에 표시됩니다. 나중에 월드 페이지에서 다시 만들지 않고 바꿀 수 있습니다.'''
+source = "9da58c81648c8ca6"
+text = '''플레이할 때까지 국가 선택 지도와 미리보기 그림에서 생성된 대륙을 테라 인코그니타로 가립니다. 다시 생성하지 않고 나중에 바꿀 수 있습니다.'''
 
 ["about_generator"]
-source = "5cb1898c7f0ebe50"
-text = '''Random New World는 EU5용 새 대륙을 생성합니다. 아메리카, 아프리카, 오세아니아를 따로 또는 함께 만들 수 있습니다. 만든 월드 하나하나가 완결된 모드입니다. 플레이하려면 플레이세트에서 체크하세요. 코드나 월드 파일을 공유할 수 있습니다. 생성기 자체는 켤 필요가 없습니다.'''
+source = "3e0e49df11c2f52a"
+text = '''EU5용 새 대륙(아메리카, 아프리카, 오세아니아)을 따로 또는 함께 생성합니다. 각 월드는 독립 모드이므로 플레이세트에서 활성화해 플레이하거나 코드나 월드 파일을 공유하세요. 이 생성기는 활성화할 필요가 없습니다.'''
 
 ["about"]
 source = "a26ed0ddb5a99c42"
@@ -319,8 +479,8 @@ source = "c6a7a9d0395ffb02"
 text = '''Europa Universalis V 절차적 대륙 생성기'''
 
 ["about_description"]
-source = "f5861d9ce4d4aa95"
-text = "Random New World는 Europa Universalis V에서 선택한 대륙(아메리카, 아프리카, 오세아니아)에 절차적 지리, 기후, 생태계, 강, 토착 문화 및 제국을 생성하고, 나머지 세계는 게임 그대로 유지합니다.\n\n생성된 각 세계는 완전한 독립 모드입니다. 플레이셋에서 활성화하여 플레이하세요. 세계 코드나 내보내기 파일을 공유할 수 있습니다."
+source = "703b26747df28ff5"
+text = "선택한 대륙(아메리카, 아프리카 또는 오세아니아)에 새로운 지형, 기후, 강, 사회를 생성하고 EU5 세계의 나머지는 그대로 유지합니다.\n\n각 월드는 독립 모드이므로 플레이세트에서 활성화해 플레이하거나 월드 코드나 내보낸 파일을 공유하세요."
 
 ["about_author"]
 source = "d95082a2ee57f3e4"
@@ -375,12 +535,12 @@ source = "df1ed7e861e234e5"
 text = '''{when} · {place}'''
 
 ["list.in_game"]
-source = "5cd2f5ec45977230"
+source = "a2c82bc6201f97e8"
 text = '''게임에 있음'''
 
 ["list.kept"]
-source = "20b0afe7382b5bc7"
-text = '''게임에 없음'''
+source = "4a9c1b80a92a8398"
+text = '''라이브러리에 있음'''
 
 ["list.code_only"]
 source = "31f2d67ab5545388"
@@ -391,7 +551,7 @@ source = "652aec2b439f9cc1"
 text = '''등록되지 않은 세계'''
 
 ["stray_line"]
-source = "3b35f49baee714a7"
+source = "d87a9e3fc4e0b472"
 text = '''{folder} · 게임에 있음'''
 
 ["type"]
@@ -403,16 +563,16 @@ source = "2bcaef12e98803f1"
 text = '''초대륙'''
 
 ["type.supercontinent.about"]
-source = "a66f7a8e65dd236c"
-text = '''섬 몇 개를 거느린 하나의 거대한 땅덩어리.'''
+source = "7ec5f8c540f164cf"
+text = '''작은 섬 몇 개를 낀 거대한 단일 대륙.'''
 
 ["type.continents"]
 source = "6c048f26d3b8b473"
 text = '''대륙'''
 
 ["type.continents.about"]
-source = "ed5cc238d29c1abb"
-text = '''아메리카처럼 지협으로 이어지는 경우가 많은 큰 대륙들과 섬들.'''
+source = "55c684bddce39b45"
+text = '''주로 지협으로 이어진 큰 대륙들과 주변 섬들.'''
 
 ["type.small_continents"]
 source = "9676e7e8b078ed3c"
@@ -427,40 +587,140 @@ source = "875b7406b52b0fa2"
 text = '''군도'''
 
 ["type.archipelago.about"]
-source = "e68ebd3c93716386"
-text = '''큰 섬 다섯에서 열하나와 작은 섬 여럿: 배의 세계입니다.'''
+source = "cba6bbd3bdf9eefe"
+text = '''5~11개의 큰 섬과 수많은 작은 섬들.'''
+
+["control.new_world.wall_allow_gaps"]
+source = "e0a2ff291ed6da8a"
+text = '''장벽 단절 허용'''
+
+["control.new_world.wall_allow_gaps.about"]
+source = "2e95e0f7653328b6"
+text = '''바다 통로와 섬이 장벽을 나눌 수 있게 합니다. 끊기지 않는 대륙을 원하면 끄세요.'''
+
+["type.wall"]
+source = "e302f89b5d80c74c"
+text = '''장벽'''
+
+["type.wall.about"]
+source = "aefa45ef4e57c799"
+text = '''가운데 산맥이 뻗은 남북 방향 대륙입니다. 틈을 허용하면 섬과 해협으로 갈라질 수 있습니다.'''
+
+["group.wall"]
+source = "e302f89b5d80c74c"
+text = '''장벽'''
+
+["control.new_world.wall_width_permille"]
+source = "7587d042711fcdc6"
+text = '''장벽 너비'''
+
+["control.new_world.wall_width_permille.about"]
+source = "13c7f9829aaa93c9"
+text = '''생성 영역 대비 최대 너비 비율입니다. 육지 할당량을 먼저 사용하므로 옆 대륙 공간이 줄어듭니다.'''
+
+["control.new_world.wall_position_permille"]
+source = "0dd527cf2049760f"
+text = '''장벽 위치'''
+
+["control.new_world.wall_position_permille.about"]
+source = "2ac9eb87ec4849ed"
+text = '''서쪽에서 동쪽 위치. 경로상의 보호된 섬을 피해 휘어집니다.'''
+
+["control.new_world.wall_coast_permille"]
+source = "8b5e30417714cb5b"
+text = '''해안 굴곡'''
+
+["control.new_world.wall_coast_permille.about"]
+source = "3028c1e364eba499"
+text = '''장벽을 따라 형성되는 만, 반도, 연안 섬의 굴곡 강도.'''
+
+["control.new_world.wall_ridge_permille"]
+source = "2b3a0d92299882f8"
+text = '''중앙 산맥'''
+
+["control.new_world.wall_ridge_permille.about"]
+source = "ecdb351016e099d2"
+text = '''종단 산맥의 높이.'''
+
+["type.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["type.omerika.about"]
+source = "4e1c842d7cf609c0"
+text = '''실제 아메리카의 큰 윤곽을 따르며 해안선, 지형, 강, 사회는 새로 생성합니다.'''
+
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''판타지 대륙'''
+
+["type.fantasy.about"]
+source = "46e538a242de8406"
+text = '''대륙 면적에 맞춘 들쭉날쭉한 해안선과 내해를 갖춘 손그림풍 대륙을 생성합니다. 약 30초 걸립니다.'''
+
+["group.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["control.new_world.template_permille"]
+source = "0b66c7a3f44045a2"
+text = '''아메리카와의 유사도'''
+
+["control.new_world.template_permille.about"]
+source = "d7b804fb4d6f8209"
+text = '''남북아메리카의 모양을 얼마나 따를지 정합니다. 낮은 값은 대략적인 윤곽만 남기고, 높은 값은 대륙 위치와 크기를 유지합니다. 해안선, 지형, 강은 항상 새로 생성됩니다.'''
+
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''판타지 대륙'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''판타지 형태'''
+
+["control.new_world.fantasy_permille.about"]
+source = "08944ea1f7d2b588"
+text = '''해안선을 생성된 판타지 대륙 형태에 가깝게 맞춥니다. 낮은 값은 살짝 반영하고, 100%는 월드 유형의 육지 비율을 유지한 채 형태를 바짝 따릅니다. 약 30초 걸립니다.'''
 
 ["type.islands"]
 source = "6cc98682072010a2"
 text = '''흩어진 섬'''
 
 ["type.islands.about"]
-source = "3dea08a0afa912dc"
-text = '''큰 땅덩어리 없이 작은 섬이 가득한 바다.'''
+source = "ebc2509e58958e05"
+text = '''큰 대륙 없이 작은 섬들이 흩어져 있습니다.'''
 
 ["type.random"]
 source = "67bc484430fe87ba"
 text = '''무작위'''
 
 ["type.random.about"]
-source = "ffef648f7e7c728b"
-text = '''여러 세계 유형 중 하나를 고를 때와 무작위 버튼을 누를 때마다 무작위로 뽑습니다. 고급 값은 뽑힌 유형의 값입니다.'''
+source = "6d5d26b4e216a7c7"
+text = '''선택하거나 '무작위'를 누를 때 월드 유형을 무작위로 고르고 해당 유형의 고급 설정을 사용합니다.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
 text = '''완전한 혼돈'''
 
+["randomize_settings"]
+source = "98f6600015a0966d"
+text = '''설정 다시 무작위 선택'''
+
+["randomize_settings.about"]
+source = "1fee245f3934f530"
+text = '''시드는 유지한 채 월드 유형과 고급 설정을 무작위로 고릅니다.'''
+
 ["type.chaos.about"]
-source = "4796005ed198012e"
-text = '''고를 때 세계 유형을 무작위로 뽑고, 고급 값도 모두 플레이 가능한 범위 안에서 무작위로 뽑습니다.'''
+source = "2d15c836e2630f2c"
+text = '''무작위 월드 유형을 고르고 모든 고급 설정을 플레이 가능한 범위 안에서 무작위로 정합니다.'''
 
 ["quick"]
 source = "b22d2b06765851eb"
 text = '''기본'''
 
 ["quick_hint"]
-source = "8c832a2fa2f25cec"
-text = '''여기서는 대략적인 균형을 고릅니다. 정확한 값은 고급에서 정할 수 있습니다.'''
+source = "93394a94cebae138"
+text = '''전체 균형은 여기서 맞추고 세부 값은 고급에서 다듬으세요.'''
 
 ["quick.custom"]
 source = "6cdfd271da635d49"
@@ -471,8 +731,8 @@ source = "b6baff9358ddd8f7"
 text = '''육지'''
 
 ["quick.land.about"]
-source = "52a229d1736ab6eb"
-text = '''대륙 영역 중 육지의 비율입니다. 육지가 많을수록 EU5가 받아들이는 32,000개 지역 안에 들도록 지역이 조금 커집니다.'''
+source = "586df98fd6ac4c17"
+text = '''대륙 영역 중 육지가 차지하는 비율. 육지가 많아지면 EU5의 지역 상한 32,000개에 맞추기 위해 지역 크기가 약간 커집니다.'''
 
 ["quick.land.little"]
 source = "117361268a0facb6"
@@ -491,8 +751,8 @@ source = "1e0a8378b7a75bd9"
 text = '''원주민'''
 
 ["quick.peoples.about"]
-source = "03c7422d54e23eec"
-text = '''대륙에 사는 민족의 수와 문화 중심지의 수입니다.'''
+source = "eb301d42713ac3f9"
+text = '''토착 민족과 문화 중심지의 수.'''
 
 ["quick.peoples.few"]
 source = "9a4303881564a221"
@@ -511,8 +771,8 @@ source = "04b3dcb87be3e083"
 text = '''원주민 국가'''
 
 ["quick.states.about"]
-source = "019db7cb7cc9699f"
-text = '''사람이 사는 땅 가운데 부족이 아닌 국가가 차지한 비율.'''
+source = "7c0108ede2dac85d"
+text = '''거주지 가운데 부족 대신 정착 국가가 차지하는 비율.'''
 
 ["quick.states.few"]
 source = "9a4303881564a221"
@@ -531,8 +791,8 @@ source = "492aaf62e6d759a9"
 text = '''비범한 민족'''
 
 ["quick.empires.about"]
-source = "da5a02b9e0acab8d"
-text = '''각 문화 중심지에서 특별한 발전 경로가 시작될 확률입니다. 대제국, 해양 연맹, 고지 연맹, 분열된 국가 또는 성스러운 중심지가 형성되어 1337년까지 존속할지는 역사에 따라 결정됩니다.'''
+source = "0d64e7c7641bb850"
+text = '''문화 중심지 주변에 주요 세력(대제국, 해양 동맹, 고원 연맹, 분열 왕국 또는 성지 중심)이 형성되어 1337년까지 존속할 확률.'''
 
 ["quick.empires.never"]
 source = "6300ef800bb88429"
@@ -555,8 +815,8 @@ source = "41942c9793d8f0ae"
 text = '''금과 은'''
 
 ["quick.wealth.about"]
-source = "95692635f7e43ddf"
-text = '''금, 은, 보석, 진주가 나오는 빈도.'''
+source = "3712cced1bebfec5"
+text = '''금, 은, 보석, 진주의 출현 빈도.'''
 
 ["quick.wealth.scarce"]
 source = "4a996fcca93fb323"
@@ -591,100 +851,692 @@ source = "f3380f7b44bd70af"
 text = '''붙여넣기'''
 
 ["code_hint"]
-source = "f72a2cc345363493"
-text = '''월드 코드를 붙여 넣으면 같은 계열의 생성기가 만든 똑같은 월드를 얻습니다.'''
+source = "7128eef87a7bf4eb"
+text = '''월드 코드를 붙여넣으면 호환되는 생성기 버전에서 같은 월드를 다시 만들 수 있습니다.'''
 
 ["other_version"]
-source = "cd4edd423d1119be"
-text = '''이 코드는 생성기 {made}에서 만들어졌습니다. 이것은 {current}이며, 이 코드로 다른 월드를 만듭니다. 원래 월드는 생성기 {made}에서 만들 수 있습니다.'''
+source = "db2d52c12be2b1f3"
+text = '''생성기 {made}에서 만듦(실행 중: {current}). 정확히 똑같이 만들려면 {made} 버전이 필요합니다.'''
 
 ["other_changes"]
-source = "cb6ba02bc1591efa"
-text = '''이 코드는 창에 보이지 않는 설정도 바꿉니다. 그 설정은 유지됩니다.'''
+source = "3821901ba4685abd"
+text = '''이 코드에는 숨겨진 설정이 들어 있으며 그대로 유지됩니다.'''
 
 ["needs_land_image"]
-source = "481f1651885f3db0"
-text = '''이 월드의 땅은 그림 위에 그려져 있습니다. '그림에서 땅 가져오기'로 그림을 고르세요.'''
+source = "4c05c6cd522292e5"
+text = '''이 월드는 사용자 지정 땅 그림을 사용합니다. '그림에서 땅 가져오기…'로 선택하세요.'''
 
 ["land_image"]
 source = "4b6ea32b544af5c3"
 text = '''그림에서 땅 가져오기…'''
 
 ["land_image_tip"]
-source = "702588360cbfabf5"
-text = '''직접 그렸거나 다른 곳에서 만든 땅 위에 세계를 만듭니다. 신세계 영역과 같은 비율의 그림에서 흰색은 육지, 검은색은 바다입니다. 색으로 지형을 표시합니다: 갈색은 산악, 금색은 고지대, 연두색은 저지대, 파란색은 호수입니다. 나머지는 그 위에 생성됩니다.'''
+source = "1e5b8ce2160da0b5"
+text = '''직접 만든 그림으로 월드를 생성합니다. 흰색은 땅, 검은색은 바다이며 신세계 가로세로 비율에 맞춥니다. 선택 색상: 갈색 = 산악, 금색 = 고지대, 연두색 = 저지대, 파란색 = 호수.'''
 
 ["land_template"]
 source = "ec4afdef9bceb8d5"
 text = '''견본 저장…'''
 
 ["land_template_tip"]
-source = "e071abeb98d87c91"
-text = '''게임 지도에서 신세계가 채울 수 있는 영역의 그림을 저장합니다. 아무 프로그램으로 땅을 그리세요: 육지는 흰색 또는 '그림에서 땅 가져오기'의 지형 색으로 칠합니다. 밝은 회색은 게임의 아메리카, 어두운 회색은 구세계의 섬 무리입니다.'''
+source = "bce98cb8663e8984"
+text = '''외부 편집기에서 그릴 수 있도록 플레이 가능 영역의 견본 그림을 내보냅니다. 땅을 흰색으로 칠하거나('그림에서 땅 가져오기…'의 지형 색상 사용) 그리세요. 밝은 회색은 원래 아메리카, 어두운 회색은 구세계 섬입니다.'''
 
 ["task.template"]
-source = "562fb1abc40a9754"
-text = '''견본을 그리는 중…'''
+source = "01644ddce624ce37"
+text = '''견본을 만드는 중…'''
 
 ["task.fantasy"]
-source = "e6a6e2a4b270091f"
-text = '''판타지 대륙을 만드는 중…'''
+source = "f5b582c168dfe4b2"
+text = '''판타지 대륙 생성 중…'''
 
 ["land_image_chosen"]
-source = "4d9e51e05f272e57"
-text = '''땅이 그림에 그려져 있습니다 ({id}).'''
+source = "71c0892911f7d52b"
+text = '''사용자 지정 땅 그림 사용 중({id}).'''
 
 ["land_image_of"]
-source = "5405514d126895f3"
-text = '''{continent}의 땅이 그림에 그려져 있습니다 ({id}).'''
+source = "0d223da2ed0a8338"
+text = '''{continent}에 사용자 지정 땅 그림 사용 중({id}).'''
 
 ["land_image_clear"]
-source = "925ff49784a59104"
-text = '''생성된 땅으로 돌아가기'''
+source = "120e5dc26aff33dd"
+text = '''자동 생성 땅 사용'''
 
 ["land_image_title"]
-source = "9fa18dec8f915068"
-text = '''땅 그림 고르기'''
+source = "d1d451e56cf4a4b5"
+text = '''땅 그림 선택'''
 
 ["land_image_files"]
-source = "63c1f6d6c9b93179"
-text = '''그림 (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)'''
+source = "8d94b0ba272e9fda"
+text = '''이미지(*.png *.jpg *.jpeg *.bmp *.tif *.tiff)'''
+
+["map.kept"]
+source = "ba18819aee307cb8"
+text = '''기본 게임 땅'''
+
+["map.kept_tip"]
+source = "52f009d48495adf7"
+text = '''지리적 기준을 위해 그대로 유지한 기본 게임 지역입니다. 이 땅의 생성 정보는 기록되지 않습니다.'''
+
+["sketch.open"]
+source = "cca4a3107781e368"
+text = '''대륙 스케치…'''
+
+["sketch.open_tip"]
+source = "3a6bb13b3c6dc705"
+text = '''서로 다른 시드로 여섯 개의 빠른 대륙 미리보기를 만들어 마음에 드는 것을 고릅니다. 몇 초밖에 걸리지 않습니다.'''
+
+["editor.real_americas"]
+source = "e20f61a6d6398e93"
+text = '''아메리카는 기본 게임 지형을 쓰므로 편집할 수 없습니다.'''
+
+["editor.not_drawn"]
+source = "d13c493cbc3567fb"
+text = '''{continent}은(는) 이 월드에서 생성하도록 설정되지 않았습니다.'''
+
+["editor.continent"]
+source = "099b592263a65c89"
+text = '''대륙'''
+
+["editor.continent_tip"]
+source = "ef9e7af86b474faf"
+text = '''{continent} 대륙 그리기'''
+
+["editor.sketch_composed"]
+source = "980dca4bc058ba10"
+text = '''여러 대륙이 켜져 있으면 스케치가 세계 전체를 보여 줍니다. '대륙 스케치…'에서 하나를 고르면 그 대륙을 여기서 초기 레이어로 씁니다.'''
+
+["editor.composed_start"]
+source = "3ab16a6201506b96"
+text = '''선택한 스케치'''
+
+["editor.world"]
+source = "0d852e2e112b9f63"
+text = '''세계에서의 위치'''
+
+["editor.world_tip"]
+source = "4db8e567c208331d"
+text = '''세계 지도에서 {continent} 캔버스가 놓이는 위치를 보여 줍니다. 회색 영역이 플레이 가능 영역입니다.'''
+
+["editor.world_tip_others"]
+source = "79164f2b3c0d4d2f"
+text = '''세계 지도에서 {continent} 캔버스가 놓이는 위치를 보여 줍니다. 밝은 회색은 플레이 가능 영역, 어두운 회색은 다른 생성 대륙입니다. '대륙 스케치…'로 미리 볼 수 있습니다.'''
+
+["editor.world_sketch"]
+source = "9018255d6a8001cb"
+text = '''선택한 스케치 위에 {continent} 캔버스 위치를 보여 줍니다. 다른 대륙은 스케치대로 남고 그림이 {continent}을(를) 대신합니다.'''
+
+["editor.open"]
+source = "60c0db7d7b3fb78e"
+text = '''땅 편집기…'''
+
+["editor.open_tip"]
+source = "fed33eb1345fcd9f"
+text = '''프리셋, 스케치 또는 그림에서 대륙의 해안선과 지형을 그리거나 가져옵니다.'''
+
+["editor.edit"]
+source = "8ac75fb959fa7d78"
+text = '''땅 편집기에서 열기'''
+
+["editor.title"]
+source = "741fe99063eb5947"
+text = '''땅 편집기'''
+
+["editor.preparing"]
+source = "9d9ec918e8f36204"
+text = '''지도 영역 준비 중…'''
+
+["editor.preparing_hint"]
+source = "aaeb4ae67033a604"
+text = '''처음 준비할 때는 몇 초가 걸리며 이후에는 캐시됩니다.'''
+
+["editor.loading"]
+source = "5bf832162def0251"
+text = '''캔버스 불러오는 중…'''
+
+["editor.failed"]
+source = "156cba02e7994e93"
+text = '''지도 영역을 준비하지 못했습니다.'''
+
+["editor.close"]
+source = "7d9eb7acb13e2462"
+text = '''닫기'''
+
+["editor.cancel"]
+source = "19766ed6ccb2f4a3"
+text = '''취소'''
+
+["editor.use"]
+source = "9648de1d008135aa"
+text = '''이 땅 사용'''
+
+["editor.use_tip"]
+source = "79d19cd784c7e1ef"
+text = '''이 대륙을 새 월드에 사용합니다.'''
+
+["editor.use_blocked"]
+source = "42bfc7e0b790b1e9"
+text = '''이 대륙은 아직 사용할 수 없습니다. 오른쪽의 검증 안내를 확인하세요.'''
+
+["editor.used"]
+source = "78613ec080594f3e"
+text = '''사용자 지정 대륙을 적용했습니다.'''
+
+["editor.undo"]
+source = "a8283ade31856f71"
+text = '''실행 취소'''
+
+["editor.redo"]
+source = "74273989b0966e23"
+text = '''다시 실행'''
+
+["editor.zoom_in"]
+source = "0e47f09a748fa132"
+text = '''확대'''
+
+["editor.zoom_out"]
+source = "bc7b631a689b45ca"
+text = '''축소'''
+
+["editor.zoom_fit"]
+source = "438c41a7af193cb5"
+text = '''캔버스 맞춤'''
+
+["editor.zoom_100"]
+source = "74cdbe70e394d004"
+text = '''실제 크기'''
+
+["editor.layer.drawing"]
+source = "97f2f346bf2e3324"
+text = '''그림 표시'''
+
+["editor.layer.americas"]
+source = "d6bd36af628fcb7b"
+text = '''기본 게임 땅 표시'''
+
+["editor.layer.islands"]
+source = "96afd066f2034165"
+text = '''구세계 섬 표시'''
+
+["editor.layer.margin"]
+source = "4af66c5358c80792"
+text = '''해안 여백 표시(빗금 띠 안의 땅은 잘립니다)'''
+
+["editor.tools"]
+source = "ea93d6a262ecb87a"
+text = '''도구'''
+
+["editor.tool.brush"]
+source = "8624ca0fcb3cd60d"
+text = '''붓'''
+
+["editor.tool.eraser"]
+source = "6471462f124447dd"
+text = '''지우개(레이어 지우기)'''
+
+["editor.tool.fill"]
+source = "033955d469b620d6"
+text = '''채우기'''
+
+["editor.tool.line"]
+source = "d7852cd0d2453e8c"
+text = '''선'''
+
+["editor.tool.rectangle"]
+source = "0306996228eb0b74"
+text = '''사각형'''
+
+["editor.tool.ellipse"]
+source = "cb1ee8cb964f2362"
+text = '''타원'''
+
+["editor.tool.move"]
+source = "cc38d49c0a730350"
+text = '''레이어 이동 및 크기 조절(Shift 키를 누르면 비율 고정 해제)'''
+
+["editor.tool.pan"]
+source = "bd5060ec884a0f6a"
+text = '''화면 이동(또는 Space 누르기)'''
+
+["editor.kinds"]
+source = "d283d09fcfd451b7"
+text = '''지형 유형'''
+
+["editor.kind.sea"]
+source = "76b3af333dbac074"
+text = '''바다'''
+
+["editor.kind.land"]
+source = "b6baff9358ddd8f7"
+text = '''육지'''
+
+["editor.kind.mountains"]
+source = "0e9b3aa04e8a8308"
+text = '''산악'''
+
+["editor.kind.highlands"]
+source = "42d6fd618932575d"
+text = '''고지대'''
+
+["editor.kind.lowlands"]
+source = "778543d86246f062"
+text = '''저지대'''
+
+["editor.kind.lake"]
+source = "52082793941524be"
+text = '''호수'''
+
+["editor.kind.sea.tip"]
+source = "f6697b1266acdfd0"
+text = '''바다: 아래 레이어를 덮어 만과 해협을 만듭니다'''
+
+["editor.kind.land.tip"]
+source = "a7719fb1210274a5"
+text = '''일반 땅: 고도는 생성기가 정합니다'''
+
+["editor.kind.mountains.tip"]
+source = "d54de29dd68ee877"
+text = '''산악: 산맥과 봉우리'''
+
+["editor.kind.highlands.tip"]
+source = "fb3aa629b9575d2e"
+text = '''고지대: 구릉과 고원'''
+
+["editor.kind.lowlands.tip"]
+source = "f06314b33fa64e13"
+text = '''저지대: 평원과 계곡'''
+
+["editor.kind.lake.tip"]
+source = "13a9eba05aad1358"
+text = '''호수: 땅으로 둘러싸인 내수'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''레이어'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''레이어 {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''새 레이어 (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''레이어 복제 (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "aca61a6e3bc4bf69"
+text = '''아래 레이어와 병합(Ctrl+E)'''
+
+["editor.layers.up"]
+source = "c87208b75bf5a95b"
+text = '''레이어 위로'''
+
+["editor.layers.down"]
+source = "0e2fb57f29cbec5b"
+text = '''레이어 아래로'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''레이어 삭제'''
+
+["editor.layers.drag"]
+source = "ef86a0ed928794a4"
+text = '''드래그하여 순서 변경'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''레이어 숨기기'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''레이어 표시'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''두 번 클릭해 이름 바꾸기'''
+
+["editor.layers.tip"]
+source = "49a161bde869d7fd"
+text = '''대륙, 산맥 또는 호수를 별도 레이어에 두고 이동 도구로 배치하세요. 생성할 때 보이는 레이어가 하나로 합쳐집니다.'''
+
+["editor.layers.hidden"]
+source = "dc57b2699647b615"
+text = '''현재 레이어가 숨겨져 있습니다. 그리려면 보이게 하세요.'''
+
+["editor.layers.full"]
+source = "b302cecbca07cf66"
+text = '''레이어는 최대 {count}개까지만 만들 수 있습니다.'''
+
+["editor.layers.cannot_merge"]
+source = "94da07b3c6ed9ef8"
+text = '''바로 아래에 있는 보이는 레이어로만 병합할 수 있습니다.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} 복사본'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''위치와 크기'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''왼쪽'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''위쪽'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''너비'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''높이'''
+
+["editor.layers.lock"]
+source = "c7548fc8f41bbb4a"
+text = '''가로세로 비율 잠금'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''원래 크기'''
+
+["editor.layers.fit"]
+source = "bc471e907347de71"
+text = '''영역에 맞춤'''
+
+["editor.size"]
+source = "1af851907331c0ed"
+text = '''크기'''
+
+["editor.on_ground"]
+source = "7a8e3dd0a4a2ad04"
+text = '''지형은 육지에만'''
+
+["editor.on_ground_tip"]
+source = "ac1e7c464089debf"
+text = '''산악, 고지대, 저지대를 기존 땅 위에만 칠합니다.'''
+
+["editor.filled"]
+source = "9c51d32381e7a045"
+text = '''채운 도형'''
+
+["editor.hint"]
+source = "c54975a98c007949"
+text = '''붓으로 땅을 그리거나 오른쪽에서 프리셋을 고르세요.'''
+
+["editor.start"]
+source = "4c89c604d6862a3f"
+text = '''땅 레이어 추가'''
+
+["editor.sketch_run"]
+source = "c5155b83bf3f8a52"
+text = '''대륙 스케치'''
+
+["editor.sketch_tip"]
+source = "9930aa1cdca3c41a"
+text = '''현재 설정으로 여섯 개의 빠른 대륙 스케치를 만듭니다.'''
+
+["editor.as_is"]
+source = "095ad69864c6ed28"
+text = '''원본 그림 그대로 사용…'''
+
+["editor.as_is_tip"]
+source = "b079e04254ea3f6e"
+text = '''여기서 편집하지 않고 외부 그림을 원본 해상도 그대로 사용합니다.'''
+
+["editor.drop"]
+source = "976b95bd0ab5fa5a"
+text = '''레이어로 추가하려면 그림을 끌어다 놓으세요'''
+
+["editor.reroll"]
+source = "fe223c925f14f43e"
+text = '''다시 굴리기'''
+
+["editor.reroll_tip"]
+source = "ee7c87b8ec898a4b"
+text = '''프리셋 모양 새로 만들기'''
+
+["editor.preset.supercontinent"]
+source = "2bcaef12e98803f1"
+text = '''초대륙'''
+
+["editor.preset.two_continents"]
+source = "3934912d7a602cf6"
+text = '''두 대륙'''
+
+["editor.preset.three_continents"]
+source = "1753319a67b38b62"
+text = '''세 대륙'''
+
+["editor.preset.archipelago"]
+source = "875b7406b52b0fa2"
+text = '''군도'''
+
+["editor.preset.island_chain"]
+source = "454d9384b30e78e4"
+text = '''섬 사슬'''
+
+["editor.preset.ring"]
+source = "b3f952e8b6787ce0"
+text = '''고리'''
+
+["editor.preset.crescent"]
+source = "f65678294f3b5f71"
+text = '''초승달'''
+
+["editor.preset.scattered"]
+source = "6cc98682072010a2"
+text = '''흩어진 섬들'''
+
+["editor.americas"]
+source = "a2284339a53f0ad9"
+text = '''원래 아메리카'''
+
+["editor.own.africa"]
+source = "4c9674d5b7597092"
+text = '''원래 아프리카'''
+
+["editor.own.oceania"]
+source = "048507696edde76b"
+text = '''원래 오세아니아'''
+
+["editor.group_ready"]
+source = "954f93fe1c66ae44"
+text = '''프리셋'''
+
+["editor.group_known"]
+source = "d2115035a6f5807d"
+text = '''알려진 땅'''
+
+["editor.group_sketches"]
+source = "1e0d3da863b2dcb0"
+text = '''스케치한 대륙'''
+
+["editor.land.westeros"]
+source = "93ceb9c21e57ccfc"
+text = '''웨스테로스'''
+
+["editor.land.tamriel"]
+source = "8f4cfa489e2b6b29"
+text = '''탐리엘'''
+
+["editor.land.kalimdor"]
+source = "cbaca2663cc1eacf"
+text = '''칼림도어'''
+
+["editor.land.ansalon"]
+source = "57db4d540d7253f0"
+text = '''안살론'''
+
+["editor.sketch"]
+source = "561bef5d36a97b04"
+text = '''스케치 {number}'''
+
+["editor.decorate"]
+source = "1500b943fcc83323"
+text = '''지형 추가'''
+
+["editor.decorate_tip"]
+source = "e8a7721191ca5e59"
+text = '''일반 땅 위에 산악, 고지대, 저지대, 호수를 별도 레이어로 생성합니다.'''
+
+["editor.add.mountains"]
+source = "2cf0cc0de2217709"
+text = '''산맥'''
+
+["editor.add.highlands"]
+source = "42d6fd618932575d"
+text = '''고지대'''
+
+["editor.add.lowlands"]
+source = "778543d86246f062"
+text = '''저지대'''
+
+["editor.add.lakes"]
+source = "ef4efa1111fdef42"
+text = '''호수'''
+
+["editor.decorate_run"]
+source = "e24246dc060701e2"
+text = '''지형 생성'''
+
+["editor.nothing_added"]
+source = "b8110c14a9e37958"
+text = '''지형을 추가할 일반 땅이 없습니다.'''
+
+["editor.check"]
+source = "68e1ca575295bb56"
+text = '''검증'''
+
+["editor.checking"]
+source = "ec963ffc911b8401"
+text = '''확인 중…'''
+
+["editor.check.land"]
+source = "2204bb569ce58543"
+text = '''땅이 캔버스의 {share}%를 차지합니다.'''
+
+["editor.check.share"]
+source = "857ab60c677fad4d"
+text = '''땅이 캔버스의 {share}%를 차지합니다({low}%~{high}% 사이여야 함).'''
+
+["editor.check.outside_all"]
+source = "a37523f92a0abce4"
+text = '''땅의 대부분이 플레이 가능 영역 밖이거나 해안 여백 안에 있습니다(유지: {kept}%). 빗금 테두리에서 떨어져 밝은 영역 안에 그리세요.'''
+
+["editor.check.lake_open"]
+source = "681def44ae2d55b3"
+text = '''호수 {count}개가 바깥 바다에 닿아 있습니다(원 표시). 호수를 땅으로 두르거나 바다로 칠하세요.'''
+
+["editor.check.dropped"]
+source = "b2a665ff073a14bb"
+text = '''땅의 {dropped}%가 플레이 가능 영역 밖이거나 해안 여백에 있어 잘립니다.'''
+
+["editor.check.specks"]
+source = "fa3a640e7e28bb76"
+text = '''최소 크기보다 작은 섬 {count}개가 제거됩니다.'''
+
+["editor.check.islands"]
+source = "e438741393c4d1bd"
+text = '''구세계 섬 무리 {count}개가 땅과 겹쳐 가까운 바깥 바다로 옮겨집니다.'''
+
+["editor.picture"]
+source = "1aa4cb0bcca76e92"
+text = '''그림'''
+
+["editor.fantasy_head"]
+source = "f5ae32209a7f5ff7"
+text = '''판타지 대륙'''
+
+["editor.fantasy_about"]
+source = "7f2c2556cf995e34"
+text = '''들쭉날쭉한 해안과 내해를 갖춘 고유한 대륙 모양을 만들어 플레이 가능 영역 레이어로 추가합니다.'''
+
+["editor.fantasy"]
+source = "7dc3498445bf2860"
+text = '''판타지 대륙 생성'''
+
+["editor.fantasy_tip"]
+source = "a87046c72596d4d0"
+text = '''약 30초 걸리며 누를 때마다 새 모양을 만듭니다.'''
+
+["editor.fantasy_stop"]
+source = "4381ce637200f0b8"
+text = '''중지({percent}%)'''
+
+["editor.fantasy_layer"]
+source = "281931cb5cd46686"
+text = '''판타지 대륙 {seed}'''
+
+["editor.fantasy_missing"]
+source = "c6f056d2c06c0131"
+text = '''이 빌드에서는 판타지 대륙 생성을 사용할 수 없습니다.'''
+
+["editor.import"]
+source = "dd1067f574a654e4"
+text = '''레이어로 그림 가져오기…'''
+
+["editor.export"]
+source = "02fd1663612c2078"
+text = '''그린 내용 내보내기…'''
+
+["editor.clear"]
+source = "e26207bab58b6279"
+text = '''캔버스 비우기'''
+
+["editor.fit.stretched"]
+source = "b0b79131a2ef0d7a"
+text = '''캔버스에 맞춰 그림을 늘렸습니다.'''
+
+["editor.fit.centered"]
+source = "d9036729d065059f"
+text = '''캔버스 가운데에 그림을 맞췄습니다(가로세로 비율 다름).'''
+
+["editor.keys"]
+source = "aacd31100adea9f2"
+text = '''B 붓 · E 지우개 · G 채우기 · V 레이어 이동 · 1–6 지형 · [ ] 크기 · 우클릭 스포이드 · Space 화면 이동'''
 
 ["rolled_code"]
-source = "c7a2542a82443e5b"
-text = '''이것은 그 대륙의 한 버전입니다: 다시 만든 부분 - {parts}.'''
+source = "feff0f53a1d954e9"
+text = '''이 대륙 버전: {parts} 다시 생성.'''
 
 ["bad_seed"]
-source = "44ef600e2e130e3a"
-text = '''시드는 0부터 18446744073709551615까지의 정수입니다.'''
+source = "6eded17d669a78be"
+text = '''시드는 0에서 18446744073709551615 사이의 정수여야 합니다.'''
 
 ["customize"]
 source = "c5276e27afba47df"
 text = '''사용자 지정'''
 
 ["customize_hint"]
-source = "c8bba9279cdcb41b"
-text = '''여기 있는 값은 무엇이든 플레이할 수 있는 월드를 만듭니다. 기이한 모양도, 부족한 금도 마음대로 고르세요. 범위는 생성기나 게임이 망가지기 직전에서 멈춥니다.'''
+source = "eeaeb6931cc79359"
+text = '''이 범위 안의 값은 모두 플레이 가능한 월드를 만듭니다. 생성이나 게임이 망가지는 지점에서 범위가 제한됩니다.'''
 
 ["customized"]
-source = "8b46c6074c90a678"
-text = '''월드 종류에서 바뀐 값: {count}'''
+source = "9c11ed14f0b3ae88"
+text = '''바뀐 값: {count}'''
 
 ["untested"]
 source = "089b71123d238bd4"
 text = '''검증 안 됨'''
 
 ["untested_notice"]
-source = "8471a4d9a051d766"
-text = '''일부 값이 검증된 범위를 벗어났습니다.'''
+source = "0fa0ab410239644d"
+text = '''일부 값이 시험된 범위를 벗어납니다.'''
 
 ["reset"]
 source = "daee7606b339f3c3"
 text = '''초기화'''
 
 ["reset_all"]
-source = "ca6a476ace72d566"
-text = '''모두 월드 종류로 되돌리기'''
+source = "d78880706ecf9007"
+text = '''모두 월드 유형 기본값으로 초기화'''
 
 ["group.land"]
 source = "e2c1842113819854"
@@ -697,6 +1549,70 @@ text = '''지도'''
 ["group.peoples"]
 source = "6dba535c0de36030"
 text = '''민족'''
+
+["group.resources"]
+source = "e89b30aa1dc30a6a"
+text = '''자원'''
+
+["group.resources.about"]
+source = "fc2206254ef4d13c"
+text = '''상대적인 배치 가중치입니다. 1×는 기본 게임의 빈도를 사용하고 0은 자원을 제외합니다. 기후와 지형도 계속 배치에 영향을 줍니다. 한 자원을 늘리면 다른 자원이 차지할 장소가 줄지만 장소별 생산량은 바뀌지 않습니다. 활성화된 자원 중 장소에 적합한 것이 없으면 생성이 중단됩니다.'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''비고유 자원'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''기본 게임에서 이 대륙에 없는 자원입니다. 0×보다 높이면 전 세계의 기후와 지형 기준에 따라 배치됩니다.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''전 세계 모든 자원'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''개별 자원은 고급 탭에서 설정'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "이 대륙 고유의 자원뿐만 아니라 기본 게임의 전 세계 자원이 알맞은 기후와 지형에 맞춰 등장할 수 있게 합니다.\n\n이 대륙에 없는 자원을 포함해 개별 자원을 ‘고급’ 탭의 ‘자원’에서 추가하거나 조정할 수도 있습니다."
+
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''시나리오'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''기본 시작 연도 또는 시나리오 모드.'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''시나리오'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''이 월드가 대상으로 할 시작 연도 또는 대형 모드를 선택하세요.'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''바닐라 (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''기본 EU5 1337년 시작(아프리카와 오세아니아 생성 선택 가능).'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "8670ec4fb34f465e"
+text = '''1444 — The Dawn of Discovery 모드 호환 모드(아메리카, 아프리카, 오세아니아의 모든 조합 지원).'''
+
+["scenario.mod_warning"]
+source = "76e0d940120bcad8"
+text = '''생성하기 전에 {mod}이(가) Steam 창작마당에서 이미 다운로드되어 있어야 하며, 이후 플레이세트에서 이 월드 위에 활성화해야 합니다.'''
 
 ["control.new_world.land_permille"]
 source = "b6baff9358ddd8f7"
@@ -711,8 +1627,24 @@ source = "d70604e843046137"
 text = '''권장'''
 
 ["control.new_world.expand_oceans.info"]
-source = "33baefdfaf77a7d2"
-text = "신세계의 생성 공간을 넓혀 대륙이 아메리카의 윤곽에 얽매이지 않게 합니다. 구세계는 보존되며, 길을 막는 섬은 그대로 있거나 빈 바다로 옮겨집니다.\n\n땅이 구세계의 해안에 몰린다면 이 옵션을 끄지 말고 고급(땅과 바다)에서 '유지한 해안과의 거리'를 높이세요. 땅의 양은 그대로 둔 채 땅이 바다 한가운데로 옮겨 가며, 대륙은 어떤 모양이든 자유롭게 가질 수 있습니다. 옵션을 끄면 신세계가 아메리카를 둘러싼 원래의 띠 안으로 제한됩니다."
+source = "fd2afca8de86979d"
+text = "대륙이 원래 아메리카 띠에만 갇히지 않도록 신세계 영역을 넓힙니다. 경로에 있는 구세계 섬은 그대로 남거나 트인 바다로 옮겨집니다.\n\n땅이 구세계 해안에 너무 몰리면 이 옵션을 켠 채 고급(땅과 바다)에서 '유지한 해안과의 거리'를 높이세요. 육지 면적을 줄이지 않고 대륙을 바다 한가운데로 밀어냅니다. 끄면 신세계가 원래 아메리카 띠 안에 제한됩니다."
+
+["part.resources.real"]
+source = "ac1fdfa1b36d1de3"
+text = '''실제 아메리카를 유지할 때는 자원을 다시 생성할 수 없습니다.'''
+
+["control.new_world.keep_geography"]
+source = "e0e1cb42b1884575"
+text = '''실제 아메리카 유지'''
+
+["control.new_world.keep_geography.about"]
+source = "8a604db947b5994e"
+text = '''민족만'''
+
+["control.new_world.keep_geography.info"]
+source = "33322226bcd74b7e"
+text = '''원래 아메리카 지형을 그대로 유지하고 토착 국가, 문화, 종교, 역사, 법률만 생성합니다. 땅, 바다, 지도, 자원 설정은 적용되지 않으며 로비에서 아메리카가 가려지지 않습니다.'''
 
 ["control.new_world.reveal_at_start"]
 source = "e1c28d96cc9cb7ce"
@@ -723,139 +1655,139 @@ source = "ed8a19dd636b4dba"
 text = '''멀티플레이용'''
 
 ["control.new_world.reveal_at_start.info"]
-source = "e793d3ba514a2204"
-text = '''캠페인을 시작할 때 각 플레이어의 국가가 이 생성된 대륙의 모든 지역(육지와 바다)을 발견하므로, 모든 플레이어가 첫날부터 그 대륙을 볼 수 있습니다. 컴퓨터가 조종하는 국가는 이를 받지 못하며, 게임에서처럼 탐험으로 찾습니다. 기본값은 꺼짐이며, 이 경우 대륙은 모두가 발견하기를 기다립니다. 아메리카의 경우 신대륙 발견을 알리는 게임 고유의 이벤트는 이미 발견이 이루어졌으므로 발생하지 않습니다.'''
+source = "8b4126b8140d240c"
+text = '''캠페인 시작 시 모든 인간 플레이어에게 이 대륙(땅과 바다)을 공개합니다. AI 국가는 평소처럼 탐험합니다. 기본값은 끔입니다. 아메리카에서는 기본 게임의 발견 이벤트가 발생하지 않습니다.'''
 
 ["control.new_world.land_permille.about"]
-source = "37136e1c0e9c9395"
-text = '''대륙 영역 중 육지의 비율입니다.'''
+source = "73634aba8a71e518"
+text = '''대륙 영역에서 땅이 차지하는 비율.'''
 
 ["control.new_world.centre_permille"]
 source = "a12b6888de34bbf6"
 text = '''유지한 해안과의 거리'''
 
 ["control.new_world.centre_permille.about"]
-source = "40ce2903abaf6b41"
-text = '''높을수록 땅이 영역의 가운데에 가깝게, 주변에 유지한 해안에서 멀리 놓입니다. 땅의 양은 바뀌지 않습니다. 장벽은 이를 무시합니다.'''
+source = "69e637930a4988a2"
+text = '''땅의 양을 바꾸지 않고 유지한 해안에서 멀리, 영역 중심 쪽으로 땅을 밉니다. 장벽에서는 무시됩니다.'''
 
 ["control.new_world.feature_px"]
 source = "cd947acb27155143"
 text = '''땅덩어리 크기'''
 
 ["control.new_world.feature_px.about"]
-source = "3002a5e7a5190fb3"
-text = '''크게: 큰 땅덩어리 몇 개. 작게: 섬 여러 개.'''
+source = "0a0b0bfe4d6d3c33"
+text = '''클수록: 수가 적고 큰 대륙. 작을수록: 더 많은 섬.'''
 
 ["control.new_world.min_island_px"]
 source = "106d0e95fe3fe013"
 text = '''가장 작은 섬'''
 
 ["control.new_world.min_island_px.about"]
-source = "ea723d77a203225f"
-text = '''이보다 작은 섬은 가라앉습니다.'''
+source = "01dbd3ef8784b94d"
+text = '''이보다 작은 섬은 제거됩니다.'''
 
 ["control.new_world.persistence_permille"]
 source = "86bba0d82da6f0d5"
 text = '''들쭉날쭉한 해안'''
 
 ["control.new_world.persistence_permille.about"]
-source = "de94bac1d3657790"
-text = '''높을수록 해안이 더 들쭉날쭉하고 작은 섬이 많아집니다.'''
+source = "4b973e14dac6d465"
+text = '''높을수록 해안선이 거칠어지고 작은 섬이 많아집니다.'''
 
 ["control.new_world.octaves"]
 source = "f60e7523e64525bf"
 text = '''해안 세부'''
 
 ["control.new_world.octaves.about"]
-source = "09cde1b5a935f8c7"
-text = '''해안선 세부의 층 수.'''
+source = "917a5efc38af307d"
+text = '''해안선 세부 묘사에 쓰는 노이즈 겹 수.'''
 
 ["control.new_world.max_lake_px"]
 source = "3e9700a12bd157d6"
 text = '''가장 큰 호수'''
 
 ["control.new_world.max_lake_px.about"]
-source = "3e480673a7b85569"
-text = '''대략 이 크기까지의 호수를 만듭니다. 큰 폐쇄 분지에는 내해가 생길 수 있습니다.'''
+source = "42de02f81d3aaa93"
+text = '''최대 호수 크기. 크게 둘러싸인 분지는 내해가 될 수 있습니다.'''
 
 ["control.new_world.wasteland_permille"]
 source = "4b415ab1819fb1f6"
 text = '''황무지'''
 
 ["control.new_world.wasteland_permille.about"]
-source = "7f15f21996df4288"
-text = '''아무도 정착할 수 없는 땅의 비율.'''
+source = "ab2f03accd4a9311"
+text = '''지나갈 수 없는 황무지 비율.'''
 
 ["control.new_world.precious_permille"]
 source = "1c32df89f67a4e86"
 text = '''금, 은, 보석'''
 
 ["control.new_world.precious_permille.about"]
-source = "627e955417cf6795"
-text = '''금, 은, 보석, 진주가 나오는 빈도입니다. 100 %는 게임과 같은 빈도입니다.'''
+source = "12cbcc5d34733478"
+text = '''금, 은, 보석, 진주 출현 빈도(100%가 기본 게임 기준).'''
 
 ["control.new_world.location_px"]
 source = "f9e8850d8a95bc43"
 text = '''지역 크기'''
 
 ["control.new_world.location_px.about"]
-source = "748f1d4ff3cd8629"
-text = '''작을수록 지역이 많아집니다. EU5는 모두 합쳐 약 32,000개 지역을 감당하며, 그보다 많은 월드는 생성기가 거부합니다.'''
+source = "ec9c54ee933e7ed9"
+text = '''값이 작을수록 지역이 많아집니다. EU5는 총 ~32,000개 지역까지 지원하며 넘으면 생성이 중단됩니다.'''
 
 ["control.new_world.sea_zone_px"]
 source = "cce5eac2b6b2bfac"
 text = '''해역 크기'''
 
 ["control.new_world.sea_zone_px.about"]
-source = "6b2ccfa728d8af25"
-text = '''작을수록 해역이 많아집니다.'''
+source = "82af74847f30e719"
+text = '''값이 작을수록 해역이 많아집니다.'''
 
 ["control.new_world.province_size"]
 source = "02583edafee78ebf"
 text = '''주당 지역 수'''
 
 ["control.new_world.province_size.about"]
-source = "8d7d49eb6f791144"
-text = '''주 하나를 이루는 지역의 수.'''
+source = "c3052381d0333805"
+text = '''주 하나당 목표 지역 수.'''
 
 ["control.natives.population_permille"]
 source = "5b828861aec15d60"
 text = '''인구'''
 
 ["control.natives.population_permille.about"]
-source = "4fefa6c8a3b34b3a"
-text = '''생성된 땅에 사는 인구입니다. 100 %는 게임 자체의 지역당 인구와 같습니다.'''
+source = "4370697bbc6cbc26"
+text = '''생성된 땅의 인구 밀도(100%가 기본 게임 기준).'''
 
 ["control.natives.peasant_peak_permille"]
 source = "3c4a12b1562b26cc"
 text = '''농민 비율'''
 
 ["control.natives.peasant_peak_permille.about"]
-source = "e1cd0bb7adbe7f1e"
-text = '''사회 복잡성이 최대일 때 각 거주지 인구에서 농민이 차지할 수 있는 상한입니다. 국가 영토 밖을 포함한 모든 거주지에 적용됩니다. 사회가 덜 복잡하거나 농경에 덜 적합한 곳일수록 부족민이 더 많습니다. 총인구와 국가의 농업 지원 기준은 바뀌지 않습니다.'''
+source = "f6d0ef4f763ae307"
+text = '''사회 발전이 정점일 때 거주 지역에서 농민이 차지할 수 있는 최대 비율. 덜 발전했거나 농사가 불리한 곳은 더 부족적으로 남습니다. 총인구와 국가 형성의 농업 기준치는 바뀌지 않습니다.'''
 
 ["control.natives.state_share_permille"]
 source = "827b094c2b486457"
 text = '''국가의 땅'''
 
 ["control.natives.state_share_permille.about"]
-source = "d403f6c7489f62e8"
-text = '''원주민 국가에 배정할 거주지의 목표 비율 (바닐라: 11 %). 농업과 인구가 국가를 뒷받침하지 못하는 곳에서는 실제 비율이 더 낮을 수 있습니다.'''
+source = "3e00b934546a4174"
+text = '''거주지 가운데 토착 국가가 차지하는 목표 비율(기본 게임: 11%). 농업이나 인구가 국가를 지탱할 수 없는 곳에서는 실제 비율이 낮아질 수 있습니다.'''
 
 ["control.natives.state_spread_permille"]
 source = "8f96ec1c6d41080e"
 text = '''외딴 국가'''
 
 ["control.natives.state_spread_permille.about"]
-source = "a5e368305d5e52f0"
-text = '''국가의 땅 가운데 큰 중심지에서 떨어진 작은 국가 무리에 속한 비율 (원래 게임 1337년: 약 15 %).'''
+source = "f9de5f819dd09dce"
+text = '''주요 중심지에서 떨어진 외딴 국가들이 차지하는 국가 영토 비율(기본 게임 1337년: 약 15%).'''
 
 ["control.natives.organized_permille"]
 source = "f5701b4e75bb0076"
 text = '''조직된 민족'''
 
 ["control.natives.organized_permille.about"]
-source = "6321734327f6764c"
+source = "8fe4ab7408ce4f58"
 text = '''부족으로 조직된 문화의 비율.'''
 
 ["control.natives.hearths_per_10k"]
@@ -863,48 +1795,48 @@ source = "fd978882c9d4343d"
 text = '''문화의 발상지'''
 
 ["control.natives.hearths_per_10k.about"]
-source = "071bc7006ab66c63"
-text = '''지역 1만 개당 오래된 문화 중심지 수. 국가는 그 주위에서 자라납니다.'''
+source = "23457b6f935404f3"
+text = '''지역 10,000개당 문화 중심지 수. 국가는 주로 그 주변에 형성됩니다.'''
 
 ["control.natives.culture_locations"]
 source = "22cd15ccfd172dca"
 text = '''문화 크기'''
 
 ["control.natives.culture_locations.about"]
-source = "c66e7ad7d8982807"
-text = '''문화 하나의 평균 지역 수.'''
+source = "eca4a30fc5e3f130"
+text = '''문화 하나당 평균 지역 수.'''
 
 ["control.natives.religion_locations"]
 source = "6b57337037e9608e"
 text = '''종교 크기'''
 
 ["control.natives.religion_locations.about"]
-source = "2ab84225cb22d337"
-text = '''종교 하나의 평균 지역 수.'''
+source = "fec318b8b40e41d8"
+text = '''종교 하나당 평균 지역 수.'''
 
 ["control.natives.tribe_locations"]
 source = "230525cb0038444c"
 text = '''부족 크기'''
 
 ["control.natives.tribe_locations.about"]
-source = "67fc7774a8ba3e94"
-text = '''부족 하나의 평균 지역 수.'''
+source = "216f2f33cccd7526"
+text = '''부족 하나당 평균 지역 수.'''
 
 ["control.natives.empire_permille"]
 source = "492aaf62e6d759a9"
 text = '''비범한 민족'''
 
 ["control.natives.empire_permille.about"]
-source = "da5a02b9e0acab8d"
-text = '''각 문화 중심지에서 특별한 발전 경로가 시작될 확률입니다. 대제국, 해양 연맹, 고지 연맹, 분열된 국가 또는 성스러운 중심지가 형성되어 1337년까지 존속할지는 역사에 따라 결정됩니다.'''
+source = "0d64e7c7641bb850"
+text = '''문화 중심지 주변에 주요 세력(대제국, 해양 동맹, 고원 연맹, 분열 왕국 또는 성지 중심)이 형성되어 1337년까지 존속할 확률.'''
 
 ["control.natives.state_locations"]
 source = "f02a5b0258f32933"
 text = '''국가 크기'''
 
 ["control.natives.state_locations.about"]
-source = "55dbb684b36e32f9"
-text = '''원주민 국가 하나의 평균 지역 수.'''
+source = "31ade1218638da0f"
+text = '''토착 국가 하나당 평균 지역 수.'''
 
 ["unit.percent"]
 source = "e97d7e5f669ea3fa"
@@ -923,8 +1855,8 @@ source = "e3b0c44298fc1c14"
 text = ''''''
 
 ["install"]
-source = "6f9a79fcb2631bc9"
-text = '''완성되면 게임에 추가'''
+source = "6b09c8a346d328c9"
+text = '''완료 후 EU5에 추가'''
 
 ["generate"]
 source = "49e49bb4401e67bd"
@@ -947,11 +1879,11 @@ source = "e20846d20bcd60f0"
 text = '''준비됨.'''
 
 ["running"]
-source = "b87aac63638e00ec"
-text = '''작업 중: {stages}'''
+source = "c6d1c7be8fac8901"
+text = '''실행 중: {stages}'''
 
 ["eta"]
-source = "fb8476b38ef48519"
+source = "16bb539435e6e978"
 text = '''약 {time} 남음'''
 
 ["finished"]
@@ -959,76 +1891,76 @@ source = "c15031f5b768b892"
 text = '''{seconds}초 만에 끝났습니다.'''
 
 ["failed"]
-source = "b050917e5e3b9da2"
-text = "실패했습니다: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "실패: {message}\n\n{report_hint}"
 
 ["report_hint"]
-source = "971e4fa23733b587"
-text = '''알려 주시려면 설정을 열고 '진단 정보 저장'을 누르세요.'''
+source = "fb95ebb054a2ef6f"
+text = '''버그를 신고하려면 설정을 열고 '진단 정보 저장'을 누르세요.'''
 
 ["error_world_file"]
-source = "626c100184b9a4cf"
-text = '''이 파일은 쓸 수 없습니다. 손상되었거나 월드 파일이 아닙니다. ({detail})'''
+source = "07f42597c4c0957f"
+text = '''잘못되었거나 손상된 월드 파일입니다({detail}).'''
 
 ["error_settings"]
-source = "f1edf544f93508bb"
-text = '''이 설정은 쓸 수 없습니다. ({detail})'''
+source = "60b59e098ad0d400"
+text = '''잘못된 설정입니다({detail}).'''
 
 ["cancelled"]
-source = "1e1e9d54a0a12f87"
-text = '''취소했습니다. 게임에는 아무것도 바뀌지 않았습니다.'''
+source = "1a7360e88f1f207a"
+text = '''취소되었습니다. 게임 파일은 바뀌지 않았습니다.'''
 
 ["ready_no_game"]
-source = "fbbc35b197ae01d4"
-text = '''먼저 설정에서 게임 폴더를 고르세요.'''
+source = "9f186ef26c6cbf87"
+text = '''먼저 설정에서 EU5 폴더를 지정하세요.'''
 
 ["ready_no_profile"]
-source = "5410df6eb3b98906"
-text = '''설정에서 프로필을 고르거나, 게임에 추가하기를 끄세요.'''
+source = "9c5cdda55403b854"
+text = '''설정에서 EU5 프로필을 고르거나 '완료 후 EU5에 추가'를 끄세요.'''
 
 ["ready_busy"]
-source = "3d09fa493c04b1f7"
+source = "a6f1d68170c82104"
 text = '''생성기가 작업 중입니다.'''
 
 ["too_many_locations"]
-source = "b4a78edf445b4075"
-text = '''이 월드는 지역이 약 {count}개가 됩니다. EU5는 약 32,000개를 감당하며, 생성기는 {budget}개 미만으로 유지합니다. 지역이나 해역 크기를 키우거나 육지를 줄이세요.'''
+source = "163ec174372081a8"
+text = '''예상 지역 수 {count}개가 안전 상한 {budget}개(EU5 최대 약 32,000개)를 넘습니다. 지역이나 해역 크기를 키우거나 땅을 줄이세요.'''
 
 ["outside_range"]
-source = "2ed39ef60bd66af6"
-text = '''이 코드는 생성기가 허용하는 범위를 넘는 값을 설정합니다: {names}.'''
+source = "024b968125f447ee"
+text = '''허용 범위를 벗어난 값: {names}.'''
 
 ["estimate"]
-source = "8141923fca351c19"
-text = '''전 세계 총합: 약 {count}개 지역 (EU5 엔진 한도: ~32,000).'''
+source = "ea08d3ee81c58e51"
+text = '''세계 합계: 약 {count}개 지역(EU5 상한: 약 32,000개).'''
 
 ["estimate_tip"]
-source = "8ee429c8b642b1d2"
-text = "EU5에서 지역(Location)은 육지 프로빈스뿐만 아니라 전 세계의 해역과 호수를 포함합니다(대부분은 게임 그대로 유지되는 땅에 속함).\n\n게임 엔진은 16비트 인덱스(최대 약 32,767개)를 사용하므로, 충돌을 방지하기 위해 생성기는 총합을 31,200개 미만으로 안전하게 유지합니다.\n\n'육지 많음'을 선택했을 때 지역 수가 줄어들 수 있는 이유:\n해역 또한 지역으로 계산됩니다. 육지가 많아지면 바다 면적이 줄어들어(해역 수 감소) 필요한 해역이 적어지며, 거대한 대륙이 엔진 한도를 넘지 않도록 육지 격자 크기가 자동으로 커집니다. 따라서 전체 지역 수가 줄어들 수 있으며, 이는 정상적인 지도 예산 조율이며 오류가 아닙니다."
+source = "bf996798ed6ff7b8"
+text = "EU5는 지도 전체의 육지 지역, 해역, 호수를 함께 셉니다(대부분 구세계에 있음). 엔진이 16비트 색인(최대 약 32,767)을 쓰므로 생성기는 31,200개 미만으로 유지합니다.\n\n땅이 늘어나면 해역용 바다가 줄어들고 상한을 맞추기 위해 육지 지역이 자동으로 커지므로 전체 지역 수는 오히려 줄 수 있습니다."
 
 ["name_hint"]
-source = "453d4a9fcef62708"
-text = '''이 월드의 이름 (최대 {limit}자)'''
+source = "96b8751816ffcc78"
+text = '''월드 이름(최대 {limit}자)'''
 
 ["retitle_later"]
-source = "4bfbafc4c2ab883b"
-text = '''이름을 저장했습니다. 지금은 게임이 이 월드의 파일을 쓰고 있으므로, 월드를 다시 추가하면 모드 목록에 이름이 나타납니다.'''
+source = "d149eb638edaee4a"
+text = '''이름을 저장했습니다. EU5가 이 모드 파일을 사용 중이라 새 이름은 다시 설치한 뒤 표시됩니다.'''
 
 ["preview_hidden"]
-source = "8862387a4461b924"
-text = '''생성된 땅이 미지의 땅으로 가려져 있습니다.'''
+source = "55c83e24e9fe2de5"
+text = '''생성된 땅이 테라 인코그니타로 가려져 있습니다.'''
 
 ["preview_shown"]
-source = "2e1547f1f7dc4cf9"
+source = "ee6c26fa44fc1c99"
 text = '''생성된 땅이 보입니다.'''
 
 ["preview_missing"]
-source = "c21d71a0de202b2f"
-text = '''이 월드에는 그림이 없습니다.'''
+source = "880f12e5c75ddfb3"
+text = '''미리보기 그림이 없습니다.'''
 
 ["zoom_hint"]
-source = "fe797f35f2c60a7c"
-text = '''휠로 확대·축소, 끌어서 이동, 두 번 클릭으로 맞춤.'''
+source = "e409407b8064e581"
+text = '''스크롤로 확대/축소, 드래그로 이동, 더블클릭으로 화면 맞춤.'''
 
 ["detail.code"]
 source = "8673890241aa4925"
@@ -1059,40 +1991,40 @@ source = "1ade60abe93f5cfc"
 text = '''생성기'''
 
 ["detail.place"]
-source = "1daaa38f33cd860e"
-text = '''위치'''
+source = "15b61974b2707a7b"
+text = '''지역'''
 
 ["detail.reproduce"]
-source = "1cd6bb5973fa2be5"
-text = '''재현'''
+source = "e66d62bd7e2147d8"
+text = '''재현성'''
 
 ["repro.none"]
-source = "ff9f69a21f3ce02b"
-text = '''이 세계에는 재현 기록이 없습니다. 원래 게임 빌드와 모드의 정확한 내용을 검증할 수 없습니다.'''
+source = "504dff73c27e7217"
+text = '''재현 기록이 없습니다. 원래 게임 빌드와 결과를 검증할 수 없습니다.'''
 
 ["repro.same_algorithm"]
-source = "66763ff6d6860af0"
-text = '''생성기 {release}이(가) 이 생성기와 같은 알고리즘으로 만들었습니다. 게임 파일이 같다면 바이트 단위까지 똑같이 나옵니다. 검사로 확인할 수 있습니다.'''
+source = "03b891f3d6bb941d"
+text = '''같은 알고리즘({release})으로 생성: 게임 파일이 일치하면 바이트 단위까지 동일한 파일을 만듭니다.'''
 
 ["repro.identical"]
-source = "214b6041efb8bb29"
-text = '''검사 완료: 다시 만든 결과 파일 {count}개가 모두 같습니다.'''
+source = "5bb411e028267bb2"
+text = '''검증됨: 파일 {count}개가 모두 바이트 단위로 일치합니다.'''
 
 ["repro.differs"]
-source = "7a13d7a38d54b305"
-text = '''검사 완료: 다시 만든 결과 파일 {count}개가 다르며, 첫 번째는 {first}입니다.'''
+source = "17a6626a8da2e953"
+text = '''불일치: 파일 {count}개가 다릅니다(첫 번째: {first}).'''
 
 ["repro.other_algorithm"]
-source = "eae91d973c5bf75b"
-text = '''생성기 {release}이(가) 이것과 다른 알고리즘으로 만들었으므로, 같은 코드라도 여기서는 다른 월드가 나옵니다. 원래 월드는 생성기 {release}에서 만들 수 있습니다.'''
+source = "3806f8395e440a45"
+text = '''다른 알고리즘({release})으로 생성되었습니다. 여기서 다시 생성하면 다른 월드가 나옵니다. 원본을 얻으려면 {release} 버전을 사용하세요.'''
 
 ["repro.other_inputs"]
-source = "314a09e94f5efadf"
-text = '''만든 뒤로 게임 파일이 바뀌었습니다 (차이 {count}개). 같은 코드라도 이 게임에서는 다른 월드가 나옵니다. 지금 모습 그대로 두려면 이 월드의 모드를 보관하세요.'''
+source = "60106abfc57cb809"
+text = '''생성 이후 게임 파일이 바뀌었습니다({count}개 다름). 다시 생성하면 다른 월드가 됩니다. 이대로 유지하려면 이 모드를 보관하세요.'''
 
 ["repro.newer_format"]
-source = "c904c7d67406f708"
-text = '''더 새로운 생성기 ({release})에서 만들어졌으며, 이 생성기는 그 기록을 읽을 수 없습니다.'''
+source = "fd903fa4627f1c35"
+text = '''더 새 생성기({release})로 만들어져 기록 형식을 지원하지 않습니다.'''
 
 ["part.peoples"]
 source = "1c52fde02da2ec5e"
@@ -1101,6 +2033,266 @@ text = '''새 민족'''
 ["part.resources"]
 source = "e34cf607cbcec7ff"
 text = '''새 자원'''
+
+["part.edits"]
+source = "edfd5aec451f49cc"
+text = '''사용자 지정 표시 및 이름'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''금'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''은'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''보석'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''진주'''
+
+["custom.missing"]
+source = "f6c8afa838214360"
+text = '''참조된 이름 목록이나 편집 내용이 라이브러리에 없어 건너뛰었습니다.'''
+
+["custom.real_americas"]
+source = "2e01726c79ea442c"
+text = '''실제 아메리카를 유지할 때는 사용자 지정 이름이나 자원을 적용할 수 없습니다.'''
+
+["custom.old_epoch"]
+source = "1b2a96eb6058d669"
+text = '''표시와 이름 변경은 에포크 {needed} 이상이 필요합니다(이 월드는 에포크 {epoch}).'''
+
+["custom.nothing"]
+source = "877e77553e1f25df"
+text = '''아직 변경이 없습니다. 먼저 지역에 표시하거나 지명을 바꾸세요.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''식량과 동물'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''환금작물과 사치품'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''금속, 석재, 연료'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''숲과 채집물'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''귀중품'''
+
+["resources.find"]
+source = "63519cf9db3b0acf"
+text = '''자원 찾기'''
+
+["resources.find_none"]
+source = "c1acd049b87b0beb"
+text = ''''{query}'와 일치하는 자원이 없습니다.'''
+
+["resources.reset_family"]
+source = "7cd3175e9e7c15bd"
+text = '''그룹을 월드 유형 기본값으로 초기화'''
+
+["customs.title"]
+source = "0cb1eb43e1065a71"
+text = '''나만의 이름과 표시'''
+
+["names.intro"]
+source = "d4cccc20a50c395e"
+text = '''자동 생성 이름보다 먼저 쓰이는 사용자 지정 이름(한 줄에 하나씩).'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''로케이션'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''프로빈스'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''지역'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''권역'''
+
+["names.placeholder"]
+source = "1928c72dc023fb25"
+text = '''한 줄에 이름 하나'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''이름 {count}개'''
+
+["names.rules"]
+source = "c75170bc3f2bed43"
+text = '''최대 {limit}자: 글자, 숫자, 공백, 하이픈, 어포스트로피, 마침표. 라틴 문자 이름은 언어에 따라 음차되며 다른 문자는 입력한 대로 유지됩니다.'''
+
+["names.import"]
+source = "6e98a6c96e5da519"
+text = '''텍스트 파일 가져오기…'''
+
+["names.import_tip"]
+source = "9a9d15668c115b2e"
+text = '''한 줄에 이름 하나씩 적힌 텍스트 파일에서 이름을 불러옵니다.'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''모든 목록 지우기'''
+
+["customs.carried"]
+source = "96979d1dfdbcbcd8"
+text = '''열었던 월드에서 표시 {marks}개와 이름 변경 {renames}건을 가져오는 중(이 대륙에만 유효).'''
+
+["customs.left_out"]
+source = "378a0ef5f2e1c023"
+text = '''땅 설정이 바뀌어 가져온 표시와 이름 변경을 적용할 수 없습니다. 쓰려면 원래 땅 설정으로 되돌리세요.'''
+
+["customs.drop"]
+source = "1025284b7147f5c7"
+text = '''가져온 편집 버리기'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''편집'''
+
+["edit.intro"]
+source = "8c5d73520547a0db"
+text = '''원자재를 바꾸거나 지명을 수정합니다. 적용하기 전에는 아무것도 바뀌지 않으며, 적용하면 같은 땅에 새 버전을 만듭니다.'''
+
+["edit.find"]
+source = "003117c6fadd36a5"
+text = '''이름으로 지역 찾기'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''원자재'''
+
+["edit.mark_selected"]
+source = "1eaa0affe699b6f6"
+text = '''선택한 지역 표시'''
+
+["edit.brush"]
+source = "db321bc02f17eb99"
+text = '''자원 붓'''
+
+["edit.brush_none"]
+source = "e6869d05562b8574"
+text = '''자원 선택'''
+
+["edit.paint_hint"]
+source = "f1a369d1468d68a5"
+text = '''클릭하거나 드래그해 선택한 자원을 지정하고, 표시된 지역을 클릭해 지우세요. 우클릭 드래그로 지도 이동.'''
+
+["edit.names_hint"]
+source = "2ee8bb49e08920e0"
+text = '''지도에서 지역을 선택하면 해당 지역과 주, 권역, 지역권 이름을 바꿀 수 있습니다.'''
+
+["edit.names"]
+source = "a240d904d4055187"
+text = '''지명'''
+
+["edit.pending"]
+source = "54ae644fbb47b1f0"
+text = '''대기 중인 변경'''
+
+["edit.pending_none"]
+source = "b86bec57502c40c1"
+text = '''대기 중인 변경이 없습니다.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''표시 {marks} · 이름 변경 {renames}'''
+
+["edit.apply"]
+source = "6ba7ed409031be16"
+text = '''새 버전으로 적용'''
+
+["edit.apply_tip"]
+source = "54f5c0b8aff253b1"
+text = '''표시와 이름 변경을 같은 땅 위 이 월드의 새 버전으로 저장합니다.'''
+
+["edit.how"]
+source = "bd7de0a9261ec55d"
+text = '''적용 방식'''
+
+["edit.mode_patch"]
+source = "c147dc9df02a4bfb"
+text = '''완성된 월드 패치'''
+
+["edit.mode_patch_tip"]
+source = "e865f5ad3b840ff4"
+text = '''자원 파일만 몇 초 만에 직접 갱신하며 결과는 완전히 같습니다. 인구, 사회, 역사는 기후와 지형에 따르므로 변하지 않습니다. 이름 변경이나 이전 빌드는 전체 재구축이 필요합니다.'''
+
+["edit.mode_rebuild"]
+source = "de682dd1ffad77c5"
+text = '''월드 다시 구축'''
+
+["edit.mode_rebuild_tip"]
+source = "7b3f45bf27e19a89"
+text = '''같은 땅 위에 지정한 자원과 이름으로 월드를 처음부터 다시 생성합니다. 몇 분 정도 걸립니다.'''
+
+["edit.how_note"]
+source = "aa6e742501ba160a"
+text = '''모드 파일을 수동으로 수정하면 지도 데이터, 보고서, 체크섬이 어긋납니다.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''변경 취소'''
+
+["edit.take_back"]
+source = "c3812fc4acb861d5"
+text = '''제거'''
+
+["edit.locate"]
+source = "33bcd6d446ef50ac"
+text = '''지도에서 보기'''
+
+["edit.pins"]
+source = "f685bcb17585220e"
+text = '''채워진 핀: 적용됨 · 빈 테두리 핀: 대기 중'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place}의 새 이름'''
+
+["edit.rename_back"]
+source = "6abe9f598d219579"
+text = '''이름 변경 되돌리기'''
+
+["edit.renamed"]
+source = "05487af3f074b4f3"
+text = '''이름 변경됨'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''칠하기 중지'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''로케이션'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''프로빈스'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''지역'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''권역'''
 
 ["part.peoples.button"]
 source = "32d36ec3dc905625"
@@ -1111,56 +2303,56 @@ source = "9f2f4d34b10e5bf7"
 text = '''새 자원'''
 
 ["part.peoples.tip"]
-source = "7256de9b80a3a85e"
-text = '''같은 대륙에서 국가, 문화, 종교, 이름을 다시 만듭니다. 땅은 바뀌지 않습니다.'''
+source = "4d25b53b82c0141a"
+text = '''같은 땅에서 국가, 문화, 종교, 이름을 다시 생성합니다.'''
 
 ["part.resources.tip"]
-source = "415cf8682ce69b67"
-text = '''같은 대륙에서 원자재와 금, 은을 다시 만듭니다. 땅과 민족은 바뀌지 않습니다.'''
+source = "9911079d84a99e05"
+text = '''땅이나 민족은 바꾸지 않고 자원, 금, 은만 다시 생성합니다.'''
 
 ["edit_same_land"]
-source = "377b7ea7a3d96c06"
-text = '''같은 땅, 다른 설정'''
+source = "817ecb7de20e1678"
+text = '''새 설정으로 같은 땅 재사용'''
 
 ["edit_same_land_tip"]
-source = "ccc60e6a8ad5a618"
-text = '''이 월드의 설정을 시드와 함께 열어, 같은 땅에서 민족이나 자원 설정을 바꿉니다.'''
+source = "5c690b99f0ee8ffd"
+text = '''이 월드의 시드와 땅 설정으로 새 월드를 열어 민족이나 자원을 조정할 수 있게 합니다.'''
 
 ["previous_version"]
 source = "21d886b74bc1abe1"
 text = '''이전 버전'''
 
 ["keep_both"]
-source = "6a44d37116dd7c0d"
-text = '''이것도 게임에 남기기'''
+source = "fe04883f14087ea6"
+text = '''EU5에 이전 버전 유지'''
 
 ["keep_both_tip"]
-source = "bbdca9254f8bb1fa"
-text = '''이것을 체크하지 않으면 새 버전이 게임 속 이 월드를 대신합니다. 게임에 있는 월드 하나는 1기가바이트가 넘습니다.'''
+source = "1066576ceff4b63d"
+text = '''기본적으로 새 버전이 EU5의 기존 모드를 대체합니다. 설치된 모드마다 1GB 넘게 차지합니다.'''
 
 ["not_world_file"]
-source = "cef953c94d5691f8"
-text = '''월드 파일(.rnworld 또는 .rnworld-mod)이 아닙니다.'''
+source = "2b36536cc4aaceea"
+text = '''올바른 월드 파일(.rnworld 또는 .rnworld-mod)이 아닙니다.'''
 
 ["imported"]
-source = "8d0ea11d7ffb0c47"
-text = '''월드가 가려진 채 목록에 들어왔습니다. 지도를 보려면 공개하세요.'''
+source = "f99ed876d19fdc9c"
+text = '''월드를 가져왔습니다(가려짐). 지도를 보려면 공개하세요.'''
 
 ["imported_again"]
-source = "dd4ee3af9b0ca85e"
-text = '''이미 가지고 있던 월드입니다. 그대로입니다.'''
+source = "ad8733979e3a38aa"
+text = '''이 월드는 이미 라이브러리에 있습니다.'''
 
 ["no_mod_to_send"]
-source = "e3b7363ed3b4a1af"
-text = '''이 월드는 여기서 보낼 모드가 없습니다. 먼저 게임에 추가하거나 만드세요.'''
+source = "3a7ed18e1237cf5b"
+text = '''이 월드의 빌드된 모드를 찾을 수 없습니다. 먼저 EU5에 추가하거나 생성하세요.'''
 
 ["open_world_file"]
 source = "b20aa10a6bcd2811"
 text = '''월드 파일 열기…'''
 
 ["open_world_file_tip"]
-source = "3010238481b95870"
-text = '''.rnworld 파일에서 월드를, .rnworld-mod 파일에서 이미 만든 월드를 가져옵니다.'''
+source = "933f24435d0e61c5"
+text = '''.rnworld 레시피나 빌드된 .rnworld-mod 묶음 파일을 가져옵니다.'''
 
 ["world_files"]
 source = "7f058e5cf089a3eb"
@@ -1171,40 +2363,40 @@ source = "ccb29307fc55e62c"
 text = '''월드 파일 저장…'''
 
 ["export_file_tip"]
-source = "911be34bc5f2c7ca"
-text = '''이 월드의 코드, 기록, 지도를 올리거나 보낼 작은 파일 하나에 씁니다. 게임의 데이터는 들어 있지 않습니다.'''
+source = "4f986967c2eae1d5"
+text = '''공유할 수 있도록 코드, 기록, 미리보기 지도를 작은 .rnworld 파일에 저장합니다(게임 파일 없음).'''
 
 ["send_built"]
-source = "8af3933be4147db3"
-text = '''만든 월드 옮기기…'''
+source = "b7b280cd993df284"
+text = '''빌드된 월드 내보내기…'''
 
 ["send_built_tip"]
-source = "047b2b02a2fa3fb3"
-text = '''모드 전체를 파일에 써서 다른 내 컴퓨터로 가져갑니다.'''
+source = "eb301ca4c445fe77"
+text = '''다른 PC로 옮기기 위해 전체 모드를 하나의 .rnworld-mod 파일로 묶습니다.'''
 
 ["send_built_warning"]
-source = "6a88a7e91f2b232e"
-text = '''이 파일에는 게임 지도에서 만든 그림이 들어간 월드 모드(약 1기가바이트)가 담깁니다. 공유가 아니라 내 컴퓨터끼리 월드를 옮기기 위한 것입니다. 상대 컴퓨터는 게임 파일이 같을 때만 받아들입니다. 계속할까요?'''
+source = "12753438cf349fbf"
+text = '''EU5에서 파생된 파일을 포함해 전체 모드(약 1GB)를 묶습니다. 배포용이 아니라 게임 파일이 같은 내 다른 PC로 옮길 때만 사용하세요. 계속할까요?'''
 
 ["copy_mod"]
-source = "f25df969e7e57e2d"
-text = '''모드를 폴더에 복사…'''
+source = "3152cd8dcdd4c6da"
+text = '''모드를 폴더로 복사…'''
 
 ["copy_mod_tip"]
-source = "7e1479cc3c7ddb55"
-text = '''이 월드의 모드를 고른 폴더에 복사해 직접 관리할 수 있게 합니다.'''
+source = "b274753bf9bf5af4"
+text = '''이 월드의 모드 파일을 지정 폴더로 복사합니다.'''
 
 ["task.copy"]
-source = "548e2087de0d5b96"
-text = '''모드를 복사하는 중…'''
+source = "5629380703f8497e"
+text = '''모드 복사 중…'''
 
 ["task.receive"]
-source = "8d3b860b93f6e75e"
-text = '''만든 월드를 들여오는 중…'''
+source = "345edeab098abd91"
+text = '''빌드된 월드 가져오는 중…'''
 
 ["task.send"]
-source = "ff78a7d5ab27ab07"
-text = '''만든 월드를 쓰는 중…'''
+source = "43d2225b118e6828"
+text = '''빌드된 월드 내보내는 중…'''
 
 ["file_saved"]
 source = "482f5b2eebc6b886"
@@ -1223,16 +2415,16 @@ source = "30a531d0e5c94ed2"
 text = '''월드 비교'''
 
 ["compare_need_two"]
-source = "ef2be38dfe1c110d"
-text = '''비교하려면 지도를 공개한 월드가 두 개 있어야 합니다.'''
+source = "54aaa88a6194d2a3"
+text = '''비교하려면 지도가 공개된 월드가 둘 이상 필요합니다.'''
 
 ["save_picture"]
-source = "bb1ed31b2c6d66f5"
+source = "3867f27b2857bca1"
 text = '''그림 저장…'''
 
 ["save_picture_tip"]
-source = "d020e4c333d37577"
-text = '''보이는 그림을 PNG로 저장합니다. 생성된 땅을 공개하기 전에는 가려져 있습니다.'''
+source = "383aaac42e780ec0"
+text = '''현재 미리보기를 PNG로 저장합니다(공개하기 전까지 가려진 상태 유지).'''
 
 ["picture_saved"]
 source = "482f5b2eebc6b886"
@@ -1267,52 +2459,52 @@ source = "21b6a798321a49f7"
 text = '''개발'''
 
 ["layer.land.tip"]
-source = "a03117b5186e8673"
-text = '''식생과 기후. 산은 더 어둡고, 추운 곳에는 눈.'''
+source = "ab60c3707946c65a"
+text = '''음영 기복이 들어간 기후와 식생.'''
 
 ["layer.countries.tip"]
-source = "193b9cf9c94c5ff7"
-text = '''누가 어느 땅을 가졌는지. 흰 점이 수도입니다.'''
+source = "629f14ed5d3d075a"
+text = '''국경과 영토. 수도는 흰 점으로 표시됩니다.'''
 
 ["layer.cultures.tip"]
-source = "dd6968b8e6ed78c4"
-text = '''지역마다의 문화. 바뀌는 곳에 선이 그어집니다.'''
+source = "3eb38aa4e4670bd5"
+text = '''지역별 문화.'''
 
 ["layer.religions.tip"]
-source = "d32998efe57520d8"
-text = '''지역마다의 종교. 바뀌는 곳에 선이 그어집니다.'''
+source = "dc4deacb79f9297c"
+text = '''지역별 종교.'''
 
 ["layer.resources.tip"]
-source = "5c7040ce7d9f74c7"
-text = '''지역마다의 원자재. 금, 은, 보석, 진주는 빛납니다.'''
+source = "2f5e9b441a790f43"
+text = '''지역별 원자재. 귀중품은 강조 표시됩니다.'''
 
 ["layer.development.tip"]
-source = "7346fc0b9c0af07a"
-text = '''지역마다의 시작 발전도. 어두우면 낮고, 밝으면 높습니다.'''
+source = "b41f0aed78485426"
+text = '''시작 개발도: 어두울수록 낮고 밝을수록 높습니다.'''
 
 ["reveal_world"]
-source = "d63e537d568b9aba"
-text = '''이 월드 공개'''
+source = "e2c31248eec425fe"
+text = '''월드 공개'''
 
 ["reveal_world_tip"]
-source = "6d03c0632ec309b2"
-text = '''이 월드의 지도를 생성기에서 보여 줍니다. 설정에서 바꾸지 않는 한 게임의 모드 목록에서는 계속 가려집니다.'''
+source = "963110d23fc8a4fc"
+text = '''이 월드의 지도를 생성기에서 보여 줍니다. 설정에서 바꾸지 않으면 EU5 안에서는 계속 가려져 있습니다.'''
 
 ["covered_maps"]
-source = "b7ffdf58f84cd59b"
-text = '''이 월드의 생성된 땅은 게임 속에서 만날 수 있도록 가려져 있습니다. 플레이 전에 국가, 문화, 종교, 자원을 보려면 공개하세요.'''
+source = "579edb6af5ba51bf"
+text = '''게임 안에서 탐험해 발견할 수 있도록 지도가 테라 인코그니타 아래 가려져 있습니다. 지금 국가, 문화, 종교, 자원을 살펴보려면 공개하세요.'''
 
 ["no_atlas"]
-source = "87cac289c6484f74"
-text = '''이 세계의 지도책이 없습니다. 지도가 포함된 세계 파일을 열어 복구하세요.'''
+source = "b5edd7b622d7ba3b"
+text = '''지도책 데이터가 없습니다. 복원하려면 지도가 포함된 .rnworld 파일을 가져오세요.'''
 
 ["facts_hint"]
-source = "c45ebe1186c80167"
-text = '''지도 위로 마우스를 옮기면 그곳에 무엇이 있는지 보입니다.'''
+source = "73fff60b53caaf73"
+text = '''지역을 살펴보려면 지도 위에 마우스를 올리세요.'''
 
 ["search_hint"]
-source = "9a81c8371c86e8ab"
-text = '''국가, 문화, 종교, 자원, 장소 찾기'''
+source = "89e1aa1adad5b834"
+text = '''국가, 문화, 종교, 자원 또는 지명 검색'''
 
 ["legend"]
 source = "7482e374b5bddc0a"
@@ -1343,8 +2535,8 @@ source = "abfd7adb689e5c89"
 text = '''무인지'''
 
 ["legend.not_recorded"]
-source = "47e87a4b7529b680"
-text = '''이 세계에는 기록되지 않음'''
+source = "b37c7879f6c359f6"
+text = '''기록 없음'''
 
 ["legend.lowest"]
 source = "5c590931c7cc2ade"
@@ -1399,12 +2591,12 @@ source = "140bedbf9c3f6d56"
 text = '''없음'''
 
 ["card.rule"]
-source = "6c2a8c8c3d12f4a1"
-text = '''게임 규칙상 ‘{region}’ 지역으로 취급됩니다'''
+source = "a54556577fd16ac2"
+text = '''기본 게임 규칙 권역: {region}'''
 
 ["card.rule_tip"]
-source = "625919ff2c92a3da"
-text = '''기본 게임의 ‘{region}’ 지역 이벤트, 발전, AI 목표가 여기에 적용됩니다. 이 세계는 이 지역에 고유한 이름을 붙입니다.'''
+source = "4e44af2df2471bc8"
+text = '''생성된 이름 아래 {region}의 기본 게임 이벤트, 발전, AI 목표를 사용합니다.'''
 
 ["fact.country"]
 source = "701d021d08c54579"
@@ -1426,69 +2618,77 @@ text = '''자원'''
 source = "5b828861aec15d60"
 text = '''인구'''
 
+["fact.development"]
+source = "21b6a798321a49f7"
+text = '''개발'''
+
 ["summary"]
 source = "1a599cbd890423a0"
 text = '''국가 {countries} (국가 체제 {states}, 부족 {tribes}) · 문화 {cultures} · 종교 {religions} · 지역 {locations} (육지 {land})'''
 
 ["check"]
-source = "9d60841e0a7891df"
-text = '''검사'''
+source = "eea2745e2867a677"
+text = '''검증'''
 
 ["check_tip"]
-source = "6124291f2cd0c606"
-text = '''이 월드를 다시 만들어 모든 파일을 처음과 비교합니다. 게임이 필요하며, 월드를 만드는 만큼 시간이 걸립니다.'''
+source = "16ae706bb39ac41a"
+text = '''이 월드를 다시 생성해 모든 파일을 원본과 대조합니다. 생성만큼 시간이 걸립니다.'''
 
 ["custom_none"]
 source = "140bedbf9c3f6d56"
 text = '''없음'''
 
 ["custom_some"]
-source = "db3cb1c116f0a410"
+source = "d0798989b2773997"
 text = '''바뀐 값 {count}'''
 
 ["place.in_game"]
-source = "c1f197d6ae0cecc7"
-text = '''게임에 있음: {path}'''
+source = "803c2f1a3180e095"
+text = '''설치 위치: {path}'''
 
 ["place.kept"]
-source = "716eb5c10a97acc1"
-text = '''생성기 옆에 있음, 게임에 없음'''
+source = "e78f740f4bb2b9dd"
+text = '''라이브러리만(EU5에 없음)'''
 
 ["place.code_only"]
-source = "90b380decd0f7b8d"
-text = '''게임에 없습니다. 추가하면 코드에서 다시 만듭니다 (약 {seconds}초).'''
+source = "37fe38cd89ff05aa"
+text = '''코드만 있음(설치 안 됨 · 재구축 약 {seconds}초)'''
 
 ["other_build"]
-source = "8da6ddee43ce8460"
-text = '''게임 빌드 {made}용으로 만들어졌습니다. 현재 빌드는 {current}입니다. 추가하면 현재 빌드에 맞게 다시 만듭니다. 같은 코드라도 빌드가 다르면 다른 월드입니다.'''
+source = "69991961ba28b3bc"
+text = '''EU5 {made}용으로 빌드됨(설치됨: {current}). 다시 구축하면 이 빌드에서는 다른 월드가 됩니다.'''
+
+["other_build_checking"]
+source = "7f8b303fbbab3403"
+text = '''EU5 {made}용으로 빌드됨(설치됨: {current}). 변경된 게임 파일 확인 중…'''
 
 ["other_build_same"]
-source = "bde12956110b557b"
-text = '''게임 빌드 {made}용으로 만들어졌고 현재 빌드는 {current}이지만, 만들 때 쓴 파일이 하나도 바뀌지 않았으므로 그대로 작동합니다.'''
+source = "78b8e0fb8d452818"
+text = '''EU5 {made}용으로 빌드됨(설치됨: {current}). 관련 게임 파일이 일치하므로 그대로 작동합니다.'''
 
 ["standalone"]
-source = "b6d7e4aa65dc2e7e"
-text = '''이 월드는 완결된 모드입니다. 플레이세트에서 체크하면 그것만으로 플레이할 수 있습니다. '월드 파일 저장'으로 코드와 지도첩을 공유하세요.'''
+source = "ae8521dc31fbc87e"
+text = '''독립 모드: 플레이하려면 플레이세트에서 활성화하세요. 공유하려면 월드 파일 저장을 쓰세요.'''
 
 ["add"]
-source = "c69a3dd1ca9d5040"
+source = "8a5825d3e7dfe6c2"
 text = '''게임에 추가'''
 
 ["remove"]
-source = "b81efb13538fe4b9"
-text = '''게임에서 빼기'''
+source = "a4212e11d6101d69"
+text = '''게임에서 제거'''
 
 ["select_all_worlds"]
 source = "1fc9a387654d410f"
 text = '''모두 선택'''
 
 ["selection_hint"]
-source = "b537ff237277d924"
-text = '''Ctrl+클릭으로 여러 월드를, Shift+클릭으로 범위를 선택합니다.'''
+source = "2e69b86c6b20396f"
+text = '''Ctrl+클릭으로 여러 개 선택, Shift+클릭으로 범위 선택.'''
 
 ["selection_count"]
-source = "d5e9e37b3c98b203"
-text = '''{count}개 선택 · 게임에 있음 {installed}'''
+source = "84038ebfe357c2a0"
+text = '''{count}개 선택됨 · {installed}개 게임에 있음'''
 
 ["remove_count"]
 source = "6c22a944e48e4042"
@@ -1499,16 +2699,16 @@ source = "9186f6da0ec3ba00"
 text = '''빼기 ({count})'''
 
 ["remove_tip"]
-source = "53f9a900e9ce46ea"
-text = '''선택한 모드를 EU5에서 뺍니다. 월드 코드와 그림은 남습니다.'''
+source = "3fc712a931e95df6"
+text = '''코드와 미리보기는 남기고 선택한 모드를 EU5에서 뺍니다.'''
 
 ["remove_none"]
 source = "f639b98a2c61e291"
 text = '''먼저 설치된 월드를 선택하세요.'''
 
 ["remove_no_profile"]
-source = "30c0c5ebcba942a8"
-text = '''먼저 설정에서 EU5 프로필을 고르세요.'''
+source = "bd8cd8fa91298ba7"
+text = '''먼저 설정에서 EU5 프로필을 지정하세요.'''
 
 ["delete_count"]
 source = "7376e41431243b45"
@@ -1519,8 +2719,8 @@ source = "22779a77f1c59d24"
 text = '''삭제 ({count})…'''
 
 ["delete_tip"]
-source = "aa0346399fc89243"
-text = '''선택한 월드를 저장된 지도, 메모, 보관한 모드 파일, 설치된 모드와 함께 라이브러리에서 삭제합니다.'''
+source = "48b55b40f666a1e0"
+text = '''선택한 월드, 미리보기, 메모, EU5 모드를 영구히 삭제합니다.'''
 
 ["delete_none"]
 source = "faf90f6fb115dc7f"
@@ -1531,24 +2731,24 @@ source = "5bbd021f21ab2acf"
 text = '''월드 {count}개를 삭제할까요?'''
 
 ["delete_many_question"]
-source = "8e07c808cd2bfc35"
-text = "이 월드 {count}개를 라이브러리에서 완전히 삭제하고 설치된 모드를 EU5에서 뺄까요? 저장된 지도, 메모, 보관한 모드 파일도 삭제됩니다.\n\n{names}"
+source = "754007d4d7183c18"
+text = "월드 {count}개를 라이브러리에서 영구히 삭제하고 EU5 모드도 지울까요? 메모, 지도, 모드 파일이 사라집니다.\n\n{names}"
 
 ["batch_delete_failed"]
-source = "fdc1bce609452891"
-text = '''월드 {done}개를 삭제한 뒤 '{name}' 삭제에 실패했습니다: {message}'''
+source = "77a8c715a954c3df"
+text = '''{done}개 삭제 후 '{name}' 삭제 실패: {message}'''
 
 ["batch_removed"]
-source = "1765dbfcf5b5a27a"
-text = '''선택한 모드를 EU5에서 뺐습니다. 월드 코드와 그림은 남아 있습니다.'''
+source = "3b2eab288dc4fa67"
+text = '''선택한 모드를 EU5에서 제거했습니다(코드와 미리보기는 유지됨).'''
 
 ["batch_deleted"]
-source = "5725dcdf7e2643f3"
+source = "4a041ed0328a94e9"
 text = '''선택한 월드를 삭제했습니다.'''
 
 ["batch_cancelled"]
-source = "0c2f571551bfe2ad"
-text = '''멈췄습니다. 목록에는 이미 반영된 변경이 보입니다.'''
+source = "7d85ee19f295a9fe"
+text = '''중지되었습니다. 이미 끝난 변경 사항은 표시됩니다.'''
 
 ["open_folder"]
 source = "6a9084025c4bf3e1"
@@ -1559,7 +2759,7 @@ source = "49a0053f3b0d5045"
 text = '''코드 복사'''
 
 ["like_this"]
-source = "c5ac52caf1b41abe"
+source = "7053af30af9689bc"
 text = '''이 설정으로 새 월드'''
 
 ["delete"]
@@ -1571,16 +2771,16 @@ source = "522a787a83dddac3"
 text = '''이 월드를 삭제할까요?'''
 
 ["delete_question"]
-source = "fa99445b18d116c0"
-text = ''''{name}' 월드를 게임과 생성기에서 뺍니다. 월드 코드로 다시 만들 수 있습니다.'''
+source = "efe8bd4fc497f6f7"
+text = ''''{name}'을(를) EU5에서 빼고 라이브러리에서도 삭제할까요? 나중에 월드 코드로 다시 만들 수 있습니다.'''
 
 ["task.add"]
-source = "d2d376a9e945a751"
+source = "ed1701889ef3ceb6"
 text = '''게임에 추가하는 중…'''
 
 ["task.remove"]
-source = "c191fce448827548"
-text = '''게임에서 빼는 중…'''
+source = "e11da54eb0cbab64"
+text = '''게임에서 제거하는 중…'''
 
 ["task.delete"]
 source = "43b5894c3e4e2b24"
@@ -1591,440 +2791,148 @@ source = "ec963ffc911b8401"
 text = '''검사하는 중…'''
 
 ["task_failed"]
-source = "b050917e5e3b9da2"
-text = "실패했습니다: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "실패: {message}\n\n{report_hint}"
 
 ["diagnostics"]
 source = "77d2c21988dc5725"
 text = '''진단 정보 저장…'''
 
 ["diagnostics_tip"]
-source = "d177e924fcd6fb51"
-text = '''버그 신고용으로 생성기의 로그와 이 컴퓨터, 게임, 내 월드에 대한 보고서를 파일 하나에 묶습니다. 어디에도 전송되지 않으며, 이름과 폴더는 가려집니다.'''
+source = "cd57728cdb18ab63"
+text = '''버그 신고용으로 로그와 시스템/월드 진단 정보를 한 파일에 저장합니다. 개인 이름과 경로는 가려지며 자동으로 전송되지 않습니다.'''
 
 ["diagnostics_title"]
 source = "52fe7bd9f8dba9b9"
 text = '''진단 정보 저장'''
 
 ["diagnostics_saved"]
-source = "ef867c11f7e5697d"
-text = "저장했습니다. 원하시면 살펴본 뒤 신고에 첨부하세요:\n{path}"
+source = "e4547416b6de5e09"
+text = "진단 정보 저장됨:\n{path}"
 
 ["diagnostics_failed"]
-source = "ba28e35f48d96465"
-text = '''파일을 쓸 수 없습니다: {problem}'''
+source = "63a143193cd5af4f"
+text = '''진단 정보를 저장하지 못했습니다: {problem}'''
 
 ["stray_about"]
-source = "d3dcd2e05fba5145"
-text = '''이 모드의 라이브러리 항목을 복구하지 못했습니다. 게임 내 폴더는 {folder}입니다. 파일은 변경되지 않았습니다.'''
+source = "d65beedd45ebeb34"
+text = '''{folder}에서 등록되지 않은 EU5 모드를 찾았습니다. 파일은 수정하지 않았습니다.'''
 
 ["tick_unknown"]
-source = "4a3bdf3a4d535241"
-text = '''플레이세트의 RNW 월드 가운데 '{name}'만 체크되어 있는지 확인하세요.'''
+source = "f4265e3c47ab450f"
+text = '''플레이세트에서 RNW 월드 가운데 '{name}'만 켜져 있는지 확인하세요.'''
 
 ["tick_self_untick"]
-source = "c63e9e7f0d7290fa"
-text = '''플레이세트에서 '{name}' 월드를 체크하고 다른 RNW 월드는 체크를 해제하세요.'''
+source = "4244d32160dcf0c0"
+text = '''플레이세트에서 '{name}'을(를) 켜고 다른 RNW 월드는 끄세요.'''
 
 ["tick_self"]
-source = "07849d445ea9ff7a"
-text = '''플레이세트에서 '{name}' 월드를 체크하세요.'''
+source = "844958628414054c"
+text = '''플레이세트에서 '{name}'을(를) 켜세요.'''
 
 ["untick_others"]
-source = "bc66f4a33e6675ab"
-text = '''플레이세트에서 다른 RNW 월드의 체크를 해제하세요.'''
+source = "5bac366928a78a7b"
+text = '''플레이세트에서 다른 RNW 월드를 끄세요.'''
 
 ["playset_replaced"]
-source = "3697cb68566ee9ba"
-text = ''''{mod}' 모드가 플레이세트에서 이 월드보다 뒤에 있으며, 월드와 같은 경로의 파일(예: {files})을 가지고 있습니다. 그러면 EU5가 월드의 파일 대신 그 모드의 파일을 읽어, 신대륙이 전부 점토가 되고 지도 모드가 비어 보일 수 있습니다. '{mod}' 모드를 로드 순서에서 이 월드보다 앞으로 옮기거나 체크를 해제하세요.'''
+source = "31da55b1ec546b58"
+text = ''''{mod}' 모드가 이 월드 뒤에 로드되어 공용 파일(예: {files})을 덮어씁니다. 이로 인해 온 세상이 점토로 나오거나 지도 모드가 비어 보일 수 있습니다. '{mod}' 모드를 이 월드 앞으로 옮기거나 끄세요.'''
 
 ["playset_worlds"]
-source = "66b2a640b6014023"
-text = '''플레이세트에서 RNW 월드가 둘 이상 체크되어 있습니다(그 밖에 {names}). 파일이 서로 덮어쓰이므로 신대륙이 잘못 만들어질 수 있습니다. 예를 들어 전부 점토가 되고 지도 모드가 비어 보입니다.'''
+source = "035db19174a58a0d"
+text = '''플레이세트에 RNW 월드가 여러 개 켜져 있습니다({names} 포함). 파일이 충돌해 지도 모드가 망가지거나 온 세상이 점토가 될 수 있습니다.'''
+
+["playset_missing_scenario"]
+source = "d7eedfd332d282c1"
+text = '''{mods}이(가) 필요하지만 활성 플레이세트에 켜져 있지 않습니다. 로드 순서에서 이 월드 앞에 {mods}을(를) 켜세요.'''
+
+["playset_scenario_order"]
+source = "cabc06ae18b06456"
+text = '''{mods}이(가) 이 월드 뒤에 로드되어 설정과 스크립트를 덮어씁니다. 로드 순서에서 {mods}을(를) 이 월드 앞으로 옮기세요.'''
+
+["playset_scenario_conflict"]
+source = "733d4280531d8559"
+text = '''활성 플레이세트에 {mods}이(가) 켜져 있지만 이 월드는 기본 1337년용입니다. {mods}을(를) 끄거나 호환되는 월드를 생성하세요.'''
 
 ["next_fresh"]
-source = "26a83c991aa99660"
-text = '''EU5에서: {tick} 그러면 모드를 다시 불러옵니다. 그런 다음 1337년으로 새 게임을 시작하세요.'''
+source = "8bb66d919d836998"
+text = '''EU5에서: {tick} 그런 다음 새 1337년 게임을 시작하세요.'''
+
+["next_fresh.year"]
+source = "fc8636efbf7c04c3"
+text = '''EU5에서: {tick} 그런 다음 새 {year}년 게임을 시작하세요.'''
 
 ["next_fresh_switch"]
-source = "d9bc2cd7b64f1d10"
-text = '''EU5에서 다른 플레이세트로 바꿨다가 원래대로 돌아오면 모드를 다시 불러옵니다. 그런 다음 1337년으로 새 게임을 시작하세요.'''
+source = "cc8c5d9f617e7fed"
+text = '''EU5에서 다른 플레이세트로 바꿨다가 다시 돌아와 모드를 새로 고친 뒤 새 1337년 게임을 시작하세요.'''
+
+["next_fresh_switch.year"]
+source = "54f55532d0ef56ad"
+text = '''EU5에서 다른 플레이세트로 바꿨다가 다시 돌아와 모드를 새로 고친 뒤 새 {year}년 게임을 시작하세요.'''
 
 ["next_played"]
-source = "9ec3a8f4b480881a"
-text = '''EU5를 실행한 뒤 이미 플레이하셨습니다. 그 뒤에 다른 월드를 시작하면 게임이 튕깁니다. EU5를 닫고 다시 실행하세요. {tick} 그런 다음 1337년으로 새 게임을 시작하세요.'''
+source = "55d924aa1b4e4cd8"
+text = '''이번 EU5 세션에서 이미 게임을 시작했습니다. 지금 다른 월드를 시작하면 EU5가 튕깁니다. EU5를 다시 시작하세요. {tick} 그런 다음 새 1337년 게임을 여세요.'''
+
+["next_played.year"]
+source = "7b6cd9d50814721b"
+text = '''이번 EU5 세션에서 이미 게임을 시작했습니다. 지금 다른 월드를 시작하면 EU5가 튕깁니다. EU5를 다시 시작하세요. {tick} 그런 다음 새 {year}년 게임을 여세요.'''
 
 ["next_start"]
 source = "2d8795764c63fcc4"
 text = '''EU5를 실행하세요. {tick} 그런 다음 1337년으로 새 게임을 시작하세요.'''
 
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''EU5를 실행하세요. {tick} 그런 다음 {year}년으로 새 게임을 시작하세요.'''
+
 ["next_unknown"]
-source = "41f10e1b14772e13"
-text = '''{tick} 그런 다음, EU5를 실행한 뒤 아직 게임을 시작하지 않았다면 다른 플레이세트로 바꿨다가 돌아와 1337년으로 새 게임을 시작하세요. 이미 시작했다면 먼저 EU5를 다시 실행하세요.'''
+source = "7472ed25cf9ba79b"
+text = '''{tick} 아직 게임을 시작하지 않았다면 플레이세트를 전환해 모드를 새로 고치고, 이미 시작했다면 먼저 EU5를 재시작한 뒤 새 1337년 게임을 시작하세요.'''
+
+["next_unknown.year"]
+source = "ddad70f218f67523"
+text = '''{tick} 아직 게임을 시작하지 않았다면 플레이세트를 전환해 모드를 새로 고치고, 이미 시작했다면 먼저 EU5를 재시작한 뒤 새 {year}년 게임을 시작하세요.'''
 
 ["resources"]
-source = "e8929b864948ef37"
-text = '''스레드 {threads}개, 여유 메모리 {free} GiB'''
+source = "768ae5aa2344caae"
+text = '''스레드 {threads}개, 여유 RAM {free} GiB'''
 
 ["resources_unknown"]
 source = "e23f2106daf4e4b1"
 text = '''스레드 {threads}개'''
-
-["stage.load map"]
-source = "e537d733dce55d79"
-text = '''세계 지도를 읽는 중'''
-
-["stage.select canvas"]
-source = "08322653444624b8"
-text = '''바꿀 영역을 고르는 중'''
-
-["stage.vanilla reads"]
-source = "3c8b16be15157a3f"
-text = '''게임 데이터를 읽는 중'''
-
-["stage.vanilla geometry"]
-source = "cc40ae9da6352cab"
-text = '''게임의 지역을 측정하는 중'''
-
-["stage.vanilla localization keys"]
-source = "5d6474dd82c4cc82"
-text = '''게임의 텍스트 키를 모으는 중'''
-
-["stage.vanilla climate"]
-source = "c2ed6261d84dad20"
-text = '''게임의 기후를 배우는 중'''
-
-["stage.vanilla material levels"]
-source = "c567e0e2d5b98350"
-text = '''게임의 지형 재질을 배우는 중'''
-
-["stage.vanilla natives"]
-source = "3426c314190a1c67"
-text = '''게임의 원주민을 배우는 중'''
-
-["stage.generate world"]
-source = "e84556e6a019ab76"
-text = '''대륙, 바다, 기복을 만드는 중'''
-
-["stage.land character"]
-source = "94b500a5492c54ca"
-text = '''기후, 지면, 황무지를 정하는 중'''
-
-["stage.settle coasts"]
-source = "e2cd040b59052112"
-text = '''모든 해안에 항구를 두는 중'''
-
-["stage.water shapes"]
-source = "86189bc7022099c2"
-text = '''만, 해협, 해류를 빚는 중'''
-
-["stage.identities"]
-source = "e14e8033766d3d1b"
-text = '''지역, 구역, 권역에 이름을 붙이는 중'''
-
-["stage.world checks"]
-source = "8d1bb38cef2ca390"
-text = '''완성된 지도를 검사하는 중'''
-
-["stage.water textures"]
-source = "4ef7590b1b28e969"
-text = '''물과 해안을 칠하는 중'''
-
-["stage.biomes and rivers"]
-source = "4206b1f546140a20"
-text = '''식생과 강을 키우는 중'''
-
-["stage.slot tables"]
-source = "c84fa407cadaa012"
-text = '''지형 재질을 준비하는 중'''
-
-["stage.location rasters"]
-source = "f126e7af80e75f1c"
-text = '''지역 지도를 그리는 중'''
-
-["stage.png encoding"]
-source = "ca6ff7403235db3e"
-text = '''지도를 압축하는 중'''
-
-["stage.terrain decals"]
-source = "afccac1753249f1e"
-text = '''지형을 깎는 중'''
-
-["stage.vegetation instances"]
-source = "3fa3e8fd70c4851a"
-text = '''나무와 풀을 심는 중'''
-
-["stage.natives"]
-source = "de062b10c1938a64"
-text = '''원주민 사회를 세우는 중'''
-
-["stage.stories"]
-source = "097307f6b7fc3b67"
-text = '''이야기와 형성 가능 국가를 작성하는 중'''
-
-["stage.atlas"]
-source = "7228f7d6a2926fda"
-text = '''생성기용 세계 지도를 그리는 중'''
-
-["stage.texts"]
-source = "f414224df1fa792b"
-text = '''이름, 시작 상태, 스크립트를 쓰는 중'''
-
-["stage.script remap"]
-source = "8549e7e97d5045a1"
-text = '''게임 스크립트를 새 지도에 맞추는 중'''
-
-["stage.spline network"]
-source = "6114d5ba73b773c9"
-text = '''도로를 놓는 중'''
-
-["stage.selection cover"]
-source = "68b3317aa5e643cf"
-text = '''국가 선택 화면에서 새 땅을 가리는 중'''
-
-["stage.write files"]
-source = "083badfcd3605f57"
-text = '''모드 파일을 쓰는 중'''
-
-["stage.land cells"]
-source = "f33f54aa6215d771"
-text = '''땅을 지역으로 나누는 중'''
-
-["stage.sea cells"]
-source = "118e1ac752aabda4"
-text = '''바다를 해역으로 나누는 중'''
-
-["stage.relief"]
-source = "74ea42c343487a9a"
-text = '''산과 골짜기를 세우는 중'''
-
-["stage.terrain"]
-source = "349511ebba803dea"
-text = '''지형을 짓는 중'''
-
-["stage.candidates"]
-source = "2a892bfd45c8d0f3"
-text = '''대륙을 스케치하는 중'''
-
-["stage.install"]
-source = "a6e5d85ef9ce3cbc"
-text = '''월드를 프로필에 설치하는 중'''
-
-["stage.compare inputs"]
-source = "1fe1e92443638ab8"
-text = '''게임 파일을 이 월드를 만들 때 쓴 파일과 비교하는 중'''
-
-["stage.waiting for the game"]
-source = "3796d1c0f7d512f6"
-text = '''게임이 이전 월드를 놓아주기를 기다리는 중: 플레이세트에서 체크를 해제하고 적용하거나 게임을 닫으세요'''
-
-["error.code.prefix"]
-source = "a4ece9429a17cada"
-text = '''월드 코드는 {prefix}(으)로 시작합니다.'''
-
-["error.code.short"]
-source = "0dd5d68df589578a"
-text = '''월드 코드가 너무 짧습니다.'''
-
-["error.code.typo"]
-source = "a95b743c53657352"
-text = '''월드 코드에 오타가 있습니다. 검사 값이 맞지 않습니다.'''
-
-["error.code.format"]
-source = "9faae2046129538f"
-text = '''이 월드 코드는 더 새롭거나 다른 생성기에서 나온 것입니다.'''
-
-["error.code.damaged"]
-source = "81cbea66ce059baa"
-text = '''월드 코드에 담긴 바뀐 설정이 손상되었습니다.'''
-
-["error.code.extra"]
-source = "342b6e6badd7c5fa"
-text = '''월드 코드 끝에 남는 데이터가 있습니다.'''
-
-["error.code.characters"]
-source = "2114e3add9ec678c"
-text = '''월드 코드에 들어갈 수 없는 문자가 있습니다.'''
-
-["error.destination.one"]
-source = "93130a85f7a96c32"
-text = '''월드를 저장할 위치를 하나만 고르세요.'''
-
-["error.destination.outside"]
-source = "5463f7a655b549db"
-text = '''저장 위치는 게임 폴더 밖이어야 합니다.'''
-
-["error.destination.folder"]
-source = "ad7b7c82ea68f13a"
-text = '''모드를 넣을 기존 폴더를 고르세요.'''
-
-["error.destination.exists"]
-source = "a64875e2c0f3edc3"
-text = '''이미 있는 파일입니다: {file}. 월드 파일에 다른 이름을 고르세요.'''
-
-["error.destination.profile"]
-source = "2f9f5b6d5619b37d"
-text = '''월드를 추가할 프로필이 없습니다. 프로필을 고르거나 추가하지 마세요.'''
-
-["error.land_image.gone"]
-source = "e6b07cf126932f17"
-text = '''이 월드의 땅은 라이브러리에 더 이상 없는 그림에 그려져 있습니다. 월드를 만들려면 월드 파일을 다시 열거나 그림을 고르세요.'''
-
-["error.check.no_record"]
-source = "28aeb84f6374f291"
-text = '''이 세계에는 재현 기록이 없어 원래 모드의 내용을 검증할 수 없습니다.'''
-
-["error.check.bundle"]
-source = "c2284a0becacbcfe"
-text = '''라이브러리에 있는 월드 파일이 만들 때의 파일과 달라졌습니다.'''
-
-["error.version.other_algorithm"]
-source = "ebc31764ab568e88"
-text = '''생성기 {release}이(가) 이 생성기와 다른 알고리즘으로 이 월드를 만들었으므로, 이 월드의 버전은 같은 땅에 만들어지지 않습니다. 대신 같은 설정으로 새 월드를 만들거나, 원래 월드를 만드는 생성기 {release}을(를) 사용하세요.'''
-
-["error.install.in_use"]
-source = "8f4e29768c251b73"
-text = '''게임이 사용 중인 모드: {mod}. 플레이세트에서 체크를 해제하고 적용하거나 게임을 닫으세요.'''
-
-["error.pictures.missing"]
-source = "d3eddbbb04e82f93"
-text = '''다음 월드의 그림이 없어 게임 속 그림을 바꿀 수 없습니다: {folder}.'''
-
-["error.cover.missing"]
-source = "fd633ea58a7c310b"
-text = '''다음 월드의 국가 선택 가림막이 저장되어 있지 않습니다: {folder}.'''
-
-["error.picture.unwritten"]
-source = "17b62235c3b8c217"
-text = '''다음 월드의 그림을 쓸 수 없습니다: {folder}.'''
-
-["error.transfer.bundle"]
-source = "3573ac4baa20047d"
-text = '''라이브러리의 월드 파일에 더 이상 없는 파일이 있어 옮길 수 없습니다: {name}.'''
-
-["error.transfer.no_mod"]
-source = "f0d89be22465b46d"
-text = '''이 파일에는 모드가 없습니다. 월드 파일로 여세요.'''
-
-["error.transfer.no_record"]
-source = "5b8bd7b86c53e97e"
-text = '''이 세계에는 재현 기록이 없어 게임 파일을 검증할 수 없습니다.'''
-
-["error.transfer.have"]
-source = "3e1d33d97a5fc3cf"
-text = '''라이브러리에 이미 이 월드가 있습니다. 이 사본을 들이려면 먼저 삭제하세요.'''
-
-["error.transfer.foreign"]
-source = "b48b43adec0095d1"
-text = '''파일 속 모드는 이 생성기로 만든 것이 아닙니다.'''
-
-["error.transfer.other_game"]
-source = "d14c4889ee041877"
-text = '''이 게임은 월드를 만든 게임과 다릅니다. 지도 파일이 서로 다릅니다. 여기서 코드로 월드를 다시 만드세요.'''
-
-["error.transfer.no_listing"]
-source = "afc60f3999f87cc1"
-text = '''파일에 게임 파일 목록이 없어 이 게임과 대조할 수 없습니다.'''
-
-["error.transfer.changed"]
-source = "8dc1de34d02263d7"
-text = '''월드를 만들 때 쓴 게임 파일 가운데 {count}개가 바뀌었습니다 (예: {names}). 여기서 코드로 월드를 다시 만드세요.'''
-
-["error.mask.unreadable"]
-source = "d9f075c4781b2514"
-text = '''그림을 읽을 수 없습니다 ({error}).'''
-
-["error.mask.size"]
-source = "80dca932e860d07b"
-text = '''그림 크기가 {width} × {height}입니다. 가로세로 각각 {side}픽셀 이상, 전체 {millions}백만 픽셀 이하여야 합니다.'''
-
-["error.mask.share"]
-source = "bf2f8fd0a968f2bc"
-text = '''그림의 육지 비율이 {share} %입니다. 월드에는 {low} %에서 {high} % 사이가 필요합니다. 흰색이 육지, 검은색이 바다입니다.'''
-
-["error.mask.file"]
-source = "f05a267ab9f03342"
-text = '''읽을 수 없는 파일: {name} ({error}).'''
-
-["error.mask.aspect"]
-source = "ec2c2a21a1b9bad6"
-text = '''그림의 너비가 높이의 {given}배인데, 신대륙 영역은 {wanted}배입니다. 그 비율로 그리세요 (예: {width} × {height} 픽셀).'''
-
-["error.fantasy.no_room"]
-source = "1ed07f2f4f3ceec4"
-text = '''판타지 대륙이 대륙의 영역 안에 들어가지 않습니다. 이 대륙에 다른 세계 유형이나 다른 시드를 선택하세요.'''
-
-["error.fantasy.cut"]
-source = "f20e42df61a3085a"
-text = '''이 시드의 판타지 대륙은 그림의 가장자리를 벗어납니다. 다른 시드를 선택하세요.'''
-
-["error.candidates.count"]
-source = "81923dac5a6dc04a"
-text = '''스케치는 1개에서 {count}개 사이로 고르세요.'''
-
-["error.candidates.drawn"]
-source = "75f72c48760efe1b"
-text = '''스케치에는 생성된 땅이 필요합니다. 먼저 생성된 땅으로 돌아가세요.'''
-
-["retry_new_seed"]
-source = "616e3b176052b958"
-text = '''다른 시드로 생성'''
-
-["generation_sea_error"]
-source = "59cda87b6dcfc08c"
-text = '''이 세계의 바다를 일관되게 생성하지 못했습니다. 기술 세부 정보: {detail}'''
-
-["generation_file_error"]
-source = "9fb1e9710c36801b"
-text = '''파일을 읽거나 쓸 수 없습니다. 파일 위치, 권한 및 디스크 여유 공간을 확인하세요. 기술 세부 정보: {detail}'''
-
-["generation_unsupported_build"]
-source = "c3ee42b149e54a2b"
-text = '''이 버전의 Random New World는 설치된 EU5의 지도 파일을 지원하지 않습니다. 생성기를 업데이트하거나 지원되는 EU5 버전으로 전환하세요.'''
-
-["generation_unexpected_error"]
-source = "385c18532f5953e5"
-text = '''예기치 않은 오류로 세계 생성이 중단되었습니다. 기술 세부 정보: {detail}'''
-
-["generation_location_limit"]
-source = "8ef86c5ef04fbee6"
-text = '''이 세계의 지점 수는 {count}개로 안전 한도인 {limit}개를 초과합니다. 고급 설정에서 육지 또는 바다 지점 크기를 늘리거나 다른 시드를 사용하세요.'''
-
-["generation_river_error"]
-source = "7983d60076c0a425"
-text = '''이 세계에 유효한 강줄기를 그리지 못했습니다. 기술 세부 정보: {detail}'''
 
 ["layer.population"]
 source = "5b828861aec15d60"
 text = '''인구'''
 
 ["layer.population.tip"]
-source = "4249dc47babb25f8"
-text = '''각 지역에 사는 사람의 수입니다. 어두울수록 적고 밝을수록 많습니다.'''
+source = "381725bab8bba0be"
+text = '''지역별 인구 밀도: 어두울수록 적고 밝을수록 많습니다.'''
 
 ["layer.climate"]
 source = "b56901697f36e278"
 text = '''기후'''
 
 ["layer.climate.tip"]
-source = "4ab9b6c4836b8d1e"
-text = '''각 지역의 기후입니다. 극지부터 열대까지.'''
+source = "e5541040fd3c7c91"
+text = '''극지에서 열대까지 지역별 기후.'''
 
 ["layer.terrain"]
 source = "5dd6e0396c9df27d"
 text = '''지형'''
 
 ["layer.terrain.tip"]
-source = "c718bc88486586ab"
-text = '''평지, 구릉, 고원, 산지, 습지입니다.'''
+source = "d616240446984345"
+text = '''평지, 구릉, 고원, 산악, 습지.'''
 
 ["layer.areas"]
 source = "2d36715a6cc6b6dd"
 text = '''지역'''
 
 ["layer.areas.tip"]
-source = "496b18aa8214e795"
-text = '''지역들이 묶인 구역입니다. 구역이 끝나는 곳에 선이 그려집니다.'''
+source = "a61262a5563d526b"
+text = '''지역들을 묶은 지리 권역.'''
 
 ["found.area"]
 source = "024dc204d7ba77a8"
@@ -2047,15 +2955,15 @@ source = "a52ace420f2175d0"
 text = '''전체'''
 
 ["library.in_game"]
-source = "63734772475c67a9"
+source = "88a30612baf9a37b"
 text = '''게임에 있음'''
 
 ["library.empty"]
-source = "066e3f9c76822999"
-text = '''아직 월드가 없습니다. 하나 만들거나 월드 파일을 여세요.'''
+source = "f6af7a09d9929da2"
+text = '''아직 월드가 없습니다. 새로 생성하거나 월드 파일을 여세요.'''
 
 ["library.no_match"]
-source = "abdf411206f82768"
+source = "71eb87909b793108"
 text = '''일치하는 월드가 없습니다.'''
 
 ["library.clear"]
@@ -2095,28 +3003,28 @@ source = "74a883a037bc227f"
 text = '''설정'''
 
 ["shortcut.paste"]
-source = "a0cbac928b377e75"
-text = '''어디서나 월드 코드 붙여넣기'''
+source = "9f497e05b0d8ad19"
+text = '''월드 코드 붙여넣기'''
 
 ["shortcut.library"]
-source = "385e50bf636176ea"
-text = '''라이브러리 이동'''
+source = "ac487f6ff00ccb0f"
+text = '''라이브러리 탐색'''
 
 ["shortcut.lenses"]
 source = "7f6a5f50bb078b85"
 text = '''지도 렌즈'''
 
 ["shortcut.zoom"]
-source = "124bf74cb076cc32"
-text = '''지도 확대, 축소, 맞추기'''
+source = "866d89445766a3f3"
+text = '''지도 확대/축소 및 맞춤'''
 
 ["shortcut.overlays"]
-source = "d7e93e32dd9de6fb"
-text = '''지도의 이름과 국경'''
+source = "8eb4f17dc23beb30"
+text = '''이름표와 경계 전환'''
 
 ["shortcut.clear"]
-source = "4788a6fce18c48bd"
-text = '''지도 선택 해제'''
+source = "cea4d2e010b8fd52"
+text = '''선택 해제'''
 
 ["settings.theme"]
 source = "3907fa7f80722a6f"
@@ -2138,25 +3046,105 @@ text = '''밝게'''
 source = "5d4e04e358a3f535"
 text = '''테라 인코그니타'''
 
+["settings.experimental"]
+source = "6c39e69019727335"
+text = '''실험적 기능'''
+
+["settings.experimental.about"]
+source = "0affbc53dceaabe4"
+text = '''아직 완성되지 않은 기능으로 향후 버전에서 바뀌거나 사라질 수 있습니다.'''
+
+["epoch.title"]
+source = "0d4593739cca99b9"
+text = '''알고리즘 에포크'''
+
+["epoch.about"]
+source = "774a88a1e8b941a2"
+text = '''예전 코드가 같은 지형을 만들도록 구 알고리즘으로 월드를 생성합니다.'''
+
+["epoch.choice"]
+source = "874b582be5fc8886"
+text = '''에포크 {epoch}: 릴리스 {release}'''
+
+["epoch.choice.current"]
+source = "c6e08c48fe5cc9f5"
+text = '''에포크 {epoch}: 릴리스 {release} (현재)'''
+
+["epoch.followed"]
+source = "446c4afa7274e398"
+text = '''{release} 릴리스의 코드: 원본과 일치시키기 위해 에포크 {epoch} 사용 중.'''
+
+["epoch.unavailable"]
+source = "ec66b0493826b0e8"
+text = '''에포크 {epoch}은(는) 사용할 수 없습니다(지원: {first}–{last}).'''
+
+["settings.classic_window"]
+source = "e95e76b5102b5598"
+text = '''클래식 창 사용'''
+
+["settings.classic_window.about"]
+source = "bfcaf89efc49f384"
+text = '''다음 실행 때부터 적용됩니다. 최신 창이 열리지 않을 때도 자동으로 사용됩니다.'''
+
+["panes.library"]
+source = "c5ac46db4284d33f"
+text = '''라이브러리 패널 전환'''
+
+["panes.inspector"]
+source = "0e89ce36362fba81"
+text = '''검사기 패널 전환'''
+
 ["forge.drawn"]
-source = "8e6fcbccb2f17d49"
-text = '''이번 추첨: {type}. 새 시드로 다시 추첨합니다.'''
+source = "70f540dbe6c4fa50"
+text = '''뽑힌 유형: {type}. 새 시드로 다시 뽑습니다.'''
 
 ["dock.budget"]
 source = "95c61170318a2851"
 text = '''지역'''
 
 ["dock.forging"]
-source = "99756b11702a3e59"
-text = '''월드를 만드는 중…'''
+source = "703b17df62241807"
+text = '''월드 생성 중…'''
+
+["progress.phase_of"]
+source = "671f436a02efdf7b"
+text = '''단계 {number} / {count}'''
+
+["progress.steps_tip"]
+source = "5bcb94c83c7f58e9"
+text = '''이 단계에서 완료된 작업'''
+
+["progress.state.done"]
+source = "a4c3ed04a95a3da1"
+text = '''완료'''
+
+["progress.state.running"]
+source = "c071cf5f5ed6f884"
+text = '''진행 중'''
+
+["progress.state.partial"]
+source = "d1955376acc00a8a"
+text = '''일부 완료, 대기 중'''
+
+["progress.state.waiting"]
+source = "80cfa3e7f28dde4d"
+text = '''대기 중'''
 
 ["dock.open_world"]
-source = "a8243d8157edb905"
+source = "888e87cec8777630"
 text = '''월드 열기'''
 
 ["candidates.use"]
-source = "aae71e996aabed80"
-text = '''이 대륙 사용'''
+source = "96b6461555d7d997"
+text = '''대륙 사용'''
+
+["candidates.chosen"]
+source = "57fd7a0cf33f2666"
+text = '''선택됨'''
+
+["candidates.queued"]
+source = "661ff40a07e037bb"
+text = '''대기 중'''
 
 ["stat.countries"]
 source = "e45d4cbade71ec65"
@@ -2179,7 +3167,7 @@ source = "34d38cc16d524dd7"
 text = '''육지 지역'''
 
 ["stat.locations"]
-source = "2b72d3517e051498"
+source = "855857a7483f9875"
 text = '''바다와 호수 포함 {count}'''
 
 ["world.terra_incognita"]
@@ -2187,52 +3175,52 @@ source = "c151b299877b72b0"
 text = '''미지의 땅'''
 
 ["world.versions_intro"]
-source = "659fa904ea0ef96e"
-text = '''버전은 이 대륙을 유지하고 일부만 다시 만듭니다. 버전은 라이브러리에서 원래 월드 아래에 표시됩니다.'''
+source = "1892a063f3f3e5b3"
+text = '''이 대륙을 유지한 채 한 부분만 다시 생성해 새 버전을 만듭니다. 버전은 상위 월드 아래에 묶여 표시됩니다.'''
 
 ["world.like_tip"]
-source = "8e527b1ee5bf78cb"
-text = '''이 월드의 유형과 설정, 새 시드로 새 월드를 엽니다.'''
+source = "5652eacc0c641177"
+text = '''새 시드로 이 월드의 유형과 설정을 복사합니다.'''
 
 ["world.undo_tip"]
-source = "c210c5be0859b53b"
-text = '''이 버전의 원본 버전으로 돌아갑니다.'''
+source = "24eac0b0b5def2e9"
+text = '''이 월드가 갈라져 나온 상위 버전을 복원합니다.'''
 
 ["compare.linked"]
-source = "ce0303d2209dd81a"
-text = '''함께 이동'''
+source = "e6547d6097e0770e"
+text = '''카메라 동기화'''
 
 ["map.loading"]
-source = "a1c8685cea230a2c"
-text = '''지도책을 펼치는 중…'''
+source = "7c8befec7864d8ef"
+text = '''지도 불러오는 중…'''
 
 ["map.political"]
 source = "95f628f9473e39cd"
 text = '''국경'''
 
 ["map.labels"]
-source = "c3b29e6eef2cc49b"
-text = '''이름'''
+source = "934b8899c3d918d4"
+text = '''이름표'''
 
 ["map.locations"]
-source = "c07bab24e0e4b905"
-text = '''확대 시 지역 경계'''
+source = "cd23e014f8e23b2a"
+text = '''지역 경계(확대 시)'''
 
 ["map.copy_view"]
-source = "ca4d11c8805190b1"
-text = '''이 화면을 그림으로 복사'''
+source = "e7beaee10024f3d9"
+text = '''현재 보기를 그림으로 복사'''
 
 ["map.copied"]
-source = "994104d88d448af5"
-text = '''화면을 클립보드에 복사했습니다.'''
+source = "ca17d39e1cbe43f8"
+text = '''보기를 클립보드에 복사했습니다.'''
 
 ["map.focus"]
 source = "ad6b25be8a5b09fb"
 text = '''지도만'''
 
 ["map.fit"]
-source = "cca7aec3cf35006e"
-text = '''지도 맞추기'''
+source = "7d3b4216b4d1d4ce"
+text = '''지도 맞춤'''
 
 ["map.zoom_in"]
 source = "0e47f09a748fa132"
@@ -2243,40 +3231,24 @@ source = "bc7b631a689b45ca"
 text = '''축소'''
 
 ["map.minimap"]
-source = "abc938e8f3734fc6"
-text = '''개요: 클릭하면 그곳으로 이동'''
+source = "0dd0d41412c77367"
+text = '''미니맵: 클릭하여 이동'''
 
 ["map.clear"]
 source = "83b12c2216efb4fd"
 text = '''해제'''
 
 ["map.no_results"]
-source = "eb1fa11281bc28f6"
-text = '''찾지 못했습니다.'''
+source = "c9a4ff4843dbab2b"
+text = '''결과가 없습니다.'''
 
 ["map.showing"]
 source = "2a5f7a682264ac8f"
 text = '''{name} 표시 중'''
 
 ["map.legend_hint"]
-source = "e7c0b115f7a8cf13"
-text = '''항목을 클릭하면 그것만 표시하고, 더블클릭하면 그곳으로 이동합니다. 지역을 클릭하면 카드를 고정합니다.'''
-
-["panes.library"]
-source = "f2850dc48434e9b5"
-text = '''라이브러리 표시/숨기기'''
-
-["panes.inspector"]
-source = "2fdf9228ab318654"
-text = '''사이드 패널 표시/숨기기'''
-
-["candidates.chosen"]
-source = "c6da331eadbee0e2"
-text = '''선택됨'''
-
-["candidates.queued"]
-source = "bf8188fd11de8976"
-text = '''대기열에 있음'''
+source = "b1efcb151ae67891"
+text = '''클릭해 단독 보기, 더블클릭해 초점 맞추기. 지역을 클릭하면 카드를 고정합니다.'''
 
 ["map.tribes"]
 source = "5ba6198f78ffedef"
@@ -2287,28 +3259,8 @@ source = "fa27b2a2c46e563f"
 text = '''부족 표시'''
 
 ["map.show_tribes_tip"]
-source = "f44b63a2f6a8c558"
-text = '''부족도 국가이지만 게임의 정치 지도에서는 색이 칠해지지 않습니다. 이 항목을 선택하지 않으면 이 지도도 마찬가지입니다.'''
-
-["settings.classic_window"]
-source = "d20a1931880987ab"
-text = '''클래식 창 사용'''
-
-["settings.classic_window.about"]
-source = "ab220ff06d3f952f"
-text = '''다음 실행부터 적용됩니다. 이 새 창을 열 수 없을 때도 클래식 창이 자동으로 열립니다.'''
-
-["other_build_checking"]
-source = "d55536ad2a070ed9"
-text = '''게임 빌드 {made}용으로 만들어졌습니다. 현재 빌드는 {current}입니다. 만들 때 사용한 파일을 게임 파일과 비교하는 중…'''
-
-["group.resources"]
-source = "e89b30aa1dc30a6a"
-text = '''자원'''
-
-["group.resources.about"]
-source = "fc2206254ef4d13c"
-text = '''상대적인 배치 가중치입니다. 1×는 기본 게임의 빈도를 사용하고 0은 자원을 제외합니다. 기후와 지형도 계속 배치에 영향을 줍니다. 한 자원을 늘리면 다른 자원이 차지할 장소가 줄지만 장소별 생산량은 바뀌지 않습니다. 활성화된 자원 중 장소에 적합한 것이 없으면 생성이 중단됩니다.'''
+source = "d047bccec44823bf"
+text = '''정치 지도에 부족 포함(EU5와 같게 기본은 숨김).'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
@@ -2334,6 +3286,14 @@ text = '''밀랍'''
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''낙타'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
 text = '''고추'''
@@ -2350,6 +3310,14 @@ text = '''점토'''
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''정향'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
 text = '''석탄'''
@@ -2363,6 +3331,14 @@ source = "527859c0ad13e24c"
 text = '''코코아'''
 
 ["control.resources.cocoa.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''커피'''
+
+["control.resources.coffee.about"]
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
@@ -2387,6 +3363,14 @@ source = "bffa19d72a210421"
 text = '''염료'''
 
 ["control.resources.dyes.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''코끼리'''
+
+["control.resources.elephants.about"]
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
@@ -2419,6 +3403,14 @@ source = "db0e2c9d6e0a5bcb"
 text = '''모피'''
 
 ["control.resources.fur.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''말'''
+
+["control.resources.horses.about"]
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
@@ -2510,11 +3502,51 @@ text = '''수은'''
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''잡곡'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''올리브'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''후추'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
 ["control.resources.potato"]
 source = "c0db23fce130033e"
 text = '''감자'''
 
 ["control.resources.potato.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''쌀'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''사프란'''
+
+["control.resources.saffron.about"]
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
@@ -2542,11 +3574,35 @@ text = '''모래'''
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''비단'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
 text = '''석재'''
 
 ["control.resources.stone.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''설탕'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''차'''
+
+["control.resources.tea.about"]
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
@@ -2566,11 +3622,27 @@ text = '''담배'''
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''밀'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
 text = '''사냥감'''
 
 ["control.resources.wild_game.about"]
+source = "315ae64b7c4b8091"
+text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''와인'''
+
+["control.resources.wine.about"]
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
 
@@ -2581,58 +3653,6 @@ text = '''양모'''
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
 text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["type.wall"]
-source = "e302f89b5d80c74c"
-text = '''장벽'''
-
-["type.wall.about"]
-source = "ca86859f0c629220"
-text = '''산맥과 양옆의 육지가 있는 곧은 남북 대륙입니다. 단절을 허용하면 절차적 해안에서 섬과 좁은 해협이 생길 수 있습니다.'''
-
-["group.wall"]
-source = "e302f89b5d80c74c"
-text = '''장벽'''
-
-["control.new_world.wall_width_permille"]
-source = "7587d042711fcdc6"
-text = '''장벽 너비'''
-
-["control.new_world.wall_width_permille.about"]
-source = "ed46ede2804adb86"
-text = '''생성 영역 대비 최대 너비 비율입니다. 장벽이 육지 양에서 먼저 자기 몫을 가져가므로, 너비가 넓을수록 옆 대륙에 남는 땅이 줄어 마지막에는 섬 몇 개만 남습니다.'''
-
-["control.new_world.wall_position_permille"]
-source = "0dd527cf2049760f"
-text = '''장벽 위치'''
-
-["control.new_world.wall_position_permille.about"]
-source = "e24180840c880c30"
-text = '''서쪽에서 동쪽으로의 위치입니다. 장벽은 길을 막는 보호 대상 섬을 돌아 지나갑니다.'''
-
-["control.new_world.wall_coast_permille"]
-source = "8b5e30417714cb5b"
-text = '''해안 굴곡'''
-
-["control.new_world.wall_coast_permille.about"]
-source = "baf46134e0eb032f"
-text = '''곧은 대륙 띠 안에서 만, 섬, 해안 변화가 나타나는 정도입니다.'''
-
-["control.new_world.wall_ridge_permille"]
-source = "2b3a0d92299882f8"
-text = '''중앙 산맥'''
-
-["control.new_world.wall_ridge_permille.about"]
-source = "9951cccbe63b5be5"
-text = '''세로로 이어지는 산맥의 높이입니다.'''
-
-["control.new_world.wall_allow_gaps"]
-source = "e0a2ff291ed6da8a"
-text = '''장벽 단절 허용'''
-
-["control.new_world.wall_allow_gaps.about"]
-source = "0f6122a6366c9748"
-text = '''밀도장이 섬과 바닷길을 만들도록 허용합니다. 끄면 육지 중심부가 이어집니다. 육지량, 규모, 해안 굴곡이 결과를 결정합니다.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2650,13 +3670,21 @@ text = '''기록된 역사 없음'''
 source = "2a7607c61f61ac9a"
 text = '''1337년의 사회'''
 
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''{year}년의 사회'''
+
 ["history.chronicle"]
 source = "619aad1b467af62e"
 text = '''연대기'''
 
 ["history.relations"]
-source = "73afc5e500f85168"
-text = '''첫날의 우호도'''
+source = "a885c12813f7d704"
+text = '''시작 관계도'''
+
+["history.inheritance"]
+source = "b849349447d50508"
+text = '''공유하는 유산'''
 
 ["history.opinion_of"]
 source = "e25fa64eb57a9783"
@@ -2670,10 +3698,6 @@ text = '''{label}: {value}'''
 source = "3236a8e2d23dd88d"
 text = '''{label}: {value}, 매년 {fade}'''
 
-["history.inheritance"]
-source = "b849349447d50508"
-text = '''공유하는 유산'''
-
 ["history.position"]
 source = "6e84a2549a8d07f3"
 text = '''정부: {government} · 국가 등급: {rank}'''
@@ -2681,6 +3705,10 @@ text = '''정부: {government} · 국가 등급: {rank}'''
 ["history.axis"]
 source = "12851adbf1ec80f5"
 text = '''{axis}: {value} — {cause} ({year}년)'''
+
+["history.axis_plain"]
+source = "cfa7580b1f341b1c"
+text = '''{axis}: {value}'''
 
 ["history.shared"]
 source = "90a4d2b24076176a"
@@ -2710,34 +3738,6 @@ text = '''성스러운 중심지'''
 source = "5d47364eeea86569"
 text = '''분열된 국가'''
 
-["control.natives.turbulence_permille"]
-source = "c767486ed60a9a9f"
-text = '''역사의 격동'''
-
-["control.natives.turbulence_permille.about"]
-source = "d0afc69ea72a3585"
-text = '''캠페인 시작 전 3세기 동안 분쟁과 정치적 변화가 발생하는 빈도입니다.'''
-
-["quick.turbulence"]
-source = "c767486ed60a9a9f"
-text = '''역사의 격동'''
-
-["quick.turbulence.about"]
-source = "b046a1ac8e49ed3e"
-text = '''1337년 이전의 분쟁과 정치적 변화입니다.'''
-
-["quick.turbulence.calm"]
-source = "38f6b83e2dc175c7"
-text = '''평온'''
-
-["quick.turbulence.varied"]
-source = "bceec6185b968230"
-text = '''다양'''
-
-["quick.turbulence.turbulent"]
-source = "434f9e629dbfd65a"
-text = '''격동'''
-
 ["history.ambitions"]
 source = "492aaf62e6d759a9"
 text = '''비범한 민족'''
@@ -2747,12 +3747,20 @@ source = "f195b96c0634604c"
 text = '''{kind} — {name}: {status}'''
 
 ["history.fulfilled"]
-source = "8b645141dcc543ea"
+source = "f684da8370ee5bc4"
 text = '''형성되어 1337년까지 존속'''
+
+["history.fulfilled.year"]
+source = "4ca3ec2cce71bbde"
+text = '''형성되어 {year}년까지 존속'''
 
 ["history.unfulfilled"]
 source = "c543015c03639056"
 text = '''1337년까지 존속하지 못함'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''{year}년까지 존속하지 못함'''
 
 ["history.tab_place"]
 source = "e9463dccf0541a97"
@@ -2771,28 +3779,32 @@ source = "d3e1c5f8a6e240fc"
 text = '''기원'''
 
 ["history.society_note"]
-source = "0f75fb9aa278d855"
-text = '''1337년 이 나라의 정부, 국가 등급, 사회 가치관을 게임이 보여 주는 대로, 그리고 각 가치를 마지막으로 형성한 사건을 보여 줍니다.'''
+source = "7a6ea9517b85f2ac"
+text = '''1337년의 정부, 등급, 사회 가치와 각 가치를 형성한 마지막 사건.'''
+
+["history.society_note.year"]
+source = "4e84650cc3509bee"
+text = '''{year}년의 정부, 등급, 사회 가치와 각 가치를 형성한 마지막 사건.'''
 
 ["history.chronicle_note"]
-source = "17ea9dc671533b54"
-text = '''기록된 가장 중요한 사건을 오래된 순으로 나열합니다.'''
+source = "f129c4b02712cccf"
+text = '''기록된 주요 사건(오래된 순).'''
 
 ["history.relations_note"]
-source = "76c4fb4081f48673"
-text = '''첫날 이 나라가 다른 나라에 대해 갖는 우호도를 게임이 나열하는 대로 한 줄씩 보여 줍니다. 조약에서 오는 우호도와 기록된 과거에서 오는 우호도입니다. 문화, 종교, 언어, 국경 등에 따른 우호도는 게임이 직접 더합니다.'''
+source = "822f8fe627195ea1"
+text = '''조약과 과거 사건에서 비롯된 타국에 대한 시작 관계도. EU5에서는 문화, 종교, 언어, 국경 보정이 더해집니다.'''
 
 ["history.total"]
-source = "f54034f796df436e"
-text = '''이 줄들의 합계'''
+source = "c9b3c38247f744e1"
+text = '''합계'''
 
 ["history.yearly"]
 source = "c2cfadc6d1ca33f4"
 text = '''매년 {value}'''
 
 ["history.no_relations"]
-source = "4d17010a44cc790c"
-text = '''시작할 때 다른 나라에 대한 우호도가 정해져 있지 않습니다'''
+source = "c6a1adb0b7f5e0fb"
+text = '''캠페인 시작 시 미리 정해진 관계도 없음'''
 
 ["history.owner_changes"]
 source = "773a7e5592ff2b8d"
@@ -2803,1441 +3815,433 @@ source = "e3ba2b95c8ba182b"
 text = '''사회 가치관'''
 
 ["history.no_values"]
-source = "07535fe0c5f92f75"
-text = '''이 세계는 사회 가치관이 기록되기 전에 만들어졌습니다. 새 세계를 만들면 볼 수 있습니다.'''
+source = "7935448198a18dd3"
+text = '''이 구버전 월드에는 사회 가치가 기록되지 않았습니다. 보려면 새 월드를 생성하세요.'''
 
-["fact.development"]
-source = "21b6a798321a49f7"
-text = '''개발'''
+["stage.load map"]
+source = "c3c8d6e2bb97a2e2"
+text = '''세계 지도 읽는 중'''
 
-["history.axis_plain"]
-source = "cfa7580b1f341b1c"
-text = '''{axis}: {value}'''
+["stage.select canvas"]
+source = "4a7cc040e52b97aa"
+text = '''생성 영역 선택 중'''
 
-["randomize_settings"]
-source = "98f6600015a0966d"
-text = '''설정 다시 무작위 선택'''
+["stage.vanilla reads"]
+source = "b9327494f72495c4"
+text = '''게임 데이터 읽는 중'''
 
-["randomize_settings.about"]
-source = "d6b934034f73e359"
-text = '''시드는 유지하고 세계 유형과 고급 설정을 다시 무작위로 선택합니다.'''
+["stage.vanilla geometry"]
+source = "af233fb6b95cf902"
+text = '''게임 지역 측정 중'''
 
-["type.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
+["stage.vanilla localization keys"]
+source = "366f1e6b5b9cdd41"
+text = '''번역 키 수집 중'''
 
-["type.omerika.about"]
-source = "6ac6e66a11361f4c"
-text = '''익숙한 신세계를 새롭게 다시 그린 세계. 전체적인 모양은 같지만 지리는 완전히 다릅니다.'''
+["stage.vanilla climate"]
+source = "befc8c25abd6bde8"
+text = '''게임 기후 읽는 중'''
 
-["type.fantasy"]
-source = "8bed700ef887c9fc"
-text = '''판타지 대륙'''
+["stage.vanilla material levels"]
+source = "5d79fb70547b7e3a"
+text = '''지형 재질 읽는 중'''
 
-["type.fantasy.about"]
-source = "8e0f9ceb0aa05cc6"
-text = '''이 세계를 위해 만든 대륙입니다. 손으로 그린 판타지 지도처럼 들쭉날쭉한 해안, 내해, 섬의 사슬을 지니며, 영역에 들어가는 만큼 크게 놓입니다. 만드는 데 30초 정도 걸립니다.'''
-
-["group.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
-
-["control.new_world.template_permille"]
-source = "0b66c7a3f44045a2"
-text = '''아메리카와의 유사도'''
-
-["control.new_world.template_permille.about"]
-source = "f4883b0dfd38fb42"
-text = '''육지가 실제 아메리카의 배치, 곧 지협으로 이어진 북아메리카와 남아메리카를 얼마나 따르는지 정합니다. 값이 낮으면 희미한 흔적만 남고, 높으면 대륙의 위치와 크기가 유지됩니다. 해안선, 바다, 산맥, 강은 어떤 값에서도 새로 만들어집니다.'''
-
-["group.fantasy"]
-source = "da326d0857320633"
-text = '''판타지 대륙'''
-
-["control.new_world.fantasy_permille"]
-source = "7843a803a4841364"
-text = '''판타지 형태'''
-
-["control.new_world.fantasy_permille.about"]
-source = "2bdc643024186504"
-text = '''이 세계를 위해 만든 판타지 대륙의 윤곽을 대륙에 입힙니다. 들쭉날쭉한 해안, 내해, 섬의 사슬. 낮은 값에서는 암시만 하고, 100 %에서는 해안이 윤곽을 따릅니다. 육지의 양은 여전히 세계 유형이 정하므로 섬은 섬으로 남아 윤곽 안에 모입니다. 만드는 데 30초 정도 걸립니다.'''
+["stage.vanilla natives"]
+source = "c56a43027f7a420e"
+text = '''토착민 설정 읽는 중'''
 
 ["stage.vanilla Americas"]
-source = "ccb3c0aa64b52c69"
-text = '''게임 본래의 아메리카를 읽는 중'''
-
-["control.new_world.keep_geography"]
-source = "e0e1cb42b1884575"
-text = '''실제 아메리카 유지'''
-
-["control.new_world.keep_geography.about"]
-source = "8a604db947b5994e"
-text = '''민족만'''
-
-["control.new_world.keep_geography.info"]
-source = "d0a8d4ea574a2dbe"
-text = '''아메리카는 게임이 그린 모습 그대로 남으며, 땅, 해안선, 지형, 강, 장소는 생성되거나 바뀌지 않습니다. 오직 그곳의 민족만 생성됩니다. 국가, 문화, 종교, 역사, 법률 그리고 1337년의 나머지 사회입니다. 땅, 바다, 지도, 자원 설정은 적용되지 않으며 로비에서 아메리카가 가려지지 않습니다.'''
-
-["error.candidates.real"]
-source = "50020d09ce8b62af"
-text = '''실제 아메리카를 유지하는 세계에는 스케치할 땅이 없습니다.'''
-
-["part.resources.real"]
-source = "231a7f1347ab9b86"
-text = '''실제 아메리카를 유지하는 세계는 게임 본래의 자원을 쓰므로 다시 만들 것이 없습니다.'''
-
-["editor.open"]
-source = "60c0db7d7b3fb78e"
-text = '''땅 편집기…'''
-
-["editor.open_tip"]
-source = "e63d89cd7f4d5b7c"
-text = '''월드가 생성하는 대륙의 땅을 정합니다. 직접 그리거나, 준비된 땅이나 스케치한 대륙에서 시작하거나, 자신의 그림을 가져오세요. 지형은 여섯 종류로 칠하며, 생성기가 어떻게 만들지 알려 줍니다.'''
-
-["editor.edit"]
-source = "ea532e98dc1718e8"
-text = '''편집기에서 편집'''
-
-["editor.title"]
-source = "741fe99063eb5947"
-text = '''땅 편집기'''
-
-["editor.preparing"]
-source = "6441bdcfc20faf2a"
-text = '''게임 지도에서 영역을 잘라내는 중…'''
-
-["editor.preparing_hint"]
-source = "ca7f1740121d3e8d"
-text = '''처음에는 몇 초가 걸리며, 영역은 다음을 위해 저장됩니다.'''
-
-["editor.loading"]
-source = "2efe6cdfe991fab2"
-text = '''캔버스를 여는 중…'''
-
-["editor.failed"]
-source = "b53dd0415d3a2754"
-text = '''영역을 잘라내지 못했습니다.'''
-
-["editor.close"]
-source = "7d9eb7acb13e2462"
-text = '''닫기'''
-
-["editor.cancel"]
-source = "19766ed6ccb2f4a3"
-text = '''취소'''
-
-["editor.use"]
-source = "9648de1d008135aa"
-text = '''이 땅 사용'''
-
-["editor.use_tip"]
-source = "5a6f463f3eabadac"
-text = '''이 그림 위에 새 세계를 만듭니다.'''
-
-["editor.use_blocked"]
-source = "4393eab3f2421076"
-text = '''생성기가 아직 이 그림으로 세계를 만들 수 없습니다. 오른쪽의 설명을 확인하세요.'''
-
-["editor.used"]
-source = "db3bfb4ad32023c6"
-text = '''새 세계는 당신이 그린 땅 위에 만들어집니다.'''
-
-["editor.undo"]
-source = "a8283ade31856f71"
-text = '''실행 취소'''
-
-["editor.redo"]
-source = "74273989b0966e23"
-text = '''다시 실행'''
-
-["editor.zoom_in"]
-source = "0e47f09a748fa132"
-text = '''확대'''
-
-["editor.zoom_out"]
-source = "bc7b631a689b45ca"
-text = '''축소'''
-
-["editor.zoom_fit"]
-source = "ea7e755a18d06161"
-text = '''캔버스 전체 보기'''
-
-["editor.zoom_100"]
-source = "74cdbe70e394d004"
-text = '''실제 크기'''
-
-["editor.layer.drawing"]
-source = "4f6d08084be4e7c3"
-text = '''그린 그림 보기'''
-
-["editor.layer.americas"]
-source = "844e366e5c8b4303"
-text = '''게임의 원래 땅 보기'''
-
-["editor.layer.islands"]
-source = "dcc743a8b7be8c94"
-text = '''구세계의 섬 무리 보기'''
-
-["editor.layer.margin"]
-source = "2561d8bdb9cffdbd"
-text = '''해안 여백 보기: 빗금 띠에 그린 땅은 버려집니다'''
-
-["editor.tools"]
-source = "ea93d6a262ecb87a"
-text = '''도구'''
-
-["editor.tool.brush"]
-source = "8624ca0fcb3cd60d"
-text = '''붓'''
-
-["editor.tool.eraser"]
-source = "a2d596894428c75f"
-text = '''지우개 (레이어를 지웁니다)'''
-
-["editor.tool.fill"]
-source = "033955d469b620d6"
-text = '''채우기'''
-
-["editor.tool.line"]
-source = "d7852cd0d2453e8c"
-text = '''선'''
-
-["editor.tool.rectangle"]
-source = "0306996228eb0b74"
-text = '''사각형'''
-
-["editor.tool.ellipse"]
-source = "cb1ee8cb964f2362"
-text = '''타원'''
-
-["editor.tool.pan"]
-source = "d6dda48073e6dc99"
-text = '''화면 이동 (또는 스페이스 키 누르기)'''
-
-["editor.kinds"]
-source = "5c0153fc3e0e213b"
-text = '''칠할 종류'''
-
-["editor.kind.sea"]
-source = "76b3af333dbac074"
-text = '''바다'''
-
-["editor.kind.land"]
-source = "b6baff9358ddd8f7"
-text = '''육지'''
-
-["editor.kind.mountains"]
-source = "0e9b3aa04e8a8308"
-text = '''산악'''
-
-["editor.kind.highlands"]
-source = "42d6fd618932575d"
-text = '''고지대'''
-
-["editor.kind.lowlands"]
-source = "778543d86246f062"
-text = '''저지대'''
-
-["editor.kind.lake"]
-source = "52082793941524be"
-text = '''호수'''
-
-["editor.kind.sea.tip"]
-source = "a86d66f0f24d1603"
-text = '''트인 바다. 아래 레이어의 육지를 덮으므로 만과 해협을 낼 수 있습니다'''
-
-["editor.kind.land.tip"]
-source = "e77b3a7d1c538203"
-text = '''일반 육지: 지형은 생성기가 정합니다'''
-
-["editor.kind.mountains.tip"]
-source = "44baa0d7d37d4080"
-text = '''산악: 이곳에 산맥이나 높은 봉우리가 솟습니다'''
-
-["editor.kind.highlands.tip"]
-source = "fb3aa629b9575d2e"
-text = '''고지대: 구릉과 고원'''
-
-["editor.kind.lowlands.tip"]
-source = "f06314b33fa64e13"
-text = '''저지대: 평원과 계곡'''
-
-["editor.kind.lake.tip"]
-source = "01b55f279084d7a6"
-text = '''호수: 육지로 둘러싸인 물'''
-
-["editor.size"]
-source = "1af851907331c0ed"
-text = '''크기'''
-
-["editor.on_ground"]
-source = "7a8e3dd0a4a2ad04"
-text = '''지형은 육지에만'''
-
-["editor.on_ground_tip"]
-source = "41ac105fdb5a4f78"
-text = '''산악, 고지대, 저지대는 육지에만 칠해지며 바다나 호수에는 칠해지지 않습니다.'''
-
-["editor.filled"]
-source = "9c51d32381e7a045"
-text = '''채운 도형'''
-
-["editor.hint"]
-source = "c5e54f5fab5d526a"
-text = '''붓으로 육지를 칠하거나 오른쪽의 준비된 땅에서 시작하세요.'''
-
-["editor.start"]
-source = "8d974ef2c7a013ca"
-text = '''육지를 레이어로 추가'''
-
-["editor.reroll"]
-source = "fe223c925f14f43e"
-text = '''다시 굴리기'''
-
-["editor.reroll_tip"]
-source = "8c964ee81520b48b"
-text = '''준비된 땅마다 다른 모양'''
-
-["editor.preset.supercontinent"]
-source = "2bcaef12e98803f1"
-text = '''초대륙'''
-
-["editor.preset.two_continents"]
-source = "3934912d7a602cf6"
-text = '''두 대륙'''
-
-["editor.preset.three_continents"]
-source = "1753319a67b38b62"
-text = '''세 대륙'''
-
-["editor.preset.archipelago"]
-source = "875b7406b52b0fa2"
-text = '''군도'''
-
-["editor.preset.island_chain"]
-source = "454d9384b30e78e4"
-text = '''섬 사슬'''
-
-["editor.preset.ring"]
-source = "b3f952e8b6787ce0"
-text = '''고리'''
-
-["editor.preset.crescent"]
-source = "f65678294f3b5f71"
-text = '''초승달'''
-
-["editor.preset.scattered"]
-source = "6cc98682072010a2"
-text = '''흩어진 섬들'''
-
-["editor.americas"]
-source = "80e3026403729d93"
-text = '''게임의 아메리카'''
-
-["editor.own.africa"]
-source = "cb4e0ac2ca44e3c8"
-text = '''게임의 아프리카'''
-
-["editor.own.oceania"]
-source = "1054d2b32a907467"
-text = '''게임의 오세아니아'''
-
-["editor.sketch"]
-source = "561bef5d36a97b04"
-text = '''스케치 {number}'''
-
-["editor.decorate"]
-source = "1500b943fcc83323"
-text = '''지형 추가'''
-
-["editor.decorate_tip"]
-source = "96e03749b78383aa"
-text = '''일반 육지에 산맥, 고지대, 저지대, 호수를 별도의 레이어로 추가합니다. 직접 칠한 부분은 그대로 남습니다.'''
-
-["editor.add.mountains"]
-source = "2cf0cc0de2217709"
-text = '''산맥'''
-
-["editor.add.highlands"]
-source = "42d6fd618932575d"
-text = '''고지대'''
-
-["editor.add.lowlands"]
-source = "778543d86246f062"
-text = '''저지대'''
-
-["editor.add.lakes"]
-source = "ef4efa1111fdef42"
-text = '''호수'''
-
-["editor.decorate_run"]
-source = "692e7ee660f5970c"
-text = '''육지에 추가'''
-
-["editor.nothing_added"]
-source = "9d7a93d8a0a00333"
-text = '''추가된 것이 없습니다. 추가할 일반 육지가 없습니다.'''
-
-["editor.check"]
-source = "ac383636c6946523"
-text = '''생성기가 할 일'''
-
-["editor.checking"]
-source = "ec963ffc911b8401"
-text = '''확인 중…'''
-
-["editor.check.land"]
-source = "5b5d48b3363eb3a9"
-text = '''육지는 캔버스의 {share} %입니다.'''
-
-["editor.check.share"]
-source = "bcb2a6fbebc06626"
-text = '''육지는 캔버스의 {share} %입니다. 세계에는 {low} %에서 {high} %가 필요합니다.'''
-
-["editor.check.outside_all"]
-source = "0ae840e858373e68"
-text = '''육지 거의 전부가 영역 밖이거나 해안 여백에 있습니다({kept} %만 남음). 빗금 띠에서 떨어진 밝은 영역 안에 그리세요.'''
-
-["editor.check.lake_open"]
-source = "8911f39fee1d9e2a"
-text = '''바다로 열린 호수: {count}개(캔버스에 원으로 표시). 호수는 육지로 둘러싸인 물입니다. 호수와 바다 사이에 육지 띠를 남기거나 바다로 칠하세요.'''
-
-["editor.check.dropped"]
-source = "b2c081fa78fe760e"
-text = '''육지의 {dropped} %가 영역 밖이거나 해안 여백에 있어 버려집니다.'''
-
-["editor.check.specks"]
-source = "86b80d234027943a"
-text = '''가장 작은 섬보다 작아서 제거될 육지 조각: {count}개.'''
-
-["editor.check.islands"]
-source = "43cfc4601bfd4094"
-text = '''육지가 닿는 구세계의 섬 무리: {count}개. 각각 한 덩어리로 가장 가까운 트인 바다로 옮겨집니다.'''
-
-["editor.picture"]
-source = "9a1c54f55e7cfb1c"
-text = '''그림'''
-
-["editor.fantasy_head"]
-source = "8bed700ef887c9fc"
-text = '''판타지 대륙'''
-
-["editor.fantasy_about"]
-source = "b1f77d1278419ae8"
-text = '''어느 지도에도 없는 대륙: 들쭉날쭉한 해안, 내해, 섬의 사슬이 매번 새롭게 만들어집니다. 영역 안에 맞는 레이어로 들어오며, 옮기거나 크기를 바꾸거나 덧칠할 수 있습니다.'''
-
-["editor.fantasy"]
-source = "9405ad341fd59db0"
-text = '''판타지 대륙 만들기'''
-
-["editor.fantasy_tip"]
-source = "cc41a0bc3f6b2aa0"
-text = '''30초 정도 걸립니다. 누를 때마다 새 대륙이 만들어집니다.'''
-
-["editor.fantasy_stop"]
-source = "0e00c3ca86ec47cb"
-text = '''만들기 중지 ({percent}%)'''
-
-["editor.fantasy_layer"]
-source = "985b7b893fdef411"
-text = '''판타지 대륙 {seed}'''
-
-["editor.fantasy_missing"]
-source = "587c74e16ea93e3b"
-text = '''이 버전의 생성기는 판타지 대륙을 만들 수 없습니다.'''
-
-["editor.import"]
-source = "fefcb13660ca5f68"
-text = '''그림을 레이어로 가져오기…'''
-
-["editor.export"]
-source = "d4ad76c90156e777"
-text = '''그림 저장…'''
-
-["editor.clear"]
-source = "d42ef3dee508ad4c"
-text = '''캔버스 비우기'''
-
-["editor.fit.stretched"]
-source = "1a4b2206eb79b98c"
-text = '''그림이 캔버스에 맞게 늘어났습니다.'''
-
-["editor.fit.centered"]
-source = "46d4757e4a4f2756"
-text = '''그림의 비율이 캔버스와 달라 가운데에 배치했습니다.'''
-
-["editor.keys"]
-source = "5ece55b81185ae7e"
-text = '''B 붓 · E 지우개 · G 채우기 · V 레이어 이동 · 1–6 종류 · [ ] 크기 · 오른쪽 버튼으로 종류 선택 · 스페이스로 화면 이동'''
-
-["error.mask.lake_open"]
-source = "c0572bc2ba55387d"
-text = '''표시한 호수가 바다로 열려 있습니다(왼쪽에서 약 {left} %, 위에서 약 {top} %). 호수는 육지로 둘러싸인 물입니다. 호수와 바다 사이에 육지 띠를 남기거나 그 물을 바다로 칠하세요.'''
-
-["editor.sketch_run"]
-source = "c5155b83bf3f8a52"
-text = '''대륙 스케치'''
-
-["editor.sketch_tip"]
-source = "3c24f3e9e632987c"
-text = '''이 세계의 설정으로 대륙 여섯 개를 스케치합니다. 위의 준비된 땅에 추가됩니다.'''
-
-["editor.as_is"]
-source = "2256c329230fd44a"
-text = '''그림을 그대로 사용…'''
-
-["editor.as_is_tip"]
-source = "c6930696b0cc8f4c"
-text = '''그림을 원래 크기 그대로 사용해 세계를 만듭니다. 여기서 편집하지 않으며, 편집기 캔버스보다 해안선을 더 세밀하게 유지할 수 있습니다.'''
-
-["editor.drop"]
-source = "10a2c101f3b652c8"
-text = '''그림을 놓아 레이어로 추가'''
-
-["editor.group_ready"]
-source = "c38b0ef175ce7c4e"
-text = '''준비된 땅'''
-
-["editor.group_known"]
-source = "a0807f6a093ad68a"
-text = '''유명한 땅'''
-
-["editor.group_sketches"]
-source = "1e0d3da863b2dcb0"
-text = '''스케치한 대륙'''
-
-["editor.land.westeros"]
-source = "93ceb9c21e57ccfc"
-text = '''웨스테로스'''
-
-["editor.land.tamriel"]
-source = "8f4cfa489e2b6b29"
-text = '''탐리엘'''
-
-["editor.land.kalimdor"]
-source = "cbaca2663cc1eacf"
-text = '''칼림도어'''
-
-["editor.land.ansalon"]
-source = "57db4d540d7253f0"
-text = '''안살론'''
-
-["settings.experimental"]
-source = "6c39e69019727335"
-text = '''실험적 기능'''
-
-["settings.experimental.about"]
-source = "1b4e4c052fc67782"
-text = '''아직 시험 중인 기능입니다. 각 기능은 적용되는 곳에 표시되며, 이후 릴리스에서 바뀌거나 사라질 수 있습니다.'''
-
-["epoch.title"]
-source = "0d4593739cca99b9"
-text = '''알고리즘 에포크'''
-
-["epoch.about"]
-source = "564b73cc2c42fc29"
-text = '''이전 릴리스의 생성기가 만들던 방식으로 월드를 만듭니다. 이전 코드와 월드를 위한 기능입니다. 같은 시드와 설정이라도 같은 에포크일 때만 같은 월드가 나옵니다.'''
-
-["epoch.choice"]
-source = "874b582be5fc8886"
-text = '''에포크 {epoch}: 릴리스 {release}'''
-
-["epoch.choice.current"]
-source = "c6e08c48fe5cc9f5"
-text = '''에포크 {epoch}: 릴리스 {release} (현재)'''
-
-["epoch.followed"]
-source = "7face6208484cae9"
-text = '''이 코드는 릴리스 {release}에서 만들어졌으므로, 그 릴리스와 같이 에포크 {epoch}로 월드를 만듭니다.'''
-
-["epoch.unavailable"]
-source = "c8034a4f55614434"
-text = '''에포크 {epoch}은(는) 선택할 수 없습니다. 실험적 기능을 켜면 이 생성기는 에포크 {first}부터 {last}까지 만들 수 있습니다.'''
-
-["error.epoch.stamp"]
-source = "0a0469d8c4467849"
-text = '''이 월드 코드에는 에포크 {stamped}를 만든 릴리스 {release}가 찍혀 있지만, 요청된 것은 에포크 {asked}입니다. 이전 에포크의 월드에는 그 에포크가 찍힌 코드가 필요합니다.'''
-
-["continent.title"]
-source = "6c048f26d3b8b473"
-text = '''대륙'''
-
-["continent.america"]
-source = "98d7f113aa13e672"
-text = '''아메리카'''
-
-["continent.africa"]
-source = "c4a371acd7c3df8b"
-text = '''아프리카'''
-
-["continent.oceania"]
-source = "4773281fa64f3446"
-text = '''오세아니아'''
-
-["continent.choose"]
-source = "6c2ae46b1a7ee90a"
-text = '''대륙을 하나 이상 선택하세요.'''
-
-["continent.africa.asia_connection"]
-source = "a936e75dbefa2ad8"
-text = '''아시아와의 육상 연결 필수'''
-
-["continent.africa.asia_connection.info"]
-source = "79c32474a5944dd8"
-text = '''아프리카는 아라비아반도의 어느 해안에서나 또는 원래의 육상 경계에서 아시아와 이어질 수 있습니다. 이 옵션을 끄면 시드에 따라 아프리카가 바다로 분리될 수도 있습니다.'''
-
-["continent.africa.asia_connection.vanilla"]
-source = "b2bdaeffca0a7133"
-text = '''원래의 육상 경계에서 연결 요구'''
-
-["continent.africa.asia_connection.vanilla.info"]
-source = "2c8981bc4ede203f"
-text = '''아프리카와 아시아가 원래의 육상 경계에서 이어지면 조건을 충족합니다. 시드에 따라 아라비아반도 해안에 연결이 하나 더 생길 수 있습니다. ‘맘루크 유지’를 선택할 때 이 옵션을 켜면 아프리카와 아시아의 영토를 육로로 이을 수 있습니다.'''
-
-["continent.africa.iberia_connection"]
-source = "5ee2a669bea0356b"
-text = '''이베리아와의 육상 연결 허용(해협 없음)'''
-
-["continent.africa.iberia_connection.about"]
-source = "bc27270c6e759856"
-text = '''지중해가 내해가 될 수 있습니다'''
-
-["continent.africa.iberia_connection.info"]
-source = "90ae09b44d872954"
-text = '''일부 세계에서는 지브롤터 해협이 있던 자리에서 아프리카와 이베리아가 육지로 이어집니다. 그러면 지중해는 대서양으로 나가는 길이 없어지고, 그 항구들은 바닷길로 신대륙에 닿을 수 없습니다. 이 옵션이 꺼져 있으면 이베리아는 항상 해협을 유지합니다. “세계 일주 항로 유지”가 켜져 있고 다른 항로가 없는 세계에서는, 생성된 땅의 다른 곳에 좁은 수로가 뚫립니다.'''
-
-["continent.africa.iberia_connection.required"]
-source = "ec15b629f5350160"
-text = '''이베리아와의 육상 연결 필수'''
-
-["continent.sea_circumnavigation"]
-source = "53af14619d0e417c"
-text = '''세계 일주 항로 유지'''
-
-["continent.morocco"]
-source = "ead901867c258d8d"
-text = '''모로코의 이베리아 영토'''
-
-["continent.morocco.restore"]
-source = "6af853c1bac1ff29"
-text = '''모로코 유지'''
-
-["continent.morocco.emirate"]
-source = "fd5a738503ffb1fc"
-text = '''알헤시라스 독립'''
-
-["continent.morocco.castile"]
-source = "2a7ea7589f95b0fb"
-text = '''카스티야에 편입'''
-
-["continent.morocco.granada"]
-source = "6f3054c413324372"
-text = '''그라나다에 편입'''
-
-["continent.mamluks"]
-source = "0c2904920c905cc4"
-text = '''맘루크의 아시아 영토'''
-
-["continent.mamluks.restore"]
-source = "a9fb6aa8de82c155"
-text = '''맘루크 유지'''
-
-["continent.mamluks.damascus"]
-source = "063f2a9ba88d6b2d"
-text = '''독립 다마스쿠스 술탄국'''
-
-["continent.realms"]
-source = "f0e7f914b42f75b3"
-text = '''아프리카 국가'''
-
-["continent.realms.about"]
-source = "09b07d58fd7c1b1e"
-text = '''선택한 국가는 생성된 땅에서도 실제 이름, 통치자, 주민, 이벤트를 그대로 유지합니다.'''
+source = "1f6183d5e7effe2b"
+text = '''원래 아메리카 읽는 중'''
+
+["stage.generate world"]
+source = "c22146818563eaf7"
+text = '''대륙, 바다, 기복 생성 중'''
+
+["stage.relief"]
+source = "646fdb38fd990295"
+text = '''기복 생성 중'''
+
+["stage.sea cells"]
+source = "b27ebd952adde685"
+text = '''해역 생성 중'''
+
+["stage.land cells"]
+source = "d09b0aa03c16eb64"
+text = '''육지 지역 생성 중'''
+
+["stage.land character"]
+source = "cd42ec34350c2e42"
+text = '''기후, 지형, 황무지 배정 중'''
+
+["stage.settle coasts"]
+source = "c6255fe88250563c"
+text = '''해안 항구 배치 중'''
+
+["stage.water shapes"]
+source = "072d03d54bebe382"
+text = '''만, 해협, 해류 생성 중'''
+
+["stage.identities"]
+source = "4c17f4de1d5a12fb"
+text = '''지역, 권역, 지역권 이름 짓는 중'''
+
+["stage.world checks"]
+source = "d862b83d372c850d"
+text = '''지도 검증 중'''
+
+["stage.water textures"]
+source = "4fb3768a191d3b6f"
+text = '''물과 해안 텍스처 생성 중'''
+
+["stage.biomes and rivers"]
+source = "fe498b08f94a89d9"
+text = '''생물군계와 강 생성 중'''
+
+["stage.slot tables"]
+source = "c84fa407cadaa012"
+text = '''지형 재질을 준비하는 중'''
+
+["stage.location rasters"]
+source = "7e4ac8d97b5960f9"
+text = '''지역 지도 그리는 중'''
+
+["stage.png encoding"]
+source = "1a4aaab4d55e7bdb"
+text = '''지도 텍스처 압축 중'''
+
+["stage.terrain decals"]
+source = "24a41ac79bf90b8a"
+text = '''지형 데칼 생성 중'''
+
+["stage.vegetation instances"]
+source = "3692c4cd66890c90"
+text = '''식생 배치 중'''
+
+["stage.natives"]
+source = "2cab877631073051"
+text = '''토착 사회 생성 중'''
+
+["stage.stories"]
+source = "5cb22e015b490107"
+text = '''이벤트와 형성 가능 국가 생성 중'''
+
+["stage.atlas"]
+source = "159d5abef2011fa0"
+text = '''미리보기 지도책 렌더링 중'''
+
+["stage.texts"]
+source = "af0138cd5d3dea9c"
+text = '''번역, 설정, 스크립트 쓰는 중'''
+
+["stage.script remap"]
+source = "37f92dbb434f1348"
+text = '''게임 스크립트 재매핑 중'''
+
+["stage.spline network"]
+source = "deba0107f35c0b37"
+text = '''도로망 생성 중'''
+
+["stage.selection cover"]
+source = "468aad7f199b0279"
+text = '''테라 인코그니타 덮개 생성 중'''
+
+["stage.write files"]
+source = "4212c6824fb2e42b"
+text = '''모드 파일 쓰는 중'''
+
+["stage.terrain"]
+source = "8d21520b209c7fd1"
+text = '''지형 구축 중'''
+
+["stage.candidates"]
+source = "2a892bfd45c8d0f3"
+text = '''대륙을 스케치하는 중'''
+
+["stage.install"]
+source = "6111f5f492c8c398"
+text = '''프로필에 모드 설치 중'''
+
+["stage.compare inputs"]
+source = "c0a99c25eab97128"
+text = '''게임 파일 검증 중'''
+
+["stage.patch"]
+source = "af0c433989d3fc6f"
+text = '''자원 편집 적용 중'''
+
+["stage.waiting for the game"]
+source = "fe6523b3de7b4f3b"
+text = '''EU5가 이전 모드를 해제하기를 기다리는 중(플레이세트에서 끄거나 게임을 종료하세요)'''
 
 ["phase.map"]
-source = "becea031a6e8a36b"
-text = '''게임 지도를 읽는 중'''
+source = "da2d1273954a3009"
+text = '''게임 지도 읽는 중'''
 
 ["phase.land"]
 source = "b1a3a4038c622de2"
 text = '''땅과 바다를 생성하는 중'''
 
 ["phase.game"]
-source = "33436c33a3455487"
-text = '''게임 본래의 땅에서 배우는 중'''
+source = "b9327494f72495c4"
+text = '''게임 데이터 읽는 중'''
 
 ["phase.nature"]
-source = "ddba545e19cd48ef"
+source = "75e41e8ab363e617"
 text = '''기후, 해안, 강'''
 
 ["phase.names"]
-source = "113d1ff79eb6466a"
-text = '''지도 이름 짓기와 검사'''
+source = "73c6634d94b8dad8"
+text = '''명명 및 지도 검증'''
 
 ["phase.terrain"]
-source = "8677eb5e75953b8a"
-text = '''지형을 그리는 중'''
+source = "8e7c6486d94c3303"
+text = '''지형 생성 중'''
 
 ["phase.peoples"]
-source = "286d52b8392fe49a"
-text = '''민족과 그 역사를 세우는 중'''
+source = "d858134d1bdddaa2"
+text = '''민족과 역사 생성 중'''
 
 ["phase.mod"]
-source = "7f9242d43d976453"
-text = '''모드를 작성하는 중'''
+source = "4212c6824fb2e42b"
+text = '''모드 파일 쓰는 중'''
 
 ["phase.install"]
-source = "d67b6ac8ce47aed1"
-text = '''프로필에 설치하는 중'''
+source = "cbd64a25d69ada1d"
+text = '''프로필에 설치 중'''
 
 ["stage_joining"]
-source = "c8463955917defba"
-text = '''대륙들을 하나의 지도로 합치는 중'''
-
-["continent.america_real"]
-source = "58756ba7fdaa70c6"
-text = '''게임 그대로의 아메리카'''
-
-["progress.phase_of"]
-source = "671f436a02efdf7b"
-text = '''단계 {number} / {count}'''
-
-["progress.steps_tip"]
-source = "d790635ec598a4bd"
-text = '''이 단계에서 끝난 작업 / 이 세계가 수행하는 작업'''
-
-["progress.state.done"]
-source = "a4c3ed04a95a3da1"
-text = '''완료'''
-
-["progress.state.running"]
-source = "c071cf5f5ed6f884"
-text = '''진행 중'''
-
-["progress.state.partial"]
-source = "c628985d6630061d"
-text = '''일부 완료, 다른 단계를 기다리는 중'''
-
-["progress.state.waiting"]
-source = "80cfa3e7f28dde4d"
-text = '''대기 중'''
-
-["whole_world"]
-source = "f33596d01e818615"
-text = '''세계 전체'''
-
-["sketch.open"]
-source = "cca4a3107781e368"
-text = '''대륙 스케치…'''
-
-["sketch.open_tip"]
-source = "54c56a33e3493e48"
-text = '''켜 둔 대륙을 매번 새 시드로 여섯 번 스케치하고 마음에 드는 것을 고릅니다. 스케치는 월드가 갖게 될 땅을 보여 줍니다. 시간이 조금 걸립니다.'''
-
-["editor.real_americas"]
-source = "c76164e3d799654f"
-text = '''아메리카가 게임 본래의 땅을 유지하므로 그릴 것이 없습니다.'''
-
-["editor.not_drawn"]
-source = "cdd3d347c83a105f"
-text = '''이 월드에서는 {continent}을(를) 생성하지 않으므로 그릴 것이 없습니다.'''
-
-["editor.continent"]
-source = "099b592263a65c89"
-text = '''대륙'''
-
-["editor.continent_tip"]
-source = "f9b79f8c19b90054"
-text = '''{continent}의 땅 그리기'''
-
-["editor.sketch_composed"]
-source = "234344329649986d"
-text = '''다른 대륙이 켜져 있으면 스케치는 세계 전체를 보여 줍니다. 새 월드 페이지의 '대륙 스케치'로 하나를 고르면 편집기가 이 대륙의 땅을 시작점으로 제안합니다.'''
-
-["editor.composed_start"]
-source = "73b88cac7ac2b482"
-text = '''고른 스케치'''
-
-["map.kept"]
-source = "38cbbe95bac7db82"
-text = '''게임에서 유지한 땅'''
-
-["map.kept_tip"]
-source = "70efdb9e845b1756"
-text = '''이 월드가 게임 그대로 유지하는 땅입니다. 생성된 대륙이 어디에 있는지 보이도록 표시합니다. 생성기가 만든 것이 아니므로 지도에 그 밖의 정보는 없습니다.'''
-
-["editor.world"]
-source = "5698699cca158406"
-text = '''세계 속에서'''
-
-["editor.world_tip"]
-source = "eae59df3163b1cf3"
-text = '''프레임은 게임 지도에서 {continent}을(를) 그리는 시트입니다. 안쪽의 회색은 내 땅이 채울 영역입니다.'''
-
-["editor.world_tip_others"]
-source = "5fd5994745d2f72b"
-text = '''프레임은 게임 지도에서 {continent}을(를) 그리는 시트입니다. 안쪽의 밝은 회색은 내 땅이 채울 영역이고, 어두운 회색은 이 월드가 생성하는 다른 대륙을 나타냅니다. 대륙을 스케치하면 제자리에서 볼 수 있습니다.'''
-
-["editor.world_sketch"]
-source = "a7f51d54c6465fb7"
-text = '''프레임은 {continent}을(를) 그리는 시트이며 고른 스케치 위에 표시됩니다. 다른 대륙은 스케치가 그린 그대로이고, 여기서 그린 것이 스케치가 이 대륙에 준 땅을 대신합니다.'''
-
-["editor.tool.move"]
-source = "f9f9639922edca37"
-text = '''레이어 이동 및 크기 조절: 레이어나 핸들을 끌어 보세요(Shift를 누르면 비율 고정이 풀립니다)'''
-
-["editor.layers"]
-source = "0bcd66e677f4ee72"
-text = '''레이어'''
-
-["editor.layers.name"]
-source = "00c0c0f44759e050"
-text = '''레이어 {number}'''
-
-["editor.layers.add"]
-source = "5e2d746ffcfddea7"
-text = '''새 레이어 (Ctrl+Shift+N)'''
-
-["editor.layers.duplicate"]
-source = "57ef7c71089f1432"
-text = '''레이어 복제 (Ctrl+J)'''
-
-["editor.layers.merge"]
-source = "42fc5975e3c6afdc"
-text = '''아래 레이어와 병합 (Ctrl+E)'''
-
-["editor.layers.up"]
-source = "0a8739eac70be2bc"
-text = '''레이어 위로'''
-
-["editor.layers.down"]
-source = "2a8b4fa3a2fc056d"
-text = '''레이어 아래로'''
-
-["editor.layers.delete"]
-source = "65f213772b9c5334"
-text = '''레이어 삭제'''
-
-["editor.layers.drag"]
-source = "8fc69e1c185e63bf"
-text = '''끌어서 순서 바꾸기'''
-
-["editor.layers.hide"]
-source = "0639a498d03225a2"
-text = '''레이어 숨기기'''
-
-["editor.layers.show"]
-source = "d148096b62001770"
-text = '''레이어 표시'''
-
-["editor.layers.rename"]
-source = "2836c1fad7764204"
-text = '''두 번 클릭해 이름 바꾸기'''
-
-["editor.layers.tip"]
-source = "d2d2513109c4b6c2"
-text = '''땅, 산맥, 호수를 각각 별도의 레이어에 그린 다음 이동 도구로 레이어를 옮기거나 크기를 바꿀 수 있습니다. 생성기에는 보이는 레이어가 한꺼번에 전달됩니다.'''
-
-["editor.layers.hidden"]
-source = "8bab17d5d0832f7b"
-text = '''그리고 있는 레이어가 숨겨져 있습니다. 먼저 표시해 주세요.'''
-
-["editor.layers.full"]
-source = "4af4ab3a1d6a3b94"
-text = '''그림 하나에는 레이어를 최대 {count}개까지 둘 수 있습니다.'''
-
-["editor.layers.cannot_merge"]
-source = "c18eb47224c60874"
-text = '''레이어는 바로 아래 레이어와만, 그리고 둘 다 보일 때만 병합할 수 있습니다.'''
-
-["editor.layers.copy"]
-source = "938a641865022b5a"
-text = '''{name} 복사본'''
-
-["editor.layers.place"]
-source = "274bbcdeca4fdc01"
-text = '''위치와 크기'''
-
-["editor.layers.left"]
-source = "58eb9032e3bb83f0"
-text = '''왼쪽'''
-
-["editor.layers.top"]
-source = "d5cdfcf7ff75338f"
-text = '''위쪽'''
-
-["editor.layers.width"]
-source = "3019947b6daf18b0"
-text = '''너비'''
-
-["editor.layers.height"]
-source = "bfe2eca401797325"
-text = '''높이'''
-
-["editor.layers.lock"]
-source = "eef46f524b18078c"
-text = '''비율 유지'''
-
-["editor.layers.original"]
-source = "097c5b7689bb87ac"
-text = '''원래 크기'''
-
-["editor.layers.fit"]
-source = "f02beec495b91bd0"
-text = '''영역에 맞추기'''
-
-["resources.missing"]
-source = "676eb5327eb48bce"
-text = '''비고유 자원'''
-
-["resources.missing.about"]
-source = "2d8930d5f364713a"
-text = '''기본 게임에서 이 대륙에 없는 자원입니다. 0×보다 높이면 전 세계의 기후와 지형 기준에 따라 배치됩니다.'''
-
-["control.new_world.world_resources"]
-source = "844683c81a4e17dc"
-text = '''전 세계 모든 자원'''
-
-["control.new_world.world_resources.about"]
-source = "fc7fb4fafa89f887"
-text = '''개별 자원은 고급 탭에서 설정'''
-
-["control.new_world.world_resources.info"]
-source = "1d966092e974a1a6"
-text = "이 대륙 고유의 자원뿐만 아니라 기본 게임의 전 세계 자원이 알맞은 기후와 지형에 맞춰 등장할 수 있게 합니다.\n\n이 대륙에 없는 자원을 포함해 개별 자원을 ‘고급’ 탭의 ‘자원’에서 추가하거나 조정할 수도 있습니다."
-
-["control.resources.camels"]
-source = "0276c49cf917a4d8"
-text = '''낙타'''
-
-["control.resources.camels.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.cloves"]
-source = "bf0b1b5e3ac9972c"
-text = '''정향'''
-
-["control.resources.cloves.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.coffee"]
-source = "b0e1f06cf1e7d466"
-text = '''커피'''
-
-["control.resources.coffee.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.elephants"]
-source = "4b3677ab651c4b93"
-text = '''코끼리'''
-
-["control.resources.elephants.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.horses"]
-source = "e53aaddf4617f154"
-text = '''말'''
-
-["control.resources.horses.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.millet"]
-source = "e8b99ec3dbb43d0b"
-text = '''잡곡'''
-
-["control.resources.millet.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.olives"]
-source = "9557e533cf368590"
-text = '''올리브'''
-
-["control.resources.olives.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.pepper"]
-source = "d9538cf97df1f8d5"
-text = '''후추'''
-
-["control.resources.pepper.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.rice"]
-source = "1b9bc7b7376e6c5c"
-text = '''쌀'''
-
-["control.resources.rice.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.saffron"]
-source = "6d763d187f2c6d34"
-text = '''사프란'''
-
-["control.resources.saffron.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.silk"]
-source = "6600bcecc950dac9"
-text = '''비단'''
-
-["control.resources.silk.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.sugar"]
-source = "36ae8256d3933d00"
-text = '''설탕'''
-
-["control.resources.sugar.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.tea"]
-source = "017979e8299034d8"
-text = '''차'''
-
-["control.resources.tea.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.wheat"]
-source = "cca303e99f5f821d"
-text = '''밀'''
-
-["control.resources.wheat.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.resources.wine"]
-source = "3889e6c049489fc3"
-text = '''와인'''
-
-["control.resources.wine.about"]
-source = "315ae64b7c4b8091"
-text = '''기본 게임 대비 상대적인 배치 가중치입니다. 0이면 이 자원이 배치되지 않습니다.'''
-
-["control.new_world.scenario"]
-source = "2fcb5d374697f5ff"
-text = '''시나리오'''
-
-["control.new_world.scenario.about"]
-source = "152b2876963f9ff9"
-text = '''기본 시작 연도 또는 시나리오 모드.'''
-
-["scenario.title"]
-source = "2fcb5d374697f5ff"
-text = '''시나리오'''
-
-["scenario.about"]
-source = "23bf88e6c0969646"
-text = '''이 월드가 대상으로 할 시작 연도 또는 대형 모드를 선택하세요.'''
-
-["scenario.vanilla"]
-source = "bb43cff934e2cfa7"
-text = '''바닐라 (1337)'''
-
-["scenario.vanilla.about"]
-source = "8dff3b67337daeb2"
-text = '''기본 EU5 1337년 시작(아프리카와 오세아니아 생성 선택 가능).'''
-
-["scenario.1444"]
-source = "197797541d6c9d51"
-text = '''1444 — The Dawn of Discovery'''
-
-["scenario.1444.about"]
-source = "f82f8ea5242e78cf"
-text = '''1444 — The Dawn of Discovery 모드 호환 모드(아메리카만 생성하며, 1444년의 구대륙·아프리카·오세아니아를 유지합니다).'''
-
-["error.scenario.missing"]
-source = "4b9addbb84ee3e6e"
-text = '''{mod}(Workshop ID {workshop_id})을(를) 찾을 수 없습니다. 모드를 설치·구독하거나 폴더를 지정하세요.'''
-
-["error.scenario.invalid"]
-source = "909a3d51a924aefb"
-text = '''{mod} 폴더({path})에 EU5 모드 파일이 없습니다.'''
-
-["playset_missing_scenario"]
-source = "17bf4ace2ccb96db"
-text = '''이 월드는 {mods}용으로 생성되었지만 현재 활성 플레이세트에서 선택되어 있지 않습니다. EU5가 해당 시작 연도와 설정을 불러오도록 이 월드보다 먼저 {mods}을(를) 활성화하세요.'''
-
-["playset_scenario_order"]
-source = "ae3b0b6cab0251fa"
-text = '''{mods} 모드가 플레이세트에서 이 월드보다 뒤에 있어 생성된 신대륙 설정과 스크립트를 덮어씁니다. 로드 순서에서 {mods}을(를) 이 월드보다 앞으로 옮기세요.'''
-
-["playset_scenario_conflict"]
-source = "ec72b573d4170660"
-text = '''현재 플레이세트에 {mods} 모드가 활성화되어 있지만 이 월드는 바닐라 1337년 시작용입니다. {mods} 선택을 해제하거나 해당 모드용 월드를 생성하세요.'''
-
-["history.profile.year"]
-source = "94feffab29667814"
-text = '''{year}년의 사회'''
-
-["history.fulfilled.year"]
-source = "348ec7824eebad41"
-text = '''형성되어 {year}년까지 존속'''
-
-["history.unfulfilled.year"]
-source = "6029910b65dbc6e7"
-text = '''{year}년까지 존속하지 못함'''
-
-["history.society_note.year"]
-source = "8078f4e6941b517a"
-text = '''{year}년 이 나라의 정부, 국가 등급, 사회 가치관을 게임이 보여 주는 대로, 그리고 각 가치를 마지막으로 형성한 사건을 보여 줍니다.'''
-
-["next_fresh.year"]
-source = "c3efe267aac97494"
-text = '''EU5에서: {tick} 그러면 모드를 다시 불러옵니다. 그런 다음 {year}년으로 새 게임을 시작하세요.'''
-
-["next_fresh_switch.year"]
-source = "a6cbf0b9561d85af"
-text = '''EU5에서 다른 플레이세트로 바꿨다가 원래대로 돌아오면 모드를 다시 불러옵니다. 그런 다음 {year}년으로 새 게임을 시작하세요.'''
-
-["next_played.year"]
-source = "7085e58daa43894c"
-text = '''EU5를 실행한 뒤 이미 플레이하셨습니다. 그 뒤에 다른 월드를 시작하면 게임이 튕깁니다. EU5를 닫고 다시 실행하세요. {tick} 그런 다음 {year}년으로 새 게임을 시작하세요.'''
-
-["next_start.year"]
-source = "7f75b0acac3bc75d"
-text = '''EU5를 실행하세요. {tick} 그런 다음 {year}년으로 새 게임을 시작하세요.'''
-
-["next_unknown.year"]
-source = "db8d6905f30db99d"
-text = '''{tick} 그런 다음, EU5를 실행한 뒤 아직 게임을 시작하지 않았다면 다른 플레이세트로 바꿨다가 돌아와 {year}년으로 새 게임을 시작하세요. 이미 시작했다면 먼저 EU5를 다시 실행하세요.'''
+source = "52596d8090dd880e"
+text = '''대륙을 세계 지도로 합치는 중'''
+
+["error.code.prefix"]
+source = "1a8b5235970c0133"
+text = '''월드 코드는 {prefix}(으)로 시작해야 합니다.'''
+
+["error.code.short"]
+source = "cc40f1e3d93affe2"
+text = '''월드 코드가 너무 짧습니다.'''
+
+["error.code.typo"]
+source = "055183bd63f1c33f"
+text = '''월드 코드 체크섬이 올바르지 않습니다.'''
+
+["error.code.format"]
+source = "b65125aad5fc4eb1"
+text = '''더 최신이거나 호환되지 않는 생성기의 월드 코드입니다.'''
+
+["error.code.damaged"]
+source = "fcf824e3a48f6428"
+text = '''월드 코드의 설정 데이터가 손상되었습니다.'''
+
+["error.code.extra"]
+source = "639e46f6665e0f6f"
+text = '''월드 코드 끝에 예기치 않은 데이터가 남아 있습니다.'''
+
+["error.code.characters"]
+source = "638b02d7a9e39259"
+text = '''월드 코드에 잘못된 문자가 들어 있습니다.'''
+
+["error.destination.one"]
+source = "1367a43a44de4d7e"
+text = '''대상을 하나만 선택하세요.'''
+
+["error.destination.outside"]
+source = "3269b7f3329f5c67"
+text = '''대상은 EU5 폴더 바깥이어야 합니다.'''
+
+["error.destination.folder"]
+source = "ad7b7c82ea68f13a"
+text = '''모드를 넣을 기존 폴더를 고르세요.'''
+
+["error.destination.exists"]
+source = "5061f97695aa299b"
+text = '''{file}이(가) 이미 있습니다. 다른 파일 이름을 고르세요.'''
+
+["error.destination.profile"]
+source = "a2b98c6e7d23de8b"
+text = '''EU5 프로필을 고르지 않았습니다. 선택하거나 '완료 후 EU5에 추가' 체크를 푸세요.'''
+
+["error.land_image.gone"]
+source = "cdcb92af773e39f2"
+text = '''이 월드의 사용자 지정 땅 그림이 라이브러리에 없습니다. 월드 파일을 다시 가져오거나 그림을 다시 선택하세요.'''
 
 ["error.customs.gone"]
-source = "cbc5a260b3fa4b6b"
-text = '''이 월드는 직접 만든 이름 목록이나 편집으로 만들어졌는데, 라이브러리에 더 이상 없습니다. 월드를 만들려면 월드 파일을 다시 여세요.'''
+source = "f1c92f5d3ff9c61a"
+text = '''이 월드의 사용자 지정 이름 목록이나 편집이 라이브러리에 없습니다. 복원하려면 월드 파일을 다시 가져오세요.'''
 
 ["error.custom.empty"]
-source = "03ca7ff7473b0bb9"
+source = "c6f0c35d96ed78fc"
 text = '''이름은 비워 둘 수 없습니다.'''
 
 ["error.custom.long"]
-source = "68195e4e172659cc"
-text = '''이름은 최대 {limit}자입니다: {name}…'''
+source = "f6321635b4764e5f"
+text = '''이름이 {limit}자를 넘습니다: {name}…'''
 
 ["error.custom.char"]
-source = "18213c11c3e064b2"
-text = '''이름에는 글자, 숫자, 공백, 하이픈, 아포스트로피, 마침표만 쓸 수 있으며 {char}은(는) 쓸 수 없습니다 ({name}…).'''
+source = "c0ad9d6cb7be13ea"
+text = '''이름에 잘못된 문자 {char}가 있습니다({name}…). 글자, 숫자, 공백, 하이픈, 어포스트로피, 마침표만 쓸 수 있습니다.'''
 
 ["error.custom.letter"]
-source = "3d605465e739e82a"
-text = '''이름에는 글자가 하나 있어야 합니다: {name}'''
+source = "d29890553294258c"
+text = '''이름에는 글자가 하나 이상 들어가야 합니다: {name}'''
 
 ["error.custom.edge"]
-source = "4db0a51de2d8a0f8"
-text = '''이름은 하이픈, 아포스트로피, 마침표로 시작하거나 끝날 수 없습니다: {name}'''
+source = "512fc9f86401de37"
+text = '''이름은 하이픈, 어포스트로피, 마침표로 시작하거나 끝날 수 없습니다: {name}'''
 
 ["error.custom.marks_elsewhere"]
-source = "61de0ca84301556a"
-text = '''표시한 지역 {count}곳(예: {place})은 이 월드의 일반 땅이 아닙니다. 다른 땅을 위해 만든 표시입니다. 이 표시가 속한 월드에서 다시 만드세요.'''
+source = "b166ef995654ebbd"
+text = '''자원 표시 {count}개가 다른 대륙의 육지가 아니거나 없는 지역(예: {place})을 가리킵니다.'''
 
 ["error.custom.renames_elsewhere"]
-source = "221a3b7fae623e0a"
-text = '''이름을 바꾼 곳 {count}곳(예: {place})은 이 월드에 없습니다. 다른 땅을 위해 만든 이름입니다. 이 이름이 속한 월드에서 다시 만드세요.'''
-
-["part.edits"]
-source = "1792d45fa8050bf2"
-text = '''직접 한 표시와 이름'''
-
-["material.goods_gold"]
-source = "6249df4367d0a2e0"
-text = '''금'''
-
-["material.silver"]
-source = "a0b43df06f52085e"
-text = '''은'''
-
-["material.gems"]
-source = "6024329694ab96e5"
-text = '''보석'''
-
-["material.pearls"]
-source = "0a5ab8478f749f57"
-text = '''진주'''
-
-["custom.missing"]
-source = "a9abd084e3999f44"
-text = '''코드가 가리키는 이름 목록이나 편집이 라이브러리에 없어서 빠집니다.'''
-
-["custom.real_americas"]
-source = "8b59129bdb0d83a0"
-text = '''실제 아메리카는 게임 고유의 이름과 자원을 그대로 쓰므로, 직접 정한 것을 넣을 곳이 없습니다.'''
-
-["custom.old_epoch"]
-source = "048884f85382dc2e"
-text = '''표시와 이름 변경에는 현재 생성기(에포크 {needed})로 만든 월드가 필요합니다. 이 월드는 에포크 {epoch}로 만들어졌습니다.'''
-
-["custom.nothing"]
-source = "36ca59f0cd4042ff"
-text = '''아직 바뀐 것이 없습니다. 먼저 지역에 표시하거나 장소의 이름을 바꾸세요.'''
-
-["error.custom.other_land"]
-source = "75fc7ede04e5d6ea"
-text = '''표시와 이름 변경은 이 월드와 다른 땅을 위해 만든 것입니다(시드나 땅 설정이 바뀌면 다른 장소가 만들어집니다). 그래서 여기서는 쓸 수 없습니다.'''
-
-["family.food"]
-source = "caf9100a4984534d"
-text = '''식량과 동물'''
-
-["family.luxury"]
-source = "037936a4655f1e3c"
-text = '''환금작물과 사치품'''
-
-["family.mines"]
-source = "5e82cf61a780ad46"
-text = '''금속, 석재, 연료'''
-
-["family.gathered"]
-source = "32d84ea3f2948a42"
-text = '''숲과 채집물'''
-
-["family.precious"]
-source = "bd68db24880c2f51"
-text = '''귀중품'''
-
-["resources.find"]
-source = "1abf3cb9193c83a4"
-text = '''자원 찾기'''
-
-["resources.find_none"]
-source = "fe37ad2a29c246d2"
-text = '''“{query}”에 맞는 자원이 없습니다.'''
-
-["resources.reset_family"]
-source = "0ab0d1df9e06377c"
-text = '''이 묶음을 월드 유형 값으로 되돌리기'''
-
-["customs.title"]
-source = "ca653058409c4f67"
-text = '''나만의 이름과 표시'''
-
-["names.intro"]
-source = "a2d582789b2968bf"
-text = '''생성기가 이름을 만들기 전에 민족이 먼저 가져다 쓰는 이름입니다. 한 줄에 하나씩 적으세요. 목록을 넘는 장소에는 생성된 이름이 붙습니다.'''
-
-["names.kind.locations"]
-source = "95c61170318a2851"
-text = '''로케이션'''
-
-["names.kind.provinces"]
-source = "cf688007f70222ab"
-text = '''프로빈스'''
-
-["names.kind.areas"]
-source = "2d36715a6cc6b6dd"
-text = '''지역'''
-
-["names.kind.regions"]
-source = "610c65d84510bef5"
-text = '''권역'''
-
-["names.placeholder"]
-source = "4fce119346a3164e"
-text = '''한 줄에 이름 하나'''
-
-["names.count"]
-source = "394a63a81896b77e"
-text = '''이름 {count}개'''
-
-["names.rules"]
-source = "e7d0a457bb2a26f3"
-text = '''최대 {limit}자: 문자, 숫자, 공백, 하이픈, 아포스트로피, 마침표. 라틴 문자는 생성된 이름처럼 각 언어의 문자로 표기되고, 다른 문자 체계의 글자는 입력한 그대로 유지됩니다.'''
-
-["names.import"]
-source = "374c109b0d5b202c"
-text = '''텍스트 파일 가져오기…'''
-
-["names.import_tip"]
-source = "f3692afe7921ef35"
-text = '''텍스트 파일의 이름을 한 줄에 하나씩 추가합니다.'''
-
-["names.clear"]
-source = "287edd0770623bde"
-text = '''모든 목록 지우기'''
-
-["customs.carried"]
-source = "143e9af8485545c6"
-text = '''이 페이지에는 열어 둔 월드의 표시 {marks}개와 이름 변경 {renames}개가 들어 있습니다. 그 땅에서만 맞습니다.'''
-
-["customs.left_out"]
-source = "c6fea453ce493c89"
-text = '''땅 설정이 바뀌어 표시와 이름 변경은 이 월드에서 제외됩니다. 쓰려면 땅 설정을 되돌리세요.'''
-
-["customs.drop"]
-source = "6d593baf6c5f6b4b"
-text = '''표시와 이름 변경 버리기'''
-
-["tab.edit"]
-source = "464c4ffd019e1e96"
-text = '''편집'''
-
-["edit.intro"]
-source = "556ffcc6556dabda"
-text = '''로케이션에 다른 원자재를 주거나 장소에 새 이름을 붙일 수 있습니다. 적용하기 전에는 아무것도 바뀌지 않으며, 결과는 같은 땅 위의 이 월드의 한 버전입니다.'''
-
-["edit.brush"]
-source = "e85def87579ad87c"
-text = '''칠할 자원'''
-
-["edit.brush_none"]
-source = "cda69cc905ae0429"
-text = '''선택한 자원 없음'''
-
-["edit.paint_hint"]
-source = "35cc5e617b282f07"
-text = '''로케이션 위를 클릭하거나 끌면 선택한 자원이 지정됩니다. 이미 지정된 로케이션을 클릭하면 표시가 취소됩니다. 지도를 옮기려면 오른쪽 버튼으로 끄세요.'''
-
-["edit.names_hint"]
-source = "42359824ec7a2457"
-text = '''지도에서 로케이션을 고르면 그 이름과 둘러싼 프로빈스, 지역, 권역의 이름을 바꿀 수 있습니다.'''
-
-["edit.names"]
-source = "0b0fee7e87326fc9"
-text = '''이곳의 이름'''
-
-["edit.pending"]
-source = "72470b1c47af02e2"
-text = '''아직 적용 안 됨'''
-
-["edit.pending_none"]
-source = "b702bcc20f70e1ed"
-text = '''아직 없습니다. 자원을 칠하거나 장소의 이름을 바꿔 보세요.'''
-
-["edit.summary"]
-source = "872016e6873410c2"
-text = '''표시 {marks} · 이름 변경 {renames}'''
-
-["edit.apply"]
-source = "6331be6f084d0560"
-text = '''새 버전으로 적용'''
-
-["edit.apply_tip"]
-source = "d7b8fdd17c0379ae"
-text = '''표시와 이름을 같은 땅 위의 이 월드의 새 버전으로 적용합니다. 새 버전은 이 월드 아래에 놓입니다.'''
-
-["edit.discard"]
-source = "f9bfa3dc7c8fcdea"
-text = '''변경 취소'''
-
-["edit.take_back"]
-source = "6ad0e986cb0c4f52"
-text = '''이것 취소'''
-
-["edit.locate"]
-source = "a2cb714a928755c0"
-text = '''지도에서 보기'''
-
-["edit.pins"]
-source = "03f2c477fc024235"
-text = '''적용된 표시는 채워진 점, 아직 적용되지 않은 표시는 테두리만 있는 점입니다.'''
-
-["edit.rename_field"]
-source = "dea0549d69be5717"
-text = '''{place}의 새 이름'''
-
-["edit.rename_back"]
-source = "1915367368162fab"
-text = '''이름 변경 취소'''
-
-["edit.renamed"]
-source = "51ceb3bec70db100"
-text = '''직접 바꾼 이름'''
-
-["edit.stop_paint"]
-source = "4fc4297e0972ad98"
-text = '''칠하기 중지'''
-
-["edit.place.location"]
-source = "15b61974b2707a7b"
-text = '''로케이션'''
-
-["edit.place.province"]
-source = "abfcecfabeb7545e"
-text = '''프로빈스'''
-
-["edit.place.area"]
-source = "024dc204d7ba77a8"
-text = '''지역'''
-
-["edit.place.region"]
-source = "d3a008ef1335692d"
-text = '''권역'''
-
-["edit.find"]
-source = "68be6c9163336e8a"
-text = '''이름으로 로케이션 찾기'''
-
-["edit.material"]
-source = "ab58f8b2c4353d96"
-text = '''원자재'''
-
-["edit.mark_selected"]
-source = "d3ce450e83d1b85d"
-text = '''선택한 로케이션에 표시'''
-
-["edit.how"]
-source = "cdefc722bee33181"
-text = '''적용 방법'''
-
-["edit.mode_patch"]
-source = "3d85ddf6120faf86"
-text = '''완성된 월드 편집'''
-
-["edit.mode_patch_tip"]
-source = "bd518268448643a4"
-text = '''새 자원을 이 월드의 파일에 직접 기록합니다. 표시한 로케이션의 자원과 지도의 자원 목록이 대상입니다. 몇 초 걸리며, 다시 만들 때와 같은 파일이 만들어집니다. 인구, 민족, 국가, 역사는 자원이 아니라 기후, 식생, 지형에 따라 배치되므로 그대로 유지됩니다. 이름 변경, 그리고 다른 릴리스로 만든 월드나 파일이 바뀐 월드는 다시 만들어야 합니다.'''
-
-["edit.mode_rebuild"]
-source = "d8439c80eb61e219"
-text = '''월드 다시 만들기'''
-
-["edit.mode_rebuild_tip"]
-source = "0d0498b7d1a255e7"
-text = '''같은 땅에서 생성기를 다시 실행해 당신의 자원과 이름으로 모든 레이어를 새로 만듭니다. 몇 분 걸립니다.'''
-
-["edit.how_note"]
-source = "999c7401871599b2"
-text = '''모드 파일에서 자원을 직접 바꾸면 이 작업의 일부만 이루어집니다. 지도 데이터, 보고서, 체크섬은 여전히 이전 자원을 설명하고, 월드는 자체 검사를 통과하지 못하게 됩니다.'''
+source = "1ac7f9c7a95a0cf3"
+text = '''이름 변경 {count}건이 다른 대륙에 있어 이 월드에 없는 곳(예: {place})을 가리킵니다.'''
 
 ["error.custom.place_marked"]
-source = "1674bd93dee0547a"
-text = '''표시 {count}개가 이 월드의 특별한 자원 장소(예: {place})가 있는 로케이션에 찍혀 있습니다. 풍부한 광맥이나 어장은 선택된 자원을 그대로 유지합니다. 그 표시를 빼 주세요.'''
+source = "8d6dd5cc3b44090b"
+text = '''표시 {count}개가 특수 자원 지역(예: {place})에 있습니다. 그 표시를 먼저 없애세요.'''
 
 ["error.patch.gone"]
-source = "cba27bd865c86494"
-text = '''이 월드의 파일이 더는 없으므로 다시 만드는 수밖에 없습니다.'''
+source = "a6645592417cb9d7"
+text = '''월드 파일이 없어 전체 재구축이 필요합니다.'''
 
 ["error.patch.changed"]
-source = "f9cd4a68609910df"
-text = '''이 월드의 파일이 만들 때와 달라졌으므로 다시 만드는 수밖에 없습니다.'''
+source = "75b1fa9130d7868d"
+text = '''월드 파일이 외부에서 변경되어 전체 재구축이 필요합니다.'''
 
 ["error.patch.names"]
-source = "08da09aa09f6b9d1"
-text = '''이름 변경은 모든 언어의 텍스트에 기록되므로, 이름 변경이 들어 있는 초안은 다시 만들어집니다.'''
+source = "a0fc6c213a5dfba3"
+text = '''이름 변경은 모든 언어의 번역에 영향을 주므로 전체 재구축이 필요합니다.'''
 
 ["error.patch.old"]
-source = "4bdb15c2ba2315d6"
-text = '''이 월드는 생성기가 뽑은 자원을 보관하기 전에 만들어졌으므로, 표시를 바꾸려면 다시 만드는 수밖에 없습니다.'''
+source = "18e816da34487b65"
+text = '''이 월드는 자원 패치 지원 전에 만들어져 전체 재구축이 필요합니다.'''
 
 ["error.patch.build"]
-source = "ed3a23b8c6ae97f8"
-text = '''이 월드는 생성기의 다른 릴리스로 만들어졌으므로 다시 만드는 수밖에 없습니다.'''
+source = "cdb2a125f075b13b"
+text = '''다른 버전에서 만들어져 전체 재구축이 필요합니다.'''
 
 ["error.patch.same"]
-source = "a8c8d275c93850ce"
-text = '''이 표시는 이미 이 월드에 있습니다.'''
+source = "aec278043b793a2f"
+text = '''적용할 새 자원 표시가 없습니다.'''
 
-["stage.patch"]
-source = "018a0dc42213da92"
-text = '''표시를 월드 파일에 기록하는 중'''
+["error.custom.other_land"]
+source = "02c5f5d5399ed482"
+text = '''표시와 이름 변경이 다른 대륙(다른 시드 또는 땅 설정)의 것입니다.'''
+
+["error.check.no_record"]
+source = "c19cd3ed3f59e564"
+text = '''이 월드의 재현 기록을 찾을 수 없습니다.'''
+
+["error.check.bundle"]
+source = "1a01920a3f97537d"
+text = '''라이브러리 파일이 원래 생성 결과와 더 이상 같지 않습니다.'''
+
+["error.version.other_algorithm"]
+source = "3c5ca4b8ff2ab4fc"
+text = '''{release}에서 다른 알고리즘으로 생성되었으므로 여기 새 버전은 같은 땅과 맞지 않습니다. 새 월드를 시작하거나 {release} 버전을 사용하세요.'''
+
+["error.epoch.stamp"]
+source = "539a900f4d6353ac"
+text = '''코드는 {release}(에포크 {stamped})용인데 에포크 {asked}이(가) 요청되었습니다.'''
+
+["error.install.in_use"]
+source = "00fa8b6aec3d6c20"
+text = '''EU5가 {mod}을(를) 사용 중입니다. 플레이세트에서 끄고 적용하거나 게임을 종료하세요.'''
+
+["error.pictures.missing"]
+source = "657db16d96bbde3f"
+text = '''{folder}의 미리보기 그림이 없습니다.'''
+
+["error.cover.missing"]
+source = "cb68a9c63233b7fe"
+text = '''{folder}의 저장된 국가 선택 덮개가 없습니다.'''
+
+["error.picture.unwritten"]
+source = "ebe238e4352ce4b6"
+text = '''{folder}의 미리보기 그림을 쓰지 못했습니다.'''
+
+["error.transfer.bundle"]
+source = "f3711070a0512075"
+text = '''라이브러리 파일에 {name}이(가) 없어 월드를 묶을 수 없습니다.'''
+
+["error.transfer.no_mod"]
+source = "5832067fbe0928f5"
+text = '''파일에 빌드된 모드가 없습니다. .rnworld 파일로 여세요.'''
+
+["error.transfer.no_record"]
+source = "332bddba6303374e"
+text = '''재현 기록이 없어 게임 파일을 검증할 수 없습니다.'''
+
+["error.transfer.have"]
+source = "ed707b49c62bbd9b"
+text = '''이 월드는 이미 라이브러리에 있습니다. 이 사본을 가져오려면 먼저 삭제하세요.'''
+
+["error.transfer.foreign"]
+source = "7217c400bbac9b8c"
+text = '''모드가 Random New World에서 만든 것이 아닙니다.'''
+
+["error.transfer.other_game"]
+source = "0f7d67a3944fd0fa"
+text = '''게임 지도 파일이 이 월드를 만든 PC와 다릅니다. 대신 코드로 다시 생성하세요.'''
+
+["error.transfer.no_listing"]
+source = "e17721fcde46e819"
+text = '''보관 파일에 게임 파일 목록이 없어 호환성을 검증할 수 없습니다.'''
+
+["error.transfer.changed"]
+source = "935f0e7b8bfd81bc"
+text = '''게임 파일 {count}개가 원래 빌드와 다릅니다(예: {names}). 코드로 월드를 다시 생성하세요.'''
+
+["error.mask.unreadable"]
+source = "32fd937899393d24"
+text = '''그림을 읽지 못했습니다({error}).'''
+
+["error.mask.size"]
+source = "a330fcdcd45227a2"
+text = '''그림 크기는 {width} × {height} px입니다(한 변 최소 {side} px, 전체 최대 {millions}M 화소).'''
+
+["error.mask.share"]
+source = "149a5955b2c18efd"
+text = '''그림의 땅 비율이 {share}%입니다({low}%~{high}%여야 함). 흰색은 땅, 검은색은 바다입니다.'''
+
+["error.mask.lake_open"]
+source = "034a01ad0399d9d1"
+text = '''({left}%, {top}%)의 호수 표시가 바깥 바다에 닿아 있습니다. 호수를 땅으로 두르거나 바다로 칠하세요.'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''{name}을(를) 읽지 못했습니다({error}).'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''그림의 가로세로 비율이 {given}:1입니다(기대값 {wanted}:1, 예: {width} × {height} px).'''
+
+["error.candidates.count"]
+source = "81923dac5a6dc04a"
+text = '''스케치는 1개에서 {count}개 사이로 고르세요.'''
+
+["error.candidates.drawn"]
+source = "6956217f3681b8e3"
+text = '''스케치는 자동 생성 땅이 필요합니다. 먼저 생성 땅으로 바꾸세요.'''
+
+["error.candidates.real"]
+source = "b9d5d58efa7cb3bb"
+text = '''실제 아메리카를 유지할 때는 스케치를 만들 수 없습니다.'''
+
+["error.fantasy.no_room"]
+source = "168f3b2b83de9903"
+text = '''판타지 대륙이 대륙 영역 안에 들어가지 않습니다. 다른 월드 유형이나 시드를 시도하세요.'''
+
+["error.fantasy.cut"]
+source = "09dc3409a9455347"
+text = '''판타지 대륙이 캔버스 가장자리에 잘립니다. 다른 시드를 시도하세요.'''
+
+["error.scenario.missing"]
+source = "271e0f4dbc14c83a"
+text = '''{mod}을(를) 찾지 못했습니다(창작마당 ID {workshop_id}). 먼저 Steam 창작마당에서 다운로드(또는 폴더 선택)한 뒤 플레이세트에서 활성화하세요.'''
+
+["error.scenario.invalid"]
+source = "5f56ee49bf9b850a"
+text = '''{mod}의 폴더({path})가 올바른 EU5 모드가 아닙니다.'''

@@ -147,7 +147,7 @@ def test_a_code_of_another_algorithm_epoch_does_not_stand_for_the_same_land() ->
     own release to be of this epoch; a new seed (a new world) is allowed for any code."""
     for release in ("1.1.0", "0.9.22", "0.9.1"):
         older = WorldCode("continents", 77, release)
-        with pytest.raises(WorldCodeError, match="would not be on the same land") as refused:
+        with pytest.raises(WorldCodeError, match="not match the same land") as refused:
             require_same_land(older)
         assert release in str(refused.value)
         assert with_new_seed(older, 5).generator == __version__
@@ -163,7 +163,7 @@ def test_the_reroll_command_refuses_a_world_of_another_epoch_but_makes_a_new_lan
         refused = runner.invoke(app, ["reroll", code, "--part", part])
         assert refused.exit_code == 2, refused.output
         assert "1.1.0" in refused.output
-        assert "would not be on the same land" in refused.output
+        assert "not match the same land" in refused.output
         assert "RNW1-" not in refused.output
     land = runner.invoke(app, ["reroll", code, "--part", "land", "--seed", "5"])
     assert land.exit_code == 0, land.output

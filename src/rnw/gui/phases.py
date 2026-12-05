@@ -47,12 +47,12 @@ class PhaseInfo:
 
 # In the order the phases begin. The parts of the world's geography share its line.
 PHASES: Final[dict[str, PhaseInfo]] = {
-    "map": PhaseInfo("Reading the game's map", ("load map", "select canvas")),
+    "map": PhaseInfo("Reading game map", ("load map", "select canvas")),
     "land": PhaseInfo(
         "Generating land and seas", ("generate world", "relief", "sea cells", "land cells")
     ),
     "game": PhaseInfo(
-        "Learning from the game's own lands",
+        "Reading game data",
         (
             "vanilla localization keys",
             "vanilla reads",
@@ -64,12 +64,12 @@ PHASES: Final[dict[str, PhaseInfo]] = {
         ),
     ),
     "nature": PhaseInfo(
-        "Climate, coasts and rivers",
+        "Climate, coasts, and rivers",
         ("land character", "biomes and rivers", "settle coasts", "water shapes"),
     ),
-    "names": PhaseInfo("Naming and checking the map", ("identities", "world checks")),
+    "names": PhaseInfo("Naming and map validation", ("identities", "world checks")),
     "terrain": PhaseInfo(
-        "Painting the terrain",
+        "Generating terrain",
         (
             "water textures",
             "slot tables",
@@ -79,9 +79,9 @@ PHASES: Final[dict[str, PhaseInfo]] = {
             "vegetation instances",
         ),
     ),
-    "peoples": PhaseInfo("Founding peoples and their history", ("natives",)),
+    "peoples": PhaseInfo("Generating peoples and history", ("natives",)),
     "mod": PhaseInfo(
-        "Writing the mod",
+        "Writing mod files",
         (
             "atlas",
             "texts",
@@ -92,7 +92,7 @@ PHASES: Final[dict[str, PhaseInfo]] = {
             "write files",
         ),
     ),
-    "install": PhaseInfo("Installing into your profile", ("install", "waiting for the game")),
+    "install": PhaseInfo("Installing to profile", ("install", "waiting for the game")),
 }
 # Stages that the windows never list: a wrapper whose parts are listed, the work of other tasks.
 UNLISTED: Final[frozenset[str]] = frozenset({"terrain", "candidates", "compare inputs", "patch"})

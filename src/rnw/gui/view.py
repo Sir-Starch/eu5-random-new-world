@@ -410,9 +410,11 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
     )
     drawn = c.land_mask
     sketch_problem, editor_problem = c.sketch_problem(), c.editor_problem()
+    scenario = c.scenario()
+    scenario_spec = scenarios.spec_of(scenario)
     return {
         "continents": continents,
-        "scenario": c.scenario(),
+        "scenario": scenario,
         "has_scenario": c.algorithm >= epoch.DAWN_OF_DISCOVERY,
         "scenarios": [
             {
@@ -423,7 +425,12 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
             }
             for spec in scenarios.SCENARIOS
         ],
-        "scenario_about": text(f"scenario.{scenarios.spec_of(c.scenario()).key}.about"),
+        "scenario_about": text(f"scenario.{scenario_spec.key}.about"),
+        "scenario_warning": (
+            text("scenario.mod_warning", mod=text(f"scenario.{scenario_spec.key}"))
+            if scenario_spec.workshop_id is not None
+            else ""
+        ),
         "sea_circumnavigation": c.sea_circumnavigation(),
         "choices": [*random_types.MODES, *controls.offered_types(WORLD_TYPES, c.algorithm)],
         "regional_types": controls.offered_types(controls.REGION_TYPES, c.algorithm),
@@ -531,7 +538,11 @@ def _regions(
         }
         result[name] = {
             "preset": settings.preset,
-            "morocco": settings.morocco.value if settings.morocco is not None else "",
+            "morocco": (
+                settings.morocco.value
+                if settings.morocco is not None and c.scenario() == scenarios.VANILLA_CODE
+                else ""
+            ),
             "mamluks": settings.mamluks.value if settings.mamluks is not None else "",
             "require_asia_connection": settings.require_asia_connection,
             "require_vanilla_asia_connection": settings.require_vanilla_asia_connection,

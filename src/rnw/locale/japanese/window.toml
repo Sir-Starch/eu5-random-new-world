@@ -1,38 +1,170 @@
+["continent.title"]
+source = "6c048f26d3b8b473"
+text = '''大陸'''
+
+["whole_world"]
+source = "f33596d01e818615"
+text = '''世界全体'''
+
+["continent.america"]
+source = "98d7f113aa13e672"
+text = '''アメリカ'''
+
+["continent.america_real"]
+source = "58756ba7fdaa70c6"
+text = '''ゲーム本来のアメリカ'''
+
+["continent.africa"]
+source = "c4a371acd7c3df8b"
+text = '''アフリカ'''
+
+["continent.oceania"]
+source = "4773281fa64f3446"
+text = '''オセアニア'''
+
+["continent.choose"]
+source = "6c2ae46b1a7ee90a"
+text = '''大陸を1つ以上選択してください。'''
+
+["continent.morocco"]
+source = "ead901867c258d8d"
+text = '''モロッコのイベリア領'''
+
+["continent.morocco.restore"]
+source = "6af853c1bac1ff29"
+text = '''モロッコを維持'''
+
+["continent.morocco.emirate"]
+source = "fd5a738503ffb1fc"
+text = '''アルヘシラスを独立させる'''
+
+["continent.morocco.castile"]
+source = "2a7ea7589f95b0fb"
+text = '''カスティーリャに編入'''
+
+["continent.morocco.granada"]
+source = "6f3054c413324372"
+text = '''グラナダに編入'''
+
+["continent.mamluks"]
+source = "0c2904920c905cc4"
+text = '''マムルーク朝のアジア領'''
+
+["continent.mamluks.restore"]
+source = "a9fb6aa8de82c155"
+text = '''マムルーク朝を維持'''
+
+["continent.mamluks.damascus"]
+source = "063f2a9ba88d6b2d"
+text = '''独立したダマスカス・スルタン国'''
+
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''アフリカの国家'''
+
+["continent.realms.about"]
+source = "353ab6af7b2aeca4"
+text = '''生成された陸地で基本ゲームの国名・君主・民族・イベントを維持します。'''
+
+["continent.africa.asia_connection"]
+source = "f8854c5929ab6647"
+text = '''アジアとの陸路接続を必須にする'''
+
+["continent.africa.asia_connection.info"]
+source = "9faaa4a1da77a7b0"
+text = '''アフリカはアラビア沿岸または元の境界でアジアと接続できます。オフにすると海で隔てられることがあります。'''
+
+["continent.africa.asia_connection.vanilla"]
+source = "434c2cf9eb099eaa"
+text = '''元のアフリカ・アジア境界を必須にする'''
+
+["continent.africa.asia_connection.vanilla.info"]
+source = "f77ae3a91b273304"
+text = '''元のシナイ境界での陸橋を必須にします（アラビア側の追加接続も生じる場合があります）。マムルーク朝を残す場合に推奨。'''
+
+["continent.africa.iberia_connection"]
+source = "3ee0213a4bff2262"
+text = '''イベリアとの陸橋を許可（海峡なし）'''
+
+["continent.africa.iberia_connection.about"]
+source = "1c96822b6f9df2c2"
+text = '''ジブラルタル海峡を閉じる場合があります'''
+
+["continent.africa.iberia_connection.info"]
+source = "d2841c587efd8d1a"
+text = '''ジブラルタルでアフリカとイベリアが陸続きになるのを許可し、地中海を外洋から閉じます。オフなら海峡は開いたままです。「世界を一周できる航路を確保」がオンで他に航路がない場合、別の場所に細い水路が切られます。'''
+
+["continent.africa.iberia_connection.required"]
+source = "135db0f5b91c3b0f"
+text = '''イベリアとの陸橋を必須にする'''
+
+["continent.sea_circumnavigation"]
+source = "53af14619d0e417c"
+text = '''世界を一周できる航路を確保'''
+
+["control.natives.turbulence_permille"]
+source = "c767486ed60a9a9f"
+text = '''歴史の変動'''
+
+["control.natives.turbulence_permille.about"]
+source = "0b3e13991e459dd4"
+text = '''1337年以前の3世紀間における紛争と政変の頻度。'''
+
+["quick.turbulence"]
+source = "c767486ed60a9a9f"
+text = '''歴史の変動'''
+
+["quick.turbulence.about"]
+source = "985b3e367ddf5700"
+text = '''1337年以前の紛争と政変。'''
+
+["quick.turbulence.calm"]
+source = "38f6b83e2dc175c7"
+text = '''穏やか'''
+
+["quick.turbulence.varied"]
+source = "bceec6185b968230"
+text = '''多様'''
+
+["quick.turbulence.turbulent"]
+source = "434f9e629dbfd65a"
+text = '''激動'''
+
 ["undo_roll"]
 source = "d3ba4753973fc1f9"
 text = '''引き直しを取り消す'''
 
 ["task.undo"]
-source = "3ca5c54e7c549b10"
-text = '''前のバージョンに戻しています'''
+source = "b4a04cc8ab8d4323"
+text = '''前のバージョンに戻しています…'''
 
 ["task.reroll"]
-source = "51224f1a5edee274"
-text = '''新しいバージョンを作成しています…'''
+source = "b962f3a7ef0139ff"
+text = '''新しいバージョンを作成中…'''
 
 ["copy_tag"]
 source = "6d38d2a846422e7f"
 text = '''タグをコピー'''
 
 ["copy_picture"]
-source = "05decf94ea187240"
+source = "3cb27ae0fbca8ae3"
 text = '''画像をコピー'''
 
 ["destination.library"]
-source = "09a9c9fa074db7d9"
-text = '''MODをライブラリに残す'''
+source = "c2a5bbbdc2fb314d"
+text = '''ライブラリに保存'''
 
 ["destination.mod"]
-source = "0ad3383f1dce480d"
-text = '''MODをフォルダーにコピー'''
+source = "9551c9f8aea02772"
+text = '''MODをフォルダーへ書き出し'''
 
 ["destination.world"]
 source = "172c07cba6c2dd6c"
 text = '''ワールドファイルのみ'''
 
 ["destination_choose"]
-source = "9772ff884d42d946"
-text = '''保存先を選ぶ...'''
+source = "427b72deceaa0aa3"
+text = '''保存先を選択…'''
 
 ["destination_missing"]
 source = "dd64b96d7c6d9026"
@@ -63,12 +195,12 @@ source = "04965e23cd9e8fb9"
 text = '''メモを保存しました。'''
 
 ["candidates"]
-source = "0e7b026bc70eba63"
-text = '''大陸を選ぶ...'''
+source = "aa002b245ec13eaa"
+text = '''大陸を選ぶ…'''
 
 ["candidates_hint"]
-source = "3058778ded719ecd"
-text = '''ワールドを作る前に、大陸のスケッチを6つ見比べられます。スケッチを見ると陸地が明らかになります。1つ選ぶと、そのシードと設定を使います。気に入ったものをキューに追加することもできます。ロケーションが形作られるときに、最終的な海岸線は少しずれることがあります。'''
+source = "f3ef7eb0311a71ca"
+text = '''生成前に6つの簡単な大陸スケッチを確認できます（地形も表示されます）。1つ選んでシードと設定を取り込むか、お気に入りをキューに追加してください。ロケーション生成時に最終的な海岸線がわずかに動くことがあります。'''
 
 ["candidate_item"]
 source = "82a3979eef3cad60"
@@ -91,44 +223,44 @@ source = "dd95d861c51b5f8b"
 text = '''先にワールドをキューに追加してください。'''
 
 ["queue_count"]
-source = "bc608dfbf45c2100"
-text = '''待機中: {count}'''
+source = "a1602ae91079640e"
+text = '''キュー {count}件'''
 
 ["queue_added"]
-source = "062d1d74e6832c40"
-text = '''キューに追加しました: シード {seed}'''
+source = "0d0d32a4c8623228"
+text = '''キューに追加：シード {seed}。'''
 
 ["queue_duplicate"]
-source = "cc963cb486f50f9f"
-text = '''このワールドはすでにキューにあるか、作成中です。'''
+source = "42f4cbd191956569"
+text = '''このワールドはすでにキューに入っているか生成中です。'''
 
 ["queue_follows"]
-source = "31f0553787b04419"
-text = '''作成中のワールドが完了すると、キューは自動的に始まります。'''
+source = "8a9d195c0d3d25bd"
+text = '''現在の生成が終わるとキューが自動的に開始します。'''
 
 ["queue_remove"]
-source = "b7ff8baa60675423"
-text = '''キューから外す'''
+source = "c0b9d9e9ac1df5dc"
+text = '''キューから削除'''
 
 ["queue_making"]
-source = "c5b71ca57f800d0a"
-text = '''作成中'''
+source = "3607d4f487c6bde6"
+text = '''生成中'''
 
 ["queue_failed_count"]
-source = "83f4e4bf337d63cb"
-text = '''作成できなかったもの: {count}'''
+source = "cd8f5051cba3686a"
+text = '''{count}件失敗'''
 
 ["queue_failed_hint"]
-source = "cc0fb58bc56dc804"
-text = '''作成できなかったワールドはエラーとともにキューに残り、次のワールドが始まります。もう一度試すにはキューを実行するか、キューから外してください。'''
+source = "0469ab19a564f45d"
+text = '''失敗したワールドはエラー内容とともにキューに残り、次のワールドが進みます。再試行するにはキューを実行するか、削除してください。'''
 
 ["queue_all_failed"]
-source = "48e071ce6cca7cbf"
-text = '''{count}個のワールドはどれも作成できませんでした。最後のエラー: {message}'''
+source = "a89ddf0c6a3ccf4e"
+text = '''全{count}件のワールドが失敗しました。最後のエラー：{message}'''
 
 ["finished_queue_failed"]
-source = "00c97fcbb87461c4"
-text = '''{seconds}秒で完了しました。作成できなかったもの: {count}。エラーとともにキューに残っています。'''
+source = "33e128abf53b0a2b"
+text = '''{seconds}秒で完了。{count}件失敗（エラー付きでキューに保持）。'''
 
 ["game"]
 source = "5c412a262086b970"
@@ -143,12 +275,12 @@ source = "a4fe65264ef7dbb3"
 text = '''言語'''
 
 ["language.game"]
-source = "3bbba19c86874410"
-text = '''ゲームと同じ: {language}'''
+source = "4a82856f74b27748"
+text = '''ゲームに合わせる（{language}）'''
 
 ["language.restart"]
-source = "0a1870181520b1b9"
-text = '''新しい言語は次回の起動から使われます。'''
+source = "88ac01f74d756b0c"
+text = '''次回の起動時から反映されます。'''
 
 ["browse"]
 source = "93c6b664dce6c207"
@@ -191,32 +323,60 @@ source = "244bfdc5f13ec886"
 text = '''陸地の元データとプレビュー'''
 
 ["output"]
-source = "1eeb900ab78c39cb"
-text = '''保存先'''
+source = "b2439bcb8dee14b6"
+text = '''出力'''
 
 ["output_hint"]
-source = "fbb6fdcf5f923bd7"
-text = '''作ったワールドはすべてライブラリに残ります。MODをすぐEU5に追加することも、後のために取っておくことも、別のフォルダーにコピーを保存することもできます。ワールドファイルにはレシピと地図が入っています。'''
+source = "9d47ecf941c53083"
+text = '''すべてのワールドはライブラリに保存されます。今すぐEU5へMODを追加するか、後用に残すか、コピーを書き出せます。ワールドファイルにはレシピとプレビュー地図が保存されます。'''
 
 ["queue_title"]
-source = "a27578fd3a7a3f5e"
-text = '''複数のワールドを作る'''
+source = "0314eb6ca964d894"
+text = '''一括生成'''
 
 ["queue_hint"]
-source = "55c445d7af0996fb"
-text = '''今の設定をキューに追加してから、次のワールドのシードやオプションを変えてください。ワールドの作成中でも、次のワールドを用意して追加できます。キューは自動で続きます。作成中でなければ、すべて追加したらキューを実行します。'''
+source = "b5945923c25afc52"
+text = '''現在の設定をキューに追加してから、次のワールド用にシードや設定を変更します。生成中でも追加でき、キューは順番に処理します。'''
 
 ["progress_details"]
 source = "a7d418eaf220511e"
 text = '''工程の詳細を表示'''
+
+["retry_new_seed"]
+source = "2f1784ddca3e3725"
+text = '''新しいシードで再試行'''
+
+["generation_unsupported_build"]
+source = "c3ee42b149e54a2b"
+text = '''このバージョンの Random New World は、インストールされている EU5 のマップファイルに対応していません。ジェネレーターを更新するか、対応しているバージョンの EU5 に切り替えてください。'''
+
+["generation_sea_error"]
+source = "e9917a66d5e99e5a"
+text = '''整合性のある海洋配置を作れませんでした。詳細：{detail}'''
+
+["generation_file_error"]
+source = "76bc69a75e9faa6c"
+text = '''ファイルを読み書きできませんでした。パス、権限、空き容量を確認してください。詳細：{detail}'''
+
+["generation_location_limit"]
+source = "e38283f1efad1e78"
+text = '''このワールドには{count}個のロケーションがあり、安全上限{limit}を超えています。「詳細」で陸地または海域のロケーションサイズを大きくするか、別のシードをお試しください。'''
+
+["generation_river_error"]
+source = "c85902e49d50efe5"
+text = '''有効な河川網を作れませんでした。詳細：{detail}'''
+
+["generation_unexpected_error"]
+source = "d376355ba7f23bd7"
+text = '''生成中に予期しないエラーが発生しました。詳細：{detail}'''
 
 ["generation_install"]
 source = "ed7ffaf064794ac2"
 text = '''完成したMODはEU5のプロファイルに追加されます。'''
 
 ["generation_keep"]
-source = "92b157d42d51b4a1"
-text = '''完成したワールドはライブラリに残ります。'''
+source = "90f345884324f5fb"
+text = '''完成したワールドはライブラリに保存されます。'''
 
 ["generation_copy"]
 source = "c59824bd5b1eaa91"
@@ -231,28 +391,28 @@ source = "2764b4c1b7b57015"
 text = '''プレイの前に'''
 
 ["world_visibility_hint"]
-source = "6a31a45fb98a79a3"
-text = '''このワールドだけに適用されます。再生成せずにMODの画像と国選択マップを更新します。EU5に変更を読み込ませるには、メインメニューでMODマネージャーを閉じてから、もう一度開いてください。'''
+source = "80fd0f758e93cedd"
+text = '''このワールドにのみ適用されます。再生成せずMODのサムネイルと国家選択マップを更新します。反映するにはEU5メインメニューからMODマネージャーを開き直してください。'''
 
 ["visibility_updated"]
-source = "83ddb4528c0c8352"
-text = '''このワールドの表示を変更しました。EU5に変更を読み込ませるには、メインメニューでMODマネージャーを閉じてから、もう一度開いてください。'''
+source = "3f3b7702a9865ca4"
+text = '''表示状態を更新しました。EU5メインメニューからMODマネージャーを開き直して再読み込みしてください。'''
 
 ["tab.tools"]
 source = "f692ca48462027a8"
 text = '''バージョンとファイル'''
 
 ["world_versions"]
-source = "7ce072f0da5cf56e"
-text = '''バージョンを作る'''
+source = "8575fabb8fa63687"
+text = '''バージョンを作成'''
 
 ["world_share"]
 source = "39a5a934252b2aaa"
 text = '''共有と書き出し'''
 
 ["world_details"]
-source = "29af469824c1ee6b"
-text = '''ワールドの詳細と検証'''
+source = "7533a6dd9cc15cf0"
+text = '''詳細と検証'''
 
 ["close"]
 source = "7d9eb7acb13e2462"
@@ -271,36 +431,36 @@ source = "0029a3aa08ba73e8"
 text = '''プロファイル · {profile}'''
 
 ["game_missing"]
-source = "a61a4349f0cb79c8"
-text = '''EU5が見つかりません。ワールドファイルを開いて地図を見ることはできますが、ワールドを作るにはゲーム本体のファイルが必要です。設定を開いて、ゲームのフォルダーを選んでください。'''
+source = "b68fc2b1c82b147d"
+text = '''EU5が見つかりません。ワールドファイルを開いて地図を見ることはできますが、生成にはゲームファイルが必要です。「設定」でEU5フォルダーを指定してください。'''
 
 ["profile_missing"]
-source = "b303732828e02c48"
-text = '''EU5のプロファイルが見つかりません。一度ゲームを起動してプロファイルを作らせるか、設定でそのフォルダーを選んでください。'''
+source = "38cca0eb49f3b114"
+text = '''EU5プロファイルが見つかりません。ゲームを1回起動して作成するか、「設定」でプロファイルフォルダーを指定してください。'''
 
 ["not_a_game"]
-source = "a17bf5986615747f"
-text = '''そのフォルダーはEU5のインストール先ではありません（game/in_game/map_data がありません）。'''
+source = "ad7475e1bbf027ac"
+text = '''有効なEU5フォルダーではありません（game/in_game/map_dataがありません）。'''
 
 ["not_a_profile"]
-source = "534de3c12b965d56"
-text = '''そのフォルダーは存在しません。'''
+source = "3706cce557e5dd20"
+text = '''フォルダーが存在しません。'''
 
 ["lobby_cover"]
 source = "44c59194df93c574"
 text = '''ロビーでの未知領域'''
 
 ["lobby_cover_about"]
-source = "5581fdbe9e88ca24"
-text = '''プレイ前は生成した土地を隠します'''
+source = "b6ca534fe259093d"
+text = '''プレイ前に生成された陸地を隠す'''
 
 ["lobby_cover_hint"]
-source = "337d031e6fe83e3e"
-text = '''生成した大陸を、国選択の地図とこのワールドの画像で未知領域として覆い、プレイ前に目に入らないようにします。チェックを外すと、そこに表示されます。あとからワールドのページで、作り直さずに変更できます。'''
+source = "9da58c81648c8ca6"
+text = '''プレイを開始するまで、国家選択マップとプレビュー画像で生成大陸を未知領域で覆います。あとから再生成せずに切り替えられます。'''
 
 ["about_generator"]
-source = "5cb1898c7f0ebe50"
-text = '''Random New WorldはEU5用に新しい大陸を生成します。アメリカ、アフリカ、オセアニアを単独でも組み合わせても作れます。作ったワールドはそれぞれ単独で完結したMODです。遊ぶにはプレイセットでチェックを入れてください。コードやワールドファイルを共有できます。ジェネレーター自体を有効にする必要はありません。'''
+source = "3e0e49df11c2f52a"
+text = '''EU5向けの新しい大陸（アメリカ・アフリカ・オセアニア）を単独または組み合わせて生成します。各ワールドは独立したMODです。遊ぶにはプレイセットで有効化するか、コードやワールドファイルを共有してください。このジェネレーター自体を有効化する必要はありません。'''
 
 ["about"]
 source = "a26ed0ddb5a99c42"
@@ -319,8 +479,8 @@ source = "c6a7a9d0395ffb02"
 text = '''Europa Universalis V 用プロシージャル大陸ジェネレーター'''
 
 ["about_description"]
-source = "f5861d9ce4d4aa95"
-text = "Random New World は、Europa Universalis V のうち選んだ大陸（アメリカ、アフリカ、オセアニア）に、本格的なプロシージャル地理、気候、バイオーム、河川、文化、帝国を生成し、世界の残りはゲームのまま保ちます。\n\n生成された各世界は独立した完全なModです。プレイセットで有効化してプレイしてください。ワールドコードやエクスポートファイルを共有できます。"
+source = "703b26747df28ff5"
+text = "選択した大陸（アメリカ・アフリカ・オセアニア）に新しい地理・気候・河川・社会を生成し、EU5の他の地域はそのまま残します。\n\n各ワールドは独立したMODです。プレイセットで有効化して遊ぶか、ワールドコードや書き出したファイルを共有してください。"
 
 ["about_author"]
 source = "d95082a2ee57f3e4"
@@ -375,12 +535,12 @@ source = "df1ed7e861e234e5"
 text = '''{when} · {place}'''
 
 ["list.in_game"]
-source = "5cd2f5ec45977230"
+source = "a2c82bc6201f97e8"
 text = '''ゲーム内'''
 
 ["list.kept"]
-source = "20b0afe7382b5bc7"
-text = '''ゲーム外'''
+source = "4a9c1b80a92a8398"
+text = '''ライブラリ内'''
 
 ["list.code_only"]
 source = "31f2d67ab5545388"
@@ -391,7 +551,7 @@ source = "652aec2b439f9cc1"
 text = '''未登録のワールド'''
 
 ["stray_line"]
-source = "3b35f49baee714a7"
+source = "d87a9e3fc4e0b472"
 text = '''{folder} · ゲーム内'''
 
 ["type"]
@@ -403,16 +563,16 @@ source = "2bcaef12e98803f1"
 text = '''超大陸'''
 
 ["type.supercontinent.about"]
-source = "a66f7a8e65dd236c"
-text = '''いくつかの島を伴う一つの巨大な陸塊。'''
+source = "7ec5f8c540f164cf"
+text = '''わずかな島々を伴う単一の巨大な陸塊。'''
 
 ["type.continents"]
 source = "6c048f26d3b8b473"
 text = '''大陸'''
 
 ["type.continents.about"]
-source = "ed5cc238d29c1abb"
-text = '''南北アメリカのように地峡でつながることの多い大きな大陸と、島々。'''
+source = "55c684bddce39b45"
+text = '''地峡でつながることが多い複数の大陸と周辺の島々。'''
 
 ["type.small_continents"]
 source = "9676e7e8b078ed3c"
@@ -427,40 +587,140 @@ source = "875b7406b52b0fa2"
 text = '''群島'''
 
 ["type.archipelago.about"]
-source = "e68ebd3c93716386"
-text = '''5〜11の大きな島と多くの小島。船の世界です。'''
+source = "cba6bbd3bdf9eefe"
+text = '''5～11の大きな島と多数の小さな島々。'''
+
+["control.new_world.wall_allow_gaps"]
+source = "e0a2ff291ed6da8a"
+text = '''壁の分断を許可'''
+
+["control.new_world.wall_allow_gaps.about"]
+source = "2e95e0f7653328b6"
+text = '''海峡や島々が壁を分断することを許します。途切れのない陸塊にする場合はオフにしてください。'''
+
+["type.wall"]
+source = "e302f89b5d80c74c"
+text = '''壁'''
+
+["type.wall.about"]
+source = "aefa45ef4e57c799"
+text = '''中央に山脈を持つ南北の大陸。隙間を許可すると島々と海峡に分かれる場合があります。'''
+
+["group.wall"]
+source = "e302f89b5d80c74c"
+text = '''壁'''
+
+["control.new_world.wall_width_permille"]
+source = "7587d042711fcdc6"
+text = '''壁の幅'''
+
+["control.new_world.wall_width_permille.about"]
+source = "13c7f9829aaa93c9"
+text = '''生成領域に対する最大幅の割合。先に陸地枠を使うため、側面の大陸用の余地が減ります。'''
+
+["control.new_world.wall_position_permille"]
+source = "0dd527cf2049760f"
+text = '''壁の位置'''
+
+["control.new_world.wall_position_permille.about"]
+source = "2ac9eb87ec4849ed"
+text = '''西から東への配置。進路上の保護された島を迂回します。'''
+
+["control.new_world.wall_coast_permille"]
+source = "8b5e30417714cb5b"
+text = '''海岸の複雑さ'''
+
+["control.new_world.wall_coast_permille.about"]
+source = "3028c1e364eba499"
+text = '''壁沿いの湾・半島・沿岸島嶼の複雑さ。'''
+
+["control.new_world.wall_ridge_permille"]
+source = "2b3a0d92299882f8"
+text = '''中央山脈'''
+
+["control.new_world.wall_ridge_permille.about"]
+source = "ecdb351016e099d2"
+text = '''縦断山脈の標高。'''
+
+["type.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["type.omerika.about"]
+source = "4e1c842d7cf609c0"
+text = '''現実のアメリカ大陸の大まかな輪郭に沿い、海岸線・地形・河川・社会を新しく生成します。'''
+
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''ファンタジー大陸'''
+
+["type.fantasy.about"]
+source = "46e538a242de8406"
+text = '''大陸面積に応じた入り組んだ海岸線と内海を持つ、手描き風の陸塊を生成します。所要約30秒。'''
+
+["group.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["control.new_world.template_permille"]
+source = "0b66c7a3f44045a2"
+text = '''アメリカ大陸との類似度'''
+
+["control.new_world.template_permille.about"]
+source = "d7b804fb4d6f8209"
+text = '''南北アメリカにどれだけ近づけるか。低い値は大まかな輪郭のみ、高い値は大陸の位置と大きさを保ちます。海岸・地形・河川は毎回新しく生成されます。'''
+
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''ファンタジーの大地'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''ファンタジーの形'''
+
+["control.new_world.fantasy_permille.about"]
+source = "08944ea1f7d2b588"
+text = '''海岸線を生成したファンタジー陸塊の形に近づけます。低い値はわずかな影響のみで、100%ではワールドタイプの陸地量を保ちつつ忠実に追従します。所要約30秒。'''
 
 ["type.islands"]
 source = "6cc98682072010a2"
 text = '''散らばる島々'''
 
 ["type.islands.about"]
-source = "3dea08a0afa912dc"
-text = '''大きな陸塊のない、小島だらけの海。'''
+source = "ebc2509e58958e05"
+text = '''大きな大陸はなく、小さな島々が点在します。'''
 
 ["type.random"]
 source = "67bc484430fe87ba"
 text = '''ランダム'''
 
 ["type.random.about"]
-source = "ffef648f7e7c728b"
-text = '''各種の世界タイプのどれかを、選んだときと「ランダム」を押すたびに無作為に選びます。詳細の値は選ばれたタイプのものです。'''
+source = "6d5d26b4e216a7c7"
+text = '''選択時または「ランダム」クリック時にワールドタイプを無作為に選び、そのタイプの詳細設定を使います。'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
 text = '''完全なカオス'''
 
+["randomize_settings"]
+source = "98f6600015a0966d"
+text = '''設定を再抽選'''
+
+["randomize_settings.about"]
+source = "1fee245f3934f530"
+text = '''シードを保ったままワールドタイプと詳細設定を無作為に決めます。'''
+
 ["type.chaos.about"]
-source = "4796005ed198012e"
-text = '''選んだときに世界タイプを無作為に選び、詳細の値もすべて再生可能な範囲内で無作為に選びます。'''
+source = "2d15c836e2630f2c"
+text = '''ランダムなワールドタイプを選び、すべての詳細設定をプレイ可能範囲内で無作為化します。'''
 
 ["quick"]
 source = "b22d2b06765851eb"
 text = '''基本'''
 
 ["quick_hint"]
-source = "8c832a2fa2f25cec"
-text = '''ここでは大まかなバランスを選びます。正確な値は「詳細」で設定できます。'''
+source = "93394a94cebae138"
+text = '''全体バランスをここで調整するか、「詳細」で各値を細かく設定します。'''
 
 ["quick.custom"]
 source = "6cdfd271da635d49"
@@ -471,8 +731,8 @@ source = "b6baff9358ddd8f7"
 text = '''陸地'''
 
 ["quick.land.about"]
-source = "52a229d1736ab6eb"
-text = '''大陸の領域のうち陸地が占める割合。陸地が多いほど、EU5 が受け付ける 32,000 ロケーションに収まるよう、ロケーションが少し大きくなります。'''
+source = "586df98fd6ac4c17"
+text = '''大陸領域に占める陸地の割合。陸地を増やすとEU5のロケーション上限32,000に収めるためロケーションが少し大きくなります。'''
 
 ["quick.land.little"]
 source = "117361268a0facb6"
@@ -491,8 +751,8 @@ source = "1e0a8378b7a75bd9"
 text = '''先住民'''
 
 ["quick.peoples.about"]
-source = "03c7422d54e23eec"
-text = '''大陸に住む民族の数と、文化の中心地の数。'''
+source = "eb301d42713ac3f9"
+text = '''先住民と文化圏の中心地の数。'''
 
 ["quick.peoples.few"]
 source = "9a4303881564a221"
@@ -511,8 +771,8 @@ source = "04b3dcb87be3e083"
 text = '''先住民の国家'''
 
 ["quick.states.about"]
-source = "019db7cb7cc9699f"
-text = '''人の住む土地のうち、部族ではなく国家が治める割合。'''
+source = "7c0108ede2dac85d"
+text = '''居住地のうち部族ではなく定住国家が占める割合。'''
 
 ["quick.states.few"]
 source = "9a4303881564a221"
@@ -531,8 +791,8 @@ source = "492aaf62e6d759a9"
 text = '''特異な民族'''
 
 ["quick.empires.about"]
-source = "da5a02b9e0acab8d"
-text = '''各文化の中心で特別な発展経路が生まれる確率。大帝国、海洋同盟、高地連邦、分裂した国家、聖地の中心が形となり、1337年まで存続するかどうかは歴史によって決まる。'''
+source = "0d64e7c7641bb850"
+text = '''文化中心地の周辺に主要勢力（大帝国・海洋同盟・高地連合・分裂王国・聖地中心）が形成され、1337年まで存続する確率。'''
 
 ["quick.empires.never"]
 source = "6300ef800bb88429"
@@ -555,8 +815,8 @@ source = "41942c9793d8f0ae"
 text = '''金と銀'''
 
 ["quick.wealth.about"]
-source = "95692635f7e43ddf"
-text = '''金、銀、宝石、真珠が出る頻度。'''
+source = "3712cced1bebfec5"
+text = '''金・銀・宝石・真珠の出現頻度。'''
 
 ["quick.wealth.scarce"]
 source = "4a996fcca93fb323"
@@ -591,100 +851,692 @@ source = "f3380f7b44bd70af"
 text = '''貼り付け'''
 
 ["code_hint"]
-source = "f72a2cc345363493"
-text = '''ワールドコードを貼り付けると、同じ系統のジェネレーターが作ったのと同じワールドが得られます。'''
+source = "7128eef87a7bf4eb"
+text = '''ワールドコードを貼り付けると、対応バージョンのジェネレーターで同じワールドを再現できます。'''
 
 ["other_version"]
-source = "cd4edd423d1119be"
-text = '''このコードはジェネレーター{made}で作られました。こちらは{current}で、このコードから別のワールドを作ります。元のワールドはジェネレーター{made}で作れます。'''
+source = "db2d52c12be2b1f3"
+text = '''ジェネレーター {made} で作成（実行中：{current}）。完全に同じ再現には {made} が必要です。'''
 
 ["other_changes"]
-source = "cb6ba02bc1591efa"
-text = '''このコードはウィンドウに表示されない設定も変更しています。それらは保持されます。'''
+source = "3821901ba4685abd"
+text = '''このコードには非表示の設定が含まれており、そのまま保持されます。'''
 
 ["needs_land_image"]
-source = "481f1651885f3db0"
-text = '''このワールドの陸地は画像に描かれています。「画像から陸地」で画像を選んでください。'''
+source = "4c05c6cd522292e5"
+text = '''このワールドはカスタム陸地画像を使います。「画像から陸地…」で選択してください。'''
 
 ["land_image"]
 source = "4b6ea32b544af5c3"
 text = '''画像から陸地…'''
 
 ["land_image_tip"]
-source = "702588360cbfabf5"
-text = '''自分で描いた、または別のソフトで作った陸地の上に世界を作ります。新世界の領域と同じ縦横比の画像で、白が陸地、黒が海です。色で地形を指定できます：茶色は山地、金色は高地、薄緑は低地、青は湖です。残りはその上に生成されます。'''
+source = "1e5b8ce2160da0b5"
+text = '''自分の画像からワールドを生成します。白が陸、黒が海で、新世界の縦横比に合わせます。任意色：茶＝山岳、金＝高地、薄緑＝低地、青＝湖。'''
 
 ["land_template"]
 source = "ec4afdef9bceb8d5"
 text = '''テンプレートを保存…'''
 
 ["land_template_tip"]
-source = "e071abeb98d87c91"
-text = '''ゲームのマップから、新世界が埋められる領域の画像を書き出します。好きなソフトで陸地を描けます：陸地は白、または「画像から陸地」の地形色で塗ってください。明るい灰色はゲームのアメリカ大陸、暗い灰色は旧世界の島嶼群です。'''
+source = "bce98cb8663e8984"
+text = '''外部エディターで描くためのプレイ可能領域テンプレート画像を書き出します。陸を白で塗るか（「画像から陸地…」の地形色を使用）、編集してください。薄灰は元のアメリカ、濃灰は旧世界の島を示します。'''
 
 ["task.template"]
-source = "562fb1abc40a9754"
-text = '''テンプレートを描いています…'''
+source = "01644ddce624ce37"
+text = '''テンプレートを作成中…'''
 
 ["task.fantasy"]
-source = "e6a6e2a4b270091f"
-text = '''ファンタジー大陸を創っています…'''
+source = "f5b582c168dfe4b2"
+text = '''ファンタジー陸塊を生成中…'''
 
 ["land_image_chosen"]
-source = "4d9e51e05f272e57"
-text = '''陸地は画像に描かれています（{id}）。'''
+source = "71c0892911f7d52b"
+text = '''カスタム陸地画像を使用中（{id}）。'''
 
 ["land_image_of"]
-source = "5405514d126895f3"
-text = '''{continent}の陸地は画像に描かれています（{id}）。'''
+source = "0d223da2ed0a8338"
+text = '''{continent} にカスタム陸地画像を使用中（{id}）。'''
 
 ["land_image_clear"]
-source = "925ff49784a59104"
-text = '''生成された陸地に戻す'''
+source = "120e5dc26aff33dd"
+text = '''自動生成の陸地を使う'''
 
 ["land_image_title"]
-source = "9fa18dec8f915068"
-text = '''陸地の画像を選ぶ'''
+source = "d1d451e56cf4a4b5"
+text = '''陸地画像を選択'''
 
 ["land_image_files"]
-source = "63c1f6d6c9b93179"
-text = '''画像 (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)'''
+source = "8d94b0ba272e9fda"
+text = '''画像（*.png *.jpg *.jpeg *.bmp *.tif *.tiff）'''
+
+["map.kept"]
+source = "ba18819aee307cb8"
+text = '''基本ゲームの陸地'''
+
+["map.kept_tip"]
+source = "52f009d48495adf7"
+text = '''地理参照のためにそのまま残された基本ゲーム地域です。これらの陸地には生成データは記録されません。'''
+
+["sketch.open"]
+source = "cca4a3107781e368"
+text = '''大陸をスケッチ…'''
+
+["sketch.open_tip"]
+source = "3a6bb13b3c6dc705"
+text = '''異なるシードで6つの簡単な大陸プレビューを生成し、好みのものを選べます。数秒で完了します。'''
+
+["editor.real_americas"]
+source = "e20f61a6d6398e93"
+text = '''アメリカは基本ゲームの地理を使用するため編集できません。'''
+
+["editor.not_drawn"]
+source = "d13c493cbc3567fb"
+text = '''{continent} はこのワールドで生成対象になっていません。'''
+
+["editor.continent"]
+source = "099b592263a65c89"
+text = '''大陸'''
+
+["editor.continent_tip"]
+source = "ef9e7af86b474faf"
+text = '''{continent} の陸塊を描く'''
+
+["editor.sketch_composed"]
+source = "980dca4bc058ba10"
+text = '''複数の大陸が有効な場合、スケッチは世界全体を表示します。「大陸をスケッチ…」で1つ選ぶと、その陸塊を初期レイヤーとしてここに読み込めます。'''
+
+["editor.composed_start"]
+source = "3ab16a6201506b96"
+text = '''選択したスケッチ'''
+
+["editor.world"]
+source = "0d852e2e112b9f63"
+text = '''世界上の位置'''
+
+["editor.world_tip"]
+source = "4db8e567c208331d"
+text = '''世界地図上で {continent} のキャンバスが占める位置を示します。灰色がプレイ可能領域です。'''
+
+["editor.world_tip_others"]
+source = "79164f2b3c0d4d2f"
+text = '''世界地図上で {continent} のキャンバスが占める位置を示します。薄灰がプレイ可能領域、濃灰が他の生成大陸です。「大陸をスケッチ…」で確認できます。'''
+
+["editor.world_sketch"]
+source = "9018255d6a8001cb"
+text = '''選択したスケッチ上の {continent} キャンバスの位置を示します。他の大陸はスケッチのまま、あなたの描画で {continent} を置き換えます。'''
+
+["editor.open"]
+source = "60c0db7d7b3fb78e"
+text = '''陸地エディター…'''
+
+["editor.open_tip"]
+source = "fed33eb1345fcd9f"
+text = '''プリセット、スケッチ、または画像をもとに、大陸の海岸線と地形を描画または取り込みます。'''
+
+["editor.edit"]
+source = "8ac75fb959fa7d78"
+text = '''陸地エディターで開く'''
+
+["editor.title"]
+source = "741fe99063eb5947"
+text = '''陸地エディター'''
+
+["editor.preparing"]
+source = "9d9ec918e8f36204"
+text = '''マップ領域を準備中…'''
+
+["editor.preparing_hint"]
+source = "aaeb4ae67033a604"
+text = '''初回の準備には数秒かかり、その後はキャッシュされます。'''
+
+["editor.loading"]
+source = "5bf832162def0251"
+text = '''キャンバスを読み込み中…'''
+
+["editor.failed"]
+source = "156cba02e7994e93"
+text = '''マップ領域を準備できませんでした。'''
+
+["editor.close"]
+source = "7d9eb7acb13e2462"
+text = '''閉じる'''
+
+["editor.cancel"]
+source = "19766ed6ccb2f4a3"
+text = '''キャンセル'''
+
+["editor.use"]
+source = "9648de1d008135aa"
+text = '''この陸地を使う'''
+
+["editor.use_tip"]
+source = "79d19cd784c7e1ef"
+text = '''この陸塊を新しいワールドに使う。'''
+
+["editor.use_blocked"]
+source = "42bfc7e0b790b1e9"
+text = '''この陸塊はまだ使えません。右側の検証メモを確認してください。'''
+
+["editor.used"]
+source = "78613ec080594f3e"
+text = '''カスタム陸塊を適用しました。'''
+
+["editor.undo"]
+source = "a8283ade31856f71"
+text = '''元に戻す'''
+
+["editor.redo"]
+source = "74273989b0966e23"
+text = '''やり直す'''
+
+["editor.zoom_in"]
+source = "0e47f09a748fa132"
+text = '''拡大'''
+
+["editor.zoom_out"]
+source = "bc7b631a689b45ca"
+text = '''縮小'''
+
+["editor.zoom_fit"]
+source = "438c41a7af193cb5"
+text = '''キャンバスに合わせる'''
+
+["editor.zoom_100"]
+source = "74cdbe70e394d004"
+text = '''実寸'''
+
+["editor.layer.drawing"]
+source = "97f2f346bf2e3324"
+text = '''描画を表示'''
+
+["editor.layer.americas"]
+source = "d6bd36af628fcb7b"
+text = '''基本ゲームの陸地を表示'''
+
+["editor.layer.islands"]
+source = "96afd066f2034165"
+text = '''旧世界の島々を表示'''
+
+["editor.layer.margin"]
+source = "4af66c5358c80792"
+text = '''沿岸余白を表示（斜線帯内の陸地は切り落とされます）'''
+
+["editor.tools"]
+source = "ea93d6a262ecb87a"
+text = '''ツール'''
+
+["editor.tool.brush"]
+source = "8624ca0fcb3cd60d"
+text = '''ブラシ'''
+
+["editor.tool.eraser"]
+source = "6471462f124447dd"
+text = '''消しゴム（レイヤーを消去）'''
+
+["editor.tool.fill"]
+source = "033955d469b620d6"
+text = '''塗りつぶし'''
+
+["editor.tool.line"]
+source = "d7852cd0d2453e8c"
+text = '''直線'''
+
+["editor.tool.rectangle"]
+source = "0306996228eb0b74"
+text = '''長方形'''
+
+["editor.tool.ellipse"]
+source = "cb1ee8cb964f2362"
+text = '''楕円'''
+
+["editor.tool.move"]
+source = "cc38d49c0a730350"
+text = '''レイヤーの移動・拡大縮小（Shiftキーで縦横比ロック解除）'''
+
+["editor.tool.pan"]
+source = "bd5060ec884a0f6a"
+text = '''視点移動（またはSpace長押し）'''
+
+["editor.kinds"]
+source = "d283d09fcfd451b7"
+text = '''地形タイプ'''
+
+["editor.kind.sea"]
+source = "76b3af333dbac074"
+text = '''海'''
+
+["editor.kind.land"]
+source = "b6baff9358ddd8f7"
+text = '''陸地'''
+
+["editor.kind.mountains"]
+source = "0e9b3aa04e8a8308"
+text = '''山地'''
+
+["editor.kind.highlands"]
+source = "42d6fd618932575d"
+text = '''高地'''
+
+["editor.kind.lowlands"]
+source = "778543d86246f062"
+text = '''低地'''
+
+["editor.kind.lake"]
+source = "52082793941524be"
+text = '''湖'''
+
+["editor.kind.sea.tip"]
+source = "f6697b1266acdfd0"
+text = '''外海：下のレイヤーを覆って湾や海峡を切り開く'''
+
+["editor.kind.land.tip"]
+source = "a7719fb1210274a5"
+text = '''通常の陸地：標高はジェネレーターが決定'''
+
+["editor.kind.mountains.tip"]
+source = "d54de29dd68ee877"
+text = '''山岳：山脈と山頂'''
+
+["editor.kind.highlands.tip"]
+source = "fb3aa629b9575d2e"
+text = '''高地：丘陵や台地'''
+
+["editor.kind.lowlands.tip"]
+source = "f06314b33fa64e13"
+text = '''低地：平野や谷'''
+
+["editor.kind.lake.tip"]
+source = "13a9eba05aad1358"
+text = '''湖：陸地に囲まれた内水'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''レイヤー'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''レイヤー {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''新規レイヤー（Ctrl+Shift+N）'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''レイヤーを複製（Ctrl+J）'''
+
+["editor.layers.merge"]
+source = "aca61a6e3bc4bf69"
+text = '''下のレイヤーと統合（Ctrl+E）'''
+
+["editor.layers.up"]
+source = "c87208b75bf5a95b"
+text = '''レイヤーを上へ'''
+
+["editor.layers.down"]
+source = "0e2fb57f29cbec5b"
+text = '''レイヤーを下へ'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''レイヤーを削除'''
+
+["editor.layers.drag"]
+source = "ef86a0ed928794a4"
+text = '''ドラッグして並べ替え'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''レイヤーを隠す'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''レイヤーを表示'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''ダブルクリックで名前を変更'''
+
+["editor.layers.tip"]
+source = "49a161bde869d7fd"
+text = '''陸塊・山脈・湖を別々のレイヤーに配置し、移動ツールで位置合わせします。生成時には表示中のレイヤーが統合されます。'''
+
+["editor.layers.hidden"]
+source = "dc57b2699647b615"
+text = '''選択中のレイヤーは非表示です。描くには表示してください。'''
+
+["editor.layers.full"]
+source = "b302cecbca07cf66"
+text = '''レイヤーは最大{count}枚までです。'''
+
+["editor.layers.cannot_merge"]
+source = "94da07b3c6ed9ef8"
+text = '''すぐ下の表示中のレイヤーにのみ統合できます。'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} のコピー'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''位置とサイズ'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''左'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''上'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''幅'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''高さ'''
+
+["editor.layers.lock"]
+source = "c7548fc8f41bbb4a"
+text = '''縦横比を固定'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''元のサイズ'''
+
+["editor.layers.fit"]
+source = "bc471e907347de71"
+text = '''領域に合わせる'''
+
+["editor.size"]
+source = "1af851907331c0ed"
+text = '''サイズ'''
+
+["editor.on_ground"]
+source = "7a8e3dd0a4a2ad04"
+text = '''地形は陸地のみ'''
+
+["editor.on_ground_tip"]
+source = "ac1e7c464089debf"
+text = '''山岳・高地・低地を既存の陸地の上にだけ描きます。'''
+
+["editor.filled"]
+source = "9c51d32381e7a045"
+text = '''塗りつぶした図形'''
+
+["editor.hint"]
+source = "c54975a98c007949"
+text = '''ブラシで陸地を描くか、右側からプリセットを選んでください。'''
+
+["editor.start"]
+source = "4c89c604d6862a3f"
+text = '''陸地レイヤーを追加'''
+
+["editor.sketch_run"]
+source = "c5155b83bf3f8a52"
+text = '''大陸をスケッチ'''
+
+["editor.sketch_tip"]
+source = "9930aa1cdca3c41a"
+text = '''現在の設定で6つの簡単な大陸スケッチを生成します。'''
+
+["editor.as_is"]
+source = "095ad69864c6ed28"
+text = '''元画像をそのまま使用…'''
+
+["editor.as_is_tip"]
+source = "b079e04254ea3f6e"
+text = '''ここで編集せず、外部画像を元の解像度のまま直接使います。'''
+
+["editor.drop"]
+source = "976b95bd0ab5fa5a"
+text = '''画像をドロップしてレイヤーとして追加'''
+
+["editor.reroll"]
+source = "fe223c925f14f43e"
+text = '''振り直す'''
+
+["editor.reroll_tip"]
+source = "ee7c87b8ec898a4b"
+text = '''プリセットの形状を新しく生成'''
+
+["editor.preset.supercontinent"]
+source = "2bcaef12e98803f1"
+text = '''超大陸'''
+
+["editor.preset.two_continents"]
+source = "3934912d7a602cf6"
+text = '''二つの大陸'''
+
+["editor.preset.three_continents"]
+source = "1753319a67b38b62"
+text = '''三つの大陸'''
+
+["editor.preset.archipelago"]
+source = "875b7406b52b0fa2"
+text = '''群島'''
+
+["editor.preset.island_chain"]
+source = "454d9384b30e78e4"
+text = '''島の連なり'''
+
+["editor.preset.ring"]
+source = "b3f952e8b6787ce0"
+text = '''環'''
+
+["editor.preset.crescent"]
+source = "f65678294f3b5f71"
+text = '''三日月'''
+
+["editor.preset.scattered"]
+source = "6cc98682072010a2"
+text = '''散らばった島々'''
+
+["editor.americas"]
+source = "a2284339a53f0ad9"
+text = '''基本ゲームのアメリカ'''
+
+["editor.own.africa"]
+source = "4c9674d5b7597092"
+text = '''基本ゲームのアフリカ'''
+
+["editor.own.oceania"]
+source = "048507696edde76b"
+text = '''基本ゲームのオセアニア'''
+
+["editor.group_ready"]
+source = "954f93fe1c66ae44"
+text = '''プリセット'''
+
+["editor.group_known"]
+source = "d2115035a6f5807d"
+text = '''既知の大陸'''
+
+["editor.group_sketches"]
+source = "1e0d3da863b2dcb0"
+text = '''スケッチした大陸'''
+
+["editor.land.westeros"]
+source = "93ceb9c21e57ccfc"
+text = '''ウェスタロス'''
+
+["editor.land.tamriel"]
+source = "8f4cfa489e2b6b29"
+text = '''タムリエル'''
+
+["editor.land.kalimdor"]
+source = "cbaca2663cc1eacf"
+text = '''カリムドア'''
+
+["editor.land.ansalon"]
+source = "57db4d540d7253f0"
+text = '''アンサロン'''
+
+["editor.sketch"]
+source = "561bef5d36a97b04"
+text = '''スケッチ {number}'''
+
+["editor.decorate"]
+source = "1500b943fcc83323"
+text = '''地形を追加'''
+
+["editor.decorate_tip"]
+source = "e8a7721191ca5e59"
+text = '''通常の陸地の上に山岳・高地・低地・湖を別レイヤーとして生成します。'''
+
+["editor.add.mountains"]
+source = "2cf0cc0de2217709"
+text = '''山脈'''
+
+["editor.add.highlands"]
+source = "42d6fd618932575d"
+text = '''高地'''
+
+["editor.add.lowlands"]
+source = "778543d86246f062"
+text = '''低地'''
+
+["editor.add.lakes"]
+source = "ef4efa1111fdef42"
+text = '''湖'''
+
+["editor.decorate_run"]
+source = "e24246dc060701e2"
+text = '''地形を生成'''
+
+["editor.nothing_added"]
+source = "b8110c14a9e37958"
+text = '''地形を追加できる通常の陸地がありません。'''
+
+["editor.check"]
+source = "68e1ca575295bb56"
+text = '''検証'''
+
+["editor.checking"]
+source = "ec963ffc911b8401"
+text = '''確認中…'''
+
+["editor.check.land"]
+source = "2204bb569ce58543"
+text = '''陸地がキャンバスの{share}%を占めています。'''
+
+["editor.check.share"]
+source = "857ab60c677fad4d"
+text = '''陸地がキャンバスの{share}%を占めています（{low}%〜{high}%の範囲が必要です）。'''
+
+["editor.check.outside_all"]
+source = "a37523f92a0abce4"
+text = '''陸地のほとんどがプレイ可能領域外または沿岸余白内にあります（維持：{kept}%）。斜線縁から離れ、明るい領域内に描いてください。'''
+
+["editor.check.lake_open"]
+source = "681def44ae2d55b3"
+text = '''{count}個の湖が外海に接しています（丸印）。湖を陸地で囲むか海として塗ってください。'''
+
+["editor.check.dropped"]
+source = "b2a665ff073a14bb"
+text = '''陸地の{dropped}%がプレイ可能領域外または沿岸余白にあり、切り落とされます。'''
+
+["editor.check.specks"]
+source = "fa3a640e7e28bb76"
+text = '''最小サイズ未満の小さな島{count}個が削除されます。'''
+
+["editor.check.islands"]
+source = "e438741393c4d1bd"
+text = '''旧世界の島群{count}個が陸地と重なっているため、近くの外海へ移動されます。'''
+
+["editor.picture"]
+source = "1aa4cb0bcca76e92"
+text = '''画像'''
+
+["editor.fantasy_head"]
+source = "f5ae32209a7f5ff7"
+text = '''ファンタジー陸塊'''
+
+["editor.fantasy_about"]
+source = "7f2c2556cf995e34"
+text = '''入り組んだ海岸線と内海を持つ独自の陸塊形状を生成し、プレイ可能領域レイヤーとして追加します。'''
+
+["editor.fantasy"]
+source = "7dc3498445bf2860"
+text = '''ファンタジー陸塊を生成'''
+
+["editor.fantasy_tip"]
+source = "a87046c72596d4d0"
+text = '''約30秒かかります。クリックごとに新しい形を生成します。'''
+
+["editor.fantasy_stop"]
+source = "4381ce637200f0b8"
+text = '''停止（{percent}%）'''
+
+["editor.fantasy_layer"]
+source = "281931cb5cd46686"
+text = '''ファンタジー陸塊 {seed}'''
+
+["editor.fantasy_missing"]
+source = "c6f056d2c06c0131"
+text = '''このビルドではファンタジー陸塊生成を利用できません。'''
+
+["editor.import"]
+source = "dd1067f574a654e4"
+text = '''画像をレイヤーとして読み込み…'''
+
+["editor.export"]
+source = "02fd1663612c2078"
+text = '''描画を書き出し…'''
+
+["editor.clear"]
+source = "e26207bab58b6279"
+text = '''キャンバスを消去'''
+
+["editor.fit.stretched"]
+source = "b0b79131a2ef0d7a"
+text = '''キャンバスに合わせて画像を引き伸ばしました。'''
+
+["editor.fit.centered"]
+source = "d9036729d065059f"
+text = '''キャンバス中央に画像を配置しました（縦横比が異なります）。'''
+
+["editor.keys"]
+source = "aacd31100adea9f2"
+text = '''B ブラシ · E 消しゴム · G 塗りつぶし · V レイヤー移動 · 1–6 地形 · [ ] サイズ · 右クリック スポイト · Space 視点移動'''
 
 ["rolled_code"]
-source = "c7a2542a82443e5b"
-text = '''これはその大陸の別バージョンです: {parts}を作り直しました。'''
+source = "feff0f53a1d954e9"
+text = '''この大陸のバージョン：{parts} を再生成。'''
 
 ["bad_seed"]
-source = "44ef600e2e130e3a"
-text = '''シードは0から18446744073709551615までの整数です。'''
+source = "6eded17d669a78be"
+text = '''シードは0から18446744073709551615までの整数で指定してください。'''
 
 ["customize"]
 source = "c5276e27afba47df"
 text = '''カスタマイズ'''
 
 ["customize_hint"]
-source = "c8bba9279cdcb41b"
-text = '''ここのどの値でも遊べるワールドになります。奇妙な形や乏しい金もお好みで。範囲はジェネレーターやゲームが壊れる手前で止まります。'''
+source = "eeaeb6931cc79359"
+text = '''この範囲内の値はすべてプレイ可能なワールドを生成します。生成やゲームが破綻しない範囲に制限されています。'''
 
 ["customized"]
-source = "8b46c6074c90a678"
-text = '''ワールドの種類から変更: {count}'''
+source = "9c11ed14f0b3ae88"
+text = '''変更：{count}'''
 
 ["untested"]
 source = "089b71123d238bd4"
 text = '''未検証'''
 
 ["untested_notice"]
-source = "8471a4d9a051d766"
-text = '''一部の値は検証済みの範囲を超えています。'''
+source = "0fa0ab410239644d"
+text = '''一部の値がテスト済み範囲外です。'''
 
 ["reset"]
 source = "daee7606b339f3c3"
 text = '''リセット'''
 
 ["reset_all"]
-source = "ca6a476ace72d566"
-text = '''すべてワールドの種類に戻す'''
+source = "d78880706ecf9007"
+text = '''すべてワールドタイプ初期値に戻す'''
 
 ["group.land"]
 source = "e2c1842113819854"
@@ -697,6 +1549,70 @@ text = '''地図'''
 ["group.peoples"]
 source = "6dba535c0de36030"
 text = '''民族'''
+
+["group.resources"]
+source = "e89b30aa1dc30a6a"
+text = '''資源'''
+
+["group.resources.about"]
+source = "fc2206254ef4d13c"
+text = '''相対的な配置の重み：1×は基本ゲームの頻度、0は資源の除外。気候と地形も引き続き配置に影響する。ある資源を増やすと他の資源に使える地点は減るが、地点ごとの生産量は変わらない。配置可能な有効資源がない地点があると生成は停止する。'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''外来資源'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''基本ゲームでこの大陸に存在しない資源です。0×より大きくすると、世界の気候と地形の傾向に従って配置されます。'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''世界の全資源'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''個別設定は「詳細」タブ'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "この大陸固有の産品だけでなく、基本ゲームの世界各地の資源も適合する気候と地形に応じて出現できるようにします。\n\nこの大陸に本来ない資源を含め、個別の資源を「詳細」タブの「資源」で追加・調整することもできます。"
+
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''シナリオ'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''基準となる開始年またはシナリオMOD。'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''シナリオ'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''このワールドが対象とする開始年または大型MODを選択します。'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''バニラ (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''EU5標準の1337年開始（アフリカとオセアニアの生成も選択可能）。'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "8670ec4fb34f465e"
+text = '''「1444 — The Dawn of Discovery」MOD互換モード（アメリカ・アフリカ・オセアニアのあらゆる組み合わせに対応）。'''
+
+["scenario.mod_warning"]
+source = "76e0d940120bcad8"
+text = '''生成前に {mod} をSteamワークショップからダウンロード済みである必要があり、その後プレイセット内でこのワールドより上に有効化してください。'''
 
 ["control.new_world.land_permille"]
 source = "b6baff9358ddd8f7"
@@ -711,8 +1627,24 @@ source = "d70604e843046137"
 text = '''推奨'''
 
 ["control.new_world.expand_oceans.info"]
-source = "33baefdfaf77a7d2"
-text = "新世界の生成範囲を広げ、大陸が南北アメリカの輪郭に制約されないようにします。旧世界は維持され、進路上の島々はそのまま残るか、空いた海へ移動します。\n\n陸地が旧世界の海岸に寄りすぎる場合は、このオプションをオフにせず、「詳細」の「陸と海」にある「残した海岸からの距離」を上げてください。陸地の量を変えずに陸地が海の中央寄りになり、大陸はどんな形にもなれます。オフにすると、新世界は南北アメリカ周辺の元の帯状の範囲に限定されます。"
+source = "fd2afca8de86979d"
+text = "大陸が元のアメリカ帯状域に限られないよう新世界を広げます。途中にある旧世界の島々はそのまま残るか開けた海へ移ります。\n\n陸地が旧世界の海岸に近づきすぎる場合は、これをオンにしたまま「詳細」（陸と海）で「残した海岸からの距離」を上げてください。陸地面積を減らさずに大陸を海洋中央へ押し出せます。オフにすると新世界は元のアメリカの帯に収まります。"
+
+["part.resources.real"]
+source = "ac1fdfa1b36d1de3"
+text = '''現実のアメリカを維持している間は資源を再生成できません。'''
+
+["control.new_world.keep_geography"]
+source = "e0e1cb42b1884575"
+text = '''本物のアメリカ大陸を維持'''
+
+["control.new_world.keep_geography.about"]
+source = "8a604db947b5994e"
+text = '''民族のみ'''
+
+["control.new_world.keep_geography.info"]
+source = "33322226bcd74b7e"
+text = '''元のアメリカの地形をそのまま残し、先住民国家・文化・宗教・歴史・法律のみ生成します。陸地・海洋・地図・資源の設定は適用されず、ロビーでアメリカが覆われることもありません。'''
 
 ["control.new_world.reveal_at_start"]
 source = "e1c28d96cc9cb7ce"
@@ -723,188 +1655,188 @@ source = "ed8a19dd636b4dba"
 text = '''マルチプレイ向け'''
 
 ["control.new_world.reveal_at_start.info"]
-source = "e793d3ba514a2204"
-text = '''キャンペーン開始時に、各プレイヤーの国がこの生成された大陸のすべてのエリア（陸と海）を発見するので、全プレイヤーが初日からその大陸を見られます。コンピューターが操作する国には与えられず、ゲームと同じく探検によって見つけます。既定ではオフで、その場合は大陸は全員に発見されるのを待ちます。アメリカでは、新世界の発見を知らせるゲーム本来のイベントは、発見がすでに済んでいるため発生しません。'''
+source = "8b4126b8140d240c"
+text = '''キャンペーン開始時にすべての人間プレイヤーへこの大陸（陸と海）を公開します。AI国家は通常通り探索します。初期設定はオフです。アメリカでは基本ゲームの発見イベントが発生しません。'''
 
 ["control.new_world.land_permille.about"]
-source = "37136e1c0e9c9395"
-text = '''大陸の領域のうち陸地が占める割合。'''
+source = "73634aba8a71e518"
+text = '''大陸領域のうち陸地が占める割合。'''
 
 ["control.new_world.centre_permille"]
 source = "a12b6888de34bbf6"
 text = '''残した海岸からの距離'''
 
 ["control.new_world.centre_permille.about"]
-source = "40ce2903abaf6b41"
-text = '''高いほど、陸地は領域の中央寄りに、周囲に残した海岸から離れて配置されます。陸地の量は変わりません。「壁」はこれを無視します。'''
+source = "69e637930a4988a2"
+text = '''陸地量を変えずに、残した海岸から離して領域中央へ陸地を寄せます。「壁」では無視されます。'''
 
 ["control.new_world.feature_px"]
 source = "cd947acb27155143"
 text = '''陸塊の大きさ'''
 
 ["control.new_world.feature_px.about"]
-source = "3002a5e7a5190fb3"
-text = '''大: 少数の大きな陸塊。小: 多くの島。'''
+source = "0a0b0bfe4d6d3c33"
+text = '''大きい値：数は少なく大きな大陸。小さい値：島が増える。'''
 
 ["control.new_world.min_island_px"]
 source = "106d0e95fe3fe013"
 text = '''最小の島'''
 
 ["control.new_world.min_island_px.about"]
-source = "ea723d77a203225f"
-text = '''これより小さい島は沈みます。'''
+source = "01dbd3ef8784b94d"
+text = '''これより小さい島は取り除かれます。'''
 
 ["control.new_world.persistence_permille"]
 source = "86bba0d82da6f0d5"
 text = '''入り組んだ海岸'''
 
 ["control.new_world.persistence_permille.about"]
-source = "de94bac1d3657790"
-text = '''高いほど海岸が入り組み、小島が増えます。'''
+source = "4b973e14dac6d465"
+text = '''高いほど海岸線が入り組み、小島が増えます。'''
 
 ["control.new_world.octaves"]
 source = "f60e7523e64525bf"
 text = '''海岸の細かさ'''
 
 ["control.new_world.octaves.about"]
-source = "09cde1b5a935f8c7"
-text = '''海岸線の細部の層の数。'''
+source = "917a5efc38af307d"
+text = '''海岸線の細部を描くノイズの重なり数。'''
 
 ["control.new_world.max_lake_px"]
 source = "3e9700a12bd157d6"
 text = '''最大の湖'''
 
 ["control.new_world.max_lake_px.about"]
-source = "3e480673a7b85569"
-text = '''おおむねこの大きさまでの湖を生成します。大きな閉鎖盆地には内海ができることがあります。'''
+source = "42de02f81d3aaa93"
+text = '''湖の最大サイズ。閉じた大きな盆地は内海になります。'''
 
 ["control.new_world.wasteland_permille"]
 source = "4b415ab1819fb1f6"
 text = '''不毛地帯'''
 
 ["control.new_world.wasteland_permille.about"]
-source = "7f15f21996df4288"
-text = '''誰も入植できない陸地の割合。'''
+source = "ab2f03accd4a9311"
+text = '''通行不可の荒地の割合。'''
 
 ["control.new_world.precious_permille"]
 source = "1c32df89f67a4e86"
 text = '''金、銀、宝石'''
 
 ["control.new_world.precious_permille.about"]
-source = "627e955417cf6795"
-text = '''金・銀・宝石・真珠の出現頻度。100 % でゲーム本来と同じ頻度です。'''
+source = "12cbcc5d34733478"
+text = '''金・銀・宝石・真珠の頻度（100%で基本ゲーム相当）。'''
 
 ["control.new_world.location_px"]
 source = "f9e8850d8a95bc43"
 text = '''ロケーションの大きさ'''
 
 ["control.new_world.location_px.about"]
-source = "748f1d4ff3cd8629"
-text = '''小さいほどロケーションが増えます。EU5が扱えるのは全部で約32,000ロケーションで、それを超えるワールドはジェネレーターが作りません。'''
+source = "ec9c54ee933e7ed9"
+text = '''値が小さいほどロケーション数が増えます。EU5の上限は約32,000ロケーションで、超えると生成が止まります。'''
 
 ["control.new_world.sea_zone_px"]
 source = "cce5eac2b6b2bfac"
 text = '''海域の大きさ'''
 
 ["control.new_world.sea_zone_px.about"]
-source = "6b2ccfa728d8af25"
-text = '''小さいほど海域が増えます。'''
+source = "82af74847f30e719"
+text = '''値が小さいほど海域数が増えます。'''
 
 ["control.new_world.province_size"]
 source = "02583edafee78ebf"
 text = '''プロヴィンスあたりのロケーション'''
 
 ["control.new_world.province_size.about"]
-source = "8d7d49eb6f791144"
-text = '''1つのプロヴィンスを作るロケーションの数。'''
+source = "c3052381d0333805"
+text = '''1プロヴィンスあたりの目標ロケーション数。'''
 
 ["control.natives.population_permille"]
 source = "5b828861aec15d60"
 text = '''人口'''
 
 ["control.natives.population_permille.about"]
-source = "4fefa6c8a3b34b3a"
-text = '''生成された陸地に住む人口。100 % でゲーム本来の 1 ロケーションあたりの人口と同じです。'''
+source = "4370697bbc6cbc26"
+text = '''生成された陸地の人口密度（100%で基本ゲーム相当）。'''
 
 ["control.natives.peasant_peak_permille"]
 source = "3c4a12b1562b26cc"
 text = '''農民の割合'''
 
 ["control.natives.peasant_peak_permille.about"]
-source = "e1cd0bb7adbe7f1e"
-text = '''社会複雑性が最大のときに各居住地の人口に占める農民の上限です。国家の領土外を含むすべての居住地に適用されます。社会の複雑さや農地適性が低い場所ほど部族民が多くなります。総人口と国家の農業支援条件は変わりません。'''
+source = "f6d0ef4f763ae307"
+text = '''社会複雑度が最大のときの居住ロケーションにおける農民割合の上限。発展度の低い地域や農業に適さない地域ほど部族色が強くなります。総人口と国家形成の農業しきい値は変わりません。'''
 
 ["control.natives.state_share_permille"]
 source = "827b094c2b486457"
 text = '''国家の土地'''
 
 ["control.natives.state_share_permille.about"]
-source = "d403f6c7489f62e8"
-text = '''先住民国家に割り当てる居住地の目標割合（バニラ: 11 %）。農業と人口が国家を支えられない地域では、実際の割合は低くなることがあります。'''
+source = "3e00b934546a4174"
+text = '''居住地のうち先住民国家が占める目標割合（基本ゲーム：11%）。農業や人口が国家を支えられない地域では実際の割合が低くなります。'''
 
 ["control.natives.state_spread_permille"]
 source = "8f96ec1c6d41080e"
 text = '''孤立した国家'''
 
 ["control.natives.state_spread_permille.about"]
-source = "a5e368305d5e52f0"
-text = '''国家の土地のうち、大きな中心地から離れた小さな国家群にある割合（元のゲームの1337年: 約15 %）。'''
+source = "f9de5f819dd09dce"
+text = '''主要中心地から離れた孤立国家が占める国家領土の割合（基本ゲーム1337年：約15%）。'''
 
 ["control.natives.organized_permille"]
 source = "f5701b4e75bb0076"
 text = '''組織された民族'''
 
 ["control.natives.organized_permille.about"]
-source = "6321734327f6764c"
-text = '''部族にまとまっている文化の割合。'''
+source = "8fe4ab7408ce4f58"
+text = '''部族として組織化されている文化の割合。'''
 
 ["control.natives.hearths_per_10k"]
 source = "fd978882c9d4343d"
 text = '''文化の発祥地'''
 
 ["control.natives.hearths_per_10k.about"]
-source = "071bc7006ab66c63"
-text = '''1万ロケーションあたりの古い文化の中心地。国家はその周りに育ちます。'''
+source = "23457b6f935404f3"
+text = '''10,000ロケーションあたりの文化中心地の数。国家は主にその周辺に形成されます。'''
 
 ["control.natives.culture_locations"]
 source = "22cd15ccfd172dca"
 text = '''文化の大きさ'''
 
 ["control.natives.culture_locations.about"]
-source = "c66e7ad7d8982807"
-text = '''1つの文化の平均ロケーション数。'''
+source = "eca4a30fc5e3f130"
+text = '''1文化あたりの平均ロケーション数。'''
 
 ["control.natives.religion_locations"]
 source = "6b57337037e9608e"
 text = '''宗教の大きさ'''
 
 ["control.natives.religion_locations.about"]
-source = "2ab84225cb22d337"
-text = '''1つの宗教の平均ロケーション数。'''
+source = "fec318b8b40e41d8"
+text = '''1宗教あたりの平均ロケーション数。'''
 
 ["control.natives.tribe_locations"]
 source = "230525cb0038444c"
 text = '''部族の大きさ'''
 
 ["control.natives.tribe_locations.about"]
-source = "67fc7774a8ba3e94"
-text = '''1つの部族の平均ロケーション数。'''
+source = "216f2f33cccd7526"
+text = '''1部族あたりの平均ロケーション数。'''
 
 ["control.natives.empire_permille"]
 source = "492aaf62e6d759a9"
 text = '''特異な民族'''
 
 ["control.natives.empire_permille.about"]
-source = "da5a02b9e0acab8d"
-text = '''各文化の中心で特別な発展経路が生まれる確率。大帝国、海洋同盟、高地連邦、分裂した国家、聖地の中心が形となり、1337年まで存続するかどうかは歴史によって決まる。'''
+source = "0d64e7c7641bb850"
+text = '''文化中心地の周辺に主要勢力（大帝国・海洋同盟・高地連合・分裂王国・聖地中心）が形成され、1337年まで存続する確率。'''
 
 ["control.natives.state_locations"]
 source = "f02a5b0258f32933"
 text = '''国家の大きさ'''
 
 ["control.natives.state_locations.about"]
-source = "55dbb684b36e32f9"
-text = '''先住民の国家1つの平均ロケーション数。'''
+source = "31ade1218638da0f"
+text = '''1先住民国家あたりの平均ロケーション数。'''
 
 ["unit.percent"]
 source = "e97d7e5f669ea3fa"
@@ -923,8 +1855,8 @@ source = "e3b0c44298fc1c14"
 text = ''''''
 
 ["install"]
-source = "6f9a79fcb2631bc9"
-text = '''完成したらゲームに追加'''
+source = "6b09c8a346d328c9"
+text = '''完了時にEU5へ追加'''
 
 ["generate"]
 source = "49e49bb4401e67bd"
@@ -947,11 +1879,11 @@ source = "e20846d20bcd60f0"
 text = '''準備完了。'''
 
 ["running"]
-source = "b87aac63638e00ec"
-text = '''作業中: {stages}'''
+source = "c6d1c7be8fac8901"
+text = '''実行中：{stages}'''
 
 ["eta"]
-source = "fb8476b38ef48519"
+source = "16bb539435e6e978"
 text = '''残り約{time}'''
 
 ["finished"]
@@ -959,75 +1891,75 @@ source = "c15031f5b768b892"
 text = '''{seconds}秒で完了しました。'''
 
 ["failed"]
-source = "b050917e5e3b9da2"
-text = "うまくいきませんでした: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "失敗：{message}\n\n{report_hint}"
 
 ["report_hint"]
-source = "971e4fa23733b587"
-text = '''報告するには、設定を開いて「診断情報を保存」を押してください。'''
+source = "fb95ebb054a2ef6f"
+text = '''不具合を報告するには「設定」を開き「診断情報を保存…」をクリックしてください。'''
 
 ["error_world_file"]
-source = "626c100184b9a4cf"
-text = '''このファイルは使えません。壊れているか、ワールドファイルではありません。（{detail}）'''
+source = "07f42597c4c0957f"
+text = '''ワールドファイルが無効または破損しています（{detail}）。'''
 
 ["error_settings"]
-source = "f1edf544f93508bb"
-text = '''この設定は使えません。（{detail}）'''
+source = "60b59e098ad0d400"
+text = '''設定が無効です（{detail}）。'''
 
 ["cancelled"]
-source = "1e1e9d54a0a12f87"
-text = '''キャンセルしました。ゲームには何も変更していません。'''
+source = "1a7360e88f1f207a"
+text = '''キャンセルしました。ゲームファイルは変更されていません。'''
 
 ["ready_no_game"]
-source = "fbbc35b197ae01d4"
-text = '''先に設定でゲームのフォルダーを選んでください。'''
+source = "9f186ef26c6cbf87"
+text = '''先に「設定」でEU5フォルダーを指定してください。'''
 
 ["ready_no_profile"]
-source = "5410df6eb3b98906"
-text = '''設定でプロファイルを選ぶか、ゲームへの追加をオフにしてください。'''
+source = "9c5cdda55403b854"
+text = '''「設定」でEU5プロファイルを指定するか、「完了時にEU5へ追加」をオフにしてください。'''
 
 ["ready_busy"]
-source = "3d09fa493c04b1f7"
-text = '''ジェネレーターは作業中です。'''
+source = "a6f1d68170c82104"
+text = '''ジェネレーターは処理中です。'''
 
 ["too_many_locations"]
-source = "b4a78edf445b4075"
-text = '''このワールドは約{count}ロケーションになります。EU5が扱えるのは約32,000で、ジェネレーターは{budget}未満に抑えます。ロケーションか海域を大きくするか、陸地を減らしてください。'''
+source = "163ec174372081a8"
+text = '''推定ロケーション数{count}が安全上限{budget}（EU5上限約32,000）を超えています。ロケーションまたは海域のサイズを大きくするか、陸地を減らしてください。'''
 
 ["outside_range"]
-source = "2ed39ef60bd66af6"
-text = '''このコードはジェネレーターが許す範囲を超える値を設定しています: {names}。'''
+source = "024b968125f447ee"
+text = '''許容範囲外の値：{names}。'''
 
 ["estimate"]
-source = "8141923fca351c19"
-text = '''ワールド全体：約{count}ロケーション（EU5エンジン上限：~32,000）。'''
+source = "ea08d3ee81c58e51"
+text = '''世界合計：約{count}ロケーション（EU5上限：約32,000）。'''
 
 ["estimate_tip"]
-source = "8ee429c8b642b1d2"
-text = "EU5では、ロケーションには陸上州だけでなく世界中の海域や湖も含まれます（その大半はゲームのまま残る土地に属します）。\n\nゲームエンジンは16ビットのインデックス（最大約32,767）を使用しているため、クラッシュを防ぐため生成器は合計を31,200未満に抑えます。\n\n「陸地多め」を選ぶとロケーション数が減る場合がある理由：\n海域もロケーションとしてカウントされます。陸地が増えると海洋面積が減り（海域ロケーションが減少）、また巨大な陸地ではエンジン上限を超えないよう陸地マスのサイズが自動的に拡大されます。その結果、合計数が減少することがありますが、これは正常な予算調整であり不具合ではありません。"
+source = "bf996798ed6ff7b8"
+text = "EU5は地図全体の陸地ロケーション・海域・湖を合算します（大半は旧世界です）。エンジンが16ビット索引（上限約32,767）を使うため、ジェネレーターは31,200未満に収めます。\n\n陸地を増やすと海域分の海が減り、上限に収めるため陸地ロケーションが自動的に大きくなるので、合計ロケーション数は減る場合があります。"
 
 ["name_hint"]
-source = "453d4a9fcef62708"
-text = '''このワールドの名前（{limit}文字まで）'''
+source = "96b8751816ffcc78"
+text = '''ワールド名（{limit}文字まで）'''
 
 ["retitle_later"]
-source = "4bfbafc4c2ab883b"
-text = '''名前を保存しました。今はゲームがこのワールドのファイルを使っているため、MODリストには次にワールドを追加したときに名前が表示されます。'''
+source = "d149eb638edaee4a"
+text = '''名前を保存しました。EU5がこのMODのファイルを使用中のため、新しい名前は再インストール後に反映されます。'''
 
 ["preview_hidden"]
-source = "8862387a4461b924"
-text = '''生成した土地は未知の土地として隠されています。'''
+source = "55c83e24e9fe2de5"
+text = '''生成された陸地は未知領域で覆われています。'''
 
 ["preview_shown"]
-source = "2e1547f1f7dc4cf9"
-text = '''生成した土地を表示しています。'''
+source = "ee6c26fa44fc1c99"
+text = '''生成された陸地が表示されています。'''
 
 ["preview_missing"]
-source = "c21d71a0de202b2f"
-text = '''このワールドには画像がありません。'''
+source = "880f12e5c75ddfb3"
+text = '''プレビュー画像がありません。'''
 
 ["zoom_hint"]
-source = "fe797f35f2c60a7c"
+source = "e409407b8064e581"
 text = '''ホイールで拡大縮小、ドラッグで移動、ダブルクリックで全体表示。'''
 
 ["detail.code"]
@@ -1059,40 +1991,40 @@ source = "1ade60abe93f5cfc"
 text = '''ジェネレーター'''
 
 ["detail.place"]
-source = "1daaa38f33cd860e"
-text = '''場所'''
+source = "15b61974b2707a7b"
+text = '''ロケーション'''
 
 ["detail.reproduce"]
-source = "1cd6bb5973fa2be5"
-text = '''再現'''
+source = "e66d62bd7e2147d8"
+text = '''再現性'''
 
 ["repro.none"]
-source = "ff9f69a21f3ce02b"
-text = '''このワールドには再現記録がありません。元のゲームビルドとMODの正確な内容は検証できません。'''
+source = "504dff73c27e7217"
+text = '''再現記録がありません。元のゲームビルドと出力を検証できません。'''
 
 ["repro.same_algorithm"]
-source = "66763ff6d6860af0"
-text = '''ジェネレーター{release}がこれと同じアルゴリズムで作りました。ゲームのファイルが同じなら、バイト単位で同じものができます。検証で確かめられます。'''
+source = "03b891f3d6bb941d"
+text = '''同じアルゴリズム（{release}）で生成：ゲームファイルが一致すれば1バイト単位で同一のファイルを生成します。'''
 
 ["repro.identical"]
-source = "214b6041efb8bb29"
-text = '''検証済み: 作り直したところ、{count}個のファイルがすべて同じでした。'''
+source = "5bb411e028267bb2"
+text = '''検証完了：全{count}ファイルが1バイト単位で一致しました。'''
 
 ["repro.differs"]
-source = "7a13d7a38d54b305"
-text = '''検証済み: 作り直したところ、{count}個のファイルが異なり、最初は{first}でした。'''
+source = "17a6626a8da2e953"
+text = '''不一致：{count}個のファイルが異なります（最初：{first}）。'''
 
 ["repro.other_algorithm"]
-source = "eae91d973c5bf75b"
-text = '''ジェネレーター{release}がこれとは異なるアルゴリズムで作ったため、同じコードでもここでは別のワールドになります。元のワールドはジェネレーター{release}で作れます。'''
+source = "3806f8395e440a45"
+text = '''異なるアルゴリズム（{release}）で生成されました。ここで再生成すると別のワールドになります。元のまま再現するには {release} を使ってください。'''
 
 ["repro.other_inputs"]
-source = "314a09e94f5efadf"
-text = '''作成後にゲームのファイルが変わっています（{count}件の違い）。同じコードでもこのゲームでは別のワールドになります。今のままで残すには、このワールドのMODを保管してください。'''
+source = "60106abfc57cb809"
+text = '''作成後にゲームファイルが変更されました（{count}個相違）。再生成すると別のワールドになります。残すにはこのMODを保管してください。'''
 
 ["repro.newer_format"]
-source = "c904c7d67406f708"
-text = '''新しいジェネレーター（{release}）で作られており、その記録はこのジェネレーターでは読めません。'''
+source = "fd903fa4627f1c35"
+text = '''より新しいジェネレーター（{release}）で作成されており、記録形式に非対応です。'''
 
 ["part.peoples"]
 source = "1c52fde02da2ec5e"
@@ -1101,6 +2033,266 @@ text = '''新しい民族'''
 ["part.resources"]
 source = "e34cf607cbcec7ff"
 text = '''新しい資源'''
+
+["part.edits"]
+source = "edfd5aec451f49cc"
+text = '''カスタム印と名称'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''金'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''銀'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''宝石'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''真珠'''
+
+["custom.missing"]
+source = "f6c8afa838214360"
+text = '''参照されている名称リストまたは編集がライブラリに見つからないためスキップされました。'''
+
+["custom.real_americas"]
+source = "2e01726c79ea442c"
+text = '''現実のアメリカを維持している間はカスタム名や資源を適用できません。'''
+
+["custom.old_epoch"]
+source = "1b2a96eb6058d669"
+text = '''印と改名にはエポック{needed}以降が必要です（このワールドはエポック{epoch}）。'''
+
+["custom.nothing"]
+source = "877e77553e1f25df"
+text = '''変更がありません。先にロケーションへ印を付けるか、地名を変更してください。'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''食料と動物'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''商品作物と贅沢品'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''金属・石材・燃料'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''森林と採集品'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''貴重品'''
+
+["resources.find"]
+source = "63519cf9db3b0acf"
+text = '''資源を検索'''
+
+["resources.find_none"]
+source = "c1acd049b87b0beb"
+text = '''「{query}」に一致する資源はありません。'''
+
+["resources.reset_family"]
+source = "7cd3175e9e7c15bd"
+text = '''グループをワールドタイプ初期値に戻す'''
+
+["customs.title"]
+source = "0cb1eb43e1065a71"
+text = '''カスタム名称と印'''
+
+["names.intro"]
+source = "d4cccc20a50c395e"
+text = '''自動命名より優先して使われるカスタム名（1行に1つ）。'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''ロケーション'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''プロヴィンス'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''エリア'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''リージョン'''
+
+["names.placeholder"]
+source = "1928c72dc023fb25"
+text = '''1行に1つ名前を入力'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} 件の名前'''
+
+["names.rules"]
+source = "c75170bc3f2bed43"
+text = '''{limit}文字まで：文字、数字、空白、ハイフン、アポストロフィ、ピリオド。ラテン文字名は言語ごとに翻字され、他の文字はそのまま保持されます。'''
+
+["names.import"]
+source = "6e98a6c96e5da519"
+text = '''テキストファイルを読み込み…'''
+
+["names.import_tip"]
+source = "9a9d15668c115b2e"
+text = '''1行1件のテキストファイルから名前を読み込みます。'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''すべてのリストを消去'''
+
+["customs.carried"]
+source = "96979d1dfdbcbcd8"
+text = '''開いたワールドから印{marks}件と改名{renames}件を引き継ぎ中（この陸地のみ有効）。'''
+
+["customs.left_out"]
+source = "378a0ef5f2e1c023"
+text = '''陸地設定が変わったため、引き継いだ印と改名は適用されません。使うには元の陸地設定に戻してください。'''
+
+["customs.drop"]
+source = "1025284b7147f5c7"
+text = '''引き継いだ編集を破棄'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''編集'''
+
+["edit.intro"]
+source = "8c5d73520547a0db"
+text = '''産品を変更したり地名を書き換えたりします。適用するまでは何も変わらず、適用すると同じ陸地上に新しいバージョンが作られます。'''
+
+["edit.find"]
+source = "003117c6fadd36a5"
+text = '''名前でロケーションを検索'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''原料'''
+
+["edit.mark_selected"]
+source = "1eaa0affe699b6f6"
+text = '''選択ロケーションに印を付ける'''
+
+["edit.brush"]
+source = "db321bc02f17eb99"
+text = '''資源ブラシ'''
+
+["edit.brush_none"]
+source = "e6869d05562b8574"
+text = '''資源を選択'''
+
+["edit.paint_hint"]
+source = "f1a369d1468d68a5"
+text = '''クリックまたはドラッグで選択中の資源を設定し、印付きロケーションをクリックすると解除します。右ドラッグで地図移動。'''
+
+["edit.names_hint"]
+source = "2ee8bb49e08920e0"
+text = '''地図上のロケーションを選ぶと、その場所とプロヴィンス・エリア・地方の名前を変更できます。'''
+
+["edit.names"]
+source = "a240d904d4055187"
+text = '''地名'''
+
+["edit.pending"]
+source = "54ae644fbb47b1f0"
+text = '''保留中の変更'''
+
+["edit.pending_none"]
+source = "b86bec57502c40c1"
+text = '''保留中の変更はありません。'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''印 {marks} · 名前変更 {renames}'''
+
+["edit.apply"]
+source = "6ba7ed409031be16"
+text = '''新バージョンとして適用'''
+
+["edit.apply_tip"]
+source = "54f5c0b8aff253b1"
+text = '''印と改名をこの同じ陸地上の新バージョンとして保存します。'''
+
+["edit.how"]
+source = "bd7de0a9261ec55d"
+text = '''適用方法'''
+
+["edit.mode_patch"]
+source = "c147dc9df02a4bfb"
+text = '''完成済みワールドにパッチ適用'''
+
+["edit.mode_patch_tip"]
+source = "e865f5ad3b840ff4"
+text = '''資源ファイルだけを数秒で更新し、同じ結果を得ます。人口・社会・歴史は気候と地形に依存するため変わりません。改名や古いビルドでは完全な再構築が必要です。'''
+
+["edit.mode_rebuild"]
+source = "de682dd1ffad77c5"
+text = '''ワールドを再構築'''
+
+["edit.mode_rebuild_tip"]
+source = "7b3f45bf27e19a89"
+text = '''同じ陸地上で指定した資源と名前を使って最初からワールドを再生成します。数分かかります。'''
+
+["edit.how_note"]
+source = "aa6e742501ba160a"
+text = '''MODファイルを手動編集すると地図データ・レポート・チェックサムが食い違います。'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''変更を破棄'''
+
+["edit.take_back"]
+source = "c3812fc4acb861d5"
+text = '''削除'''
+
+["edit.locate"]
+source = "33bcd6d446ef50ac"
+text = '''地図で表示'''
+
+["edit.pins"]
+source = "f685bcb17585220e"
+text = '''塗りつぶしピン：適用済み · 白抜きピン：保留中'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place} の新しい名前'''
+
+["edit.rename_back"]
+source = "6abe9f598d219579"
+text = '''改名を元に戻す'''
+
+["edit.renamed"]
+source = "05487af3f074b4f3"
+text = '''改名済み'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''塗るのをやめる'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''ロケーション'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''プロヴィンス'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''エリア'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''リージョン'''
 
 ["part.peoples.button"]
 source = "32d36ec3dc905625"
@@ -1111,56 +2303,56 @@ source = "9f2f4d34b10e5bf7"
 text = '''新しい資源'''
 
 ["part.peoples.tip"]
-source = "7256de9b80a3a85e"
-text = '''この大陸のまま、国、文化、宗教、名前を作り直します。陸地は変わりません。'''
+source = "4d25b53b82c0141a"
+text = '''同じ陸地上で国家・文化・宗教・地名を再生成します。'''
 
 ["part.resources.tip"]
-source = "415cf8682ce69b67"
-text = '''この大陸のまま、原材料と金銀を作り直します。陸地と民族は変わりません。'''
+source = "9911079d84a99e05"
+text = '''陸地や民族を変えずに資源・金・銀を再生成します。'''
 
 ["edit_same_land"]
-source = "377b7ea7a3d96c06"
-text = '''同じ陸地で設定を変える'''
+source = "817ecb7de20e1678"
+text = '''同じ陸地を別設定で再利用'''
 
 ["edit_same_land_tip"]
-source = "ccc60e6a8ad5a618"
-text = '''このワールドの設定をシードごと開き、同じ陸地のまま民族や資源の設定を変えます。'''
+source = "5c690b99f0ee8ffd"
+text = '''このワールドのシードと陸地設定で「新しいワールド」を開き、民族や資源を調整できるようにします。'''
 
 ["previous_version"]
 source = "21d886b74bc1abe1"
 text = '''前のバージョン'''
 
 ["keep_both"]
-source = "6a44d37116dd7c0d"
-text = '''これもゲームに残す'''
+source = "fe04883f14087ea6"
+text = '''前のバージョンもEU5に残す'''
 
 ["keep_both_tip"]
-source = "bbdca9254f8bb1fa"
-text = '''チェックを入れない限り、新しいバージョンがゲーム内のこのワールドと置き換わります。ゲーム内のワールドは1つで1ギガバイト以上を使います。'''
+source = "1066576ceff4b63d"
+text = '''既定ではEU5内のこのワールドを新バージョンで置き換えます。インストール済みMODは1つあたり1GB以上を使います。'''
 
 ["not_world_file"]
-source = "cef953c94d5691f8"
-text = '''それはワールドファイル（.rnworld または .rnworld-mod）ではありません。'''
+source = "2b36536cc4aaceea"
+text = '''有効なワールドファイル（.rnworld または .rnworld-mod）ではありません。'''
 
 ["imported"]
-source = "8d0ea11d7ffb0c47"
-text = '''ワールドは覆われた状態でリストに入りました。地図を見るには公開してください。'''
+source = "f99ed876d19fdc9c"
+text = '''ワールドを取り込みました（秘匿状態）。地図を見るには表示してください。'''
 
 ["imported_again"]
-source = "dd4ee3af9b0ca85e"
-text = '''このワールドはすでにあります。変更はありません。'''
+source = "ad8733979e3a38aa"
+text = '''このワールドはすでにライブラリにあります。'''
 
 ["no_mod_to_send"]
-source = "e3b7363ed3b4a1af"
-text = '''このワールドにはここで送るMODがありません。先にゲームに追加するか、作成してください。'''
+source = "3a7ed18e1237cf5b"
+text = '''このワールドのビルド済みMODが見つかりません。先にEU5へ追加するか生成してください。'''
 
 ["open_world_file"]
 source = "b20aa10a6bcd2811"
 text = '''ワールドファイルを開く…'''
 
 ["open_world_file_tip"]
-source = "3010238481b95870"
-text = '''.rnworld ファイルからワールドを、.rnworld-mod から作成済みのワールドを取り込みます。'''
+source = "933f24435d0e61c5"
+text = '''.rnworld レシピまたはビルド済み .rnworld-mod アーカイブを読み込みます。'''
 
 ["world_files"]
 source = "7f058e5cf089a3eb"
@@ -1171,40 +2363,40 @@ source = "ccb29307fc55e62c"
 text = '''ワールドファイルを保存…'''
 
 ["export_file_tip"]
-source = "911be34bc5f2c7ca"
-text = '''このワールドのコード、記録、地図を、公開や送信用の小さなファイル1つに書き出します。ゲームのデータは何も含みません。'''
+source = "4f986967c2eae1d5"
+text = '''共有用にコード・記録・プレビュー地図を小さな .rnworld ファイルへ保存します（ゲームファイルは含みません）。'''
 
 ["send_built"]
-source = "8af3933be4147db3"
-text = '''作成済みワールドを移す…'''
+source = "b7b280cd993df284"
+text = '''ビルド済みワールドを書き出し…'''
 
 ["send_built_tip"]
-source = "047b2b02a2fa3fb3"
-text = '''MOD全体をファイルに書き出し、自分の別のマシンに持っていきます。'''
+source = "eb301ca4c445fe77"
+text = '''別のPCへ移すためにMOD全体を .rnworld-mod ファイル1つにまとめます。'''
 
 ["send_built_warning"]
-source = "6a88a7e91f2b232e"
-text = '''このファイルには、ゲームの地図から作られた画像を含むワールドのMOD（約1ギガバイト）が入ります。自分のマシン同士でワールドを移すためのもので、共有用ではありません。相手のマシンはゲームのファイルが同じときだけ受け入れます。続けますか？'''
+source = "12753438cf349fbf"
+text = '''EU5由来のファイルを含むMOD全体（約1GB）をパッケージ化します。配布ではなく、同じゲームファイルを持つ自分の別PCへの移動にのみお使いください。続行しますか？'''
 
 ["copy_mod"]
-source = "f25df969e7e57e2d"
-text = '''MODをフォルダーにコピー…'''
+source = "3152cd8dcdd4c6da"
+text = '''MODをフォルダーへコピー…'''
 
 ["copy_mod_tip"]
-source = "7e1479cc3c7ddb55"
-text = '''このワールドのMODを選んだフォルダーにコピーし、手作業で管理できるようにします。'''
+source = "b274753bf9bf5af4"
+text = '''このワールドのMODファイルを指定フォルダーへコピーします。'''
 
 ["task.copy"]
-source = "548e2087de0d5b96"
-text = '''MODをコピーしています…'''
+source = "5629380703f8497e"
+text = '''MODをコピー中…'''
 
 ["task.receive"]
-source = "8d3b860b93f6e75e"
-text = '''作成済みワールドを取り込んでいます…'''
+source = "345edeab098abd91"
+text = '''ビルド済みワールドを取り込み中…'''
 
 ["task.send"]
-source = "ff78a7d5ab27ab07"
-text = '''作成済みワールドを書き出しています…'''
+source = "43d2225b118e6828"
+text = '''ビルド済みワールドを書き出し中…'''
 
 ["file_saved"]
 source = "482f5b2eebc6b886"
@@ -1223,16 +2415,16 @@ source = "30a531d0e5c94ed2"
 text = '''ワールドの比較'''
 
 ["compare_need_two"]
-source = "ef2be38dfe1c110d"
-text = '''比較するには、地図を公開したワールドが2つ必要です。'''
+source = "54aaa88a6194d2a3"
+text = '''比較するには地図を表示済みのワールドが2つ以上必要です。'''
 
 ["save_picture"]
-source = "bb1ed31b2c6d66f5"
+source = "3867f27b2857bca1"
 text = '''画像を保存…'''
 
 ["save_picture_tip"]
-source = "d020e4c333d37577"
-text = '''表示中の画像をPNGで保存します。生成した土地を公開していないあいだは覆われています。'''
+source = "383aaac42e780ec0"
+text = '''現在のプレビューをPNGとして保存します（表示するまで覆われたままです）。'''
 
 ["picture_saved"]
 source = "482f5b2eebc6b886"
@@ -1267,52 +2459,52 @@ source = "21b6a798321a49f7"
 text = '''開発度'''
 
 ["layer.land.tip"]
-source = "a03117b5186e8673"
-text = '''植生と気候。山は濃く、寒い土地には雪。'''
+source = "ab60c3707946c65a"
+text = '''陰影起伏付きの気候と植生。'''
 
 ["layer.countries.tip"]
-source = "193b9cf9c94c5ff7"
-text = '''どの土地を誰が治めているか。白い点が首都です。'''
+source = "629f14ed5d3d075a"
+text = '''国境と領土。首都は白い点で表示されます。'''
 
 ["layer.cultures.tip"]
-source = "dd6968b8e6ed78c4"
-text = '''ロケーションごとの文化。変わる所に線が入ります。'''
+source = "3eb38aa4e4670bd5"
+text = '''ロケーションごとの文化。'''
 
 ["layer.religions.tip"]
-source = "d32998efe57520d8"
-text = '''ロケーションごとの宗教。変わる所に線が入ります。'''
+source = "dc4deacb79f9297c"
+text = '''ロケーションごとの宗教。'''
 
 ["layer.resources.tip"]
-source = "5c7040ce7d9f74c7"
-text = '''ロケーションごとの原材料。金、銀、宝石、真珠は光ります。'''
+source = "2f5e9b441a790f43"
+text = '''ロケーションごとの産品。貴重品は強調表示されます。'''
 
 ["layer.development.tip"]
-source = "7346fc0b9c0af07a"
-text = '''ロケーションごとの初期の発展度。暗いほど低く、明るいほど高い。'''
+source = "b41f0aed78485426"
+text = '''開始時の開発度：暗いほど低く、明るいほど高い。'''
 
 ["reveal_world"]
-source = "d63e537d568b9aba"
-text = '''このワールドを公開'''
+source = "e2c31248eec425fe"
+text = '''ワールドを表示'''
 
 ["reveal_world_tip"]
-source = "6d03c0632ec309b2"
-text = '''このワールドの地図をジェネレーターで表示します。設定で変えない限り、ゲームのMODリストでは覆われたままです。'''
+source = "963110d23fc8a4fc"
+text = '''このワールドの地図をジェネレーター上で表示します。「設定」で変えない限りEU5内では覆われたままです。'''
 
 ["covered_maps"]
-source = "b7ffdf58f84cd59b"
-text = '''このワールドの生成した土地は、ゲームの中で出会えるように覆われています。プレイ前に国、文化、宗教、資源を見るには公開してください。'''
+source = "579edb6af5ba51bf"
+text = '''ゲーム内で発見できるように地図は未知領域で覆われています。今すぐ国家・文化・宗教・資源を見るには表示してください。'''
 
 ["no_atlas"]
-source = "87cac289c6484f74"
-text = '''このワールドの地図帳がありません。地図を含むワールドファイルを開いて復元してください。'''
+source = "b5edd7b622d7ba3b"
+text = '''アトラスデータがありません。復元するには地図入りの .rnworld ファイルを読み込んでください。'''
 
 ["facts_hint"]
-source = "c45ebe1186c80167"
-text = '''地図にカーソルを合わせると、そこに何があるか表示されます。'''
+source = "73fff60b53caaf73"
+text = '''地図にカーソルを合わせるとロケーション情報を見られます。'''
 
 ["search_hint"]
-source = "9a81c8371c86e8ab"
-text = '''国、文化、宗教、資源、場所を探す'''
+source = "89e1aa1adad5b834"
+text = '''国・文化・宗教・資源・地名を検索'''
 
 ["legend"]
 source = "7482e374b5bddc0a"
@@ -1343,8 +2535,8 @@ source = "abfd7adb689e5c89"
 text = '''無人'''
 
 ["legend.not_recorded"]
-source = "47e87a4b7529b680"
-text = '''この世界には記録されていません'''
+source = "b37c7879f6c359f6"
+text = '''未記録'''
 
 ["legend.lowest"]
 source = "5c590931c7cc2ade"
@@ -1399,12 +2591,12 @@ source = "140bedbf9c3f6d56"
 text = '''なし'''
 
 ["card.rule"]
-source = "6c2a8c8c3d12f4a1"
-text = '''ゲームのルール上は「{region}」として扱われます'''
+source = "a54556577fd16ac2"
+text = '''基本ゲームルール地域：{region}'''
 
 ["card.rule_tip"]
-source = "625919ff2c92a3da"
-text = '''ベースゲームの「{region}」向けのイベント、進歩、AIの目標がここに適用されます。この世界では、この地方に独自の名前が付けられています。'''
+source = "4e44af2df2471bc8"
+text = '''生成された国名のもとで、{region} の基本ゲームイベント・進歩・AI目標を使用します。'''
 
 ["fact.country"]
 source = "701d021d08c54579"
@@ -1426,69 +2618,77 @@ text = '''資源'''
 source = "5b828861aec15d60"
 text = '''人口'''
 
+["fact.development"]
+source = "21b6a798321a49f7"
+text = '''開発度'''
+
 ["summary"]
 source = "1a599cbd890423a0"
 text = '''国 {countries}（国家 {states}、部族 {tribes}） · 文化 {cultures} · 宗教 {religions} · ロケーション {locations}（陸地 {land}）'''
 
 ["check"]
-source = "9d60841e0a7891df"
+source = "eea2745e2867a677"
 text = '''検証'''
 
 ["check_tip"]
-source = "6124291f2cd0c606"
-text = '''このワールドを作り直し、すべてのファイルを最初のときと比べます。ゲームが必要で、ワールド作成と同じくらい時間がかかります。'''
+source = "16ae706bb39ac41a"
+text = '''このワールドを再生成して元ファイルと全ファイルを照合します。生成と同じ時間がかかります。'''
 
 ["custom_none"]
 source = "140bedbf9c3f6d56"
 text = '''なし'''
 
 ["custom_some"]
-source = "db3cb1c116f0a410"
-text = '''{count}件変更'''
+source = "d0798989b2773997"
+text = '''変更{count}件'''
 
 ["place.in_game"]
-source = "c1f197d6ae0cecc7"
-text = '''ゲーム内: {path}'''
+source = "803c2f1a3180e095"
+text = '''インストール先：{path}'''
 
 ["place.kept"]
-source = "716eb5c10a97acc1"
-text = '''ジェネレーターの側にあり、ゲーム外'''
+source = "e78f740f4bb2b9dd"
+text = '''ライブラリのみ（EU5には未導入）'''
 
 ["place.code_only"]
-source = "90b380decd0f7b8d"
-text = '''ゲーム外です。追加するとコードから作り直します（約{seconds}秒）。'''
+source = "37fe38cd89ff05aa"
+text = '''コードのみ（未導入；再構築に約{seconds}秒）'''
 
 ["other_build"]
-source = "8da6ddee43ce8460"
-text = '''ゲームのビルド{made}向けに作られました。お使いのビルドは{current}です。追加するとお使いのビルド向けに作り直します。同じコードでもビルドが違えば別のワールドです。'''
+source = "69991961ba28b3bc"
+text = '''EU5 {made} 向けにビルド（現在：{current}）。再構築するとこのビルドでは別のワールドになります。'''
+
+["other_build_checking"]
+source = "7f8b303fbbab3403"
+text = '''EU5 {made} 向けにビルド（現在：{current}）。変更されたゲームファイルを確認中…'''
 
 ["other_build_same"]
-source = "bde12956110b557b"
-text = '''ゲームのビルド{made}向けに作られました。お使いのビルドは{current}ですが、作成に使ったファイルはどれも変わっていないため、そのまま動きます。'''
+source = "78b8e0fb8d452818"
+text = '''EU5 {made} 向けにビルド（現在：{current}）。関連ゲームファイルが一致しているためそのまま動作します。'''
 
 ["standalone"]
-source = "b6d7e4aa65dc2e7e"
-text = '''このワールドは完結したMODです。プレイセットでチェックを入れれば単独で遊べます。「ワールドファイルを保存」でコードと地図帳を共有できます。'''
+source = "ae8521dc31fbc87e"
+text = '''独立したMOD：遊ぶにはプレイセットで有効化してください。共有には「ワールドファイルを保存…」を使います。'''
 
 ["add"]
-source = "c69a3dd1ca9d5040"
+source = "8a5825d3e7dfe6c2"
 text = '''ゲームに追加'''
 
 ["remove"]
-source = "b81efb13538fe4b9"
-text = '''ゲームから外す'''
+source = "a4212e11d6101d69"
+text = '''ゲームから削除'''
 
 ["select_all_worlds"]
 source = "1fc9a387654d410f"
 text = '''すべて選択'''
 
 ["selection_hint"]
-source = "b537ff237277d924"
-text = '''Ctrl+クリックで複数のワールドを、Shift+クリックで範囲を選択します。'''
+source = "2e69b86c6b20396f"
+text = '''Ctrl+クリックで複数選択、Shift+クリックで範囲選択。'''
 
 ["selection_count"]
-source = "d5e9e37b3c98b203"
-text = '''{count}件選択 · ゲーム内 {installed}'''
+source = "84038ebfe357c2a0"
+text = '''{count}件選択中 · {installed}件がゲーム内'''
 
 ["remove_count"]
 source = "6c22a944e48e4042"
@@ -1499,16 +2699,16 @@ source = "9186f6da0ec3ba00"
 text = '''外す（{count}）'''
 
 ["remove_tip"]
-source = "53f9a900e9ce46ea"
-text = '''選んだMODをEU5から外します。ワールドコードと画像は残ります。'''
+source = "3fc712a931e95df6"
+text = '''コードとプレビューを残したまま選択中のMODをEU5から外します。'''
 
 ["remove_none"]
 source = "f639b98a2c61e291"
 text = '''先にインストール済みのワールドを選んでください。'''
 
 ["remove_no_profile"]
-source = "30c0c5ebcba942a8"
-text = '''先に設定でEU5のプロファイルを選んでください。'''
+source = "bd8cd8fa91298ba7"
+text = '''先に「設定」でEU5プロファイルを指定してください。'''
 
 ["delete_count"]
 source = "7376e41431243b45"
@@ -1519,8 +2719,8 @@ source = "22779a77f1c59d24"
 text = '''削除（{count}）…'''
 
 ["delete_tip"]
-source = "aa0346399fc89243"
-text = '''選んだワールドを、保存した地図、メモ、保管中のMODファイル、インストール済みMODとともにライブラリから削除します。'''
+source = "48b55b40f666a1e0"
+text = '''選択中のワールド・プレビュー・メモ・EU5 MODを完全に削除します。'''
 
 ["delete_none"]
 source = "faf90f6fb115dc7f"
@@ -1531,24 +2731,24 @@ source = "5bbd021f21ab2acf"
 text = '''{count}件のワールドを削除しますか？'''
 
 ["delete_many_question"]
-source = "8e07c808cd2bfc35"
-text = "これら{count}件のワールドをライブラリから完全に削除し、インストール済みMODをEU5から外しますか？保存した地図、メモ、保管中のMODファイルも削除されます。\n\n{names}"
+source = "754007d4d7183c18"
+text = "{count}個のワールドをライブラリから完全に削除し、EU5のMODも外しますか？メモ、地図、MODファイルが失われます。\n\n{names}"
 
 ["batch_delete_failed"]
-source = "fdc1bce609452891"
-text = '''{done}件のワールドを削除したあと、「{name}」を削除できませんでした: {message}'''
+source = "77a8c715a954c3df"
+text = '''{done}個削除後に「{name}」の削除に失敗しました：{message}'''
 
 ["batch_removed"]
-source = "1765dbfcf5b5a27a"
-text = '''選んだMODをEU5から外しました。ワールドコードと画像は残っています。'''
+source = "3b2eab288dc4fa67"
+text = '''選択したMODをEU5から外しました（コードとプレビューは保持）。'''
 
 ["batch_deleted"]
-source = "5725dcdf7e2643f3"
-text = '''選んだワールドを削除しました。'''
+source = "4a041ed0328a94e9"
+text = '''選択したワールドを削除しました。'''
 
 ["batch_cancelled"]
-source = "0c2f571551bfe2ad"
-text = '''中断しました。リストにはすでに行った変更が表示されています。'''
+source = "7d85ee19f295a9fe"
+text = '''中断しました。完了済みの変更は反映されています。'''
 
 ["open_folder"]
 source = "6a9084025c4bf3e1"
@@ -1559,8 +2759,8 @@ source = "49a0053f3b0d5045"
 text = '''コードをコピー'''
 
 ["like_this"]
-source = "c5ac52caf1b41abe"
-text = '''この設定で新しいワールド'''
+source = "7053af30af9689bc"
+text = '''この設定から新ワールド'''
 
 ["delete"]
 source = "c49b06b4c661ee22"
@@ -1571,16 +2771,16 @@ source = "522a787a83dddac3"
 text = '''このワールドを削除しますか？'''
 
 ["delete_question"]
-source = "fa99445b18d116c0"
-text = '''「{name}」をゲームとジェネレーターから外します。ワールドコードがあれば作り直せます。'''
+source = "efe8bd4fc497f6f7"
+text = '''「{name}」をEU5から外し、ライブラリから削除しますか？あとからワールドコードで再作成できます。'''
 
 ["task.add"]
-source = "d2d376a9e945a751"
-text = '''ゲームに追加しています…'''
+source = "ed1701889ef3ceb6"
+text = '''ゲームに追加中…'''
 
 ["task.remove"]
-source = "c191fce448827548"
-text = '''ゲームから外しています…'''
+source = "e11da54eb0cbab64"
+text = '''ゲームから削除中…'''
 
 ["task.delete"]
 source = "43b5894c3e4e2b24"
@@ -1591,440 +2791,148 @@ source = "ec963ffc911b8401"
 text = '''検証しています…'''
 
 ["task_failed"]
-source = "b050917e5e3b9da2"
-text = "うまくいきませんでした: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "失敗：{message}\n\n{report_hint}"
 
 ["diagnostics"]
 source = "77d2c21988dc5725"
 text = '''診断情報を保存…'''
 
 ["diagnostics_tip"]
-source = "d177e924fcd6fb51"
-text = '''バグ報告用に、ジェネレーターのログと、このマシン、ゲーム、ワールドについての報告を1つのファイルにまとめます。どこにも送信されません。名前とフォルダーは伏せられます。'''
+source = "cd57728cdb18ab63"
+text = '''バグ報告用にログとシステム・ワールド診断情報を1ファイルへ保存します。個人名やパスは伏せられ、自動送信はされません。'''
 
 ["diagnostics_title"]
 source = "52fe7bd9f8dba9b9"
 text = '''診断情報を保存'''
 
 ["diagnostics_saved"]
-source = "ef867c11f7e5697d"
-text = "保存しました。必要なら中身を確認して、報告に添付してください:\n{path}"
+source = "e4547416b6de5e09"
+text = "診断情報の保存先：\n{path}"
 
 ["diagnostics_failed"]
-source = "ba28e35f48d96465"
-text = '''ファイルを書き込めませんでした: {problem}'''
+source = "63a143193cd5af4f"
+text = '''診断情報を保存できませんでした：{problem}'''
 
 ["stray_about"]
-source = "d3dcd2e05fba5145"
-text = '''このMODのライブラリ項目を復元できませんでした。ゲーム内のフォルダーは {folder} です。ファイルは変更されていません。'''
+source = "d65beedd45ebeb34"
+text = '''{folder} に未登録のEU5 MODが見つかりました。ファイルは変更されていません。'''
 
 ["tick_unknown"]
-source = "4a3bdf3a4d535241"
-text = '''プレイセットのRNWワールドのうち、「{name}」だけにチェックが入っているか確かめてください。'''
+source = "f4265e3c47ab450f"
+text = '''プレイセットでRNWワールドのうち「{name}」だけを有効にしてください。'''
 
 ["tick_self_untick"]
-source = "c63e9e7f0d7290fa"
-text = '''プレイセットで「{name}」にチェックを入れ、ほかのRNWワールドのチェックを外してください。'''
+source = "4244d32160dcf0c0"
+text = '''プレイセットで「{name}」を有効にし、他のRNWワールドを無効にしてください。'''
 
 ["tick_self"]
-source = "07849d445ea9ff7a"
-text = '''プレイセットで「{name}」にチェックを入れてください。'''
+source = "844958628414054c"
+text = '''プレイセットで「{name}」を有効にしてください。'''
 
 ["untick_others"]
-source = "bc66f4a33e6675ab"
-text = '''プレイセットでほかのRNWワールドのチェックを外してください。'''
+source = "5bac366928a78a7b"
+text = '''プレイセットで他のRNWワールドを無効にしてください。'''
 
 ["playset_replaced"]
-source = "3697cb68566ee9ba"
-text = '''「{mod}」はプレイセットでこのワールドより後ろにあり、ワールドと同じパスのファイル（例：{files}）を含んでいます。その場合EU5はワールドではなくそのMODのファイルを読み込むため、新世界が一面の粘土になったり、マップモードが空になったりすることがあります。「{mod}」をロード順でこのワールドより前に移すか、チェックを外してください。'''
+source = "31da55b1ec546b58"
+text = '''「{mod}」がこのワールドより後に読み込まれ共有ファイル（例：{files}）を上書きしているため、一面が粘土になったりマップモードが空になったりする恐れがあります。「{mod}」をこのワールドより前に移すか無効にしてください。'''
 
 ["playset_worlds"]
-source = "66b2a640b6014023"
-text = '''プレイセットで複数のRNWワールドにチェックが入っています（ほかに{names}）。ファイルが互いに上書きされるため、新世界がおかしくなることがあります。たとえば一面が粘土になったり、マップモードが空になったりします。'''
+source = "035db19174a58a0d"
+text = '''プレイセットで複数のRNWワールド（{names} など）が有効になっています。ファイルが競合し、マップモードが壊れたり一面が粘土になったりします。'''
+
+["playset_missing_scenario"]
+source = "d7eedfd332d282c1"
+text = '''{mods} が必要ですが、現在のプレイセットで有効になっていません。ロード順でこのワールドより前に {mods} を有効にしてください。'''
+
+["playset_scenario_order"]
+source = "cabc06ae18b06456"
+text = '''{mods} がこのワールドより後に読み込まれ、設定とスクリプトを上書きします。ロード順で {mods} をこのワールドより前に移してください。'''
+
+["playset_scenario_conflict"]
+source = "733d4280531d8559"
+text = '''現在のプレイセットで {mods} が有効ですが、このワールドは基本ゲーム1337年向けです。{mods} を無効にするか、対応ワールドを生成してください。'''
 
 ["next_fresh"]
-source = "26a83c991aa99660"
-text = '''EU5で: {tick} これでMODが読み込み直されます。そのあと1337年で新しいゲームを始めてください。'''
+source = "8bb66d919d836998"
+text = '''EU5で：{tick} その後1337年の新規ゲームを始めてください。'''
+
+["next_fresh.year"]
+source = "fc8636efbf7c04c3"
+text = '''EU5で：{tick} その後{year}年の新規ゲームを始めてください。'''
 
 ["next_fresh_switch"]
-source = "d9bc2cd7b64f1d10"
-text = '''EU5で別のプレイセットに切り替えてから元に戻すとMODが読み込み直されます。そのあと1337年で新しいゲームを始めてください。'''
+source = "cc8c5d9f617e7fed"
+text = '''EU5で別のプレイセットへ切り替えて戻しMODを再読み込みしてから、1337年の新規ゲームを始めてください。'''
+
+["next_fresh_switch.year"]
+source = "54f55532d0ef56ad"
+text = '''EU5で別のプレイセットへ切り替えて戻しMODを再読み込みしてから、{year}年の新規ゲームを始めてください。'''
 
 ["next_played"]
-source = "9ec3a8f4b480881a"
-text = '''EU5を起動してからすでにプレイしています。そのあとに別のワールドを始めるとゲームがクラッシュします。EU5を閉じてもう一度起動してください。{tick} そのあと1337年で新しいゲームを始めてください。'''
+source = "55d924aa1b4e4cd8"
+text = '''このEU5セッションではすでにゲームを開始しています。このまま別ワールドを始めるとEU5が強制終了します。EU5を再起動してください。{tick} その後1337年の新規ゲームを始めてください。'''
+
+["next_played.year"]
+source = "7b6cd9d50814721b"
+text = '''このEU5セッションではすでにゲームを開始しています。このまま別ワールドを始めるとEU5が強制終了します。EU5を再起動してください。{tick} その後{year}年の新規ゲームを始めてください。'''
 
 ["next_start"]
 source = "2d8795764c63fcc4"
 text = '''EU5を起動してください。{tick} そのあと1337年で新しいゲームを始めてください。'''
 
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''EU5を起動してください。{tick} そのあと{year}年で新しいゲームを始めてください。'''
+
 ["next_unknown"]
-source = "41f10e1b14772e13"
-text = '''{tick} EU5を起動してからまだゲームを始めていなければ、別のプレイセットに切り替えて戻し、1337年で新しいゲームを始めてください。始めていた場合は、先にEU5を再起動してください。'''
+source = "7472ed25cf9ba79b"
+text = '''{tick} まだゲームを始めていないならプレイセットを切り替えてMODを再読み込みし、開始済みなら先にEU5を再起動してから1337年の新規ゲームを始めてください。'''
+
+["next_unknown.year"]
+source = "ddad70f218f67523"
+text = '''{tick} まだゲームを始めていないならプレイセットを切り替えてMODを再読み込みし、開始済みなら先にEU5を再起動してから{year}年の新規ゲームを始めてください。'''
 
 ["resources"]
-source = "e8929b864948ef37"
-text = '''{threads}スレッド、空きメモリ{free} GiB'''
+source = "768ae5aa2344caae"
+text = '''{threads} スレッド、空きRAM {free} GiB'''
 
 ["resources_unknown"]
 source = "e23f2106daf4e4b1"
 text = '''{threads}スレッド'''
-
-["stage.load map"]
-source = "e537d733dce55d79"
-text = '''世界地図を読み込んでいます'''
-
-["stage.select canvas"]
-source = "08322653444624b8"
-text = '''置き換える範囲を選んでいます'''
-
-["stage.vanilla reads"]
-source = "3c8b16be15157a3f"
-text = '''ゲームのデータを読み込んでいます'''
-
-["stage.vanilla geometry"]
-source = "cc40ae9da6352cab"
-text = '''ゲームの地点を測定中'''
-
-["stage.vanilla localization keys"]
-source = "5d6474dd82c4cc82"
-text = '''ゲームのテキストキーを集めています'''
-
-["stage.vanilla climate"]
-source = "c2ed6261d84dad20"
-text = '''ゲームの気候を学習中'''
-
-["stage.vanilla material levels"]
-source = "c567e0e2d5b98350"
-text = '''ゲームの地形素材を学習中'''
-
-["stage.vanilla natives"]
-source = "3426c314190a1c67"
-text = '''ゲームの先住民族を学習中'''
-
-["stage.generate world"]
-source = "e84556e6a019ab76"
-text = '''大陸、海、起伏を作っています'''
-
-["stage.land character"]
-source = "94b500a5492c54ca"
-text = '''気候・地面・荒地を決定中'''
-
-["stage.settle coasts"]
-source = "e2cd040b59052112"
-text = '''すべての海岸に港を置いています'''
-
-["stage.water shapes"]
-source = "86189bc7022099c2"
-text = '''湾、海峡、海流を形作っています'''
-
-["stage.identities"]
-source = "e14e8033766d3d1b"
-text = '''ロケーション、エリア、地域に名前を付けています'''
-
-["stage.world checks"]
-source = "8d1bb38cef2ca390"
-text = '''完成した地図を検証中'''
-
-["stage.water textures"]
-source = "4ef7590b1b28e969"
-text = '''水と海岸を塗っています'''
-
-["stage.biomes and rivers"]
-source = "4206b1f546140a20"
-text = '''植生と河川を育成中'''
-
-["stage.slot tables"]
-source = "c84fa407cadaa012"
-text = '''地形素材を準備しています'''
-
-["stage.location rasters"]
-source = "f126e7af80e75f1c"
-text = '''ロケーションの地図を描いています'''
-
-["stage.png encoding"]
-source = "ca6ff7403235db3e"
-text = '''地図を圧縮しています'''
-
-["stage.terrain decals"]
-source = "afccac1753249f1e"
-text = '''地形を彫り出しています'''
-
-["stage.vegetation instances"]
-source = "3fa3e8fd70c4851a"
-text = '''木と草を植えています'''
-
-["stage.natives"]
-source = "de062b10c1938a64"
-text = '''先住民の社会を築いています'''
-
-["stage.stories"]
-source = "097307f6b7fc3b67"
-text = '''物語と成立可能国家を作成中'''
-
-["stage.atlas"]
-source = "7228f7d6a2926fda"
-text = '''ジェネレーター用の世界地図を描画中'''
-
-["stage.texts"]
-source = "f414224df1fa792b"
-text = '''名前、初期状態、スクリプトを書いています'''
-
-["stage.script remap"]
-source = "8549e7e97d5045a1"
-text = '''ゲームのスクリプトを新しい地図に合わせ中'''
-
-["stage.spline network"]
-source = "6114d5ba73b773c9"
-text = '''道路を敷設中'''
-
-["stage.selection cover"]
-source = "68b3317aa5e643cf"
-text = '''国選択画面で新しい土地を隠す準備中'''
-
-["stage.write files"]
-source = "083badfcd3605f57"
-text = '''Modのファイルを書き込み中'''
-
-["stage.land cells"]
-source = "f33f54aa6215d771"
-text = '''陸地を地点に分割中'''
-
-["stage.sea cells"]
-source = "118e1ac752aabda4"
-text = '''海を海域に分割中'''
-
-["stage.relief"]
-source = "74ea42c343487a9a"
-text = '''山と谷を起こしています'''
-
-["stage.terrain"]
-source = "349511ebba803dea"
-text = '''地形を組み立てています'''
-
-["stage.candidates"]
-source = "2a892bfd45c8d0f3"
-text = '''大陸をスケッチしています'''
-
-["stage.install"]
-source = "a6e5d85ef9ce3cbc"
-text = '''ワールドをプロファイルにインストールしています'''
-
-["stage.compare inputs"]
-source = "1fe1e92443638ab8"
-text = '''ゲームのファイルを、このワールドの作成に使ったファイルと比べています'''
-
-["stage.waiting for the game"]
-source = "3796d1c0f7d512f6"
-text = '''ゲームが前のワールドを手放すのを待っています。プレイセットでチェックを外して適用するか、ゲームを閉じてください'''
-
-["error.code.prefix"]
-source = "a4ece9429a17cada"
-text = '''ワールドコードは{prefix}で始まります。'''
-
-["error.code.short"]
-source = "0dd5d68df589578a"
-text = '''ワールドコードが短すぎます。'''
-
-["error.code.typo"]
-source = "a95b743c53657352"
-text = '''ワールドコードに入力ミスがあります。チェック値が一致しません。'''
-
-["error.code.format"]
-source = "9faae2046129538f"
-text = '''このワールドコードは、より新しいか別のジェネレーターのものです。'''
-
-["error.code.damaged"]
-source = "81cbea66ce059baa"
-text = '''ワールドコードに含まれる変更済みの設定が壊れています。'''
-
-["error.code.extra"]
-source = "342b6e6badd7c5fa"
-text = '''ワールドコードの末尾に余分なデータがあります。'''
-
-["error.code.characters"]
-source = "2114e3add9ec678c"
-text = '''ワールドコードに使えない文字が含まれています。'''
-
-["error.destination.one"]
-source = "93130a85f7a96c32"
-text = '''ワールドの保存先を1つ選んでください。'''
-
-["error.destination.outside"]
-source = "5463f7a655b549db"
-text = '''保存先はゲームのフォルダーの外にしてください。'''
-
-["error.destination.folder"]
-source = "ad7b7c82ea68f13a"
-text = '''MOD用に既存のフォルダーを選んでください。'''
-
-["error.destination.exists"]
-source = "a64875e2c0f3edc3"
-text = '''{file}はすでにあります。ワールドファイルに別の名前を付けてください。'''
-
-["error.destination.profile"]
-source = "2f9f5b6d5619b37d"
-text = '''ワールドを追加するプロファイルがありません。プロファイルを選ぶか、追加しないでください。'''
-
-["error.land_image.gone"]
-source = "e6b07cf126932f17"
-text = '''このワールドの陸地は、ライブラリにもうない画像に描かれています。ワールドを作るには、ワールドファイルを開き直すか、画像を選んでください。'''
-
-["error.check.no_record"]
-source = "28aeb84f6374f291"
-text = '''このワールドには再現記録がないため、元のMODの内容を検証できません。'''
-
-["error.check.bundle"]
-source = "c2284a0becacbcfe"
-text = '''ライブラリにあるワールドのファイルが、作成時のものではなくなっています。'''
-
-["error.version.other_algorithm"]
-source = "ebc31764ab568e88"
-text = '''ジェネレーター{release}がこのジェネレーターとは異なるアルゴリズムでこのワールドを作ったため、そのバージョンは同じ陸地にはなりません。代わりに同じ設定で新しいワールドを作るか、元のワールドを作れるジェネレーター{release}を使ってください。'''
-
-["error.install.in_use"]
-source = "8f4e29768c251b73"
-text = '''ゲームが{mod}を使っています。プレイセットでチェックを外して適用するか、ゲームを閉じてください。'''
-
-["error.pictures.missing"]
-source = "d3eddbbb04e82f93"
-text = '''{folder}の画像がないため、ゲーム内の画像を変更できません。'''
-
-["error.cover.missing"]
-source = "fd633ea58a7c310b"
-text = '''{folder}の国選択の覆いが保存されていません。'''
-
-["error.picture.unwritten"]
-source = "17b62235c3b8c217"
-text = '''{folder}の画像を書き込めませんでした。'''
-
-["error.transfer.bundle"]
-source = "3573ac4baa20047d"
-text = '''ライブラリにあるワールドのファイルに{name}がもうないため、移せません。'''
-
-["error.transfer.no_mod"]
-source = "f0d89be22465b46d"
-text = '''このファイルにはMODが入っていません。ワールドファイルとして開いてください。'''
-
-["error.transfer.no_record"]
-source = "5b8bd7b86c53e97e"
-text = '''このワールドには再現記録がないため、ゲームファイルを検証できません。'''
-
-["error.transfer.have"]
-source = "3e1d33d97a5fc3cf"
-text = '''このワールドはすでにライブラリにあります。このコピーを取り込むには、先に削除してください。'''
-
-["error.transfer.foreign"]
-source = "b48b43adec0095d1"
-text = '''ファイル内のMODはこのジェネレーターで作られたものではありません。'''
-
-["error.transfer.other_game"]
-source = "d14c4889ee041877"
-text = '''このゲームはワールドを作ったゲームとは違います。地図のファイルが異なります。ここでコードから作り直してください。'''
-
-["error.transfer.no_listing"]
-source = "afc60f3999f87cc1"
-text = '''ファイルにゲームのファイル一覧がないため、このゲームと照合できません。'''
-
-["error.transfer.changed"]
-source = "8dc1de34d02263d7"
-text = '''ワールドの作成に使ったゲームのファイルのうち{count}件が変わっています（例: {names}）。ここでコードから作り直してください。'''
-
-["error.mask.unreadable"]
-source = "d9f075c4781b2514"
-text = '''画像を読み込めません（{error}）。'''
-
-["error.mask.size"]
-source = "80dca932e860d07b"
-text = '''画像は{width} × {height}です。縦横それぞれ{side}ピクセル以上、全体で{millions}百万ピクセル以下にしてください。'''
-
-["error.mask.share"]
-source = "bf2f8fd0a968f2bc"
-text = '''画像の陸地は{share} %です。ワールドには{low} %から{high} %が必要です。白が陸、黒が海です。'''
-
-["error.mask.file"]
-source = "f05a267ab9f03342"
-text = '''{name}を読み込めません（{error}）。'''
-
-["error.mask.aspect"]
-source = "ec2c2a21a1b9bad6"
-text = '''画像の幅は高さの{given}倍ですが、新世界の範囲は{wanted}倍です。その比率で描いてください（例: {width} × {height}ピクセル）。'''
-
-["error.fantasy.no_room"]
-source = "1ed07f2f4f3ceec4"
-text = '''ファンタジー大陸が大陸の領域に収まりません。この大陸に別の世界のタイプか、別のシードを選んでください。'''
-
-["error.fantasy.cut"]
-source = "f20e42df61a3085a"
-text = '''このシードのファンタジー大陸は画像の端からはみ出しています。別のシードを選んでください。'''
-
-["error.candidates.count"]
-source = "81923dac5a6dc04a"
-text = '''スケッチは1〜{count}個の間で選んでください。'''
-
-["error.candidates.drawn"]
-source = "75f72c48760efe1b"
-text = '''スケッチには生成された陸地が必要です。先に生成された陸地に戻してください。'''
-
-["retry_new_seed"]
-source = "616e3b176052b958"
-text = '''別のシードで生成'''
-
-["generation_sea_error"]
-source = "59cda87b6dcfc08c"
-text = '''この世界の海洋を整合性のある形で生成できませんでした。技術的な詳細: {detail}'''
-
-["generation_file_error"]
-source = "9fb1e9710c36801b"
-text = '''ファイルを読み書きできませんでした。場所、アクセス権、空き容量を確認してください。技術的な詳細: {detail}'''
-
-["generation_unsupported_build"]
-source = "c3ee42b149e54a2b"
-text = '''このバージョンの Random New World は、インストールされている EU5 のマップファイルに対応していません。ジェネレーターを更新するか、対応しているバージョンの EU5 に切り替えてください。'''
-
-["generation_unexpected_error"]
-source = "385c18532f5953e5"
-text = '''予期しないエラーにより世界の生成が停止しました。技術的な詳細: {detail}'''
-
-["generation_location_limit"]
-source = "8ef86c5ef04fbee6"
-text = '''この世界のロケーション数は{count}で、安全上限の{limit}を超えています。詳細設定で陸または海のロケーションのサイズを大きくするか、別のシードを試してください。'''
-
-["generation_river_error"]
-source = "7983d60076c0a425"
-text = '''この世界の有効な河川網を描画できませんでした。技術的な詳細: {detail}'''
 
 ["layer.population"]
 source = "5b828861aec15d60"
 text = '''人口'''
 
 ["layer.population.tip"]
-source = "4249dc47babb25f8"
-text = '''各地点に住む人の数。暗いほど少なく、明るいほど多い。'''
+source = "381725bab8bba0be"
+text = '''ロケーションごとの人口密度：暗いほど少なく、明るいほど多い。'''
 
 ["layer.climate"]
 source = "b56901697f36e278"
 text = '''気候'''
 
 ["layer.climate.tip"]
-source = "4ab9b6c4836b8d1e"
-text = '''各地点の気候。北極から熱帯まで。'''
+source = "e5541040fd3c7c91"
+text = '''極地から熱帯までのロケーションごとの気候。'''
 
 ["layer.terrain"]
 source = "5dd6e0396c9df27d"
 text = '''地形'''
 
 ["layer.terrain.tip"]
-source = "c718bc88486586ab"
-text = '''平地、丘陵、高原、山岳、湿地。'''
+source = "d616240446984345"
+text = '''平地・丘陵・高原・山岳・湿地。'''
 
 ["layer.areas"]
 source = "2d36715a6cc6b6dd"
 text = '''エリア'''
 
 ["layer.areas.tip"]
-source = "496b18aa8214e795"
-text = '''地点がまとめられたエリア。境目に線が引かれる。'''
+source = "a61262a5563d526b"
+text = '''ロケーションをまとめた地理エリア。'''
 
 ["found.area"]
 source = "024dc204d7ba77a8"
@@ -2047,16 +2955,16 @@ source = "a52ace420f2175d0"
 text = '''すべて'''
 
 ["library.in_game"]
-source = "63734772475c67a9"
+source = "88a30612baf9a37b"
 text = '''ゲーム内'''
 
 ["library.empty"]
-source = "066e3f9c76822999"
-text = '''まだワールドがありません。作成するか、ワールドファイルを開いてください。'''
+source = "f6af7a09d9929da2"
+text = '''ワールドがありません。新しく生成するかワールドファイルを開いてください。'''
 
 ["library.no_match"]
-source = "abdf411206f82768"
-text = '''一致するワールドはありません。'''
+source = "71eb87909b793108"
+text = '''一致するワールドがありません。'''
 
 ["library.clear"]
 source = "83b12c2216efb4fd"
@@ -2095,28 +3003,28 @@ source = "74a883a037bc227f"
 text = '''設定'''
 
 ["shortcut.paste"]
-source = "a0cbac928b377e75"
-text = '''どこでもワールドコードを貼り付け'''
+source = "9f497e05b0d8ad19"
+text = '''ワールドコードを貼り付け'''
 
 ["shortcut.library"]
-source = "385e50bf636176ea"
-text = '''ライブラリ内を移動'''
+source = "ac487f6ff00ccb0f"
+text = '''ライブラリを移動'''
 
 ["shortcut.lenses"]
 source = "7f6a5f50bb078b85"
 text = '''地図のレンズ'''
 
 ["shortcut.zoom"]
-source = "124bf74cb076cc32"
-text = '''地図の拡大、縮小、全体表示'''
+source = "866d89445766a3f3"
+text = '''地図を拡大縮小／全体表示'''
 
 ["shortcut.overlays"]
-source = "d7e93e32dd9de6fb"
-text = '''地図上の名前と国境'''
+source = "8eb4f17dc23beb30"
+text = '''ラベルと境界を切り替え'''
 
 ["shortcut.clear"]
-source = "4788a6fce18c48bd"
-text = '''地図上の選択を解除'''
+source = "cea4d2e010b8fd52"
+text = '''選択を解除'''
 
 ["settings.theme"]
 source = "3907fa7f80722a6f"
@@ -2138,25 +3046,105 @@ text = '''ライト'''
 source = "5d4e04e358a3f535"
 text = '''未知領域'''
 
+["settings.experimental"]
+source = "6c39e69019727335"
+text = '''実験的機能'''
+
+["settings.experimental.about"]
+source = "0affbc53dceaabe4"
+text = '''未完成の機能です。今後のバージョンで変更または削除される場合があります。'''
+
+["epoch.title"]
+source = "0d4593739cca99b9"
+text = '''アルゴリズムのエポック'''
+
+["epoch.about"]
+source = "774a88a1e8b941a2"
+text = '''古いアルゴリズムを使って生成し、以前のコードでも同じ地形になるようにします。'''
+
+["epoch.choice"]
+source = "874b582be5fc8886"
+text = '''エポック{epoch}：リリース{release}'''
+
+["epoch.choice.current"]
+source = "c6e08c48fe5cc9f5"
+text = '''エポック{epoch}：リリース{release}（現在）'''
+
+["epoch.followed"]
+source = "446c4afa7274e398"
+text = '''リリース {release} のコード：元の結果を再現するためエポック {epoch} を使用します。'''
+
+["epoch.unavailable"]
+source = "ec66b0493826b0e8"
+text = '''エポック {epoch} は利用できません（対応：{first}–{last}）。'''
+
+["settings.classic_window"]
+source = "e95e76b5102b5598"
+text = '''クラシックウィンドウを使う'''
+
+["settings.classic_window.about"]
+source = "bfcaf89efc49f384"
+text = '''次回の起動時から反映されます。モダンウィンドウが開けない場合にも自動で使われます。'''
+
+["panes.library"]
+source = "c5ac46db4284d33f"
+text = '''ライブラリパネルを切り替え'''
+
+["panes.inspector"]
+source = "0e89ce36362fba81"
+text = '''インスペクターパネルを切り替え'''
+
 ["forge.drawn"]
-source = "8e6fcbccb2f17d49"
-text = '''今回の抽選: {type}。新しいシードで再抽選します。'''
+source = "70f540dbe6c4fa50"
+text = '''抽選されたタイプ：{type}。新しいシードで再抽選されます。'''
 
 ["dock.budget"]
 source = "95c61170318a2851"
 text = '''地点'''
 
 ["dock.forging"]
-source = "99756b11702a3e59"
-text = '''ワールドを作成中…'''
+source = "703b17df62241807"
+text = '''ワールドを生成中…'''
+
+["progress.phase_of"]
+source = "671f436a02efdf7b"
+text = '''フェーズ {number} / {count}'''
+
+["progress.steps_tip"]
+source = "5bcb94c83c7f58e9"
+text = '''この段階の完了工程'''
+
+["progress.state.done"]
+source = "a4c3ed04a95a3da1"
+text = '''完了'''
+
+["progress.state.running"]
+source = "c071cf5f5ed6f884"
+text = '''実行中'''
+
+["progress.state.partial"]
+source = "d1955376acc00a8a"
+text = '''一部完了、待機中'''
+
+["progress.state.waiting"]
+source = "80cfa3e7f28dde4d"
+text = '''待機中'''
 
 ["dock.open_world"]
-source = "a8243d8157edb905"
+source = "888e87cec8777630"
 text = '''ワールドを開く'''
 
 ["candidates.use"]
-source = "aae71e996aabed80"
+source = "96b6461555d7d997"
 text = '''この大陸を使う'''
+
+["candidates.chosen"]
+source = "57fd7a0cf33f2666"
+text = '''選択中'''
+
+["candidates.queued"]
+source = "661ff40a07e037bb"
+text = '''キュー内'''
 
 ["stat.countries"]
 source = "e45d4cbade71ec65"
@@ -2179,60 +3167,60 @@ source = "34d38cc16d524dd7"
 text = '''陸上の地点'''
 
 ["stat.locations"]
-source = "2b72d3517e051498"
-text = '''海と湖を含めて {count}'''
+source = "855857a7483f9875"
+text = '''海域と湖を含め {count}'''
 
 ["world.terra_incognita"]
 source = "c151b299877b72b0"
 text = '''未知の大地'''
 
 ["world.versions_intro"]
-source = "659fa904ea0ef96e"
-text = '''バージョンはこの大陸をそのまま残し、一部だけを作り直します。バージョンはライブラリで元のワールドの下に並びます。'''
+source = "1892a063f3f3e5b3"
+text = '''この大陸を維持したまま一部だけを再生成して新バージョンを作ります。バージョンは元のワールドの下にまとまります。'''
 
 ["world.like_tip"]
-source = "8e527b1ee5bf78cb"
-text = '''このワールドのタイプと設定で、新しいシードのワールドを開きます。'''
+source = "5652eacc0c641177"
+text = '''新しいシードでこのワールドのタイプと設定をコピーします。'''
 
 ["world.undo_tip"]
-source = "c210c5be0859b53b"
-text = '''このバージョンの元になったバージョンに戻ります。'''
+source = "24eac0b0b5def2e9"
+text = '''このワールドの元になった親バージョンへ戻します。'''
 
 ["compare.linked"]
-source = "ce0303d2209dd81a"
-text = '''連動して動かす'''
+source = "e6547d6097e0770e"
+text = '''カメラを同期'''
 
 ["map.loading"]
-source = "a1c8685cea230a2c"
-text = '''地図帳を広げています…'''
+source = "7c8befec7864d8ef"
+text = '''地図を読み込み中…'''
 
 ["map.political"]
 source = "95f628f9473e39cd"
 text = '''国境'''
 
 ["map.labels"]
-source = "c3b29e6eef2cc49b"
-text = '''名前'''
+source = "934b8899c3d918d4"
+text = '''ラベル'''
 
 ["map.locations"]
-source = "c07bab24e0e4b905"
-text = '''拡大時に地点の境界'''
+source = "cd23e014f8e23b2a"
+text = '''ロケーション境界（拡大時）'''
 
 ["map.copy_view"]
-source = "ca4d11c8805190b1"
-text = '''この表示を画像としてコピー'''
+source = "e7beaee10024f3d9"
+text = '''表示範囲を画像としてコピー'''
 
 ["map.copied"]
-source = "994104d88d448af5"
-text = '''表示をクリップボードにコピーしました。'''
+source = "ca17d39e1cbe43f8"
+text = '''表示範囲をクリップボードにコピーしました。'''
 
 ["map.focus"]
 source = "ad6b25be8a5b09fb"
 text = '''地図のみ'''
 
 ["map.fit"]
-source = "cca7aec3cf35006e"
-text = '''地図を全体表示'''
+source = "7d3b4216b4d1d4ce"
+text = '''地図に合わせる'''
 
 ["map.zoom_in"]
 source = "0e47f09a748fa132"
@@ -2243,40 +3231,24 @@ source = "bc7b631a689b45ca"
 text = '''縮小'''
 
 ["map.minimap"]
-source = "abc938e8f3734fc6"
-text = '''概観: クリックでその場所へ移動'''
+source = "0dd0d41412c77367"
+text = '''ミニマップ：クリックで移動'''
 
 ["map.clear"]
 source = "83b12c2216efb4fd"
 text = '''解除'''
 
 ["map.no_results"]
-source = "eb1fa11281bc28f6"
-text = '''見つかりません。'''
+source = "c9a4ff4843dbab2b"
+text = '''結果がありません。'''
 
 ["map.showing"]
 source = "2a5f7a682264ac8f"
 text = '''{name} を表示中'''
 
 ["map.legend_hint"]
-source = "e7c0b115f7a8cf13"
-text = '''項目をクリックするとそれだけを表示し、ダブルクリックでその場所へ移動します。地点をクリックするとカードを固定します。'''
-
-["panes.library"]
-source = "f2850dc48434e9b5"
-text = '''ライブラリの表示/非表示'''
-
-["panes.inspector"]
-source = "2fdf9228ab318654"
-text = '''サイドパネルの表示/非表示'''
-
-["candidates.chosen"]
-source = "c6da331eadbee0e2"
-text = '''選択中'''
-
-["candidates.queued"]
-source = "bf8188fd11de8976"
-text = '''キューに追加済み'''
+source = "b1efcb151ae67891"
+text = '''クリックで単独表示、ダブルクリックで注目。ロケーションをクリックしてカードを固定。'''
 
 ["map.tribes"]
 source = "5ba6198f78ffedef"
@@ -2287,28 +3259,8 @@ source = "fa27b2a2c46e563f"
 text = '''部族を表示'''
 
 ["map.show_tribes_tip"]
-source = "f44b63a2f6a8c558"
-text = '''部族も国ですが、ゲームの政治マップでは色が付きません。ここにチェックを入れない限り、この地図でも同じです。'''
-
-["settings.classic_window"]
-source = "d20a1931880987ab"
-text = '''クラシックウィンドウを使う'''
-
-["settings.classic_window.about"]
-source = "ab220ff06d3f952f"
-text = '''次回の起動から適用されます。この新しいウィンドウが開けないときも、クラシックウィンドウが自動で開きます。'''
-
-["other_build_checking"]
-source = "d55536ad2a070ed9"
-text = '''ゲームビルド {made} 用に作成されました。現在のビルドは {current} です。作成に使ったファイルをゲームのファイルと比較しています…'''
-
-["group.resources"]
-source = "e89b30aa1dc30a6a"
-text = '''資源'''
-
-["group.resources.about"]
-source = "fc2206254ef4d13c"
-text = '''相対的な配置の重み：1×は基本ゲームの頻度、0は資源の除外。気候と地形も引き続き配置に影響する。ある資源を増やすと他の資源に使える地点は減るが、地点ごとの生産量は変わらない。配置可能な有効資源がない地点があると生成は停止する。'''
+source = "d047bccec44823bf"
+text = '''政治マップに部族を含める（EU5と同様に初期状態は非表示）。'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
@@ -2334,6 +3286,14 @@ text = '''蜜蝋'''
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''ラクダ'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
 text = '''唐辛子'''
@@ -2350,6 +3310,14 @@ text = '''粘土'''
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''クローブ'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
 text = '''石炭'''
@@ -2363,6 +3331,14 @@ source = "527859c0ad13e24c"
 text = '''カカオ'''
 
 ["control.resources.cocoa.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''コーヒー'''
+
+["control.resources.coffee.about"]
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
@@ -2387,6 +3363,14 @@ source = "bffa19d72a210421"
 text = '''染料'''
 
 ["control.resources.dyes.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''象'''
+
+["control.resources.elephants.about"]
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
@@ -2419,6 +3403,14 @@ source = "db0e2c9d6e0a5bcb"
 text = '''毛皮'''
 
 ["control.resources.fur.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''馬'''
+
+["control.resources.horses.about"]
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
@@ -2510,11 +3502,51 @@ text = '''水銀'''
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''雑穀'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''オリーブ'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''コショウ'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
 ["control.resources.potato"]
 source = "c0db23fce130033e"
 text = '''ジャガイモ'''
 
 ["control.resources.potato.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''米'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''サフラン'''
+
+["control.resources.saffron.about"]
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
@@ -2542,11 +3574,35 @@ text = '''砂'''
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''絹'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
 text = '''石材'''
 
 ["control.resources.stone.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''砂糖'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''茶葉'''
+
+["control.resources.tea.about"]
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
@@ -2566,11 +3622,27 @@ text = '''タバコ'''
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''小麦'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
 text = '''狩猟肉'''
 
 ["control.resources.wild_game.about"]
+source = "315ae64b7c4b8091"
+text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''ワイン'''
+
+["control.resources.wine.about"]
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
 
@@ -2581,58 +3653,6 @@ text = '''羊毛'''
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
 text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["type.wall"]
-source = "e302f89b5d80c74c"
-text = '''壁'''
-
-["type.wall.about"]
-source = "ca86859f0c629220"
-text = '''南北にまっすぐ延び、山脈と両側の陸地を持つ大陸。分断を許可すると、手続き的な海岸から島や狭い海峡が生まれることがあります。'''
-
-["group.wall"]
-source = "e302f89b5d80c74c"
-text = '''壁'''
-
-["control.new_world.wall_width_permille"]
-source = "7587d042711fcdc6"
-text = '''壁の幅'''
-
-["control.new_world.wall_width_permille.about"]
-source = "ed46ede2804adb86"
-text = '''生成領域に対する最大幅の割合。壁は陸地の量から先に自分の分を取るため、幅が広いほど隣の大陸に残る陸地は減り、最後は少数の島だけになります。'''
-
-["control.new_world.wall_position_permille"]
-source = "0dd527cf2049760f"
-text = '''壁の位置'''
-
-["control.new_world.wall_position_permille.about"]
-source = "e24180840c880c30"
-text = '''西から東への位置。進路上に保護対象の島があれば、壁はそれを迂回します。'''
-
-["control.new_world.wall_coast_permille"]
-source = "8b5e30417714cb5b"
-text = '''海岸の複雑さ'''
-
-["control.new_world.wall_coast_permille.about"]
-source = "baf46134e0eb032f"
-text = '''直線状の大陸の範囲内における湾、島、海岸変化の強さ。'''
-
-["control.new_world.wall_ridge_permille"]
-source = "2b3a0d92299882f8"
-text = '''中央山脈'''
-
-["control.new_world.wall_ridge_permille.about"]
-source = "9951cccbe63b5be5"
-text = '''縦に連なる山脈の高さ。'''
-
-["control.new_world.wall_allow_gaps"]
-source = "e0a2ff291ed6da8a"
-text = '''壁の分断を許可'''
-
-["control.new_world.wall_allow_gaps.about"]
-source = "0f6122a6366c9748"
-text = '''密度場から島や海路が生まれることを許可します。無効にすると陸地の中心部が必ずつながります。陸地量、規模、海岸の複雑さが結果を決めます。'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2650,13 +3670,21 @@ text = '''歴史の記録なし'''
 source = "2a7607c61f61ac9a"
 text = '''1337年の社会'''
 
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''{year}年の社会'''
+
 ["history.chronicle"]
 source = "619aad1b467af62e"
 text = '''年代記'''
 
 ["history.relations"]
-source = "73afc5e500f85168"
-text = '''初日の評価'''
+source = "a885c12813f7d704"
+text = '''開始時の関係'''
+
+["history.inheritance"]
+source = "b849349447d50508"
+text = '''共有する継承'''
 
 ["history.opinion_of"]
 source = "e25fa64eb57a9783"
@@ -2670,10 +3698,6 @@ text = '''{label}：{value}'''
 source = "3236a8e2d23dd88d"
 text = '''{label}：{value}、毎年{fade}'''
 
-["history.inheritance"]
-source = "b849349447d50508"
-text = '''共有する継承'''
-
 ["history.position"]
 source = "6e84a2549a8d07f3"
 text = '''政府：{government} · 国家ランク：{rank}'''
@@ -2681,6 +3705,10 @@ text = '''政府：{government} · 国家ランク：{rank}'''
 ["history.axis"]
 source = "12851adbf1ec80f5"
 text = '''{axis}：{value} — {cause}（{year}年）'''
+
+["history.axis_plain"]
+source = "cfa7580b1f341b1c"
+text = '''{axis}：{value}'''
 
 ["history.shared"]
 source = "90a4d2b24076176a"
@@ -2710,34 +3738,6 @@ text = '''聖地の中心'''
 source = "5d47364eeea86569"
 text = '''分裂した国家'''
 
-["control.natives.turbulence_permille"]
-source = "c767486ed60a9a9f"
-text = '''歴史の変動'''
-
-["control.natives.turbulence_permille.about"]
-source = "d0afc69ea72a3585"
-text = '''キャンペーン開始前の3世紀に紛争や政治的変化が起きる頻度。'''
-
-["quick.turbulence"]
-source = "c767486ed60a9a9f"
-text = '''歴史の変動'''
-
-["quick.turbulence.about"]
-source = "b046a1ac8e49ed3e"
-text = '''1337年以前の紛争と政治的変化。'''
-
-["quick.turbulence.calm"]
-source = "38f6b83e2dc175c7"
-text = '''穏やか'''
-
-["quick.turbulence.varied"]
-source = "bceec6185b968230"
-text = '''多様'''
-
-["quick.turbulence.turbulent"]
-source = "434f9e629dbfd65a"
-text = '''激動'''
-
 ["history.ambitions"]
 source = "492aaf62e6d759a9"
 text = '''特異な民族'''
@@ -2747,12 +3747,20 @@ source = "f195b96c0634604c"
 text = '''{kind} — {name}：{status}'''
 
 ["history.fulfilled"]
-source = "8b645141dcc543ea"
-text = '''形成され、1337年まで存続'''
+source = "f684da8370ee5bc4"
+text = '''成立し1337年まで存続'''
+
+["history.fulfilled.year"]
+source = "4ca3ec2cce71bbde"
+text = '''成立し{year}年まで存続'''
 
 ["history.unfulfilled"]
 source = "c543015c03639056"
 text = '''1337年まで存続せず'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''{year}年まで存続せず'''
 
 ["history.tab_place"]
 source = "e9463dccf0541a97"
@@ -2771,28 +3779,32 @@ source = "d3e1c5f8a6e240fc"
 text = '''起源'''
 
 ["history.society_note"]
-source = "0f75fb9aa278d855"
-text = '''1337年におけるこの国の政府・国家ランク・社会的価値をゲームの表示どおりに示し、各価値を最後に形作った出来事を添えます。'''
+source = "7a6ea9517b85f2ac"
+text = '''1337年の政体・格・社会価値と、各価値を動かした最後の出来事。'''
+
+["history.society_note.year"]
+source = "4e84650cc3509bee"
+text = '''{year}年の政体・格・社会価値と、各価値を動かした最後の出来事。'''
 
 ["history.chronicle_note"]
-source = "17ea9dc671533b54"
-text = '''記録された主要な出来事を古い順に表示します。'''
+source = "f129c4b02712cccf"
+text = '''記録された主な出来事（古い順）。'''
 
 ["history.relations_note"]
-source = "76c4fb4081f48673"
-text = '''初日にこの国が他国に抱く評価を、ゲームが並べる通りに一行ずつ示します。条約による評価と、記録された過去による評価です。文化・宗教・言語・国境などによる評価はゲーム自身が加えます。'''
+source = "822f8fe627195ea1"
+text = '''条約や過去の出来事による他国への初期評価。EU5では文化・宗教・言語・国境の補正が加わります。'''
 
 ["history.total"]
-source = "f54034f796df436e"
-text = '''これらの行の合計'''
+source = "c9b3c38247f744e1"
+text = '''合計'''
 
 ["history.yearly"]
 source = "c2cfadc6d1ca33f4"
 text = '''毎年{value}'''
 
 ["history.no_relations"]
-source = "4d17010a44cc790c"
-text = '''開始時に他国への評価は設定されていません'''
+source = "c6a1adb0b7f5e0fb"
+text = '''キャンペーン開始時に事前設定された関係はありません'''
 
 ["history.owner_changes"]
 source = "773a7e5592ff2b8d"
@@ -2803,1441 +3815,433 @@ source = "e3ba2b95c8ba182b"
 text = '''社会的価値'''
 
 ["history.no_values"]
-source = "07535fe0c5f92f75"
-text = '''この世界は社会的価値が記録される前に作られました。新しい世界を作ると表示されます。'''
+source = "7935448198a18dd3"
+text = '''この古いワールドには社会価値が記録されていません。表示するには新しくワールドを生成してください。'''
 
-["fact.development"]
-source = "21b6a798321a49f7"
-text = '''開発度'''
+["stage.load map"]
+source = "c3c8d6e2bb97a2e2"
+text = '''世界地図を読み込み中'''
 
-["history.axis_plain"]
-source = "cfa7580b1f341b1c"
-text = '''{axis}：{value}'''
+["stage.select canvas"]
+source = "4a7cc040e52b97aa"
+text = '''生成領域を選択中'''
 
-["randomize_settings"]
-source = "98f6600015a0966d"
-text = '''設定を再抽選'''
+["stage.vanilla reads"]
+source = "b9327494f72495c4"
+text = '''ゲームデータを読み込み中'''
 
-["randomize_settings.about"]
-source = "d6b934034f73e359"
-text = '''シードを維持して、世界タイプと詳細設定を再抽選します。'''
+["stage.vanilla geometry"]
+source = "af233fb6b95cf902"
+text = '''ゲーム内ロケーションを計測中'''
 
-["type.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
+["stage.vanilla localization keys"]
+source = "366f1e6b5b9cdd41"
+text = '''ローカライズキーを収集中'''
 
-["type.omerika.about"]
-source = "6ac6e66a11361f4c"
-text = '''見慣れた新世界を、新たに描き直す。全体の形はそのままに、地理はまったく別物。'''
+["stage.vanilla climate"]
+source = "befc8c25abd6bde8"
+text = '''ゲーム気候を読み込み中'''
 
-["type.fantasy"]
-source = "8bed700ef887c9fc"
-text = '''ファンタジー大陸'''
+["stage.vanilla material levels"]
+source = "5d79fb70547b7e3a"
+text = '''地形マテリアルを読み込み中'''
 
-["type.fantasy.about"]
-source = "8e0f9ceb0aa05cc6"
-text = '''この世界のために創られた大陸。手描きのファンタジー地図のような入り組んだ海岸、内海、島の連なりを持ち、領域に収まる最大の大きさで置かれます。創るのに30秒ほどかかります。'''
-
-["group.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
-
-["control.new_world.template_permille"]
-source = "0b66c7a3f44045a2"
-text = '''アメリカ大陸との類似度'''
-
-["control.new_world.template_permille.about"]
-source = "f4883b0dfd38fb42"
-text = '''陸地が実際の南北アメリカの配置、つまり地峡でつながる北アメリカと南アメリカにどれだけ近いか。値が低いとかすかな面影だけが残り、高いと大陸の位置と大きさが保たれます。海岸線、海、山脈、河川はどの値でも新しく作られます。'''
-
-["group.fantasy"]
-source = "da326d0857320633"
-text = '''ファンタジーの大地'''
-
-["control.new_world.fantasy_permille"]
-source = "7843a803a4841364"
-text = '''ファンタジーの形'''
-
-["control.new_world.fantasy_permille.about"]
-source = "2bdc643024186504"
-text = '''この世界のために創られたファンタジー大陸の輪郭を大陸に与えます。入り組んだ海岸、内海、島の連なり。低い値ではほのめかす程度で、100 %では海岸がその輪郭に沿います。陸地の量は引き続き世界のタイプが決めるので、島々は島のまま輪郭の内側に集まります。創るのに30秒ほどかかります。'''
+["stage.vanilla natives"]
+source = "c56a43027f7a420e"
+text = '''先住民設定を読み込み中'''
 
 ["stage.vanilla Americas"]
-source = "ccb3c0aa64b52c69"
-text = '''ゲーム本来のアメリカ大陸を読み込み中'''
-
-["control.new_world.keep_geography"]
-source = "e0e1cb42b1884575"
-text = '''本物のアメリカ大陸を維持'''
-
-["control.new_world.keep_geography.about"]
-source = "8a604db947b5994e"
-text = '''民族のみ'''
-
-["control.new_world.keep_geography.info"]
-source = "d0a8d4ea574a2dbe"
-text = '''アメリカ大陸はゲームの描くままに残り、陸地、海岸線、地形、河川、地名は生成も変更もされません。生成されるのはそこに住む人々だけです。国家、文化、宗教、歴史、法律、そして1337年のその他の社会です。陸地、海洋、マップ、資源の設定は適用されず、ロビーでアメリカ大陸が隠されることもありません。'''
-
-["error.candidates.real"]
-source = "50020d09ce8b62af"
-text = '''本物のアメリカ大陸を維持する世界には、スケッチする陸地がありません。'''
-
-["part.resources.real"]
-source = "231a7f1347ab9b86"
-text = '''本物のアメリカ大陸を維持する世界では資源はゲーム本来のものなので、作り直すものはありません。'''
-
-["editor.open"]
-source = "60c0db7d7b3fb78e"
-text = '''陸地エディター…'''
-
-["editor.open_tip"]
-source = "e63d89cd7f4d5b7c"
-text = '''ワールドが生成する大陸の陸地を決めます。描く、用意された陸地やスケッチした大陸から始める、または自分の画像を持ち込めます。地形は6種類で塗り分けられ、ジェネレーターがどう扱うかを表示します。'''
-
-["editor.edit"]
-source = "ea532e98dc1718e8"
-text = '''エディターで編集'''
-
-["editor.title"]
-source = "741fe99063eb5947"
-text = '''陸地エディター'''
-
-["editor.preparing"]
-source = "6441bdcfc20faf2a"
-text = '''ゲームのマップから領域を切り出しています…'''
-
-["editor.preparing_hint"]
-source = "ca7f1740121d3e8d"
-text = '''初回は数秒かかります。領域は次回のために保存されます。'''
-
-["editor.loading"]
-source = "2efe6cdfe991fab2"
-text = '''シートを開いています…'''
-
-["editor.failed"]
-source = "b53dd0415d3a2754"
-text = '''領域を切り出せませんでした。'''
-
-["editor.close"]
-source = "7d9eb7acb13e2462"
-text = '''閉じる'''
-
-["editor.cancel"]
-source = "19766ed6ccb2f4a3"
-text = '''キャンセル'''
-
-["editor.use"]
-source = "9648de1d008135aa"
-text = '''この陸地を使う'''
-
-["editor.use_tip"]
-source = "5a6f463f3eabadac"
-text = '''この絵の上に新しい世界を作ります。'''
-
-["editor.use_blocked"]
-source = "4393eab3f2421076"
-text = '''この絵からはまだ世界を作れません。右側の説明を確認してください。'''
-
-["editor.used"]
-source = "db3bfb4ad32023c6"
-text = '''新しい世界はあなたの陸地の上に作られます。'''
-
-["editor.undo"]
-source = "a8283ade31856f71"
-text = '''元に戻す'''
-
-["editor.redo"]
-source = "74273989b0966e23"
-text = '''やり直す'''
-
-["editor.zoom_in"]
-source = "0e47f09a748fa132"
-text = '''拡大'''
-
-["editor.zoom_out"]
-source = "bc7b631a689b45ca"
-text = '''縮小'''
-
-["editor.zoom_fit"]
-source = "ea7e755a18d06161"
-text = '''シート全体を表示'''
-
-["editor.zoom_100"]
-source = "74cdbe70e394d004"
-text = '''実寸'''
-
-["editor.layer.drawing"]
-source = "4f6d08084be4e7c3"
-text = '''描いた絵を表示'''
-
-["editor.layer.americas"]
-source = "844e366e5c8b4303"
-text = '''ゲーム本来の陸地を表示'''
-
-["editor.layer.islands"]
-source = "dcc743a8b7be8c94"
-text = '''旧世界の島嶼群を表示'''
-
-["editor.layer.margin"]
-source = "2561d8bdb9cffdbd"
-text = '''沿岸の余白を表示：斜線の帯に描いた陸地は破棄されます'''
-
-["editor.tools"]
-source = "ea93d6a262ecb87a"
-text = '''ツール'''
-
-["editor.tool.brush"]
-source = "8624ca0fcb3cd60d"
-text = '''ブラシ'''
-
-["editor.tool.eraser"]
-source = "a2d596894428c75f"
-text = '''消しゴム（レイヤーを消去）'''
-
-["editor.tool.fill"]
-source = "033955d469b620d6"
-text = '''塗りつぶし'''
-
-["editor.tool.line"]
-source = "d7852cd0d2453e8c"
-text = '''直線'''
-
-["editor.tool.rectangle"]
-source = "0306996228eb0b74"
-text = '''長方形'''
-
-["editor.tool.ellipse"]
-source = "cb1ee8cb964f2362"
-text = '''楕円'''
-
-["editor.tool.pan"]
-source = "d6dda48073e6dc99"
-text = '''表示を移動（またはスペースを押し続ける）'''
-
-["editor.kinds"]
-source = "5c0153fc3e0e213b"
-text = '''塗る種類'''
-
-["editor.kind.sea"]
-source = "76b3af333dbac074"
-text = '''海'''
-
-["editor.kind.land"]
-source = "b6baff9358ddd8f7"
-text = '''陸地'''
-
-["editor.kind.mountains"]
-source = "0e9b3aa04e8a8308"
-text = '''山地'''
-
-["editor.kind.highlands"]
-source = "42d6fd618932575d"
-text = '''高地'''
-
-["editor.kind.lowlands"]
-source = "778543d86246f062"
-text = '''低地'''
-
-["editor.kind.lake"]
-source = "52082793941524be"
-text = '''湖'''
-
-["editor.kind.sea.tip"]
-source = "a86d66f0f24d1603"
-text = '''開けた水域。下のレイヤーの陸地を覆うので、湾や海峡を切り開けます'''
-
-["editor.kind.land.tip"]
-source = "e77b3a7d1c538203"
-text = '''ふつうの陸地。起伏はジェネレーターが決めます'''
-
-["editor.kind.mountains.tip"]
-source = "44baa0d7d37d4080"
-text = '''山地：ここに山脈や高い山々がそびえます'''
-
-["editor.kind.highlands.tip"]
-source = "fb3aa629b9575d2e"
-text = '''高地：丘陵や台地'''
-
-["editor.kind.lowlands.tip"]
-source = "f06314b33fa64e13"
-text = '''低地：平野や谷'''
-
-["editor.kind.lake.tip"]
-source = "01b55f279084d7a6"
-text = '''湖：陸地に囲まれた水域'''
-
-["editor.size"]
-source = "1af851907331c0ed"
-text = '''サイズ'''
-
-["editor.on_ground"]
-source = "7a8e3dd0a4a2ad04"
-text = '''地形は陸地のみ'''
-
-["editor.on_ground_tip"]
-source = "41ac105fdb5a4f78"
-text = '''山地・高地・低地は陸地にのみ塗られ、海や湖には塗られません。'''
-
-["editor.filled"]
-source = "9c51d32381e7a045"
-text = '''塗りつぶした図形'''
-
-["editor.hint"]
-source = "c5e54f5fab5d526a"
-text = '''ブラシで陸地を塗るか、右側の用意された陸地から始めてください。'''
-
-["editor.start"]
-source = "8d974ef2c7a013ca"
-text = '''陸地をレイヤーとして追加'''
-
-["editor.reroll"]
-source = "fe223c925f14f43e"
-text = '''振り直す'''
-
-["editor.reroll_tip"]
-source = "8c964ee81520b48b"
-text = '''用意された陸地ごとに別の形にします'''
-
-["editor.preset.supercontinent"]
-source = "2bcaef12e98803f1"
-text = '''超大陸'''
-
-["editor.preset.two_continents"]
-source = "3934912d7a602cf6"
-text = '''二つの大陸'''
-
-["editor.preset.three_continents"]
-source = "1753319a67b38b62"
-text = '''三つの大陸'''
-
-["editor.preset.archipelago"]
-source = "875b7406b52b0fa2"
-text = '''群島'''
-
-["editor.preset.island_chain"]
-source = "454d9384b30e78e4"
-text = '''島の連なり'''
-
-["editor.preset.ring"]
-source = "b3f952e8b6787ce0"
-text = '''環'''
-
-["editor.preset.crescent"]
-source = "f65678294f3b5f71"
-text = '''三日月'''
-
-["editor.preset.scattered"]
-source = "6cc98682072010a2"
-text = '''散らばった島々'''
-
-["editor.americas"]
-source = "80e3026403729d93"
-text = '''ゲームのアメリカ大陸'''
-
-["editor.own.africa"]
-source = "cb4e0ac2ca44e3c8"
-text = '''ゲームのアフリカ'''
-
-["editor.own.oceania"]
-source = "1054d2b32a907467"
-text = '''ゲームのオセアニア'''
-
-["editor.sketch"]
-source = "561bef5d36a97b04"
-text = '''スケッチ {number}'''
-
-["editor.decorate"]
-source = "1500b943fcc83323"
-text = '''地形を追加'''
-
-["editor.decorate_tip"]
-source = "96e03749b78383aa"
-text = '''ふつうの陸地に山脈・高地・低地・湖を、専用のレイヤーとして追加します。自分で塗った部分はそのまま残ります。'''
-
-["editor.add.mountains"]
-source = "2cf0cc0de2217709"
-text = '''山脈'''
-
-["editor.add.highlands"]
-source = "42d6fd618932575d"
-text = '''高地'''
-
-["editor.add.lowlands"]
-source = "778543d86246f062"
-text = '''低地'''
-
-["editor.add.lakes"]
-source = "ef4efa1111fdef42"
-text = '''湖'''
-
-["editor.decorate_run"]
-source = "692e7ee660f5970c"
-text = '''陸地に追加'''
-
-["editor.nothing_added"]
-source = "9d7a93d8a0a00333"
-text = '''何も追加されませんでした。追加できるふつうの陸地がありません。'''
-
-["editor.check"]
-source = "ac383636c6946523"
-text = '''ジェネレーターの処理内容'''
-
-["editor.checking"]
-source = "ec963ffc911b8401"
-text = '''確認中…'''
-
-["editor.check.land"]
-source = "5b5d48b3363eb3a9"
-text = '''陸地はシートの {share} % です。'''
-
-["editor.check.share"]
-source = "bcb2a6fbebc06626"
-text = '''陸地はシートの {share} % です。世界には {low} % から {high} % が必要です。'''
-
-["editor.check.outside_all"]
-source = "0ae840e858373e68"
-text = '''陸地のほとんどが領域の外か沿岸の余白にあります（残るのは {kept} %）。明るい領域の内側で、斜線の帯から離して描いてください。'''
-
-["editor.check.lake_open"]
-source = "8911f39fee1d9e2a"
-text = '''海に開いた湖：{count} 個（シート上で丸く示しています）。湖は陸地に囲まれた水域です。湖と海の間に陸地の帯を残すか、海として塗ってください。'''
-
-["editor.check.dropped"]
-source = "b2c081fa78fe760e"
-text = '''陸地の {dropped} % が領域の外か沿岸の余白にあり、破棄されます。'''
-
-["editor.check.specks"]
-source = "86b80d234027943a"
-text = '''最小の島より小さく、削除される陸地の断片：{count} 個。'''
-
-["editor.check.islands"]
-source = "43cfc4601bfd4094"
-text = '''陸地が届く旧世界の島嶼群：{count} 組。それぞれが一つのまとまりのまま、最も近い開けた海へ移動します。'''
-
-["editor.picture"]
-source = "9a1c54f55e7cfb1c"
-text = '''画像'''
-
-["editor.fantasy_head"]
-source = "8bed700ef887c9fc"
-text = '''ファンタジー大陸'''
-
-["editor.fantasy_about"]
-source = "b1f77d1278419ae8"
-text = '''どの地図にもない大陸：入り組んだ海岸、内海、島の連なりが毎回新しく生まれます。領域内に収まるレイヤーとして置かれ、移動・拡大縮小・上塗りができます。'''
-
-["editor.fantasy"]
-source = "9405ad341fd59db0"
-text = '''ファンタジー大陸を創る'''
-
-["editor.fantasy_tip"]
-source = "cc41a0bc3f6b2aa0"
-text = '''30秒ほどかかります。押すたびに新しい大陸が生まれます。'''
-
-["editor.fantasy_stop"]
-source = "0e00c3ca86ec47cb"
-text = '''創作を中止（{percent}%）'''
-
-["editor.fantasy_layer"]
-source = "985b7b893fdef411"
-text = '''ファンタジー大陸 {seed}'''
-
-["editor.fantasy_missing"]
-source = "587c74e16ea93e3b"
-text = '''このバージョンの生成器はファンタジー大陸を創れません。'''
-
-["editor.import"]
-source = "fefcb13660ca5f68"
-text = '''画像をレイヤーとして読み込む…'''
-
-["editor.export"]
-source = "d4ad76c90156e777"
-text = '''絵を保存…'''
-
-["editor.clear"]
-source = "d42ef3dee508ad4c"
-text = '''シートを空にする'''
-
-["editor.fit.stretched"]
-source = "1a4b2206eb79b98c"
-text = '''画像はシートに合わせて引き伸ばされました。'''
-
-["editor.fit.centered"]
-source = "46d4757e4a4f2756"
-text = '''画像の縦横比がシートと異なるため、中央に配置しました。'''
-
-["editor.keys"]
-source = "5ece55b81185ae7e"
-text = '''B ブラシ · E 消しゴム · G 塗りつぶし · V レイヤー移動 · 1–6 種類 · [ ] サイズ · 右ボタンで種類を取得 · スペースで表示を移動'''
-
-["error.mask.lake_open"]
-source = "c0572bc2ba55387d"
-text = '''印を付けた湖が海に開いています（左から約 {left} %、上から約 {top} %）。湖は陸地に囲まれた水域です。湖と海の間に陸地の帯を残すか、その水を海として塗ってください。'''
-
-["editor.sketch_run"]
-source = "c5155b83bf3f8a52"
-text = '''大陸をスケッチ'''
-
-["editor.sketch_tip"]
-source = "3c24f3e9e632987c"
-text = '''この世界の設定で6つの大陸をスケッチします。上の用意された陸地に加わります。'''
-
-["editor.as_is"]
-source = "2256c329230fd44a"
-text = '''画像をそのまま使う…'''
-
-["editor.as_is_tip"]
-source = "c6930696b0cc8f4c"
-text = '''画像を元のサイズのまま使って世界を作ります。ここでは編集しません。エディターのシートより細かい海岸線を保てます。'''
-
-["editor.drop"]
-source = "10a2c101f3b652c8"
-text = '''画像をドロップしてレイヤーとして追加'''
-
-["editor.group_ready"]
-source = "c38b0ef175ce7c4e"
-text = '''用意された陸地'''
-
-["editor.group_known"]
-source = "a0807f6a093ad68a"
-text = '''有名な陸地'''
-
-["editor.group_sketches"]
-source = "1e0d3da863b2dcb0"
-text = '''スケッチした大陸'''
-
-["editor.land.westeros"]
-source = "93ceb9c21e57ccfc"
-text = '''ウェスタロス'''
-
-["editor.land.tamriel"]
-source = "8f4cfa489e2b6b29"
-text = '''タムリエル'''
-
-["editor.land.kalimdor"]
-source = "cbaca2663cc1eacf"
-text = '''カリムドア'''
-
-["editor.land.ansalon"]
-source = "57db4d540d7253f0"
-text = '''アンサロン'''
-
-["settings.experimental"]
-source = "6c39e69019727335"
-text = '''実験的機能'''
-
-["settings.experimental.about"]
-source = "1b4e4c052fc67782"
-text = '''まだ試験中の機能です。それぞれ、効果のある場所に表示されます。今後のリリースで変更または廃止される場合があります。'''
-
-["epoch.title"]
-source = "0d4593739cca99b9"
-text = '''アルゴリズムのエポック'''
-
-["epoch.about"]
-source = "564b73cc2c42fc29"
-text = '''以前のリリースのジェネレーターと同じ方法でワールドを作ります。以前のコードやワールド向けです。同じシードと設定でも、同じワールドになるのは同じエポックのときだけです。'''
-
-["epoch.choice"]
-source = "874b582be5fc8886"
-text = '''エポック{epoch}：リリース{release}'''
-
-["epoch.choice.current"]
-source = "c6e08c48fe5cc9f5"
-text = '''エポック{epoch}：リリース{release}（現在）'''
-
-["epoch.followed"]
-source = "7face6208484cae9"
-text = '''このコードはリリース{release}で作られたため、そのリリースと同じくエポック{epoch}でワールドを作ります。'''
-
-["epoch.unavailable"]
-source = "c8034a4f55614434"
-text = '''エポック{epoch}は選べません。実験的機能をオンにすると、このジェネレーターはエポック{first}から{last}まで作れます。'''
-
-["error.epoch.stamp"]
-source = "0a0469d8c4467849"
-text = '''このワールドコードにはリリース{release}（エポック{stamped}）が記されていますが、エポック{asked}が指定されました。古いエポックのワールドには、そのエポックが記されたコードが必要です。'''
-
-["continent.title"]
-source = "6c048f26d3b8b473"
-text = '''大陸'''
-
-["continent.america"]
-source = "98d7f113aa13e672"
-text = '''アメリカ'''
-
-["continent.africa"]
-source = "c4a371acd7c3df8b"
-text = '''アフリカ'''
-
-["continent.oceania"]
-source = "4773281fa64f3446"
-text = '''オセアニア'''
-
-["continent.choose"]
-source = "6c2ae46b1a7ee90a"
-text = '''大陸を1つ以上選択してください。'''
-
-["continent.africa.asia_connection"]
-source = "a936e75dbefa2ad8"
-text = '''アジアとの陸続きの接続を必須にする'''
-
-["continent.africa.asia_connection.info"]
-source = "79c32474a5944dd8"
-text = '''アフリカとアジアは、アラビア半島の沿岸や元の陸上境界でつながることがあります。このオプションがオフの場合、シードによってはアフリカが海で隔てられます。'''
-
-["continent.africa.asia_connection.vanilla"]
-source = "b2bdaeffca0a7133"
-text = '''元の陸上境界での接続を必須にする'''
-
-["continent.africa.asia_connection.vanilla.info"]
-source = "2c8981bc4ede203f"
-text = '''アフリカとアジアの元の陸上境界に接続があれば、条件を満たします。シードによっては、アラビア半島の沿岸に別の接続もできます。アフリカとアジアの領地を陸続きにできるよう、「マムルーク朝を維持」を選ぶ場合におすすめです。'''
-
-["continent.africa.iberia_connection"]
-source = "5ee2a669bea0356b"
-text = '''イベリアとの陸続きの接続を許可する（海峡なし）'''
-
-["continent.africa.iberia_connection.about"]
-source = "bc27270c6e759856"
-text = '''地中海が内海になることがあります'''
-
-["continent.africa.iberia_connection.info"]
-source = "90ae09b44d872954"
-text = '''ジブラルタル海峡のある場所で、アフリカとイベリアが陸続きになる世界があります。その場合、地中海は大西洋への出口を失い、その港からは海路で新世界へ行けません。このオプションがなければ、イベリアは常に海峡を保ちます。「世界を一周できる航路を確保」が有効で、ほかに航路がない世界では、生成された陸地のどこか別の場所に狭い水路が切り開かれます。'''
-
-["continent.africa.iberia_connection.required"]
-source = "ec15b629f5350160"
-text = '''イベリアとの陸続きの接続を必須にする'''
-
-["continent.sea_circumnavigation"]
-source = "53af14619d0e417c"
-text = '''世界を一周できる航路を確保'''
-
-["continent.morocco"]
-source = "ead901867c258d8d"
-text = '''モロッコのイベリア領'''
-
-["continent.morocco.restore"]
-source = "6af853c1bac1ff29"
-text = '''モロッコを維持'''
-
-["continent.morocco.emirate"]
-source = "fd5a738503ffb1fc"
-text = '''アルヘシラスを独立させる'''
-
-["continent.morocco.castile"]
-source = "2a7ea7589f95b0fb"
-text = '''カスティーリャに編入'''
-
-["continent.morocco.granada"]
-source = "6f3054c413324372"
-text = '''グラナダに編入'''
-
-["continent.mamluks"]
-source = "0c2904920c905cc4"
-text = '''マムルーク朝のアジア領'''
-
-["continent.mamluks.restore"]
-source = "a9fb6aa8de82c155"
-text = '''マムルーク朝を維持'''
-
-["continent.mamluks.damascus"]
-source = "063f2a9ba88d6b2d"
-text = '''独立したダマスカス・スルタン国'''
-
-["continent.realms"]
-source = "f0e7f914b42f75b3"
-text = '''アフリカの国家'''
-
-["continent.realms.about"]
-source = "09b07d58fd7c1b1e"
-text = '''選んだ国家は、生成された土地でも実在の国名、統治者、住民、イベントを保ちます。'''
+source = "1f6183d5e7effe2b"
+text = '''元のアメリカを読み込み中'''
+
+["stage.generate world"]
+source = "c22146818563eaf7"
+text = '''大陸・海・起伏を生成中'''
+
+["stage.relief"]
+source = "646fdb38fd990295"
+text = '''起伏を生成中'''
+
+["stage.sea cells"]
+source = "b27ebd952adde685"
+text = '''海域を生成中'''
+
+["stage.land cells"]
+source = "d09b0aa03c16eb64"
+text = '''陸地ロケーションを生成中'''
+
+["stage.land character"]
+source = "cd42ec34350c2e42"
+text = '''気候・地形・荒地を割り当て中'''
+
+["stage.settle coasts"]
+source = "c6255fe88250563c"
+text = '''沿岸の港を配置中'''
+
+["stage.water shapes"]
+source = "072d03d54bebe382"
+text = '''湾・海峡・海流を生成中'''
+
+["stage.identities"]
+source = "4c17f4de1d5a12fb"
+text = '''ロケーション・エリア・地方を命名中'''
+
+["stage.world checks"]
+source = "d862b83d372c850d"
+text = '''地図を検証中'''
+
+["stage.water textures"]
+source = "4fb3768a191d3b6f"
+text = '''水域・沿岸テクスチャを生成中'''
+
+["stage.biomes and rivers"]
+source = "fe498b08f94a89d9"
+text = '''バイオームと河川を生成中'''
+
+["stage.slot tables"]
+source = "c84fa407cadaa012"
+text = '''地形素材を準備しています'''
+
+["stage.location rasters"]
+source = "7e4ac8d97b5960f9"
+text = '''ロケーション地図を描画中'''
+
+["stage.png encoding"]
+source = "1a4aaab4d55e7bdb"
+text = '''地図テクスチャを圧縮中'''
+
+["stage.terrain decals"]
+source = "24a41ac79bf90b8a"
+text = '''地形デカールを生成中'''
+
+["stage.vegetation instances"]
+source = "3692c4cd66890c90"
+text = '''植生を配置中'''
+
+["stage.natives"]
+source = "2cab877631073051"
+text = '''先住民社会を生成中'''
+
+["stage.stories"]
+source = "5cb22e015b490107"
+text = '''イベントと形成可能国家を生成中'''
+
+["stage.atlas"]
+source = "159d5abef2011fa0"
+text = '''プレビューアトラスを描画中'''
+
+["stage.texts"]
+source = "af0138cd5d3dea9c"
+text = '''ローカライズ・設定・スクリプトを書き出し中'''
+
+["stage.script remap"]
+source = "37f92dbb434f1348"
+text = '''ゲームスクリプトを再割り当て中'''
+
+["stage.spline network"]
+source = "deba0107f35c0b37"
+text = '''道路網を生成中'''
+
+["stage.selection cover"]
+source = "468aad7f199b0279"
+text = '''未知領域カバーを生成中'''
+
+["stage.write files"]
+source = "4212c6824fb2e42b"
+text = '''MODファイルを書き出し中'''
+
+["stage.terrain"]
+source = "8d21520b209c7fd1"
+text = '''地形を構築中'''
+
+["stage.candidates"]
+source = "2a892bfd45c8d0f3"
+text = '''大陸をスケッチしています'''
+
+["stage.install"]
+source = "6111f5f492c8c398"
+text = '''プロファイルへMODを導入中'''
+
+["stage.compare inputs"]
+source = "c0a99c25eab97128"
+text = '''ゲームファイルを照合中'''
+
+["stage.patch"]
+source = "af0c433989d3fc6f"
+text = '''資源編集を適用中'''
+
+["stage.waiting for the game"]
+source = "fe6523b3de7b4f3b"
+text = '''EU5が前のMODを解放するのを待機中（プレイセットで無効化するかゲームを終了してください）'''
 
 ["phase.map"]
-source = "becea031a6e8a36b"
-text = '''ゲームの地図を読み込み中'''
+source = "da2d1273954a3009"
+text = '''ゲーム地図を読み込み中'''
 
 ["phase.land"]
 source = "b1a3a4038c622de2"
 text = '''陸と海を生成中'''
 
 ["phase.game"]
-source = "33436c33a3455487"
-text = '''ゲーム本来の土地から学習中'''
+source = "b9327494f72495c4"
+text = '''ゲームデータを読み込み中'''
 
 ["phase.nature"]
-source = "ddba545e19cd48ef"
+source = "75e41e8ab363e617"
 text = '''気候・海岸・河川'''
 
 ["phase.names"]
-source = "113d1ff79eb6466a"
-text = '''地図の命名と検証'''
+source = "73c6634d94b8dad8"
+text = '''命名と地図の検証'''
 
 ["phase.terrain"]
-source = "8677eb5e75953b8a"
-text = '''地形を描画中'''
+source = "8e7c6486d94c3303"
+text = '''地形を生成中'''
 
 ["phase.peoples"]
-source = "286d52b8392fe49a"
-text = '''民族とその歴史を創設中'''
+source = "d858134d1bdddaa2"
+text = '''民族と歴史を生成中'''
 
 ["phase.mod"]
-source = "7f9242d43d976453"
-text = '''Modを書き出し中'''
+source = "4212c6824fb2e42b"
+text = '''MODファイルを書き出し中'''
 
 ["phase.install"]
-source = "d67b6ac8ce47aed1"
-text = '''プロフィールにインストール中'''
+source = "cbd64a25d69ada1d"
+text = '''プロファイルへ導入中'''
 
 ["stage_joining"]
-source = "c8463955917defba"
-text = '''大陸を一枚の地図に統合中'''
-
-["continent.america_real"]
-source = "58756ba7fdaa70c6"
-text = '''ゲーム本来のアメリカ'''
-
-["progress.phase_of"]
-source = "671f436a02efdf7b"
-text = '''フェーズ {number} / {count}'''
-
-["progress.steps_tip"]
-source = "d790635ec598a4bd"
-text = '''このフェーズで完了した手順 / この世界で行う手順'''
-
-["progress.state.done"]
-source = "a4c3ed04a95a3da1"
-text = '''完了'''
-
-["progress.state.running"]
-source = "c071cf5f5ed6f884"
-text = '''実行中'''
-
-["progress.state.partial"]
-source = "c628985d6630061d"
-text = '''一部完了、別のフェーズを待機中'''
-
-["progress.state.waiting"]
-source = "80cfa3e7f28dde4d"
-text = '''待機中'''
-
-["whole_world"]
-source = "f33596d01e818615"
-text = '''世界全体'''
-
-["sketch.open"]
-source = "cca4a3107781e368"
-text = '''大陸をスケッチ…'''
-
-["sketch.open_tip"]
-source = "54c56a33e3493e48"
-text = '''オンにした大陸を毎回新しいシードで6回スケッチし、気に入ったものを選びます。スケッチはワールドが持つことになる陸地を示します。少し時間がかかります。'''
-
-["editor.real_americas"]
-source = "c76164e3d799654f"
-text = '''アメリカはゲーム本来の陸地のままなので、描くものはありません。'''
-
-["editor.not_drawn"]
-source = "cdd3d347c83a105f"
-text = '''このワールドでは{continent}は生成されないため、描くものはありません。'''
-
-["editor.continent"]
-source = "099b592263a65c89"
-text = '''大陸'''
-
-["editor.continent_tip"]
-source = "f9b79f8c19b90054"
-text = '''{continent}の陸地を描く'''
-
-["editor.sketch_composed"]
-source = "234344329649986d"
-text = '''ほかの大陸がオンのとき、スケッチは世界全体を示します。新しいワールドのページの「大陸をスケッチ」で選ぶと、エディターがその大陸の陸地を出発点として提案します。'''
-
-["editor.composed_start"]
-source = "73b88cac7ac2b482"
-text = '''選んだスケッチ'''
-
-["map.kept"]
-source = "38cbbe95bac7db82"
-text = '''ゲームから残した土地'''
-
-["map.kept_tip"]
-source = "70efdb9e845b1756"
-text = '''このワールドがゲームのまま残している陸地です。生成した大陸の位置が分かるように表示しています。ジェネレーターが作ったものではないため、地図にはそれ以上の情報はありません。'''
-
-["editor.world"]
-source = "5698699cca158406"
-text = '''世界の中で'''
-
-["editor.world_tip"]
-source = "eae59df3163b1cf3"
-text = '''枠は、ゲームの地図上で{continent}を描くシートです。枠内のグレーは、あなたの陸地が占める範囲です。'''
-
-["editor.world_tip_others"]
-source = "5fd5994745d2f72b"
-text = '''枠は、ゲームの地図上で{continent}を描くシートです。枠内の明るいグレーは、あなたの陸地が占める範囲です。暗いグレーは、このワールドが生成するほかの大陸を示します。大陸をスケッチすると、それぞれの位置を確認できます。'''
-
-["editor.world_sketch"]
-source = "a7f51d54c6465fb7"
-text = '''枠は{continent}を描くシートで、選んだスケッチの上に表示しています。ほかの大陸はスケッチのとおりで、ここで描いたものが、スケッチがこの大陸に与えた陸地に置き換わります。'''
-
-["editor.tool.move"]
-source = "f9f9639922edca37"
-text = '''レイヤーの移動とサイズ変更：レイヤーまたはそのハンドルをドラッグ（Shiftで縦横比の固定を解除）'''
-
-["editor.layers"]
-source = "0bcd66e677f4ee72"
-text = '''レイヤー'''
-
-["editor.layers.name"]
-source = "00c0c0f44759e050"
-text = '''レイヤー {number}'''
-
-["editor.layers.add"]
-source = "5e2d746ffcfddea7"
-text = '''新規レイヤー（Ctrl+Shift+N）'''
-
-["editor.layers.duplicate"]
-source = "57ef7c71089f1432"
-text = '''レイヤーを複製（Ctrl+J）'''
-
-["editor.layers.merge"]
-source = "42fc5975e3c6afdc"
-text = '''下のレイヤーと結合（Ctrl+E）'''
-
-["editor.layers.up"]
-source = "0a8739eac70be2bc"
-text = '''レイヤーを上へ'''
-
-["editor.layers.down"]
-source = "2a8b4fa3a2fc056d"
-text = '''レイヤーを下へ'''
-
-["editor.layers.delete"]
-source = "65f213772b9c5334"
-text = '''レイヤーを削除'''
-
-["editor.layers.drag"]
-source = "8fc69e1c185e63bf"
-text = '''ドラッグして順番を変更'''
-
-["editor.layers.hide"]
-source = "0639a498d03225a2"
-text = '''レイヤーを隠す'''
-
-["editor.layers.show"]
-source = "d148096b62001770"
-text = '''レイヤーを表示'''
-
-["editor.layers.rename"]
-source = "2836c1fad7764204"
-text = '''ダブルクリックで名前を変更'''
-
-["editor.layers.tip"]
-source = "d2d2513109c4b6c2"
-text = '''陸地・山脈・湖をそれぞれ別のレイヤーに描き、移動ツールでレイヤーを動かしたりサイズを変えたりできます。ジェネレーターには表示中のレイヤーがまとめて渡されます。'''
-
-["editor.layers.hidden"]
-source = "8bab17d5d0832f7b"
-text = '''描画先のレイヤーが非表示です。先に表示してください。'''
-
-["editor.layers.full"]
-source = "4af4ab3a1d6a3b94"
-text = '''1つの絵に含められるレイヤーは最大{count}枚です。'''
-
-["editor.layers.cannot_merge"]
-source = "c18eb47224c60874"
-text = '''レイヤーは、すぐ下のレイヤーとだけ、しかも両方が表示中のときだけ結合できます。'''
-
-["editor.layers.copy"]
-source = "938a641865022b5a"
-text = '''{name} のコピー'''
-
-["editor.layers.place"]
-source = "274bbcdeca4fdc01"
-text = '''位置とサイズ'''
-
-["editor.layers.left"]
-source = "58eb9032e3bb83f0"
-text = '''左'''
-
-["editor.layers.top"]
-source = "d5cdfcf7ff75338f"
-text = '''上'''
-
-["editor.layers.width"]
-source = "3019947b6daf18b0"
-text = '''幅'''
-
-["editor.layers.height"]
-source = "bfe2eca401797325"
-text = '''高さ'''
-
-["editor.layers.lock"]
-source = "eef46f524b18078c"
-text = '''縦横比を保つ'''
-
-["editor.layers.original"]
-source = "097c5b7689bb87ac"
-text = '''元のサイズ'''
-
-["editor.layers.fit"]
-source = "f02beec495b91bd0"
-text = '''エリアに合わせる'''
-
-["resources.missing"]
-source = "676eb5327eb48bce"
-text = '''外来資源'''
-
-["resources.missing.about"]
-source = "2d8930d5f364713a"
-text = '''基本ゲームでこの大陸に存在しない資源です。0×より大きくすると、世界の気候と地形の傾向に従って配置されます。'''
-
-["control.new_world.world_resources"]
-source = "844683c81a4e17dc"
-text = '''世界の全資源'''
-
-["control.new_world.world_resources.about"]
-source = "fc7fb4fafa89f887"
-text = '''個別設定は「詳細」タブ'''
-
-["control.new_world.world_resources.info"]
-source = "1d966092e974a1a6"
-text = "この大陸固有の産品だけでなく、基本ゲームの世界各地の資源も適合する気候と地形に応じて出現できるようにします。\n\nこの大陸に本来ない資源を含め、個別の資源を「詳細」タブの「資源」で追加・調整することもできます。"
-
-["control.resources.camels"]
-source = "0276c49cf917a4d8"
-text = '''ラクダ'''
-
-["control.resources.camels.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.cloves"]
-source = "bf0b1b5e3ac9972c"
-text = '''クローブ'''
-
-["control.resources.cloves.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.coffee"]
-source = "b0e1f06cf1e7d466"
-text = '''コーヒー'''
-
-["control.resources.coffee.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.elephants"]
-source = "4b3677ab651c4b93"
-text = '''象'''
-
-["control.resources.elephants.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.horses"]
-source = "e53aaddf4617f154"
-text = '''馬'''
-
-["control.resources.horses.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.millet"]
-source = "e8b99ec3dbb43d0b"
-text = '''雑穀'''
-
-["control.resources.millet.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.olives"]
-source = "9557e533cf368590"
-text = '''オリーブ'''
-
-["control.resources.olives.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.pepper"]
-source = "d9538cf97df1f8d5"
-text = '''コショウ'''
-
-["control.resources.pepper.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.rice"]
-source = "1b9bc7b7376e6c5c"
-text = '''米'''
-
-["control.resources.rice.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.saffron"]
-source = "6d763d187f2c6d34"
-text = '''サフラン'''
-
-["control.resources.saffron.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.silk"]
-source = "6600bcecc950dac9"
-text = '''絹'''
-
-["control.resources.silk.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.sugar"]
-source = "36ae8256d3933d00"
-text = '''砂糖'''
-
-["control.resources.sugar.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.tea"]
-source = "017979e8299034d8"
-text = '''茶葉'''
-
-["control.resources.tea.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.wheat"]
-source = "cca303e99f5f821d"
-text = '''小麦'''
-
-["control.resources.wheat.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.resources.wine"]
-source = "3889e6c049489fc3"
-text = '''ワイン'''
-
-["control.resources.wine.about"]
-source = "315ae64b7c4b8091"
-text = '''基本ゲームに対する相対的な配置の重み。0にするとこの資源は配置されない。'''
-
-["control.new_world.scenario"]
-source = "2fcb5d374697f5ff"
-text = '''シナリオ'''
-
-["control.new_world.scenario.about"]
-source = "152b2876963f9ff9"
-text = '''基準となる開始年またはシナリオMOD。'''
-
-["scenario.title"]
-source = "2fcb5d374697f5ff"
-text = '''シナリオ'''
-
-["scenario.about"]
-source = "23bf88e6c0969646"
-text = '''このワールドが対象とする開始年または大型MODを選択します。'''
-
-["scenario.vanilla"]
-source = "bb43cff934e2cfa7"
-text = '''バニラ (1337)'''
-
-["scenario.vanilla.about"]
-source = "8dff3b67337daeb2"
-text = '''EU5標準の1337年開始（アフリカとオセアニアの生成も選択可能）。'''
-
-["scenario.1444"]
-source = "197797541d6c9d51"
-text = '''1444 — The Dawn of Discovery'''
-
-["scenario.1444.about"]
-source = "f82f8ea5242e78cf"
-text = '''「1444 — The Dawn of Discovery」MOD互換モード（アメリカ大陸のみ生成し、1444年の旧世界・アフリカ・オセアニアを保持します）。'''
-
-["error.scenario.missing"]
-source = "4b9addbb84ee3e6e"
-text = '''{mod}（Workshop ID {workshop_id}）が見つかりません。MODをインストールまたはサブスクライブするか、フォルダを指定してください。'''
-
-["error.scenario.invalid"]
-source = "909a3d51a924aefb"
-text = '''{mod} のフォルダ（{path}）に EU5 MOD ファイルが見つかりません。'''
-
-["playset_missing_scenario"]
-source = "17bf4ace2ccb96db"
-text = '''このワールドは {mods} 向けですが、現在のプレイセットで有効になっていません。EU5が開始年と設定を読み込むよう、このワールドより前に {mods} を有効にしてください。'''
-
-["playset_scenario_order"]
-source = "ae3b0b6cab0251fa"
-text = '''{mods} がプレイセットでこのワールドより後ろに配置されているため、生成された新世界の設定やスクリプトが上書きされます。ロード順で {mods} をこのワールドより前に移動してください。'''
-
-["playset_scenario_conflict"]
-source = "ec72b573d4170660"
-text = '''現在のプレイセットで {mods} が有効になっていますが、このワールドはバニラの1337年開始向けです。{mods} のチェックを外すか、対応するワールドを生成してください。'''
-
-["history.profile.year"]
-source = "94feffab29667814"
-text = '''{year}年の社会'''
-
-["history.fulfilled.year"]
-source = "348ec7824eebad41"
-text = '''形成され、{year}年まで存続'''
-
-["history.unfulfilled.year"]
-source = "6029910b65dbc6e7"
-text = '''{year}年まで存続せず'''
-
-["history.society_note.year"]
-source = "8078f4e6941b517a"
-text = '''{year}年におけるこの国の政府・国家ランク・社会的価値をゲームの表示どおりに示し、各価値を最後に形作った出来事を添えます。'''
-
-["next_fresh.year"]
-source = "c3efe267aac97494"
-text = '''EU5で: {tick} これでMODが読み込み直されます。そのあと{year}年で新しいゲームを始めてください。'''
-
-["next_fresh_switch.year"]
-source = "a6cbf0b9561d85af"
-text = '''EU5で別のプレイセットに切り替えてから元に戻すとMODが読み込み直されます。そのあと{year}年で新しいゲームを始めてください。'''
-
-["next_played.year"]
-source = "7085e58daa43894c"
-text = '''EU5を起動してからすでにプレイしています。そのあとに別のワールドを始めるとゲームがクラッシュします。EU5を閉じてもう一度起動してください。{tick} そのあと{year}年で新しいゲームを始めてください。'''
-
-["next_start.year"]
-source = "7f75b0acac3bc75d"
-text = '''EU5を起動してください。{tick} そのあと{year}年で新しいゲームを始めてください。'''
-
-["next_unknown.year"]
-source = "db8d6905f30db99d"
-text = '''{tick} EU5を起動してからまだゲームを始めていなければ、別のプレイセットに切り替えて戻し、{year}年で新しいゲームを始めてください。始めていた場合は、先にEU5を再起動してください。'''
+source = "52596d8090dd880e"
+text = '''大陸を世界地図へ統合中'''
+
+["error.code.prefix"]
+source = "1a8b5235970c0133"
+text = '''ワールドコードは {prefix} で始まる必要があります。'''
+
+["error.code.short"]
+source = "cc40f1e3d93affe2"
+text = '''ワールドコードが短すぎます。'''
+
+["error.code.typo"]
+source = "055183bd63f1c33f"
+text = '''ワールドコードのチェックサムが無効です。'''
+
+["error.code.format"]
+source = "b65125aad5fc4eb1"
+text = '''より新しい、または非対応のジェネレーターのワールドコードです。'''
+
+["error.code.damaged"]
+source = "fcf824e3a48f6428"
+text = '''ワールドコードの設定データが破損しています。'''
+
+["error.code.extra"]
+source = "639e46f6665e0f6f"
+text = '''ワールドコードの末尾に予期しない余分なデータがあります。'''
+
+["error.code.characters"]
+source = "638b02d7a9e39259"
+text = '''ワールドコードに無効な文字が含まれています。'''
+
+["error.destination.one"]
+source = "1367a43a44de4d7e"
+text = '''出力先を1つだけ選んでください。'''
+
+["error.destination.outside"]
+source = "3269b7f3329f5c67"
+text = '''出力先はEU5フォルダーの外にしてください。'''
+
+["error.destination.folder"]
+source = "ad7b7c82ea68f13a"
+text = '''MOD用に既存のフォルダーを選んでください。'''
+
+["error.destination.exists"]
+source = "5061f97695aa299b"
+text = '''{file} はすでに存在します。別のファイル名を指定してください。'''
+
+["error.destination.profile"]
+source = "a2b98c6e7d23de8b"
+text = '''EU5プロファイルが未選択です。プロファイルを選ぶか「完了時にEU5へ追加」のチェックを外してください。'''
+
+["error.land_image.gone"]
+source = "cdcb92af773e39f2"
+text = '''このワールドのカスタム陸地画像がライブラリに見つかりません。ワールドファイルを再読み込みするか画像をもう一度選んでください。'''
 
 ["error.customs.gone"]
-source = "cbc5a260b3fa4b6b"
-text = '''このワールドは独自の名前リストまたは編集で作られましたが、ライブラリにはもうありません。ワールドを作るには、ワールドファイルを開き直してください。'''
+source = "f1c92f5d3ff9c61a"
+text = '''このワールドのカスタム名リストまたは編集データがライブラリに見つかりません。復元するにはワールドファイルを再読み込みしてください。'''
 
 ["error.custom.empty"]
-source = "03ca7ff7473b0bb9"
-text = '''名前は空にできません。'''
+source = "c6f0c35d96ed78fc"
+text = '''名前を空にはできません。'''
 
 ["error.custom.long"]
-source = "68195e4e172659cc"
-text = '''名前は{limit}文字までです：{name}…'''
+source = "f6321635b4764e5f"
+text = '''名前が{limit}文字を超えています：{name}…'''
 
 ["error.custom.char"]
-source = "18213c11c3e064b2"
-text = '''名前に使えるのは文字、数字、スペース、ハイフン、アポストロフィ、ピリオドです。{char}は使えません（{name}…）。'''
+source = "c0ad9d6cb7be13ea"
+text = '''名前に使えない文字 {char} があります（{name}…）。使えるのは文字・数字・空白・ハイフン・アポストロフィ・ピリオドです。'''
 
 ["error.custom.letter"]
-source = "3d605465e739e82a"
-text = '''名前には文字が1つ必要です：{name}'''
+source = "d29890553294258c"
+text = '''名前には少なくとも1つの文字が必要です：{name}'''
 
 ["error.custom.edge"]
-source = "4db0a51de2d8a0f8"
-text = '''名前の先頭と末尾にハイフン、アポストロフィ、ピリオドは使えません：{name}'''
+source = "512fc9f86401de37"
+text = '''名前の先頭や末尾にハイフン・アポストロフィ・ピリオドは使えません：{name}'''
 
 ["error.custom.marks_elsewhere"]
-source = "61de0ca84301556a"
-text = '''あなたの印は、このワールドの通常の陸地ではない{count}か所のロケーション（例：{place}）を指しています。これらは別の陸地用に作られたものです。それらが属するワールドから作り直してください。'''
+source = "b166ef995654ebbd"
+text = '''{count}個の資源印が別の陸塊にある存在しない、または陸地でないロケーション（例：{place}）を指しています。'''
 
 ["error.custom.renames_elsewhere"]
-source = "221a3b7fae623e0a"
-text = '''あなたの名前変更は、このワールドにない{count}か所（例：{place}）を指しています。これらは別の陸地用に作られたものです。それらが属するワールドから作り直してください。'''
-
-["part.edits"]
-source = "1792d45fa8050bf2"
-text = '''あなたの印と名前'''
-
-["material.goods_gold"]
-source = "6249df4367d0a2e0"
-text = '''金'''
-
-["material.silver"]
-source = "a0b43df06f52085e"
-text = '''銀'''
-
-["material.gems"]
-source = "6024329694ab96e5"
-text = '''宝石'''
-
-["material.pearls"]
-source = "0a5ab8478f749f57"
-text = '''真珠'''
-
-["custom.missing"]
-source = "a9abd084e3999f44"
-text = '''コードが指す名前リストまたは編集がライブラリにないため、除外されます。'''
-
-["custom.real_americas"]
-source = "8b59129bdb0d83a0"
-text = '''実在のアメリカ大陸はゲーム本来の名前と資源のままなので、独自のものを書き込む先がありません。'''
-
-["custom.old_epoch"]
-source = "048884f85382dc2e"
-text = '''印と名前変更には、現在のジェネレーター（エポック{needed}）で作られたワールドが必要です。このワールドはエポック{epoch}で作られました。'''
-
-["custom.nothing"]
-source = "36ca59f0cd4042ff"
-text = '''まだ何も変更されていません。先にロケーションに印を付けるか、場所の名前を変更してください。'''
-
-["error.custom.other_land"]
-source = "75fc7ede04e5d6ea"
-text = '''あなたの印と名前変更は、このワールドとは別の陸地用に作られています（シードや陸地の設定が変わると別の場所になります）。そのため、ここでは使えません。'''
-
-["family.food"]
-source = "caf9100a4984534d"
-text = '''食料と動物'''
-
-["family.luxury"]
-source = "037936a4655f1e3c"
-text = '''商品作物と贅沢品'''
-
-["family.mines"]
-source = "5e82cf61a780ad46"
-text = '''金属・石材・燃料'''
-
-["family.gathered"]
-source = "32d84ea3f2948a42"
-text = '''森林と採集品'''
-
-["family.precious"]
-source = "bd68db24880c2f51"
-text = '''貴重品'''
-
-["resources.find"]
-source = "1abf3cb9193c83a4"
-text = '''資源を探す'''
-
-["resources.find_none"]
-source = "fe37ad2a29c246d2"
-text = '''「{query}」に一致する資源はありません。'''
-
-["resources.reset_family"]
-source = "0ab0d1df9e06377c"
-text = '''このグループをワールドタイプの値に戻す'''
-
-["customs.title"]
-source = "ca653058409c4f67"
-text = '''あなたの名前と印'''
-
-["names.intro"]
-source = "a2d582789b2968bf"
-text = '''ジェネレーターが名前を作る前に、民族が最初に使う名前です。1行に1つ入力してください。リストを超える場所には生成された名前が付きます。'''
-
-["names.kind.locations"]
-source = "95c61170318a2851"
-text = '''ロケーション'''
-
-["names.kind.provinces"]
-source = "cf688007f70222ab"
-text = '''プロヴィンス'''
-
-["names.kind.areas"]
-source = "2d36715a6cc6b6dd"
-text = '''エリア'''
-
-["names.kind.regions"]
-source = "610c65d84510bef5"
-text = '''リージョン'''
-
-["names.placeholder"]
-source = "4fce119346a3164e"
-text = '''1行に1つの名前'''
-
-["names.count"]
-source = "394a63a81896b77e"
-text = '''{count} 件の名前'''
-
-["names.rules"]
-source = "e7d0a457bb2a26f3"
-text = '''最大{limit}文字：文字、数字、スペース、ハイフン、アポストロフィ、ピリオド。ラテン文字は生成された名前と同じく各言語の文字で表記され、他の文字体系の文字は入力どおりになります。'''
-
-["names.import"]
-source = "374c109b0d5b202c"
-text = '''テキストファイルを読み込む…'''
-
-["names.import_tip"]
-source = "f3692afe7921ef35"
-text = '''テキストファイルの名前を追加します（1行に1つ）。'''
-
-["names.clear"]
-source = "287edd0770623bde"
-text = '''すべてのリストを消去'''
-
-["customs.carried"]
-source = "143e9af8485545c6"
-text = '''このページには、開いたワールドの印{marks}件と名前変更{renames}件が引き継がれています。それらはその陸地にだけ合います。'''
-
-["customs.left_out"]
-source = "c6fea453ce493c89"
-text = '''陸地の設定が変わったため、印と名前変更はこのワールドに反映されません。使うには陸地の設定を元に戻してください。'''
-
-["customs.drop"]
-source = "6d593baf6c5f6b4b"
-text = '''印と名前変更を破棄'''
-
-["tab.edit"]
-source = "464c4ffd019e1e96"
-text = '''編集'''
-
-["edit.intro"]
-source = "556ffcc6556dabda"
-text = '''ロケーションに別の原料を割り当てたり、場所に新しい名前を付けたりできます。適用するまで何も変わりません。結果は、同じ陸地の上にあるこのワールドの1バージョンになります。'''
-
-["edit.brush"]
-source = "e85def87579ad87c"
-text = '''塗るリソース'''
-
-["edit.brush_none"]
-source = "cda69cc905ae0429"
-text = '''リソース未選択'''
-
-["edit.paint_hint"]
-source = "35cc5e617b282f07"
-text = '''ロケーションの上をクリックまたはドラッグすると、選んだリソースが割り当てられます。すでに割り当てたロケーションをクリックすると印を外せます。マップの移動は右ボタンでドラッグします。'''
-
-["edit.names_hint"]
-source = "42359824ec7a2457"
-text = '''マップ上でロケーションを選ぶと、その名前と周囲のプロヴィンス・エリア・リージョンの名前を変更できます。'''
-
-["edit.names"]
-source = "0b0fee7e87326fc9"
-text = '''この場所の名前'''
-
-["edit.pending"]
-source = "72470b1c47af02e2"
-text = '''未適用'''
-
-["edit.pending_none"]
-source = "b702bcc20f70e1ed"
-text = '''まだありません。リソースを塗るか、場所の名前を変更してください。'''
-
-["edit.summary"]
-source = "872016e6873410c2"
-text = '''印 {marks} · 名前変更 {renames}'''
-
-["edit.apply"]
-source = "6331be6f084d0560"
-text = '''新しいバージョンとして適用'''
-
-["edit.apply_tip"]
-source = "d7b8fdd17c0379ae"
-text = '''印と名前を、このワールドの新しいバージョンとして同じ陸地の上に適用します。新しいバージョンはこのワールドの下に並びます。'''
-
-["edit.discard"]
-source = "f9bfa3dc7c8fcdea"
-text = '''変更を破棄'''
-
-["edit.take_back"]
-source = "6ad0e986cb0c4f52"
-text = '''これを取り消す'''
-
-["edit.locate"]
-source = "a2cb714a928755c0"
-text = '''マップで表示'''
-
-["edit.pins"]
-source = "03f2c477fc024235"
-text = '''適用済みの印は塗りつぶし、未適用の印は輪郭のみで表示されます。'''
-
-["edit.rename_field"]
-source = "dea0549d69be5717"
-text = '''{place} の新しい名前'''
-
-["edit.rename_back"]
-source = "1915367368162fab"
-text = '''名前変更を取り消す'''
-
-["edit.renamed"]
-source = "51ceb3bec70db100"
-text = '''変更済みの名前'''
-
-["edit.stop_paint"]
-source = "4fc4297e0972ad98"
-text = '''塗るのをやめる'''
-
-["edit.place.location"]
-source = "15b61974b2707a7b"
-text = '''ロケーション'''
-
-["edit.place.province"]
-source = "abfcecfabeb7545e"
-text = '''プロヴィンス'''
-
-["edit.place.area"]
-source = "024dc204d7ba77a8"
-text = '''エリア'''
-
-["edit.place.region"]
-source = "d3a008ef1335692d"
-text = '''リージョン'''
-
-["edit.find"]
-source = "68be6c9163336e8a"
-text = '''ロケーションを名前で探す'''
-
-["edit.material"]
-source = "ab58f8b2c4353d96"
-text = '''原料'''
-
-["edit.mark_selected"]
-source = "d3ce450e83d1b85d"
-text = '''選んだロケーションに印を付ける'''
-
-["edit.how"]
-source = "cdefc722bee33181"
-text = '''適用の方法'''
-
-["edit.mode_patch"]
-source = "3d85ddf6120faf86"
-text = '''完成したワールドを編集'''
-
-["edit.mode_patch_tip"]
-source = "bd518268448643a4"
-text = '''新しいリソースをこのワールド自身のファイルに書き込みます。印を付けたロケーションのリソースと、マップのリソース一覧が対象です。数秒で終わり、作り直しと同じファイルができます。人口・民族・国家・歴史は、リソースではなく気候・植生・地形に基づいて配置されるため、そのまま変わりません。名前の変更、および別のリリースで作られたワールドやファイルが変更されたワールドは、作り直しが必要です。'''
-
-["edit.mode_rebuild"]
-source = "d8439c80eb61e219"
-text = '''ワールドを作り直す'''
-
-["edit.mode_rebuild_tip"]
-source = "0d0498b7d1a255e7"
-text = '''同じ陸地でジェネレーターをもう一度実行し、あなたのリソースと名前からすべてのレイヤーを作り直します。数分かかります。'''
-
-["edit.how_note"]
-source = "999c7401871599b2"
-text = '''MODのファイルでリソースを手作業で書き換えても、ここで行うことの一部しか済みません。マップデータ、レポート、チェックサムは古いリソースのままで、ワールドは自身の検査に通らなくなります。'''
+source = "1ac7f9c7a95a0cf3"
+text = '''{count}個の改名が別の陸塊にあるこのワールドにない場所（例：{place}）を指しています。'''
 
 ["error.custom.place_marked"]
-source = "1674bd93dee0547a"
-text = '''{count}個の印が、この世界の特別な資源地（例：{place}）のあるロケーションに付いています。豊かな鉱脈や漁場は、選ばれたときのリソースを保ちます。それらの印を外してください。'''
+source = "8d6dd5cc3b44090b"
+text = '''{count}個の印が特殊資源ロケーション（例：{place}）にあります。先にその印を外してください。'''
 
 ["error.patch.gone"]
-source = "cba27bd865c86494"
-text = '''このワールドのファイルはもうここにないため、作り直すことしかできません。'''
+source = "a6645592417cb9d7"
+text = '''ワールドファイルが見つかりません。完全な再構築が必要です。'''
 
 ["error.patch.changed"]
-source = "f9cd4a68609910df"
-text = '''このワールドのファイルは作成時のものではなくなっているため、作り直すことしかできません。'''
+source = "75b1fa9130d7868d"
+text = '''ワールドファイルが外部で変更されています。完全な再構築が必要です。'''
 
 ["error.patch.names"]
-source = "08da09aa09f6b9d1"
-text = '''名前の変更はすべての言語のテキストに書き込まれるため、名前変更を含む下書きは作り直しになります。'''
+source = "a0fc6c213a5dfba3"
+text = '''改名は全言語のローカライズに影響するため完全な再構築が必要です。'''
 
 ["error.patch.old"]
-source = "4bdb15c2ba2315d6"
-text = '''このワールドは、ジェネレーターが抽選したリソースを保存するようになる前に作られたため、印を変更できるのは作り直しだけです。'''
+source = "18e816da34487b65"
+text = '''このワールドは資源パッチ対応前に生成されました。完全な再構築が必要です。'''
 
 ["error.patch.build"]
-source = "ed3a23b8c6ae97f8"
-text = '''このワールドはジェネレーターの別のリリースで作られたため、作り直すことしかできません。'''
+source = "cdb2a125f075b13b"
+text = '''異なるバージョンで生成されました。完全な再構築が必要です。'''
 
 ["error.patch.same"]
-source = "a8c8d275c93850ce"
-text = '''これらの印はこのワールドにすでに付いています。'''
+source = "aec278043b793a2f"
+text = '''適用する新しい資源印がありません。'''
 
-["stage.patch"]
-source = "018a0dc42213da92"
-text = '''印をワールドのファイルに書き込んでいます'''
+["error.custom.other_land"]
+source = "02c5f5d5399ed482"
+text = '''印と改名は別の陸塊（異なるシードまたは陸地設定）に属しています。'''
+
+["error.check.no_record"]
+source = "c19cd3ed3f59e564"
+text = '''このワールドの再現記録が見つかりません。'''
+
+["error.check.bundle"]
+source = "1a01920a3f97537d"
+text = '''ライブラリ内のファイルが元の生成結果と一致しなくなっています。'''
+
+["error.version.other_algorithm"]
+source = "3c5ca4b8ff2ab4fc"
+text = '''{release} の異なるアルゴリズムで生成されているため、ここでの新バージョンは同じ陸地に一致しません。新しいワールドを始めるか {release} をお使いください。'''
+
+["error.epoch.stamp"]
+source = "539a900f4d6353ac"
+text = '''コードは {release}（エポック {stamped}）向けですが、エポック {asked} が指定されました。'''
+
+["error.install.in_use"]
+source = "00fa8b6aec3d6c20"
+text = '''EU5が {mod} を使用中です。プレイセットで無効化して適用するか、ゲームを終了してください。'''
+
+["error.pictures.missing"]
+source = "657db16d96bbde3f"
+text = '''{folder} のプレビュー画像が見つかりません。'''
+
+["error.cover.missing"]
+source = "cb68a9c63233b7fe"
+text = '''{folder} の保存済み国家選択カバーが見つかりません。'''
+
+["error.picture.unwritten"]
+source = "ebe238e4352ce4b6"
+text = '''{folder} のプレビュー画像を書き込めませんでした。'''
+
+["error.transfer.bundle"]
+source = "f3711070a0512075"
+text = '''ライブラリファイルに {name} がないためワールドをまとめられません。'''
+
+["error.transfer.no_mod"]
+source = "5832067fbe0928f5"
+text = '''ファイルにビルド済みMODが含まれていません。.rnworld ファイルとして開いてください。'''
+
+["error.transfer.no_record"]
+source = "332bddba6303374e"
+text = '''再現記録がないためゲームファイルを検証できません。'''
+
+["error.transfer.have"]
+source = "ed707b49c62bbd9b"
+text = '''このワールドはすでにライブラリにあります。このコピーを取り込むには先に削除してください。'''
+
+["error.transfer.foreign"]
+source = "7217c400bbac9b8c"
+text = '''このMODはRandom New Worldで作成されたものではありません。'''
+
+["error.transfer.other_game"]
+source = "0f7d67a3944fd0fa"
+text = '''ゲームの地図ファイルが作成元の環境と異なります。代わりにコードから再生成してください。'''
+
+["error.transfer.no_listing"]
+source = "e17721fcde46e819"
+text = '''アーカイブにゲームファイル一覧がないため互換性を検証できません。'''
+
+["error.transfer.changed"]
+source = "935f0e7b8bfd81bc"
+text = '''{count}個のゲームファイルが元ビルドと異なります（例：{names}）。コードからワールドを再生成してください。'''
+
+["error.mask.unreadable"]
+source = "32fd937899393d24"
+text = '''画像を読み込めませんでした（{error}）。'''
+
+["error.mask.size"]
+source = "a330fcdcd45227a2"
+text = '''画像サイズは {width} × {height} pxです（1辺最小 {side} px、合計最大 {millions}M ピクセル）。'''
+
+["error.mask.share"]
+source = "149a5955b2c18efd"
+text = '''画像の陸地割合は {share}% です（{low}%〜{high}% が必要）。白が陸、黒が海です。'''
+
+["error.mask.lake_open"]
+source = "034a01ad0399d9d1"
+text = '''（{left}%, {top}%）の湖の印が外海に接しています。湖を陸地で囲むか海として塗ってください。'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''{name} を読み込めませんでした（{error}）。'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''画像の縦横比が {given}:1 です（想定 {wanted}:1、例：{width} × {height} px）。'''
+
+["error.candidates.count"]
+source = "81923dac5a6dc04a"
+text = '''スケッチは1〜{count}個の間で選んでください。'''
+
+["error.candidates.drawn"]
+source = "6956217f3681b8e3"
+text = '''スケッチには自動生成の陸地が必要です。先に自動生成へ戻してください。'''
+
+["error.candidates.real"]
+source = "b9d5d58efa7cb3bb"
+text = '''現実のアメリカを維持したままではスケッチできません。'''
+
+["error.fantasy.no_room"]
+source = "168f3b2b83de9903"
+text = '''ファンタジー陸塊が大陸領域内に収まりません。別のワールドタイプやシードを試してください。'''
+
+["error.fantasy.cut"]
+source = "09dc3409a9455347"
+text = '''ファンタジー陸塊がキャンバスの端に掛かっています。別のシードを試してください。'''
+
+["error.scenario.missing"]
+source = "271e0f4dbc14c83a"
+text = '''{mod} が見つかりません（ワークショップID {workshop_id}）。先にSteamワークショップからダウンロード（またはフォルダーを選択）し、プレイセットで有効にしてください。'''
+
+["error.scenario.invalid"]
+source = "5f56ee49bf9b850a"
+text = '''{mod} のフォルダー（{path}）は有効なEU5 MODではありません。'''

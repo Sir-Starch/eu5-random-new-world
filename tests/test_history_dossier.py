@@ -116,7 +116,7 @@ def test_a_dossier_is_plain_json_and_the_text_sections_are_unchanged(built: atla
     assert isinstance(sent["story"], list)
     assert sent["story"]
     titles = [section.title for section in reader.country(tag)]
-    assert titles == ["Society in 1337", "Opinions on the first day", "Our History", "Chronicle"]
+    assert titles == ["Society in 1337", "Starting opinions", "Our History", "Chronicle"]
 
 
 def test_each_side_of_a_treaty_has_the_engines_opinion_of_the_other(built: atlas.Atlas) -> None:
@@ -274,7 +274,7 @@ def test_an_archive_without_values_says_so_instead_of_showing_the_models_traits(
     assert dossier is not None
     assert dossier.values == ()
     lines = [line.text for line in reader.country(history.countries[0].tag)[0].lines]
-    assert lines[-1].startswith("This world was made before its societal values were recorded")
+    assert lines[-1].startswith("Societal values were not recorded for this older world")
 
 
 def test_a_region_shows_only_the_extraordinary_peoples_the_player_can_set(

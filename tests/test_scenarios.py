@@ -10,16 +10,18 @@ import pytest
 from typer.testing import CliRunner
 
 from rnw import __version__, epoch, history_presenter, inputs, scenarios
+from rnw.african_realms import BY_TAG
 from rnw.app import controls, install, playset, service, session
 from rnw.app.discovery import Environment, GameInstall, Profile
 from rnw.app.worldcode import WorldCode, decode, encode, new_code
 from rnw.cli import app
 from rnw.content_check import check_decisions
-from rnw.content_decisions import SCENARIO_TABLES, Decision
+from rnw.content_decisions import SCENARIO_TABLES, Decision, scenario_table
 from rnw.content_inventory import GEOGRAPHY, Footprint
+from rnw.eu5_africa_start import realm_donors
 from rnw.eu5_archetypes import theocracy_institutions
 from rnw.eu5_natives import SETUP, state_population_floor, vanilla_colors
-from rnw.eu5_nw_export import country_definition_outputs, verify_country_tags
+from rnw.eu5_nw_export import country_definition_outputs, referenced_words, verify_country_tags
 from rnw.eu5_overlay import (
     ModLayer,
     Overlay,
@@ -29,6 +31,7 @@ from rnw.eu5_overlay import (
     find_scenario_mod,
     resolve_overlay,
 )
+from rnw.gui import view
 from rnw.gui.controller import Controller, Phase
 from rnw.history_archive import Archive, AtlasLinks
 from rnw.history_archive_checks import validate as validate_archive
@@ -95,17 +98,15 @@ def _playset(profile: Path, *entries: tuple[str, bool]) -> None:
 def test_scenario_specs_and_history_bounds() -> None:
     vanilla = scenarios.spec_of(scenarios.VANILLA_CODE)
     dod = scenarios.spec_of(scenarios.DAWN_OF_DISCOVERY_KEY)
-    assert (vanilla.key, vanilla.start_year, vanilla.workshop_id, vanilla.america_only) == (
+    assert (vanilla.key, vanilla.start_year, vanilla.workshop_id) == (
         "vanilla",
         VANILLA_YEAR,
         None,
-        False,
     )
-    assert (dod.code, dod.start_year, dod.workshop_id, dod.america_only) == (
+    assert (dod.code, dod.start_year, dod.workshop_id) == (
         scenarios.DAWN_OF_DISCOVERY_CODE,
         DOD_YEAR,
         MOD_ID,
-        True,
     )
     assert scenarios.start_year_of(1) == DOD_YEAR
     assert scenarios.history_bounds(VANILLA_YEAR) == (VANILLA_HISTORY_START, VANILLA_YEAR)
@@ -248,16 +249,43 @@ def test_settings_and_worldcode_preserve_vanilla_invariance_and_validate_1444() 
             {"new_world": {"scenario": 1}},
             algorithm=epoch.DAWN_OF_DISCOVERY - 1,
         )
-    with pytest.raises(SettingsError):
-        _ = build_settings(
+
+    for continents in (
+        {"america": False, "africa": True},
+        {"america": False, "oceania": True},
+        {"america": False, "africa": True, "oceania": True},
+        {"america": True, "africa": True},
+        {"america": True, "oceania": True},
+        {"america": True, "africa": True, "oceania": True},
+    ):
+        combo = build_settings(
             "continents",
-            {"new_world": {"scenario": 1}, "continents": {"africa": True}},
+            {"new_world": {"scenario": 1}, "continents": continents},
         )
-    with pytest.raises(SettingsError):
-        _ = build_settings(
-            "continents",
-            {"new_world": {"scenario": 1}, "continents": {"oceania": True}},
+        assert combo.new_world.scenario == 1
+        assert combo.continents.america is continents["america"]
+        assert {r.key for r in combo.continents.regions} == {
+            k for k in ("africa", "oceania") if continents.get(k)
+        }
+        combo_code = encode(
+            WorldCode(
+                preset="continents",
+                seed=TEST_SEED,
+                generator=__version__,
+                changes={"new_world": {"scenario": 1}, "continents": continents},
+            )
         )
+        decoded_combo = decode(combo_code).settings()
+        assert decoded_combo.new_world.scenario == 1
+        assert decoded_combo.continents == combo.continents
+
+    kept_with_africa = build_settings(
+        "continents",
+        {"new_world": {"scenario": 1, "keep_geography": 1}, "continents": {"africa": True}},
+    )
+    assert kept_with_africa.new_world.scenario == 1
+    assert kept_with_africa.new_world.keep_geography == 1
+    assert [r.key for r in kept_with_africa.continents.regions] == ["africa"]
 
 
 def test_overlay_country_tags_strip_replace_and_archetype_skips_foreign_template(
@@ -430,7 +458,7 @@ def test_playset_checks_1444_presence_and_load_order(tmp_path: Path) -> None:
     assert not conflict.clear
 
 
-def test_controller_manages_1444_continent_locks_and_mod_check(
+def test_controller_manages_1444_continents_warning_and_mod_check(
     tmp_path: Path, fake_export: Exporter
 ) -> None:
     def generator(request: service.Request, progress: Progress | None = None) -> service.Result:
@@ -445,21 +473,33 @@ def test_controller_manages_1444_continent_locks_and_mod_check(
     controller.profile = Profile(profile_dir, "linux", has_mods=True)
     controller.install = False
 
-    # Enable Africa first, then switch to 1444 -> Africa is stashed off and locked.
+    vanilla_new = cast("dict[str, object]", view.state(controller, view.Choices())["new"])
+    assert vanilla_new["scenario_warning"] == ""
+
+    # Enable Africa first, then switch to 1444 -> Africa stays enabled and warning is shown.
     controller.set_continent("africa", enabled=True)
     assert controller.continent_selection()["africa"] is True
     controller.set_value("new_world.scenario", scenarios.DAWN_OF_DISCOVERY_CODE)
     assert controller.scenario() == 1
-    assert controller.continent_selection() == {"america": True, "africa": False, "oceania": False}
+    assert controller.continent_selection() == {"america": True, "africa": True, "oceania": False}
     scenario_control = controls.BY_KEY["new_world.scenario"]
     assert controls.visible(scenario_control, "continents", keeps=False, algorithm=epoch.CURRENT)
     assert not controls.visible(
         scenario_control, "continents", keeps=False, algorithm=epoch.DAWN_OF_DISCOVERY - 1
     )
 
-    # Regional continents remain locked while 1444 is selected, while keep_geography works.
-    controller.set_continent("africa", enabled=True)
-    assert controller.continent_selection()["africa"] is False
+    dod_new = cast("dict[str, object]", view.state(controller, view.Choices())["new"])
+    warning = cast("str", dod_new["scenario_warning"])
+    assert "Steam Workshop" in warning
+    assert "playset" in warning
+    dod_regions = cast("dict[str, dict[str, object]]", dod_new["regions"])
+    assert dod_regions["africa"]["morocco"] == ""
+
+    # Continents can be toggled freely in any combination while 1444 is selected.
+    controller.set_continent("oceania", enabled=True)
+    controller.set_continent("america", enabled=False)
+    assert controller.continent_selection() == {"america": False, "africa": True, "oceania": True}
+    controller.set_continent("america", enabled=True)
     controller.set_value("new_world.keep_geography", 1)
     assert controller.value("new_world.keep_geography") == 1
 
@@ -527,3 +567,31 @@ def test_scenario_decision_table_covers_hs_pachacuti_with_explicit_base_table(
         table={},
     )
     assert checked.verdicts["common/historical_scores:hs_pachacuti"].decision is Decision.NEUTRALIZE
+
+
+def test_1444_regional_decisions_and_african_holdings() -> None:
+    # MLN_f stays KEEP when Oceania is not replaced, and REBIND when Oceania is replaced.
+    america_only = scenario_table("1444", {}, oceania_areas=False)
+    with_oceania = scenario_table("1444", {}, oceania_areas=True)
+    assert america_only["common/formable_countries:MLN_f"].decision is Decision.KEEP
+    assert with_oceania["common/formable_countries:MLN_f"].decision is Decision.REBIND
+    assert with_oceania["common/formable_countries:OCE_f"].decision is Decision.REBIND
+    assert with_oceania["common/gods:ares_god"].decision is Decision.KEEP
+    assert with_oceania["common/formable_countries:MSA_f"].decision is Decision.KEEP
+    assert with_oceania["events:flavor_tun.12"].decision is Decision.KEEP
+
+    # realm_donors accepts 1444 holding counts when check_holdings is False.
+    setup = (
+        "countries = { countries = {\n"
+        "  ETH = { capital = ankober own_control_core = { ankober axum lalibela } }\n"
+        "} }\n"
+    )
+    donors = realm_donors(setup, BY_TAG["ETH"], check_holdings=False)
+    assert donors.keys == ("ankober", "axum", "lalibela")
+    assert donors.fields == (("own_control_core", 3),)
+
+    # Non-ASCII letters keep words whole so e.g. Dündar does not split into D + ndar.
+    words = referenced_words(
+        "main_menu/setup/1337/05_characters.txt", "first_name = { name = Dündar }"
+    )
+    assert "ndar" not in words

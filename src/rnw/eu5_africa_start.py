@@ -1051,11 +1051,11 @@ def _realm_site(  # noqa: PLR0913 - the land, the realm, the ground and what is 
     raise AfricanStartError(message)
 
 
-def realm_donors(text: str, row: RealmRow) -> RealmDonors:
-    """The land ``row``'s realm owns in the installed 1337 start; it must match the table."""
+def realm_donors(text: str, row: RealmRow, *, check_holdings: bool = True) -> RealmDonors:
+    """The land ``row``'s realm owns in the installed start; ``check_holdings`` checks 1337's."""
     block = _countries(text).block(row.tag)
     if block is None:
-        message = f"The installed 1337 start is missing {row.name} ({row.tag})"
+        message = f"The installed start is missing {row.name} ({row.tag})"
         raise AfricanStartError(message)
     seen: set[str] = set()
     fields: list[tuple[str, int]] = []
@@ -1066,10 +1066,11 @@ def realm_donors(text: str, row: RealmRow) -> RealmDonors:
             if fresh:
                 fields.append((entry.key, len(fresh)))
                 seen.update(fresh)
-    if len(seen) != row.holdings or row.capital not in seen:
+    bad_count = len(seen) != row.holdings if check_holdings else not seen
+    if bad_count or row.capital not in seen:
         message = (
             f"{row.name} should hold {row.holdings} locations with {row.capital} among them "
-            f"in the installed 1337 start, not {len(seen)}"
+            f"in the installed start, not {len(seen)}"
         )
         raise AfricanStartError(message)
     return RealmDonors(tuple(sorted(seen)), tuple(fields))

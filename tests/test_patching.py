@@ -333,7 +333,7 @@ def test_a_mark_on_a_place_a_rename_and_files_changed_since_are_refused_with_the
     assert said.key == "patch.names"
     with pytest.raises(patching.PatchError) as error:
         _ = service.patch(_version(request, parent, {PLACE: "iron"}))
-    assert str(error.value).startswith("1 of your marks")
+    assert str(error.value).startswith("1 marks are on special resource locations")
     folders = sorted(path.name for path in (request.data / "generated").iterdir())
     assert folders == [library.folder(request.data, parent).name]
     seed = library.folder(request.data, parent) / parent.folder / "seed.txt"

@@ -42,7 +42,7 @@ def test_the_window_speaks_the_language_it_is_given() -> None:
     window.set_language("russian")
     assert window.language() == "russian"
     assert window.text("cancel") != window.STRINGS["cancel"]
-    assert window.stage_text("natives") != "Founding native societies"
+    assert window.stage_text("natives") != "Generating native societies"
     window.set_language("klingon")
     assert window.language() == "english"
     assert window.text("cancel") == "Cancel"

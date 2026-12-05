@@ -503,7 +503,7 @@ def test_a_world_is_made_by_the_current_epoch_unless_another_is_asked_for(tmp_pa
 def test_an_epoch_must_be_the_one_the_code_is_stamped_with(tmp_path: Path) -> None:
     export = FakeExport()
     request = replace(_request(tmp_path, install=False), algorithm=61)
-    with pytest.raises(install.InstallError, match="stamped with release"):
+    with pytest.raises(install.InstallError, match="stamped for"):
         _ = generate(request, Progress(), export)
     assert export.calls == []
 
@@ -542,10 +542,10 @@ def test_a_world_without_a_record_or_a_bundle_cannot_be_checked(tmp_path: Path) 
     """Both are errors that say why, not a pass."""
     export = FakeExport()
     world, game = _checked(tmp_path, export)
-    with pytest.raises(service.CheckError, match="no reproducibility record"):
+    with pytest.raises(service.CheckError, match="No reproducibility record"):
         _ = service.check(replace(world, record=None), game=game, data=tmp_path / "data")
     (library.folder(tmp_path / "data", world) / "manifest.json").unlink()
-    with pytest.raises(service.CheckError, match="no longer the ones"):
+    with pytest.raises(service.CheckError, match="no longer match"):
         _ = service.check(world, game=game, data=tmp_path / "data", exporter=export)
 
 

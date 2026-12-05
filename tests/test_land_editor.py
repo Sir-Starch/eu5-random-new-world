@@ -390,8 +390,8 @@ def test_the_reports_are_told_worst_first_in_the_players_words() -> None:
     assert good[0].says() == text("editor.check.land", share="32.1")
     refused = say_report({**base, "land": 10, "refusal": "share"})
     assert [(line.level, line.key) for line in refused] == [("error", "editor.check.share")]
-    assert "5 %" in refused[0].says()
-    assert "12.5 %" in refused[0].says()
+    assert "5%" in refused[0].says()
+    assert "12.5%" in refused[0].says()
     messy = say_report({**base, "kept": 80, "specks": 3, "islands": 2})
     assert [line.key for line in messy] == [
         "editor.check.dropped",

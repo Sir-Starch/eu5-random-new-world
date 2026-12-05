@@ -525,7 +525,7 @@ class Controller:
 
     def set_continent(self, key: str, *, enabled: bool) -> None:
         """Change one continent's switch without resetting the others' settings."""
-        if key not in {"america", *REGIONAL_PRESETS} or self.scenario() != scenarios.VANILLA_CODE:
+        if key not in {"america", *REGIONAL_PRESETS}:
             return
         current = self.continent_selection()
         if current[key] == enabled:
@@ -1012,20 +1012,6 @@ class Controller:
             _ = self.changes.pop("new_world.scenario", None)
         else:
             self.changes["new_world.scenario"] = number
-        if number != scenarios.VANILLA_CODE:
-            raw = self._continent_document()
-            _ = raw.pop("america", None)
-            for key in REGIONAL_PRESETS:
-                if key in raw:
-                    if raw[key] is not False:
-                        self._regional_drafts[key] = raw.pop(key)
-                    else:
-                        _ = raw.pop(key, None)
-            _ = raw.pop("sea_circumnavigation", None)
-            if raw:
-                self.other_changes["continents"] = raw
-            else:
-                _ = self.other_changes.pop("continents", None)
         self._changed()
 
     def set_value(self, key: str, number: int) -> None:

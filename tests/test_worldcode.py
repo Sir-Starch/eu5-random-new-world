@@ -96,7 +96,7 @@ def test_a_typing_mistake_is_found_by_the_check() -> None:
     for variant in broken:
         with pytest.raises(WorldCodeError):
             _ = decode("RNW1-" + variant)
-    with pytest.raises(WorldCodeError, match="starts with"):
+    with pytest.raises(WorldCodeError, match="must start with"):
         _ = decode("ABC-" + body)
     with pytest.raises(WorldCodeError, match="characters"):
         _ = decode("RNW1-UUUU-U")

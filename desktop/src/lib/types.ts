@@ -69,6 +69,7 @@ export interface NewState {
   has_scenario?: boolean;
   scenarios?: { code: number; key: string; label: string; year: number }[];
   scenario_about?: string;
+  scenario_warning?: string;
   sea_circumnavigation?: boolean | null;
   choices?: string[];
   regional_types: string[];

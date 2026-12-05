@@ -415,7 +415,7 @@ def test_a_whole_continent_is_the_first_draw_that_stands_clear_of_its_pictures_e
         return clear if draft else cut
 
     monkeypatch.setattr(fantasy_shape, "mask_land", refined)
-    with pytest.raises(fantasy_shape.FantasyShapeError, match="runs off the edge"):
+    with pytest.raises(fantasy_shape.FantasyShapeError, match="clips the edge"):
         _ = fantasy_shape.whole_land(domain, 7, PRESETS["fantasy"].new_world)
 
     # Every draw cut: refused, never laid cut.
@@ -424,5 +424,5 @@ def test_a_whole_continent_is_the_first_draw_that_stands_clear_of_its_pictures_e
         return cut
 
     monkeypatch.setattr(fantasy_shape, "mask_land", always_cut)
-    with pytest.raises(fantasy_shape.FantasyShapeError, match="runs off the edge"):
+    with pytest.raises(fantasy_shape.FantasyShapeError, match="clips the edge"):
         _ = fantasy_shape.whole_draw(7)

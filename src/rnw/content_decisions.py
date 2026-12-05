@@ -1261,10 +1261,44 @@ REGIONAL_TABLE: Final[Mapping[str, Verdict]] = dict(TABLE) | _regional_table()
 
 SCENARIO_TABLES: Final[Mapping[str, Mapping[str, Verdict]]] = {
     "1444": {
+        "common/formable_countries:AKO_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:AOT_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:CAZ_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:HII_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:HMZ_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:MIN_f": Verdict(REBIND, "culture"),
         "common/formable_countries:MLN_f": Verdict(KEEP, "country_gate"),
+        "common/formable_countries:MSA_f": Verdict(KEEP, "generic"),
+        "common/formable_countries:MTM_f": Verdict(KEEP, "generic"),
+        "common/formable_countries:OCE_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:POF_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:PYN_f": Verdict(REBIND, "culture"),
+        "common/formable_countries:VIT_f": Verdict(REBIND, "culture"),
+        "common/gods:ares_god": Verdict(KEEP, "name"),
+        "common/gods:athena_god": Verdict(KEEP, "name"),
         "common/historical_scores:hs_pachacuti": Verdict(NEUTRALIZE, "inert"),
+        "common/scripted_triggers:decline_of_majapahit_trigger": Verdict(KEEP, "generic"),
+        "events:flavor_tun.12": Verdict(KEEP, "positional"),
     }
 }
+
+
+def scenario_table(
+    scenario: str,
+    base: Mapping[str, Verdict],
+    *,
+    oceania_areas: bool = False,
+) -> Mapping[str, Verdict]:
+    """Decision table for ``scenario`` layered onto ``base``."""
+    extra = SCENARIO_TABLES.get(scenario)
+    if not extra:
+        return base
+    merged = {**base, **extra}
+    if scenario == "1444" and oceania_areas:
+        # In 1444, MLN is both a Mesoamerican tag and Melanesia's formable: rebind its territory
+        # only when Oceania itself is replaced.
+        merged["common/formable_countries:MLN_f"] = Verdict(REBIND, "culture")
+    return merged
 
 
 def decide(

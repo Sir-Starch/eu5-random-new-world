@@ -15,10 +15,10 @@ from typing import TYPE_CHECKING, Final
 from rnw.content_decisions import (
     KEEP,
     REGIONAL_TABLE,
-    SCENARIO_TABLES,
     TABLE,
     Verdict,
     decide,
+    scenario_table,
 )
 from rnw.content_inventory import (
     Consumer,
@@ -80,10 +80,11 @@ def check_decisions(  # noqa: PLR0913 - the installed programs and the replaced 
     overlay = from_game(game_dir)
     regional = footprint is not None
     base_table = table if table is not None else (REGIONAL_TABLE if regional else TABLE)
-    extra = SCENARIO_TABLES.get(overlay.scenario)
-    table = {**base_table, **extra} if extra else base_table
     if footprint is None:
         footprint = read_footprint(overlay)
+    table = scenario_table(
+        overlay.scenario, base_table, oceania_areas="fiji_area" in footprint.keys["area"]
+    )
     outside = sorted(set(removed_tags) - footprint.tags)
     if outside:
         name = "content" if regional else "American"

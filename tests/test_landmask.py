@@ -66,13 +66,13 @@ def test_a_picture_of_land_is_read_hashed_and_written_back_the_same() -> None:
 
 def test_a_picture_that_cannot_be_land_is_refused_with_the_reason() -> None:
     """Unreadable, too small, all sea, all land."""
-    with pytest.raises(LandMaskError, match="cannot be read"):
+    with pytest.raises(LandMaskError, match="Could not read image"):
         _ = landmask.from_bytes(b"not a picture")
-    with pytest.raises(LandMaskError, match="at least"):
+    with pytest.raises(LandMaskError, match="minimum"):
         _ = landmask.from_bytes(_picture(np.ones((10, 200), dtype=bool)))
-    with pytest.raises(LandMaskError, match="land; a world needs"):
+    with pytest.raises(LandMaskError, match="% land"):
         _ = landmask.from_bytes(_picture(np.zeros((100, 100), dtype=bool)))
-    with pytest.raises(LandMaskError, match="land; a world needs"):
+    with pytest.raises(LandMaskError, match="% land"):
         _ = landmask.from_bytes(_picture(np.ones((100, 100), dtype=bool)))
 
 
@@ -81,7 +81,7 @@ def test_a_file_is_read_from_disk(tmp_path: Path) -> None:
     path = tmp_path / "land.png"
     _ = path.write_bytes(_picture(_blob()))
     assert landmask.read(path).size == (96, 88)
-    with pytest.raises(LandMaskError, match="cannot be read"):
+    with pytest.raises(LandMaskError, match=r"Could not read missing\.png"):
         _ = landmask.read(tmp_path / "missing.png")
 
 
@@ -97,7 +97,7 @@ def test_the_picture_is_fitted_to_the_canvas_and_a_wrong_shape_says_what_is_righ
     assert abs(share - mask.land.sum() / mask.land.size) < 0.02
     same = landmask.fit(mask, (96, 88))
     assert np.array_equal(same, mask.land)
-    with pytest.raises(LandMaskError, match="Draw it in that proportion"):
+    with pytest.raises(LandMaskError, match="aspect ratio"):
         _ = landmask.fit(mask, (480, 880))
 
 
@@ -279,7 +279,7 @@ def test_the_code_holds_the_pictures_id_and_a_world_needs_the_picture_to_be_made
     plain = build_world(data, game)
     assert service.required_land_mask(data, plain) is None
     drawn_world = replace(plain, code=encode(code))
-    with pytest.raises(service.LandImageError, match="no longer has"):
+    with pytest.raises(service.LandImageError, match="missing from the library"):
         _ = service.required_land_mask(data, drawn_world)
     image = library.folder(data, drawn_world) / library.LAND_MASK
     _ = image.write_bytes(mask.png())

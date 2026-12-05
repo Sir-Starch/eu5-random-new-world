@@ -236,12 +236,12 @@ def test_the_export_refuses_edits_made_on_another_land() -> None:
     own = customs.edits({"rnw_loc_00001": "iron"}, {}, here)
     settings = build_settings("continents", {"custom": {"edits": own.id}})
     require_customs(settings, Customs(edits=own), 5)
-    with pytest.raises(NewWorldExportError, match="another land"):
+    with pytest.raises(NewWorldExportError, match="different landmass"):
         require_customs(settings, Customs(edits=own), 6)
     moved = build_settings(
         "continents", {"custom": {"edits": own.id}, "new_world": {"land_permille": 300}}
     )
-    with pytest.raises(NewWorldExportError, match="another land"):
+    with pytest.raises(NewWorldExportError, match="different landmass"):
         require_customs(moved, Customs(edits=own), 5)
 
 

@@ -168,6 +168,7 @@
             </select>
           </div>
           {#if n.scenario_about}<p class="hint">{n.scenario_about}</p>{/if}
+          {#if n.scenario_warning}<div class="msg warn"><Icon name="warning" /><p>{n.scenario_warning}</p></div>{/if}
         </div>
       {/if}
       {#each continentKeys as key (key)}
@@ -175,7 +176,7 @@
         {@const region = n?.regions[key]}
         <div class="continent" class:off={!enabled}>
           <div class="continent-head">
-            <Check checked={enabled} disabled={locked || (n?.scenario ?? 0) !== 0} label={t(`continent.${key}`)}
+            <Check checked={enabled} disabled={locked} label={t(`continent.${key}`)}
               onchange={(value) => app.call("set_continent", { key, value })} />
             {#if enabled && key === "america"}
               <select class="input type" aria-label={t("type")} title={t("type")} value={n?.choice} disabled={locked}

@@ -165,5 +165,5 @@ def test_edits_of_another_land_are_refused_with_a_key() -> None:
     with pytest.raises(CustomError, match="elsewhere"):
         custom_plan.check(plan, Customs(edits=customs.edits({}, {"elsewhere": "Name"}, "landkey")))
     sea = next(cell for cell in plan.cells if cell.kind is CellClass.SEA)
-    with pytest.raises(CustomError, match="ordinary land"):
+    with pytest.raises(CustomError, match="non-land or missing"):
         custom_plan.check(plan, Customs(edits=customs.edits({sea.key: "iron"}, {}, "landkey")))

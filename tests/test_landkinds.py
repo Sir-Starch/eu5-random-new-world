@@ -262,7 +262,7 @@ def test_a_marked_lake_that_opens_to_the_sea_is_refused() -> None:
     domain, drawn = _island()
     lake = np.zeros(domain.shape, dtype=bool)
     lake[150:190, 60:140] = True
-    with pytest.raises(LandMaskError, match="opens to the sea"):
+    with pytest.raises(LandMaskError, match="touches the open sea"):
         _ = generate_new_world(
             domain, seed=5, settings=SMALL, drawn=drawn & ~lake, lakes_drawn=lake, sizes=SIZES
         )

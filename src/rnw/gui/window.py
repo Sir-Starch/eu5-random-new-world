@@ -987,6 +987,11 @@ class MainWindow(QMainWindow):
         self.scenario_hint.setWordWrap(True)
         self.scenario_hint.setStyleSheet(MUTED)
         layout.addRow(self.scenario_hint)
+        self.scenario_warning: QLabel = QLabel()
+        self.scenario_warning.setWordWrap(True)
+        self.scenario_warning.setFrameShape(QFrame.Shape.StyledPanel)
+        self.scenario_warning.setMargin(8)
+        layout.addRow(self.scenario_warning)
 
     def _continents(self) -> QGroupBox:
         group = QGroupBox(text("continent.title"))
@@ -2232,6 +2237,7 @@ class MainWindow(QMainWindow):
     def _refresh_african_options(
         self, settings: RegionalSettings, *, enabled: bool, busy: bool
     ) -> None:
+        vanilla_scenario = self.controller.scenario() == scenarios.VANILLA_CODE
         for name, policy in (("morocco", settings.morocco), ("mamluks", settings.mamluks)):
             if policy is None:
                 continue
@@ -2239,8 +2245,9 @@ class MainWindow(QMainWindow):
             _ = combo.blockSignals(True)  # noqa: FBT003 - Qt synchronization
             combo.setCurrentIndex(combo.findData(policy.value))
             _ = combo.blockSignals(False)  # noqa: FBT003 - Qt synchronization
-            combo.setVisible(enabled)
-            label.setVisible(enabled)
+            shown = enabled and (name != "morocco" or vanilla_scenario)
+            combo.setVisible(shown)
+            label.setVisible(shown)
             combo.setEnabled(not busy)
         for box, checked in (
             (self.asia_connection, settings.require_asia_connection),
@@ -2286,6 +2293,12 @@ class MainWindow(QMainWindow):
         _ = self.scenario_choice.blockSignals(False)  # noqa: FBT003 - Qt synchronization
         self.scenario_choice.setEnabled(not busy)
         self.scenario_hint.setText(text(f"scenario.{scenario_spec.key}.about"))
+        has_warning = scenario_visible and scenario_spec.workshop_id is not None
+        self.scenario_warning.setVisible(has_warning)
+        if has_warning:
+            self.scenario_warning.setText(
+                text("scenario.mod_warning", mod=text(f"scenario.{scenario_spec.key}"))
+            )
         return scenario
 
     def _refresh_regional_section(self, name: str, *, enabled: bool, busy: bool) -> None:
@@ -2338,7 +2351,7 @@ class MainWindow(QMainWindow):
                 row.show(controls.type_shows(row.control, settings.preset))
 
     def _refresh_regions(self, *, busy: bool) -> None:
-        scenario = self._refresh_scenario(busy=busy)
+        _ = self._refresh_scenario(busy=busy)
         selection = self.controller.continent_selection()
         america = selection["america"]
         circumnavigation = self.controller.sea_circumnavigation()
@@ -2358,7 +2371,7 @@ class MainWindow(QMainWindow):
             _ = switch.blockSignals(True)  # noqa: FBT003 - Qt synchronization
             switch.setChecked(enabled)
             _ = switch.blockSignals(False)  # noqa: FBT003 - Qt synchronization
-            switch.setEnabled(not busy and scenario == scenarios.VANILLA_CODE)
+            switch.setEnabled(not busy)
             if name != "america":
                 self._refresh_regional_section(name, enabled=enabled, busy=busy)
 

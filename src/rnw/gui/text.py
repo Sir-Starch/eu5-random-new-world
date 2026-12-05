@@ -41,49 +41,46 @@ STRINGS: Final[dict[str, str]] = {
     "continent.mamluks.damascus": "Independent Sultanate of Damascus",
     "continent.realms": "African realms",
     "continent.realms.about": (
-        "A kept realm keeps its real name, ruler, people and events on generated land."
+        "Preserves the vanilla name, ruler, people, and events on generated land."
     ),
-    "continent.africa.asia_connection": "Require a land connection to Asia",
+    "continent.africa.asia_connection": "Require land connection to Asia",
     "continent.africa.asia_connection.info": (
-        "Africa can meet Asia anywhere along the Arabian shore or at the original land border. "
-        "With this option off, the seed can also leave Africa separated by sea."
+        "Africa can connect to Asia along the Arabian coast or at the original border. "
+        "When off, Africa may be separated by sea."
     ),
-    "continent.africa.asia_connection.vanilla": "Require a connection at the original land border",
+    "continent.africa.asia_connection.vanilla": "Require original Africa–Asia border",
     "continent.africa.asia_connection.vanilla.info": (
-        "A land connection at the original Africa–Asia border satisfies the requirement. "
-        "The seed may add another connection along the Arabian shore. Recommended when keeping "
-        "the Mamluks so their African and Asian holdings can stay connected."
+        "Requires a land bridge at the original Sinai border (extra Arabian connections may "
+        "still appear). Recommended when keeping the Mamluks."
     ),
-    "continent.africa.iberia_connection": "Allow a land connection to Iberia (no strait)",
-    "continent.africa.iberia_connection.about": "The Mediterranean can become an inland sea",
+    "continent.africa.iberia_connection": "Allow land bridge to Iberia (no strait)",
+    "continent.africa.iberia_connection.about": "Can close the Strait of Gibraltar",
     "continent.africa.iberia_connection.info": (
-        "Some worlds join Africa to Iberia by land where the Strait of Gibraltar is. "
-        "The Mediterranean then has no way out to the Atlantic, and its ports cannot reach "
-        "the New World by sea. Without this option Iberia always keeps the strait. If "
-        "\u201cKeep a sea route around the world\u201d is on and the world has no other route, "
-        "a narrow channel is cut elsewhere through the generated land."
+        "Allows Africa to connect to Iberia by land at Gibraltar, enclosing the Mediterranean "
+        "so its ports cannot reach the ocean. When off, the strait stays open. If "
+        "\u201cKeep a sea route around the world\u201d is on and no other route exists, "
+        "a narrow channel is cut elsewhere."
     ),
-    "continent.africa.iberia_connection.required": "Require the land connection to Iberia",
+    "continent.africa.iberia_connection.required": "Require land bridge to Iberia",
     "continent.sea_circumnavigation": "Keep a sea route around the world",
     "control.natives.turbulence_permille": "Historical turbulence",
     "control.natives.turbulence_permille.about": (
-        "How often conflict and political change occur during "
-        "the three centuries before the campaign."
+        "Frequency of conflicts and political shifts during the three centuries before 1337."
     ),
     "quick.turbulence": "Historical turbulence",
-    "quick.turbulence.about": "Conflict and political change before 1337.",
+    "quick.turbulence.about": "Conflicts and political shifts before 1337.",
     "quick.turbulence.calm": "Calm",
     "quick.turbulence.varied": "Varied",
     "quick.turbulence.turbulent": "Turbulent",
     "undo_roll": "Undo roll",
-    "task.undo": "Restoring the previous version",
-    "task.reroll": "Making a new version…",
+    "task.undo": "Restoring previous version…",
+    "task.reroll": "Creating new version…",
     "copy_tag": "Copy tag",
-    "copy_picture": "Copy picture",
-    "destination.library": "Keep the mod in the library",
-    "destination.mod": "Copy the mod to a folder",
+    "copy_picture": "Copy image",
+    "destination.library": "Save to library",
+    "destination.mod": "Export mod to folder",
     "destination.world": "World file only",
-    "destination_choose": "Choose destination...",
+    "destination_choose": "Choose destination…",
     "destination_missing": "Choose where to save this world first.",
     "tab.notes": "Notes",
     "starred": "Favourite",
@@ -91,38 +88,36 @@ STRINGS: Final[dict[str, str]] = {
     "notes_hint": "Notes about this world (up to 16,384 characters)",
     "save_notes": "Save notes",
     "notes_saved": "Notes saved.",
-    "candidates": "Choose a continent...",
+    "candidates": "Choose a continent…",
     "candidates_hint": (
-        "Preview six continent sketches before making a world. This reveals their land. "
-        "Pick one to use its seed and settings, or add the ones you like to the queue. "
-        "A final coastline can shift slightly as locations are formed."
+        "Preview six continent sketches before generating. This reveals their terrain. "
+        "Select one to use its seed and settings, or add favorites to the queue. "
+        "Final coastlines may shift slightly when locations are generated."
     ),
     "candidate_item": "{number} · {land:g}% land\nSeed {seed}",
     "enqueue": "Add to queue",
     "run_queue": "Run queue",
     "clear_queue": "Clear queue",
     "queue_empty": "Add a world to the queue first.",
-    "queue_count": "{count} pending",
-    "queue_added": "Added to the queue: seed {seed}.",
-    "queue_duplicate": "This world is already in the queue or being made.",
-    "queue_follows": "The queue starts by itself when the world being made is done.",
-    "queue_remove": "Remove from the queue",
-    "queue_making": "Being made now",
-    "queue_failed_count": "{count} could not be made",
+    "queue_count": "{count} queued",
+    "queue_added": "Added to queue: seed {seed}.",
+    "queue_duplicate": "This world is already queued or generating.",
+    "queue_follows": "The queue starts automatically when the current generation finishes.",
+    "queue_remove": "Remove from queue",
+    "queue_making": "Generating",
+    "queue_failed_count": "{count} failed",
     "queue_failed_hint": (
-        "A world that could not be made stays in the queue with its error, and the next one "
-        "starts. Run the queue to try it again, or remove it."
+        "Failed worlds stay in the queue with their errors while the next one starts. "
+        "Run the queue to retry, or remove them."
     ),
-    "queue_all_failed": "None of the {count} worlds could be made. The last error: {message}",
-    "finished_queue_failed": (
-        "Done in {seconds} s. {count} could not be made; they stay in the queue with their errors."
-    ),
+    "queue_all_failed": "All {count} worlds failed. Last error: {message}",
+    "finished_queue_failed": ("Done in {seconds} s. {count} failed (kept in queue with errors)."),
     # -- the game, the profile and the settings dialog --
     "game": "Game",
     "profile": "Profile",
     "language": "Language",
-    "language.game": "As the game: {language}",
-    "language.restart": "The generator speaks the new language from its next start.",
+    "language.game": "Match game ({language})",
+    "language.restart": "Takes effect on next launch.",
     "browse": "Browse…",
     "settings": "Settings…",
     "settings_title": "Settings",
@@ -133,101 +128,84 @@ STRINGS: Final[dict[str, str]] = {
     "new_tab.queued": "Save and play · {count} queued",
     "world_identity": "Seed and world code",
     "land_tools": "Land sources and previews",
-    "output": "Where to save",
+    "output": "Output",
     "output_hint": (
-        "Every world stays in your library. Add its mod to EU5 now, keep it for later, "
-        "or save a copy to another folder. A world file contains the recipe and maps."
+        "Every world is saved in your library. You can add its mod to EU5 now, keep it for "
+        "later, or export a copy. World files store the recipe and preview maps."
     ),
-    "queue_title": "Generate several worlds",
+    "queue_title": "Batch generation",
     "queue_hint": (
         "Add the current settings to the queue, then change the seed or options for the next "
-        "world. While a world is being made you can prepare and add the next ones: the queue "
-        "goes on by itself. Otherwise, run the queue when you have added everything."
+        "world. You can keep adding worlds during generation; the queue runs them in order."
     ),
     "progress_details": "Show stage details",
-    "retry_new_seed": "Generate with a new seed",
+    "retry_new_seed": "Retry with new seed",
     "generation_unsupported_build": (
         "This version of Random New World does not support the installed EU5 map files. "
         "Update the generator or switch to a supported EU5 version."
     ),
-    "generation_sea_error": (
-        "The generator could not build a consistent ocean for this world. "
-        "Technical detail: {detail}"
-    ),
+    "generation_sea_error": ("Could not build a consistent ocean layout. Details: {detail}"),
     "generation_file_error": (
-        "The generator could not read or write a file. Check its location, permissions and "
-        "available disk space. Technical detail: {detail}"
+        "Could not read or write a file. Check path, permissions, and disk space. Details: {detail}"
     ),
     "generation_location_limit": (
-        "This world has {count} locations, above the safety limit of {limit}. "
-        "Increase the land or sea location size in Advanced, or try a different seed."
+        "This world has {count} locations, exceeding the safety limit of {limit}. "
+        "Increase land or sea location size in Advanced, or try another seed."
     ),
-    "generation_river_error": (
-        "The generator could not draw a valid river network for this world. "
-        "Technical detail: {detail}"
-    ),
-    "generation_unexpected_error": (
-        "An unexpected error stopped world generation. Technical detail: {detail}"
-    ),
+    "generation_river_error": ("Could not build a valid river network. Details: {detail}"),
+    "generation_unexpected_error": ("Unexpected error during generation. Details: {detail}"),
     "generation_install": "The finished mod will be added to your EU5 profile.",
-    "generation_keep": "The finished world will stay in your library.",
+    "generation_keep": "The finished world will be saved in your library.",
     "generation_copy": "The finished mod will be copied to the selected folder.",
     "generation_file": "The world file will be saved to the selected destination.",
     "visibility": "Before you play",
     "world_visibility_hint": (
-        "Applies to this world only. Updates its mod picture and country-selection map "
-        "without generating it again. To reload the change in EU5, close and reopen the "
-        "Mods manager from the main menu."
+        "Applies to this world only. Updates its mod thumbnail and country-selection map "
+        "without regenerating. Reopen the Mods manager from EU5's main menu to reload."
     ),
     "visibility_updated": (
-        "This world's visibility was updated. Close and reopen the Mods manager from "
-        "the main menu to reload it in EU5."
+        "Visibility updated. Reopen the Mods manager from EU5's main menu to reload."
     ),
     "tab.tools": "Versions and files",
-    "world_versions": "Create a version",
+    "world_versions": "Create version",
     "world_share": "Share and export",
-    "world_details": "World details and checks",
+    "world_details": "Details and verification",
     "close": "Close",
     "game_line": "EU5 build {build} · {game}",
     "game_line_unknown": "EU5 · {game}",
     "profile_line": "Profile · {profile}",
     "game_missing": (
-        "EU5 was not found. You can still open world files and look at their maps here; making "
-        "a world needs the game's own files. Open Settings and choose its folder."
+        "EU5 not found. You can still open world files and view maps, but generating worlds "
+        "requires the game files. Set the EU5 folder in Settings."
     ),
     "profile_missing": (
-        "No EU5 profile was found. Start the game once so it creates one, or choose its "
-        "folder in Settings."
+        "EU5 profile not found. Launch the game once to create it, or set the profile folder "
+        "in Settings."
     ),
-    "not_a_game": "That folder is not an EU5 installation (game/in_game/map_data is missing).",
-    "not_a_profile": "That folder does not exist.",
+    "not_a_game": "Not a valid EU5 folder (missing game/in_game/map_data).",
+    "not_a_profile": "Folder does not exist.",
     # The box is "covered" where the stored preference (`show_new_world`) says "shown": checked
     # means the New World is hidden, which is the default.
     "lobby_cover": "Terra Incognita in the lobby",
-    "lobby_cover_about": "Hides the generated lands before you play",
+    "lobby_cover_about": "Hides generated lands before you play",
     "lobby_cover_hint": (
-        "Covers the generated continents as terra incognita on the country-selection map and in "
-        "this world's pictures, so that you do not see them before you play. Unchecked, they "
-        "are shown there. You can change this later on the world's page without generating it "
-        "again."
+        "Hides generated continents under terra incognita on the country-selection map and "
+        "preview images until you play. You can change this later without regenerating."
     ),
     "about_generator": (
-        "Random New World generates new continents for EU5: America, Africa and Oceania, alone "
-        "or together. Every world it makes is a complete "
-        "mod of its own: tick it in your playset to play it. Share its code or world file. "
-        "This generator does not need to be enabled."
+        "Generates new continents for EU5: America, Africa, and Oceania, separately or together. "
+        "Each generated world is a standalone mod—enable it in your playset to play, or share its "
+        "code or world file. This generator does not need to be enabled."
     ),
     "about": "About…",
     "about_title": "About Random New World",
     "about_tip": "About this application",
     "about_subtitle": "Procedural continent generator for Europa Universalis V",
     "about_description": (
-        "Random New World generates genuine procedural geography, climates, "
-        "biomes, rivers, societies, and native empires for the continents of Europa "
-        "Universalis V that you choose (America, Africa, Oceania), and keeps the rest of the "
-        "world as the game has it.\n\n"
-        "Every generated world is a complete, self-contained mod: enable it in your "
-        "playset to play. Share its world code or export file."
+        "Generates new geography, climates, rivers, and societies for your chosen continents "
+        "(America, Africa, or Oceania), keeping the rest of the EU5 world intact.\n\n"
+        "Each world is a standalone mod: enable it in your playset to play, or share its world "
+        "code or export file."
     ),
     "about_author": "Author",
     "about_license": "Licence",
@@ -246,126 +224,119 @@ STRINGS: Final[dict[str, str]] = {
     "new_world": "New world",
     "new_world_running": "New world · {percent} %",
     "world_line": "{when} · {place}",
-    "list.in_game": "in the game",
-    "list.kept": "not in the game",
+    "list.in_game": "in game",
+    "list.kept": "in library",
     "list.code_only": "code only",
     "stray_name": "Unregistered world",
-    "stray_line": "{folder} · in the game",
+    "stray_line": "{folder} · in game",
     # -- a new world --
     "type": "World type",
     "type.supercontinent": "Supercontinent",
-    "type.supercontinent.about": "One great landmass with a few islands.",
+    "type.supercontinent.about": "One large landmass with a few islands.",
     "type.continents": "Continents",
     "type.continents.about": (
-        "Large continents, often joined by isthmuses as the Americas are, and islands."
+        "Large continents, often joined by isthmuses, plus surrounding islands."
     ),
     "type.small_continents": "Small continents",
     "type.small_continents.about": "Three or four separate continents of similar size.",
     "type.archipelago": "Archipelago",
-    "type.archipelago.about": "Five to eleven large islands and many small ones: a world of ships.",
+    "type.archipelago.about": "Five to eleven large islands and many smaller ones.",
     "control.new_world.wall_allow_gaps": ("Allow gaps in the wall"),
     "control.new_world.wall_allow_gaps.about": (
-        "Let the density field form islands and sea passages. Disable to require a "
-        "continuous land core. Land amount, scale and coastal irregularity shape the "
-        "result."
+        "Allows sea passages and islands to split the wall. Turn off for a continuous landmass."
     ),
     "type.wall": "The Wall",
     "type.wall.about": (
-        "A straight north-south continent with a mountain spine and side land. Procedural "
-        "shores may form islands and narrow straits when gaps are allowed."
+        "A north-south continent with a central mountain range. May break into islands and "
+        "straits when gaps are allowed."
     ),
     "group.wall": "The Wall",
     "control.new_world.wall_width_permille": "Wall width",
     "control.new_world.wall_width_permille.about": (
-        "Maximum width as a share of the canvas. The Wall takes its land out of the Land amount "
-        "first, so a wider Wall leaves less for the continents beside it, down to a few islands."
+        "Maximum width as a share of the generation area. Uses the Land budget first, leaving "
+        "less room for side continents."
     ),
     "control.new_world.wall_position_permille": "Wall position",
     "control.new_world.wall_position_permille.about": (
-        "Position from west to east. The Wall goes around protected islands in its way."
+        "West-to-east position. Curves around protected islands in its path."
     ),
     "control.new_world.wall_coast_permille": "Coastal irregularity",
     "control.new_world.wall_coast_permille.about": (
-        "Strength of bays, islands and coastal variation within the straight continental envelope."
+        "Strength of bays, peninsulas, and coastal islands along the wall."
     ),
     "control.new_world.wall_ridge_permille": "Mountain spine",
-    "control.new_world.wall_ridge_permille.about": "Height of the longitudinal mountain chain.",
+    "control.new_world.wall_ridge_permille.about": "Height of the longitudinal mountain range.",
     "type.omerika": "Omerika",
     "type.omerika.about": (
-        "A familiar New World, reimagined. Same general shape, entirely different geography."
+        "Follows the general outline of the real Americas, with new coastlines, terrain, "
+        "rivers, and societies."
     ),
     "type.fantasy": "Fantasy continent",
     "type.fantasy.about": (
-        "A continent invented for this world, with the ragged coasts, inland seas and island "
-        "chains of a hand-drawn fantasy map, as large as fits its area. Inventing it takes about "
-        "half a minute."
+        "Generates a hand-drawn style landmass with jagged coasts and inland seas sized to "
+        "the continent's area. Takes about 30 seconds."
     ),
     "group.omerika": "Omerika",
     "control.new_world.template_permille": "Likeness to the Americas",
     "control.new_world.template_permille.about": (
-        "How closely the land follows the layout of the real Americas, North and South America "
-        "joined by an isthmus. A low value leaves a loose echo; a high one keeps the places and "
-        "sizes of the continents. Coasts, seas, mountains and rivers are new at any value."
+        "How closely the landmass matches North and South America. Low values keep only a rough "
+        "outline; high values preserve continent positions and sizes. Coastlines, terrain, and "
+        "rivers are always generated."
     ),
     "group.fantasy": "Fantasy land",
     "control.new_world.fantasy_permille": "Fantasy shape",
     "control.new_world.fantasy_permille.about": (
-        "Gives the continent the outline of a fantasy continent invented for this world: ragged "
-        "coasts, inland seas, island chains. Low values only hint at it; at 100 % the coast "
-        "follows it. The world type still decides how much land there is, so islands stay "
-        "islands and gather inside the outline. Inventing it takes about half a minute."
+        "Blends the coastline toward a generated fantasy landmass shape. Low values only hint "
+        "at it; 100% follows it closely while keeping the world type's land amount. Takes about "
+        "30 seconds."
     ),
     "type.islands": "Scattered islands",
-    "type.islands.about": "A sea full of small islands, with no great landmass.",
+    "type.islands.about": "Scattered small islands with no major continents.",
     "type.random": "Random",
     "type.random.about": (
-        "One of the world types, drawn at random when chosen and at each press of Random. "
-        "The Advanced values are those of the type drawn."
+        "Picks a world type at random when selected or when Random is clicked, using that "
+        "type's Advanced settings."
     ),
     "type.chaos": "Total Chaos",
     "randomize_settings": "Randomize settings again",
-    "randomize_settings.about": "Draw a new world type and Advanced settings, keeping the seed.",
+    "randomize_settings.about": (
+        "Randomize world type and Advanced settings while keeping the seed."
+    ),
     "type.chaos.about": (
-        "A world type drawn at random when chosen, and every Advanced value drawn at random "
-        "within its playable range."
+        "Picks a random world type and randomizes every Advanced setting within its playable range."
     ),
     "quick": "World basics",
-    "quick_hint": "Choose the broad balance here. Advanced offers exact values.",
+    "quick_hint": "Set the overall balance here, or fine-tune values in Advanced.",
     "quick.custom": "custom",
     "quick.land": "Land",
     "quick.land.about": (
-        "How much of the continent's area is land. More land makes the locations a little "
-        "larger, so the world stays within the 32,000 locations EU5 takes."
+        "Share of the continent's area covered by land. More land slightly increases location "
+        "sizes to stay within EU5's 32,000-location limit."
     ),
     "quick.land.little": "Little",
     "quick.land.normal": "Normal",
     "quick.land.much": "Much",
     "quick.peoples": "Native peoples",
-    "quick.peoples.about": (
-        "How many peoples live on the continent, and how many centres of culture."
-    ),
+    "quick.peoples.about": ("Number of native peoples and cultural hearths."),
     "quick.peoples.few": "Few",
     "quick.peoples.normal": "Normal",
     "quick.peoples.many": "Many",
     "quick.states": "Native states",
-    "quick.states.about": (
-        "How much of the inhabited land is held by organized states rather than tribes."
-    ),
+    "quick.states.about": ("Share of inhabited land held by settled states rather than tribes."),
     "quick.states.few": "Few",
     "quick.states.normal": "Normal",
     "quick.states.many": "Many",
     "quick.empires": "Extraordinary peoples",
     "quick.empires.about": (
-        "Chance of an extraordinary trajectory around each cultural hearth. History determines "
-        "whether a great empire, sea league, highland confederation, divided realm or sacred "
-        "centre takes shape and survives until 1337."
+        "Chance for a major realm (great empire, sea league, highland confederation, divided "
+        "realm, or sacred centre) to form around a cultural hearth and survive to 1337."
     ),
     "quick.empires.never": "Never",
     "quick.empires.seldom": "Seldom",
     "quick.empires.sometimes": "Sometimes",
     "quick.empires.often": "Often",
     "quick.wealth": "Gold and silver",
-    "quick.wealth.about": "How often gold, silver, gems and pearls occur.",
+    "quick.wealth.about": "Frequency of gold, silver, gems, and pearls.",
     "quick.wealth.scarce": "Scarce",
     "quick.wealth.normal": "Normal",
     "quick.wealth.rich": "Rich",
@@ -374,179 +345,157 @@ STRINGS: Final[dict[str, str]] = {
     "code": "World code",
     "copy": "Copy",
     "paste": "Paste",
-    "code_hint": "Paste a world code to get the same world, made by a generator of the same kind.",
+    "code_hint": "Paste a world code to recreate the same world with a matching generator version.",
     "other_version": (
-        "This code was made by generator {made}; this is {current}, which makes a different "
-        "world from it. Generator {made} makes the original."
+        "Created with generator {made} (running {current}). Recreating the exact original "
+        "requires {made}."
     ),
-    "other_changes": "This code also changes settings the window does not show; they are kept.",
-    "needs_land_image": (
-        "This world is drawn on a land image. Choose the image with Land from an image."
-    ),
+    "other_changes": "This code includes hidden settings; they are preserved.",
+    "needs_land_image": ("This world uses a custom land image. Select it via Land from an image."),
     "land_image": "Land from an image…",
     "land_image_tip": (
-        "Build the world on land you drew or made elsewhere: a picture with white for land and "
-        "black for sea, in the proportions of the New World's area. Colours mark the ground: "
-        "brown for mountains, gold for highlands, light green for lowlands and blue for lakes. "
-        "The rest is generated on it."
+        "Generate a world from your own image: white for land, black for sea, matching the New "
+        "World's aspect ratio. Optional colors: brown = mountains, gold = highlands, light green = "
+        "lowlands, blue = lakes."
     ),
     "land_template": "Save template…",
     "land_template_tip": (
-        "Write a picture of the area the New World can fill, from your game's map, to draw "
-        "your land on in any program: paint land white, or in the ground colours of Land from "
-        "an image. The lighter grey is the game's Americas and the darker grey the Old World's "
-        "island groups."
+        "Export a template image of the playable area to draw in an external editor. Paint land "
+        "white (or use the terrain colors from Land from an image). Light grey marks the vanilla "
+        "Americas; dark grey marks Old World islands."
     ),
-    "task.template": "Drawing the template…",
-    "task.fantasy": "Inventing a fantasy continent…",
-    "land_image_chosen": "The land is drawn in an image ({id}).",
-    "land_image_of": "The land of {continent} is drawn in an image ({id}).",
-    "land_image_clear": "Back to generated land",
-    "land_image_title": "Choose the land image",
-    "land_image_files": "Pictures (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)",
-    "map.kept": "Lands kept from the game",
+    "task.template": "Generating template…",
+    "task.fantasy": "Generating fantasy landmass…",
+    "land_image_chosen": "Using custom land image ({id}).",
+    "land_image_of": "Using custom land image for {continent} ({id}).",
+    "land_image_clear": "Use procedural land",
+    "land_image_title": "Choose land image",
+    "land_image_files": "Images (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)",
+    "map.kept": "Vanilla lands",
     "map.kept_tip": (
-        "Land this world keeps as the game has it, shown so you can see where the generated "
-        "continents lie; the generator did not make it, so the map has nothing more of it."
+        "Unchanged vanilla regions shown for geographic reference. No generated details are "
+        "recorded for these lands."
     ),
     "sketch.open": "Sketch continents…",
     "sketch.open_tip": (
-        "Sketch the continents switched on six times, each with a new seed, and choose the one "
-        "you like. A sketch shows the land the world will have; it takes a little while."
+        "Generate six quick continent previews with different seeds and pick your favorite. "
+        "Takes a few seconds."
     ),
-    "editor.real_americas": "America keeps the game's own land, so there is nothing to draw.",
-    "editor.not_drawn": "{continent} is not generated in this world, so there is nothing to draw.",
+    "editor.real_americas": "America uses vanilla geography and cannot be edited.",
+    "editor.not_drawn": "{continent} is not set to generate in this world.",
     "editor.continent": "Continent",
-    "editor.continent_tip": "Draw the land of {continent}",
+    "editor.continent_tip": "Draw landmass for {continent}",
     "editor.sketch_composed": (
-        "With other continents switched on, a sketch shows the whole world: choose one with "
-        "Sketch continents on the new world's page, and the editor offers its land of this "
-        "continent to start from."
+        "When multiple continents are enabled, sketches show the full world. Pick one via "
+        "Sketch continents to use its landmass as a starting layer here."
     ),
-    "editor.composed_start": "The sketch you chose",
-    "editor.world": "In the world",
+    "editor.composed_start": "Selected sketch",
+    "editor.world": "World position",
     "editor.world_tip": (
-        "The frame is the sheet you draw {continent} on, on the game's map: the grey inside it is "
-        "the area your land fills."
+        "Shows where the {continent} canvas sits on the world map. Grey marks the playable area."
     ),
     "editor.world_tip_others": (
-        "The frame is the sheet you draw {continent} on, on the game's map: the lighter grey "
-        "inside it is the area your land fills. The darker grey marks the other continents this "
-        "world generates; sketch continents to see them in place."
+        "Shows where the {continent} canvas sits on the world map. Light grey is its playable "
+        "area; dark grey marks other generated continents. Sketch continents to preview them."
     ),
     "editor.world_sketch": (
-        "The frame is the sheet you draw {continent} on, shown on the sketch you chose: the other "
-        "continents are as it drew them, and what you draw here replaces the land the sketch gave "
-        "this continent."
+        "Shows the {continent} canvas over your selected sketch. Other continents stay as "
+        "sketched while your drawing replaces {continent}."
     ),
     "editor.open": "Land editor…",
     "editor.open_tip": (
-        "Choose the land of a continent the world generates: draw it, start from a ready land or "
-        "a sketched continent, or bring your own picture. The ground is painted in six kinds, "
-        "and the generator says what it will make of it."
+        "Draw or import custom coastlines and terrain for a continent, starting from presets, "
+        "sketches, or an image."
     ),
-    "editor.edit": "Edit in the editor",
+    "editor.edit": "Open in Land editor",
     "editor.title": "Land editor",
-    "editor.preparing": "Cutting the area from the game's map…",
-    "editor.preparing_hint": (
-        "The first time takes several seconds; the area is kept for the next time."
-    ),
-    "editor.loading": "Opening the sheet…",
-    "editor.failed": "The area could not be cut.",
+    "editor.preparing": "Preparing map area…",
+    "editor.preparing_hint": ("First-time setup takes a few seconds and is cached afterwards."),
+    "editor.loading": "Loading canvas…",
+    "editor.failed": "Could not prepare map area.",
     "editor.close": "Close",
     "editor.cancel": "Cancel",
     "editor.use": "Use this land",
-    "editor.use_tip": "Build the new world on this drawing.",
+    "editor.use_tip": "Use this landmass for the new world.",
     "editor.use_blocked": (
-        "The generator cannot make a world of this drawing yet; see what it says on the right."
+        "This landmass cannot be used yet; check the validation notes on the right."
     ),
-    "editor.used": "The new world will be built on your land.",
+    "editor.used": "Custom landmass applied.",
     "editor.undo": "Undo",
     "editor.redo": "Redo",
     "editor.zoom_in": "Zoom in",
     "editor.zoom_out": "Zoom out",
-    "editor.zoom_fit": "Show the whole sheet",
+    "editor.zoom_fit": "Fit canvas",
     "editor.zoom_100": "Actual size",
-    "editor.layer.drawing": "Show your drawing",
-    "editor.layer.americas": "Show the game's own land",
-    "editor.layer.islands": "Show the Old World's island groups",
-    "editor.layer.margin": "Show the coast margin: land drawn in the hatched band is dropped",
+    "editor.layer.drawing": "Show drawing",
+    "editor.layer.americas": "Show vanilla land",
+    "editor.layer.islands": "Show Old World islands",
+    "editor.layer.margin": "Show coast margin (land in the hatched band is trimmed)",
     "editor.tools": "Tools",
     "editor.tool.brush": "Brush",
-    "editor.tool.eraser": "Eraser (clears the layer)",
+    "editor.tool.eraser": "Eraser (clears layer)",
     "editor.tool.fill": "Fill",
     "editor.tool.line": "Line",
     "editor.tool.rectangle": "Rectangle",
     "editor.tool.ellipse": "Ellipse",
-    "editor.tool.move": (
-        "Move and resize layers: drag a layer or its handles (Shift frees the proportions)"
-    ),
-    "editor.tool.pan": "Move the view (or hold Space)",
-    "editor.kinds": "What to paint",
+    "editor.tool.move": ("Move and resize layers (hold Shift to unlock aspect ratio)"),
+    "editor.tool.pan": "Pan view (or hold Space)",
+    "editor.kinds": "Terrain type",
     "editor.kind.sea": "Sea",
     "editor.kind.land": "Land",
     "editor.kind.mountains": "Mountains",
     "editor.kind.highlands": "Highlands",
     "editor.kind.lowlands": "Lowlands",
     "editor.kind.lake": "Lake",
-    "editor.kind.sea.tip": (
-        "Open water: it covers the land of the layers below, so it cuts bays and straits"
-    ),
-    "editor.kind.land.tip": "Plain land: the generator chooses its relief",
-    "editor.kind.mountains.tip": "Mountains: a range or high peaks rise here",
+    "editor.kind.sea.tip": ("Open water: covers lower layers to carve bays and straits"),
+    "editor.kind.land.tip": "Plain land: generator picks elevation",
+    "editor.kind.mountains.tip": "Mountains: mountain ranges and peaks",
     "editor.kind.highlands.tip": "Highlands: hills and plateaus",
     "editor.kind.lowlands.tip": "Lowlands: flat plains and valleys",
-    "editor.kind.lake.tip": "A lake: water that land encloses",
+    "editor.kind.lake.tip": "Lake: inland water enclosed by land",
     "editor.layers": "Layers",
     "editor.layers.name": "Layer {number}",
     "editor.layers.add": "New layer (Ctrl+Shift+N)",
     "editor.layers.duplicate": "Duplicate layer (Ctrl+J)",
-    "editor.layers.merge": "Merge into the layer below (Ctrl+E)",
-    "editor.layers.up": "Raise layer",
-    "editor.layers.down": "Lower layer",
+    "editor.layers.merge": "Merge down (Ctrl+E)",
+    "editor.layers.up": "Move layer up",
+    "editor.layers.down": "Move layer down",
     "editor.layers.delete": "Delete layer",
-    "editor.layers.drag": "Drag to change the order",
+    "editor.layers.drag": "Drag to reorder",
     "editor.layers.hide": "Hide layer",
     "editor.layers.show": "Show layer",
     "editor.layers.rename": "Double-click to rename",
     "editor.layers.tip": (
-        "Draw each land, range or lake on a layer of its own, then move and resize layers with "
-        "the Move tool. The generator gets the visible layers together."
+        "Arrange landmasses, mountain ranges, or lakes on separate layers and position them with "
+        "the Move tool. Visible layers are merged for generation."
     ),
-    "editor.layers.hidden": "The layer you draw on is hidden: show it first.",
-    "editor.layers.full": "A drawing holds {count} layers at most.",
-    "editor.layers.cannot_merge": (
-        "A layer can be merged only into the layer below it, and only when both are visible."
-    ),
+    "editor.layers.hidden": "Active layer is hidden; unhide it to draw.",
+    "editor.layers.full": "Maximum {count} layers allowed.",
+    "editor.layers.cannot_merge": ("Can only merge into a visible layer directly below."),
     "editor.layers.copy": "{name} copy",
     "editor.layers.place": "Position and size",
     "editor.layers.left": "Left",
     "editor.layers.top": "Top",
     "editor.layers.width": "Width",
     "editor.layers.height": "Height",
-    "editor.layers.lock": "Keep proportions",
+    "editor.layers.lock": "Lock aspect ratio",
     "editor.layers.original": "Original size",
-    "editor.layers.fit": "Fit to the area",
+    "editor.layers.fit": "Fit to area",
     "editor.size": "Size",
     "editor.on_ground": "Terrain on land only",
-    "editor.on_ground_tip": (
-        "Mountains, highlands and lowlands are painted on land only, never on sea or lakes."
-    ),
+    "editor.on_ground_tip": ("Paint mountains, highlands, and lowlands only over existing land."),
     "editor.filled": "Filled shapes",
-    "editor.hint": "Paint land with the brush, or start from a ready land on the right.",
-    "editor.start": "Add a land as a layer",
+    "editor.hint": "Paint land with the brush, or pick a preset on the right.",
+    "editor.start": "Add landmass layer",
     "editor.sketch_run": "Sketch continents",
-    "editor.sketch_tip": (
-        "Sketch six continents with this world's settings; they join the ready lands above."
-    ),
-    "editor.as_is": "Use a picture as it is…",
+    "editor.sketch_tip": ("Generate six quick continent sketches using the current settings."),
+    "editor.as_is": "Use raw image…",
     "editor.as_is_tip": (
-        "Build the world on a picture at its own size, without editing it here: its coastlines "
-        "can be finer than the editor's sheet holds."
+        "Use an external image directly at its full resolution without editing here."
     ),
-    "editor.drop": "Drop a picture to add it as a layer",
+    "editor.drop": "Drop an image to add as a layer",
     "editor.reroll": "Roll again",
-    "editor.reroll_tip": "Another shape for each ready land",
+    "editor.reroll_tip": "Generate new shapes for presets",
     "editor.preset.supercontinent": "Supercontinent",
     "editor.preset.two_continents": "Two continents",
     "editor.preset.three_continents": "Three continents",
@@ -555,11 +504,11 @@ STRINGS: Final[dict[str, str]] = {
     "editor.preset.ring": "Ring",
     "editor.preset.crescent": "Crescent",
     "editor.preset.scattered": "Scattered islands",
-    "editor.americas": "The game's Americas",
-    "editor.own.africa": "The game's Africa",
-    "editor.own.oceania": "The game's Oceania",
-    "editor.group_ready": "Ready lands",
-    "editor.group_known": "Famous lands",
+    "editor.americas": "Vanilla Americas",
+    "editor.own.africa": "Vanilla Africa",
+    "editor.own.oceania": "Vanilla Oceania",
+    "editor.group_ready": "Presets",
+    "editor.group_known": "Known lands",
     "editor.group_sketches": "Sketched continents",
     "editor.land.westeros": "Westeros",
     "editor.land.tamriel": "Tamriel",
@@ -568,73 +517,68 @@ STRINGS: Final[dict[str, str]] = {
     "editor.sketch": "Sketch {number}",
     "editor.decorate": "Add terrain",
     "editor.decorate_tip": (
-        "Adds mountain chains, highlands, lowlands and lakes to plain land, on a layer of "
-        "their own. What you painted stays."
+        "Generates mountains, highlands, lowlands, and lakes on plain land as a separate layer."
     ),
     "editor.add.mountains": "Mountain chains",
     "editor.add.highlands": "Highlands",
     "editor.add.lowlands": "Lowlands",
     "editor.add.lakes": "Lakes",
-    "editor.decorate_run": "Add to the land",
-    "editor.nothing_added": "Nothing was added: there is no plain land to add to.",
-    "editor.check": "What the generator will do",
+    "editor.decorate_run": "Generate terrain",
+    "editor.nothing_added": "No plain land available to add terrain to.",
+    "editor.check": "Validation",
     "editor.checking": "Checking…",
-    "editor.check.land": "Land is {share} % of the sheet.",
+    "editor.check.land": "Land covers {share}% of the canvas.",
     "editor.check.share": (
-        "Land is {share} % of the sheet; a world needs between {low} % and {high} %."
+        "Land covers {share}% of the canvas (must be between {low}% and {high}%)."
     ),
     "editor.check.outside_all": (
-        "Almost all of the land lies outside the area or on its coast margin ({kept} % is left). "
-        "Draw inside the lighter area, away from the hatched band."
+        "Most land lies outside the playable area or inside the coast margin ({kept}% kept). "
+        "Draw inside the lighter region away from the hatched edge."
     ),
     "editor.check.lake_open": (
-        "Lakes that open to the sea: {count} (ringed on the sheet). A lake is water that land "
-        "encloses: leave a strip of land between it and the sea, or paint it as sea."
+        "{count} lake(s) touch the open sea (circled). "
+        "Enclose lakes with land or paint them as sea."
     ),
     "editor.check.dropped": (
-        "{dropped} % of the land lies outside the area or on its coast margin and will be dropped."
+        "{dropped}% of land lies outside the playable area or on the coast margin "
+        "and will be trimmed."
     ),
-    "editor.check.specks": (
-        "Pieces of land smaller than the smallest island, which will be removed: {count}."
-    ),
+    "editor.check.specks": ("{count} tiny island(s) below the minimum size will be removed."),
     "editor.check.islands": (
-        "Island groups of the Old World that the land reaches: {count}. Each moves, as one "
-        "piece, to the nearest open sea."
+        "{count} Old World island group(s) overlap your land and will shift to nearby open sea."
     ),
-    "editor.picture": "Picture",
-    "editor.fantasy_head": "Fantasy continent",
+    "editor.picture": "Image",
+    "editor.fantasy_head": "Fantasy landmass",
     "editor.fantasy_about": (
-        "A continent no map has: ragged coasts, inland seas and island chains, new every time. "
-        "It comes in as a layer that fits inside the area, ready to move, resize or paint over."
+        "Generates a unique landmass shape with jagged coasts and inland seas, added as a "
+        "playable-area layer."
     ),
-    "editor.fantasy": "Invent a fantasy continent",
-    "editor.fantasy_tip": "Takes about half a minute; each press invents a new continent.",
-    "editor.fantasy_stop": "Stop inventing ({percent}%)",
-    "editor.fantasy_layer": "Fantasy continent {seed}",
-    "editor.fantasy_missing": "This build of the generator cannot invent fantasy continents.",
-    "editor.import": "Import a picture as a layer…",
-    "editor.export": "Save the drawing…",
-    "editor.clear": "Clear the sheet",
-    "editor.fit.stretched": "The picture was stretched to the sheet.",
-    "editor.fit.centered": (
-        "The picture has other proportions than the sheet; it was centered on it."
-    ),
+    "editor.fantasy": "Generate fantasy landmass",
+    "editor.fantasy_tip": "Takes about 30 seconds; each click generates a new shape.",
+    "editor.fantasy_stop": "Stop ({percent}%)",
+    "editor.fantasy_layer": "Fantasy landmass {seed}",
+    "editor.fantasy_missing": "Fantasy landmass generation is unavailable in this build.",
+    "editor.import": "Import image as layer…",
+    "editor.export": "Export drawing…",
+    "editor.clear": "Clear canvas",
+    "editor.fit.stretched": "Image stretched to fit canvas.",
+    "editor.fit.centered": ("Image centered on canvas (different aspect ratio)."),
     "editor.keys": (
-        "B brush · E eraser · G fill · V move layers · 1–6 kinds · [ ] size · "
-        "right button takes a kind · Space moves the view"
+        "B brush · E eraser · G fill · V move layers · 1–6 terrain · [ ] size · "
+        "right-click eyedropper · Space pan"
     ),
-    "rolled_code": "This is a version of its continent: {parts} made again.",
-    "bad_seed": "A seed is a whole number from 0 to 18446744073709551615.",
+    "rolled_code": "Version of this continent: regenerated {parts}.",
+    "bad_seed": "Seed must be a whole number from 0 to 18446744073709551615.",
     "customize": "Customize",
     "customize_hint": (
-        "Every value here still makes a playable world: strange shapes and scarce gold are "
-        "yours to choose, and the ranges stop where the generator or the game would break."
+        "All values within these limits produce playable worlds. Ranges are capped where "
+        "generation or the game would break."
     ),
-    "customized": "changed from the world type: {count}",
+    "customized": "modified: {count}",
     "untested": "untested",
-    "untested_notice": "Some values are outside what was tested.",
+    "untested_notice": "Some values are outside the tested range.",
     "reset": "Reset",
-    "reset_all": "Reset all to the world type",
+    "reset_all": "Reset all to world type",
     "group.land": "Land and sea",
     "group.map": "Map",
     "group.peoples": "Peoples",
@@ -669,167 +613,156 @@ STRINGS: Final[dict[str, str]] = {
     ),
     "scenario.1444": "1444 — The Dawn of Discovery",
     "scenario.1444.about": (
-        "Compatibility mode for the 1444 — The Dawn of Discovery mod (America only; "
-        "preserves 1444's Old World, Africa and Oceania)."
+        "Compatibility mode for the 1444 — The Dawn of Discovery mod across any "
+        "combination of America, Africa, and Oceania."
+    ),
+    "scenario.mod_warning": (
+        "{mod} must already be downloaded from Steam Workshop before generating, and then "
+        "enabled above this world in your playset."
     ),
     "control.new_world.land_permille": "Land",
     "control.new_world.expand_oceans": "Expand generation into the oceans",
     "control.new_world.expand_oceans.about": "Recommended",
     "control.new_world.expand_oceans.info": (
-        "Gives the New World more room, so its continents need not follow the outline of "
-        "the Americas. The Old World is kept; islands in the way stay or move to free water."
+        "Gives the New World more room so continents are not limited to the vanilla Americas "
+        "band. Old World islands in the way stay or move to open water."
         "\n\n"
-        "If the land crowds the Old World's shores, do not uncheck this: raise “Distance from "
-        "kept shores” in Advanced (Land and sea) instead. It moves the land toward the "
-        "middle of the ocean without changing how much land there is, and the continents stay "
-        "free to take any shape. Unchecking confines the New World to the original band "
-        "around the Americas."
+        "If land crowds Old World shores, keep this enabled and raise \u201cDistance from "
+        "kept shores\u201d in Advanced (Land and sea). That pushes continents toward mid-ocean "
+        "without reducing land area. Unchecking confines the New World to the original "
+        "Americas band."
     ),
-    "part.resources.real": (
-        "A world that keeps the real Americas has the game's own resources: there are none to "
-        "make again."
-    ),
+    "part.resources.real": ("Cannot regenerate resources when keeping the real Americas."),
     "control.new_world.keep_geography": "Keep the real Americas",
     "control.new_world.keep_geography.about": "Peoples only",
     "control.new_world.keep_geography.info": (
-        "The Americas stay exactly as the game draws them: no land, coast, relief, river or "
-        "place is generated or changed. Only their peoples are generated: states, cultures, "
-        "religions, history, laws and the rest of the society of 1337. The land, ocean, map and "
-        "resource settings do not apply, and the Americas are not covered in the lobby."
+        "Keeps vanilla Americas geography unchanged—only native states, cultures, religions, "
+        "history, and laws are generated. Land, ocean, map, and resource settings do not apply, "
+        "and the Americas are not covered in the lobby."
     ),
     "control.new_world.reveal_at_start": "Reveal at the start",
     "control.new_world.reveal_at_start.about": "For multiplayer",
     "control.new_world.reveal_at_start.info": (
-        "At the start of a campaign the country of every player discovers every area of this "
-        "generated continent, land and sea, so that every player sees it from the first day. "
-        "Countries run by the computer are not given it: they find it by exploring, as in the "
-        "game. Off by default: the continent then waits to be discovered by everyone. For "
-        "America, the game's own event that announces the discovery of the New World does not "
-        "fire, because the discovery is already made."
+        "Reveals this continent (land and sea) to all human players at campaign start. "
+        "AI countries still explore normally. Off by default. For America, the vanilla "
+        "discovery event does not fire."
     ),
-    "control.new_world.land_permille.about": "How much of the continent's area is land.",
+    "control.new_world.land_permille.about": "Share of the continent's area covered by land.",
     "control.new_world.centre_permille": "Distance from kept shores",
     "control.new_world.centre_permille.about": (
-        "Higher: the land lies nearer the middle of its area, farther from the coasts kept "
-        "around it. The amount of land does not change. The Wall ignores it."
+        "Pushes land toward the center of its area, away from kept shores, without changing "
+        "land amount. Ignored by The Wall."
     ),
     "control.new_world.feature_px": "Size of landmasses",
-    "control.new_world.feature_px.about": ("Large: a few great landmasses. Small: many islands."),
+    "control.new_world.feature_px.about": (
+        "Larger: fewer, bigger landmasses. Smaller: more islands."
+    ),
     "control.new_world.min_island_px": "Smallest island",
-    "control.new_world.min_island_px.about": "Islands smaller than this sink.",
+    "control.new_world.min_island_px.about": "Islands smaller than this are removed.",
     "control.new_world.persistence_permille": "Rough coasts",
-    "control.new_world.persistence_permille.about": ("Higher: more jagged coasts and more islets."),
+    "control.new_world.persistence_permille.about": ("Higher: more jagged coastlines and islets."),
     "control.new_world.octaves": "Coast detail",
-    "control.new_world.octaves.about": "Layers of detail in the coastline.",
+    "control.new_world.octaves.about": "Noise layers in coastline detail.",
     "control.new_world.max_lake_px": "Largest lake",
     "control.new_world.max_lake_px.about": (
-        "Lakes up to about this size are drawn. Large enclosed basins can form inland seas."
+        "Maximum lake size. Large enclosed basins can form inland seas."
     ),
     "control.new_world.wasteland_permille": "Wasteland",
-    "control.new_world.wasteland_permille.about": "Share of the land nobody can settle.",
+    "control.new_world.wasteland_permille.about": "Share of impassable wasteland.",
     "control.new_world.precious_permille": "Gold, silver and gems",
     "control.new_world.precious_permille.about": (
-        "How often gold, silver, gems and pearls occur; 100 % is as often as in the game."
+        "Frequency of gold, silver, gems, and pearls (100% matches vanilla)."
     ),
     "control.new_world.location_px": "Location size",
     "control.new_world.location_px.about": (
-        "Smaller: more locations. EU5 takes about 32,000 locations in all; the generator "
-        "refuses a world with more."
+        "Smaller values create more locations. EU5 supports up to ~32,000 total locations; "
+        "generation stops if exceeded."
     ),
     "control.new_world.sea_zone_px": "Sea zone size",
-    "control.new_world.sea_zone_px.about": "Smaller: more sea zones.",
+    "control.new_world.sea_zone_px.about": "Smaller values create more sea zones.",
     "control.new_world.province_size": "Locations per province",
-    "control.new_world.province_size.about": "How many locations make a province.",
+    "control.new_world.province_size.about": "Target number of locations per province.",
     "control.natives.population_permille": "Population",
     "control.natives.population_permille.about": (
-        "How many people live in the generated land; 100 % is the game's own number of people "
-        "per location."
+        "Population density on generated land (100% matches vanilla)."
     ),
     "control.natives.peasant_peak_permille": "Peasant share",
     "control.natives.peasant_peak_permille.about": (
-        "Upper limit for the peasant share of each inhabited location, reached only at full "
-        "social complexity. Applies to all inhabited land, including land outside states. "
-        "Less complex or poor-farming locations remain more tribal. Total population and the "
-        "vanilla farming threshold for landed states do not change."
+        "Maximum peasant share in inhabited locations at peak social complexity. Less developed "
+        "or poor-farming areas stay more tribal. Total population and the state farming "
+        "threshold are unchanged."
     ),
     "control.natives.state_share_permille": "Land in states",
     "control.natives.state_share_permille.about": (
-        "Target share of inhabited land for native states (vanilla: 11 %). "
-        "Actual coverage may be lower where farming and population do not support states."
+        "Target share of inhabited land held by native states (vanilla: 11%). "
+        "Actual share may be lower where farming or population cannot sustain states."
     ),
     "control.natives.state_spread_permille": "Lone states",
     "control.natives.state_spread_permille.about": (
-        "Share of the state land in small groups of states apart from the great centres "
-        "(vanilla 1337: about 15 %)."
+        "Share of state land in isolated states away from major centers (vanilla 1337: ~15%)."
     ),
     "control.natives.organized_permille": "Organized peoples",
-    "control.natives.organized_permille.about": "Share of the cultures organized into tribes.",
+    "control.natives.organized_permille.about": "Share of cultures organized into tribes.",
     "control.natives.hearths_per_10k": "Cultural hearths",
     "control.natives.hearths_per_10k.about": (
-        "Old centres of culture per 10,000 locations; states grow around them."
+        "Cultural hearths per 10,000 locations; states tend to form around them."
     ),
     "control.natives.culture_locations": "Culture size",
-    "control.natives.culture_locations.about": "Locations of a culture, on average.",
+    "control.natives.culture_locations.about": "Average locations per culture.",
     "control.natives.religion_locations": "Religion size",
-    "control.natives.religion_locations.about": "Locations of a religion, on average.",
+    "control.natives.religion_locations.about": "Average locations per religion.",
     "control.natives.tribe_locations": "Tribe size",
-    "control.natives.tribe_locations.about": "Locations of a tribe, on average.",
+    "control.natives.tribe_locations.about": "Average locations per tribe.",
     "control.natives.empire_permille": "Extraordinary peoples",
     "control.natives.empire_permille.about": (
-        "Chance of an extraordinary trajectory around each cultural hearth. History determines "
-        "whether a great empire, sea league, highland confederation, divided realm or sacred "
-        "centre takes shape and survives until 1337."
+        "Chance for a major realm (great empire, sea league, highland confederation, divided "
+        "realm, or sacred centre) to form around a cultural hearth and survive to 1337."
     ),
     "control.natives.state_locations": "State size",
-    "control.natives.state_locations.about": "Locations of a native state, on average.",
+    "control.natives.state_locations.about": "Average locations per native state.",
     "unit.percent": " %",
     "unit.times": " ×",
     "unit.px": " px",
     "unit.": "",
-    "install": "Add to the game when it is done",
+    "install": "Add to EU5 when finished",
     "generate": "Generate",
     "cancel": "Cancel",
     "cancelling": "Cancelling…",
     "progress": "Progress",
     "idle": "Ready.",
-    "running": "Working: {stages}",
-    "eta": "About {time} left",
+    "running": "Running: {stages}",
+    "eta": "~{time} left",
     "finished": "Done in {seconds} s.",
-    "failed": "It did not work: {message}\n\n{report_hint}",
-    "report_hint": "To report it, open Settings and press Save diagnostics.",
-    "error_world_file": "The file cannot be used: it is damaged or not a world file. ({detail})",
-    "error_settings": "These settings cannot be used. ({detail})",
-    "cancelled": "Cancelled. Nothing was changed in your game.",
-    "ready_no_game": "Choose the game folder in Settings first.",
-    "ready_no_profile": "Choose a profile in Settings, or turn adding to the game off.",
-    "ready_busy": "The generator is busy.",
+    "failed": "Failed: {message}\n\n{report_hint}",
+    "report_hint": "To report a bug, open Settings and click Save diagnostics.",
+    "error_world_file": "Invalid or damaged world file ({detail}).",
+    "error_settings": "Invalid settings ({detail}).",
+    "cancelled": "Cancelled. No game files were changed.",
+    "ready_no_game": "Set the EU5 folder in Settings first.",
+    "ready_no_profile": "Set an EU5 profile in Settings, or turn off Add to EU5.",
+    "ready_busy": "Generator is busy.",
     "too_many_locations": (
-        "This world would have about {count} locations; EU5 takes about 32,000, and the "
-        "generator keeps below {budget}. Raise the location or sea zone size, or lower the land."
+        "Estimated {count} locations exceeds the safe limit of {budget} (EU5 max ~32,000). "
+        "Increase location or sea zone size, or reduce land."
     ),
-    "outside_range": "This code sets values beyond what the generator allows: {names}.",
-    "estimate": "World total: about {count} locations (EU5 engine limit: ~32,000).",
+    "outside_range": "Values out of allowed range: {names}.",
+    "estimate": "World total: ~{count} locations (EU5 limit: ~32,000).",
     "estimate_tip": (
-        "In EU5, locations include land provinces, sea zones, and lakes across the entire globe "
-        "(most of them belong to the lands kept from the game).\n\n"
-        "The engine uses a 16-bit index (~32,767 maximum). To prevent crashes, the generator "
-        "keeps the total safely below 31,200.\n\n"
-        "Why “much land” can show fewer locations:\n"
-        "Sea zones are also counted as locations. More land means less sea area (fewer sea "
-        "zones), and the generator automatically scales up land location sizes for larger "
-        "landmasses to stay within the engine limit. Total locations may decrease as a result; "
-        "this is expected behavior, not an error."
+        "EU5 counts land locations, sea zones, and lakes together across the whole map "
+        "(most belong to the Old World). The engine uses a 16-bit index (~32,767 max), so "
+        "the generator keeps worlds below 31,200 locations.\n\n"
+        "More land leaves less ocean for sea zones and automatically enlarges land locations "
+        "to stay within the limit, so total location count may drop."
     ),
     # -- a world --
-    "name_hint": "Name of this world (up to {limit} characters)",
+    "name_hint": "World name (up to {limit} characters)",
     "retitle_later": (
-        "The name is saved. The game holds this world's files now, so its mod list shows the "
-        "name after the world is added again."
+        "Name saved. EU5 is using this mod's files, so the new name will appear after reinstalling."
     ),
-    "preview_hidden": "The generated lands are hidden as terra incognita.",
-    "preview_shown": "The generated lands are shown.",
-    "preview_missing": "This world has no picture.",
-    "zoom_hint": "Scroll to zoom, drag to move, double-click to fit.",
+    "preview_hidden": "Generated lands are covered by terra incognita.",
+    "preview_shown": "Generated lands are visible.",
+    "preview_missing": "No preview image.",
+    "zoom_hint": "Scroll to zoom, drag to pan, double-click to fit.",
     "detail.code": "World code",
     "detail.type": "World type",
     "detail.seed": "Seed",
@@ -837,141 +770,125 @@ STRINGS: Final[dict[str, str]] = {
     "detail.made": "Made",
     "detail.build": "Game build",
     "detail.generator": "Generator",
-    "detail.place": "Where",
-    "detail.reproduce": "Made again",
-    "repro.none": (
-        "This world has no reproducibility record. Its original game build and exact output "
-        "cannot be verified."
-    ),
+    "detail.place": "Location",
+    "detail.reproduce": "Reproducibility",
+    "repro.none": ("No reproducibility record. Original game build and output cannot be verified."),
     "repro.same_algorithm": (
-        "Generator {release} made it with the algorithm of this one: it comes out the same, "
-        "byte for byte, if the game's files are the same. Check finds out."
+        "Built with the same algorithm ({release}): produces identical files byte for byte "
+        "if game files match."
     ),
-    "repro.identical": "Checked: made again, all {count} of its files are the same.",
-    "repro.differs": (
-        "Checked: made again, {count} files are not the same, the first being {first}."
-    ),
+    "repro.identical": "Verified: all {count} files match byte for byte.",
+    "repro.differs": ("Mismatch: {count} files differ (first: {first})."),
     "repro.other_algorithm": (
-        "Generator {release} made it with an algorithm that differs from this one, so the same "
-        "code gives a different world here. Generator {release} makes the original."
+        "Built with a different algorithm ({release}); regenerating here will produce a different "
+        "world. Use {release} for the original."
     ),
     "repro.other_inputs": (
-        "The game's files have changed since it was made ({count} differ): the same code gives a "
-        "different world on this game. Keep this world's mod to have it as it is."
+        "Game files changed since creation ({count} differ); regenerating will produce a "
+        "different world. Keep this mod to preserve it."
     ),
     "repro.newer_format": (
-        "Made by a newer generator ({release}) whose record this one cannot read."
+        "Created by a newer generator ({release}); record format is unsupported."
     ),
     "part.peoples": "new peoples",
     "part.resources": "new resources",
-    "part.edits": "your marks and names",
+    "part.edits": "custom marks and names",
     "material.goods_gold": "Gold",
     "material.silver": "Silver",
     "material.gems": "Gems",
     "material.pearls": "Pearls",
     "custom.missing": (
-        "The code names name lists or edits that are not in your library, so they are left out."
+        "Referenced name lists or edits are missing from your library and were skipped."
     ),
     "custom.real_americas": (
-        "The real Americas keep the game's own names and resources: there is nothing to write "
-        "your own into."
+        "Cannot apply custom names or resources when keeping the real Americas."
     ),
     "custom.old_epoch": (
-        "Marks and renames need a world made by the current generator (epoch {needed}); this "
-        "world was made by epoch {epoch}."
+        "Marks and renames require epoch {needed} or newer (this world uses epoch {epoch})."
     ),
-    "custom.nothing": "Nothing has changed yet: mark a location or rename a place first.",
+    "custom.nothing": "No changes yet: mark a location or rename a place first.",
     # the resources, by family
     "family.food": "Food and animals",
     "family.luxury": "Cash crops and luxuries",
     "family.mines": "Metals, stone and fuel",
     "family.gathered": "Forest and gathered goods",
     "family.precious": "Precious goods",
-    "resources.find": "Find a resource",
-    "resources.find_none": "No resource matches \u201c{query}\u201d.",
-    "resources.reset_family": "Put this group back to the world type",
+    "resources.find": "Find resource",
+    "resources.find_none": "No resources match \u201c{query}\u201d.",
+    "resources.reset_family": "Reset group to world type",
     # the player's own names, before the world is made
-    "customs.title": "Your names and marks",
-    "names.intro": (
-        "Names the peoples draw first, before the generator invents any: one name on each line. "
-        "Places beyond your list keep generated names."
-    ),
+    "customs.title": "Custom names and marks",
+    "names.intro": ("Custom names used before procedural names are generated, one per line."),
     "names.kind.locations": "Locations",
     "names.kind.provinces": "Provinces",
     "names.kind.areas": "Areas",
     "names.kind.regions": "Regions",
-    "names.placeholder": "One name on each line",
+    "names.placeholder": "One name per line",
     "names.count": "{count} names",
     "names.rules": (
-        "Up to {limit} characters: letters, digits, spaces, hyphens, apostrophes and dots. Latin "
-        "letters are written in each language's script as the generated names are; letters of "
-        "other scripts stay as you type them."
+        "Up to {limit} characters: letters, digits, spaces, hyphens, apostrophes, and dots. "
+        "Latin names are transliterated per language; other scripts are kept as typed."
     ),
-    "names.import": "Import a text file\u2026",
-    "names.import_tip": "Add the names of a text file, one on each line.",
+    "names.import": "Import text file\u2026",
+    "names.import_tip": "Load names from a text file, one per line.",
     "names.clear": "Clear all lists",
     "customs.carried": (
-        "This page carries {marks} marks and {renames} renames from the world you opened. They "
-        "fit that land only."
+        "Carrying {marks} marks and {renames} renames from the opened world "
+        "(valid for that land only)."
     ),
     "customs.left_out": (
-        "The land settings changed, so the marks and renames are left out of this world. Put the "
-        "land back to use them."
+        "Land settings changed, so the carried marks and renames do not apply. "
+        "Restore the original land settings to use them."
     ),
-    "customs.drop": "Drop the marks and renames",
+    "customs.drop": "Discard carried edits",
     # editing a finished world
     "tab.edit": "Edit",
     "edit.intro": (
-        "Give locations another raw material or places a new name. Nothing changes until you "
-        "apply; the result is a version of this world on the very same land."
+        "Change raw materials or rename places. Nothing changes until you apply; "
+        "applying creates a new version on the same land."
     ),
-    "edit.find": "Find a location by name",
+    "edit.find": "Find location by name",
     "edit.material": "Raw material",
-    "edit.mark_selected": "Mark the chosen locations",
-    "edit.brush": "Resource to paint",
-    "edit.brush_none": "No resource chosen",
+    "edit.mark_selected": "Mark selected locations",
+    "edit.brush": "Resource brush",
+    "edit.brush_none": "Select a resource",
     "edit.paint_hint": (
-        "Click or drag over locations to give them the chosen resource; click a location that "
-        "has it to take the mark back. Drag with the right mouse button to move the map."
+        "Click or drag to assign the selected resource; click a marked location to clear it. "
+        "Right-drag to pan."
     ),
     "edit.names_hint": (
-        "Pick a location on the map to rename it, and the province, area and region around it."
+        "Select a location on the map to rename it and its province, area, and region."
     ),
-    "edit.names": "Names here",
-    "edit.pending": "Not applied yet",
-    "edit.pending_none": "Nothing yet: paint a resource or rename a place.",
+    "edit.names": "Place names",
+    "edit.pending": "Pending changes",
+    "edit.pending_none": "No pending changes.",
     "edit.summary": "{marks} marked \u00b7 {renames} renamed",
-    "edit.apply": "Apply as a new version",
+    "edit.apply": "Apply as new version",
     "edit.apply_tip": (
-        "Apply your marks and names as a new version of this world, on the same land; the new "
-        "version stands under this world."
+        "Save your marks and renames as a new version of this world on the same land."
     ),
-    "edit.how": "How to apply",
-    "edit.mode_patch": "Edit the finished world",
+    "edit.how": "Apply method",
+    "edit.mode_patch": "Patch finished world",
     "edit.mode_patch_tip": (
-        "Writes the new resources into this world's own files: the marked locations' resource "
-        "and the map's resource list. It takes a few seconds and gives the same files a rebuild "
-        "would write. The population, peoples, countries and history are placed by climate, "
-        "vegetation and relief, not by resource, so they stay as they are. Renames, and worlds "
-        "made by another release or with changed files, need a rebuild."
+        "Updates resource files directly in a few seconds with identical output. Population, "
+        "societies, and history depend on climate and terrain, so they stay unchanged. Renames "
+        "or older builds require a full rebuild."
     ),
-    "edit.mode_rebuild": "Rebuild the world",
+    "edit.mode_rebuild": "Rebuild world",
     "edit.mode_rebuild_tip": (
-        "Runs the generator again on the same land and makes every layer anew from your "
-        "resources and names. It takes minutes."
+        "Regenerates the world from scratch on the same land with your resources and names. "
+        "Takes several minutes."
     ),
     "edit.how_note": (
-        "Changing a resource by hand in a mod's files does only part of this: the map data, "
-        "the report and the checksums keep describing the old resource, and the world no "
-        "longer passes its own check."
+        "Editing mod files manually leaves map data, reports, and checksums out of sync."
     ),
     "edit.discard": "Discard changes",
-    "edit.take_back": "Take this back",
-    "edit.locate": "Show on the map",
-    "edit.pins": "Your marks: filled. Not applied yet: ringed.",
+    "edit.take_back": "Remove",
+    "edit.locate": "Show on map",
+    "edit.pins": "Solid pins: applied · Ringed pins: pending",
     "edit.rename_field": "New name for {place}",
-    "edit.rename_back": "Take the rename back",
-    "edit.renamed": "Renamed by you",
+    "edit.rename_back": "Revert rename",
+    "edit.renamed": "Renamed",
     "edit.stop_paint": "Stop painting",
     "edit.place.location": "Location",
     "edit.place.province": "Province",
@@ -979,58 +896,50 @@ STRINGS: Final[dict[str, str]] = {
     "edit.place.region": "Region",
     "part.peoples.button": "New peoples",
     "part.resources.button": "New resources",
-    "part.peoples.tip": (
-        "Make the countries, cultures, religions and names again on this very continent. "
-        "The land does not change."
-    ),
+    "part.peoples.tip": ("Regenerate countries, cultures, religions, and names on the same land."),
     "part.resources.tip": (
-        "Make the raw materials, gold and silver again on this very continent. "
-        "The land and the peoples do not change."
+        "Regenerate resources, gold, and silver without changing land or peoples."
     ),
-    "edit_same_land": "Same land, change settings",
+    "edit_same_land": "Reuse land with new settings",
     "edit_same_land_tip": (
-        "Open this world's settings, with its seed, to change the peoples' or the resources' "
-        "settings on the same land."
+        "Open New World with this world's seed and land settings so you can adjust peoples "
+        "or resources."
     ),
     "previous_version": "Previous version",
-    "keep_both": "Keep this one in the game too",
+    "keep_both": "Keep previous version in EU5",
     "keep_both_tip": (
-        "A new version replaces this world in the game unless this is ticked. "
-        "Each world in the game takes over a gigabyte."
+        "By default, the new version replaces this one in EU5. Each installed mod takes over 1 GB."
     ),
-    "not_world_file": "That is not a world file (.rnworld or .rnworld-mod).",
-    "imported": "The world is in your list, covered. Reveal it to see its maps.",
-    "imported_again": "You already had this world; it is as it was.",
-    "no_mod_to_send": "This world has no mod here to send: add it to the game first, or make it.",
+    "not_world_file": "Not a valid world file (.rnworld or .rnworld-mod).",
+    "imported": "World imported (covered). Reveal it to view maps.",
+    "imported_again": "This world is already in your library.",
+    "no_mod_to_send": "No built mod found for this world. Add it to EU5 or generate it first.",
     "open_world_file": "Open world file…",
-    "open_world_file_tip": "Take a world from a .rnworld file, or a built one from a .rnworld-mod.",
+    "open_world_file_tip": "Import a .rnworld recipe or a built .rnworld-mod archive.",
     "world_files": "World files (*.rnworld *.rnworld-mod)",
     "export_file": "Save world file…",
     "export_file_tip": (
-        "Write this world's code, record and maps into one small file to post or send. "
-        "It holds nothing of the game."
+        "Save code, record, and preview maps to a small .rnworld file for sharing "
+        "(contains no game files)."
     ),
-    "send_built": "Transfer built world…",
-    "send_built_tip": "Write the whole mod into a file to carry to another of your machines.",
+    "send_built": "Export built world…",
+    "send_built_tip": "Package the entire mod into a .rnworld-mod file to move to another PC.",
     "send_built_warning": (
-        "This file holds the world's mod, about a gigabyte, with images derived from the game's "
-        "map. It is for moving the world between your own machines, not for sharing. The other "
-        "machine accepts it only with the same game files. Continue?"
+        "This packages the full ~1 GB mod, including files derived from EU5. Use it only to "
+        "move worlds between your own PCs with matching game files, not for sharing. Continue?"
     ),
-    "copy_mod": "Copy mod to a folder…",
-    "copy_mod_tip": "Copy this world's mod into a folder you choose, to manage it by hand.",
-    "task.copy": "Copying the mod…",
-    "task.receive": "Taking in a built world…",
-    "task.send": "Writing the built world…",
+    "copy_mod": "Copy mod to folder…",
+    "copy_mod_tip": "Copy this world's mod files to a custom folder.",
+    "task.copy": "Copying mod…",
+    "task.receive": "Importing built world…",
+    "task.send": "Exporting built world…",
     "file_saved": "Saved: {path}",
     "tab.world": "World",
     "compare": "Compare…",
     "compare_title": "Compare worlds",
-    "compare_need_two": "Two worlds with revealed maps are needed to compare.",
-    "save_picture": "Save picture…",
-    "save_picture_tip": (
-        "Save the picture shown as a PNG; it is covered unless the generated lands are revealed."
-    ),
+    "compare_need_two": "Need at least two worlds with revealed maps to compare.",
+    "save_picture": "Save image…",
+    "save_picture_tip": ("Save the current preview as PNG (stays covered until revealed)."),
     "picture_saved": "Saved: {path}",
     "tab.maps": "Maps",
     "layer.land": "Land",
@@ -1039,25 +948,24 @@ STRINGS: Final[dict[str, str]] = {
     "layer.religions": "Religions",
     "layer.resources": "Resources",
     "layer.development": "Development",
-    "layer.land.tip": "Vegetation and climate; mountains darker, snow in the cold.",
-    "layer.countries.tip": "Who holds which land; capitals are the white dots.",
-    "layer.cultures.tip": "The culture of each location; lines where it changes.",
-    "layer.religions.tip": "The religion of each location; lines where it changes.",
-    "layer.resources.tip": "The raw material of each location; gold, silver, gems and pearls glow.",
-    "layer.development.tip": "How developed each location starts: dark is low, bright is high.",
-    "reveal_world": "Reveal this world",
+    "layer.land.tip": "Climate and vegetation with shaded relief.",
+    "layer.countries.tip": "Country borders and territories; capitals shown as white dots.",
+    "layer.cultures.tip": "Cultures by location.",
+    "layer.religions.tip": "Religions by location.",
+    "layer.resources.tip": "Raw materials by location; precious goods highlighted.",
+    "layer.development.tip": "Starting development: darker is lower, brighter is higher.",
+    "reveal_world": "Reveal world",
     "reveal_world_tip": (
-        "Show the maps of this world in the generator. The game's mod list still keeps it "
-        "covered unless Settings says so."
+        "Show this world's maps in the generator. It stays covered in EU5 unless changed in "
+        "Settings or Before you play."
     ),
     "covered_maps": (
-        "The generated lands of this world are covered, so you can still meet them in the "
-        "game. Reveal them to see their countries, cultures, religions and resources before "
-        "you play."
+        "Maps are hidden under terra incognita so you can discover them in-game. Reveal them "
+        "to inspect countries, cultures, religions, and resources now."
     ),
-    "no_atlas": "This world's atlas is missing. Open a world file with its maps to restore it.",
-    "facts_hint": "Move over the map to see what lies there.",
-    "search_hint": "Find a country, culture, religion, resource or place",
+    "no_atlas": "Atlas data is missing. Import a .rnworld file with maps to restore it.",
+    "facts_hint": "Hover over the map to inspect a location.",
+    "search_hint": "Search country, culture, religion, resource, or place",
     "legend": "Legend",
     "legend.sea": "Sea",
     "legend.lake": "Lake",
@@ -1065,7 +973,7 @@ STRINGS: Final[dict[str, str]] = {
     "legend.no_country": "No country",
     "legend.none": "None",
     "legend.uninhabited": "Uninhabited",
-    "legend.not_recorded": "Not recorded in this world",
+    "legend.not_recorded": "Not recorded",
     "legend.lowest": "Lowest",
     "legend.middle": "Middle",
     "legend.highest": "Highest",
@@ -1079,10 +987,9 @@ STRINGS: Final[dict[str, str]] = {
     "kind.lake": "lake",
     "kind.wasteland": "wasteland",
     "no_country": "none",
-    "card.rule": "Counts as {region} in the game's rules",
+    "card.rule": "Vanilla rules region: {region}",
     "card.rule_tip": (
-        "The base game's events, advances and AI goals for {region} apply here. The world gives "
-        "the region a name of its own."
+        "Uses base-game events, advances, and AI goals for {region} under a generated name."
     ),
     "fact.country": "Country",
     "fact.culture": "Culture",
@@ -1094,167 +1001,150 @@ STRINGS: Final[dict[str, str]] = {
         "{countries} countries ({states} states, {tribes} tribes) · {cultures} cultures · "
         "{religions} religions · {locations} locations ({land} land)"
     ),
-    "check": "Check",
+    "check": "Verify",
     "check_tip": (
-        "Make this world again and compare every file with the first time. Needs the game; "
-        "takes as long as making a world."
+        "Regenerate this world and verify every file against the original. Takes as long as "
+        "generation."
     ),
     "custom_none": "none",
-    "custom_some": "{count} changed",
-    "place.in_game": "In the game: {path}",
-    "place.kept": "Beside the generator, not in the game",
-    "place.code_only": (
-        "Not in the game. Adding it makes it again from its code (about {seconds} s)."
-    ),
+    "custom_some": "{count} modified",
+    "place.in_game": "Installed: {path}",
+    "place.kept": "In library only (not in EU5)",
+    "place.code_only": ("Code only (not installed; rebuilding takes ~{seconds} s)"),
     "other_build": (
-        "Made for game build {made}; you have {current}. Adding it makes it again for your "
-        "build: the same code on another build is a world of its own."
+        "Built for EU5 {made} (installed: {current}). Rebuilding will create a different world "
+        "on this build."
     ),
     "other_build_checking": (
-        "Made for game build {made}; you have {current}. Comparing the files it was made from "
-        "with the game's…"
+        "Built for EU5 {made} (installed: {current}). Checking changed game files…"
     ),
     "other_build_same": (
-        "Made for game build {made}; you have {current}, and none of the files it was made "
-        "from has changed, so it works as it is."
+        "Built for EU5 {made} (installed: {current}). Relevant game files match, so it works as-is."
     ),
     "standalone": (
-        "This world is a complete mod: tick it in your playset to play it, on its own. "
-        "Use Save world file to share its code and atlas."
+        "Standalone mod: enable it in your playset to play. Use Save world file to share."
     ),
-    "add": "Add to the game",
-    "remove": "Remove from the game",
+    "add": "Add to game",
+    "remove": "Remove from game",
     "select_all_worlds": "Select all",
-    "selection_hint": "Ctrl-click to select several worlds; Shift-click to select a range.",
-    "selection_count": "{count} selected · {installed} in the game",
+    "selection_hint": "Ctrl-click to select multiple; Shift-click for a range.",
+    "selection_count": "{count} selected · {installed} in game",
     "remove_count": "Remove from game ({count})",
     "library_remove": "Remove ({count})",
-    "remove_tip": "Remove the selected mods from EU5. Keep their world codes and pictures.",
+    "remove_tip": "Remove selected mods from EU5 while keeping their codes and previews.",
     "remove_none": "Select an installed world first.",
-    "remove_no_profile": "Choose the EU5 profile in Settings first.",
+    "remove_no_profile": "Set the EU5 profile in Settings first.",
     "delete_count": "Delete from library ({count})…",
     "library_delete": "Delete ({count})…",
-    "delete_tip": (
-        "Delete the selected worlds from the library, with their saved maps, notes, kept mod "
-        "files and installed mods."
-    ),
+    "delete_tip": ("Permanently delete selected worlds, their previews, notes, and EU5 mods."),
     "delete_none": "Select a world in the library first.",
     "delete_many_title": "Delete {count} worlds?",
     "delete_many_question": (
-        "Permanently delete these {count} worlds from the library and remove their installed "
-        "mods from EU5? Their saved maps, notes and kept mod files will be deleted.\n\n{names}"
+        "Permanently delete {count} worlds from the library and remove their EU5 mods? "
+        "Notes, maps, and mod files will be lost.\n\n{names}"
     ),
-    "batch_delete_failed": "Could not delete “{name}” after deleting {done} worlds: {message}",
-    "batch_removed": "Removed the selected mods from EU5. World codes and pictures are kept.",
-    "batch_deleted": "The selected worlds were deleted.",
-    "batch_cancelled": "Stopped. The list shows the changes already made.",
+    "batch_delete_failed": "Failed to delete \u201c{name}\u201d after {done} worlds: {message}",
+    "batch_removed": "Removed selected mods from EU5 (codes and previews kept).",
+    "batch_deleted": "Deleted selected worlds.",
+    "batch_cancelled": "Stopped. Already completed changes are shown.",
     "open_folder": "Open folder",
     "copy_code": "Copy code",
-    "like_this": "New world with these settings",
+    "like_this": "New world from settings",
     "delete": "Delete world",
     "delete_title": "Delete this world?",
     "delete_question": (
-        "“{name}” is taken out of the game and out of the generator. Its world code can make "
-        "it again."
+        "Remove \u201c{name}\u201d from EU5 and delete it from the library? You can recreate "
+        "it later from its world code."
     ),
-    "task.add": "Adding to the game…",
-    "task.remove": "Taking it out of the game…",
+    "task.add": "Adding to game…",
+    "task.remove": "Removing from game…",
     "task.delete": "Deleting…",
     "task.check": "Checking…",
-    "task_failed": "It did not work: {message}\n\n{report_hint}",
+    "task_failed": "Failed: {message}\n\n{report_hint}",
     "diagnostics": "Save diagnostics…",
     "diagnostics_tip": (
-        "Pack the generator's logs and a report of this machine, the game and your worlds into one "
-        "file for a bug report. Nothing is sent anywhere; your name and folders are blanked."
+        "Save logs and system/world diagnostics to a single file for bug reports. Personal "
+        "names and paths are redacted; nothing is uploaded automatically."
     ),
     "diagnostics_title": "Save diagnostics",
-    "diagnostics_saved": (
-        "Saved. Look through it if you like, and attach it to your report:\n{path}"
-    ),
-    "diagnostics_failed": "The file could not be written: {problem}",
-    "stray_about": (
-        "The generator could not recover this mod's library entry. It is in the game "
-        "as {folder}. Its files have been left unchanged."
-    ),
+    "diagnostics_saved": ("Saved diagnostics to:\n{path}"),
+    "diagnostics_failed": "Could not save diagnostics: {problem}",
+    "stray_about": ("Unregistered EU5 mod found in {folder}. Its files have not been modified."),
     # -- what to do in EU5 next --
-    "tick_unknown": "Make sure only “{name}” is ticked among the RNW worlds in your playset.",
-    "tick_self_untick": "Tick “{name}” and untick the other RNW worlds in your playset.",
-    "tick_self": "Tick “{name}” in your playset.",
-    "untick_others": "Untick the other RNW worlds in your playset.",
+    "tick_unknown": (
+        "Make sure only \u201c{name}\u201d is enabled among RNW worlds in your playset."
+    ),
+    "tick_self_untick": "Enable \u201c{name}\u201d and disable other RNW worlds in your playset.",
+    "tick_self": "Enable \u201c{name}\u201d in your playset.",
+    "untick_others": "Disable other RNW worlds in your playset.",
     "playset_replaced": (
-        "“{mod}” comes after this world in your playset and has files at the same paths as "
-        "the world's, such as {files}. EU5 then reads that mod's files instead of the "
-        "world's, and the New World can come out with Clay everywhere and empty map modes. "
-        "Put “{mod}” before this world in the load order, or untick it."
+        "\u201c{mod}\u201d loads after this world and overrides shared files (e.g. {files}), "
+        "which can cause Clay everywhere and blank map modes. Move \u201c{mod}\u201d above this "
+        "world or disable it."
     ),
     "playset_worlds": (
-        "More than one RNW world is ticked in your playset (also {names}). Their files "
-        "overwrite one another, so the New World can come out wrong, for example with Clay "
-        "everywhere and empty map modes."
+        "Multiple RNW worlds are enabled in your playset (including {names}). Their files "
+        "conflict and can break map modes or leave Clay everywhere."
     ),
     "playset_missing_scenario": (
-        "This world targets {mods}, which is not ticked in your active playset. Enable {mods} "
-        "before this world in your playset so EU5 loads its start date and setup."
+        "Requires {mods}, which is not enabled in your active playset. Enable {mods} "
+        "before this world in the load order."
     ),
     "playset_scenario_order": (
-        "{mods} loads after this world in your playset, so it overwrites the generated New "
-        "World's setup and scripts. Move {mods} before this world in the load order."
+        "{mods} loads after this world and overwrites its setup and scripts. Move {mods} above "
+        "this world in the load order."
     ),
     "playset_scenario_conflict": (
-        "{mods} is ticked in your active playset, but this world targets the vanilla 1337 start. "
-        "Untick {mods} or generate a world for it."
+        "{mods} is enabled in your active playset, but this world targets vanilla 1337. "
+        "Disable {mods} or generate a compatible world."
     ),
-    "next_fresh": "In EU5: {tick} That reloads the mods. Then start a new 1337 game.",
-    "next_fresh.year": "In EU5: {tick} That reloads the mods. Then start a new {year} game.",
+    "next_fresh": "In EU5: {tick} Then start a new 1337 game.",
+    "next_fresh.year": "In EU5: {tick} Then start a new {year} game.",
     "next_fresh_switch": (
-        "In EU5, switch to another playset and back to yours, which reloads the mods, then "
-        "start a new 1337 game."
+        "In EU5, switch to another playset and back to reload mods, then start a new 1337 game."
     ),
     "next_fresh_switch.year": (
-        "In EU5, switch to another playset and back to yours, which reloads the mods, then "
-        "start a new {year} game."
+        "In EU5, switch to another playset and back to reload mods, then start a new {year} game."
     ),
     "next_played": (
-        "You have played in EU5 since you started it, and a different world started after "
-        "that crashes the game. Close EU5 and start it again. {tick} Then start a new 1337 "
-        "game."
+        "You already started a game in this EU5 session; starting a different world now will "
+        "crash EU5. Restart EU5. {tick} Then start a new 1337 game."
     ),
     "next_played.year": (
-        "You have played in EU5 since you started it, and a different world started after "
-        "that crashes the game. Close EU5 and start it again. {tick} Then start a new {year} "
-        "game."
+        "You already started a game in this EU5 session; starting a different world now will "
+        "crash EU5. Restart EU5. {tick} Then start a new {year} game."
     ),
     "next_start": "Start EU5. {tick} Then start a new 1337 game.",
     "next_start.year": "Start EU5. {tick} Then start a new {year} game.",
     "next_unknown": (
-        "{tick} Then, if no game was started since EU5 was launched, switch to another "
-        "playset and back and start a new 1337 game; otherwise restart EU5 first."
+        "{tick} Switch playsets to reload mods if you haven't started a game yet; otherwise "
+        "restart EU5 first, then start a new 1337 game."
     ),
     "next_unknown.year": (
-        "{tick} Then, if no game was started since EU5 was launched, switch to another "
-        "playset and back and start a new {year} game; otherwise restart EU5 first."
+        "{tick} Switch playsets to reload mods if you haven't started a game yet; otherwise "
+        "restart EU5 first, then start a new {year} game."
     ),
     # -- the status bar --
-    "resources": "{threads} threads, {free} GiB free memory",
+    "resources": "{threads} threads, {free} GiB free RAM",
     "resources_unknown": "{threads} threads",
     # -- the new lenses of the maps --
     "layer.population": "Population",
-    "layer.population.tip": "How many people live in each location: dark is few, bright is many.",
+    "layer.population.tip": "Population density by location: darker is lower, brighter is higher.",
     "layer.climate": "Climate",
-    "layer.climate.tip": "The climate of each location, from arctic to tropical.",
+    "layer.climate.tip": "Climate by location, from arctic to tropical.",
     "layer.terrain": "Terrain",
-    "layer.terrain.tip": "Flatland, hills, plateaus, mountains and wetlands.",
+    "layer.terrain.tip": "Flatland, hills, plateaus, mountains, and wetlands.",
     "layer.areas": "Areas",
-    "layer.areas.tip": "The areas the locations are grouped into; lines where one ends.",
+    "layer.areas.tip": "Geographic areas grouping locations.",
     "found.area": "Area",
     "fact.area": "Area",
     "fact.terrain": "Land",
     # -- the Tauri window: its library --
     "library.filter": "Filter worlds",
     "library.all": "All",
-    "library.in_game": "In the game",
-    "library.empty": "No worlds yet. Make one, or open a world file.",
-    "library.no_match": "No world matches.",
+    "library.in_game": "In game",
+    "library.empty": "No worlds yet. Generate one or open a world file.",
+    "library.no_match": "No matching worlds.",
     "library.clear": "Clear",
     "library.no_game": "EU5 not found",
     "library.no_profile": "No EU5 profile",
@@ -1264,12 +1154,12 @@ STRINGS: Final[dict[str, str]] = {
     "shortcut.open": "Open world file",
     "shortcut.generate": "Generate",
     "shortcut.settings": "Settings",
-    "shortcut.paste": "Paste a world code anywhere",
-    "shortcut.library": "Move through the library",
+    "shortcut.paste": "Paste world code",
+    "shortcut.library": "Navigate library",
     "shortcut.lenses": "Map lenses",
-    "shortcut.zoom": "Zoom in, out, fit the map",
-    "shortcut.overlays": "Names and country borders on the map",
-    "shortcut.clear": "Let go of a selection on the map",
+    "shortcut.zoom": "Zoom / fit map",
+    "shortcut.overlays": "Toggle labels and borders",
+    "shortcut.clear": "Clear selection",
     "settings.theme": "Appearance",
     "settings.theme.system": "System",
     "settings.theme.dark": "Dark",
@@ -1277,83 +1167,73 @@ STRINGS: Final[dict[str, str]] = {
     "settings.theme.incognita": "Terra Incognita",
     "settings.experimental": "Experimental features",
     "settings.experimental.about": (
-        "Features that are still being tried out. Each one shows where it works, and any of "
-        "them can change or go away in a later release."
+        "Unfinished features that may change or be removed in future releases."
     ),
     "epoch.title": "Algorithm epoch",
     "epoch.about": (
-        "Makes the world the way an earlier release of the generator did, for codes and worlds "
-        "from before. The same seed and settings give the same world only by the same epoch."
+        "Generates worlds using an older algorithm so legacy codes produce the same geography."
     ),
     "epoch.choice": "Epoch {epoch}: release {release}",
     "epoch.choice.current": "Epoch {epoch}: release {release} (current)",
-    "epoch.followed": (
-        "This code was made by release {release}, so the world is made by epoch {epoch}, as "
-        "that release made it."
-    ),
-    "epoch.unavailable": (
-        "Epoch {epoch} cannot be chosen. With the experimental features this generator makes "
-        "epochs {first} to {last}."
-    ),
-    "settings.classic_window": "Use the classic window",
+    "epoch.followed": ("Code from release {release}: using epoch {epoch} to match the original."),
+    "epoch.unavailable": ("Epoch {epoch} is unavailable (supported: {first}–{last})."),
+    "settings.classic_window": "Use classic window",
     "settings.classic_window.about": (
-        "From the next start. The classic window also opens by itself when this new one cannot."
+        "Takes effect on next launch. Also used automatically if the modern window fails to open."
     ),
-    "panes.library": "Show or hide the library",
-    "panes.inspector": "Show or hide the side panel",
+    "panes.library": "Toggle library panel",
+    "panes.inspector": "Toggle inspector panel",
     # -- the Tauri window: a new world --
-    "forge.drawn": "Drawn this time: {type}. A new seed draws again.",
+    "forge.drawn": "Drawn type: {type}. A new seed draws again.",
     "dock.budget": "Locations",
-    "dock.forging": "Making the world…",
+    "dock.forging": "Generating world…",
     "progress.phase_of": "Phase {number} of {count}",
-    "progress.steps_tip": "Steps of this phase that are done, of those this world runs",
+    "progress.steps_tip": "Completed stages in this phase",
     "progress.state.done": "done",
     "progress.state.running": "running",
-    "progress.state.partial": "partly done, waiting for another phase",
+    "progress.state.partial": "partially done, waiting",
     "progress.state.waiting": "waiting",
-    "dock.open_world": "Open the world",
-    "candidates.use": "Use this continent",
-    "candidates.chosen": "Chosen",
-    "candidates.queued": "In the queue",
+    "dock.open_world": "Open world",
+    "candidates.use": "Use continent",
+    "candidates.chosen": "Selected",
+    "candidates.queued": "Queued",
     # -- the Tauri window: a world --
     "stat.countries": "countries",
     "stat.split": "{states} states · {tribes} tribes",
     "stat.cultures": "cultures",
     "stat.religions": "religions",
     "stat.land": "land locations",
-    "stat.locations": "{count} with seas and lakes",
+    "stat.locations": "{count} including seas and lakes",
     "world.terra_incognita": "Terra incognita",
     "world.versions_intro": (
-        "A version keeps this continent and makes one part of it again. Versions stand under "
-        "their world in the library."
+        "Creates a new version keeping this continent while regenerating one part. "
+        "Versions appear nested under the parent world."
     ),
-    "world.like_tip": "Open a new world with this world's type and settings and a fresh seed.",
-    "world.undo_tip": "Go back to the version this one was made from.",
-    "compare.linked": "Move together",
+    "world.like_tip": "Copy this world's type and settings with a fresh seed.",
+    "world.undo_tip": "Restore the parent version this world was derived from.",
+    "compare.linked": "Sync cameras",
     # -- the Tauri window: the maps --
-    "map.loading": "Unrolling the atlas…",
+    "map.loading": "Loading map…",
     "map.political": "Country borders",
-    "map.labels": "Names",
-    "map.locations": "Location borders when zoomed in",
-    "map.copy_view": "Copy this view as a picture",
-    "map.copied": "The view is in the clipboard.",
+    "map.labels": "Labels",
+    "map.locations": "Location borders (zoomed in)",
+    "map.copy_view": "Copy view as image",
+    "map.copied": "View copied to clipboard.",
     "map.focus": "Map only",
-    "map.fit": "Fit the map",
+    "map.fit": "Fit map",
     "map.zoom_in": "Zoom in",
     "map.zoom_out": "Zoom out",
-    "map.minimap": "Overview: click to move there",
+    "map.minimap": "Minimap: click to jump",
     "map.clear": "Clear",
-    "map.no_results": "Nothing found.",
+    "map.no_results": "No results.",
     "map.showing": "Showing {name}",
     "map.legend_hint": (
-        "Click an entry to show only it, double-click to go there. Click a location to keep "
-        "its card."
+        "Click to isolate, double-click to focus. Click a location to pin its card."
     ),
     "map.tribes": "Tribes",
     "map.show_tribes": "Show tribes",
     "map.show_tribes_tip": (
-        "Tribes are countries too, but the game's political map leaves them uncoloured; so does "
-        "this map unless this is ticked."
+        "Include tribes on the political map (hidden by default, matching EU5)."
     ),
 }
 RESOURCE_NAMES: Final[dict[str, str]] = {
@@ -1467,7 +1347,7 @@ def sources() -> dict[str, str]:
         **history_presenter.SOURCES,
         **{STAGE + name: info.label for name, info in STAGES.items()},
         **{PHASE + name: info.label for name, info in PHASES.items()},
-        JOINING: "Joining the continents into one map",
+        JOINING: "Combining continents into world map",
         **{ERROR + key: english for key, english in MESSAGES.items()},
     }
 

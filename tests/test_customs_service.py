@@ -57,7 +57,7 @@ def test_a_version_keeps_the_ids_and_a_missing_document_is_refused_in_words(
     assert again.settings().custom.names == own.names.id
     folder = library.folder(tmp_path / "data", made.world)
     (folder / customs.EDITS_FILE).unlink()
-    with pytest.raises(service.CustomsError, match="library no longer has"):
+    with pytest.raises(service.CustomsError, match="missing from the library"):
         _ = service.required_customs(tmp_path / "data", made.world)
     _ = (folder / customs.EDITS_FILE).write_bytes(
         customs.edits({"rnw_loc_00001": "tin"}, {}, "landkey").dump()

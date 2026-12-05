@@ -322,6 +322,7 @@ from rnw.eu5_rewrite import (
     HierarchyAdditions,
     drop_block_entries,
     insert_into_block,
+    owned_locations,
     prune_regional_setup,
     prune_setup,
     retained_capitals,
@@ -537,7 +538,7 @@ SCALE: Final[str] = "{ 1.000000 1.000000 1.000000 }"
 TOPOGRAPHY: Final[re.Pattern[str]] = re.compile(r"topography\s*=\s*[A-Za-z_]+")
 HARBOR: Final[re.Pattern[str]] = re.compile(r"\s*natural_harbor_suitability\s*=\s*-?[0-9.]+")
 CURRENTS: Final[re.Pattern[str]] = re.compile(r"\s*movement_assistance\s*=\s*\{[^{}]*\}")
-WORD: Final[re.Pattern[str]] = re.compile(r"[A-Za-z_][A-Za-z0-9_]*")
+WORD: Final[re.Pattern[str]] = re.compile(r"\b[A-Za-z_][A-Za-z0-9_]*\b")
 # A localization entry: an indented key, an optional version number, then the text.
 LOC_KEY: Final[re.Pattern[str]] = re.compile(r"^\s+([^\s:#\"]+):\d*\s", re.MULTILINE)
 # Folders of the installation whose localization the engine loads.
@@ -4374,19 +4375,14 @@ def _require_algorithm(settings: Settings) -> None:
             f"Additional continents require algorithm epoch {epoch.CONTINENT_SELECTION} or later"
         )
         raise NewWorldExportError(message)
-    if settings.new_world.scenario != scenarios.VANILLA_CODE:
-        if settings.algorithm < epoch.DAWN_OF_DISCOVERY:
-            message = (
-                f"Scenario compatibility requires algorithm epoch {epoch.DAWN_OF_DISCOVERY} "
-                "or later"
-            )
-            raise NewWorldExportError(message)
-        if not settings.continents.america or settings.continents.regions:
-            message = (
-                f"{scenarios.spec_of(settings.new_world.scenario).title} currently supports "
-                "America (generated or kept) without generated Africa or Oceania"
-            )
-            raise NewWorldExportError(message)
+    if (
+        settings.new_world.scenario != scenarios.VANILLA_CODE
+        and settings.algorithm < epoch.DAWN_OF_DISCOVERY
+    ):
+        message = (
+            f"Scenario compatibility requires algorithm epoch {epoch.DAWN_OF_DISCOVERY} or later"
+        )
+        raise NewWorldExportError(message)
 
 
 def _ocean_pixels(world: NewWorld) -> NDArray[np.bool_]:
@@ -5696,30 +5692,36 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     land = african_land(plan, water, game_map.keys)
     capacity = None if ground is None else ground.capacity
     potential = None if ground is None else ground.potential
-    morocco = reserve_morocco(
-        plan,
-        land,
-        original,
-        settings.morocco,
-        morocco_donors(country_text),
-        capacity=capacity,
-        potential=potential,
-    )
+    original_africa = {key for key, place in hierarchy.items() if place.continent == "africa"}
+    morocco_block = parse(country_text).block("countries", "countries", MOROCCO)
+    if morocco_block is not None and (owned_locations(morocco_block) - original_africa):
+        morocco = reserve_morocco(
+            plan,
+            land,
+            original,
+            settings.morocco,
+            morocco_donors(country_text),
+            capacity=capacity,
+            potential=potential,
+        )
+    else:
+        morocco = None
     mamluks = reserve_mamluks(
         land,
         original,
         country_text,
-        {key for key, place in hierarchy.items() if place.continent == "africa"},
-        reserved=morocco.africa,
+        original_africa,
+        reserved=() if morocco is None else morocco.africa,
         policy=settings.mamluks,
         capacity=capacity,
         potential=potential,
     )
-    capitals = {"fez": morocco.capital} if morocco.capital else {}
+    capitals = {"fez": morocco.capital} if morocco is not None and morocco.capital else {}
     if mamluks.policy is MamlukPolicy.RESTORE:
         capitals[CAIRO] = mamluks.capital
     realms: list[RealmStart] = []
-    taken = morocco.africa + mamluks.africa
+    taken = (() if morocco is None else morocco.africa) + mamluks.africa
+    check_holdings = from_game(game_dir).scenario == scenarios.VANILLA_KEY
     for row in REALMS:
         if row.tag not in settings.keep:
             continue
@@ -5730,7 +5732,7 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
             land,
             row,
             original,
-            realm_donors(country_text, row),
+            realm_donors(country_text, row, check_holdings=check_holdings),
             reserved=taken,
             ground=ground,
         )

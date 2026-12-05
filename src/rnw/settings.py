@@ -1328,15 +1328,6 @@ def _validate_resolved_settings(resolved: Settings) -> None:
     ):
         message = "The real Americas have no generated names or resources to change"
         raise SettingsError(message)
-    if resolved.new_world.scenario and (
-        not resolved.continents.america or resolved.continents.regions
-    ):
-        spec = scenarios.spec_of(resolved.new_world.scenario)
-        message = (
-            f"{spec.title} currently supports America (generated or kept) "
-            "without generated Africa or Oceania"
-        )
-        raise SettingsError(message)
 
 
 def load_settings(preset: str, path: Path | None) -> Settings:

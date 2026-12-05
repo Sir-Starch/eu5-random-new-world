@@ -28,7 +28,6 @@ class ScenarioSpec:
     start_year: int
     title: str
     workshop_id: str | None = None
-    america_only: bool = False
 
 
 SCENARIOS: Final[tuple[ScenarioSpec, ...]] = (
@@ -38,7 +37,6 @@ SCENARIOS: Final[tuple[ScenarioSpec, ...]] = (
         start_year=DEFAULT_START_YEAR,
         title="1337",
         workshop_id=None,
-        america_only=False,
     ),
     ScenarioSpec(
         code=DAWN_OF_DISCOVERY_CODE,
@@ -46,7 +44,6 @@ SCENARIOS: Final[tuple[ScenarioSpec, ...]] = (
         start_year=1444,
         title=DAWN_OF_DISCOVERY_TITLE,
         workshop_id=DAWN_OF_DISCOVERY_WORKSHOP_ID,
-        america_only=True,
     ),
 )
 BY_CODE: Final[dict[int, ScenarioSpec]] = {spec.code: spec for spec in SCENARIOS}

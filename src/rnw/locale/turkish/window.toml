@@ -1,13 +1,145 @@
+["continent.title"]
+source = "6c048f26d3b8b473"
+text = '''Kıtalar'''
+
+["whole_world"]
+source = "f33596d01e818615"
+text = '''Tüm dünya'''
+
+["continent.america"]
+source = "98d7f113aa13e672"
+text = '''Amerika'''
+
+["continent.america_real"]
+source = "58756ba7fdaa70c6"
+text = '''Oyundaki gibi Amerika'''
+
+["continent.africa"]
+source = "c4a371acd7c3df8b"
+text = '''Afrika'''
+
+["continent.oceania"]
+source = "4773281fa64f3446"
+text = '''Okyanusya'''
+
+["continent.choose"]
+source = "6c2ae46b1a7ee90a"
+text = '''En az bir kıta seçin.'''
+
+["continent.morocco"]
+source = "ead901867c258d8d"
+text = '''Fas’ın İberya toprakları'''
+
+["continent.morocco.restore"]
+source = "6af853c1bac1ff29"
+text = '''Fas’ı koru'''
+
+["continent.morocco.emirate"]
+source = "fd5a738503ffb1fc"
+text = '''Bağımsız Algeciras'''
+
+["continent.morocco.castile"]
+source = "2a7ea7589f95b0fb"
+text = '''Kastilya’ya kat'''
+
+["continent.morocco.granada"]
+source = "6f3054c413324372"
+text = '''Gırnata’ya kat'''
+
+["continent.mamluks"]
+source = "0c2904920c905cc4"
+text = '''Memlüklerin Asya toprakları'''
+
+["continent.mamluks.restore"]
+source = "a9fb6aa8de82c155"
+text = '''Memlükleri koru'''
+
+["continent.mamluks.damascus"]
+source = "063f2a9ba88d6b2d"
+text = '''Bağımsız Şam Sultanlığı'''
+
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''Afrika devletleri'''
+
+["continent.realms.about"]
+source = "353ab6af7b2aeca4"
+text = '''Üretilen topraklarda temel oyundaki adı, hükümdarı, halkı ve olayları korur.'''
+
+["continent.africa.asia_connection"]
+source = "f8854c5929ab6647"
+text = '''Asya ile kara bağlantısı zorunlu olsun'''
+
+["continent.africa.asia_connection.info"]
+source = "9faaa4a1da77a7b0"
+text = '''Afrika, Arabistan kıyısından ya da özgün sınırdan Asya’ya bağlanabilir. Kapalıysa kıtalar denizle ayrılabilir.'''
+
+["continent.africa.asia_connection.vanilla"]
+source = "434c2cf9eb099eaa"
+text = '''Özgün Afrika–Asya sınırını zorunlu tut'''
+
+["continent.africa.asia_connection.vanilla.info"]
+source = "f77ae3a91b273304"
+text = '''Özgün Sina sınırında kara köprüsü gerektirir (ek Arabistan bağlantıları da oluşabilir). Memlükleri korurken önerilir.'''
+
+["continent.africa.iberia_connection"]
+source = "3ee0213a4bff2262"
+text = '''İberya ile kara köprüsüne izin ver (boğaz yok)'''
+
+["continent.africa.iberia_connection.about"]
+source = "1c96822b6f9df2c2"
+text = '''Cebelitarık Boğazı’nı kapatabilir'''
+
+["continent.africa.iberia_connection.info"]
+source = "d2841c587efd8d1a"
+text = '''Afrika’nın Cebelitarık’ta İberya ile karadan birleşmesine izin vererek Akdeniz’i okyanusa kapatır. Kapalıysa boğaz açık kalır. ‘Dünya çevresinde bir deniz rotası bırak’ açıkken başka geçit yoksa başka bir noktada dar bir kanal açılır.'''
+
+["continent.africa.iberia_connection.required"]
+source = "135db0f5b91c3b0f"
+text = '''İberya ile kara köprüsünü zorunlu tut'''
+
+["continent.sea_circumnavigation"]
+source = "53af14619d0e417c"
+text = '''Dünya çevresinde bir deniz rotası bırak'''
+
+["control.natives.turbulence_permille"]
+source = "c767486ed60a9a9f"
+text = '''Tarihî çalkantı'''
+
+["control.natives.turbulence_permille.about"]
+source = "0b3e13991e459dd4"
+text = '''1337 öncesindeki üç yüzyılda çatışma ve siyasi değişim sıklığı.'''
+
+["quick.turbulence"]
+source = "c767486ed60a9a9f"
+text = '''Tarihî çalkantı'''
+
+["quick.turbulence.about"]
+source = "985b3e367ddf5700"
+text = '''1337 öncesi çatışmalar ve siyasi değişimler.'''
+
+["quick.turbulence.calm"]
+source = "38f6b83e2dc175c7"
+text = '''Sakin'''
+
+["quick.turbulence.varied"]
+source = "bceec6185b968230"
+text = '''Çeşitli'''
+
+["quick.turbulence.turbulent"]
+source = "434f9e629dbfd65a"
+text = '''Çalkantılı'''
+
 ["undo_roll"]
 source = "d3ba4753973fc1f9"
 text = '''Yeniden çekimi geri al'''
 
 ["task.undo"]
-source = "3ca5c54e7c549b10"
-text = '''Önceki sürüm geri getiriliyor'''
+source = "b4a04cc8ab8d4323"
+text = '''Önceki sürüm geri yükleniyor…'''
 
 ["task.reroll"]
-source = "51224f1a5edee274"
+source = "b962f3a7ef0139ff"
 text = '''Yeni sürüm oluşturuluyor…'''
 
 ["copy_tag"]
@@ -15,24 +147,24 @@ source = "6d38d2a846422e7f"
 text = '''Etiketi kopyala'''
 
 ["copy_picture"]
-source = "05decf94ea187240"
-text = '''Resmi kopyala'''
+source = "3cb27ae0fbca8ae3"
+text = '''Görseli kopyala'''
 
 ["destination.library"]
-source = "09a9c9fa074db7d9"
-text = '''Modu kütüphanede tut'''
+source = "c2a5bbbdc2fb314d"
+text = '''Kitaplığa kaydet'''
 
 ["destination.mod"]
-source = "0ad3383f1dce480d"
-text = '''Modu bir klasöre kopyala'''
+source = "9551c9f8aea02772"
+text = '''Modu klasöre aktar'''
 
 ["destination.world"]
 source = "172c07cba6c2dd6c"
 text = '''Yalnızca dünya dosyası'''
 
 ["destination_choose"]
-source = "9772ff884d42d946"
-text = '''Hedef seç...'''
+source = "427b72deceaa0aa3"
+text = '''Hedef seç…'''
 
 ["destination_missing"]
 source = "dd64b96d7c6d9026"
@@ -63,12 +195,12 @@ source = "04965e23cd9e8fb9"
 text = '''Notlar kaydedildi.'''
 
 ["candidates"]
-source = "0e7b026bc70eba63"
-text = '''Bir kıta seç...'''
+source = "aa002b245ec13eaa"
+text = '''Bir kıta seç…'''
 
 ["candidates_hint"]
-source = "3058778ded719ecd"
-text = '''Dünya oluşturmadan önce altı kıta taslağına göz atın. Bu, taslakların karalarını açığa çıkarır. Tohumunu ve ayarlarını kullanmak için birini seçin ya da beğendiklerinizi sıraya ekleyin. Konumlar oluştukça son kıyı çizgisi biraz kayabilir.'''
+source = "f3ef7eb0311a71ca"
+text = '''Üretime geçmeden önce altı hızlı kıta taslağı görün. Bu işlem arazilerini de gösterir. Tohumu ve ayarları almak için birini seçin ya da beğendiklerinizi kuyruğa ekleyin. Konumlar üretilirken son kıyılar hafifçe kayabilir.'''
 
 ["candidate_item"]
 source = "82a3979eef3cad60"
@@ -91,44 +223,44 @@ source = "dd95d861c51b5f8b"
 text = '''Önce sıraya bir dünya ekleyin.'''
 
 ["queue_count"]
-source = "bc608dfbf45c2100"
-text = '''{count} bekliyor'''
+source = "a1602ae91079640e"
+text = '''Kuyrukta {count}'''
 
 ["queue_added"]
-source = "062d1d74e6832c40"
-text = '''Sıraya eklendi: tohum {seed}.'''
+source = "0d0d32a4c8623228"
+text = '''Kuyruğa eklendi: tohum {seed}.'''
 
 ["queue_duplicate"]
-source = "cc963cb486f50f9f"
-text = '''Bu dünya zaten sırada ya da şu anda oluşturuluyor.'''
+source = "42f4cbd191956569"
+text = '''Bu dünya zaten kuyrukta veya üretiliyor.'''
 
 ["queue_follows"]
-source = "31f0553787b04419"
-text = '''Oluşturulan dünya bitince sıra kendiliğinden başlar.'''
+source = "8a9d195c0d3d25bd"
+text = '''Geçerli üretim bitince kuyruk otomatik olarak başlar.'''
 
 ["queue_remove"]
-source = "b7ff8baa60675423"
-text = '''Sıradan çıkar'''
+source = "c0b9d9e9ac1df5dc"
+text = '''Kuyruktan çıkar'''
 
 ["queue_making"]
-source = "c5b71ca57f800d0a"
-text = '''Şimdi oluşturuluyor'''
+source = "3607d4f487c6bde6"
+text = '''Üretiliyor'''
 
 ["queue_failed_count"]
-source = "83f4e4bf337d63cb"
-text = '''Oluşturulamayan: {count}'''
+source = "cd8f5051cba3686a"
+text = '''{count} başarısız'''
 
 ["queue_failed_hint"]
-source = "cc0fb58bc56dc804"
-text = '''Oluşturulamayan bir dünya hatasıyla birlikte sırada kalır ve sıradaki dünya başlar. Yeniden denemek için sırayı çalıştırın ya da dünyayı kaldırın.'''
+source = "0469ab19a564f45d"
+text = '''Başarısız dünyalar sıradaki başlarken hatalarıyla birlikte kuyrukta kalır. Yeniden denemek için kuyruğu çalıştırın veya kaldırın.'''
 
 ["queue_all_failed"]
-source = "48e071ce6cca7cbf"
-text = '''{count} dünyanın hiçbiri oluşturulamadı. Son hata: {message}'''
+source = "a89ddf0c6a3ccf4e"
+text = '''{count} dünyanın tamamı başarısız oldu. Son hata: {message}'''
 
 ["finished_queue_failed"]
-source = "00c97fcbb87461c4"
-text = '''{seconds} saniyede bitti. Oluşturulamayan: {count}; hatalarıyla birlikte sırada kalıyorlar.'''
+source = "33e128abf53b0a2b"
+text = '''{seconds} sn içinde bitti. {count} başarısız (hatalarla kuyrukta tutuldu).'''
 
 ["game"]
 source = "5c412a262086b970"
@@ -143,12 +275,12 @@ source = "a4fe65264ef7dbb3"
 text = '''Dil'''
 
 ["language.game"]
-source = "3bbba19c86874410"
-text = '''Oyunla aynı: {language}'''
+source = "4a82856f74b27748"
+text = '''Oyunla aynı ({language})'''
 
 ["language.restart"]
-source = "0a1870181520b1b9"
-text = '''Oluşturucu yeni dili bir sonraki açılışında kullanacak.'''
+source = "88ac01f74d756b0c"
+text = '''Bir sonraki açılışta geçerli olur.'''
 
 ["browse"]
 source = "93c6b664dce6c207"
@@ -191,32 +323,60 @@ source = "244bfdc5f13ec886"
 text = '''Kara kaynakları ve önizlemeler'''
 
 ["output"]
-source = "1eeb900ab78c39cb"
-text = '''Nereye kaydedilsin'''
+source = "b2439bcb8dee14b6"
+text = '''Çıktı'''
 
 ["output_hint"]
-source = "fbb6fdcf5f923bd7"
-text = '''Her dünya kütüphanenizde kalır. Modunu hemen EU5'e ekleyin, sonraya saklayın ya da bir kopyasını başka bir klasöre kaydedin. Dünya dosyası, tarifi ve haritaları içerir.'''
+source = "9d47ecf941c53083"
+text = '''Her dünya kitaplığa kaydedilir. Modunu hemen EU5’e ekleyebilir, sonrası için saklayabilir veya bir kopyasını dışa aktarabilirsiniz. Dünya dosyaları tarifi ve önizleme haritalarını saklar.'''
 
 ["queue_title"]
-source = "a27578fd3a7a3f5e"
-text = '''Birkaç dünya oluştur'''
+source = "0314eb6ca964d894"
+text = '''Toplu üretim'''
 
 ["queue_hint"]
-source = "55c445d7af0996fb"
-text = '''Geçerli ayarları sıraya ekleyin, ardından bir sonraki dünya için tohumu ya da seçenekleri değiştirin. Bir dünya oluşturulurken sonrakileri hazırlayıp ekleyebilirsiniz: sıra kendiliğinden devam eder. Aksi halde hepsini eklediğinizde sırayı çalıştırın.'''
+source = "b5945923c25afc52"
+text = '''Geçerli ayarları kuyruğa ekleyin, ardından sonraki dünya için tohumu veya seçenekleri değiştirin. Üretim sürerken eklemeye devam edebilirsiniz; kuyruk sırayla işler.'''
 
 ["progress_details"]
 source = "a7d418eaf220511e"
 text = '''Aşama ayrıntılarını göster'''
+
+["retry_new_seed"]
+source = "2f1784ddca3e3725"
+text = '''Yeni tohumla yeniden dene'''
+
+["generation_unsupported_build"]
+source = "c3ee42b149e54a2b"
+text = '''Random New World’ün bu sürümü, kurulu EU5 harita dosyalarını desteklemiyor. Üreteci güncelleyin veya desteklenen bir EU5 sürümüne geçin.'''
+
+["generation_sea_error"]
+source = "e9917a66d5e99e5a"
+text = '''Tutarlı bir okyanus düzeni kurulamadı. Ayrıntı: {detail}'''
+
+["generation_file_error"]
+source = "76bc69a75e9faa6c"
+text = '''Bir dosya okunamadı veya yazılamadı. Yolu, izinleri ve disk alanını denetleyin. Ayrıntı: {detail}'''
+
+["generation_location_limit"]
+source = "e38283f1efad1e78"
+text = '''Bu dünyada {count} konum var ve güvenli {limit} sınırını aşıyor. Gelişmiş sekmesinde kara ya da deniz konum boyutunu büyütün veya başka bir tohum deneyin.'''
+
+["generation_river_error"]
+source = "c85902e49d50efe5"
+text = '''Geçerli bir nehir ağı kurulamadı. Ayrıntı: {detail}'''
+
+["generation_unexpected_error"]
+source = "d376355ba7f23bd7"
+text = '''Üretim sırasında beklenmeyen hata. Ayrıntı: {detail}'''
 
 ["generation_install"]
 source = "ed7ffaf064794ac2"
 text = '''Hazır mod EU5 profilinize eklenecek.'''
 
 ["generation_keep"]
-source = "92b157d42d51b4a1"
-text = '''Hazır dünya kütüphanenizde kalacak.'''
+source = "90f345884324f5fb"
+text = '''Hazır dünya kitaplığınıza kaydedilecek.'''
 
 ["generation_copy"]
 source = "c59824bd5b1eaa91"
@@ -231,19 +391,19 @@ source = "2764b4c1b7b57015"
 text = '''Oynamadan önce'''
 
 ["world_visibility_hint"]
-source = "6a31a45fb98a79a3"
-text = '''Yalnızca bu dünyayı etkiler. Yeniden oluşturmadan mod resmini ve ülke seçimi haritasını günceller. EU5'in değişikliği yeniden yüklemesi için ana menüde mod yöneticisini kapatıp yeniden açın.'''
+source = "80fd0f758e93cedd"
+text = '''Yalnızca bu dünyaya uygulanır. Yeniden üretmeden mod küçük görselini ve ülke seçim haritasını günceller. Yenilemek için EU5 ana menüsünden Mod yöneticisini tekrar açın.'''
 
 ["visibility_updated"]
-source = "83ddb4528c0c8352"
-text = '''Bu dünyanın görünürlüğü değiştirildi. EU5'in değişikliği yeniden yüklemesi için ana menüde mod yöneticisini kapatıp yeniden açın.'''
+source = "3f3b7702a9865ca4"
+text = '''Görünürlük güncellendi. Yenilemek için EU5 ana menüsünden Mod yöneticisini tekrar açın.'''
 
 ["tab.tools"]
 source = "f692ca48462027a8"
 text = '''Sürümler ve dosyalar'''
 
 ["world_versions"]
-source = "7ce072f0da5cf56e"
+source = "8575fabb8fa63687"
 text = '''Sürüm oluştur'''
 
 ["world_share"]
@@ -251,8 +411,8 @@ source = "39a5a934252b2aaa"
 text = '''Paylaş ve dışa aktar'''
 
 ["world_details"]
-source = "29af469824c1ee6b"
-text = '''Dünya ayrıntıları ve denetimler'''
+source = "7533a6dd9cc15cf0"
+text = '''Ayrıntılar ve doğrulama'''
 
 ["close"]
 source = "7d9eb7acb13e2462"
@@ -271,36 +431,36 @@ source = "0029a3aa08ba73e8"
 text = '''Profil · {profile}'''
 
 ["game_missing"]
-source = "a61a4349f0cb79c8"
-text = '''EU5 bulunamadı. Dünya dosyalarını yine de açıp haritalarına bakabilirsiniz; ancak dünya oluşturmak için oyunun kendi dosyaları gerekir. Ayarları açıp oyunun klasörünü seçin.'''
+source = "b68fc2b1c82b147d"
+text = '''EU5 bulunamadı. Dünya dosyalarını açıp haritalara bakabilirsiniz, ancak dünya üretmek için oyun dosyaları gerekir. Ayarlar’dan EU5 klasörünü seçin.'''
 
 ["profile_missing"]
-source = "b303732828e02c48"
-text = '''EU5 profili bulunamadı. Bir profil oluşturması için oyunu bir kez başlatın ya da klasörünü ayarlardan seçin.'''
+source = "38cca0eb49f3b114"
+text = '''EU5 profili bulunamadı. Oluşturmak için oyunu bir kez açın ya da Ayarlar’dan profil klasörünü seçin.'''
 
 ["not_a_game"]
-source = "a17bf5986615747f"
-text = '''Bu klasör bir EU5 kurulumu değil (game/in_game/map_data yok).'''
+source = "ad7475e1bbf027ac"
+text = '''Geçerli bir EU5 klasörü değil (game/in_game/map_data eksik).'''
 
 ["not_a_profile"]
-source = "534de3c12b965d56"
-text = '''Bu klasör yok.'''
+source = "3706cce557e5dd20"
+text = '''Klasör mevcut değil.'''
 
 ["lobby_cover"]
 source = "44c59194df93c574"
 text = '''Lobide Keşfedilmemiş Topraklar'''
 
 ["lobby_cover_about"]
-source = "5581fdbe9e88ca24"
-text = '''Oluşturulan toprakları oynamadan önce gizler'''
+source = "b6ca534fe259093d"
+text = '''Oynamadan önce üretilen toprakları gizler'''
 
 ["lobby_cover_hint"]
-source = "337d031e6fe83e3e"
-text = '''Oluşturulan kıtaları ülke seçimi haritasında ve bu dünyanın resimlerinde Keşfedilmemiş Topraklar olarak örter; böylece oynamadan önce görmezsiniz. İşaret kaldırılırsa orada gösterilirler. Bunu daha sonra dünyanın sayfasında, yeniden oluşturmadan değiştirebilirsiniz.'''
+source = "9da58c81648c8ca6"
+text = '''Siz oynayana dek ülke seçim haritasında ve önizlemelerde üretilen kıtaları keşfedilmemiş toprak altında gizler. Yeniden üretmeden sonradan değiştirilebilir.'''
 
 ["about_generator"]
-source = "5cb1898c7f0ebe50"
-text = '''Random New World, EU5 için yeni kıtalar oluşturur: Amerika, Afrika ve Okyanusya, tek tek ya da birlikte. Oluşturduğu her dünya kendi başına eksiksiz bir moddur: Oynamak için oynanış setinizde işaretleyin. Kodunu ya da dünya dosyasını paylaşın. Oluşturucunun kendisini etkinleştirmeniz gerekmez.'''
+source = "3e0e49df11c2f52a"
+text = '''EU5 için yeni kıtalar üretir: Amerika, Afrika ve Okyanusya, ayrı ayrı veya birlikte. Her dünya bağımsız bir moddur; oynamak için oynanış setinizde etkinleştirin ya da kodunu veya dosyasını paylaşın. Bu üreticinin etkin olmasına gerek yoktur.'''
 
 ["about"]
 source = "a26ed0ddb5a99c42"
@@ -319,8 +479,8 @@ source = "c6a7a9d0395ffb02"
 text = '''Europa Universalis V için prosedürel kıta üreticisi'''
 
 ["about_description"]
-source = "f5861d9ce4d4aa95"
-text = "Random New World, Europa Universalis V'in seçtiğiniz kıtaları (Amerika, Afrika, Okyanusya) için prosedürel coğrafya, iklimler, biyomlar, nehirler, kültürler ve imparatorluklar üretir; dünyanın geri kalanını oyundaki gibi bırakır.\n\nÜretilen her dünya bağımsız, eksiksiz bir moddur: oynamak için mod listenizde etkinleştirin. Dünya kodunu veya dışa aktarım dosyasını paylaşabilirsiniz."
+source = "703b26747df28ff5"
+text = "Seçtiğiniz kıtalar (Amerika, Afrika veya Okyanusya) için yeni coğrafya, iklim, nehir ve toplumlar üretir; EU5 dünyasının geri kalanını korur.\n\nHer dünya bağımsız bir moddur: oynamak için oynanış setinizde etkinleştirin ya da dünya kodunu veya dosyasını paylaşın."
 
 ["about_author"]
 source = "d95082a2ee57f3e4"
@@ -375,12 +535,12 @@ source = "df1ed7e861e234e5"
 text = '''{when} · {place}'''
 
 ["list.in_game"]
-source = "5cd2f5ec45977230"
+source = "a2c82bc6201f97e8"
 text = '''oyunda'''
 
 ["list.kept"]
-source = "20b0afe7382b5bc7"
-text = '''oyunda değil'''
+source = "4a9c1b80a92a8398"
+text = '''kitaplıkta'''
 
 ["list.code_only"]
 source = "31f2d67ab5545388"
@@ -391,7 +551,7 @@ source = "652aec2b439f9cc1"
 text = '''Kaydedilmemiş dünya'''
 
 ["stray_line"]
-source = "3b35f49baee714a7"
+source = "d87a9e3fc4e0b472"
 text = '''{folder} · oyunda'''
 
 ["type"]
@@ -403,16 +563,16 @@ source = "2bcaef12e98803f1"
 text = '''Süper kıta'''
 
 ["type.supercontinent.about"]
-source = "a66f7a8e65dd236c"
-text = '''Birkaç adası olan tek büyük bir kara kütlesi.'''
+source = "7ec5f8c540f164cf"
+text = '''Birkaç adalı tek bir büyük kara kütlesi.'''
 
 ["type.continents"]
 source = "6c048f26d3b8b473"
 text = '''Kıtalar'''
 
 ["type.continents.about"]
-source = "ed5cc238d29c1abb"
-text = '''Amerikalar gibi çoğu zaman berzahlarla birbirine bağlanan büyük kıtalar ve adalar.'''
+source = "55c684bddce39b45"
+text = '''Genellikle berzahlarla birleşen büyük kıtalar ve çevre adalar.'''
 
 ["type.small_continents"]
 source = "9676e7e8b078ed3c"
@@ -427,40 +587,140 @@ source = "875b7406b52b0fa2"
 text = '''Takımada'''
 
 ["type.archipelago.about"]
-source = "e68ebd3c93716386"
-text = '''Beş ile on bir arası büyük ada ve pek çok küçük ada: gemilerin dünyası.'''
+source = "cba6bbd3bdf9eefe"
+text = '''Beş ila on bir büyük ada ve çok sayıda küçük ada.'''
+
+["control.new_world.wall_allow_gaps"]
+source = "e0a2ff291ed6da8a"
+text = '''Duvarda boşluklara izin ver'''
+
+["control.new_world.wall_allow_gaps.about"]
+source = "2e95e0f7653328b6"
+text = '''Deniz geçitlerinin ve adaların duvarı bölmesine izin verir. Kesintisiz kara için kapatın.'''
+
+["type.wall"]
+source = "e302f89b5d80c74c"
+text = '''Duvar'''
+
+["type.wall.about"]
+source = "aefa45ef4e57c799"
+text = '''Ortasında sıradağ bulunan kuzey–güney kıtası. Geçitlere izin verilirse adalara ve boğazlara bölünebilir.'''
+
+["group.wall"]
+source = "e302f89b5d80c74c"
+text = '''Duvar'''
+
+["control.new_world.wall_width_permille"]
+source = "7587d042711fcdc6"
+text = '''Duvar genişliği'''
+
+["control.new_world.wall_width_permille.about"]
+source = "13c7f9829aaa93c9"
+text = '''Üretim alanına oranla en büyük genişlik. Önce Kara payını kullanır, yan kıtalara daha az yer bırakır.'''
+
+["control.new_world.wall_position_permille"]
+source = "0dd527cf2049760f"
+text = '''Duvar konumu'''
+
+["control.new_world.wall_position_permille.about"]
+source = "2ac9eb87ec4849ed"
+text = '''Batı–doğu konumu. Yolundaki korunan adaların etrafından dolanır.'''
+
+["control.new_world.wall_coast_permille"]
+source = "8b5e30417714cb5b"
+text = '''Kıyı girintileri'''
+
+["control.new_world.wall_coast_permille.about"]
+source = "3028c1e364eba499"
+text = '''Duvar boyunca koy, yarımada ve kıyı adası yoğunluğu.'''
+
+["control.new_world.wall_ridge_permille"]
+source = "2b3a0d92299882f8"
+text = '''Dağ sırası'''
+
+["control.new_world.wall_ridge_permille.about"]
+source = "ecdb351016e099d2"
+text = '''Boylamasına sıradağların yüksekliği.'''
+
+["type.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["type.omerika.about"]
+source = "4e1c842d7cf609c0"
+text = '''Gerçek Amerika’nın ana hatlarını izler; kıyılar, arazi, nehirler ve toplumlar yeniden üretilir.'''
+
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''Fantastik kıta'''
+
+["type.fantasy.about"]
+source = "46e538a242de8406"
+text = '''Kıta alanına göre ölçeklenmiş girintili kıyılar ve iç denizlerle elle çizilmiş görünümlü bir kara kütlesi üretir. Yaklaşık 30 sn sürer.'''
+
+["group.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["control.new_world.template_permille"]
+source = "0b66c7a3f44045a2"
+text = '''Amerikalar’a benzerlik'''
+
+["control.new_world.template_permille.about"]
+source = "d7b804fb4d6f8209"
+text = '''Karanın Kuzey ve Güney Amerika’ya ne kadar benzeyeceği. Düşük değerler yalnızca kaba hatları tutar; yüksek değerler kıta konumlarını ve boyutlarını korur. Kıyılar, arazi ve nehirler her zaman yeniden üretilir.'''
+
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''Fantastik kara'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''Fantastik biçim'''
+
+["control.new_world.fantasy_permille.about"]
+source = "08944ea1f7d2b588"
+text = '''Kıyı çizgisini üretilen fantastik kara biçimine yaklaştırır. Düşük değerler yalnızca iz bırakır; %100 dünya türünün kara miktarını koruyarak biçimi yakından izler. Yaklaşık 30 sn sürer.'''
 
 ["type.islands"]
 source = "6cc98682072010a2"
 text = '''Dağınık adalar'''
 
 ["type.islands.about"]
-source = "3dea08a0afa912dc"
-text = '''Büyük bir kara parçası olmayan, küçük adalarla dolu bir deniz.'''
+source = "ebc2509e58958e05"
+text = '''Büyük kıtalar olmadan dağınık küçük adalar.'''
 
 ["type.random"]
 source = "67bc484430fe87ba"
 text = '''Rastgele'''
 
 ["type.random.about"]
-source = "ffef648f7e7c728b"
-text = '''Dünya türlerinden biri; seçildiğinde ve her Rastgele basışında çekilir. Gelişmiş değerler çekilen türün değerleridir.'''
+source = "6d5d26b4e216a7c7"
+text = '''Seçildiğinde veya Rastgele’ye tıklandığında rastgele bir dünya türü seçer ve o türün Gelişmiş ayarlarını kullanır.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
 text = '''Tam kaos'''
 
+["randomize_settings"]
+source = "98f6600015a0966d"
+text = '''Ayarları yeniden rastgele seç'''
+
+["randomize_settings.about"]
+source = "1fee245f3934f530"
+text = '''Tohumu koruyarak dünya türünü ve Gelişmiş ayarları rastgele seçer.'''
+
 ["type.chaos.about"]
-source = "4796005ed198012e"
-text = '''Seçildiğinde rastgele çekilen bir dünya türü ve her Gelişmiş değer oynanabilir aralık içinde rastgele çekilir.'''
+source = "2d15c836e2630f2c"
+text = '''Rastgele bir dünya türü seçer ve her Gelişmiş ayarı oynanabilir aralığı içinde rastgele belirler.'''
 
 ["quick"]
 source = "b22d2b06765851eb"
 text = '''Temel ayarlar'''
 
 ["quick_hint"]
-source = "8c832a2fa2f25cec"
-text = '''Genel dengeyi burada seçin. Gelişmiş sekmesinde kesin değerler var.'''
+source = "93394a94cebae138"
+text = '''Genel dengeyi buradan belirleyin ya da değerleri Gelişmiş sekmesinde ince ayarlayın.'''
 
 ["quick.custom"]
 source = "6cdfd271da635d49"
@@ -471,8 +731,8 @@ source = "b6baff9358ddd8f7"
 text = '''Kara'''
 
 ["quick.land.about"]
-source = "52a229d1736ab6eb"
-text = '''Kıtanın alanının ne kadarının kara olduğu. Daha çok kara, dünyanın EU5'in kabul ettiği 32.000 konum içinde kalması için konumları biraz büyütür.'''
+source = "586df98fd6ac4c17"
+text = '''Kıta alanının karayla kaplı oranı. Daha fazla kara, EU5’in 32.000 konum sınırına uymak için konum boyutlarını biraz büyütür.'''
 
 ["quick.land.little"]
 source = "117361268a0facb6"
@@ -491,8 +751,8 @@ source = "1e0a8378b7a75bd9"
 text = '''Yerli halklar'''
 
 ["quick.peoples.about"]
-source = "03c7422d54e23eec"
-text = '''Kıtada kaç halkın yaşadığı ve kaç kültür merkezi olduğu.'''
+source = "eb301d42713ac3f9"
+text = '''Yerli halkların ve kültür ocaklarının sayısı.'''
 
 ["quick.peoples.few"]
 source = "9a4303881564a221"
@@ -511,8 +771,8 @@ source = "04b3dcb87be3e083"
 text = '''Yerli devletler'''
 
 ["quick.states.about"]
-source = "019db7cb7cc9699f"
-text = '''Yerleşik toprakların ne kadarının kabilelerin değil devletlerin elinde olduğu.'''
+source = "7c0108ede2dac85d"
+text = '''Yerleşik halkların yaşadığı toprakların kabileler yerine devletler elindeki oranı.'''
 
 ["quick.states.few"]
 source = "9a4303881564a221"
@@ -531,8 +791,8 @@ source = "492aaf62e6d759a9"
 text = '''Olağanüstü halklar'''
 
 ["quick.empires.about"]
-source = "da5a02b9e0acab8d"
-text = '''Her kültür odağı çevresinde sıra dışı bir gelişim yolunun başlama ihtimali. Büyük bir imparatorluğun, deniz birliğinin, yayla konfederasyonunun, bölünmüş bir ülkenin veya kutsal merkezin oluşup 1337’ye kadar sürüp sürmeyeceğini tarih belirler.'''
+source = "0d64e7c7641bb850"
+text = '''Bir kültür ocağı çevresinde büyük bir devletin (büyük imparatorluk, deniz birliği, yayla konfederasyonu, bölünmüş krallık veya kutsal merkez) oluşup 1337’ye dek yaşama olasılığı.'''
 
 ["quick.empires.never"]
 source = "6300ef800bb88429"
@@ -555,8 +815,8 @@ source = "41942c9793d8f0ae"
 text = '''Altın ve gümüş'''
 
 ["quick.wealth.about"]
-source = "95692635f7e43ddf"
-text = '''Altın, gümüş, değerli taş ve incinin ne sıklıkla görüldüğü.'''
+source = "3712cced1bebfec5"
+text = '''Altın, gümüş, mücevher ve inci sıklığı.'''
 
 ["quick.wealth.scarce"]
 source = "4a996fcca93fb323"
@@ -591,100 +851,692 @@ source = "f3380f7b44bd70af"
 text = '''Yapıştır'''
 
 ["code_hint"]
-source = "f72a2cc345363493"
-text = '''Aynı türden bir oluşturucunun ürettiği aynı dünyayı elde etmek için bir dünya kodu yapıştırın.'''
+source = "7128eef87a7bf4eb"
+text = '''Uyumlu bir üretici sürümüyle aynı dünyayı yeniden oluşturmak için dünya kodunu yapıştırın.'''
 
 ["other_version"]
-source = "cd4edd423d1119be"
-text = '''Bu kod {made} oluşturucusundan; bu ise {current} ve bu koddan farklı bir dünya üretir. Özgün dünyayı {made} oluşturucusu üretir.'''
+source = "db2d52c12be2b1f3"
+text = '''Üretici {made} ile oluşturuldu (çalışan: {current}). Birebir aynı dünyayı üretmek için {made} gerekir.'''
 
 ["other_changes"]
-source = "cb6ba02bc1591efa"
-text = '''Bu kod pencerenin göstermediği ayarları da değiştiriyor; bunlar korunur.'''
+source = "3821901ba4685abd"
+text = '''Bu kod gizli ayarlar içeriyor; bunlar korunur.'''
 
 ["needs_land_image"]
-source = "481f1651885f3db0"
-text = '''Bu dünyanın karası bir resim üzerine çizilmiş. Resmi “Resimden kara” ile seçin.'''
+source = "4c05c6cd522292e5"
+text = '''Bu dünya özel bir kara görseli kullanıyor. Resimden kara… ile seçin.'''
 
 ["land_image"]
 source = "4b6ea32b544af5c3"
 text = '''Resimden kara…'''
 
 ["land_image_tip"]
-source = "702588360cbfabf5"
-text = '''Dünyayı kendi çizdiğiniz ya da başka yerde hazırladığınız bir kara üzerine kurun: kara için beyaz, deniz için siyah kullanılan, Yeni Dünya alanının oranlarında bir resim. Renkler araziyi belirler: dağlar için kahverengi, yaylalar için altın sarısı, ovalar için açık yeşil, göller için mavi. Gerisi bunun üzerine üretilir.'''
+source = "1e5b8ce2160da0b5"
+text = '''Kendi görselinizden dünya üretin: kara beyaz, deniz siyah, Yeni Dünya en-boy oranında. İsteğe bağlı renkler: kahverengi = dağlar, altın = yaylalar, açık yeşil = ovalar, mavi = göller.'''
 
 ["land_template"]
 source = "ec4afdef9bceb8d5"
 text = '''Şablonu kaydet…'''
 
 ["land_template_tip"]
-source = "e071abeb98d87c91"
-text = '''Oyununuzun haritasından Yeni Dünya'nın doldurabileceği alanın resmini yazar; karayı istediğiniz programda üzerine çizebilirsiniz: karayı beyaza ya da Resimden kara'nın arazi renkleriyle boyayın. Açık gri oyunun Amerikaları, koyu gri Eski Dünya'nın ada gruplarıdır.'''
+source = "bce98cb8663e8984"
+text = '''Harici bir düzenleyicide çizmek için oynanabilir alanın şablon görselini dışa aktarın. Karayı beyaza boyayın (veya Resimden kara… renklerini kullanın). Açık gri özgün Amerika’yı, koyu gri Eski Dünya adalarını gösterir.'''
 
 ["task.template"]
-source = "562fb1abc40a9754"
-text = '''Şablon çiziliyor…'''
+source = "01644ddce624ce37"
+text = '''Şablon oluşturuluyor…'''
 
 ["task.fantasy"]
-source = "e6a6e2a4b270091f"
-text = '''Fantastik kıta icat ediliyor…'''
+source = "f5b582c168dfe4b2"
+text = '''Fantastik kara üretiliyor…'''
 
 ["land_image_chosen"]
-source = "4d9e51e05f272e57"
-text = '''Kara bir resim üzerine çizilmiş ({id}).'''
+source = "71c0892911f7d52b"
+text = '''Özel kara görseli kullanılıyor ({id}).'''
 
 ["land_image_of"]
-source = "5405514d126895f3"
-text = '''{continent} karası bir resim üzerine çizilmiş ({id}).'''
+source = "0d223da2ed0a8338"
+text = '''{continent} için özel kara görseli kullanılıyor ({id}).'''
 
 ["land_image_clear"]
-source = "925ff49784a59104"
-text = '''Oluşturulan karaya dön'''
+source = "120e5dc26aff33dd"
+text = '''Yöntemsel kara kullan'''
 
 ["land_image_title"]
-source = "9fa18dec8f915068"
-text = '''Kara resmini seçin'''
+source = "d1d451e56cf4a4b5"
+text = '''Kara görseli seç'''
 
 ["land_image_files"]
-source = "63c1f6d6c9b93179"
-text = '''Resimler (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)'''
+source = "8d94b0ba272e9fda"
+text = '''Görseller (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)'''
+
+["map.kept"]
+source = "ba18819aee307cb8"
+text = '''Temel oyun toprakları'''
+
+["map.kept_tip"]
+source = "52f009d48495adf7"
+text = '''Coğrafi referans için değişmeden korunan temel oyun bölgeleri. Bu topraklar için üretilmiş ayrıntı kaydedilmez.'''
+
+["sketch.open"]
+source = "cca4a3107781e368"
+text = '''Kıta taslakları çıkar…'''
+
+["sketch.open_tip"]
+source = "3a6bb13b3c6dc705"
+text = '''Farklı tohumlarla altı hızlı kıta önizlemesi üretip beğendiğinizi seçmenizi sağlar. Birkaç saniye sürer.'''
+
+["editor.real_americas"]
+source = "e20f61a6d6398e93"
+text = '''Amerika temel oyun coğrafyasını kullanır ve düzenlenemez.'''
+
+["editor.not_drawn"]
+source = "d13c493cbc3567fb"
+text = '''{continent} bu dünyada üretilmek üzere seçilmemiş.'''
+
+["editor.continent"]
+source = "099b592263a65c89"
+text = '''Kıta'''
+
+["editor.continent_tip"]
+source = "ef9e7af86b474faf"
+text = '''{continent} için kara çiz'''
+
+["editor.sketch_composed"]
+source = "980dca4bc058ba10"
+text = '''Birden çok kıta etkinken taslaklar tüm dünyayı gösterir. Burada başlangıç katmanı olarak kullanmak için Kıta taslakları çıkar… ile birini seçin.'''
+
+["editor.composed_start"]
+source = "3ab16a6201506b96"
+text = '''Seçilen taslak'''
+
+["editor.world"]
+source = "0d852e2e112b9f63"
+text = '''Dünyadaki konum'''
+
+["editor.world_tip"]
+source = "4db8e567c208331d"
+text = '''Dünya haritasında {continent} tuvalinin yerini gösterir. Gri bölge oynanabilir alandır.'''
+
+["editor.world_tip_others"]
+source = "79164f2b3c0d4d2f"
+text = '''Dünya haritasında {continent} tuvalini gösterir. Açık gri oynanabilir alanıdır; koyu gri diğer üretilen kıtaları gösterir. Onları görmek için Kıta taslakları çıkar… kullanın.'''
+
+["editor.world_sketch"]
+source = "9018255d6a8001cb"
+text = '''Seçilen taslağın üzerinde {continent} tuvalini gösterir. Diğer kıtalar taslakta kalır, çiziminiz {continent} yerine geçer.'''
+
+["editor.open"]
+source = "60c0db7d7b3fb78e"
+text = '''Kara düzenleyici…'''
+
+["editor.open_tip"]
+source = "fed33eb1345fcd9f"
+text = '''Hazır şablonlardan, taslaklardan veya bir görselden kıta kıyıları ve arazisi çizin ya da içe aktarın.'''
+
+["editor.edit"]
+source = "8ac75fb959fa7d78"
+text = '''Kara düzenleyicide aç'''
+
+["editor.title"]
+source = "741fe99063eb5947"
+text = '''Kara düzenleyici'''
+
+["editor.preparing"]
+source = "9d9ec918e8f36204"
+text = '''Harita alanı hazırlanıyor…'''
+
+["editor.preparing_hint"]
+source = "aaeb4ae67033a604"
+text = '''İlk kurulum birkaç saniye sürer ve sonra önbelleğe alınır.'''
+
+["editor.loading"]
+source = "5bf832162def0251"
+text = '''Tuval yükleniyor…'''
+
+["editor.failed"]
+source = "156cba02e7994e93"
+text = '''Harita alanı hazırlanamadı.'''
+
+["editor.close"]
+source = "7d9eb7acb13e2462"
+text = '''Kapat'''
+
+["editor.cancel"]
+source = "19766ed6ccb2f4a3"
+text = '''İptal'''
+
+["editor.use"]
+source = "9648de1d008135aa"
+text = '''Bu karayı kullan'''
+
+["editor.use_tip"]
+source = "79d19cd784c7e1ef"
+text = '''Bu kara kütlesini yeni dünya için kullan.'''
+
+["editor.use_blocked"]
+source = "42bfc7e0b790b1e9"
+text = '''Bu kara henüz kullanılamıyor; sağdaki doğrulama notlarına bakın.'''
+
+["editor.used"]
+source = "78613ec080594f3e"
+text = '''Özel kara kütlesi uygulandı.'''
+
+["editor.undo"]
+source = "a8283ade31856f71"
+text = '''Geri al'''
+
+["editor.redo"]
+source = "74273989b0966e23"
+text = '''Yinele'''
+
+["editor.zoom_in"]
+source = "0e47f09a748fa132"
+text = '''Yakınlaştır'''
+
+["editor.zoom_out"]
+source = "bc7b631a689b45ca"
+text = '''Uzaklaştır'''
+
+["editor.zoom_fit"]
+source = "438c41a7af193cb5"
+text = '''Tuvali sığdır'''
+
+["editor.zoom_100"]
+source = "74cdbe70e394d004"
+text = '''Gerçek boyut'''
+
+["editor.layer.drawing"]
+source = "97f2f346bf2e3324"
+text = '''Çizimi göster'''
+
+["editor.layer.americas"]
+source = "d6bd36af628fcb7b"
+text = '''Temel oyun karasını göster'''
+
+["editor.layer.islands"]
+source = "96afd066f2034165"
+text = '''Eski Dünya adalarını göster'''
+
+["editor.layer.margin"]
+source = "4af66c5358c80792"
+text = '''Kıyı payını göster (taralı şeritteki kara kırpılır)'''
+
+["editor.tools"]
+source = "ea93d6a262ecb87a"
+text = '''Araçlar'''
+
+["editor.tool.brush"]
+source = "8624ca0fcb3cd60d"
+text = '''Fırça'''
+
+["editor.tool.eraser"]
+source = "6471462f124447dd"
+text = '''Silgi (katmanı temizler)'''
+
+["editor.tool.fill"]
+source = "033955d469b620d6"
+text = '''Doldur'''
+
+["editor.tool.line"]
+source = "d7852cd0d2453e8c"
+text = '''Çizgi'''
+
+["editor.tool.rectangle"]
+source = "0306996228eb0b74"
+text = '''Dikdörtgen'''
+
+["editor.tool.ellipse"]
+source = "cb1ee8cb964f2362"
+text = '''Elips'''
+
+["editor.tool.move"]
+source = "cc38d49c0a730350"
+text = '''Katmanları taşı ve boyutlandır (en-boy kilidini açmak için Shift’e basın)'''
+
+["editor.tool.pan"]
+source = "bd5060ec884a0f6a"
+text = '''Görünümü kaydır (veya Boşluk’a basılı tutun)'''
+
+["editor.kinds"]
+source = "d283d09fcfd451b7"
+text = '''Arazi türü'''
+
+["editor.kind.sea"]
+source = "76b3af333dbac074"
+text = '''Deniz'''
+
+["editor.kind.land"]
+source = "b6baff9358ddd8f7"
+text = '''Kara'''
+
+["editor.kind.mountains"]
+source = "0e9b3aa04e8a8308"
+text = '''Dağlar'''
+
+["editor.kind.highlands"]
+source = "42d6fd618932575d"
+text = '''Yaylalar'''
+
+["editor.kind.lowlands"]
+source = "778543d86246f062"
+text = '''Ovalar'''
+
+["editor.kind.lake"]
+source = "52082793941524be"
+text = '''Göl'''
+
+["editor.kind.sea.tip"]
+source = "f6697b1266acdfd0"
+text = '''Açık su: koy ve boğaz açmak için alt katmanları örter'''
+
+["editor.kind.land.tip"]
+source = "a7719fb1210274a5"
+text = '''Düz kara: yükseltiyi üretici belirler'''
+
+["editor.kind.mountains.tip"]
+source = "d54de29dd68ee877"
+text = '''Dağlar: sıradağlar ve zirveler'''
+
+["editor.kind.highlands.tip"]
+source = "fb3aa629b9575d2e"
+text = '''Yaylalar: tepeler ve platolar'''
+
+["editor.kind.lowlands.tip"]
+source = "f06314b33fa64e13"
+text = '''Ovalar: düz ovalar ve vadiler'''
+
+["editor.kind.lake.tip"]
+source = "13a9eba05aad1358"
+text = '''Göl: karayla çevrili iç su'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Katmanlar'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Katman {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Yeni katman (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Katmanı çoğalt (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "aca61a6e3bc4bf69"
+text = '''Alt katmanla birleştir (Ctrl+E)'''
+
+["editor.layers.up"]
+source = "c87208b75bf5a95b"
+text = '''Katmanı yukarı taşı'''
+
+["editor.layers.down"]
+source = "0e2fb57f29cbec5b"
+text = '''Katmanı aşağı taşı'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Katmanı sil'''
+
+["editor.layers.drag"]
+source = "ef86a0ed928794a4"
+text = '''Sıralamak için sürükleyin'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Katmanı gizle'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Katmanı göster'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Yeniden adlandırmak için çift tıklayın'''
+
+["editor.layers.tip"]
+source = "49a161bde869d7fd"
+text = '''Karaları, sıradağları veya gölleri ayrı katmanlara yerleştirip Taşı aracıyla konumlandırın. Üretimde görünür katmanlar birleştirilir.'''
+
+["editor.layers.hidden"]
+source = "dc57b2699647b615"
+text = '''Etkin katman gizli; çizmek için görünür yapın.'''
+
+["editor.layers.full"]
+source = "b302cecbca07cf66"
+text = '''En fazla {count} katmana izin verilir.'''
+
+["editor.layers.cannot_merge"]
+source = "94da07b3c6ed9ef8"
+text = '''Yalnızca hemen altındaki görünür bir katmanla birleştirilebilir.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} kopyası'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Konum ve boyut'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Sol'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Üst'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Genişlik'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Yükseklik'''
+
+["editor.layers.lock"]
+source = "c7548fc8f41bbb4a"
+text = '''En-boy oranını kilitle'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Özgün boyut'''
+
+["editor.layers.fit"]
+source = "bc471e907347de71"
+text = '''Alana sığdır'''
+
+["editor.size"]
+source = "1af851907331c0ed"
+text = '''Boyut'''
+
+["editor.on_ground"]
+source = "7a8e3dd0a4a2ad04"
+text = '''Arazi yalnızca karada'''
+
+["editor.on_ground_tip"]
+source = "ac1e7c464089debf"
+text = '''Dağları, yaylaları ve ovaları yalnızca var olan kara üzerine boyar.'''
+
+["editor.filled"]
+source = "9c51d32381e7a045"
+text = '''Dolu şekiller'''
+
+["editor.hint"]
+source = "c54975a98c007949"
+text = '''Fırçayla kara boyayın veya sağdan hazır bir şekil seçin.'''
+
+["editor.start"]
+source = "4c89c604d6862a3f"
+text = '''Kara katmanı ekle'''
+
+["editor.sketch_run"]
+source = "c5155b83bf3f8a52"
+text = '''Kıta taslakları çıkar'''
+
+["editor.sketch_tip"]
+source = "9930aa1cdca3c41a"
+text = '''Geçerli ayarlarla altı hızlı kıta taslağı üretir.'''
+
+["editor.as_is"]
+source = "095ad69864c6ed28"
+text = '''Ham görseli kullan…'''
+
+["editor.as_is_tip"]
+source = "b079e04254ea3f6e"
+text = '''Harici bir görseli burada düzenlemeden doğrudan tam çözünürlükte kullanır.'''
+
+["editor.drop"]
+source = "976b95bd0ab5fa5a"
+text = '''Katman olarak eklemek için görseli buraya bırakın'''
+
+["editor.reroll"]
+source = "fe223c925f14f43e"
+text = '''Yeniden at'''
+
+["editor.reroll_tip"]
+source = "ee7c87b8ec898a4b"
+text = '''Hazır şekiller için yeni biçimler üret'''
+
+["editor.preset.supercontinent"]
+source = "2bcaef12e98803f1"
+text = '''Süper kıta'''
+
+["editor.preset.two_continents"]
+source = "3934912d7a602cf6"
+text = '''İki kıta'''
+
+["editor.preset.three_continents"]
+source = "1753319a67b38b62"
+text = '''Üç kıta'''
+
+["editor.preset.archipelago"]
+source = "875b7406b52b0fa2"
+text = '''Takımadalar'''
+
+["editor.preset.island_chain"]
+source = "454d9384b30e78e4"
+text = '''Ada zinciri'''
+
+["editor.preset.ring"]
+source = "b3f952e8b6787ce0"
+text = '''Halka'''
+
+["editor.preset.crescent"]
+source = "f65678294f3b5f71"
+text = '''Hilal'''
+
+["editor.preset.scattered"]
+source = "6cc98682072010a2"
+text = '''Dağınık adalar'''
+
+["editor.americas"]
+source = "a2284339a53f0ad9"
+text = '''Özgün Amerika'''
+
+["editor.own.africa"]
+source = "4c9674d5b7597092"
+text = '''Özgün Afrika'''
+
+["editor.own.oceania"]
+source = "048507696edde76b"
+text = '''Özgün Okyanusya'''
+
+["editor.group_ready"]
+source = "954f93fe1c66ae44"
+text = '''Hazır şekiller'''
+
+["editor.group_known"]
+source = "d2115035a6f5807d"
+text = '''Bilinen topraklar'''
+
+["editor.group_sketches"]
+source = "1e0d3da863b2dcb0"
+text = '''Taslağı çıkarılan kıtalar'''
+
+["editor.land.westeros"]
+source = "93ceb9c21e57ccfc"
+text = '''Westeros'''
+
+["editor.land.tamriel"]
+source = "8f4cfa489e2b6b29"
+text = '''Tamriel'''
+
+["editor.land.kalimdor"]
+source = "cbaca2663cc1eacf"
+text = '''Kalimdor'''
+
+["editor.land.ansalon"]
+source = "57db4d540d7253f0"
+text = '''Ansalon'''
+
+["editor.sketch"]
+source = "561bef5d36a97b04"
+text = '''Taslak {number}'''
+
+["editor.decorate"]
+source = "1500b943fcc83323"
+text = '''Arazi ekle'''
+
+["editor.decorate_tip"]
+source = "e8a7721191ca5e59"
+text = '''Düz kara üzerinde ayrı bir katman olarak dağlar, yaylalar, ovalar ve göller üretir.'''
+
+["editor.add.mountains"]
+source = "2cf0cc0de2217709"
+text = '''Sıradağlar'''
+
+["editor.add.highlands"]
+source = "42d6fd618932575d"
+text = '''Yaylalar'''
+
+["editor.add.lowlands"]
+source = "778543d86246f062"
+text = '''Ovalar'''
+
+["editor.add.lakes"]
+source = "ef4efa1111fdef42"
+text = '''Göller'''
+
+["editor.decorate_run"]
+source = "e24246dc060701e2"
+text = '''Arazi üret'''
+
+["editor.nothing_added"]
+source = "b8110c14a9e37958"
+text = '''Arazi eklenecek düz kara yok.'''
+
+["editor.check"]
+source = "68e1ca575295bb56"
+text = '''Doğrulama'''
+
+["editor.checking"]
+source = "ec963ffc911b8401"
+text = '''Denetleniyor…'''
+
+["editor.check.land"]
+source = "2204bb569ce58543"
+text = '''Kara, tuvalin %{share} kadarını kaplıyor.'''
+
+["editor.check.share"]
+source = "857ab60c677fad4d"
+text = '''Kara, tuvalin %{share} kadarını kaplıyor (%{low}–%{high} arasında olmalı).'''
+
+["editor.check.outside_all"]
+source = "a37523f92a0abce4"
+text = '''Karanın çoğu oynanabilir alanın dışında veya kıyı payında (%{kept} korunuyor). Taralı kenardan uzak durarak açık renkli alana çizin.'''
+
+["editor.check.lake_open"]
+source = "681def44ae2d55b3"
+text = '''{count} göl açık denize değiyor (daire içine alındı). Gölleri karayla çevreleyin veya deniz olarak boyayın.'''
+
+["editor.check.dropped"]
+source = "b2a665ff073a14bb"
+text = '''Karanın %{dropped} kadarı oynanabilir alan dışında veya kıyı payında ve kırpılacak.'''
+
+["editor.check.specks"]
+source = "fa3a640e7e28bb76"
+text = '''En küçük boyutun altındaki {count} adacık kaldırılacak.'''
+
+["editor.check.islands"]
+source = "e438741393c4d1bd"
+text = '''{count} Eski Dünya ada grubu karanızla çakışıyor ve yakındaki açık denize kaydırılacak.'''
+
+["editor.picture"]
+source = "1aa4cb0bcca76e92"
+text = '''Görsel'''
+
+["editor.fantasy_head"]
+source = "f5ae32209a7f5ff7"
+text = '''Fantastik kara'''
+
+["editor.fantasy_about"]
+source = "7f2c2556cf995e34"
+text = '''Girintili kıyılar ve iç denizlerle özgün bir kara biçimi üretip oynanabilir alana katman olarak ekler.'''
+
+["editor.fantasy"]
+source = "7dc3498445bf2860"
+text = '''Fantastik kara üret'''
+
+["editor.fantasy_tip"]
+source = "a87046c72596d4d0"
+text = '''Yaklaşık 30 sn sürer; her tıklama yeni bir biçim üretir.'''
+
+["editor.fantasy_stop"]
+source = "4381ce637200f0b8"
+text = '''Durdur (%{percent})'''
+
+["editor.fantasy_layer"]
+source = "281931cb5cd46686"
+text = '''Fantastik kara {seed}'''
+
+["editor.fantasy_missing"]
+source = "c6f056d2c06c0131"
+text = '''Fantastik kara üretimi bu derlemede kullanılamıyor.'''
+
+["editor.import"]
+source = "dd1067f574a654e4"
+text = '''Görseli katman olarak içe aktar…'''
+
+["editor.export"]
+source = "02fd1663612c2078"
+text = '''Çizimi dışa aktar…'''
+
+["editor.clear"]
+source = "e26207bab58b6279"
+text = '''Tuvali temizle'''
+
+["editor.fit.stretched"]
+source = "b0b79131a2ef0d7a"
+text = '''Görsel tuvale sığacak şekilde esnetildi.'''
+
+["editor.fit.centered"]
+source = "d9036729d065059f"
+text = '''Görsel tuvalde ortalandı (en-boy oranı farklı).'''
+
+["editor.keys"]
+source = "aacd31100adea9f2"
+text = '''B fırça · E silgi · G doldur · V katman taşı · 1–6 arazi · [ ] boyut · sağ tık damlalık · Boşluk kaydır'''
 
 ["rolled_code"]
-source = "c7a2542a82443e5b"
-text = '''Bu, kıtasının bir sürümü: {parts} yeniden oluşturuldu.'''
+source = "feff0f53a1d954e9"
+text = '''Bu kıtanın sürümü: {parts} yeniden üretildi.'''
 
 ["bad_seed"]
-source = "44ef600e2e130e3a"
-text = '''Tohum, 0 ile 18446744073709551615 arasında bir tam sayıdır.'''
+source = "6eded17d669a78be"
+text = '''Tohum 0 ile 18446744073709551615 arasında bir tam sayı olmalıdır.'''
 
 ["customize"]
 source = "c5276e27afba47df"
 text = '''Özelleştir'''
 
 ["customize_hint"]
-source = "c8bba9279cdcb41b"
-text = '''Buradaki her değer yine oynanabilir bir dünya verir: tuhaf şekiller ve kıt altın sizin tercihiniz; sınırlar, oluşturucunun ya da oyunun bozulacağı yerde biter.'''
+source = "eeaeb6931cc79359"
+text = '''Bu sınırlardaki tüm değerler oynanabilir dünyalar üretir. Aralıklar üretimin veya oyunun bozulacağı noktada sınırlandırılmıştır.'''
 
 ["customized"]
-source = "8b46c6074c90a678"
-text = '''dünya türünden farklı: {count}'''
+source = "9c11ed14f0b3ae88"
+text = '''değiştirilen: {count}'''
 
 ["untested"]
 source = "089b71123d238bd4"
 text = '''denenmedi'''
 
 ["untested_notice"]
-source = "8471a4d9a051d766"
-text = '''Bazı değerler denenmiş aralığın dışında.'''
+source = "0fa0ab410239644d"
+text = '''Bazı değerler test edilen aralığın dışında.'''
 
 ["reset"]
 source = "daee7606b339f3c3"
 text = '''Sıfırla'''
 
 ["reset_all"]
-source = "ca6a476ace72d566"
-text = '''Hepsini dünya türüne döndür'''
+source = "d78880706ecf9007"
+text = '''Tümünü dünya türüne sıfırla'''
 
 ["group.land"]
 source = "e2c1842113819854"
@@ -697,6 +1549,70 @@ text = '''Harita'''
 ["group.peoples"]
 source = "6dba535c0de36030"
 text = '''Halklar'''
+
+["group.resources"]
+source = "e89b30aa1dc30a6a"
+text = '''Kaynaklar'''
+
+["group.resources.about"]
+source = "fc2206254ef4d13c"
+text = '''Göreli yerleşim ağırlıkları: 1× temel oyundaki sıklığı kullanır; 0 kaynağı kaldırır. İklim ve arazi yerleşimi belirlemeye devam eder. Bir kaynağın artması diğerlerine daha az yer bırakır; konum başına üretim değişmez. Etkin kaynaklardan hiçbiri bir konuma uygun değilse üretim durur.'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''Yerli olmayan kaynaklar'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''Temel oyunda bu kıtada bulunmayan kaynaklardır. 0× değerinin üzerine çıkarıldığında dünya genelindeki iklim ve araziye göre yerleştirilir.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''Tüm dünya kaynakları'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''Tekil kaynaklar Gelişmiş sekmesinde'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "Bu kıtaya yalnızca yerel ürünlerin değil, temel oyundaki dünyanın dört bir yanından kaynakların da uygun iklim ve arazilerde çıkmasına izin verir.\n\nBu kıtada bulunmayanlar da dahil tekil kaynaklar, Gelişmiş sekmesindeki Kaynaklar bölümünden de eklenebilir veya ayarlanabilir."
+
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''Senaryo'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''Temel başlangıç tarihi veya senaryo modu.'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''Senaryo'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''Bu dünyanın hedeflediği başlangıç tarihini veya senaryo modunu seçin.'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''Vanilla (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''İsteğe bağlı Afrika ve Okyanusya üretimiyle standart EU5 1337 başlangıcı.'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "8670ec4fb34f465e"
+text = '''1444 — The Dawn of Discovery modu için Amerika, Afrika ve Okyanusya kıtalarının her birleşimiyle uyumluluk kipi.'''
+
+["scenario.mod_warning"]
+source = "76e0d940120bcad8"
+text = '''Oluşturmadan önce {mod} Steam Atölyesinden indirilmiş olmalı ve ardından oynanış setinizde bu dünyanın üstünde etkinleştirilmelidir.'''
 
 ["control.new_world.land_permille"]
 source = "b6baff9358ddd8f7"
@@ -711,8 +1627,24 @@ source = "d70604e843046137"
 text = '''Önerilir'''
 
 ["control.new_world.expand_oceans.info"]
-source = "33baefdfaf77a7d2"
-text = "Yeni Dünya’ya daha fazla alan açar; kıtalar Amerika’nın hatlarıyla sınırlı kalmaz. Eski Dünya değişmez; yolda kalan adalar yerinde kalır ya da boş suya taşınır.\n\nKara Eski Dünya’nın kıyılarına yığılıyorsa bu seçeneği kapatmayın; bunun yerine Gelişmiş sekmesinde (Kara ve deniz) “Korunan kıyılara uzaklık” değerini artırın. Kara, miktarı değişmeden okyanusun ortasına doğru kayar ve kıtalar her biçimi almakta serbest kalır. Seçeneği kapatmak, Yeni Dünya’yı Amerika çevresindeki özgün şeritle sınırlar."
+source = "fd2afca8de86979d"
+text = "Kıtaların özgün Amerika şeridiyle sınırlı kalmaması için Yeni Dünya’ya daha fazla alan verir. Yoldaki Eski Dünya adaları yerinde kalır veya açık suya taşınır.\n\nKara Eski Dünya kıyılarına yığılıyorsa bu seçeneği açık tutup Gelişmiş’te (Kara ve deniz) ‘Korunan kıyılara uzaklık’ değerini artırın. Bu işlem kara miktarını azaltmadan kıtaları okyanus ortasına iter. İşareti kaldırmak Yeni Dünya’yı özgün Amerika şeridiyle sınırlar."
+
+["part.resources.real"]
+source = "ac1fdfa1b36d1de3"
+text = '''Gerçek Amerika korunurken kaynaklar yeniden üretilemez.'''
+
+["control.new_world.keep_geography"]
+source = "e0e1cb42b1884575"
+text = '''Gerçek Amerikalar’ı koru'''
+
+["control.new_world.keep_geography.about"]
+source = "8a604db947b5994e"
+text = '''Yalnızca halklar'''
+
+["control.new_world.keep_geography.info"]
+source = "33322226bcd74b7e"
+text = '''Özgün Amerika coğrafyasını korur — yalnızca yerli devletler, kültürler, dinler, tarih ve yasalar üretilir. Kara, okyanus, harita ve kaynak ayarları uygulanmaz; Amerika lobide gizlenmez.'''
 
 ["control.new_world.reveal_at_start"]
 source = "e1c28d96cc9cb7ce"
@@ -723,188 +1655,188 @@ source = "ed8a19dd636b4dba"
 text = '''Çok oyunculu için'''
 
 ["control.new_world.reveal_at_start.info"]
-source = "e793d3ba514a2204"
-text = '''Bir kampanyanın başında her oyuncunun ülkesi bu oluşturulan kıtanın karasal ve denizsel tüm bölgelerini keşfeder; böylece tüm oyuncular onu ilk günden görür. Bilgisayarın yönettiği ülkeler bunu almaz: onu oyundaki gibi keşif yaparak bulurlar. Varsayılan olarak kapalıdır: bu durumda kıta, herkes tarafından keşfedilmeyi bekler. Amerika için oyunun Yeni Dünya'nın keşfini duyuran kendi olayı tetiklenmez, çünkü keşif zaten yapılmıştır.'''
+source = "8b4126b8140d240c"
+text = '''Sefer başlangıcında bu kıtayı (kara ve deniz) tüm insan oyunculara açar. Yapay zeka normal şekilde keşfe devam eder. Varsayılan olarak kapalıdır. Amerika için temel oyun keşif olayı tetiklenmez.'''
 
 ["control.new_world.land_permille.about"]
-source = "37136e1c0e9c9395"
-text = '''Kıtanın alanının ne kadarının kara olduğu.'''
+source = "73634aba8a71e518"
+text = '''Kıta alanının karayla kaplı oranı.'''
 
 ["control.new_world.centre_permille"]
 source = "a12b6888de34bbf6"
 text = '''Korunan kıyılara uzaklık'''
 
 ["control.new_world.centre_permille.about"]
-source = "40ce2903abaf6b41"
-text = '''Daha yüksek: kara, alanının ortasına daha yakın, çevresindeki korunan kıyılardan daha uzak yer alır. Kara miktarı değişmez. Duvar bunu yok sayar.'''
+source = "69e637930a4988a2"
+text = '''Kara miktarını değiştirmeden karayı korunan kıyılardan uzağa, alanın ortasına iter. Duvar tarafından yok sayılır.'''
 
 ["control.new_world.feature_px"]
 source = "cd947acb27155143"
 text = '''Kara parçalarının büyüklüğü'''
 
 ["control.new_world.feature_px.about"]
-source = "3002a5e7a5190fb3"
-text = '''Büyük: birkaç büyük kara parçası. Küçük: çok sayıda ada.'''
+source = "0a0b0bfe4d6d3c33"
+text = '''Büyük: daha az sayıda ama büyük kıtalar. Küçük: daha fazla ada.'''
 
 ["control.new_world.min_island_px"]
 source = "106d0e95fe3fe013"
 text = '''En küçük ada'''
 
 ["control.new_world.min_island_px.about"]
-source = "ea723d77a203225f"
-text = '''Bundan küçük adalar batar.'''
+source = "01dbd3ef8784b94d"
+text = '''Bundan küçük adalar kaldırılır.'''
 
 ["control.new_world.persistence_permille"]
 source = "86bba0d82da6f0d5"
 text = '''Girintili kıyılar'''
 
 ["control.new_world.persistence_permille.about"]
-source = "de94bac1d3657790"
-text = '''Daha yüksek: daha girintili kıyılar ve daha çok adacık.'''
+source = "4b973e14dac6d465"
+text = '''Yüksek: daha girintili kıyılar ve adacıklar.'''
 
 ["control.new_world.octaves"]
 source = "f60e7523e64525bf"
 text = '''Kıyı ayrıntısı'''
 
 ["control.new_world.octaves.about"]
-source = "09cde1b5a935f8c7"
-text = '''Kıyı çizgisindeki ayrıntı katmanları.'''
+source = "917a5efc38af307d"
+text = '''Kıyı ayrıntısındaki gürültü katmanları.'''
 
 ["control.new_world.max_lake_px"]
 source = "3e9700a12bd157d6"
 text = '''En büyük göl'''
 
 ["control.new_world.max_lake_px.about"]
-source = "3e480673a7b85569"
-text = '''Yaklaşık bu boyuta kadar göller oluşturulur. Büyük kapalı havzalar iç denizlere dönüşebilir.'''
+source = "42de02f81d3aaa93"
+text = '''En büyük göl boyutu. Büyük kapalı havzalar iç denizlere dönüşebilir.'''
 
 ["control.new_world.wasteland_permille"]
 source = "4b415ab1819fb1f6"
 text = '''Çorak topraklar'''
 
 ["control.new_world.wasteland_permille.about"]
-source = "7f15f21996df4288"
-text = '''Kimsenin yerleşemeyeceği kara payı.'''
+source = "ab2f03accd4a9311"
+text = '''Geçit vermez çorak toprak oranı.'''
 
 ["control.new_world.precious_permille"]
 source = "1c32df89f67a4e86"
 text = '''Altın, gümüş ve değerli taşlar'''
 
 ["control.new_world.precious_permille.about"]
-source = "627e955417cf6795"
-text = '''Altın, gümüş, değerli taş ve incinin ne sıklıkla çıktığı; %100 oyundaki kadar sık demektir.'''
+source = "12cbcc5d34733478"
+text = '''Altın, gümüş, mücevher ve inci sıklığı (%100 temel oyuna denktir).'''
 
 ["control.new_world.location_px"]
 source = "f9e8850d8a95bc43"
 text = '''Konum büyüklüğü'''
 
 ["control.new_world.location_px.about"]
-source = "748f1d4ff3cd8629"
-text = '''Daha küçük: daha çok konum. EU5 toplamda yaklaşık 32.000 konum kaldırır; oluşturucu daha fazlasını içeren bir dünyayı reddeder.'''
+source = "ec9c54ee933e7ed9"
+text = '''Küçük değerler daha fazla konum oluşturur. EU5 toplamda ~32.000 konuma kadar destekler; aşılırsa üretim durur.'''
 
 ["control.new_world.sea_zone_px"]
 source = "cce5eac2b6b2bfac"
 text = '''Deniz bölgesi büyüklüğü'''
 
 ["control.new_world.sea_zone_px.about"]
-source = "6b2ccfa728d8af25"
-text = '''Daha küçük: daha çok deniz bölgesi.'''
+source = "82af74847f30e719"
+text = '''Küçük değerler daha fazla deniz bölgesi oluşturur.'''
 
 ["control.new_world.province_size"]
 source = "02583edafee78ebf"
 text = '''Eyalet başına konum'''
 
 ["control.new_world.province_size.about"]
-source = "8d7d49eb6f791144"
-text = '''Bir eyaletin kaç konumdan oluştuğu.'''
+source = "c3052381d0333805"
+text = '''Eyalet başına hedeflenen konum sayısı.'''
 
 ["control.natives.population_permille"]
 source = "5b828861aec15d60"
 text = '''Nüfus'''
 
 ["control.natives.population_permille.about"]
-source = "4fefa6c8a3b34b3a"
-text = '''Üretilen karada kaç kişinin yaşadığı; %100 oyunun kendi konum başına nüfusudur.'''
+source = "4370697bbc6cbc26"
+text = '''Üretilen topraklarda nüfus yoğunluğu (%100 temel oyuna denktir).'''
 
 ["control.natives.peasant_peak_permille"]
 source = "3c4a12b1562b26cc"
 text = '''Köylü oranı'''
 
 ["control.natives.peasant_peak_permille.about"]
-source = "e1cd0bb7adbe7f1e"
-text = '''Tam toplumsal gelişmişlik düzeyinde ulaşılan, her yerleşimdeki nüfusun köylü olarak ayrılabilecek üst sınırıdır. Devlet toprakları dışı dâhil, iskân edilmiş tüm topraklar için geçerlidir. Gelişmişliği veya tarıma elverişliliği düşük yerler daha aşiret düzeninde kalır. Toplam nüfus ve devletler için tarımsal destek eşiği değişmez.'''
+source = "f6d0ef4f763ae307"
+text = '''En yüksek toplumsal karmaşıklıkta yerleşik konumlardaki en yüksek köylü oranı. Az gelişmiş veya verimsiz bölgeler daha kabileci kalır. Toplam nüfus ve devlet tarım eşiği değişmez.'''
 
 ["control.natives.state_share_permille"]
 source = "827b094c2b486457"
 text = '''Devlet toprakları'''
 
 ["control.natives.state_share_permille.about"]
-source = "d403f6c7489f62e8"
-text = '''Yerli devletlere ayrılan yerleşik toprak hedefi (özgün oyunda: %11). Tarım ve nüfusun devletleri destekleyemediği yerlerde gerçek oran daha düşük olabilir.'''
+source = "3e00b934546a4174"
+text = '''Yerleşik toprakların yerli devletlerce tutulan hedef oranı (temel oyun: %11). Tarım veya nüfus devletleri taşıyamazsa gerçek oran daha düşük kalabilir.'''
 
 ["control.natives.state_spread_permille"]
 source = "8f96ec1c6d41080e"
 text = '''Yalnız devletler'''
 
 ["control.natives.state_spread_permille.about"]
-source = "a5e368305d5e52f0"
-text = '''Devlet topraklarının büyük merkezlerden uzak, küçük devlet gruplarındaki payı (özgün oyunda 1337'de: yaklaşık %15).'''
+source = "f9de5f819dd09dce"
+text = '''Ana merkezlerden uzaktaki yalıtılmış devletlerdeki devlet toprağı oranı (temel oyun 1337: ~%15).'''
 
 ["control.natives.organized_permille"]
 source = "f5701b4e75bb0076"
 text = '''Örgütlü halklar'''
 
 ["control.natives.organized_permille.about"]
-source = "6321734327f6764c"
-text = '''Kabileler hâlinde örgütlenmiş kültürlerin payı.'''
+source = "8fe4ab7408ce4f58"
+text = '''Kabile halinde örgütlenmiş kültürlerin oranı.'''
 
 ["control.natives.hearths_per_10k"]
 source = "fd978882c9d4343d"
 text = '''Kültür ocakları'''
 
 ["control.natives.hearths_per_10k.about"]
-source = "071bc7006ab66c63"
-text = '''10.000 konum başına eski kültür merkezleri; devletler bunların çevresinde büyür.'''
+source = "23457b6f935404f3"
+text = '''10.000 konum başına kültür ocağı; devletler genelde bunların çevresinde oluşur.'''
 
 ["control.natives.culture_locations"]
 source = "22cd15ccfd172dca"
 text = '''Kültür büyüklüğü'''
 
 ["control.natives.culture_locations.about"]
-source = "c66e7ad7d8982807"
-text = '''Bir kültürün ortalama konum sayısı.'''
+source = "eca4a30fc5e3f130"
+text = '''Kültür başına ortalama konum.'''
 
 ["control.natives.religion_locations"]
 source = "6b57337037e9608e"
 text = '''Din büyüklüğü'''
 
 ["control.natives.religion_locations.about"]
-source = "2ab84225cb22d337"
-text = '''Bir dinin ortalama konum sayısı.'''
+source = "fec318b8b40e41d8"
+text = '''Din başına ortalama konum.'''
 
 ["control.natives.tribe_locations"]
 source = "230525cb0038444c"
 text = '''Kabile büyüklüğü'''
 
 ["control.natives.tribe_locations.about"]
-source = "67fc7774a8ba3e94"
-text = '''Bir kabilenin ortalama konum sayısı.'''
+source = "216f2f33cccd7526"
+text = '''Kabile başına ortalama konum.'''
 
 ["control.natives.empire_permille"]
 source = "492aaf62e6d759a9"
 text = '''Olağanüstü halklar'''
 
 ["control.natives.empire_permille.about"]
-source = "da5a02b9e0acab8d"
-text = '''Her kültür odağı çevresinde sıra dışı bir gelişim yolunun başlama ihtimali. Büyük bir imparatorluğun, deniz birliğinin, yayla konfederasyonunun, bölünmüş bir ülkenin veya kutsal merkezin oluşup 1337’ye kadar sürüp sürmeyeceğini tarih belirler.'''
+source = "0d64e7c7641bb850"
+text = '''Bir kültür ocağı çevresinde büyük bir devletin (büyük imparatorluk, deniz birliği, yayla konfederasyonu, bölünmüş krallık veya kutsal merkez) oluşup 1337’ye dek yaşama olasılığı.'''
 
 ["control.natives.state_locations"]
 source = "f02a5b0258f32933"
 text = '''Devlet büyüklüğü'''
 
 ["control.natives.state_locations.about"]
-source = "55dbb684b36e32f9"
-text = '''Bir yerli devletin ortalama konum sayısı.'''
+source = "31ade1218638da0f"
+text = '''Yerli devlet başına ortalama konum.'''
 
 ["unit.percent"]
 source = "e97d7e5f669ea3fa"
@@ -923,8 +1855,8 @@ source = "e3b0c44298fc1c14"
 text = ''''''
 
 ["install"]
-source = "6f9a79fcb2631bc9"
-text = '''Bitince oyuna ekle'''
+source = "6b09c8a346d328c9"
+text = '''Bitince EU5’e ekle'''
 
 ["generate"]
 source = "49e49bb4401e67bd"
@@ -947,88 +1879,88 @@ source = "e20846d20bcd60f0"
 text = '''Hazır.'''
 
 ["running"]
-source = "b87aac63638e00ec"
+source = "c6d1c7be8fac8901"
 text = '''Çalışıyor: {stages}'''
 
 ["eta"]
-source = "fb8476b38ef48519"
-text = '''Yaklaşık {time} kaldı'''
+source = "16bb539435e6e978"
+text = '''kalan ~{time}'''
 
 ["finished"]
 source = "c15031f5b768b892"
 text = '''{seconds} saniyede bitti.'''
 
 ["failed"]
-source = "b050917e5e3b9da2"
-text = "Olmadı: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "Başarısız: {message}\n\n{report_hint}"
 
 ["report_hint"]
-source = "971e4fa23733b587"
-text = '''Bildirmek için ayarları açıp “Tanılamayı kaydet” düğmesine basın.'''
+source = "fb95ebb054a2ef6f"
+text = '''Hata bildirmek için Ayarlar’ı açın ve Tanılamayı kaydet’e tıklayın.'''
 
 ["error_world_file"]
-source = "626c100184b9a4cf"
-text = '''Dosya kullanılamıyor: hasarlı ya da bir dünya dosyası değil. ({detail})'''
+source = "07f42597c4c0957f"
+text = '''Geçersiz veya bozuk dünya dosyası ({detail}).'''
 
 ["error_settings"]
-source = "f1edf544f93508bb"
-text = '''Bu ayarlar kullanılamıyor. ({detail})'''
+source = "60b59e098ad0d400"
+text = '''Geçersiz ayarlar ({detail}).'''
 
 ["cancelled"]
-source = "1e1e9d54a0a12f87"
-text = '''İptal edildi. Oyununuzda hiçbir şey değişmedi.'''
+source = "1a7360e88f1f207a"
+text = '''İptal edildi. Hiçbir oyun dosyası değiştirilmedi.'''
 
 ["ready_no_game"]
-source = "fbbc35b197ae01d4"
-text = '''Önce ayarlardan oyun klasörünü seçin.'''
+source = "9f186ef26c6cbf87"
+text = '''Önce Ayarlar’da EU5 klasörünü belirleyin.'''
 
 ["ready_no_profile"]
-source = "5410df6eb3b98906"
-text = '''Ayarlardan bir profil seçin ya da oyuna eklemeyi kapatın.'''
+source = "9c5cdda55403b854"
+text = '''Ayarlar’da bir EU5 profili seçin ya da Bitince EU5’e ekle seçeneğini kapatın.'''
 
 ["ready_busy"]
-source = "3d09fa493c04b1f7"
-text = '''Oluşturucu meşgul.'''
+source = "a6f1d68170c82104"
+text = '''Üretici meşgul.'''
 
 ["too_many_locations"]
-source = "b4a78edf445b4075"
-text = '''Bu dünyada yaklaşık {count} konum olurdu; EU5 yaklaşık 32.000 konum kaldırır, oluşturucu ise {budget} altında kalır. Konum ya da deniz bölgesi büyüklüğünü artırın veya karayı azaltın.'''
+source = "163ec174372081a8"
+text = '''Tahmini {count} konum güvenli {budget} sınırını aşıyor (EU5 en fazla ~32.000). Konum veya deniz bölgesi boyutunu artırın ya da karayı azaltın.'''
 
 ["outside_range"]
-source = "2ed39ef60bd66af6"
-text = '''Bu kod, oluşturucunun izin verdiğinin ötesinde değerler ayarlıyor: {names}.'''
+source = "024b968125f447ee"
+text = '''İzin verilen aralık dışındaki değerler: {names}.'''
 
 ["estimate"]
-source = "8141923fca351c19"
-text = '''Dünya toplamı: yaklaşık {count} konum (EU5 motor sınırı: ~32.000).'''
+source = "ea08d3ee81c58e51"
+text = '''Dünya toplamı: ~{count} konum (EU5 sınırı: ~32.000).'''
 
 ["estimate_tip"]
-source = "8ee429c8b642b1d2"
-text = "EU5'te konumlar kara vilayetlerini, deniz bölgelerini ve gölleri içerir (çoğu oyundaki gibi korunan topraklara aittir).\n\nOyun motoru 16 bitlik bir dizin kullanır (en fazla ~32.767). Çökmeleri önlemek için oluşturucu toplamı güvenli bir şekilde 31.200'ün altında tutar.\n\n«Çok kara» seçildiğinde neden daha az konum görünebilir:\nDeniz bölgeleri de birer konumdur. Daha fazla kara daha az okyanus (daha az deniz bölgesi) anlamına gelir ve büyük kara kütlelerinde motor sınırını aşmamak için kara hücrelerinin boyutu otomatik olarak büyütülür. Sonuç olarak toplam konum sayısı azalabilir; bu bir hata değil, beklenen bütçe dengelemesidir."
+source = "bf996798ed6ff7b8"
+text = "EU5 tüm haritadaki kara konumlarını, deniz bölgelerini ve gölleri birlikte sayar (çoğu Eski Dünya’dadır). Motor 16 bit dizin (~32.767 üst sınır) kullandığından üretici toplamı 31.200 altında tutar.\n\nDaha fazla kara, deniz bölgelerine daha az okyanus bırakır ve sınıra uymak için kara konumlarını otomatik büyütür; bu yüzden toplam konum sayısı düşebilir."
 
 ["name_hint"]
-source = "453d4a9fcef62708"
-text = '''Bu dünyanın adı (en fazla {limit} karakter)'''
+source = "96b8751816ffcc78"
+text = '''Dünya adı (en fazla {limit} karakter)'''
 
 ["retitle_later"]
-source = "4bfbafc4c2ab883b"
-text = '''Ad kaydedildi. Oyun şu an bu dünyanın dosyalarını kullanıyor; mod listesi adı, dünya yeniden eklendikten sonra gösterecek.'''
+source = "d149eb638edaee4a"
+text = '''Ad kaydedildi. EU5 bu modun dosyalarını kullandığı için yeni ad yeniden kurulumdan sonra görünür.'''
 
 ["preview_hidden"]
-source = "8862387a4461b924"
-text = '''Oluşturulan topraklar terra incognita olarak gizli.'''
+source = "55c83e24e9fe2de5"
+text = '''Üretilen topraklar keşfedilmemiş topraklarla kaplı.'''
 
 ["preview_shown"]
-source = "2e1547f1f7dc4cf9"
-text = '''Oluşturulan topraklar görünüyor.'''
+source = "ee6c26fa44fc1c99"
+text = '''Üretilen topraklar görünür.'''
 
 ["preview_missing"]
-source = "c21d71a0de202b2f"
-text = '''Bu dünyanın resmi yok.'''
+source = "880f12e5c75ddfb3"
+text = '''Önizleme görseli yok.'''
 
 ["zoom_hint"]
-source = "fe797f35f2c60a7c"
-text = '''Yakınlaştırmak için kaydırın, taşımak için sürükleyin, sığdırmak için çift tıklayın.'''
+source = "e409407b8064e581"
+text = '''Yakınlaştırmak için kaydırın, gezmek için sürükleyin, sığdırmak için çift tıklayın.'''
 
 ["detail.code"]
 source = "8673890241aa4925"
@@ -1059,40 +1991,40 @@ source = "1ade60abe93f5cfc"
 text = '''Oluşturucu'''
 
 ["detail.place"]
-source = "1daaa38f33cd860e"
+source = "15b61974b2707a7b"
 text = '''Konum'''
 
 ["detail.reproduce"]
-source = "1cd6bb5973fa2be5"
-text = '''Yeniden oluşturma'''
+source = "e66d62bd7e2147d8"
+text = '''Yinelenebilirlik'''
 
 ["repro.none"]
-source = "ff9f69a21f3ce02b"
-text = '''Bu dünyanın yeniden üretim kaydı yok. Özgün oyun derlemesi ve modun tam içeriği doğrulanamaz.'''
+source = "504dff73c27e7217"
+text = '''Yinelenebilirlik kaydı yok. Özgün oyun sürümü ve çıktısı doğrulanamıyor.'''
 
 ["repro.same_algorithm"]
-source = "66763ff6d6860af0"
-text = '''Oluşturucu {release} onu bu oluşturucunun algoritmasıyla yaptı: Oyun dosyaları aynıysa bayt bayt aynı çıkar. Denetim bunu gösterir.'''
+source = "03b891f3d6bb941d"
+text = '''Aynı algoritmayla üretildi ({release}): oyun dosyaları eşleşirse baytı baytına aynı dosyaları üretir.'''
 
 ["repro.identical"]
-source = "214b6041efb8bb29"
-text = '''Denetlendi: yeniden oluşturuldu, {count} dosyasının hepsi aynı.'''
+source = "5bb411e028267bb2"
+text = '''Doğrulandı: {count} dosyanın tamamı baytı baytına eşleşiyor.'''
 
 ["repro.differs"]
-source = "7a13d7a38d54b305"
-text = '''Denetlendi: yeniden oluşturuldu, {count} dosya aynı değil; ilki {first}.'''
+source = "17a6626a8da2e953"
+text = '''Uyuşmazlık: {count} dosya farklı (ilki: {first}).'''
 
 ["repro.other_algorithm"]
-source = "eae91d973c5bf75b"
-text = '''Oluşturucu {release} onu bundan farklı bir algoritmayla yaptı; bu yüzden aynı kod burada başka bir dünya verir. Özgün dünyayı oluşturucu {release} üretir.'''
+source = "3806f8395e440a45"
+text = '''Farklı bir algoritmayla üretildi ({release}); burada yeniden üretmek farklı bir dünya verir. Özgün hal için {release} kullanın.'''
 
 ["repro.other_inputs"]
-source = "314a09e94f5efadf"
-text = '''Oluşturulduğundan beri oyun dosyaları değişti ({count} fark): Aynı kod bu oyunda başka bir dünya verir. Olduğu gibi kalması için bu dünyanın modunu saklayın.'''
+source = "60106abfc57cb809"
+text = '''Oluşturulmasından bu yana oyun dosyaları değişmiş ({count} farklı); yeniden üretmek farklı bir dünya verir. Bunu korumak için modu saklayın.'''
 
 ["repro.newer_format"]
-source = "c904c7d67406f708"
-text = '''Kaydını bu oluşturucunun okuyamadığı daha yeni bir oluşturucu ({release}) tarafından yapıldı.'''
+source = "fd903fa4627f1c35"
+text = '''Daha yeni bir üreticiyle oluşturuldu ({release}); kayıt biçimi desteklenmiyor.'''
 
 ["part.peoples"]
 source = "1c52fde02da2ec5e"
@@ -1101,6 +2033,266 @@ text = '''yeni halklar'''
 ["part.resources"]
 source = "e34cf607cbcec7ff"
 text = '''yeni kaynaklar'''
+
+["part.edits"]
+source = "edfd5aec451f49cc"
+text = '''özel işaretler ve adlar'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''Altın'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''Gümüş'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''Değerli Taşlar'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''İnci'''
+
+["custom.missing"]
+source = "f6c8afa838214360"
+text = '''Başvurulan ad listeleri veya düzenlemeler kitaplıkta eksik ve atlandı.'''
+
+["custom.real_americas"]
+source = "2e01726c79ea442c"
+text = '''Gerçek Amerika korunurken özel ad veya kaynak uygulanamaz.'''
+
+["custom.old_epoch"]
+source = "1b2a96eb6058d669"
+text = '''İşaretler ve yeniden adlandırmalar {needed} veya daha yeni dönem gerektirir (bu dünyanın dönemi {epoch}).'''
+
+["custom.nothing"]
+source = "877e77553e1f25df"
+text = '''Henüz değişiklik yok: önce bir konumu işaretleyin veya bir yeri yeniden adlandırın.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''Yiyecek ve hayvanlar'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''Ticari ürünler ve lüks mallar'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''Madenler, taş ve yakıt'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''Orman ve toplayıcılık ürünleri'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''Değerli mallar'''
+
+["resources.find"]
+source = "63519cf9db3b0acf"
+text = '''Kaynak ara'''
+
+["resources.find_none"]
+source = "c1acd049b87b0beb"
+text = '''‘{query}’ ile eşleşen kaynak yok.'''
+
+["resources.reset_family"]
+source = "7cd3175e9e7c15bd"
+text = '''Grubu dünya türüne sıfırla'''
+
+["customs.title"]
+source = "0cb1eb43e1065a71"
+text = '''Özel adlar ve işaretler'''
+
+["names.intro"]
+source = "d4cccc20a50c395e"
+text = '''Yöntemsel adlardan önce kullanılacak özel adlar, her satıra bir ad.'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''Lokasyonlar'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''Eyaletler'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''Alanlar'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''Bölgeler'''
+
+["names.placeholder"]
+source = "1928c72dc023fb25"
+text = '''Her satıra bir ad'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} ad'''
+
+["names.rules"]
+source = "c75170bc3f2bed43"
+text = '''En fazla {limit} karakter: harfler, rakamlar, boşluklar, kısa çizgiler, kesme işaretleri ve noktalar. Latin adları dile göre çevriyazılır; diğer alfabeler yazıldığı gibi kalır.'''
+
+["names.import"]
+source = "6e98a6c96e5da519"
+text = '''Metin dosyası içe aktar…'''
+
+["names.import_tip"]
+source = "9a9d15668c115b2e"
+text = '''Her satırda bir ad olacak şekilde metin dosyasından ad yükle.'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''Tüm listeleri temizle'''
+
+["customs.carried"]
+source = "96979d1dfdbcbcd8"
+text = '''Açılan dünyadan {marks} işaret ve {renames} yeniden adlandırma taşınıyor (yalnızca bu kara için geçerli).'''
+
+["customs.left_out"]
+source = "378a0ef5f2e1c023"
+text = '''Kara ayarları değiştiğinden taşınan işaretler ve yeniden adlandırmalar uygulanamıyor. Kullanmak için özgün kara ayarlarını geri yükleyin.'''
+
+["customs.drop"]
+source = "1025284b7147f5c7"
+text = '''Taşınan düzenlemeleri bırak'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''Düzenle'''
+
+["edit.intro"]
+source = "8c5d73520547a0db"
+text = '''Hammaddeleri değiştirin veya yer adlarını düzenleyin. Uygulayana dek hiçbir şey değişmez; uygulamak aynı kara üzerinde yeni bir sürüm oluşturur.'''
+
+["edit.find"]
+source = "003117c6fadd36a5"
+text = '''Ada göre konum ara'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''Hammadde'''
+
+["edit.mark_selected"]
+source = "1eaa0affe699b6f6"
+text = '''Seçili konumları işaretle'''
+
+["edit.brush"]
+source = "db321bc02f17eb99"
+text = '''Kaynak fırçası'''
+
+["edit.brush_none"]
+source = "e6869d05562b8574"
+text = '''Bir kaynak seçin'''
+
+["edit.paint_hint"]
+source = "f1a369d1468d68a5"
+text = '''Seçili kaynağı atamak için tıklayın veya sürükleyin; temizlemek için işaretli konuma tıklayın. Haritayı kaydırmak için sağ sürükleyin.'''
+
+["edit.names_hint"]
+source = "2ee8bb49e08920e0"
+text = '''Konumu ve eyalet, bölge, alan adlarını değiştirmek için haritadan bir konum seçin.'''
+
+["edit.names"]
+source = "a240d904d4055187"
+text = '''Yer adları'''
+
+["edit.pending"]
+source = "54ae644fbb47b1f0"
+text = '''Bekleyen değişiklikler'''
+
+["edit.pending_none"]
+source = "b86bec57502c40c1"
+text = '''Bekleyen değişiklik yok.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''{marks} işaretli · {renames} yeniden adlandırıldı'''
+
+["edit.apply"]
+source = "6ba7ed409031be16"
+text = '''Yeni sürüm olarak uygula'''
+
+["edit.apply_tip"]
+source = "54f5c0b8aff253b1"
+text = '''İşaretlerinizi ve yeniden adlandırmalarınızı aynı kara üzerinde bu dünyanın yeni sürümü olarak kaydedin.'''
+
+["edit.how"]
+source = "bd7de0a9261ec55d"
+text = '''Uygulama yöntemi'''
+
+["edit.mode_patch"]
+source = "c147dc9df02a4bfb"
+text = '''Hazır dünyayı yamala'''
+
+["edit.mode_patch_tip"]
+source = "e865f5ad3b840ff4"
+text = '''Kaynak dosyalarını birkaç saniyede birebir aynı çıktıyla günceller. Nüfus, toplumlar ve tarih iklime ve araziye bağlı olduğundan değişmez. Ad değişiklikleri veya eski derlemeler tam yeniden üretim gerektirir.'''
+
+["edit.mode_rebuild"]
+source = "de682dd1ffad77c5"
+text = '''Dünyayı yeniden kur'''
+
+["edit.mode_rebuild_tip"]
+source = "7b3f45bf27e19a89"
+text = '''Dünyayı aynı kara üzerinde kaynaklarınız ve adlarınızla baştan üretir. Birkaç dakika sürer.'''
+
+["edit.how_note"]
+source = "aa6e742501ba160a"
+text = '''Mod dosyalarını elle düzenlemek harita verilerini, raporları ve sağlama toplamlarını bozar.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''Değişiklikleri at'''
+
+["edit.take_back"]
+source = "c3812fc4acb861d5"
+text = '''Kaldır'''
+
+["edit.locate"]
+source = "33bcd6d446ef50ac"
+text = '''Haritada göster'''
+
+["edit.pins"]
+source = "f685bcb17585220e"
+text = '''Dolu iğneler: uygulandı · Halkalı iğneler: bekliyor'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place} için yeni ad'''
+
+["edit.rename_back"]
+source = "6abe9f598d219579"
+text = '''Ad değişikliğini geri al'''
+
+["edit.renamed"]
+source = "05487af3f074b4f3"
+text = '''Yeniden adlandırıldı'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''Boyamayı bırak'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''Lokasyon'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''Eyalet'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''Alan'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''Bölge'''
 
 ["part.peoples.button"]
 source = "32d36ec3dc905625"
@@ -1111,56 +2303,56 @@ source = "9f2f4d34b10e5bf7"
 text = '''Yeni kaynaklar'''
 
 ["part.peoples.tip"]
-source = "7256de9b80a3a85e"
-text = '''Ülkeleri, kültürleri, dinleri ve adları aynı kıta üzerinde yeniden oluştur. Kara değişmez.'''
+source = "4d25b53b82c0141a"
+text = '''Aynı kara üzerinde ülkeleri, kültürleri, dinleri ve adları yeniden üret.'''
 
 ["part.resources.tip"]
-source = "415cf8682ce69b67"
-text = '''Hammaddeleri, altını ve gümüşü aynı kıta üzerinde yeniden oluştur. Kara ve halklar değişmez.'''
+source = "9911079d84a99e05"
+text = '''Karayı veya halkları değiştirmeden kaynakları, altını ve gümüşü yeniden üret.'''
 
 ["edit_same_land"]
-source = "377b7ea7a3d96c06"
-text = '''Aynı kara, başka ayarlar'''
+source = "817ecb7de20e1678"
+text = '''Karayı yeni ayarlarla yeniden kullan'''
 
 ["edit_same_land_tip"]
-source = "ccc60e6a8ad5a618"
-text = '''Aynı kara üzerinde halkların ya da kaynakların ayarlarını değiştirmek için bu dünyanın ayarlarını tohumuyla birlikte aç.'''
+source = "5c690b99f0ee8ffd"
+text = '''Halkları veya kaynakları ayarlayabilmeniz için Yeni Dünya’yı bu dünyanın tohumu ve kara ayarlarıyla açar.'''
 
 ["previous_version"]
 source = "21d886b74bc1abe1"
 text = '''Önceki sürüm'''
 
 ["keep_both"]
-source = "6a44d37116dd7c0d"
-text = '''Bunu da oyunda tut'''
+source = "fe04883f14087ea6"
+text = '''Önceki sürümü EU5’te tut'''
 
 ["keep_both_tip"]
-source = "bbdca9254f8bb1fa"
-text = '''Bu işaretli değilse yeni sürüm bu dünyanın oyundaki yerini alır. Oyundaki her dünya bir gigabayttan fazla yer kaplar.'''
+source = "1066576ceff4b63d"
+text = '''Varsayılan olarak yeni sürüm EU5’te eskisinin yerini alır. Kurulu her mod 1 GB’tan fazla yer kaplar.'''
 
 ["not_world_file"]
-source = "cef953c94d5691f8"
-text = '''Bu bir dünya dosyası değil (.rnworld ya da .rnworld-mod).'''
+source = "2b36536cc4aaceea"
+text = '''Geçerli bir dünya dosyası değil (.rnworld veya .rnworld-mod).'''
 
 ["imported"]
-source = "8d0ea11d7ffb0c47"
-text = '''Dünya listenizde, örtülü olarak duruyor. Haritalarını görmek için açığa çıkarın.'''
+source = "f99ed876d19fdc9c"
+text = '''Dünya içe aktarıldı (örtülü). Haritaları görmek için görünür yapın.'''
 
 ["imported_again"]
-source = "dd4ee3af9b0ca85e"
-text = '''Bu dünya zaten sizde vardı; olduğu gibi duruyor.'''
+source = "ad8733979e3a38aa"
+text = '''Bu dünya zaten kitaplığınızda var.'''
 
 ["no_mod_to_send"]
-source = "e3b7363ed3b4a1af"
-text = '''Bu dünyanın burada gönderilecek modu yok: Önce oyuna ekleyin ya da oluşturun.'''
+source = "3a7ed18e1237cf5b"
+text = '''Bu dünya için kurulmuş mod bulunamadı. Önce EU5’e ekleyin veya üretin.'''
 
 ["open_world_file"]
 source = "b20aa10a6bcd2811"
 text = '''Dünya dosyası aç…'''
 
 ["open_world_file_tip"]
-source = "3010238481b95870"
-text = '''Bir dünyayı .rnworld dosyasından ya da hazır bir dünyayı .rnworld-mod dosyasından alın.'''
+source = "933f24435d0e61c5"
+text = '''Bir .rnworld tarifi ya da kurulu .rnworld-mod arşivi içe aktar.'''
 
 ["world_files"]
 source = "7f058e5cf089a3eb"
@@ -1171,40 +2363,40 @@ source = "ccb29307fc55e62c"
 text = '''Dünya dosyasını kaydet…'''
 
 ["export_file_tip"]
-source = "911be34bc5f2c7ca"
-text = '''Bu dünyanın kodunu, kaydını ve haritalarını paylaşmak ya da göndermek için küçük bir dosyaya yazın. İçinde oyundan hiçbir şey yoktur.'''
+source = "4f986967c2eae1d5"
+text = '''Paylaşım için kodu, kaydı ve önizleme haritalarını küçük bir .rnworld dosyasına kaydeder (oyun dosyası içermez).'''
 
 ["send_built"]
-source = "8af3933be4147db3"
-text = '''Hazır dünyayı aktar…'''
+source = "b7b280cd993df284"
+text = '''Hazır dünyayı dışa aktar…'''
 
 ["send_built_tip"]
-source = "047b2b02a2fa3fb3"
-text = '''Modun tamamını, başka bir bilgisayarınıza taşımak üzere bir dosyaya yazın.'''
+source = "eb301ca4c445fe77"
+text = '''Başka bir bilgisayara taşımak için tüm modu tek bir .rnworld-mod dosyasına paketler.'''
 
 ["send_built_warning"]
-source = "6a88a7e91f2b232e"
-text = '''Bu dosya dünyanın modunu, yaklaşık bir gigabaytı, oyunun haritasından türetilmiş resimlerle birlikte içerir. Paylaşmak için değil, dünyayı kendi bilgisayarlarınız arasında taşımak içindir. Diğer bilgisayar onu yalnızca aynı oyun dosyalarıyla kabul eder. Devam edilsin mi?'''
+source = "12753438cf349fbf"
+text = '''Bu işlem EU5’ten türetilen dosyalar dahil tüm modu (~1 GB) paketler. Yalnızca dünyaları aynı oyun dosyalarına sahip kendi bilgisayarlarınız arasında taşımak için kullanın, paylaşım için değil. Devam edilsin mi?'''
 
 ["copy_mod"]
-source = "f25df969e7e57e2d"
-text = '''Modu bir klasöre kopyala…'''
+source = "3152cd8dcdd4c6da"
+text = '''Modu klasöre kopyala…'''
 
 ["copy_mod_tip"]
-source = "7e1479cc3c7ddb55"
-text = '''Elle yönetmek için bu dünyanın modunu seçtiğiniz bir klasöre kopyalayın.'''
+source = "b274753bf9bf5af4"
+text = '''Bu dünyanın mod dosyalarını özel bir klasöre kopyalar.'''
 
 ["task.copy"]
-source = "548e2087de0d5b96"
+source = "5629380703f8497e"
 text = '''Mod kopyalanıyor…'''
 
 ["task.receive"]
-source = "8d3b860b93f6e75e"
-text = '''Hazır dünya alınıyor…'''
+source = "345edeab098abd91"
+text = '''Hazır dünya içe aktarılıyor…'''
 
 ["task.send"]
-source = "ff78a7d5ab27ab07"
-text = '''Hazır dünya yazılıyor…'''
+source = "43d2225b118e6828"
+text = '''Hazır dünya dışa aktarılıyor…'''
 
 ["file_saved"]
 source = "482f5b2eebc6b886"
@@ -1223,16 +2415,16 @@ source = "30a531d0e5c94ed2"
 text = '''Dünyaları karşılaştır'''
 
 ["compare_need_two"]
-source = "ef2be38dfe1c110d"
-text = '''Karşılaştırmak için haritaları açık iki dünya gerekir.'''
+source = "54aaa88a6194d2a3"
+text = '''Karşılaştırmak için haritaları açılmış en az iki dünya gerekir.'''
 
 ["save_picture"]
-source = "bb1ed31b2c6d66f5"
-text = '''Resmi kaydet…'''
+source = "3867f27b2857bca1"
+text = '''Görseli kaydet…'''
 
 ["save_picture_tip"]
-source = "d020e4c333d37577"
-text = '''Gösterilen resmi PNG olarak kaydedin; oluşturulan topraklar açığa çıkarılmadıkça örtülüdür.'''
+source = "383aaac42e780ec0"
+text = '''Geçerli önizlemeyi PNG olarak kaydeder (açılana kadar örtülü kalır).'''
 
 ["picture_saved"]
 source = "482f5b2eebc6b886"
@@ -1267,52 +2459,52 @@ source = "21b6a798321a49f7"
 text = '''Gelişim'''
 
 ["layer.land.tip"]
-source = "a03117b5186e8673"
-text = '''Bitki örtüsü ve iklim; dağlar daha koyu, soğukta kar.'''
+source = "ab60c3707946c65a"
+text = '''Gölgeli kabartmayla iklim ve bitki örtüsü.'''
 
 ["layer.countries.tip"]
-source = "193b9cf9c94c5ff7"
-text = '''Hangi toprağın kimde olduğu; başkentler beyaz noktalardır.'''
+source = "629f14ed5d3d075a"
+text = '''Ülke sınırları ve toprakları; başkentler beyaz noktalarla gösterilir.'''
 
 ["layer.cultures.tip"]
-source = "dd6968b8e6ed78c4"
-text = '''Her konumun kültürü; değiştiği yerlerde çizgiler.'''
+source = "3eb38aa4e4670bd5"
+text = '''Konuma göre kültürler.'''
 
 ["layer.religions.tip"]
-source = "d32998efe57520d8"
-text = '''Her konumun dini; değiştiği yerlerde çizgiler.'''
+source = "dc4deacb79f9297c"
+text = '''Konuma göre dinler.'''
 
 ["layer.resources.tip"]
-source = "5c7040ce7d9f74c7"
-text = '''Her konumun hammaddesi; altın, gümüş, değerli taşlar ve inciler parlar.'''
+source = "2f5e9b441a790f43"
+text = '''Konuma göre hammaddeler; değerli mallar vurgulanır.'''
 
 ["layer.development.tip"]
-source = "7346fc0b9c0af07a"
-text = '''Her konumun başlangıçtaki gelişmişliği: koyu düşük, parlak yüksektir.'''
+source = "b41f0aed78485426"
+text = '''Başlangıç gelişmişliği: koyu daha düşük, açık daha yüksek.'''
 
 ["reveal_world"]
-source = "d63e537d568b9aba"
-text = '''Bu dünyayı açığa çıkar'''
+source = "e2c31248eec425fe"
+text = '''Dünyayı aç'''
 
 ["reveal_world_tip"]
-source = "6d03c0632ec309b2"
-text = '''Bu dünyanın haritalarını oluşturucuda göster. Ayarlar aksini söylemedikçe oyunun mod listesi onu örtülü tutmaya devam eder.'''
+source = "963110d23fc8a4fc"
+text = '''Bu dünyanın haritalarını üreticide gösterir. Ayarlar’da değiştirilmedikçe EU5’te örtülü kalır.'''
 
 ["covered_maps"]
-source = "b7ffdf58f84cd59b"
-text = '''Bu dünyanın oluşturulan toprakları, oyunda keşfedebilesiniz diye örtülü. Oynamadan önce ülkelerini, kültürlerini, dinlerini ve kaynaklarını görmek için açığa çıkarın.'''
+source = "579edb6af5ba51bf"
+text = '''Haritalar oyun içinde keşfedebilmeniz için keşfedilmemiş toprak altında gizlidir. Ülkeleri, kültürleri, dinleri ve kaynakları şimdi incelemek için açın.'''
 
 ["no_atlas"]
-source = "87cac289c6484f74"
-text = '''Bu dünyanın atlası eksik. Atlası geri yüklemek için haritalarını içeren bir dünya dosyası açın.'''
+source = "b5edd7b622d7ba3b"
+text = '''Atlas verisi eksik. Geri yüklemek için haritalı bir .rnworld dosyası içe aktarın.'''
 
 ["facts_hint"]
-source = "c45ebe1186c80167"
-text = '''Orada ne olduğunu görmek için haritanın üzerinde gezinin.'''
+source = "73fff60b53caaf73"
+text = '''Bir konumu incelemek için imleci harita üzerinde gezdirin.'''
 
 ["search_hint"]
-source = "9a81c8371c86e8ab"
-text = '''Bir ülke, kültür, din, kaynak ya da yer bulun'''
+source = "89e1aa1adad5b834"
+text = '''Ülke, kültür, din, kaynak veya yer ara'''
 
 ["legend"]
 source = "7482e374b5bddc0a"
@@ -1343,8 +2535,8 @@ source = "abfd7adb689e5c89"
 text = '''Issız'''
 
 ["legend.not_recorded"]
-source = "47e87a4b7529b680"
-text = '''Bu dünyada kaydedilmemiş'''
+source = "b37c7879f6c359f6"
+text = '''Kaydedilmedi'''
 
 ["legend.lowest"]
 source = "5c590931c7cc2ade"
@@ -1399,12 +2591,12 @@ source = "140bedbf9c3f6d56"
 text = '''yok'''
 
 ["card.rule"]
-source = "6c2a8c8c3d12f4a1"
-text = '''Oyun kurallarında “{region}” sayılır'''
+source = "a54556577fd16ac2"
+text = '''Temel oyun kural bölgesi: {region}'''
 
 ["card.rule_tip"]
-source = "625919ff2c92a3da"
-text = '''Ana oyunun “{region}” için olayları, geliştirmeleri ve yapay zekâ hedefleri burada geçerlidir. Dünya bölgeye kendine ait bir ad verir.'''
+source = "4e44af2df2471bc8"
+text = '''Üretilmiş bir ad altında {region} için temel oyun olaylarını, ilerlemelerini ve yapay zeka hedeflerini kullanır.'''
 
 ["fact.country"]
 source = "701d021d08c54579"
@@ -1426,68 +2618,76 @@ text = '''Kaynak'''
 source = "5b828861aec15d60"
 text = '''Nüfus'''
 
+["fact.development"]
+source = "21b6a798321a49f7"
+text = '''Gelişim'''
+
 ["summary"]
 source = "1a599cbd890423a0"
 text = '''{countries} ülke ({states} devlet, {tribes} kabile) · {cultures} kültür · {religions} din · {locations} konum ({land} kara)'''
 
 ["check"]
-source = "9d60841e0a7891df"
-text = '''Denetle'''
+source = "eea2745e2867a677"
+text = '''Doğrula'''
 
 ["check_tip"]
-source = "6124291f2cd0c606"
-text = '''Bu dünyayı yeniden oluşturup her dosyayı ilk seferkiyle karşılaştır. Oyun gerekir; bir dünya oluşturmak kadar sürer.'''
+source = "16ae706bb39ac41a"
+text = '''Bu dünyayı yeniden üretip her dosyayı özgünüyle karşılaştırır. Üretim kadar sürer.'''
 
 ["custom_none"]
 source = "140bedbf9c3f6d56"
 text = '''yok'''
 
 ["custom_some"]
-source = "db3cb1c116f0a410"
-text = '''{count} değişti'''
+source = "d0798989b2773997"
+text = '''{count} değiştirildi'''
 
 ["place.in_game"]
-source = "c1f197d6ae0cecc7"
-text = '''Oyunda: {path}'''
+source = "803c2f1a3180e095"
+text = '''Kurulu: {path}'''
 
 ["place.kept"]
-source = "716eb5c10a97acc1"
-text = '''Oluşturucunun yanında, oyunda değil'''
+source = "e78f740f4bb2b9dd"
+text = '''Yalnızca kitaplıkta (EU5’te yok)'''
 
 ["place.code_only"]
-source = "90b380decd0f7b8d"
-text = '''Oyunda değil. Eklendiğinde kodundan yeniden oluşturulur (yaklaşık {seconds} sn).'''
+source = "37fe38cd89ff05aa"
+text = '''Yalnızca kod (kurulu değil; yeniden kurmak ~{seconds} sn sürer)'''
 
 ["other_build"]
-source = "8da6ddee43ce8460"
-text = '''{made} oyun sürümü için oluşturuldu; sizdeki {current}. Eklendiğinde sizin sürümünüz için yeniden oluşturulur: Aynı kod başka bir sürümde ayrı bir dünyadır.'''
+source = "69991961ba28b3bc"
+text = '''EU5 {made} için üretildi (kurulu: {current}). Yeniden kurmak bu sürümde farklı bir dünya oluşturur.'''
+
+["other_build_checking"]
+source = "7f8b303fbbab3403"
+text = '''EU5 {made} için üretildi (kurulu: {current}). Değişen oyun dosyaları denetleniyor…'''
 
 ["other_build_same"]
-source = "bde12956110b557b"
-text = '''{made} oyun sürümü için oluşturuldu; sizdeki {current} ve onu oluşturan dosyalardan hiçbiri değişmedi, bu yüzden olduğu gibi çalışır.'''
+source = "78b8e0fb8d452818"
+text = '''EU5 {made} için üretildi (kurulu: {current}). İlgili oyun dosyaları eşleşiyor, bu haliyle çalışır.'''
 
 ["standalone"]
-source = "b6d7e4aa65dc2e7e"
-text = '''Bu dünya eksiksiz bir moddur: Oynamak için oynanış setinizde tek başına işaretleyin. Kodunu ve atlasını paylaşmak için “Dünya dosyasını kaydet” seçeneğini kullanın.'''
+source = "ae8521dc31fbc87e"
+text = '''Bağımsız mod: oynamak için oynanış setinizde etkinleştirin. Paylaşmak için Dünya dosyasını kaydet’i kullanın.'''
 
 ["add"]
-source = "c69a3dd1ca9d5040"
+source = "8a5825d3e7dfe6c2"
 text = '''Oyuna ekle'''
 
 ["remove"]
-source = "b81efb13538fe4b9"
-text = '''Oyundan çıkar'''
+source = "a4212e11d6101d69"
+text = '''Oyundan kaldır'''
 
 ["select_all_worlds"]
 source = "1fc9a387654d410f"
 text = '''Tümünü seç'''
 
 ["selection_hint"]
-source = "b537ff237277d924"
-text = '''Birden çok dünya seçmek için Ctrl ile tıklayın; aralık seçmek için Shift ile tıklayın.'''
+source = "2e69b86c6b20396f"
+text = '''Çoklu seçim için Ctrl+tık; aralık için Shift+tık.'''
 
 ["selection_count"]
-source = "d5e9e37b3c98b203"
+source = "84038ebfe357c2a0"
 text = '''{count} seçili · {installed} oyunda'''
 
 ["remove_count"]
@@ -1499,16 +2699,16 @@ source = "9186f6da0ec3ba00"
 text = '''Çıkar ({count})'''
 
 ["remove_tip"]
-source = "53f9a900e9ce46ea"
-text = '''Seçili modları EU5'ten çıkarın. Dünya kodları ve resimleri korunur.'''
+source = "3fc712a931e95df6"
+text = '''Kodlarını ve önizlemelerini koruyarak seçili modları EU5’ten kaldırır.'''
 
 ["remove_none"]
 source = "f639b98a2c61e291"
 text = '''Önce yüklü bir dünya seçin.'''
 
 ["remove_no_profile"]
-source = "30c0c5ebcba942a8"
-text = '''Önce ayarlardan EU5 profilini seçin.'''
+source = "bd8cd8fa91298ba7"
+text = '''Önce Ayarlar’da EU5 profilini belirleyin.'''
 
 ["delete_count"]
 source = "7376e41431243b45"
@@ -1519,8 +2719,8 @@ source = "22779a77f1c59d24"
 text = '''Sil ({count})…'''
 
 ["delete_tip"]
-source = "aa0346399fc89243"
-text = '''Seçili dünyaları kaydedilmiş haritaları, notları, saklanan mod dosyaları ve yüklü modlarıyla birlikte kütüphaneden silin.'''
+source = "48b55b40f666a1e0"
+text = '''Seçili dünyaları, önizlemelerini, notlarını ve EU5 modlarını kalıcı olarak siler.'''
 
 ["delete_none"]
 source = "faf90f6fb115dc7f"
@@ -1531,24 +2731,24 @@ source = "5bbd021f21ab2acf"
 text = '''{count} dünya silinsin mi?'''
 
 ["delete_many_question"]
-source = "8e07c808cd2bfc35"
-text = "Bu {count} dünya kütüphaneden kalıcı olarak silinip yüklü modları EU5'ten çıkarılsın mı? Kaydedilmiş haritaları, notları ve saklanan mod dosyaları silinecek.\n\n{names}"
+source = "754007d4d7183c18"
+text = "{count} dünya kitaplıktan kalıcı olarak silinsin ve EU5 modları kaldırılsın mı? Notlar, haritalar ve mod dosyaları kaybolacak.\n\n{names}"
 
 ["batch_delete_failed"]
-source = "fdc1bce609452891"
-text = '''{done} dünya silindikten sonra “{name}” silinemedi: {message}'''
+source = "77a8c715a954c3df"
+text = '''{done} dünyadan sonra ‘{name}’ silinemedi: {message}'''
 
 ["batch_removed"]
-source = "1765dbfcf5b5a27a"
-text = '''Seçili modlar EU5'ten çıkarıldı. Dünya kodları ve resimler korundu.'''
+source = "3b2eab288dc4fa67"
+text = '''Seçili modlar EU5’ten kaldırıldı (kodlar ve önizlemeler korundu).'''
 
 ["batch_deleted"]
-source = "5725dcdf7e2643f3"
+source = "4a041ed0328a94e9"
 text = '''Seçili dünyalar silindi.'''
 
 ["batch_cancelled"]
-source = "0c2f571551bfe2ad"
-text = '''Durduruldu. Liste, yapılmış değişiklikleri gösteriyor.'''
+source = "7d85ee19f295a9fe"
+text = '''Durduruldu. Tamamlanan değişiklikler gösteriliyor.'''
 
 ["open_folder"]
 source = "6a9084025c4bf3e1"
@@ -1559,8 +2759,8 @@ source = "49a0053f3b0d5045"
 text = '''Kodu kopyala'''
 
 ["like_this"]
-source = "c5ac52caf1b41abe"
-text = '''Bu ayarlarla yeni dünya'''
+source = "7053af30af9689bc"
+text = '''Bu ayarlardan yeni dünya'''
 
 ["delete"]
 source = "c49b06b4c661ee22"
@@ -1571,16 +2771,16 @@ source = "522a787a83dddac3"
 text = '''Bu dünya silinsin mi?'''
 
 ["delete_question"]
-source = "fa99445b18d116c0"
-text = '''“{name}” oyundan ve oluşturucudan çıkarılacak. Dünya kodu onu yeniden oluşturabilir.'''
+source = "efe8bd4fc497f6f7"
+text = '''‘{name}’ EU5’ten kaldırılıp kitaplıktan silinsin mi? Daha sonra dünya kodundan yeniden oluşturabilirsiniz.'''
 
 ["task.add"]
-source = "d2d376a9e945a751"
+source = "ed1701889ef3ceb6"
 text = '''Oyuna ekleniyor…'''
 
 ["task.remove"]
-source = "c191fce448827548"
-text = '''Oyundan çıkarılıyor…'''
+source = "e11da54eb0cbab64"
+text = '''Oyundan kaldırılıyor…'''
 
 ["task.delete"]
 source = "43b5894c3e4e2b24"
@@ -1591,440 +2791,148 @@ source = "ec963ffc911b8401"
 text = '''Denetleniyor…'''
 
 ["task_failed"]
-source = "b050917e5e3b9da2"
-text = "Olmadı: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "Başarısız: {message}\n\n{report_hint}"
 
 ["diagnostics"]
 source = "77d2c21988dc5725"
 text = '''Tanılamayı kaydet…'''
 
 ["diagnostics_tip"]
-source = "d177e924fcd6fb51"
-text = '''Hata bildirimi için oluşturucunun günlüklerini ve bu bilgisayar, oyun ve dünyalarınız hakkında bir raporu tek dosyada toplayın. Hiçbir şey bir yere gönderilmez; adınız ve klasörleriniz silinir.'''
+source = "cd57728cdb18ab63"
+text = '''Hata bildirimleri için günlükleri ve sistem/dünya tanılamasını tek dosyaya kaydeder. Kişisel adlar ve yollar gizlenir; hiçbir şey otomatik yüklenmez.'''
 
 ["diagnostics_title"]
 source = "52fe7bd9f8dba9b9"
 text = '''Tanılamayı kaydet'''
 
 ["diagnostics_saved"]
-source = "ef867c11f7e5697d"
-text = "Kaydedildi. İsterseniz göz atın ve bildiriminize ekleyin:\n{path}"
+source = "e4547416b6de5e09"
+text = "Tanılama kaydedildi:\n{path}"
 
 ["diagnostics_failed"]
-source = "ba28e35f48d96465"
-text = '''Dosya yazılamadı: {problem}'''
+source = "63a143193cd5af4f"
+text = '''Tanılama kaydedilemedi: {problem}'''
 
 ["stray_about"]
-source = "d3dcd2e05fba5145"
-text = '''Oluşturucu bu modun kitaplık kaydını kurtaramadı. Oyundaki klasörü {folder}. Dosyaları değiştirilmedi.'''
+source = "d65beedd45ebeb34"
+text = '''{folder} içinde kayıtsız bir EU5 modu bulundu. Dosyaları değiştirilmedi.'''
 
 ["tick_unknown"]
-source = "4a3bdf3a4d535241"
-text = '''Oynatma setinizdeki RNW dünyaları arasında yalnızca “{name}” işaretli olsun.'''
+source = "f4265e3c47ab450f"
+text = '''Oynanış setinizde RNW dünyaları arasından yalnızca ‘{name}’ etkin olsun.'''
 
 ["tick_self_untick"]
-source = "c63e9e7f0d7290fa"
-text = '''Oynatma setinizde “{name}” işaretleyin, diğer RNW dünyalarının işaretini kaldırın.'''
+source = "4244d32160dcf0c0"
+text = '''Oynanış setinizde ‘{name}’ modunu etkinleştirin ve diğer RNW dünyalarını devre dışı bırakın.'''
 
 ["tick_self"]
-source = "07849d445ea9ff7a"
-text = '''Oynatma setinizde “{name}” işaretleyin.'''
+source = "844958628414054c"
+text = '''Oynanış setinizde ‘{name}’ modunu etkinleştirin.'''
 
 ["untick_others"]
-source = "bc66f4a33e6675ab"
-text = '''Oynatma setinizdeki diğer RNW dünyalarının işaretini kaldırın.'''
+source = "5bac366928a78a7b"
+text = '''Oynanış setinizde diğer RNW dünyalarını devre dışı bırakın.'''
 
 ["playset_replaced"]
-source = "3697cb68566ee9ba"
-text = '''“{mod}”, oynatma setinizde bu dünyanın ardından geliyor ve dünyayla aynı yollarda dosyalar içeriyor, örneğin {files}. EU5 bu durumda dünyanın dosyaları yerine o modun dosyalarını okur; Yeni Dünya'da her yer kil olabilir, harita modları boş kalabilir. “{mod}” modunu yükleme sırasında bu dünyanın önüne alın ya da işaretini kaldırın.'''
+source = "31da55b1ec546b58"
+text = '''‘{mod}’ bu dünyadan sonra yükleniyor ve ortak dosyaları (örn. {files}) geçersiz kılıyor; bu da her yerde kil görünmesine ve harita modlarının boş kalmasına yol açabilir. ‘{mod}’ modunu bu dünyanın önüne alın veya devre dışı bırakın.'''
 
 ["playset_worlds"]
-source = "66b2a640b6014023"
-text = '''Oynatma setinizde birden fazla RNW dünyası işaretli (ayrıca {names}). Dosyaları birbirinin üzerine yazılır; bu yüzden Yeni Dünya hatalı çıkabilir, örneğin her yer kil olabilir ve harita modları boş kalabilir.'''
+source = "035db19174a58a0d"
+text = '''Oynanış setinizde birden çok RNW dünyası etkin ({names} dahil). Dosyaları çakışır ve harita modlarını bozabilir ya da her yeri kille kaplayabilir.'''
+
+["playset_missing_scenario"]
+source = "d7eedfd332d282c1"
+text = '''{mods} gerektirir; etkin oynanış setinizde aktif değil. Yükleme sırasında {mods} modunu bu dünyanın önüne ekleyin.'''
+
+["playset_scenario_order"]
+source = "cabc06ae18b06456"
+text = '''{mods} bu dünyadan sonra yüklenip kurulumunu ve betiklerini geçersiz kılar. Yükleme sırasında {mods} modunu bu dünyanın önüne alın.'''
+
+["playset_scenario_conflict"]
+source = "733d4280531d8559"
+text = '''Etkin oynanış setinizde {mods} açık, ancak bu dünya temel oyun 1337 yılına göredir. {mods} modunu kapatın veya uyumlu bir dünya üretin.'''
 
 ["next_fresh"]
-source = "26a83c991aa99660"
-text = '''EU5'te: {tick} Bu, modları yeniden yükler. Ardından 1337'de yeni bir oyun başlatın.'''
+source = "8bb66d919d836998"
+text = '''EU5’te: {tick} Ardından yeni bir 1337 oyunu başlatın.'''
+
+["next_fresh.year"]
+source = "fc8636efbf7c04c3"
+text = '''EU5’te: {tick} Ardından yeni bir {year} oyunu başlatın.'''
 
 ["next_fresh_switch"]
-source = "d9bc2cd7b64f1d10"
-text = '''EU5'te başka bir oynanış setine geçip kendinizinkine dönün; bu modları yeniden yükler. Ardından 1337'de yeni bir oyun başlatın.'''
+source = "cc8c5d9f617e7fed"
+text = '''EU5’te modları yeniden yüklemek için başka bir oynanış setine geçip geri dönün, sonra yeni bir 1337 oyunu başlatın.'''
+
+["next_fresh_switch.year"]
+source = "54f55532d0ef56ad"
+text = '''EU5’te modları yeniden yüklemek için başka bir oynanış setine geçip geri dönün, sonra yeni bir {year} oyunu başlatın.'''
 
 ["next_played"]
-source = "9ec3a8f4b480881a"
-text = '''EU5'i başlattıktan sonra oynadınız; bundan sonra başlatılan başka bir dünya oyunu çökertir. EU5'i kapatıp yeniden başlatın. {tick} Ardından 1337'de yeni bir oyun başlatın.'''
+source = "55d924aa1b4e4cd8"
+text = '''Bu EU5 oturumunda zaten bir oyun başlattınız; şimdi farklı bir dünya başlatmak EU5’i çökertecektir. EU5’i yeniden başlatın. {tick} Ardından yeni bir 1337 oyunu açın.'''
+
+["next_played.year"]
+source = "7b6cd9d50814721b"
+text = '''Bu EU5 oturumunda zaten bir oyun başlattınız; şimdi farklı bir dünya başlatmak EU5’i çökertecektir. EU5’i yeniden başlatın. {tick} Ardından yeni bir {year} oyunu açın.'''
 
 ["next_start"]
 source = "2d8795764c63fcc4"
 text = '''EU5'i başlatın. {tick} Ardından 1337'de yeni bir oyun başlatın.'''
 
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''EU5'i başlatın. {tick} Ardından {year} yılında yeni bir oyun başlatın.'''
+
 ["next_unknown"]
-source = "41f10e1b14772e13"
-text = '''{tick} Ardından EU5 açıldığından beri hiç oyun başlatılmadıysa başka bir oynanış setine geçip geri dönün ve 1337'de yeni bir oyun başlatın; başlatıldıysa önce EU5'i yeniden başlatın.'''
+source = "7472ed25cf9ba79b"
+text = '''{tick} Henüz oyun başlatmadıysanız modları yenilemek için oynanış setini değiştirip geri dönün; başlattıysanız önce EU5’i yeniden başlatın, sonra yeni bir 1337 oyunu açın.'''
+
+["next_unknown.year"]
+source = "ddad70f218f67523"
+text = '''{tick} Henüz oyun başlatmadıysanız modları yenilemek için oynanış setini değiştirip geri dönün; başlattıysanız önce EU5’i yeniden başlatın, sonra yeni bir {year} oyunu açın.'''
 
 ["resources"]
-source = "e8929b864948ef37"
-text = '''{threads} iş parçacığı, {free} GiB boş bellek'''
+source = "768ae5aa2344caae"
+text = '''{threads} iş parçacığı, {free} GiB boş RAM'''
 
 ["resources_unknown"]
 source = "e23f2106daf4e4b1"
 text = '''{threads} iş parçacığı'''
-
-["stage.load map"]
-source = "e537d733dce55d79"
-text = '''Dünya haritası okunuyor'''
-
-["stage.select canvas"]
-source = "08322653444624b8"
-text = '''Değiştirilecek alan seçiliyor'''
-
-["stage.vanilla reads"]
-source = "3c8b16be15157a3f"
-text = '''Oyunun verileri okunuyor'''
-
-["stage.vanilla geometry"]
-source = "cc40ae9da6352cab"
-text = '''Oyunun konumları ölçülüyor'''
-
-["stage.vanilla localization keys"]
-source = "5d6474dd82c4cc82"
-text = '''Oyunun metin anahtarları toplanıyor'''
-
-["stage.vanilla climate"]
-source = "c2ed6261d84dad20"
-text = '''Oyunun iklimleri öğreniliyor'''
-
-["stage.vanilla material levels"]
-source = "c567e0e2d5b98350"
-text = '''Oyunun arazi malzemeleri öğreniliyor'''
-
-["stage.vanilla natives"]
-source = "3426c314190a1c67"
-text = '''Oyunun yerli halkları öğreniliyor'''
-
-["stage.generate world"]
-source = "e84556e6a019ab76"
-text = '''Kıtalar, denizler ve yer şekilleri oluşturuluyor'''
-
-["stage.land character"]
-source = "94b500a5492c54ca"
-text = '''İklim, zemin ve çorak topraklar seçiliyor'''
-
-["stage.settle coasts"]
-source = "e2cd040b59052112"
-text = '''Her kıyıya bir liman veriliyor'''
-
-["stage.water shapes"]
-source = "86189bc7022099c2"
-text = '''Koylar, boğazlar ve akıntılar şekillendiriliyor'''
-
-["stage.identities"]
-source = "e14e8033766d3d1b"
-text = '''Konumlara, alanlara ve bölgelere ad veriliyor'''
-
-["stage.world checks"]
-source = "8d1bb38cef2ca390"
-text = '''Bitmiş harita denetleniyor'''
-
-["stage.water textures"]
-source = "4ef7590b1b28e969"
-text = '''Su ve kıyılar boyanıyor'''
-
-["stage.biomes and rivers"]
-source = "4206b1f546140a20"
-text = '''Bitki örtüsü ve nehirler büyütülüyor'''
-
-["stage.slot tables"]
-source = "c84fa407cadaa012"
-text = '''Arazi malzemeleri hazırlanıyor'''
-
-["stage.location rasters"]
-source = "f126e7af80e75f1c"
-text = '''Konum haritası çiziliyor'''
-
-["stage.png encoding"]
-source = "ca6ff7403235db3e"
-text = '''Haritalar sıkıştırılıyor'''
-
-["stage.terrain decals"]
-source = "afccac1753249f1e"
-text = '''Arazi biçimlendiriliyor'''
-
-["stage.vegetation instances"]
-source = "3fa3e8fd70c4851a"
-text = '''Ağaçlar ve otlar dikiliyor'''
-
-["stage.natives"]
-source = "de062b10c1938a64"
-text = '''Yerli toplumlar kuruluyor'''
-
-["stage.stories"]
-source = "097307f6b7fc3b67"
-text = '''Hikâyeler ve kurulabilir ülkeler yazılıyor'''
-
-["stage.atlas"]
-source = "7228f7d6a2926fda"
-text = '''Oluşturucu için dünya haritası çiziliyor'''
-
-["stage.texts"]
-source = "f414224df1fa792b"
-text = '''Adlar, başlangıç durumu ve betikler yazılıyor'''
-
-["stage.script remap"]
-source = "8549e7e97d5045a1"
-text = '''Oyunun betikleri yeni haritaya uyarlanıyor'''
-
-["stage.spline network"]
-source = "6114d5ba73b773c9"
-text = '''Yollar döşeniyor'''
-
-["stage.selection cover"]
-source = "68b3317aa5e643cf"
-text = '''Yeni topraklar ülke seçim ekranında gizleniyor'''
-
-["stage.write files"]
-source = "083badfcd3605f57"
-text = '''Modun dosyaları yazılıyor'''
-
-["stage.land cells"]
-source = "f33f54aa6215d771"
-text = '''Kara konumlara ayrılıyor'''
-
-["stage.sea cells"]
-source = "118e1ac752aabda4"
-text = '''Denizler bölgelere ayrılıyor'''
-
-["stage.relief"]
-source = "74ea42c343487a9a"
-text = '''Dağlar ve vadiler yükseltiliyor'''
-
-["stage.terrain"]
-source = "349511ebba803dea"
-text = '''Arazi kuruluyor'''
-
-["stage.candidates"]
-source = "2a892bfd45c8d0f3"
-text = '''Kıtaların taslağı çiziliyor'''
-
-["stage.install"]
-source = "a6e5d85ef9ce3cbc"
-text = '''Dünya profilinize kuruluyor'''
-
-["stage.compare inputs"]
-source = "1fe1e92443638ab8"
-text = '''Oyunun dosyaları, bu dünyanın yapıldığı dosyalarla karşılaştırılıyor'''
-
-["stage.waiting for the game"]
-source = "3796d1c0f7d512f6"
-text = '''Oyunun önceki dünyayı bırakması bekleniyor: Onu oynanış setinde işaretten çıkarıp seti uygulayın ya da oyunu kapatın'''
-
-["error.code.prefix"]
-source = "a4ece9429a17cada"
-text = '''Dünya kodu {prefix} ile başlar.'''
-
-["error.code.short"]
-source = "0dd5d68df589578a"
-text = '''Dünya kodu çok kısa.'''
-
-["error.code.typo"]
-source = "a95b743c53657352"
-text = '''Dünya kodunda bir yazım hatası var: Denetim toplamı tutmuyor.'''
-
-["error.code.format"]
-source = "9faae2046129538f"
-text = '''Bu dünya kodu daha yeni ya da farklı bir oluşturucudan geliyor.'''
-
-["error.code.damaged"]
-source = "81cbea66ce059baa"
-text = '''Dünya kodundaki değiştirilmiş ayarlar hasarlı.'''
-
-["error.code.extra"]
-source = "342b6e6badd7c5fa"
-text = '''Dünya kodunun sonunda fazladan veri kalmış.'''
-
-["error.code.characters"]
-source = "2114e3add9ec678c"
-text = '''Dünya kodunda, bir kodda bulunamayacak karakterler var.'''
-
-["error.destination.one"]
-source = "93130a85f7a96c32"
-text = '''Dünya için tek bir hedef seçin.'''
-
-["error.destination.outside"]
-source = "5463f7a655b549db"
-text = '''Hedef, oyunun klasörünün dışında olmalı.'''
-
-["error.destination.folder"]
-source = "ad7b7c82ea68f13a"
-text = '''Mod için var olan bir klasör seçin.'''
-
-["error.destination.exists"]
-source = "a64875e2c0f3edc3"
-text = '''{file} zaten var. Dünya dosyası için başka bir ad seçin.'''
-
-["error.destination.profile"]
-source = "2f9f5b6d5619b37d"
-text = '''Dünyanın ekleneceği bir profil yok. Bir profil seçin ya da eklemeyin.'''
-
-["error.land_image.gone"]
-source = "e6b07cf126932f17"
-text = '''Bu dünyanın karası, kütüphanede artık bulunmayan bir resme çizilmiş. Dünyayı oluşturmak için dünya dosyasını yeniden açın ya da resmi seçin.'''
-
-["error.check.no_record"]
-source = "28aeb84f6374f291"
-text = '''Bu dünyanın yeniden üretim kaydı olmadığından modun özgün içeriği doğrulanamaz.'''
-
-["error.check.bundle"]
-source = "c2284a0becacbcfe"
-text = '''Kütüphanedeki dünya dosyaları artık onun yapıldığı dosyalar değil.'''
-
-["error.version.other_algorithm"]
-source = "ebc31764ab568e88"
-text = '''Oluşturucu {release} bu dünyayı bu oluşturucudan farklı bir algoritmayla yaptı; bu yüzden bir sürümü aynı karada olmaz. Bunun yerine aynı ayarlarla yeni bir dünya oluşturun ya da özgün dünyayı üreten oluşturucu {release} kullanın.'''
-
-["error.install.in_use"]
-source = "8f4e29768c251b73"
-text = '''Oyun {mod} modunu kullanıyor. Onu oynanış setinde işaretten çıkarıp seti uygulayın ya da oyunu kapatın.'''
-
-["error.pictures.missing"]
-source = "d3eddbbb04e82f93"
-text = '''{folder} resimleri eksik; bu yüzden oyundaki resmi değiştirilemez.'''
-
-["error.cover.missing"]
-source = "fd633ea58a7c310b"
-text = '''{folder} için kaydedilmiş ülke seçimi örtüsü eksik.'''
-
-["error.picture.unwritten"]
-source = "17b62235c3b8c217"
-text = '''{folder} resmi yazılamadı.'''
-
-["error.transfer.bundle"]
-source = "3573ac4baa20047d"
-text = '''Kütüphanedeki dünya dosyalarında artık {name} yok; bu yüzden aktarılamaz.'''
-
-["error.transfer.no_mod"]
-source = "f0d89be22465b46d"
-text = '''Bu dosyada mod yok. Onu dünya dosyası olarak açın.'''
-
-["error.transfer.no_record"]
-source = "5b8bd7b86c53e97e"
-text = '''Bu dünyanın yeniden üretim kaydı olmadığından oyun dosyaları doğrulanamaz.'''
-
-["error.transfer.have"]
-source = "3e1d33d97a5fc3cf"
-text = '''Kütüphanede bu dünya zaten var. Bu kopyayı almak için önce onu silin.'''
-
-["error.transfer.foreign"]
-source = "b48b43adec0095d1"
-text = '''Dosyadaki mod bu oluşturucuyla yapılmamış.'''
-
-["error.transfer.other_game"]
-source = "d14c4889ee041877"
-text = '''Bu oyun, dünyanın yapıldığı oyun değil: Haritasının dosyaları farklı. Dünyayı burada kodundan yeniden oluşturun.'''
-
-["error.transfer.no_listing"]
-source = "afc60f3999f87cc1"
-text = '''Dosya hiçbir oyun dosyası listelemiyor; bu yüzden bu oyun onunla karşılaştırılamaz.'''
-
-["error.transfer.changed"]
-source = "8dc1de34d02263d7"
-text = '''Dünyanın yapıldığı oyun dosyalarından {count} tanesi artık eskisi gibi değil, örneğin {names}. Dünyayı burada kodundan yeniden oluşturun.'''
-
-["error.mask.unreadable"]
-source = "d9f075c4781b2514"
-text = '''Resim okunamıyor ({error}).'''
-
-["error.mask.size"]
-source = "80dca932e860d07b"
-text = '''Resim {width} × {height} boyutunda. Her yönde en az {side} piksel ve toplamda en fazla {millions} milyon piksel olmalı.'''
-
-["error.mask.share"]
-source = "bf2f8fd0a968f2bc"
-text = '''Resmin %{share} kadarı kara; bir dünya %{low} ile %{high} arasında kara ister. Beyaz kara, siyah denizdir.'''
-
-["error.mask.file"]
-source = "f05a267ab9f03342"
-text = '''{name} okunamıyor ({error}).'''
-
-["error.mask.aspect"]
-source = "ec2c2a21a1b9bad6"
-text = '''Resmin genişliği yüksekliğinin {given} katı; Yeni Dünya alanınınki ise {wanted} katı. Onu bu oranda çizin, örneğin {width} × {height} piksel.'''
-
-["error.fantasy.no_room"]
-source = "1ed07f2f4f3ceec4"
-text = '''Fantastik kıta, kıtanın alanına sığmıyor. Bu kıta için başka bir dünya türü ya da başka bir tohum seç.'''
-
-["error.fantasy.cut"]
-source = "f20e42df61a3085a"
-text = '''Bu tohumun fantastik kıtası resminin kenarından taşıyor. Başka bir tohum seç.'''
-
-["error.candidates.count"]
-source = "81923dac5a6dc04a"
-text = '''1 ile {count} arasında taslak seçin.'''
-
-["error.candidates.drawn"]
-source = "75f72c48760efe1b"
-text = '''Taslaklar için oluşturulan kara gerekir. Önce oluşturulan karaya dönün.'''
-
-["retry_new_seed"]
-source = "616e3b176052b958"
-text = '''Yeni tohumla oluştur'''
-
-["generation_sea_error"]
-source = "59cda87b6dcfc08c"
-text = '''Oluşturucu bu dünya için tutarlı bir okyanus oluşturamadı. Teknik ayrıntı: {detail}'''
-
-["generation_file_error"]
-source = "9fb1e9710c36801b"
-text = '''Bir dosya okunamadı veya yazılamadı. Konumunu, izinleri ve kullanılabilir disk alanını kontrol edin. Teknik ayrıntı: {detail}'''
-
-["generation_unsupported_build"]
-source = "c3ee42b149e54a2b"
-text = '''Random New World’ün bu sürümü, kurulu EU5 harita dosyalarını desteklemiyor. Üreteci güncelleyin veya desteklenen bir EU5 sürümüne geçin.'''
-
-["generation_unexpected_error"]
-source = "385c18532f5953e5"
-text = '''Beklenmeyen bir hata dünya oluşturmayı durdurdu. Teknik ayrıntı: {detail}'''
-
-["generation_location_limit"]
-source = "8ef86c5ef04fbee6"
-text = '''Bu dünyada {count} konum var ve bu sayı {limit} güvenlik sınırını aşıyor. Gelişmiş ayarlarda kara veya deniz konumlarının boyutunu artırın ya da başka bir tohum deneyin.'''
-
-["generation_river_error"]
-source = "7983d60076c0a425"
-text = '''Oluşturucu bu dünya için geçerli bir nehir ağı çizemedi. Teknik ayrıntı: {detail}'''
 
 ["layer.population"]
 source = "5b828861aec15d60"
 text = '''Nüfus'''
 
 ["layer.population.tip"]
-source = "4249dc47babb25f8"
-text = '''Her yerde kaç kişi yaşadığı: koyu az, açık çok demektir.'''
+source = "381725bab8bba0be"
+text = '''Konuma göre nüfus yoğunluğu: koyu daha az, açık daha yoğun.'''
 
 ["layer.climate"]
 source = "b56901697f36e278"
 text = '''İklim'''
 
 ["layer.climate.tip"]
-source = "4ab9b6c4836b8d1e"
-text = '''Her yerin iklimi, kutuptan tropiklere.'''
+source = "e5541040fd3c7c91"
+text = '''Kutuptan tropiğe konuma göre iklim.'''
 
 ["layer.terrain"]
 source = "5dd6e0396c9df27d"
 text = '''Arazi'''
 
 ["layer.terrain.tip"]
-source = "c718bc88486586ab"
-text = '''Düzlükler, tepeler, platolar, dağlar ve sulak alanlar.'''
+source = "d616240446984345"
+text = '''Düzlük, tepe, yayla, dağ ve sulak alanlar.'''
 
 ["layer.areas"]
 source = "2d36715a6cc6b6dd"
 text = '''Alanlar'''
 
 ["layer.areas.tip"]
-source = "496b18aa8214e795"
-text = '''Yerlerin gruplandığı alanlar; biri bittiğinde çizgi çekilir.'''
+source = "a61262a5563d526b"
+text = '''Konumları gruplayan coğrafi bölgeler.'''
 
 ["found.area"]
 source = "024dc204d7ba77a8"
@@ -2047,15 +2955,15 @@ source = "a52ace420f2175d0"
 text = '''Tümü'''
 
 ["library.in_game"]
-source = "63734772475c67a9"
+source = "88a30612baf9a37b"
 text = '''Oyunda'''
 
 ["library.empty"]
-source = "066e3f9c76822999"
-text = '''Henüz dünya yok. Bir tane oluşturun ya da bir dünya dosyası açın.'''
+source = "f6af7a09d9929da2"
+text = '''Henüz dünya yok. Bir tane üretin veya bir dünya dosyası açın.'''
 
 ["library.no_match"]
-source = "abdf411206f82768"
+source = "71eb87909b793108"
 text = '''Eşleşen dünya yok.'''
 
 ["library.clear"]
@@ -2095,28 +3003,28 @@ source = "74a883a037bc227f"
 text = '''Ayarlar'''
 
 ["shortcut.paste"]
-source = "a0cbac928b377e75"
-text = '''Dünya kodunu her yere yapıştır'''
+source = "9f497e05b0d8ad19"
+text = '''Dünya kodunu yapıştır'''
 
 ["shortcut.library"]
-source = "385e50bf636176ea"
-text = '''Kütüphanede gezin'''
+source = "ac487f6ff00ccb0f"
+text = '''Kitaplıkta gezin'''
 
 ["shortcut.lenses"]
 source = "7f6a5f50bb078b85"
 text = '''Harita katmanları'''
 
 ["shortcut.zoom"]
-source = "124bf74cb076cc32"
-text = '''Haritayı yakınlaştır, uzaklaştır, sığdır'''
+source = "866d89445766a3f3"
+text = '''Haritayı yakınlaştır / sığdır'''
 
 ["shortcut.overlays"]
-source = "d7e93e32dd9de6fb"
-text = '''Haritada adlar ve ülke sınırları'''
+source = "8eb4f17dc23beb30"
+text = '''Etiketleri ve sınırları aç/kapat'''
 
 ["shortcut.clear"]
-source = "4788a6fce18c48bd"
-text = '''Haritadaki seçimi bırak'''
+source = "cea4d2e010b8fd52"
+text = '''Seçimi temizle'''
 
 ["settings.theme"]
 source = "3907fa7f80722a6f"
@@ -2138,25 +3046,105 @@ text = '''Açık'''
 source = "5d4e04e358a3f535"
 text = '''Keşfedilmemiş Topraklar'''
 
+["settings.experimental"]
+source = "6c39e69019727335"
+text = '''Deneysel özellikler'''
+
+["settings.experimental.about"]
+source = "0affbc53dceaabe4"
+text = '''Gelecek sürümlerde değişebilecek veya kaldırılabilecek tamamlanmamış özellikler.'''
+
+["epoch.title"]
+source = "0d4593739cca99b9"
+text = '''Algoritma çağı'''
+
+["epoch.about"]
+source = "774a88a1e8b941a2"
+text = '''Eski kodların aynı coğrafyayı üretmesi için dünyaları eski bir algoritmayla oluşturur.'''
+
+["epoch.choice"]
+source = "874b582be5fc8886"
+text = '''Çağ {epoch}: sürüm {release}'''
+
+["epoch.choice.current"]
+source = "c6e08c48fe5cc9f5"
+text = '''Çağ {epoch}: sürüm {release} (güncel)'''
+
+["epoch.followed"]
+source = "446c4afa7274e398"
+text = '''{release} sürümü kodu: özgün sonuçla eşleşmek için dönem {epoch} kullanılıyor.'''
+
+["epoch.unavailable"]
+source = "ec66b0493826b0e8"
+text = '''Dönem {epoch} kullanılamıyor (desteklenen: {first}–{last}).'''
+
+["settings.classic_window"]
+source = "e95e76b5102b5598"
+text = '''Klasik pencereyi kullan'''
+
+["settings.classic_window.about"]
+source = "bfcaf89efc49f384"
+text = '''Sonraki açılışta geçerli olur. Modern pencere açılamazsa kendiliğinden de kullanılır.'''
+
+["panes.library"]
+source = "c5ac46db4284d33f"
+text = '''Kitaplık panelini aç/kapat'''
+
+["panes.inspector"]
+source = "0e89ce36362fba81"
+text = '''Denetçi panelini aç/kapat'''
+
 ["forge.drawn"]
-source = "8e6fcbccb2f17d49"
-text = '''Bu sefer çıkan: {type}. Yeni bir tohum yeniden çeker.'''
+source = "70f540dbe6c4fa50"
+text = '''Seçilen tür: {type}. Yeni tohum yeniden çeker.'''
 
 ["dock.budget"]
 source = "95c61170318a2851"
 text = '''Yerler'''
 
 ["dock.forging"]
-source = "99756b11702a3e59"
-text = '''Dünya oluşturuluyor…'''
+source = "703b17df62241807"
+text = '''Dünya üretiliyor…'''
+
+["progress.phase_of"]
+source = "671f436a02efdf7b"
+text = '''Aşama {number} / {count}'''
+
+["progress.steps_tip"]
+source = "5bcb94c83c7f58e9"
+text = '''Bu aşamada tamamlanan adımlar'''
+
+["progress.state.done"]
+source = "a4c3ed04a95a3da1"
+text = '''tamamlandı'''
+
+["progress.state.running"]
+source = "c071cf5f5ed6f884"
+text = '''sürüyor'''
+
+["progress.state.partial"]
+source = "d1955376acc00a8a"
+text = '''kısmen tamamlandı, bekliyor'''
+
+["progress.state.waiting"]
+source = "80cfa3e7f28dde4d"
+text = '''bekliyor'''
 
 ["dock.open_world"]
-source = "a8243d8157edb905"
+source = "888e87cec8777630"
 text = '''Dünyayı aç'''
 
 ["candidates.use"]
-source = "aae71e996aabed80"
-text = '''Bu kıtayı kullan'''
+source = "96b6461555d7d997"
+text = '''Kıtayı kullan'''
+
+["candidates.chosen"]
+source = "57fd7a0cf33f2666"
+text = '''Seçili'''
+
+["candidates.queued"]
+source = "661ff40a07e037bb"
+text = '''Sırada'''
 
 ["stat.countries"]
 source = "e45d4cbade71ec65"
@@ -2179,59 +3167,59 @@ source = "34d38cc16d524dd7"
 text = '''kara yeri'''
 
 ["stat.locations"]
-source = "2b72d3517e051498"
-text = '''denizler ve göllerle {count}'''
+source = "855857a7483f9875"
+text = '''deniz ve göller dahil {count}'''
 
 ["world.terra_incognita"]
 source = "c151b299877b72b0"
 text = '''Terra incognita'''
 
 ["world.versions_intro"]
-source = "659fa904ea0ef96e"
-text = '''Bir sürüm bu kıtayı korur ve bir bölümünü yeniden oluşturur. Sürümler kütüphanede kendi dünyalarının altında durur.'''
+source = "1892a063f3f3e5b3"
+text = '''Bu kıtayı koruyup bir bölümü yeniden üreterek yeni bir sürüm oluşturur. Sürümler ana dünyanın altında gruplanır.'''
 
 ["world.like_tip"]
-source = "8e527b1ee5bf78cb"
-text = '''Bu dünyanın türü ve ayarlarıyla, yeni bir tohumla yeni bir dünya açar.'''
+source = "5652eacc0c641177"
+text = '''Bu dünyanın türünü ve ayarlarını yeni bir tohumla kopyalar.'''
 
 ["world.undo_tip"]
-source = "c210c5be0859b53b"
-text = '''Bunun yapıldığı sürüme geri dön.'''
+source = "24eac0b0b5def2e9"
+text = '''Bu dünyanın türetildiği üst sürümü geri yükler.'''
 
 ["compare.linked"]
-source = "ce0303d2209dd81a"
-text = '''Birlikte hareket et'''
+source = "e6547d6097e0770e"
+text = '''Kameraları eşitle'''
 
 ["map.loading"]
-source = "a1c8685cea230a2c"
-text = '''Atlas açılıyor…'''
+source = "7c8befec7864d8ef"
+text = '''Harita yükleniyor…'''
 
 ["map.political"]
 source = "95f628f9473e39cd"
 text = '''Ülke sınırları'''
 
 ["map.labels"]
-source = "c3b29e6eef2cc49b"
-text = '''Adlar'''
+source = "934b8899c3d918d4"
+text = '''Etiketler'''
 
 ["map.locations"]
-source = "c07bab24e0e4b905"
-text = '''Yakınlaşınca yer sınırları'''
+source = "cd23e014f8e23b2a"
+text = '''Konum sınırları (yakınlaşınca)'''
 
 ["map.copy_view"]
-source = "ca4d11c8805190b1"
-text = '''Bu görünümü resim olarak kopyala'''
+source = "e7beaee10024f3d9"
+text = '''Görünümü görsel olarak kopyala'''
 
 ["map.copied"]
-source = "994104d88d448af5"
-text = '''Görünüm panoda.'''
+source = "ca17d39e1cbe43f8"
+text = '''Görünüm panoya kopyalandı.'''
 
 ["map.focus"]
 source = "ad6b25be8a5b09fb"
 text = '''Yalnızca harita'''
 
 ["map.fit"]
-source = "cca7aec3cf35006e"
+source = "7d3b4216b4d1d4ce"
 text = '''Haritayı sığdır'''
 
 ["map.zoom_in"]
@@ -2243,40 +3231,24 @@ source = "bc7b631a689b45ca"
 text = '''Uzaklaştır'''
 
 ["map.minimap"]
-source = "abc938e8f3734fc6"
-text = '''Genel bakış: oraya gitmek için tıklayın'''
+source = "0dd0d41412c77367"
+text = '''Mini harita: atlamak için tıklayın'''
 
 ["map.clear"]
 source = "83b12c2216efb4fd"
 text = '''Temizle'''
 
 ["map.no_results"]
-source = "eb1fa11281bc28f6"
-text = '''Hiçbir şey bulunamadı.'''
+source = "c9a4ff4843dbab2b"
+text = '''Sonuç yok.'''
 
 ["map.showing"]
 source = "2a5f7a682264ac8f"
 text = '''{name} gösteriliyor'''
 
 ["map.legend_hint"]
-source = "e7c0b115f7a8cf13"
-text = '''Yalnızca onu göstermek için bir girdiye tıklayın, oraya gitmek için çift tıklayın. Kartını tutmak için bir yere tıklayın.'''
-
-["panes.library"]
-source = "f2850dc48434e9b5"
-text = '''Kütüphaneyi göster veya gizle'''
-
-["panes.inspector"]
-source = "2fdf9228ab318654"
-text = '''Yan paneli göster veya gizle'''
-
-["candidates.chosen"]
-source = "c6da331eadbee0e2"
-text = '''Seçildi'''
-
-["candidates.queued"]
-source = "bf8188fd11de8976"
-text = '''Sırada'''
+source = "b1efcb151ae67891"
+text = '''Ayırmak için tıklayın, odaklanmak için çift tıklayın. Kartını sabitlemek için bir konuma tıklayın.'''
 
 ["map.tribes"]
 source = "5ba6198f78ffedef"
@@ -2287,28 +3259,8 @@ source = "fa27b2a2c46e563f"
 text = '''Kabileleri göster'''
 
 ["map.show_tribes_tip"]
-source = "f44b63a2f6a8c558"
-text = '''Kabileler de ülkedir, ama oyunun siyasi haritası onları renklendirmez; bu işaretlenmedikçe bu harita da öyle yapar.'''
-
-["settings.classic_window"]
-source = "d20a1931880987ab"
-text = '''Klasik pencereyi kullan'''
-
-["settings.classic_window.about"]
-source = "ab220ff06d3f952f"
-text = '''Bir sonraki açılıştan itibaren. Bu yeni pencere açılamadığında klasik pencere de kendiliğinden açılır.'''
-
-["other_build_checking"]
-source = "d55536ad2a070ed9"
-text = '''Oyun sürümü {made} için yapıldı; sizde {current} var. Yapıldığı dosyalar oyununkilerle karşılaştırılıyor…'''
-
-["group.resources"]
-source = "e89b30aa1dc30a6a"
-text = '''Kaynaklar'''
-
-["group.resources.about"]
-source = "fc2206254ef4d13c"
-text = '''Göreli yerleşim ağırlıkları: 1× temel oyundaki sıklığı kullanır; 0 kaynağı kaldırır. İklim ve arazi yerleşimi belirlemeye devam eder. Bir kaynağın artması diğerlerine daha az yer bırakır; konum başına üretim değişmez. Etkin kaynaklardan hiçbiri bir konuma uygun değilse üretim durur.'''
+source = "d047bccec44823bf"
+text = '''Siyasi haritada kabileleri de göster (EU5’teki gibi varsayılan olarak gizlidir).'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
@@ -2334,6 +3286,14 @@ text = '''Balmumu'''
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''Develer'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
 text = '''Acı biber'''
@@ -2350,6 +3310,14 @@ text = '''Kil'''
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''Karanfil'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
 text = '''Kömür'''
@@ -2363,6 +3331,14 @@ source = "527859c0ad13e24c"
 text = '''Kakao'''
 
 ["control.resources.cocoa.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''Kahve'''
+
+["control.resources.coffee.about"]
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
@@ -2387,6 +3363,14 @@ source = "bffa19d72a210421"
 text = '''Boyalar'''
 
 ["control.resources.dyes.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''Fil'''
+
+["control.resources.elephants.about"]
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
@@ -2419,6 +3403,14 @@ source = "db0e2c9d6e0a5bcb"
 text = '''Kürk'''
 
 ["control.resources.fur.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''Atlar'''
+
+["control.resources.horses.about"]
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
@@ -2510,11 +3502,51 @@ text = '''Cıva'''
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''Dayanıklı tahıl'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''Zeytin'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''Karabiber'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
 ["control.resources.potato"]
 source = "c0db23fce130033e"
 text = '''Patates'''
 
 ["control.resources.potato.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''Pirinç'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''Safran'''
+
+["control.resources.saffron.about"]
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
@@ -2542,11 +3574,35 @@ text = '''Kum'''
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''İpek'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
 text = '''Taş'''
 
 ["control.resources.stone.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''Şeker'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''Çay'''
+
+["control.resources.tea.about"]
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
@@ -2566,11 +3622,27 @@ text = '''Tütün'''
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''Buğday'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
 text = '''Av hayvanları'''
 
 ["control.resources.wild_game.about"]
+source = "315ae64b7c4b8091"
+text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''Şarap'''
+
+["control.resources.wine.about"]
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
 
@@ -2581,58 +3653,6 @@ text = '''Yün'''
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
 text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["type.wall"]
-source = "e302f89b5d80c74c"
-text = '''Duvar'''
-
-["type.wall.about"]
-source = "ca86859f0c629220"
-text = '''Dağ sırası ve yanlarında karalar bulunan düz bir kuzey-güney kıtası. Boşluklara izin verilirse prosedürel kıyılar adalar ve dar boğazlar oluşturabilir.'''
-
-["group.wall"]
-source = "e302f89b5d80c74c"
-text = '''Duvar'''
-
-["control.new_world.wall_width_permille"]
-source = "7587d042711fcdc6"
-text = '''Duvar genişliği'''
-
-["control.new_world.wall_width_permille.about"]
-source = "ed46ede2804adb86"
-text = '''Üretim alanının oranı olarak azami genişlik. Duvar toprağını önce Kara miktarından alır: ne kadar genişse yanındaki kıtalara o kadar az kalır, en sonunda yalnızca birkaç ada kalır.'''
-
-["control.new_world.wall_position_permille"]
-source = "0dd527cf2049760f"
-text = '''Duvar konumu'''
-
-["control.new_world.wall_position_permille.about"]
-source = "e24180840c880c30"
-text = '''Batıdan doğuya konum. Duvar, yoluna çıkan korunan adaları dolanır.'''
-
-["control.new_world.wall_coast_permille"]
-source = "8b5e30417714cb5b"
-text = '''Kıyı girintileri'''
-
-["control.new_world.wall_coast_permille.about"]
-source = "baf46134e0eb032f"
-text = '''Düz kıta şeridi içindeki koyların, adaların ve kıyı çeşitliliğinin belirginliği.'''
-
-["control.new_world.wall_ridge_permille"]
-source = "2b3a0d92299882f8"
-text = '''Dağ sırası'''
-
-["control.new_world.wall_ridge_permille.about"]
-source = "9951cccbe63b5be5"
-text = '''Boyuna uzanan dağ zincirinin yüksekliği.'''
-
-["control.new_world.wall_allow_gaps"]
-source = "e0a2ff291ed6da8a"
-text = '''Duvarda boşluklara izin ver'''
-
-["control.new_world.wall_allow_gaps.about"]
-source = "0f6122a6366c9748"
-text = '''Yoğunluk alanı adalar ve deniz geçitleri oluşturabilir. Kesintisiz kara çekirdeği için kapatın. Kara miktarı, ölçek ve kıyı girintileri sonucu belirler.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2650,13 +3670,21 @@ text = '''Kayıtlı tarih yok'''
 source = "2a7607c61f61ac9a"
 text = '''1337'de toplum'''
 
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''{year} yılında toplum'''
+
 ["history.chronicle"]
 source = "619aad1b467af62e"
 text = '''Kronik'''
 
 ["history.relations"]
-source = "73afc5e500f85168"
-text = '''İlk gündeki görüşler'''
+source = "a885c12813f7d704"
+text = '''Başlangıç ilişkileri'''
+
+["history.inheritance"]
+source = "b849349447d50508"
+text = '''Ortak miras'''
 
 ["history.opinion_of"]
 source = "e25fa64eb57a9783"
@@ -2670,10 +3698,6 @@ text = '''{label}: {value}'''
 source = "3236a8e2d23dd88d"
 text = '''{label}: {value}, yılda {fade}'''
 
-["history.inheritance"]
-source = "b849349447d50508"
-text = '''Ortak miras'''
-
 ["history.position"]
 source = "6e84a2549a8d07f3"
 text = '''Hükûmet: {government} · Ülke Derecesi: {rank}'''
@@ -2681,6 +3705,10 @@ text = '''Hükûmet: {government} · Ülke Derecesi: {rank}'''
 ["history.axis"]
 source = "12851adbf1ec80f5"
 text = '''{axis}: {value} — {cause} ({year})'''
+
+["history.axis_plain"]
+source = "cfa7580b1f341b1c"
+text = '''{axis}: {value}'''
 
 ["history.shared"]
 source = "90a4d2b24076176a"
@@ -2710,34 +3738,6 @@ text = '''Kutsal merkez'''
 source = "5d47364eeea86569"
 text = '''Bölünmüş ülke'''
 
-["control.natives.turbulence_permille"]
-source = "c767486ed60a9a9f"
-text = '''Tarihî çalkantı'''
-
-["control.natives.turbulence_permille.about"]
-source = "d0afc69ea72a3585"
-text = '''Seferden önceki üç yüzyılda çatışma ve siyasi değişimlerin sıklığı.'''
-
-["quick.turbulence"]
-source = "c767486ed60a9a9f"
-text = '''Tarihî çalkantı'''
-
-["quick.turbulence.about"]
-source = "b046a1ac8e49ed3e"
-text = '''1337’den önceki çatışmalar ve siyasi değişimler.'''
-
-["quick.turbulence.calm"]
-source = "38f6b83e2dc175c7"
-text = '''Sakin'''
-
-["quick.turbulence.varied"]
-source = "bceec6185b968230"
-text = '''Çeşitli'''
-
-["quick.turbulence.turbulent"]
-source = "434f9e629dbfd65a"
-text = '''Çalkantılı'''
-
 ["history.ambitions"]
 source = "492aaf62e6d759a9"
 text = '''Olağanüstü halklar'''
@@ -2747,12 +3747,20 @@ source = "f195b96c0634604c"
 text = '''{kind} — {name}: {status}'''
 
 ["history.fulfilled"]
-source = "8b645141dcc543ea"
-text = '''oluştu ve 1337'ye dek sürdü'''
+source = "f684da8370ee5bc4"
+text = '''kuruldu ve 1337’ye dek yaşadı'''
+
+["history.fulfilled.year"]
+source = "4ca3ec2cce71bbde"
+text = '''kuruldu ve {year} yılına dek yaşadı'''
 
 ["history.unfulfilled"]
 source = "c543015c03639056"
 text = '''1337'ye dek sürmedi'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''{year} yılına dek sürmedi'''
 
 ["history.tab_place"]
 source = "e9463dccf0541a97"
@@ -2771,28 +3779,32 @@ source = "d3e1c5f8a6e240fc"
 text = '''Köken'''
 
 ["history.society_note"]
-source = "0f75fb9aa278d855"
-text = '''Bu ülkenin 1337'deki hükûmeti, derecesi ve toplumsal değerleri, oyunun gösterdiği gibi; ve her değeri en son biçimlendiren olay.'''
+source = "7a6ea9517b85f2ac"
+text = '''1337’de yönetim, rütbe ve toplumsal değerler ile her değeri biçimlendiren en son olay.'''
+
+["history.society_note.year"]
+source = "4e84650cc3509bee"
+text = '''{year} yılında yönetim, rütbe ve toplumsal değerler ile her değeri biçimlendiren en son olay.'''
 
 ["history.chronicle_note"]
-source = "17ea9dc671533b54"
-text = '''Kayda geçen en önemli olaylar, en eskiden başlayarak.'''
+source = "f129c4b02712cccf"
+text = '''Kaydedilmiş başlıca olaylar, eskiden yeniye.'''
 
 ["history.relations_note"]
-source = "76c4fb4081f48673"
-text = '''Bu ülkenin ilk gün diğerleri hakkındaki görüşü, oyunun listelediği gibi satır satır: antlaşmalarının verdiği görüşler ve kayıtlı geçmişinden gelenler. Kültür, din, dil, sınırlar ve daha fazlası için kendi görüşlerini oyun kendisi ekler.'''
+source = "822f8fe627195ea1"
+text = '''Antlaşmalardan ve geçmiş olaylardan doğan başlangıç görüşleri. EU5 buna kültür, din, dil ve sınır etkenlerini ekler.'''
 
 ["history.total"]
-source = "f54034f796df436e"
-text = '''Bu satırların toplamı'''
+source = "c9b3c38247f744e1"
+text = '''Toplam'''
 
 ["history.yearly"]
 source = "c2cfadc6d1ca33f4"
 text = '''yılda {value}'''
 
 ["history.no_relations"]
-source = "4d17010a44cc790c"
-text = '''Başlangıçta başka bir ülke hakkında belirlenmiş görüş yok'''
+source = "c6a1adb0b7f5e0fb"
+text = '''Sefer başlangıcında önceden tanımlı ilişki yok'''
 
 ["history.owner_changes"]
 source = "773a7e5592ff2b8d"
@@ -2803,1441 +3815,433 @@ source = "e3ba2b95c8ba182b"
 text = '''Toplumsal Değerler'''
 
 ["history.no_values"]
-source = "07535fe0c5f92f75"
-text = '''Bu dünya, toplumsal değerler kaydedilmeden önce oluşturuldu. Onları görmek için yeni bir dünya oluşturun.'''
+source = "7935448198a18dd3"
+text = '''Bu eski dünya için toplumsal değerler kaydedilmedi. Görmek için yeni bir dünya üretin.'''
 
-["fact.development"]
-source = "21b6a798321a49f7"
-text = '''Gelişim'''
+["stage.load map"]
+source = "c3c8d6e2bb97a2e2"
+text = '''Dünya haritası okunuyor'''
 
-["history.axis_plain"]
-source = "cfa7580b1f341b1c"
-text = '''{axis}: {value}'''
+["stage.select canvas"]
+source = "4a7cc040e52b97aa"
+text = '''Üretim alanı seçiliyor'''
 
-["randomize_settings"]
-source = "98f6600015a0966d"
-text = '''Ayarları yeniden rastgele seç'''
+["stage.vanilla reads"]
+source = "b9327494f72495c4"
+text = '''Oyun verileri okunuyor'''
 
-["randomize_settings.about"]
-source = "d6b934034f73e359"
-text = '''Tohumu koruyarak yeni bir dünya türü ve gelişmiş ayarlar seçer.'''
+["stage.vanilla geometry"]
+source = "af233fb6b95cf902"
+text = '''Oyun konumları ölçülüyor'''
 
-["type.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
+["stage.vanilla localization keys"]
+source = "366f1e6b5b9cdd41"
+text = '''Yerelleştirme anahtarları toplanıyor'''
 
-["type.omerika.about"]
-source = "6ac6e66a11361f4c"
-text = '''Tanıdık bir Yeni Dünya, yeniden hayal edilmiş. Aynı genel biçim, tamamen farklı bir coğrafya.'''
+["stage.vanilla climate"]
+source = "befc8c25abd6bde8"
+text = '''Oyun iklimleri okunuyor'''
 
-["type.fantasy"]
-source = "8bed700ef887c9fc"
-text = '''Fantastik kıta'''
+["stage.vanilla material levels"]
+source = "5d79fb70547b7e3a"
+text = '''Arazi malzemeleri okunuyor'''
 
-["type.fantasy.about"]
-source = "8e0f9ceb0aa05cc6"
-text = '''Bu dünya için icat edilmiş, elle çizilmiş bir fantastik haritadaki gibi girintili çıkıntılı kıyıları, iç denizleri ve ada zincirleri olan, alanına sığabildiği kadar büyük bir kıta. İcat etmek yaklaşık yarım dakika sürer.'''
-
-["group.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
-
-["control.new_world.template_permille"]
-source = "0b66c7a3f44045a2"
-text = '''Amerikalar’a benzerlik'''
-
-["control.new_world.template_permille.about"]
-source = "f4883b0dfd38fb42"
-text = '''Karanın gerçek Amerikalar’ın düzenini ne kadar yakından izleyeceği: bir berzahla birleşen Kuzey ve Güney Amerika. Düşük değer yalnızca uzak bir yankı bırakır, yüksek değer kıtaların yerini ve büyüklüğünü korur. Kıyılar, denizler, dağlar ve nehirler her değerde yenidir.'''
-
-["group.fantasy"]
-source = "da326d0857320633"
-text = '''Fantastik kara'''
-
-["control.new_world.fantasy_permille"]
-source = "7843a803a4841364"
-text = '''Fantastik biçim'''
-
-["control.new_world.fantasy_permille.about"]
-source = "2bdc643024186504"
-text = '''Kıtaya bu dünya için icat edilmiş fantastik bir kıtanın hatlarını verir: girintili çıkıntılı kıyılar, iç denizler, ada zincirleri. Düşük değerler yalnızca ima eder; %100'de kıyı bu hatları izler. Ne kadar kara olacağına yine dünya türü karar verir; adalar ada kalır ve hatların içinde toplanır. İcat etmek yaklaşık yarım dakika sürer.'''
+["stage.vanilla natives"]
+source = "c56a43027f7a420e"
+text = '''Yerli kurulumları okunuyor'''
 
 ["stage.vanilla Americas"]
-source = "ccb3c0aa64b52c69"
-text = '''Oyunun Amerikalar’ı okunuyor'''
-
-["control.new_world.keep_geography"]
-source = "e0e1cb42b1884575"
-text = '''Gerçek Amerikalar’ı koru'''
-
-["control.new_world.keep_geography.about"]
-source = "8a604db947b5994e"
-text = '''Yalnızca halklar'''
-
-["control.new_world.keep_geography.info"]
-source = "d0a8d4ea574a2dbe"
-text = '''Amerikalar, oyunun çizdiği haliyle aynen kalır: hiçbir kara, kıyı, kabartma, nehir veya yer üretilmez ya da değiştirilmez. Yalnızca halkları üretilir: devletler, kültürler, dinler, tarih, yasalar ve 1337’nin geri kalan toplumu. Kara, okyanus, harita ve kaynak ayarları geçerli değildir ve Amerikalar lobide örtülmez.'''
-
-["error.candidates.real"]
-source = "50020d09ce8b62af"
-text = '''Gerçek Amerikalar’ı koruyan bir dünyada eskiz çizilecek kara yoktur.'''
-
-["part.resources.real"]
-source = "231a7f1347ab9b86"
-text = '''Gerçek Amerikalar’ı koruyan bir dünyada oyunun kendi kaynakları vardır: yeniden üretilecek bir şey yoktur.'''
-
-["editor.open"]
-source = "60c0db7d7b3fb78e"
-text = '''Kara düzenleyici…'''
-
-["editor.open_tip"]
-source = "e63d89cd7f4d5b7c"
-text = '''Dünyanın ürettiği bir kıtanın karasını seçin: çizin, hazır bir karadan ya da taslağı çıkarılmış bir kıtadan başlayın veya kendi resminizi getirin. Arazi altı türde boyanır ve üreteç bundan ne yapacağını söyler.'''
-
-["editor.edit"]
-source = "ea532e98dc1718e8"
-text = '''Düzenleyicide düzenle'''
-
-["editor.title"]
-source = "741fe99063eb5947"
-text = '''Kara düzenleyici'''
-
-["editor.preparing"]
-source = "6441bdcfc20faf2a"
-text = '''Alan oyunun haritasından kesiliyor…'''
-
-["editor.preparing_hint"]
-source = "ca7f1740121d3e8d"
-text = '''İlk seferde birkaç saniye sürer; alan bir sonraki sefer için saklanır.'''
-
-["editor.loading"]
-source = "2efe6cdfe991fab2"
-text = '''Tuval açılıyor…'''
-
-["editor.failed"]
-source = "b53dd0415d3a2754"
-text = '''Alan kesilemedi.'''
-
-["editor.close"]
-source = "7d9eb7acb13e2462"
-text = '''Kapat'''
-
-["editor.cancel"]
-source = "19766ed6ccb2f4a3"
-text = '''İptal'''
-
-["editor.use"]
-source = "9648de1d008135aa"
-text = '''Bu karayı kullan'''
-
-["editor.use_tip"]
-source = "5a6f463f3eabadac"
-text = '''Yeni dünyayı bu çizim üzerine kur.'''
-
-["editor.use_blocked"]
-source = "4393eab3f2421076"
-text = '''Üreteç bu çizimden henüz bir dünya yapamıyor; sağdaki açıklamaya bakın.'''
-
-["editor.used"]
-source = "db3bfb4ad32023c6"
-text = '''Yeni dünya sizin karanızın üzerine kurulacak.'''
-
-["editor.undo"]
-source = "a8283ade31856f71"
-text = '''Geri al'''
-
-["editor.redo"]
-source = "74273989b0966e23"
-text = '''Yinele'''
-
-["editor.zoom_in"]
-source = "0e47f09a748fa132"
-text = '''Yakınlaştır'''
-
-["editor.zoom_out"]
-source = "bc7b631a689b45ca"
-text = '''Uzaklaştır'''
-
-["editor.zoom_fit"]
-source = "ea7e755a18d06161"
-text = '''Tüm tuvali göster'''
-
-["editor.zoom_100"]
-source = "74cdbe70e394d004"
-text = '''Gerçek boyut'''
-
-["editor.layer.drawing"]
-source = "4f6d08084be4e7c3"
-text = '''Çiziminizi göster'''
-
-["editor.layer.americas"]
-source = "844e366e5c8b4303"
-text = '''Oyunun kendi karasını göster'''
-
-["editor.layer.islands"]
-source = "dcc743a8b7be8c94"
-text = '''Eski Dünya'nın ada gruplarını göster'''
-
-["editor.layer.margin"]
-source = "2561d8bdb9cffdbd"
-text = '''Kıyı payını göster: taramalı şeride çizilen kara atılır'''
-
-["editor.tools"]
-source = "ea93d6a262ecb87a"
-text = '''Araçlar'''
-
-["editor.tool.brush"]
-source = "8624ca0fcb3cd60d"
-text = '''Fırça'''
-
-["editor.tool.eraser"]
-source = "a2d596894428c75f"
-text = '''Silgi (katmanı temizler)'''
-
-["editor.tool.fill"]
-source = "033955d469b620d6"
-text = '''Doldur'''
-
-["editor.tool.line"]
-source = "d7852cd0d2453e8c"
-text = '''Çizgi'''
-
-["editor.tool.rectangle"]
-source = "0306996228eb0b74"
-text = '''Dikdörtgen'''
-
-["editor.tool.ellipse"]
-source = "cb1ee8cb964f2362"
-text = '''Elips'''
-
-["editor.tool.pan"]
-source = "d6dda48073e6dc99"
-text = '''Görünümü kaydır (ya da Boşluk tuşunu basılı tut)'''
-
-["editor.kinds"]
-source = "5c0153fc3e0e213b"
-text = '''Ne boyanacak'''
-
-["editor.kind.sea"]
-source = "76b3af333dbac074"
-text = '''Deniz'''
-
-["editor.kind.land"]
-source = "b6baff9358ddd8f7"
-text = '''Kara'''
-
-["editor.kind.mountains"]
-source = "0e9b3aa04e8a8308"
-text = '''Dağlar'''
-
-["editor.kind.highlands"]
-source = "42d6fd618932575d"
-text = '''Yaylalar'''
-
-["editor.kind.lowlands"]
-source = "778543d86246f062"
-text = '''Ovalar'''
-
-["editor.kind.lake"]
-source = "52082793941524be"
-text = '''Göl'''
-
-["editor.kind.sea.tip"]
-source = "a86d66f0f24d1603"
-text = '''Açık su: alttaki katmanların karasını örter, böylece koylar ve boğazlar açar'''
-
-["editor.kind.land.tip"]
-source = "e77b3a7d1c538203"
-text = '''Düz kara: kabartmayı üreteç seçer'''
-
-["editor.kind.mountains.tip"]
-source = "44baa0d7d37d4080"
-text = '''Dağlar: burada bir sıradağ ya da yüksek zirveler yükselir'''
-
-["editor.kind.highlands.tip"]
-source = "fb3aa629b9575d2e"
-text = '''Yaylalar: tepeler ve platolar'''
-
-["editor.kind.lowlands.tip"]
-source = "f06314b33fa64e13"
-text = '''Ovalar: düz ovalar ve vadiler'''
-
-["editor.kind.lake.tip"]
-source = "01b55f279084d7a6"
-text = '''Göl: karayla çevrili su'''
-
-["editor.size"]
-source = "1af851907331c0ed"
-text = '''Boyut'''
-
-["editor.on_ground"]
-source = "7a8e3dd0a4a2ad04"
-text = '''Arazi yalnızca karada'''
-
-["editor.on_ground_tip"]
-source = "41ac105fdb5a4f78"
-text = '''Dağlar, yaylalar ve ovalar yalnızca karaya boyanır; asla denize ya da göllere değil.'''
-
-["editor.filled"]
-source = "9c51d32381e7a045"
-text = '''Dolu şekiller'''
-
-["editor.hint"]
-source = "c5e54f5fab5d526a"
-text = '''Karayı fırçayla boyayın ya da sağdaki hazır bir karadan başlayın.'''
-
-["editor.start"]
-source = "8d974ef2c7a013ca"
-text = '''Bir karayı katman olarak ekle'''
-
-["editor.reroll"]
-source = "fe223c925f14f43e"
-text = '''Yeniden at'''
-
-["editor.reroll_tip"]
-source = "8c964ee81520b48b"
-text = '''Her hazır kara için başka bir biçim'''
-
-["editor.preset.supercontinent"]
-source = "2bcaef12e98803f1"
-text = '''Süper kıta'''
-
-["editor.preset.two_continents"]
-source = "3934912d7a602cf6"
-text = '''İki kıta'''
-
-["editor.preset.three_continents"]
-source = "1753319a67b38b62"
-text = '''Üç kıta'''
-
-["editor.preset.archipelago"]
-source = "875b7406b52b0fa2"
-text = '''Takımadalar'''
-
-["editor.preset.island_chain"]
-source = "454d9384b30e78e4"
-text = '''Ada zinciri'''
-
-["editor.preset.ring"]
-source = "b3f952e8b6787ce0"
-text = '''Halka'''
-
-["editor.preset.crescent"]
-source = "f65678294f3b5f71"
-text = '''Hilal'''
-
-["editor.preset.scattered"]
-source = "6cc98682072010a2"
-text = '''Dağınık adalar'''
-
-["editor.americas"]
-source = "80e3026403729d93"
-text = '''Oyunun Amerikaları'''
-
-["editor.own.africa"]
-source = "cb4e0ac2ca44e3c8"
-text = '''Oyunun Afrika'sı'''
-
-["editor.own.oceania"]
-source = "1054d2b32a907467"
-text = '''Oyunun Okyanusya'sı'''
-
-["editor.sketch"]
-source = "561bef5d36a97b04"
-text = '''Taslak {number}'''
-
-["editor.decorate"]
-source = "1500b943fcc83323"
-text = '''Arazi ekle'''
-
-["editor.decorate_tip"]
-source = "96e03749b78383aa"
-text = '''Düz karaya sıradağlar, yaylalar, ovalar ve göller ekler; bunlar ayrı bir katmana gelir. Boyadığınız yerler olduğu gibi kalır.'''
-
-["editor.add.mountains"]
-source = "2cf0cc0de2217709"
-text = '''Sıradağlar'''
-
-["editor.add.highlands"]
-source = "42d6fd618932575d"
-text = '''Yaylalar'''
-
-["editor.add.lowlands"]
-source = "778543d86246f062"
-text = '''Ovalar'''
-
-["editor.add.lakes"]
-source = "ef4efa1111fdef42"
-text = '''Göller'''
-
-["editor.decorate_run"]
-source = "692e7ee660f5970c"
-text = '''Karaya ekle'''
-
-["editor.nothing_added"]
-source = "9d7a93d8a0a00333"
-text = '''Hiçbir şey eklenmedi: eklenecek düz kara yok.'''
-
-["editor.check"]
-source = "ac383636c6946523"
-text = '''Üretecin yapacakları'''
-
-["editor.checking"]
-source = "ec963ffc911b8401"
-text = '''Denetleniyor…'''
-
-["editor.check.land"]
-source = "5b5d48b3363eb3a9"
-text = '''Kara, tuvalin %{share} kadarıdır.'''
-
-["editor.check.share"]
-source = "bcb2a6fbebc06626"
-text = '''Kara, tuvalin %{share} kadarı; bir dünya için %{low} ile %{high} arası gerekir.'''
-
-["editor.check.outside_all"]
-source = "0ae840e858373e68"
-text = '''Karanın neredeyse tamamı alanın dışında ya da kıyı payında (%{kept} kalıyor). Daha açık alanın içine, taramalı şeritten uzağa çizin.'''
-
-["editor.check.lake_open"]
-source = "8911f39fee1d9e2a"
-text = '''Denize açık göller: {count} (tuvalde daire içine alındı). Göl, karayla çevrili sudur: onunla deniz arasında bir kara şeridi bırakın ya da denizi olarak boyayın.'''
-
-["editor.check.dropped"]
-source = "b2c081fa78fe760e"
-text = '''Karanın %{dropped} kadarı alanın dışında ya da kıyı payında; atılacak.'''
-
-["editor.check.specks"]
-source = "86b80d234027943a"
-text = '''En küçük adadan küçük olduğu için kaldırılacak kara parçaları: {count}.'''
-
-["editor.check.islands"]
-source = "43cfc4601bfd4094"
-text = '''Karanın eriştiği Eski Dünya ada grupları: {count}. Her biri tek parça olarak en yakın açık denize taşınır.'''
-
-["editor.picture"]
-source = "9a1c54f55e7cfb1c"
-text = '''Resim'''
-
-["editor.fantasy_head"]
-source = "8bed700ef887c9fc"
-text = '''Fantastik kıta'''
-
-["editor.fantasy_about"]
-source = "b1f77d1278419ae8"
-text = '''Hiçbir haritada olmayan bir kıta: girintili çıkıntılı kıyılar, iç denizler ve ada zincirleri, her seferinde yeni. Alanın içine sığan bir katman olarak gelir; taşınabilir, boyutlandırılabilir ya da üzerine boyanabilir.'''
-
-["editor.fantasy"]
-source = "9405ad341fd59db0"
-text = '''Fantastik kıta icat et'''
-
-["editor.fantasy_tip"]
-source = "cc41a0bc3f6b2aa0"
-text = '''Yaklaşık yarım dakika sürer; her tıklama yeni bir kıta icat eder.'''
-
-["editor.fantasy_stop"]
-source = "0e00c3ca86ec47cb"
-text = '''İcadı durdur (%{percent})'''
-
-["editor.fantasy_layer"]
-source = "985b7b893fdef411"
-text = '''Fantastik kıta {seed}'''
-
-["editor.fantasy_missing"]
-source = "587c74e16ea93e3b"
-text = '''Üreticinin bu sürümü fantastik kıta icat edemez.'''
-
-["editor.import"]
-source = "fefcb13660ca5f68"
-text = '''Resmi katman olarak içe aktar…'''
-
-["editor.export"]
-source = "d4ad76c90156e777"
-text = '''Çizimi kaydet…'''
-
-["editor.clear"]
-source = "d42ef3dee508ad4c"
-text = '''Tuvali temizle'''
-
-["editor.fit.stretched"]
-source = "1a4b2206eb79b98c"
-text = '''Resim tuvale sığacak şekilde gerildi.'''
-
-["editor.fit.centered"]
-source = "46d4757e4a4f2756"
-text = '''Resmin oranları tuvalinkinden farklı; tuvalin ortasına yerleştirildi.'''
-
-["editor.keys"]
-source = "5ece55b81185ae7e"
-text = '''B fırça · E silgi · G doldur · V katmanları taşı · 1–6 türler · [ ] boyut · sağ tuş bir tür alır · Boşluk görünümü kaydırır'''
-
-["error.mask.lake_open"]
-source = "c0572bc2ba55387d"
-text = '''İşaretlediğiniz bir göl denize açılıyor; soldan yaklaşık %{left}, yukarıdan %{top} konumunda: göl, karayla çevrili sudur. Göl ile deniz arasında bir kara şeridi bırakın ya da bu suyu deniz olarak boyayın.'''
-
-["editor.sketch_run"]
-source = "c5155b83bf3f8a52"
-text = '''Kıta taslakları çıkar'''
-
-["editor.sketch_tip"]
-source = "3c24f3e9e632987c"
-text = '''Bu dünyanın ayarlarıyla altı kıta taslağı çıkarır; yukarıdaki hazır karalara katılırlar.'''
-
-["editor.as_is"]
-source = "2256c329230fd44a"
-text = '''Resmi olduğu gibi kullan…'''
-
-["editor.as_is_tip"]
-source = "c6930696b0cc8f4c"
-text = '''Dünyayı resmi kendi boyutunda kullanarak kurar, burada düzenlemez: kıyı çizgileri düzenleyicinin tuvalinin taşıyabileceğinden daha ince olabilir.'''
-
-["editor.drop"]
-source = "10a2c101f3b652c8"
-text = '''Katman olarak eklemek için bir resim bırakın'''
-
-["editor.group_ready"]
-source = "c38b0ef175ce7c4e"
-text = '''Hazır karalar'''
-
-["editor.group_known"]
-source = "a0807f6a093ad68a"
-text = '''Ünlü karalar'''
-
-["editor.group_sketches"]
-source = "1e0d3da863b2dcb0"
-text = '''Taslağı çıkarılan kıtalar'''
-
-["editor.land.westeros"]
-source = "93ceb9c21e57ccfc"
-text = '''Westeros'''
-
-["editor.land.tamriel"]
-source = "8f4cfa489e2b6b29"
-text = '''Tamriel'''
-
-["editor.land.kalimdor"]
-source = "cbaca2663cc1eacf"
-text = '''Kalimdor'''
-
-["editor.land.ansalon"]
-source = "57db4d540d7253f0"
-text = '''Ansalon'''
-
-["settings.experimental"]
-source = "6c39e69019727335"
-text = '''Deneysel özellikler'''
-
-["settings.experimental.about"]
-source = "1b4e4c052fc67782"
-text = '''Hâlâ denenmekte olan özellikler. Her biri işlediği yerde görünür ve herhangi biri sonraki bir sürümde değişebilir ya da kaldırılabilir.'''
-
-["epoch.title"]
-source = "0d4593739cca99b9"
-text = '''Algoritma çağı'''
-
-["epoch.about"]
-source = "564b73cc2c42fc29"
-text = '''Dünyayı oluşturucunun daha eski bir sürümünün yaptığı gibi oluşturur; eski kodlar ve dünyalar içindir. Aynı tohum ve ayarlar yalnızca aynı çağda aynı dünyayı verir.'''
-
-["epoch.choice"]
-source = "874b582be5fc8886"
-text = '''Çağ {epoch}: sürüm {release}'''
-
-["epoch.choice.current"]
-source = "c6e08c48fe5cc9f5"
-text = '''Çağ {epoch}: sürüm {release} (güncel)'''
-
-["epoch.followed"]
-source = "7face6208484cae9"
-text = '''Bu kod {release} sürümüyle oluşturuldu; bu yüzden dünya, o sürümün yaptığı gibi {epoch} çağıyla oluşturulur.'''
-
-["epoch.unavailable"]
-source = "c8034a4f55614434"
-text = '''{epoch} çağı seçilemez. Deneysel özellikler açıkken bu oluşturucu {first} ile {last} arasındaki çağları oluşturur.'''
-
-["error.epoch.stamp"]
-source = "0a0469d8c4467849"
-text = '''Bu dünya kodunda {release} sürümü damgalı; bu sürüm {stamped} çağını oluşturdu, ancak {asked} çağı istendi. Daha eski bir çağın dünyası, o çağın damgasını taşıyan bir kod gerektirir.'''
-
-["continent.title"]
-source = "6c048f26d3b8b473"
-text = '''Kıtalar'''
-
-["continent.america"]
-source = "98d7f113aa13e672"
-text = '''Amerika'''
-
-["continent.africa"]
-source = "c4a371acd7c3df8b"
-text = '''Afrika'''
-
-["continent.oceania"]
-source = "4773281fa64f3446"
-text = '''Okyanusya'''
-
-["continent.choose"]
-source = "6c2ae46b1a7ee90a"
-text = '''En az bir kıta seçin.'''
-
-["continent.africa.asia_connection"]
-source = "a936e75dbefa2ad8"
-text = '''Asya ile kara bağlantısı zorunlu olsun'''
-
-["continent.africa.asia_connection.info"]
-source = "79c32474a5944dd8"
-text = '''Afrika, Arap Yarımadası kıyısının herhangi bir noktasında veya özgün kara sınırında Asya'ya bağlanabilir. Bu seçenek kapalıysa tohum, Afrika'yı denizle ayrılmış da bırakabilir.'''
-
-["continent.africa.asia_connection.vanilla"]
-source = "b2bdaeffca0a7133"
-text = '''Özgün kara sınırında bağlantı gerektir'''
-
-["continent.africa.asia_connection.vanilla.info"]
-source = "2c8981bc4ede203f"
-text = '''Afrika ile Asya arasındaki özgün kara sınırındaki bağlantı şartı karşılar. Tohum, Arap Yarımadası kıyısında bir bağlantı daha oluşturabilir. Afrika ve Asya'daki topraklarının kara bağlantısını koruyabilmesi için «Memlükleri koru» seçildiğinde önerilir.'''
-
-["continent.africa.iberia_connection"]
-source = "5ee2a669bea0356b"
-text = '''İber Yarımadası ile kara bağlantısına izin ver (boğaz olmadan)'''
-
-["continent.africa.iberia_connection.about"]
-source = "bc27270c6e759856"
-text = '''Akdeniz bir iç denize dönüşebilir'''
-
-["continent.africa.iberia_connection.info"]
-source = "90ae09b44d872954"
-text = '''Bazı dünyalarda Afrika, Cebelitarık Boğazı’nın bulunduğu yerde İber Yarımadası’na karadan bağlanır. O zaman Akdeniz’in Atlantik’e çıkışı kalmaz ve limanları denizden Yeni Dünya’ya ulaşamaz. Bu seçenek kapalıyken İber Yarımadası boğazı her zaman korur. “Dünya çevresinde bir deniz rotası bırak” açıksa ve dünyada başka rota yoksa, oluşturulan karada başka bir yerde dar bir kanal açılır.'''
-
-["continent.africa.iberia_connection.required"]
-source = "ec15b629f5350160"
-text = '''İber Yarımadası ile kara bağlantısı zorunlu olsun'''
-
-["continent.sea_circumnavigation"]
-source = "53af14619d0e417c"
-text = '''Dünya çevresinde bir deniz rotası bırak'''
-
-["continent.morocco"]
-source = "ead901867c258d8d"
-text = '''Fas’ın İberya toprakları'''
-
-["continent.morocco.restore"]
-source = "6af853c1bac1ff29"
-text = '''Fas’ı koru'''
-
-["continent.morocco.emirate"]
-source = "fd5a738503ffb1fc"
-text = '''Bağımsız Algeciras'''
-
-["continent.morocco.castile"]
-source = "2a7ea7589f95b0fb"
-text = '''Kastilya’ya kat'''
-
-["continent.morocco.granada"]
-source = "6f3054c413324372"
-text = '''Gırnata’ya kat'''
-
-["continent.mamluks"]
-source = "0c2904920c905cc4"
-text = '''Memlüklerin Asya toprakları'''
-
-["continent.mamluks.restore"]
-source = "a9fb6aa8de82c155"
-text = '''Memlükleri koru'''
-
-["continent.mamluks.damascus"]
-source = "063f2a9ba88d6b2d"
-text = '''Bağımsız Şam Sultanlığı'''
-
-["continent.realms"]
-source = "f0e7f914b42f75b3"
-text = '''Afrika devletleri'''
-
-["continent.realms.about"]
-source = "09b07d58fd7c1b1e"
-text = '''Seçilen devlet, oluşturulan topraklarda gerçek adını, hükümdarını, halkını ve olaylarını korur.'''
+source = "1f6183d5e7effe2b"
+text = '''Özgün Amerika okunuyor'''
+
+["stage.generate world"]
+source = "c22146818563eaf7"
+text = '''Kıtalar, denizler ve kabartma üretiliyor'''
+
+["stage.relief"]
+source = "646fdb38fd990295"
+text = '''Kabartma üretiliyor'''
+
+["stage.sea cells"]
+source = "b27ebd952adde685"
+text = '''Deniz bölgeleri üretiliyor'''
+
+["stage.land cells"]
+source = "d09b0aa03c16eb64"
+text = '''Kara konumları üretiliyor'''
+
+["stage.land character"]
+source = "cd42ec34350c2e42"
+text = '''İklimler, arazi ve çorak topraklar atanıyor'''
+
+["stage.settle coasts"]
+source = "c6255fe88250563c"
+text = '''Kıyı limanları yerleştiriliyor'''
+
+["stage.water shapes"]
+source = "072d03d54bebe382"
+text = '''Koylar, boğazlar ve akıntılar üretiliyor'''
+
+["stage.identities"]
+source = "4c17f4de1d5a12fb"
+text = '''Konumlar, alanlar ve bölgeler adlandırılıyor'''
+
+["stage.world checks"]
+source = "d862b83d372c850d"
+text = '''Harita doğrulanıyor'''
+
+["stage.water textures"]
+source = "4fb3768a191d3b6f"
+text = '''Su ve kıyı dokuları üretiliyor'''
+
+["stage.biomes and rivers"]
+source = "fe498b08f94a89d9"
+text = '''Biyomlar ve nehirler üretiliyor'''
+
+["stage.slot tables"]
+source = "c84fa407cadaa012"
+text = '''Arazi malzemeleri hazırlanıyor'''
+
+["stage.location rasters"]
+source = "7e4ac8d97b5960f9"
+text = '''Konum haritası çiziliyor'''
+
+["stage.png encoding"]
+source = "1a4aaab4d55e7bdb"
+text = '''Harita dokuları sıkıştırılıyor'''
+
+["stage.terrain decals"]
+source = "24a41ac79bf90b8a"
+text = '''Arazi çıkartmaları üretiliyor'''
+
+["stage.vegetation instances"]
+source = "3692c4cd66890c90"
+text = '''Bitki örtüsü yerleştiriliyor'''
+
+["stage.natives"]
+source = "2cab877631073051"
+text = '''Yerli toplumlar üretiliyor'''
+
+["stage.stories"]
+source = "5cb22e015b490107"
+text = '''Olaylar ve kurulabilir ülkeler üretiliyor'''
+
+["stage.atlas"]
+source = "159d5abef2011fa0"
+text = '''Önizleme atlası işleniyor'''
+
+["stage.texts"]
+source = "af0138cd5d3dea9c"
+text = '''Yerelleştirme, kurulum ve betikler yazılıyor'''
+
+["stage.script remap"]
+source = "37f92dbb434f1348"
+text = '''Oyun betikleri yeniden eşleniyor'''
+
+["stage.spline network"]
+source = "deba0107f35c0b37"
+text = '''Yol ağı üretiliyor'''
+
+["stage.selection cover"]
+source = "468aad7f199b0279"
+text = '''Keşfedilmemiş toprak örtüsü üretiliyor'''
+
+["stage.write files"]
+source = "4212c6824fb2e42b"
+text = '''Mod dosyaları yazılıyor'''
+
+["stage.terrain"]
+source = "8d21520b209c7fd1"
+text = '''Arazi inşa ediliyor'''
+
+["stage.candidates"]
+source = "2a892bfd45c8d0f3"
+text = '''Kıtaların taslağı çiziliyor'''
+
+["stage.install"]
+source = "6111f5f492c8c398"
+text = '''Mod profile kuruluyor'''
+
+["stage.compare inputs"]
+source = "c0a99c25eab97128"
+text = '''Oyun dosyaları doğrulanıyor'''
+
+["stage.patch"]
+source = "af0c433989d3fc6f"
+text = '''Kaynak düzenlemeleri uygulanıyor'''
+
+["stage.waiting for the game"]
+source = "fe6523b3de7b4f3b"
+text = '''EU5’in önceki modu serbest bırakması bekleniyor (oynanış setinde kapatın veya oyunu kapatın)'''
 
 ["phase.map"]
-source = "becea031a6e8a36b"
-text = '''Oyunun haritası okunuyor'''
+source = "da2d1273954a3009"
+text = '''Oyun haritası okunuyor'''
 
 ["phase.land"]
 source = "b1a3a4038c622de2"
 text = '''Kara ve denizler oluşturuluyor'''
 
 ["phase.game"]
-source = "33436c33a3455487"
-text = '''Oyunun kendi topraklarından öğreniliyor'''
+source = "b9327494f72495c4"
+text = '''Oyun verileri okunuyor'''
 
 ["phase.nature"]
-source = "ddba545e19cd48ef"
+source = "75e41e8ab363e617"
 text = '''İklim, kıyılar ve nehirler'''
 
 ["phase.names"]
-source = "113d1ff79eb6466a"
-text = '''Harita adlandırılıyor ve denetleniyor'''
+source = "73c6634d94b8dad8"
+text = '''Adlandırma ve harita doğrulama'''
 
 ["phase.terrain"]
-source = "8677eb5e75953b8a"
-text = '''Arazi boyanıyor'''
+source = "8e7c6486d94c3303"
+text = '''Arazi üretiliyor'''
 
 ["phase.peoples"]
-source = "286d52b8392fe49a"
-text = '''Halklar ve tarihleri kuruluyor'''
+source = "d858134d1bdddaa2"
+text = '''Halklar ve tarih üretiliyor'''
 
 ["phase.mod"]
-source = "7f9242d43d976453"
-text = '''Mod yazılıyor'''
+source = "4212c6824fb2e42b"
+text = '''Mod dosyaları yazılıyor'''
 
 ["phase.install"]
-source = "d67b6ac8ce47aed1"
-text = '''Profilinize kuruluyor'''
+source = "cbd64a25d69ada1d"
+text = '''Profile kuruluyor'''
 
 ["stage_joining"]
-source = "c8463955917defba"
-text = '''Kıtalar tek haritada birleştiriliyor'''
-
-["continent.america_real"]
-source = "58756ba7fdaa70c6"
-text = '''Oyundaki gibi Amerika'''
-
-["progress.phase_of"]
-source = "671f436a02efdf7b"
-text = '''Aşama {number} / {count}'''
-
-["progress.steps_tip"]
-source = "d790635ec598a4bd"
-text = '''Bu aşamanın biten adımları / bu dünyanın yürüttüğü adımlar'''
-
-["progress.state.done"]
-source = "a4c3ed04a95a3da1"
-text = '''tamamlandı'''
-
-["progress.state.running"]
-source = "c071cf5f5ed6f884"
-text = '''sürüyor'''
-
-["progress.state.partial"]
-source = "c628985d6630061d"
-text = '''kısmen tamamlandı, başka bir aşamayı bekliyor'''
-
-["progress.state.waiting"]
-source = "80cfa3e7f28dde4d"
-text = '''bekliyor'''
-
-["whole_world"]
-source = "f33596d01e818615"
-text = '''Tüm dünya'''
-
-["sketch.open"]
-source = "cca4a3107781e368"
-text = '''Kıta taslakları çıkar…'''
-
-["sketch.open_tip"]
-source = "54c56a33e3493e48"
-text = '''Açık kıtaların her seferinde yeni bir tohumla altı taslağını çıkarın ve beğendiğinizi seçin. Taslak, dünyanın sahip olacağı karayı gösterir; biraz zaman alır.'''
-
-["editor.real_americas"]
-source = "c76164e3d799654f"
-text = '''Amerika oyunun kendi karasını korur, bu yüzden çizilecek bir şey yok.'''
-
-["editor.not_drawn"]
-source = "cdd3d347c83a105f"
-text = '''{continent} bu dünyada üretilmiyor, bu yüzden çizilecek bir şey yok.'''
-
-["editor.continent"]
-source = "099b592263a65c89"
-text = '''Kıta'''
-
-["editor.continent_tip"]
-source = "f9b79f8c19b90054"
-text = '''{continent} karasını çiz'''
-
-["editor.sketch_composed"]
-source = "234344329649986d"
-text = '''Başka kıtalar açıkken taslak tüm dünyayı gösterir: yeni dünya sayfasında «Kıta taslakları çıkar» ile birini seçin, düzenleyici de onun bu kıtadaki karasını başlangıç olarak sunar.'''
-
-["editor.composed_start"]
-source = "73b88cac7ac2b482"
-text = '''Seçtiğiniz taslak'''
-
-["map.kept"]
-source = "38cbbe95bac7db82"
-text = '''Oyundan korunan topraklar'''
-
-["map.kept_tip"]
-source = "70efdb9e845b1756"
-text = '''Bu dünyanın oyundaki haliyle koruduğu kara; üretilen kıtaların nerede olduğunu görebilmeniz için gösterilir. Üreteç onu yapmadığından harita onunla ilgili başka bir şey göstermez.'''
-
-["editor.world"]
-source = "5698699cca158406"
-text = '''Dünyada'''
-
-["editor.world_tip"]
-source = "eae59df3163b1cf3"
-text = '''Çerçeve, oyunun haritasında {continent} karasını çizdiğiniz sayfadır: içindeki gri, karanızın dolduracağı alandır.'''
-
-["editor.world_tip_others"]
-source = "5fd5994745d2f72b"
-text = '''Çerçeve, oyunun haritasında {continent} karasını çizdiğiniz sayfadır: içindeki açık gri, karanızın dolduracağı alandır. Koyu gri, bu dünyanın ürettiği diğer kıtaları gösterir; yerlerini görmek için kıtaların taslağını çıkarın.'''
-
-["editor.world_sketch"]
-source = "a7f51d54c6465fb7"
-text = '''Çerçeve, {continent} karasını çizdiğiniz sayfadır ve seçtiğiniz taslağın üzerinde gösterilir: diğer kıtalar taslağın çizdiği gibidir, burada çizdiğiniz ise taslağın bu kıtaya verdiği karanın yerini alır.'''
-
-["editor.tool.move"]
-source = "f9f9639922edca37"
-text = '''Katmanları taşı ve yeniden boyutlandır: bir katmanı ya da tutamaçlarını sürükleyin (Shift oranları serbest bırakır)'''
-
-["editor.layers"]
-source = "0bcd66e677f4ee72"
-text = '''Katmanlar'''
-
-["editor.layers.name"]
-source = "00c0c0f44759e050"
-text = '''Katman {number}'''
-
-["editor.layers.add"]
-source = "5e2d746ffcfddea7"
-text = '''Yeni katman (Ctrl+Shift+N)'''
-
-["editor.layers.duplicate"]
-source = "57ef7c71089f1432"
-text = '''Katmanı çoğalt (Ctrl+J)'''
-
-["editor.layers.merge"]
-source = "42fc5975e3c6afdc"
-text = '''Alttaki katmanla birleştir (Ctrl+E)'''
-
-["editor.layers.up"]
-source = "0a8739eac70be2bc"
-text = '''Katmanı yukarı al'''
-
-["editor.layers.down"]
-source = "2a8b4fa3a2fc056d"
-text = '''Katmanı aşağı al'''
-
-["editor.layers.delete"]
-source = "65f213772b9c5334"
-text = '''Katmanı sil'''
-
-["editor.layers.drag"]
-source = "8fc69e1c185e63bf"
-text = '''Sırayı değiştirmek için sürükleyin'''
-
-["editor.layers.hide"]
-source = "0639a498d03225a2"
-text = '''Katmanı gizle'''
-
-["editor.layers.show"]
-source = "d148096b62001770"
-text = '''Katmanı göster'''
-
-["editor.layers.rename"]
-source = "2836c1fad7764204"
-text = '''Yeniden adlandırmak için çift tıklayın'''
-
-["editor.layers.tip"]
-source = "d2d2513109c4b6c2"
-text = '''Her karayı, sıradağı ya da gölü ayrı bir katmana çizin; sonra katmanları taşıma aracıyla taşıyıp yeniden boyutlandırın. Üreteç görünür katmanları birlikte alır.'''
-
-["editor.layers.hidden"]
-source = "8bab17d5d0832f7b"
-text = '''Üzerinde çizdiğiniz katman gizli: önce onu gösterin.'''
-
-["editor.layers.full"]
-source = "4af4ab3a1d6a3b94"
-text = '''Bir çizim en çok {count} katman taşır.'''
-
-["editor.layers.cannot_merge"]
-source = "c18eb47224c60874"
-text = '''Bir katman yalnızca altındaki katmanla ve yalnızca ikisi de görünürken birleştirilebilir.'''
-
-["editor.layers.copy"]
-source = "938a641865022b5a"
-text = '''{name} kopyası'''
-
-["editor.layers.place"]
-source = "274bbcdeca4fdc01"
-text = '''Konum ve boyut'''
-
-["editor.layers.left"]
-source = "58eb9032e3bb83f0"
-text = '''Sol'''
-
-["editor.layers.top"]
-source = "d5cdfcf7ff75338f"
-text = '''Üst'''
-
-["editor.layers.width"]
-source = "3019947b6daf18b0"
-text = '''Genişlik'''
-
-["editor.layers.height"]
-source = "bfe2eca401797325"
-text = '''Yükseklik'''
-
-["editor.layers.lock"]
-source = "eef46f524b18078c"
-text = '''Oranları koru'''
-
-["editor.layers.original"]
-source = "097c5b7689bb87ac"
-text = '''Özgün boyut'''
-
-["editor.layers.fit"]
-source = "f02beec495b91bd0"
-text = '''Alana sığdır'''
-
-["resources.missing"]
-source = "676eb5327eb48bce"
-text = '''Yerli olmayan kaynaklar'''
-
-["resources.missing.about"]
-source = "2d8930d5f364713a"
-text = '''Temel oyunda bu kıtada bulunmayan kaynaklardır. 0× değerinin üzerine çıkarıldığında dünya genelindeki iklim ve araziye göre yerleştirilir.'''
-
-["control.new_world.world_resources"]
-source = "844683c81a4e17dc"
-text = '''Tüm dünya kaynakları'''
-
-["control.new_world.world_resources.about"]
-source = "fc7fb4fafa89f887"
-text = '''Tekil kaynaklar Gelişmiş sekmesinde'''
-
-["control.new_world.world_resources.info"]
-source = "1d966092e974a1a6"
-text = "Bu kıtaya yalnızca yerel ürünlerin değil, temel oyundaki dünyanın dört bir yanından kaynakların da uygun iklim ve arazilerde çıkmasına izin verir.\n\nBu kıtada bulunmayanlar da dahil tekil kaynaklar, Gelişmiş sekmesindeki Kaynaklar bölümünden de eklenebilir veya ayarlanabilir."
-
-["control.resources.camels"]
-source = "0276c49cf917a4d8"
-text = '''Develer'''
-
-["control.resources.camels.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.cloves"]
-source = "bf0b1b5e3ac9972c"
-text = '''Karanfil'''
-
-["control.resources.cloves.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.coffee"]
-source = "b0e1f06cf1e7d466"
-text = '''Kahve'''
-
-["control.resources.coffee.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.elephants"]
-source = "4b3677ab651c4b93"
-text = '''Fil'''
-
-["control.resources.elephants.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.horses"]
-source = "e53aaddf4617f154"
-text = '''Atlar'''
-
-["control.resources.horses.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.millet"]
-source = "e8b99ec3dbb43d0b"
-text = '''Dayanıklı tahıl'''
-
-["control.resources.millet.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.olives"]
-source = "9557e533cf368590"
-text = '''Zeytin'''
-
-["control.resources.olives.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.pepper"]
-source = "d9538cf97df1f8d5"
-text = '''Karabiber'''
-
-["control.resources.pepper.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.rice"]
-source = "1b9bc7b7376e6c5c"
-text = '''Pirinç'''
-
-["control.resources.rice.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.saffron"]
-source = "6d763d187f2c6d34"
-text = '''Safran'''
-
-["control.resources.saffron.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.silk"]
-source = "6600bcecc950dac9"
-text = '''İpek'''
-
-["control.resources.silk.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.sugar"]
-source = "36ae8256d3933d00"
-text = '''Şeker'''
-
-["control.resources.sugar.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.tea"]
-source = "017979e8299034d8"
-text = '''Çay'''
-
-["control.resources.tea.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.wheat"]
-source = "cca303e99f5f821d"
-text = '''Buğday'''
-
-["control.resources.wheat.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.resources.wine"]
-source = "3889e6c049489fc3"
-text = '''Şarap'''
-
-["control.resources.wine.about"]
-source = "315ae64b7c4b8091"
-text = '''Temel oyuna göre göreli yerleşim ağırlığı. 0 bu kaynağı kaldırır.'''
-
-["control.new_world.scenario"]
-source = "2fcb5d374697f5ff"
-text = '''Senaryo'''
-
-["control.new_world.scenario.about"]
-source = "152b2876963f9ff9"
-text = '''Temel başlangıç tarihi veya senaryo modu.'''
-
-["scenario.title"]
-source = "2fcb5d374697f5ff"
-text = '''Senaryo'''
-
-["scenario.about"]
-source = "23bf88e6c0969646"
-text = '''Bu dünyanın hedeflediği başlangıç tarihini veya senaryo modunu seçin.'''
-
-["scenario.vanilla"]
-source = "bb43cff934e2cfa7"
-text = '''Vanilla (1337)'''
-
-["scenario.vanilla.about"]
-source = "8dff3b67337daeb2"
-text = '''İsteğe bağlı Afrika ve Okyanusya üretimiyle standart EU5 1337 başlangıcı.'''
-
-["scenario.1444"]
-source = "197797541d6c9d51"
-text = '''1444 — The Dawn of Discovery'''
-
-["scenario.1444.about"]
-source = "f82f8ea5242e78cf"
-text = '''1444 — The Dawn of Discovery modu için uyumluluk kipi (yalnızca Amerika; 1444 Eski Dünyasını, Afrikasını ve Okyanusyasını korur).'''
-
-["error.scenario.missing"]
-source = "4b9addbb84ee3e6e"
-text = '''{mod} (Atölye kimliği {workshop_id}) bulunamadı. Modu yükleyin veya abone olun ya da klasörünü seçin.'''
-
-["error.scenario.invalid"]
-source = "909a3d51a924aefb"
-text = '''{mod} klasörü ({path}) EU5 mod dosyaları içermiyor.'''
-
-["playset_missing_scenario"]
-source = "17bf4ace2ccb96db"
-text = '''Bu dünya {mods} içindir ancak etkin oynanış setinizde işaretli değil. EU5’in başlangıç tarihini ve kurulumunu yükleyebilmesi için oynanış setinde bu dünyadan önce {mods} modunu etkinleştirin.'''
-
-["playset_scenario_order"]
-source = "ae3b0b6cab0251fa"
-text = '''{mods} oynanış setinizde bu dünyadan sonra yükleniyor ve üretilen Yeni Dünya kurulumu ile betiklerinin üzerine yazıyor. Yükleme sırasında {mods} modunu bu dünyanın önüne alın.'''
-
-["playset_scenario_conflict"]
-source = "ec72b573d4170660"
-text = '''Etkin oynanış setinizde {mods} işaretli ancak bu dünya standart 1337 başlangıcı içindir. {mods} işaretini kaldırın veya ona uygun yeni bir dünya üretin.'''
-
-["history.profile.year"]
-source = "94feffab29667814"
-text = '''{year} yılında toplum'''
-
-["history.fulfilled.year"]
-source = "348ec7824eebad41"
-text = '''oluştu ve {year} yılına dek sürdü'''
-
-["history.unfulfilled.year"]
-source = "6029910b65dbc6e7"
-text = '''{year} yılına dek sürmedi'''
-
-["history.society_note.year"]
-source = "8078f4e6941b517a"
-text = '''Bu ülkenin {year} yılındaki hükûmeti, derecesi ve toplumsal değerleri, oyunun gösterdiği gibi; ve her değeri en son biçimlendiren olay.'''
-
-["next_fresh.year"]
-source = "c3efe267aac97494"
-text = '''EU5'te: {tick} Bu, modları yeniden yükler. Ardından {year} yılında yeni bir oyun başlatın.'''
-
-["next_fresh_switch.year"]
-source = "a6cbf0b9561d85af"
-text = '''EU5'te başka bir oynanış setine geçip kendinizinkine dönün; bu modları yeniden yükler. Ardından {year} yılında yeni bir oyun başlatın.'''
-
-["next_played.year"]
-source = "7085e58daa43894c"
-text = '''EU5'i başlattıktan sonra oynadınız; bundan sonra başlatılan başka bir dünya oyunu çökertir. EU5'i kapatıp yeniden başlatın. {tick} Ardından {year} yılında yeni bir oyun başlatın.'''
-
-["next_start.year"]
-source = "7f75b0acac3bc75d"
-text = '''EU5'i başlatın. {tick} Ardından {year} yılında yeni bir oyun başlatın.'''
-
-["next_unknown.year"]
-source = "db8d6905f30db99d"
-text = '''{tick} Ardından EU5 açıldığından beri hiç oyun başlatılmadıysa başka bir oynanış setine geçip geri dönün ve {year} yılında yeni bir oyun başlatın; başlatıldıysa önce EU5'i yeniden başlatın.'''
+source = "52596d8090dd880e"
+text = '''Kıtalar dünya haritasında birleştiriliyor'''
+
+["error.code.prefix"]
+source = "1a8b5235970c0133"
+text = '''Dünya kodu {prefix} ile başlamalıdır.'''
+
+["error.code.short"]
+source = "cc40f1e3d93affe2"
+text = '''Dünya kodu çok kısa.'''
+
+["error.code.typo"]
+source = "055183bd63f1c33f"
+text = '''Geçersiz dünya kodu sağlama toplamı.'''
+
+["error.code.format"]
+source = "b65125aad5fc4eb1"
+text = '''Dünya kodu daha yeni veya uyumsuz bir üreticiye ait.'''
+
+["error.code.damaged"]
+source = "fcf824e3a48f6428"
+text = '''Dünya kodu ayar verileri bozuk.'''
+
+["error.code.extra"]
+source = "639e46f6665e0f6f"
+text = '''Dünya kodu sonunda beklenmeyen fazla veri içeriyor.'''
+
+["error.code.characters"]
+source = "638b02d7a9e39259"
+text = '''Dünya kodu geçersiz karakterler içeriyor.'''
+
+["error.destination.one"]
+source = "1367a43a44de4d7e"
+text = '''Tek bir hedef seçin.'''
+
+["error.destination.outside"]
+source = "3269b7f3329f5c67"
+text = '''Hedef EU5 klasörünün dışında olmalıdır.'''
+
+["error.destination.folder"]
+source = "ad7b7c82ea68f13a"
+text = '''Mod için var olan bir klasör seçin.'''
+
+["error.destination.exists"]
+source = "5061f97695aa299b"
+text = '''{file} zaten var. Başka bir dosya adı seçin.'''
+
+["error.destination.profile"]
+source = "a2b98c6e7d23de8b"
+text = '''EU5 profili seçilmedi. Birini seçin veya Bitince EU5’e ekle işaretini kaldırın.'''
+
+["error.land_image.gone"]
+source = "cdcb92af773e39f2"
+text = '''Bu dünyanın özel kara görseli kitaplıkta eksik. Dünya dosyasını yeniden içe aktarın veya görseli tekrar seçin.'''
 
 ["error.customs.gone"]
-source = "cbc5a260b3fa4b6b"
-text = '''Bu dünya kendi ad listelerinizle ya da düzenlemelerinizle oluşturuldu ve kütüphane bunları artık barındırmıyor. Dünyayı oluşturmak için dünya dosyasını yeniden açın.'''
+source = "f1c92f5d3ff9c61a"
+text = '''Bu dünyanın özel ad listeleri veya düzenlemeleri kitaplıkta eksik. Geri yüklemek için dünya dosyasını yeniden içe aktarın.'''
 
 ["error.custom.empty"]
-source = "03ca7ff7473b0bb9"
-text = '''Bir ad boş olamaz.'''
+source = "c6f0c35d96ed78fc"
+text = '''Ad boş olamaz.'''
 
 ["error.custom.long"]
-source = "68195e4e172659cc"
-text = '''Bir ad en çok {limit} karakter olabilir: {name}…'''
+source = "f6321635b4764e5f"
+text = '''Ad {limit} karakteri aşıyor: {name}…'''
 
 ["error.custom.char"]
-source = "18213c11c3e064b2"
-text = '''Bir adda harf, rakam, boşluk, tire, kesme işareti ve nokta olabilir; {char} olamaz ({name}…).'''
+source = "c0ad9d6cb7be13ea"
+text = '''Adda geçersiz karakter {char} ({name}…). İzin verilenler: harf, rakam, boşluk, kısa çizgi, kesme işareti ve nokta.'''
 
 ["error.custom.letter"]
-source = "3d605465e739e82a"
-text = '''Bir adda en az bir harf olmalı: {name}'''
+source = "d29890553294258c"
+text = '''Ad en az bir harf içermelidir: {name}'''
 
 ["error.custom.edge"]
-source = "4db0a51de2d8a0f8"
-text = '''Bir ad tire, kesme işareti ya da nokta ile başlayamaz veya bitemez: {name}'''
+source = "512fc9f86401de37"
+text = '''Ad kısa çizgi, kesme işareti veya nokta ile başlayıp bitemez: {name}'''
 
 ["error.custom.marks_elsewhere"]
-source = "61de0ca84301556a"
-text = '''İşaretleriniz bu dünyanın sıradan karası olmayan {count} konumu gösteriyor, örneğin {place}: bunlar başka bir kara için yapılmış. Bu dünyayı, ait oldukları dünyadan oluşturun.'''
+source = "b166ef995654ebbd"
+text = '''{count} kaynak işareti farklı bir kara kütlesinden eksik veya kara olmayan konumlara (örn. {place}) işaret ediyor.'''
 
 ["error.custom.renames_elsewhere"]
-source = "221a3b7fae623e0a"
-text = '''Yeniden adlandırmalarınız bu dünyada olmayan {count} yeri gösteriyor, örneğin {place}: bunlar başka bir kara için yapılmış. Bu dünyayı, ait oldukları dünyadan oluşturun.'''
-
-["part.edits"]
-source = "1792d45fa8050bf2"
-text = '''işaretleriniz ve adlarınız'''
-
-["material.goods_gold"]
-source = "6249df4367d0a2e0"
-text = '''Altın'''
-
-["material.silver"]
-source = "a0b43df06f52085e"
-text = '''Gümüş'''
-
-["material.gems"]
-source = "6024329694ab96e5"
-text = '''Değerli Taşlar'''
-
-["material.pearls"]
-source = "0a5ab8478f749f57"
-text = '''İnci'''
-
-["custom.missing"]
-source = "a9abd084e3999f44"
-text = '''Kod, kütüphanenizde olmayan ad listelerine ya da düzenlemelere atıfta bulunuyor; bu yüzden dışarıda bırakıldı.'''
-
-["custom.real_americas"]
-source = "8b59129bdb0d83a0"
-text = '''Gerçek Amerika'lar oyunun kendi adlarını ve kaynaklarını korur; kendi adlarınızı yazacak yer yok.'''
-
-["custom.old_epoch"]
-source = "048884f85382dc2e"
-text = '''İşaretlemek ve yeniden adlandırmak için güncel oluşturucuyla (dönem {needed}) yapılmış bir dünya gerekir; bu dünya {epoch}. dönemde yapılmış.'''
-
-["custom.nothing"]
-source = "36ca59f0cd4042ff"
-text = '''Henüz bir şey değişmedi: önce bir konumu işaretleyin ya da bir yeri yeniden adlandırın.'''
-
-["error.custom.other_land"]
-source = "75fc7ede04e5d6ea"
-text = '''İşaretleriniz ve yeniden adlandırmalarınız bu dünyanınkinden başka bir kara için yapılmış (başka bir tohum ya da başka kara ayarları başka yerler oluşturur); bu yüzden burada kullanılamaz.'''
-
-["family.food"]
-source = "caf9100a4984534d"
-text = '''Yiyecek ve hayvanlar'''
-
-["family.luxury"]
-source = "037936a4655f1e3c"
-text = '''Ticari ürünler ve lüks mallar'''
-
-["family.mines"]
-source = "5e82cf61a780ad46"
-text = '''Madenler, taş ve yakıt'''
-
-["family.gathered"]
-source = "32d84ea3f2948a42"
-text = '''Orman ve toplayıcılık ürünleri'''
-
-["family.precious"]
-source = "bd68db24880c2f51"
-text = '''Değerli mallar'''
-
-["resources.find"]
-source = "1abf3cb9193c83a4"
-text = '''Kaynak bul'''
-
-["resources.find_none"]
-source = "fe37ad2a29c246d2"
-text = '''“{query}” ile eşleşen kaynak yok.'''
-
-["resources.reset_family"]
-source = "0ab0d1df9e06377c"
-text = '''Bu grubu dünya türüne geri döndür'''
-
-["customs.title"]
-source = "ca653058409c4f67"
-text = '''Adlarınız ve işaretleriniz'''
-
-["names.intro"]
-source = "a2d582789b2968bf"
-text = '''Halkların, üreteç kendi adlarını uydurmadan önce ilk olarak seçeceği adlar: her satıra bir ad. Listenizi aşan yerler üretilmiş adlarını korur.'''
-
-["names.kind.locations"]
-source = "95c61170318a2851"
-text = '''Lokasyonlar'''
-
-["names.kind.provinces"]
-source = "cf688007f70222ab"
-text = '''Eyaletler'''
-
-["names.kind.areas"]
-source = "2d36715a6cc6b6dd"
-text = '''Alanlar'''
-
-["names.kind.regions"]
-source = "610c65d84510bef5"
-text = '''Bölgeler'''
-
-["names.placeholder"]
-source = "4fce119346a3164e"
-text = '''Her satıra bir ad'''
-
-["names.count"]
-source = "394a63a81896b77e"
-text = '''{count} ad'''
-
-["names.rules"]
-source = "e7d0a457bb2a26f3"
-text = '''En çok {limit} karakter: harfler, rakamlar, boşluklar, tireler, kesme işaretleri ve noktalar. Latin harfleri, üretilen adlar gibi her dilin yazısıyla yazılır; diğer yazı sistemlerinin harfleri yazdığınız gibi kalır.'''
-
-["names.import"]
-source = "374c109b0d5b202c"
-text = '''Metin dosyası içe aktar…'''
-
-["names.import_tip"]
-source = "f3692afe7921ef35"
-text = '''Bir metin dosyasındaki adları ekler; her satıra bir ad.'''
-
-["names.clear"]
-source = "287edd0770623bde"
-text = '''Tüm listeleri temizle'''
-
-["customs.carried"]
-source = "143e9af8485545c6"
-text = '''Bu sayfa, açtığınız dünyadan {marks} işaret ve {renames} yeniden adlandırma taşıyor. Yalnızca o karaya uyarlar.'''
-
-["customs.left_out"]
-source = "c6fea453ce493c89"
-text = '''Kara ayarları değişti; bu yüzden işaretler ve yeniden adlandırmalar bu dünyanın dışında bırakıldı. Kullanmak için karayı eski haline getirin.'''
-
-["customs.drop"]
-source = "6d593baf6c5f6b4b"
-text = '''İşaretleri ve yeniden adlandırmaları bırak'''
-
-["tab.edit"]
-source = "464c4ffd019e1e96"
-text = '''Düzenle'''
-
-["edit.intro"]
-source = "556ffcc6556dabda"
-text = '''Lokasyonlara başka bir hammadde ya da yerlere yeni bir ad verin. Uygulayana kadar hiçbir şey değişmez; sonuç, bu dünyanın aynı kara üzerindeki bir sürümüdür.'''
-
-["edit.brush"]
-source = "e85def87579ad87c"
-text = '''Boyanacak kaynak'''
-
-["edit.brush_none"]
-source = "cda69cc905ae0429"
-text = '''Kaynak seçilmedi'''
-
-["edit.paint_hint"]
-source = "35cc5e617b282f07"
-text = '''Seçilen kaynağı vermek için lokasyonların üzerine tıklayın ya da sürükleyin; kaynağa zaten sahip bir lokasyona tıklamak işareti geri alır. Haritayı kaydırmak için sağ tuşla sürükleyin.'''
-
-["edit.names_hint"]
-source = "42359824ec7a2457"
-text = '''Haritada bir lokasyon seçerek onu ve çevresindeki eyaleti, alanı ve bölgeyi yeniden adlandırın.'''
-
-["edit.names"]
-source = "0b0fee7e87326fc9"
-text = '''Buradaki adlar'''
-
-["edit.pending"]
-source = "72470b1c47af02e2"
-text = '''Henüz uygulanmadı'''
-
-["edit.pending_none"]
-source = "b702bcc20f70e1ed"
-text = '''Henüz bir şey yok: bir kaynak boyayın ya da bir yeri yeniden adlandırın.'''
-
-["edit.summary"]
-source = "872016e6873410c2"
-text = '''{marks} işaretli · {renames} yeniden adlandırıldı'''
-
-["edit.apply"]
-source = "6331be6f084d0560"
-text = '''Yeni sürüm olarak uygula'''
-
-["edit.apply_tip"]
-source = "d7b8fdd17c0379ae"
-text = '''İşaretlerinizi ve adlarınızı bu dünyanın aynı kara üzerindeki yeni bir sürümü olarak uygular; yeni sürüm bu dünyanın altında durur.'''
-
-["edit.discard"]
-source = "f9bfa3dc7c8fcdea"
-text = '''Değişiklikleri at'''
-
-["edit.take_back"]
-source = "6ad0e986cb0c4f52"
-text = '''Bunu geri al'''
-
-["edit.locate"]
-source = "a2cb714a928755c0"
-text = '''Haritada göster'''
-
-["edit.pins"]
-source = "03f2c477fc024235"
-text = '''İşaretleriniz: dolu. Henüz uygulanmamış olanlar: halkalı.'''
-
-["edit.rename_field"]
-source = "dea0549d69be5717"
-text = '''{place} için yeni ad'''
-
-["edit.rename_back"]
-source = "1915367368162fab"
-text = '''Yeniden adlandırmayı geri al'''
-
-["edit.renamed"]
-source = "51ceb3bec70db100"
-text = '''Sizin verdiğiniz ad'''
-
-["edit.stop_paint"]
-source = "4fc4297e0972ad98"
-text = '''Boyamayı bırak'''
-
-["edit.place.location"]
-source = "15b61974b2707a7b"
-text = '''Lokasyon'''
-
-["edit.place.province"]
-source = "abfcecfabeb7545e"
-text = '''Eyalet'''
-
-["edit.place.area"]
-source = "024dc204d7ba77a8"
-text = '''Alan'''
-
-["edit.place.region"]
-source = "d3a008ef1335692d"
-text = '''Bölge'''
-
-["edit.find"]
-source = "68be6c9163336e8a"
-text = '''Lokasyonu adına göre bul'''
-
-["edit.material"]
-source = "ab58f8b2c4353d96"
-text = '''Hammadde'''
-
-["edit.mark_selected"]
-source = "d3ce450e83d1b85d"
-text = '''Seçilen lokasyonları işaretle'''
-
-["edit.how"]
-source = "cdefc722bee33181"
-text = '''Nasıl uygulanır'''
-
-["edit.mode_patch"]
-source = "3d85ddf6120faf86"
-text = '''Bitmiş dünyayı düzenle'''
-
-["edit.mode_patch_tip"]
-source = "bd518268448643a4"
-text = '''Yeni kaynakları bu dünyanın kendi dosyalarına yazar: işaretli lokasyonların kaynağını ve haritanın kaynak listesini. Birkaç saniye sürer ve yeniden oluşturmanın yazacağı dosyaların aynısını verir. Nüfus, halklar, ülkeler ve tarih kaynağa göre değil iklime, bitki örtüsüne ve kabartıya göre yerleştirilir; bu yüzden olduğu gibi kalır. Yeniden adlandırmalar ile başka bir sürümle yapılmış ya da dosyaları değiştirilmiş dünyalar yeniden oluşturmayı gerektirir.'''
-
-["edit.mode_rebuild"]
-source = "d8439c80eb61e219"
-text = '''Dünyayı yeniden oluştur'''
-
-["edit.mode_rebuild_tip"]
-source = "0d0498b7d1a255e7"
-text = '''Üretici aynı kara üzerinde yeniden çalışır ve her katmanı kaynaklarınızdan ve adlarınızdan baştan yapar. Dakikalar sürer.'''
-
-["edit.how_note"]
-source = "999c7401871599b2"
-text = '''Bir modun dosyalarında kaynağı elle değiştirmek bunun yalnızca bir kısmını yapar: harita verisi, rapor ve sağlama toplamları eski kaynağı anlatmaya devam eder ve dünya kendi denetiminden geçemez olur.'''
+source = "1ac7f9c7a95a0cf3"
+text = '''{count} yeniden adlandırma farklı bir kara kütlesinden bu dünyada bulunmayan yerlere (örn. {place}) işaret ediyor.'''
 
 ["error.custom.place_marked"]
-source = "1674bd93dee0547a"
-text = '''İşaretlerinizden {count} tanesi dünyanın istisnai kaynak yerlerinden birini, örneğin {place} yerini, barındıran lokasyonlarda: zengin bir damar ya da balıkçılık yeri seçildiği kaynağı korur. Bu işaretleri kaldırın.'''
+source = "8d6dd5cc3b44090b"
+text = '''{count} işaret özel kaynak konumlarında (örn. {place}). Önce o işaretleri kaldırın.'''
 
 ["error.patch.gone"]
-source = "cba27bd865c86494"
-text = '''Bu dünyanın dosyaları artık burada değil, bu yüzden yalnızca yeniden yapılabilir.'''
+source = "a6645592417cb9d7"
+text = '''Dünya dosyaları eksik; tam yeniden üretim gerekli.'''
 
 ["error.patch.changed"]
-source = "f9cd4a68609910df"
-text = '''Bu dünyanın dosyaları artık yapıldığı haliyle aynı değil, bu yüzden yalnızca yeniden yapılabilir.'''
+source = "75b1fa9130d7868d"
+text = '''Dünya dosyaları dışarıdan değiştirilmiş; tam yeniden üretim gerekli.'''
 
 ["error.patch.names"]
-source = "08da09aa09f6b9d1"
-text = '''Yeniden adlandırma her dilin metnine yazılır; bu yüzden yeniden adlandırma içeren bir taslak baştan yapılır.'''
+source = "a0fc6c213a5dfba3"
+text = '''Ad değişiklikleri tüm dillerde yerelleştirmeyi etkiler ve tam yeniden üretim gerektirir.'''
 
 ["error.patch.old"]
-source = "4bdb15c2ba2315d6"
-text = '''Bu dünya, üreticinin çektiği kaynakları saklamaya başlamasından önce yapıldı; bu yüzden işaretlerini ancak yeniden oluşturarak değiştirebilirsiniz.'''
+source = "18e816da34487b65"
+text = '''Bu dünya kaynak yaması desteğinden önce üretildi; tam yeniden üretim gerekli.'''
 
 ["error.patch.build"]
-source = "ed3a23b8c6ae97f8"
-text = '''Bu dünya üreticinin başka bir sürümüyle yapıldı, bu yüzden yalnızca yeniden yapılabilir.'''
+source = "cdb2a125f075b13b"
+text = '''Farklı bir sürümle üretilmiş; tam yeniden üretim gerekli.'''
 
 ["error.patch.same"]
-source = "a8c8d275c93850ce"
-text = '''Bu işaretler bu dünyada zaten var.'''
+source = "aec278043b793a2f"
+text = '''Uygulanacak yeni kaynak işareti yok.'''
 
-["stage.patch"]
-source = "018a0dc42213da92"
-text = '''İşaretler dünyanın dosyalarına yazılıyor'''
+["error.custom.other_land"]
+source = "02c5f5d5399ed482"
+text = '''İşaretler ve ad değişiklikleri farklı bir kara kütlesine ait (farklı tohum veya kara ayarları).'''
+
+["error.check.no_record"]
+source = "c19cd3ed3f59e564"
+text = '''Bu dünya için yinelenebilirlik kaydı bulunamadı.'''
+
+["error.check.bundle"]
+source = "1a01920a3f97537d"
+text = '''Kitaplık dosyaları artık özgün üretimle eşleşmiyor.'''
+
+["error.version.other_algorithm"]
+source = "3c5ca4b8ff2ab4fc"
+text = '''{release} ile farklı bir algoritma kullanılarak üretildi; burada yeni sürüm aynı karaya uymaz. Yeni dünya başlatın veya {release} kullanın.'''
+
+["error.epoch.stamp"]
+source = "539a900f4d6353ac"
+text = '''Kod {release} (dönem {stamped}) için damgalı, ancak dönem {asked} istendi.'''
+
+["error.install.in_use"]
+source = "00fa8b6aec3d6c20"
+text = '''EU5 şu modu kullanıyor: {mod}. Oynanış setinde kapatıp uygulayın ya da oyunu kapatın.'''
+
+["error.pictures.missing"]
+source = "657db16d96bbde3f"
+text = '''{folder} için önizleme görselleri eksik.'''
+
+["error.cover.missing"]
+source = "cb68a9c63233b7fe"
+text = '''{folder} için kaydedilmiş ülke seçim örtüsü eksik.'''
+
+["error.picture.unwritten"]
+source = "ebe238e4352ce4b6"
+text = '''{folder} için önizleme görseli yazılamadı.'''
+
+["error.transfer.bundle"]
+source = "f3711070a0512075"
+text = '''Kitaplık dosyalarında {name} eksik; dünya paketlenemiyor.'''
+
+["error.transfer.no_mod"]
+source = "5832067fbe0928f5"
+text = '''Dosyada kurulmuş mod yok. Bir .rnworld dosyası olarak açın.'''
+
+["error.transfer.no_record"]
+source = "332bddba6303374e"
+text = '''Yinelenebilirlik kaydı yok; oyun dosyaları doğrulanamıyor.'''
+
+["error.transfer.have"]
+source = "ed707b49c62bbd9b"
+text = '''Bu dünya zaten kitaplığınızda. Bu kopyayı içe aktarmak için önce silin.'''
+
+["error.transfer.foreign"]
+source = "7217c400bbac9b8c"
+text = '''Mod Random New World tarafından oluşturulmamış.'''
+
+["error.transfer.other_game"]
+source = "0f7d67a3944fd0fa"
+text = '''Oyun harita dosyaları bu dünyayı üreten makineden farklı. Kodundan yeniden üretin.'''
+
+["error.transfer.no_listing"]
+source = "e17721fcde46e819"
+text = '''Arşivde oyun dosyası listesi yok; uyumluluk doğrulanamıyor.'''
+
+["error.transfer.changed"]
+source = "935f0e7b8bfd81bc"
+text = '''{count} oyun dosyası özgün derlemeden farklı (örn. {names}). Dünyayı kodundan yeniden üretin.'''
+
+["error.mask.unreadable"]
+source = "32fd937899393d24"
+text = '''Görsel okunamadı ({error}).'''
+
+["error.mask.size"]
+source = "a330fcdcd45227a2"
+text = '''Görsel boyutu {width} × {height} px (kenar başına en az {side} px, toplam en fazla {millions}M piksel).'''
+
+["error.mask.share"]
+source = "149a5955b2c18efd"
+text = '''Görselin %{share} kadarı kara (%{low}–%{high} arasında olmalı). Beyaz kara, siyah denizdir.'''
+
+["error.mask.lake_open"]
+source = "034a01ad0399d9d1"
+text = '''({left}%, {top}%) konumunda işaretli göl açık denize değiyor. Gölleri karayla çevreleyin veya deniz olarak boyayın.'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''{name} okunamadı ({error}).'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''Görsel en-boy oranı {given}:1 (beklenen {wanted}:1, örn. {width} × {height} px).'''
+
+["error.candidates.count"]
+source = "81923dac5a6dc04a"
+text = '''1 ile {count} arasında taslak seçin.'''
+
+["error.candidates.drawn"]
+source = "6956217f3681b8e3"
+text = '''Taslaklar yöntemsel kara gerektirir. Önce üretilen karaya geçin.'''
+
+["error.candidates.real"]
+source = "b9d5d58efa7cb3bb"
+text = '''Gerçek Amerika korunurken taslak üretilemez.'''
+
+["error.fantasy.no_room"]
+source = "168f3b2b83de9903"
+text = '''Fantastik kara kıta alanına sığmıyor. Başka bir dünya türü veya tohum deneyin.'''
+
+["error.fantasy.cut"]
+source = "09dc3409a9455347"
+text = '''Fantastik kara tuval kenarından kesiliyor. Başka bir tohum deneyin.'''
+
+["error.scenario.missing"]
+source = "271e0f4dbc14c83a"
+text = '''{mod} bulunamadı (Atölye kimliği {workshop_id}). Önce Steam Atölyesinden indirin (veya klasörünü seçin) ve oynanış setinizde etkinleştirin.'''
+
+["error.scenario.invalid"]
+source = "5f56ee49bf9b850a"
+text = '''{mod} klasörü ({path}) geçerli bir EU5 modu değil.'''

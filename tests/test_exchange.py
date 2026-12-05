@@ -130,7 +130,7 @@ def test_a_built_world_is_sent_and_received_whole_for_the_samebuild_game(
     assert library.inputs_manifest(tmp_path / "two", taken.world) is not None
     assert library.atlas(tmp_path / "two", taken.world) is not None
     assert library.placement(tmp_path / "two", None, taken.world) is Placement.KEPT
-    with pytest.raises(ExchangeError, match="already has"):
+    with pytest.raises(ExchangeError, match="already in your library"):
         _ = transfer.receive_mod(tmp_path / "two", path, game)
 
 
@@ -179,11 +179,11 @@ def test_a_built_world_is_refused_by_a_game_that_is_not_the_one_it_was_made_from
     assert mod is not None
     path = transfer.send_mod(tmp_path / "one", world, mod, tmp_path / "w.rnworld-mod")
     _same_fingerprint(monkeypatch, "b" * 64)
-    with pytest.raises(ExchangeError, match="not the one the world was made from"):
+    with pytest.raises(ExchangeError, match="differ from the machine"):
         _ = transfer.receive_mod(tmp_path / "two", path, game)
     _same_fingerprint(monkeypatch)
     _ = (game.directory / "game/a.txt").write_text("a patch", encoding="utf-8")
-    with pytest.raises(ExchangeError, match="game files the world was made from"):
+    with pytest.raises(ExchangeError, match="game files differ"):
         _ = transfer.receive_mod(tmp_path / "two", path, game)
     assert not (tmp_path / "two" / "generated").exists()
 
@@ -227,10 +227,10 @@ def test_what_cannot_be_sent_or_received_says_why(
     mod = library.kept(tmp_path / "one", world)
     assert mod is not None
     (folder / "inputs.json").unlink()
-    with pytest.raises(ExchangeError, match="no longer include"):
+    with pytest.raises(ExchangeError, match=r"Missing inputs\.json"):
         _ = transfer.send_mod(tmp_path / "one", world, mod, tmp_path / "x.rnworld-mod")
     compact = exchange.export_world(tmp_path / "one", world, tmp_path / "c.rnworld")
-    with pytest.raises(ExchangeError, match="holds no mod"):
+    with pytest.raises(ExchangeError, match="contains no built mod"):
         _ = transfer.receive_mod(tmp_path / "two", compact, game)
     bare = worldfile.write_mod(
         tmp_path / "bare.rnworld-mod",
@@ -239,7 +239,7 @@ def test_what_cannot_be_sent_or_received_says_why(
         {"manifest.json": b"{}", "inputs.json": b"{}"},
         mod,
     )
-    with pytest.raises(ExchangeError, match="no reproducibility record"):
+    with pytest.raises(ExchangeError, match="No reproducibility record"):
         _ = transfer.receive_mod(tmp_path / "two", bare, game)
     with pytest.raises(WorldFileError):
         _ = worldfile.read(tmp_path / "missing.rnworld")

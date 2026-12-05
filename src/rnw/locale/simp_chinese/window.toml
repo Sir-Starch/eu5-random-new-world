@@ -1,38 +1,170 @@
+["continent.title"]
+source = "6c048f26d3b8b473"
+text = '''大洲'''
+
+["whole_world"]
+source = "f33596d01e818615"
+text = '''整个世界'''
+
+["continent.america"]
+source = "98d7f113aa13e672"
+text = '''美洲'''
+
+["continent.america_real"]
+source = "58756ba7fdaa70c6"
+text = '''游戏原版美洲'''
+
+["continent.africa"]
+source = "c4a371acd7c3df8b"
+text = '''非洲'''
+
+["continent.oceania"]
+source = "4773281fa64f3446"
+text = '''大洋洲'''
+
+["continent.choose"]
+source = "6c2ae46b1a7ee90a"
+text = '''请至少选择一个大洲。'''
+
+["continent.morocco"]
+source = "ead901867c258d8d"
+text = '''摩洛哥在伊比利亚的领地'''
+
+["continent.morocco.restore"]
+source = "6af853c1bac1ff29"
+text = '''保留摩洛哥'''
+
+["continent.morocco.emirate"]
+source = "fd5a738503ffb1fc"
+text = '''阿尔赫西拉斯独立'''
+
+["continent.morocco.castile"]
+source = "2a7ea7589f95b0fb"
+text = '''并入卡斯蒂利亚'''
+
+["continent.morocco.granada"]
+source = "6f3054c413324372"
+text = '''并入格拉纳达'''
+
+["continent.mamluks"]
+source = "0c2904920c905cc4"
+text = '''马穆鲁克在亚洲的领地'''
+
+["continent.mamluks.restore"]
+source = "a9fb6aa8de82c155"
+text = '''保留马穆鲁克'''
+
+["continent.mamluks.damascus"]
+source = "063f2a9ba88d6b2d"
+text = '''独立的大马士革苏丹国'''
+
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''非洲国家'''
+
+["continent.realms.about"]
+source = "353ab6af7b2aeca4"
+text = '''在生成的陆地上保留原版的国名、统治者、民族和事件。'''
+
+["continent.africa.asia_connection"]
+source = "f8854c5929ab6647"
+text = '''要求与亚洲陆路相连'''
+
+["continent.africa.asia_connection.info"]
+source = "9faaa4a1da77a7b0"
+text = '''非洲可沿阿拉伯海岸或原始边界与亚洲相连。关闭后可能被海洋隔开。'''
+
+["continent.africa.asia_connection.vanilla"]
+source = "434c2cf9eb099eaa"
+text = '''要求原版亚非边界相连'''
+
+["continent.africa.asia_connection.vanilla.info"]
+source = "f77ae3a91b273304"
+text = '''要求在原本的西奈边界保留陆桥（仍可能出现额外的阿拉伯连接）。保留马穆鲁克时推荐开启。'''
+
+["continent.africa.iberia_connection"]
+source = "3ee0213a4bff2262"
+text = '''允许与伊比利亚陆路相连（无海峡）'''
+
+["continent.africa.iberia_connection.about"]
+source = "1c96822b6f9df2c2"
+text = '''可能封闭直布罗陀海峡'''
+
+["continent.africa.iberia_connection.info"]
+source = "d2841c587efd8d1a"
+text = '''允许非洲在直布罗陀与伊比利亚陆地相连，将地中海封闭并与大洋隔绝。关闭时海峡保持畅通。若已开启“保留环球航行路线”且无其他通道，会在别处切出一条狭窄水道。'''
+
+["continent.africa.iberia_connection.required"]
+source = "135db0f5b91c3b0f"
+text = '''要求与伊比利亚陆路相连'''
+
+["continent.sea_circumnavigation"]
+source = "53af14619d0e417c"
+text = '''保留环球航行路线'''
+
+["control.natives.turbulence_permille"]
+source = "c767486ed60a9a9f"
+text = '''历史动荡'''
+
+["control.natives.turbulence_permille.about"]
+source = "0b3e13991e459dd4"
+text = '''1337年前三个世纪中冲突与政局动荡的频率。'''
+
+["quick.turbulence"]
+source = "c767486ed60a9a9f"
+text = '''历史动荡'''
+
+["quick.turbulence.about"]
+source = "985b3e367ddf5700"
+text = '''1337年前的冲突与政局变化。'''
+
+["quick.turbulence.calm"]
+source = "38f6b83e2dc175c7"
+text = '''平静'''
+
+["quick.turbulence.varied"]
+source = "bceec6185b968230"
+text = '''多变'''
+
+["quick.turbulence.turbulent"]
+source = "434f9e629dbfd65a"
+text = '''动荡'''
+
 ["undo_roll"]
 source = "d3ba4753973fc1f9"
 text = '''撤销重掷'''
 
 ["task.undo"]
-source = "3ca5c54e7c549b10"
-text = '''正在恢复上一个版本'''
+source = "b4a04cc8ab8d4323"
+text = '''正在恢复上一版本…'''
 
 ["task.reroll"]
-source = "51224f1a5edee274"
-text = '''正在创建新版本…'''
+source = "b962f3a7ef0139ff"
+text = '''正在生成新版本…'''
 
 ["copy_tag"]
 source = "6d38d2a846422e7f"
 text = '''复制标签'''
 
 ["copy_picture"]
-source = "05decf94ea187240"
+source = "3cb27ae0fbca8ae3"
 text = '''复制图片'''
 
 ["destination.library"]
-source = "09a9c9fa074db7d9"
-text = '''把模组留在库中'''
+source = "c2a5bbbdc2fb314d"
+text = '''保存到资料库'''
 
 ["destination.mod"]
-source = "0ad3383f1dce480d"
-text = '''把模组复制到文件夹'''
+source = "9551c9f8aea02772"
+text = '''导出模组到文件夹'''
 
 ["destination.world"]
 source = "172c07cba6c2dd6c"
 text = '''只要世界文件'''
 
 ["destination_choose"]
-source = "9772ff884d42d946"
-text = '''选择位置...'''
+source = "427b72deceaa0aa3"
+text = '''选择输出位置…'''
 
 ["destination_missing"]
 source = "dd64b96d7c6d9026"
@@ -63,12 +195,12 @@ source = "04965e23cd9e8fb9"
 text = '''备注已保存。'''
 
 ["candidates"]
-source = "0e7b026bc70eba63"
-text = '''选择大陆...'''
+source = "aa002b245ec13eaa"
+text = '''选择大陆…'''
 
 ["candidates_hint"]
-source = "3058778ded719ecd"
-text = '''创建世界前，可以先预览六幅大陆草图。这会揭开它们的陆地。选中一幅即可沿用它的种子和设置，也可以把喜欢的几幅加入队列。地点形成时，最终的海岸线可能会略有移动。'''
+source = "f3ef7eb0311a71ca"
+text = '''生成前先预览六幅大陆草图（会显示其地形）。选中一幅即可沿用它的种子与设置，或把中意的加入队列。生成地点时最终海岸线可能会略微移动。'''
 
 ["candidate_item"]
 source = "82a3979eef3cad60"
@@ -91,44 +223,44 @@ source = "dd95d861c51b5f8b"
 text = '''请先往队列中加入一个世界。'''
 
 ["queue_count"]
-source = "bc608dfbf45c2100"
-text = '''待处理：{count}'''
+source = "a1602ae91079640e"
+text = '''队列 {count} 个'''
 
 ["queue_added"]
-source = "062d1d74e6832c40"
-text = '''已加入队列：种子 {seed}'''
+source = "0d0d32a4c8623228"
+text = '''已加入队列：种子 {seed}。'''
 
 ["queue_duplicate"]
-source = "cc963cb486f50f9f"
-text = '''这个世界已在队列中，或正在生成。'''
+source = "42f4cbd191956569"
+text = '''该世界已在队列中或正在生成。'''
 
 ["queue_follows"]
-source = "31f0553787b04419"
-text = '''正在生成的世界完成后，队列会自动开始。'''
+source = "8a9d195c0d3d25bd"
+text = '''当前生成结束后将自动开始队列。'''
 
 ["queue_remove"]
-source = "b7ff8baa60675423"
-text = '''从队列中移除'''
+source = "c0b9d9e9ac1df5dc"
+text = '''从队列移除'''
 
 ["queue_making"]
-source = "c5b71ca57f800d0a"
-text = '''正在生成'''
+source = "3607d4f487c6bde6"
+text = '''生成中'''
 
 ["queue_failed_count"]
-source = "83f4e4bf337d63cb"
-text = '''未能生成：{count}'''
+source = "cd8f5051cba3686a"
+text = '''{count} 个失败'''
 
 ["queue_failed_hint"]
-source = "cc0fb58bc56dc804"
-text = '''未能生成的世界会连同错误信息留在队列中，队列继续生成下一个世界。要重试，请运行队列，或将其从队列中移除。'''
+source = "0469ab19a564f45d"
+text = '''失败的世界会连同报错信息留在队列中，同时继续生成下一个。重新运行队列可重试，或将其移除。'''
 
 ["queue_all_failed"]
-source = "48e071ce6cca7cbf"
-text = '''{count}个世界全部未能生成。最后一个错误：{message}'''
+source = "a89ddf0c6a3ccf4e"
+text = '''全部 {count} 个世界均失败。最后报错：{message}'''
 
 ["finished_queue_failed"]
-source = "00c97fcbb87461c4"
-text = '''用时{seconds}秒完成。未能生成：{count}；它们连同错误信息留在队列中。'''
+source = "33e128abf53b0a2b"
+text = '''耗时 {seconds} 秒完成。{count} 个失败（已连同报错保留在队列中）。'''
 
 ["game"]
 source = "5c412a262086b970"
@@ -143,12 +275,12 @@ source = "a4fe65264ef7dbb3"
 text = '''语言'''
 
 ["language.game"]
-source = "3bbba19c86874410"
-text = '''跟随游戏：{language}'''
+source = "4a82856f74b27748"
+text = '''与游戏一致（{language}）'''
 
 ["language.restart"]
-source = "0a1870181520b1b9"
-text = '''生成器下次启动时将使用新语言。'''
+source = "88ac01f74d756b0c"
+text = '''下次启动时生效。'''
 
 ["browse"]
 source = "93c6b664dce6c207"
@@ -191,32 +323,60 @@ source = "244bfdc5f13ec886"
 text = '''陆地来源与预览'''
 
 ["output"]
-source = "1eeb900ab78c39cb"
-text = '''保存位置'''
+source = "b2439bcb8dee14b6"
+text = '''输出'''
 
 ["output_hint"]
-source = "fbb6fdcf5f923bd7"
-text = '''每个世界都会留在你的库中。你可以现在就把它的模组加入EU5，留待以后，或把副本保存到其他文件夹。世界文件包含配方和地图。'''
+source = "9d47ecf941c53083"
+text = '''每个世界都会保存在资料库中。你可以立即将模组添加到EU5、留待以后使用，或导出一份副本。世界文件保存有配方和预览地图。'''
 
 ["queue_title"]
-source = "a27578fd3a7a3f5e"
-text = '''生成多个世界'''
+source = "0314eb6ca964d894"
+text = '''批量生成'''
 
 ["queue_hint"]
-source = "55c445d7af0996fb"
-text = '''把当前设置加入队列，然后为下一个世界更换种子或选项。世界生成期间，也可以准备并加入后面的世界，队列会自动接着运行。否则，全部加入后再运行队列。'''
+source = "b5945923c25afc52"
+text = '''将当前设置加入队列，随后更改种子或选项以准备下一个世界。生成期间仍可继续添加；队列会按顺序依次生成。'''
 
 ["progress_details"]
 source = "a7d418eaf220511e"
 text = '''显示各阶段详情'''
+
+["retry_new_seed"]
+source = "2f1784ddca3e3725"
+text = '''换新种子重试'''
+
+["generation_unsupported_build"]
+source = "c3ee42b149e54a2b"
+text = '''此版本的 Random New World 不支持已安装的 EU5 地图文件。请更新生成器或切换到受支持的 EU5 版本。'''
+
+["generation_sea_error"]
+source = "e9917a66d5e99e5a"
+text = '''无法构建连贯的大洋格局。详情：{detail}'''
+
+["generation_file_error"]
+source = "76bc69a75e9faa6c"
+text = '''无法读取或写入文件。请检查路径、权限与磁盘空间。详情：{detail}'''
+
+["generation_location_limit"]
+source = "e38283f1efad1e78"
+text = '''该世界共有 {count} 个地点，超过了 {limit} 的安全上限。请在“高级”中调大地点或海域尺寸，或换用其他种子。'''
+
+["generation_river_error"]
+source = "c85902e49d50efe5"
+text = '''无法生成有效水系。详情：{detail}'''
+
+["generation_unexpected_error"]
+source = "d376355ba7f23bd7"
+text = '''生成期间发生意外错误。详情：{detail}'''
 
 ["generation_install"]
 source = "ed7ffaf064794ac2"
 text = '''完成的模组将加入你的EU5档案。'''
 
 ["generation_keep"]
-source = "92b157d42d51b4a1"
-text = '''完成的世界将留在你的库中。'''
+source = "90f345884324f5fb"
+text = '''完成后的世界会保存到你的资料库。'''
 
 ["generation_copy"]
 source = "c59824bd5b1eaa91"
@@ -231,19 +391,19 @@ source = "2764b4c1b7b57015"
 text = '''游玩之前'''
 
 ["world_visibility_hint"]
-source = "6a31a45fb98a79a3"
-text = '''仅适用于此世界。无需重新生成即可更新模组图片和国家选择地图。要让EU5重新载入更改，请在主菜单中关闭再重新打开模组管理器。'''
+source = "80fd0f758e93cedd"
+text = '''仅作用于此世界。不重新生成即可更新模组缩略图与选国地图。请在EU5主菜单重新打开模组管理器以刷新。'''
 
 ["visibility_updated"]
-source = "83ddb4528c0c8352"
-text = '''此世界的可见性已更改。要让EU5重新载入更改，请在主菜单中关闭再重新打开模组管理器。'''
+source = "3f3b7702a9865ca4"
+text = '''可见性已更新。请在EU5主菜单重新打开模组管理器以刷新。'''
 
 ["tab.tools"]
 source = "f692ca48462027a8"
 text = '''版本与文件'''
 
 ["world_versions"]
-source = "7ce072f0da5cf56e"
+source = "8575fabb8fa63687"
 text = '''创建版本'''
 
 ["world_share"]
@@ -251,8 +411,8 @@ source = "39a5a934252b2aaa"
 text = '''分享与导出'''
 
 ["world_details"]
-source = "29af469824c1ee6b"
-text = '''世界详情与检查'''
+source = "7533a6dd9cc15cf0"
+text = '''详情与校验'''
 
 ["close"]
 source = "7d9eb7acb13e2462"
@@ -271,36 +431,36 @@ source = "0029a3aa08ba73e8"
 text = '''档案 · {profile}'''
 
 ["game_missing"]
-source = "a61a4349f0cb79c8"
-text = '''未找到EU5。你仍可以打开世界文件并查看其地图，但创建世界需要游戏本身的文件。请打开设置并选择游戏文件夹。'''
+source = "b68fc2b1c82b147d"
+text = '''未找到EU5。你仍可打开世界文件查看地图，但生成世界需要游戏文件。请在“设置…”中指定EU5文件夹。'''
 
 ["profile_missing"]
-source = "b303732828e02c48"
-text = '''未找到EU5档案。请先运行一次游戏让它创建档案，或在设置中选择档案文件夹。'''
+source = "38cca0eb49f3b114"
+text = '''未找到EU5配置文件。请先启动一次游戏以创建配置，或在“设置…”中指定配置文件夹。'''
 
 ["not_a_game"]
-source = "a17bf5986615747f"
-text = '''该文件夹不是EU5的安装目录（缺少 game/in_game/map_data）。'''
+source = "ad7475e1bbf027ac"
+text = '''不是有效的EU5文件夹（缺少 game/in_game/map_data）。'''
 
 ["not_a_profile"]
-source = "534de3c12b965d56"
-text = '''该文件夹不存在。'''
+source = "3706cce557e5dd20"
+text = '''文件夹不存在。'''
 
 ["lobby_cover"]
 source = "44c59194df93c574"
 text = '''大厅中的未知之地'''
 
 ["lobby_cover_about"]
-source = "5581fdbe9e88ca24"
-text = '''游玩前隐藏生成的土地'''
+source = "b6ca534fe259093d"
+text = '''在开始游玩前遮盖已生成陆地'''
 
 ["lobby_cover_hint"]
-source = "337d031e6fe83e3e"
-text = '''在国家选择地图和这个世界的图片中，将生成的大陆作为未知之地遮盖起来，让你在游玩前看不到它们。取消勾选后，那里会显示它们。之后可在世界页面中更改，无需重新生成。'''
+source = "9da58c81648c8ca6"
+text = '''在开始游玩前，于选国地图与预览图中用未知之地遮盖生成大陆。之后可随时更改，无需重新生成。'''
 
 ["about_generator"]
-source = "5cb1898c7f0ebe50"
-text = '''Random New World为EU5生成新的大陆：美洲、非洲和大洋洲，可单独生成，也可一起生成。生成的每个世界都是一个独立完整的模组：在播放集中勾选它即可游玩。可以分享它的代码或世界文件。生成器本身无需启用。'''
+source = "3e0e49df11c2f52a"
+text = '''为EU5生成新大陆：美洲、非洲与大洋洲，可单独或组合生成。每个世界都是独立模组——在播放集中启用即可游玩，或分享世界代码与文件。本生成器本身无需启用。'''
 
 ["about"]
 source = "a26ed0ddb5a99c42"
@@ -319,8 +479,8 @@ source = "c6a7a9d0395ffb02"
 text = '''Europa Universalis V 随机大陆生成器'''
 
 ["about_description"]
-source = "f5861d9ce4d4aa95"
-text = "Random New World 为 Europa Universalis V 中你选择的大陆（美洲、非洲、大洋洲）生成真实的程序化地理、气候、群系、河流、土著文化和帝国，其余世界保持游戏原样。\n\n生成的每个世界都是一个独立完整的模组：在模组集中启用即可游玩。可分享世界代码或导出文件。"
+source = "703b26747df28ff5"
+text = "为你选定的大洲（美洲、非洲或大洋洲）生成全新地理、气候、河流与社会，同时保留EU5其余世界原貌。\n\n每个世界都是独立模组：在播放集中启用即可游玩，或分享世界代码与导出文件。"
 
 ["about_author"]
 source = "d95082a2ee57f3e4"
@@ -375,12 +535,12 @@ source = "df1ed7e861e234e5"
 text = '''{when} · {place}'''
 
 ["list.in_game"]
-source = "5cd2f5ec45977230"
-text = '''已在游戏中'''
+source = "a2c82bc6201f97e8"
+text = '''游戏中'''
 
 ["list.kept"]
-source = "20b0afe7382b5bc7"
-text = '''不在游戏中'''
+source = "4a9c1b80a92a8398"
+text = '''资料库中'''
 
 ["list.code_only"]
 source = "31f2d67ab5545388"
@@ -391,8 +551,8 @@ source = "652aec2b439f9cc1"
 text = '''未登记的世界'''
 
 ["stray_line"]
-source = "3b35f49baee714a7"
-text = '''{folder} · 已在游戏中'''
+source = "d87a9e3fc4e0b472"
+text = '''{folder} · 游戏中'''
 
 ["type"]
 source = "3bda8904a9b25b31"
@@ -403,16 +563,16 @@ source = "2bcaef12e98803f1"
 text = '''超大陆'''
 
 ["type.supercontinent.about"]
-source = "a66f7a8e65dd236c"
-text = '''一块巨大的陆地，外加几座岛屿。'''
+source = "7ec5f8c540f164cf"
+text = '''一块带有少数岛屿的单一巨型大陆。'''
 
 ["type.continents"]
 source = "6c048f26d3b8b473"
 text = '''大陆'''
 
 ["type.continents.about"]
-source = "ed5cc238d29c1abb"
-text = '''大型大陆，常像美洲那样由地峡相连，另有岛屿。'''
+source = "55c684bddce39b45"
+text = '''常由地峡相连的多片大型大陆及周边岛屿。'''
 
 ["type.small_continents"]
 source = "9676e7e8b078ed3c"
@@ -427,40 +587,140 @@ source = "875b7406b52b0fa2"
 text = '''群岛'''
 
 ["type.archipelago.about"]
-source = "e68ebd3c93716386"
-text = '''五到十一座大岛和许多小岛：舰船的世界。'''
+source = "cba6bbd3bdf9eefe"
+text = '''五至十一座大型岛屿与众多小岛。'''
+
+["control.new_world.wall_allow_gaps"]
+source = "e0a2ff291ed6da8a"
+text = '''允许高墙断裂'''
+
+["control.new_world.wall_allow_gaps.about"]
+source = "2e95e0f7653328b6"
+text = '''允许海峡与岛屿分隔高墙。关闭则形成连续陆块。'''
+
+["type.wall"]
+source = "e302f89b5d80c74c"
+text = '''高墙'''
+
+["type.wall.about"]
+source = "aefa45ef4e57c799"
+text = '''南北走向、中央纵贯山脉的大陆。允许缺口时可能断开成岛屿与海峡。'''
+
+["group.wall"]
+source = "e302f89b5d80c74c"
+text = '''高墙'''
+
+["control.new_world.wall_width_permille"]
+source = "7587d042711fcdc6"
+text = '''高墙宽度'''
+
+["control.new_world.wall_width_permille.about"]
+source = "13c7f9829aaa93c9"
+text = '''占生成区域的最大宽度比例。优先占用陆地配额，留给侧翼大陆的空间会减少。'''
+
+["control.new_world.wall_position_permille"]
+source = "0dd527cf2049760f"
+text = '''高墙位置'''
+
+["control.new_world.wall_position_permille.about"]
+source = "2ac9eb87ec4849ed"
+text = '''东西向位置。遇到受保护岛屿时会自动绕行。'''
+
+["control.new_world.wall_coast_permille"]
+source = "8b5e30417714cb5b"
+text = '''海岸曲折度'''
+
+["control.new_world.wall_coast_permille.about"]
+source = "3028c1e364eba499"
+text = '''高墙沿线海湾、半岛与近海岛屿的曲折程度。'''
+
+["control.new_world.wall_ridge_permille"]
+source = "2b3a0d92299882f8"
+text = '''纵向山脉'''
+
+["control.new_world.wall_ridge_permille.about"]
+source = "ecdb351016e099d2"
+text = '''纵贯山脉的海拔高度。'''
+
+["type.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["type.omerika.about"]
+source = "4e1c842d7cf609c0"
+text = '''沿用现实美洲的大致轮廓，海岸线、地形、河流与社会全部重新生成。'''
+
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''奇幻大陆'''
+
+["type.fantasy.about"]
+source = "46e538a242de8406"
+text = '''生成带有锯齿状海岸与内海的手绘风格陆块，面积与该大洲匹配。约需30秒。'''
+
+["group.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["control.new_world.template_permille"]
+source = "0b66c7a3f44045a2"
+text = '''与美洲的相似度'''
+
+["control.new_world.template_permille.about"]
+source = "d7b804fb4d6f8209"
+text = '''陆块与南北美洲的贴合程度。低值仅保留粗略轮廓，高值保留各大陆位置与大小。海岸、地形与河流始终重新生成。'''
+
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''奇幻大陆'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''奇幻轮廓'''
+
+["control.new_world.fantasy_permille.about"]
+source = "08944ea1f7d2b588"
+text = '''将海岸线向生成的奇幻陆块形状靠拢。低值仅微调轮廓，100%则按该世界类型的陆地总量紧密贴合该形状。约需30秒。'''
 
 ["type.islands"]
 source = "6cc98682072010a2"
 text = '''零散岛屿'''
 
 ["type.islands.about"]
-source = "3dea08a0afa912dc"
-text = '''满是小岛的海洋，没有大块陆地。'''
+source = "ebc2509e58958e05"
+text = '''零散分布的小岛，没有大型大陆。'''
 
 ["type.random"]
 source = "67bc484430fe87ba"
 text = '''随机'''
 
 ["type.random.about"]
-source = "ffef648f7e7c728b"
-text = '''从各种世界类型中随机抽取一种，选择时及每次点击“随机”时重新抽取。高级设置取抽中类型的值。'''
+source = "6d5d26b4e216a7c7"
+text = '''选中或点击“随机”时随机抽取一种世界类型，并套用该类型的高级设置。'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
 text = '''彻底混沌'''
 
+["randomize_settings"]
+source = "98f6600015a0966d"
+text = '''重新随机设置'''
+
+["randomize_settings.about"]
+source = "1fee245f3934f530"
+text = '''保留当前种子，随机世界类型与高级设置。'''
+
 ["type.chaos.about"]
-source = "4796005ed198012e"
-text = '''选择时随机抽取世界类型，并在可游玩范围内随机抽取所有高级设置的值。'''
+source = "2d15c836e2630f2c"
+text = '''随机抽取一种世界类型，并将所有高级设置在其可玩范围内全部随机化。'''
 
 ["quick"]
 source = "b22d2b06765851eb"
 text = '''基本设置'''
 
 ["quick_hint"]
-source = "8c832a2fa2f25cec"
-text = '''在这里选择大致的平衡。“高级”中提供精确数值。'''
+source = "93394a94cebae138"
+text = '''在此调整整体平衡，或前往“高级”精细调节各项数值。'''
 
 ["quick.custom"]
 source = "6cdfd271da635d49"
@@ -471,8 +731,8 @@ source = "b6baff9358ddd8f7"
 text = '''陆地'''
 
 ["quick.land.about"]
-source = "52a229d1736ab6eb"
-text = '''该大洲区域中陆地所占的比例。陆地越多，地点会稍大一些，使世界保持在 EU5 可接受的 32,000 个地点以内。'''
+source = "586df98fd6ac4c17"
+text = '''大洲区域内陆地所占比例。陆地越多，各地点面积会略微增大以满足EU5的32,000地点上限。'''
 
 ["quick.land.little"]
 source = "117361268a0facb6"
@@ -491,8 +751,8 @@ source = "1e0a8378b7a75bd9"
 text = '''原住民族'''
 
 ["quick.peoples.about"]
-source = "03c7422d54e23eec"
-text = '''该大洲上生活着多少民族，以及有多少个文化中心。'''
+source = "eb301d42713ac3f9"
+text = '''原生民族与文化发源地的数量。'''
 
 ["quick.peoples.few"]
 source = "9a4303881564a221"
@@ -511,8 +771,8 @@ source = "04b3dcb87be3e083"
 text = '''原住民国家'''
 
 ["quick.states.about"]
-source = "019db7cb7cc9699f"
-text = '''有人居住的土地中，由国家而非部落掌握的比例。'''
+source = "7c0108ede2dac85d"
+text = '''在有人居住的土地中，由定居国家政权而非部落控制的占比。'''
 
 ["quick.states.few"]
 source = "9a4303881564a221"
@@ -531,8 +791,8 @@ source = "492aaf62e6d759a9"
 text = '''非凡民族'''
 
 ["quick.empires.about"]
-source = "da5a02b9e0acab8d"
-text = '''各文化中心孕育非凡发展轨迹的概率。大帝国、海上联盟、高地邦联、分裂之国或神圣中心能否形成并延续到1337年，由历史决定。'''
+source = "0d64e7c7641bb850"
+text = '''围绕文化发源地形成大型政体（大帝国、海洋同盟、高原邦联、分裂王国或圣地中心）并存续至1337年的概率。'''
 
 ["quick.empires.never"]
 source = "6300ef800bb88429"
@@ -555,8 +815,8 @@ source = "41942c9793d8f0ae"
 text = '''金银'''
 
 ["quick.wealth.about"]
-source = "95692635f7e43ddf"
-text = '''黄金、白银、宝石和珍珠出现的频率。'''
+source = "3712cced1bebfec5"
+text = '''金矿、银矿、宝石与珍珠的出现频率。'''
 
 ["quick.wealth.scarce"]
 source = "4a996fcca93fb323"
@@ -591,100 +851,692 @@ source = "f3380f7b44bd70af"
 text = '''粘贴'''
 
 ["code_hint"]
-source = "f72a2cc345363493"
-text = '''粘贴世界代码，即可得到同类生成器生成的同一个世界。'''
+source = "7128eef87a7bf4eb"
+text = '''粘贴世界代码，即可用对应版本的生成器重现同一世界。'''
 
 ["other_version"]
-source = "cd4edd423d1119be"
-text = '''此代码由生成器{made}生成；当前为{current}，会用它生成另一个世界。原版世界由生成器{made}生成。'''
+source = "db2d52c12be2b1f3"
+text = '''由生成器 {made} 创建（当前运行：{current}）。精确还原原版需使用 {made}。'''
 
 ["other_changes"]
-source = "cb6ba02bc1591efa"
-text = '''此代码还更改了窗口中未显示的设置；这些设置会被保留。'''
+source = "3821901ba4685abd"
+text = '''此代码包含隐藏设置，将原样保留。'''
 
 ["needs_land_image"]
-source = "481f1651885f3db0"
-text = '''这个世界的陆地绘制在一张图片上。请用“从图片导入陆地”选择该图片。'''
+source = "4c05c6cd522292e5"
+text = '''此世界使用了自定义陆地图片。请通过“从图片导入陆地…”选取。'''
 
 ["land_image"]
 source = "4b6ea32b544af5c3"
 text = '''从图片导入陆地…'''
 
 ["land_image_tip"]
-source = "702588360cbfabf5"
-text = '''在您自己绘制或在别处制作的陆地上生成世界：图片中白色为陆地、黑色为海洋，比例与新世界区域一致。用颜色标记地形：棕色为山脉，金色为高地，浅绿色为低地，蓝色为湖泊。其余部分在其上生成。'''
+source = "1e5b8ce2160da0b5"
+text = '''用你自己的图片生成世界：白色代表陆地，黑色代表海洋，宽高比需匹配新世界。可选颜色：棕色＝山地，金色＝高原，浅绿＝低地，蓝色＝湖泊。'''
 
 ["land_template"]
 source = "ec4afdef9bceb8d5"
 text = '''保存模板…'''
 
 ["land_template_tip"]
-source = "e071abeb98d87c91"
-text = '''根据游戏地图，保存新世界可填充区域的图片，您可以在任意程序中在上面绘制陆地：将陆地涂成白色，或使用“从图片导入陆地”的地形颜色。较浅的灰色是游戏中的美洲，较深的灰色是旧世界的岛群。'''
+source = "bce98cb8663e8984"
+text = '''导出可玩区域的模板图片以便在外部编辑器绘制。把陆地涂成白色（或使用“从图片导入陆地…”中的地形颜色）。浅灰标记原版美洲，深灰标记旧世界岛屿。'''
 
 ["task.template"]
-source = "562fb1abc40a9754"
-text = '''正在绘制模板…'''
+source = "01644ddce624ce37"
+text = '''正在生成模板…'''
 
 ["task.fantasy"]
-source = "e6a6e2a4b270091f"
-text = '''正在创造奇幻大陆…'''
+source = "f5b582c168dfe4b2"
+text = '''正在生成奇幻陆块…'''
 
 ["land_image_chosen"]
-source = "4d9e51e05f272e57"
-text = '''陆地绘制在图片上（{id}）。'''
+source = "71c0892911f7d52b"
+text = '''正在使用自定义陆地图片（{id}）。'''
 
 ["land_image_of"]
-source = "5405514d126895f3"
-text = '''{continent}的陆地绘制在图片上（{id}）。'''
+source = "0d223da2ed0a8338"
+text = '''正在为{continent}使用自定义陆地图片（{id}）。'''
 
 ["land_image_clear"]
-source = "925ff49784a59104"
-text = '''改回生成的陆地'''
+source = "120e5dc26aff33dd"
+text = '''改用程序生成陆地'''
 
 ["land_image_title"]
-source = "9fa18dec8f915068"
+source = "d1d451e56cf4a4b5"
 text = '''选择陆地图片'''
 
 ["land_image_files"]
-source = "63c1f6d6c9b93179"
-text = '''图片 (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)'''
+source = "8d94b0ba272e9fda"
+text = '''图片（*.png *.jpg *.jpeg *.bmp *.tif *.tiff）'''
+
+["map.kept"]
+source = "ba18819aee307cb8"
+text = '''原版陆地'''
+
+["map.kept_tip"]
+source = "52f009d48495adf7"
+text = '''作为地理参照保留的原版区域。不会为这些陆地记录生成详情。'''
+
+["sketch.open"]
+source = "cca4a3107781e368"
+text = '''草绘大陆…'''
+
+["sketch.open_tip"]
+source = "3a6bb13b3c6dc705"
+text = '''用不同种子快速生成六幅大陆预览并挑选最满意的一幅。只需几秒钟。'''
+
+["editor.real_americas"]
+source = "e20f61a6d6398e93"
+text = '''美洲沿用原版地理，无法编辑。'''
+
+["editor.not_drawn"]
+source = "d13c493cbc3567fb"
+text = '''{continent}在此世界中未设为生成。'''
+
+["editor.continent"]
+source = "099b592263a65c89"
+text = '''大陆'''
+
+["editor.continent_tip"]
+source = "ef9e7af86b474faf"
+text = '''绘制{continent}陆块'''
+
+["editor.sketch_composed"]
+source = "980dca4bc058ba10"
+text = '''启用多个大洲时，草图会展示完整世界。通过“草绘大陆…”选定一幅后，即可将其陆块作为这里的初始图层。'''
+
+["editor.composed_start"]
+source = "3ab16a6201506b96"
+text = '''已选草图'''
+
+["editor.world"]
+source = "0d852e2e112b9f63"
+text = '''世界位置'''
+
+["editor.world_tip"]
+source = "4db8e567c208331d"
+text = '''显示{continent}画布在世界地图上的位置。灰色为可玩区域。'''
+
+["editor.world_tip_others"]
+source = "79164f2b3c0d4d2f"
+text = '''显示{continent}画布在世界地图上的位置。浅灰为其可玩区域，深灰代表其他生成的大洲。可用“草绘大陆…”预览它们。'''
+
+["editor.world_sketch"]
+source = "9018255d6a8001cb"
+text = '''在所选草图上叠加显示{continent}画布。其余大洲保持草图样式，你的绘制将替换{continent}。'''
+
+["editor.open"]
+source = "60c0db7d7b3fb78e"
+text = '''陆地编辑器…'''
+
+["editor.open_tip"]
+source = "fed33eb1345fcd9f"
+text = '''基于预设、草图或图片，为大洲绘制或导入自定义海岸与地形。'''
+
+["editor.edit"]
+source = "8ac75fb959fa7d78"
+text = '''在陆地编辑器中打开'''
+
+["editor.title"]
+source = "741fe99063eb5947"
+text = '''陆地编辑器'''
+
+["editor.preparing"]
+source = "9d9ec918e8f36204"
+text = '''正在准备地图区域…'''
+
+["editor.preparing_hint"]
+source = "aaeb4ae67033a604"
+text = '''首次准备需要几秒钟，之后会缓存结果。'''
+
+["editor.loading"]
+source = "5bf832162def0251"
+text = '''正在载入画布…'''
+
+["editor.failed"]
+source = "156cba02e7994e93"
+text = '''无法准备地图区域。'''
+
+["editor.close"]
+source = "7d9eb7acb13e2462"
+text = '''关闭'''
+
+["editor.cancel"]
+source = "19766ed6ccb2f4a3"
+text = '''取消'''
+
+["editor.use"]
+source = "9648de1d008135aa"
+text = '''使用此陆地'''
+
+["editor.use_tip"]
+source = "79d19cd784c7e1ef"
+text = '''将此陆块用于新世界。'''
+
+["editor.use_blocked"]
+source = "42bfc7e0b790b1e9"
+text = '''此陆块尚不可用；请查看右侧校验说明。'''
+
+["editor.used"]
+source = "78613ec080594f3e"
+text = '''已应用自定义陆块。'''
+
+["editor.undo"]
+source = "a8283ade31856f71"
+text = '''撤销'''
+
+["editor.redo"]
+source = "74273989b0966e23"
+text = '''重做'''
+
+["editor.zoom_in"]
+source = "0e47f09a748fa132"
+text = '''放大'''
+
+["editor.zoom_out"]
+source = "bc7b631a689b45ca"
+text = '''缩小'''
+
+["editor.zoom_fit"]
+source = "438c41a7af193cb5"
+text = '''适应画布'''
+
+["editor.zoom_100"]
+source = "74cdbe70e394d004"
+text = '''实际大小'''
+
+["editor.layer.drawing"]
+source = "97f2f346bf2e3324"
+text = '''显示绘制内容'''
+
+["editor.layer.americas"]
+source = "d6bd36af628fcb7b"
+text = '''显示原版陆地'''
+
+["editor.layer.islands"]
+source = "96afd066f2034165"
+text = '''显示旧世界岛屿'''
+
+["editor.layer.margin"]
+source = "4af66c5358c80792"
+text = '''显示海岸边距（阴影带内的陆地会被裁掉）'''
+
+["editor.tools"]
+source = "ea93d6a262ecb87a"
+text = '''工具'''
+
+["editor.tool.brush"]
+source = "8624ca0fcb3cd60d"
+text = '''画笔'''
+
+["editor.tool.eraser"]
+source = "6471462f124447dd"
+text = '''橡皮擦（清空图层）'''
+
+["editor.tool.fill"]
+source = "033955d469b620d6"
+text = '''填充'''
+
+["editor.tool.line"]
+source = "d7852cd0d2453e8c"
+text = '''直线'''
+
+["editor.tool.rectangle"]
+source = "0306996228eb0b74"
+text = '''矩形'''
+
+["editor.tool.ellipse"]
+source = "cb1ee8cb964f2362"
+text = '''椭圆'''
+
+["editor.tool.move"]
+source = "cc38d49c0a730350"
+text = '''移动与缩放图层（按住 Shift 解除纵横比锁定）'''
+
+["editor.tool.pan"]
+source = "bd5060ec884a0f6a"
+text = '''平移视图（或按住空格键）'''
+
+["editor.kinds"]
+source = "d283d09fcfd451b7"
+text = '''地形类型'''
+
+["editor.kind.sea"]
+source = "76b3af333dbac074"
+text = '''海洋'''
+
+["editor.kind.land"]
+source = "b6baff9358ddd8f7"
+text = '''陆地'''
+
+["editor.kind.mountains"]
+source = "0e9b3aa04e8a8308"
+text = '''山脉'''
+
+["editor.kind.highlands"]
+source = "42d6fd618932575d"
+text = '''高地'''
+
+["editor.kind.lowlands"]
+source = "778543d86246f062"
+text = '''低地'''
+
+["editor.kind.lake"]
+source = "52082793941524be"
+text = '''湖泊'''
+
+["editor.kind.sea.tip"]
+source = "f6697b1266acdfd0"
+text = '''公海：覆盖下层以切出海湾和海峡'''
+
+["editor.kind.land.tip"]
+source = "a7719fb1210274a5"
+text = '''普通陆地：海拔由生成器决定'''
+
+["editor.kind.mountains.tip"]
+source = "d54de29dd68ee877"
+text = '''山地：山脉与高峰'''
+
+["editor.kind.highlands.tip"]
+source = "fb3aa629b9575d2e"
+text = '''高地：丘陵和高原'''
+
+["editor.kind.lowlands.tip"]
+source = "f06314b33fa64e13"
+text = '''低地：平原和山谷'''
+
+["editor.kind.lake.tip"]
+source = "13a9eba05aad1358"
+text = '''湖泊：被陆地环绕的内陆水体'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''图层'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''图层 {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''新建图层（Ctrl+Shift+N）'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''复制图层（Ctrl+J）'''
+
+["editor.layers.merge"]
+source = "aca61a6e3bc4bf69"
+text = '''向下合并（Ctrl+E）'''
+
+["editor.layers.up"]
+source = "c87208b75bf5a95b"
+text = '''上移图层'''
+
+["editor.layers.down"]
+source = "0e2fb57f29cbec5b"
+text = '''下移图层'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''删除图层'''
+
+["editor.layers.drag"]
+source = "ef86a0ed928794a4"
+text = '''拖动调整顺序'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''隐藏图层'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''显示图层'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''双击重命名'''
+
+["editor.layers.tip"]
+source = "49a161bde869d7fd"
+text = '''将陆块、山脉或湖泊分图层摆放，并用移动工具调整位置。生成时会合并所有可见图层。'''
+
+["editor.layers.hidden"]
+source = "dc57b2699647b615"
+text = '''当前图层已隐藏；请取消隐藏后再绘制。'''
+
+["editor.layers.full"]
+source = "b302cecbca07cf66"
+text = '''最多允许 {count} 个图层。'''
+
+["editor.layers.cannot_merge"]
+source = "94da07b3c6ed9ef8"
+text = '''只能合并到紧邻下方的可见图层中。'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} 副本'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''位置和大小'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''左'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''上'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''宽度'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''高度'''
+
+["editor.layers.lock"]
+source = "c7548fc8f41bbb4a"
+text = '''锁定纵横比'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''原始大小'''
+
+["editor.layers.fit"]
+source = "bc471e907347de71"
+text = '''适应区域'''
+
+["editor.size"]
+source = "1af851907331c0ed"
+text = '''大小'''
+
+["editor.on_ground"]
+source = "7a8e3dd0a4a2ad04"
+text = '''地形仅画在陆地上'''
+
+["editor.on_ground_tip"]
+source = "ac1e7c464089debf"
+text = '''仅在已有陆地上绘制山地、高原与低地。'''
+
+["editor.filled"]
+source = "9c51d32381e7a045"
+text = '''填充图形'''
+
+["editor.hint"]
+source = "c54975a98c007949"
+text = '''用画笔绘制陆地，或在右侧挑选预设。'''
+
+["editor.start"]
+source = "4c89c604d6862a3f"
+text = '''添加陆地图层'''
+
+["editor.sketch_run"]
+source = "c5155b83bf3f8a52"
+text = '''草绘大陆'''
+
+["editor.sketch_tip"]
+source = "9930aa1cdca3c41a"
+text = '''按当前设置快速生成六幅大陆草图。'''
+
+["editor.as_is"]
+source = "095ad69864c6ed28"
+text = '''直接使用原图…'''
+
+["editor.as_is_tip"]
+source = "b079e04254ea3f6e"
+text = '''不在这里编辑，直接以完整分辨率使用外部图片。'''
+
+["editor.drop"]
+source = "976b95bd0ab5fa5a"
+text = '''拖入图片以添加为图层'''
+
+["editor.reroll"]
+source = "fe223c925f14f43e"
+text = '''重新生成'''
+
+["editor.reroll_tip"]
+source = "ee7c87b8ec898a4b"
+text = '''为预设重新生成形状'''
+
+["editor.preset.supercontinent"]
+source = "2bcaef12e98803f1"
+text = '''超大陆'''
+
+["editor.preset.two_continents"]
+source = "3934912d7a602cf6"
+text = '''两块大陆'''
+
+["editor.preset.three_continents"]
+source = "1753319a67b38b62"
+text = '''三块大陆'''
+
+["editor.preset.archipelago"]
+source = "875b7406b52b0fa2"
+text = '''群岛'''
+
+["editor.preset.island_chain"]
+source = "454d9384b30e78e4"
+text = '''岛链'''
+
+["editor.preset.ring"]
+source = "b3f952e8b6787ce0"
+text = '''环形'''
+
+["editor.preset.crescent"]
+source = "f65678294f3b5f71"
+text = '''新月形'''
+
+["editor.preset.scattered"]
+source = "6cc98682072010a2"
+text = '''散落的岛屿'''
+
+["editor.americas"]
+source = "a2284339a53f0ad9"
+text = '''原版美洲'''
+
+["editor.own.africa"]
+source = "4c9674d5b7597092"
+text = '''原版非洲'''
+
+["editor.own.oceania"]
+source = "048507696edde76b"
+text = '''原版大洋洲'''
+
+["editor.group_ready"]
+source = "954f93fe1c66ae44"
+text = '''预设'''
+
+["editor.group_known"]
+source = "d2115035a6f5807d"
+text = '''已知陆地'''
+
+["editor.group_sketches"]
+source = "1e0d3da863b2dcb0"
+text = '''草绘的大陆'''
+
+["editor.land.westeros"]
+source = "93ceb9c21e57ccfc"
+text = '''维斯特洛'''
+
+["editor.land.tamriel"]
+source = "8f4cfa489e2b6b29"
+text = '''泰姆瑞尔'''
+
+["editor.land.kalimdor"]
+source = "cbaca2663cc1eacf"
+text = '''卡利姆多'''
+
+["editor.land.ansalon"]
+source = "57db4d540d7253f0"
+text = '''安萨隆'''
+
+["editor.sketch"]
+source = "561bef5d36a97b04"
+text = '''草图 {number}'''
+
+["editor.decorate"]
+source = "1500b943fcc83323"
+text = '''添加地形'''
+
+["editor.decorate_tip"]
+source = "e8a7721191ca5e59"
+text = '''在普通陆地上方生成包含山地、高原、低地与湖泊的独立图层。'''
+
+["editor.add.mountains"]
+source = "2cf0cc0de2217709"
+text = '''山脉'''
+
+["editor.add.highlands"]
+source = "42d6fd618932575d"
+text = '''高地'''
+
+["editor.add.lowlands"]
+source = "778543d86246f062"
+text = '''低地'''
+
+["editor.add.lakes"]
+source = "ef4efa1111fdef42"
+text = '''湖泊'''
+
+["editor.decorate_run"]
+source = "e24246dc060701e2"
+text = '''生成地形'''
+
+["editor.nothing_added"]
+source = "b8110c14a9e37958"
+text = '''没有可添加地形的普通陆地。'''
+
+["editor.check"]
+source = "68e1ca575295bb56"
+text = '''校验'''
+
+["editor.checking"]
+source = "ec963ffc911b8401"
+text = '''正在检查…'''
+
+["editor.check.land"]
+source = "2204bb569ce58543"
+text = '''陆地占画布的 {share}%。'''
+
+["editor.check.share"]
+source = "857ab60c677fad4d"
+text = '''陆地占画布的 {share}%（必须在 {low}% 到 {high}% 之间）。'''
+
+["editor.check.outside_all"]
+source = "a37523f92a0abce4"
+text = '''大部分陆地位于可玩区域外或海岸边距内（保留 {kept}%）。请远离阴影边缘，在浅色区域内绘制。'''
+
+["editor.check.lake_open"]
+source = "681def44ae2d55b3"
+text = '''{count} 个湖泊触及公海（已圈出）。请用陆地围住湖泊或将其涂为海洋。'''
+
+["editor.check.dropped"]
+source = "b2a665ff073a14bb"
+text = '''{dropped}% 的陆地位于可玩区域外或海岸边距上，将被裁除。'''
+
+["editor.check.specks"]
+source = "fa3a640e7e28bb76"
+text = '''将移除 {count} 座小于最小尺寸的微小岛屿。'''
+
+["editor.check.islands"]
+source = "e438741393c4d1bd"
+text = '''{count} 组旧世界岛屿与你的陆地重叠，将移至附近的开阔海域。'''
+
+["editor.picture"]
+source = "1aa4cb0bcca76e92"
+text = '''图片'''
+
+["editor.fantasy_head"]
+source = "f5ae32209a7f5ff7"
+text = '''奇幻陆块'''
+
+["editor.fantasy_about"]
+source = "7f2c2556cf995e34"
+text = '''生成带有锯齿海岸与内海的独特陆块轮廓，并作为图层添加到可玩区域。'''
+
+["editor.fantasy"]
+source = "7dc3498445bf2860"
+text = '''生成奇幻陆块'''
+
+["editor.fantasy_tip"]
+source = "a87046c72596d4d0"
+text = '''约需30秒；每次点击都会生成新轮廓。'''
+
+["editor.fantasy_stop"]
+source = "4381ce637200f0b8"
+text = '''停止（{percent}%）'''
+
+["editor.fantasy_layer"]
+source = "281931cb5cd46686"
+text = '''奇幻陆块 {seed}'''
+
+["editor.fantasy_missing"]
+source = "c6f056d2c06c0131"
+text = '''此构建版本不支持生成奇幻陆块。'''
+
+["editor.import"]
+source = "dd1067f574a654e4"
+text = '''将图片导入为图层…'''
+
+["editor.export"]
+source = "02fd1663612c2078"
+text = '''导出绘制图像…'''
+
+["editor.clear"]
+source = "e26207bab58b6279"
+text = '''清空画布'''
+
+["editor.fit.stretched"]
+source = "b0b79131a2ef0d7a"
+text = '''图片已拉伸以适应画布。'''
+
+["editor.fit.centered"]
+source = "d9036729d065059f"
+text = '''图片已居中置于画布上（宽高比不同）。'''
+
+["editor.keys"]
+source = "aacd31100adea9f2"
+text = '''B 画笔 · E 橡皮 · G 填充 · V 移动图层 · 1–6 地形 · [ ] 大小 · 右键取色 · 空格平移'''
 
 ["rolled_code"]
-source = "c7a2542a82443e5b"
-text = '''这是其大陆的一个版本：重新生成了{parts}。'''
+source = "feff0f53a1d954e9"
+text = '''此大洲版本：已重新生成 {parts}。'''
 
 ["bad_seed"]
-source = "44ef600e2e130e3a"
-text = '''种子是0到18446744073709551615之间的整数。'''
+source = "6eded17d669a78be"
+text = '''种子必须是 0 到 18446744073709551615 之间的整数。'''
 
 ["customize"]
 source = "c5276e27afba47df"
 text = '''自定义'''
 
 ["customize_hint"]
-source = "c8bba9279cdcb41b"
-text = '''这里的任何数值都仍能得到可玩的世界：奇特的形状和稀少的黄金都由你选择，范围止步于生成器或游戏会出错之处。'''
+source = "eeaeb6931cc79359"
+text = '''该范围内的所有数值都能生成可玩的世界。上限与下限设为生成或游戏不会出错的安全区间。'''
 
 ["customized"]
-source = "8b46c6074c90a678"
-text = '''相对世界类型的改动：{count}'''
+source = "9c11ed14f0b3ae88"
+text = '''已修改：{count}'''
 
 ["untested"]
 source = "089b71123d238bd4"
 text = '''未经测试'''
 
 ["untested_notice"]
-source = "8471a4d9a051d766"
-text = '''部分数值超出了已测试的范围。'''
+source = "0fa0ab410239644d"
+text = '''部分数值超出已测试范围。'''
 
 ["reset"]
 source = "daee7606b339f3c3"
 text = '''重置'''
 
 ["reset_all"]
-source = "ca6a476ace72d566"
-text = '''全部恢复为世界类型'''
+source = "d78880706ecf9007"
+text = '''全部重置为世界类型默认值'''
 
 ["group.land"]
 source = "e2c1842113819854"
@@ -697,6 +1549,70 @@ text = '''地图'''
 ["group.peoples"]
 source = "6dba535c0de36030"
 text = '''民族'''
+
+["group.resources"]
+source = "e89b30aa1dc30a6a"
+text = '''资源'''
+
+["group.resources.about"]
+source = "fc2206254ef4d13c"
+text = '''相对分布权重：1×使用原版频率，0移除该资源。气候和地形仍会影响分布。增加一种资源会减少其他资源可占据的地点，但不改变每个地点的产量。如果某个地点没有适合的已启用资源，生成将停止。'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''非本地资源'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''原版中该大洲不存在的资源。设为高于 0× 时，将按全球气候与地形规律分布。'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''全部世界资源'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''可在「高级」中调整单项资源'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "允许原版世界各地的资源按相匹配的气候与地形出现在该大洲，而不限于本地原有物产。\n\n包括该大洲原本没有的资源在内，也可在「高级」标签页的「资源」中单独添加或调节。"
+
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''剧本'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''基础开局年份或剧本模组。'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''剧本'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''选择此世界所兼容的开局年份或大型剧本模组。'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''原版 (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''标准 EU5 1337年开局，可选生成非洲和大洋洲。'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "8670ec4fb34f465e"
+text = '''1444 — The Dawn of Discovery 模组兼容模式，支持美洲、非洲与大洋洲的任意组合。'''
+
+["scenario.mod_warning"]
+source = "76e0d940120bcad8"
+text = '''生成前必须已从 Steam 创意工坊下载 {mod}，并在生成后于播放集中将它启用在此世界之前。'''
 
 ["control.new_world.land_permille"]
 source = "b6baff9358ddd8f7"
@@ -711,8 +1627,24 @@ source = "d70604e843046137"
 text = '''推荐'''
 
 ["control.new_world.expand_oceans.info"]
-source = "33baefdfaf77a7d2"
-text = "为新世界提供更多空间，使其大陆不再受美洲轮廓限制。保留旧世界；挡路的岛屿会留在原处，或移到空闲水域。\n\n如果陆地挤在旧世界的海岸边，请不要取消勾选此项，而是在“高级”（陆地与海洋）中调高“与保留海岸的距离”。陆地会移向海洋中部，陆地总量不变，大陆仍可呈现任意形状。取消勾选则会把新世界限制在美洲周围原有的带状范围内。"
+source = "fd2afca8de86979d"
+text = "给予新世界更大空间，使大陆不受原版美洲带状范围限制。沿途的旧世界岛屿会留在原处或移往开阔海域。\n\n若陆地紧贴旧世界海岸，请保持此项勾选并在“高级”（陆地与海洋）中调高“与保留海岸的距离”。这样能在不减少陆地面积的前提下把大陆推向大洋中部。取消勾选会将新世界局限在原本的美洲带内。"
+
+["part.resources.real"]
+source = "ac1fdfa1b36d1de3"
+text = '''保留真实美洲时无法重新生成资源。'''
+
+["control.new_world.keep_geography"]
+source = "e0e1cb42b1884575"
+text = '''保留真实的美洲'''
+
+["control.new_world.keep_geography.about"]
+source = "8a604db947b5994e"
+text = '''仅生成民族'''
+
+["control.new_world.keep_geography.info"]
+source = "33322226bcd74b7e"
+text = '''保持原版美洲地理不变，仅生成原生政权、文化、宗教、历史与法律。陆地、海洋、地图与资源设置不再生效，大厅也不会遮盖美洲。'''
 
 ["control.new_world.reveal_at_start"]
 source = "e1c28d96cc9cb7ce"
@@ -723,188 +1655,188 @@ source = "ed8a19dd636b4dba"
 text = '''适用于多人游戏'''
 
 ["control.new_world.reveal_at_start.info"]
-source = "e793d3ba514a2204"
-text = '''战役开始时，每位玩家的国家都会发现这片生成大陆的所有区域（陆地和海洋），让所有玩家从第一天起就能看到它。由电脑控制的国家不会获得这一点：它们像在游戏中一样通过探索来发现它。默认关闭：此时该大陆等待所有人去发现。对于美洲，游戏自带的、宣告发现新大陆的事件不会触发，因为发现已经完成。'''
+source = "8b4126b8140d240c"
+text = '''在开局时向所有玩家公开该大洲（陆地与海洋）。AI国家仍正常探索。默认关闭。美洲将不会触发原版的发现事件。'''
 
 ["control.new_world.land_permille.about"]
-source = "37136e1c0e9c9395"
-text = '''大陆区域中陆地所占的比例。'''
+source = "73634aba8a71e518"
+text = '''大洲区域中被陆地覆盖的比例。'''
 
 ["control.new_world.centre_permille"]
 source = "a12b6888de34bbf6"
 text = '''与保留海岸的距离'''
 
 ["control.new_world.centre_permille.about"]
-source = "40ce2903abaf6b41"
-text = '''数值越高，陆地越靠近其区域中部，离周围保留的海岸越远。陆地总量不变。“长城”会忽略此项。'''
+source = "69e637930a4988a2"
+text = '''在不改变陆地总量的前提下，把陆地推向区域中心并远离保留海岸。“高墙”类型会忽略此项。'''
 
 ["control.new_world.feature_px"]
 source = "cd947acb27155143"
 text = '''陆块大小'''
 
 ["control.new_world.feature_px.about"]
-source = "3002a5e7a5190fb3"
-text = '''大：少数巨大陆块。小：众多岛屿。'''
+source = "0a0b0bfe4d6d3c33"
+text = '''数值越大，大陆数量越少且面积越大；数值越小，岛屿越多。'''
 
 ["control.new_world.min_island_px"]
 source = "106d0e95fe3fe013"
 text = '''最小岛屿'''
 
 ["control.new_world.min_island_px.about"]
-source = "ea723d77a203225f"
-text = '''比这更小的岛会沉入海中。'''
+source = "01dbd3ef8784b94d"
+text = '''小于此尺寸的岛屿会被移除。'''
 
 ["control.new_world.persistence_permille"]
 source = "86bba0d82da6f0d5"
 text = '''海岸曲折度'''
 
 ["control.new_world.persistence_permille.about"]
-source = "de94bac1d3657790"
-text = '''越高：海岸越曲折，小岛越多。'''
+source = "4b973e14dac6d465"
+text = '''越高则海岸线越曲折，近海小岛越多。'''
 
 ["control.new_world.octaves"]
 source = "f60e7523e64525bf"
 text = '''海岸细节'''
 
 ["control.new_world.octaves.about"]
-source = "09cde1b5a935f8c7"
-text = '''海岸线细节的层数。'''
+source = "917a5efc38af307d"
+text = '''海岸线细节中噪声叠加的层数。'''
 
 ["control.new_world.max_lake_px"]
 source = "3e9700a12bd157d6"
 text = '''最大湖泊'''
 
 ["control.new_world.max_lake_px.about"]
-source = "3e480673a7b85569"
-text = '''生成的湖泊大小大致不超过此值。大型封闭盆地可能形成内陆海。'''
+source = "42de02f81d3aaa93"
+text = '''最大湖泊面积。大型封闭盆地可形成内海。'''
 
 ["control.new_world.wasteland_permille"]
 source = "4b415ab1819fb1f6"
 text = '''荒地'''
 
 ["control.new_world.wasteland_permille.about"]
-source = "7f15f21996df4288"
-text = '''无人能够定居的陆地比例。'''
+source = "ab2f03accd4a9311"
+text = '''不可通行荒地的比例。'''
 
 ["control.new_world.precious_permille"]
 source = "1c32df89f67a4e86"
 text = '''金银宝石'''
 
 ["control.new_world.precious_permille.about"]
-source = "627e955417cf6795"
-text = '''金、银、宝石和珍珠出现的频率；100 % 与游戏原版相同。'''
+source = "12cbcc5d34733478"
+text = '''金矿、银矿、宝石与珍珠的频率（100% 对应原版）。'''
 
 ["control.new_world.location_px"]
 source = "f9e8850d8a95bc43"
 text = '''地点大小'''
 
 ["control.new_world.location_px.about"]
-source = "748f1d4ff3cd8629"
-text = '''越小：地点越多。EU5总共约可承受32,000个地点；超过这一数量的世界生成器会拒绝生成。'''
+source = "ec9c54ee933e7ed9"
+text = '''数值越小地点越多。EU5 最多支持约 32,000 个地点；超出后生成会中止。'''
 
 ["control.new_world.sea_zone_px"]
 source = "cce5eac2b6b2bfac"
 text = '''海域大小'''
 
 ["control.new_world.sea_zone_px.about"]
-source = "6b2ccfa728d8af25"
-text = '''越小：海域越多。'''
+source = "82af74847f30e719"
+text = '''数值越小海域越多。'''
 
 ["control.new_world.province_size"]
 source = "02583edafee78ebf"
 text = '''每省地点数'''
 
 ["control.new_world.province_size.about"]
-source = "8d7d49eb6f791144"
-text = '''一个省由多少个地点组成。'''
+source = "c3052381d0333805"
+text = '''每个省份的目标地点数。'''
 
 ["control.natives.population_permille"]
 source = "5b828861aec15d60"
 text = '''人口'''
 
 ["control.natives.population_permille.about"]
-source = "4fefa6c8a3b34b3a"
-text = '''生成陆地上的人口多少；100 % 等于游戏原版每个地点的人口。'''
+source = "4370697bbc6cbc26"
+text = '''生成陆地上的聚居人口密度（100% 对应原版）。'''
 
 ["control.natives.peasant_peak_permille"]
 source = "3c4a12b1562b26cc"
 text = '''农民比例'''
 
 ["control.natives.peasant_peak_permille.about"]
-source = "e1cd0bb7adbe7f1e"
-text = '''社会复杂度达到最高时，每个有人居住地点中农民所占比例的上限。适用于所有有人居住的土地，包括国家领土以外。社会复杂度较低或不适宜耕作的地点仍以部族民为主。总人口和建立国家所需的农业支持门槛不变。'''
+source = "f6d0ef4f763ae307"
+text = '''社会复杂程度达到峰值时，有居民地点的最大农民占比。较欠发达或农耕条件较差的地区仍更偏向部落。总人口与建国所需农耕门槛保持不变。'''
 
 ["control.natives.state_share_permille"]
 source = "827b094c2b486457"
 text = '''国家所占土地'''
 
 ["control.natives.state_share_permille.about"]
-source = "d403f6c7489f62e8"
-text = '''原住民国家占有人居住地的目标比例（原版：11 %）。农业与人口不足以支撑国家的地区，实际比例可能更低。'''
+source = "3e00b934546a4174"
+text = '''由原生国家政权控制的有居民土地目标占比（原版：11%）。在农业或人口无法支撑国家的地区，实际占比可能更低。'''
 
 ["control.natives.state_spread_permille"]
 source = "8f96ec1c6d41080e"
 text = '''孤立国家'''
 
 ["control.natives.state_spread_permille.about"]
-source = "a5e368305d5e52f0"
-text = '''国家土地中远离大型中心、以小群体存在的比例（原版1337年：约15 %）。'''
+source = "f9de5f819dd09dce"
+text = '''远离主要中心的孤立政权所占国家土地比例（原版 1337 年：约 15%）。'''
 
 ["control.natives.organized_permille"]
 source = "f5701b4e75bb0076"
 text = '''有组织的民族'''
 
 ["control.natives.organized_permille.about"]
-source = "6321734327f6764c"
-text = '''组织成部落的文化所占比例。'''
+source = "8fe4ab7408ce4f58"
+text = '''组织成部落的文化占比。'''
 
 ["control.natives.hearths_per_10k"]
 source = "fd978882c9d4343d"
 text = '''文化发源地'''
 
 ["control.natives.hearths_per_10k.about"]
-source = "071bc7006ab66c63"
-text = '''每10,000个地点中的古老文化中心数；国家围绕它们成长。'''
+source = "23457b6f935404f3"
+text = '''每 10,000 个地点中的文化发源地数量；国家通常围绕它们出现。'''
 
 ["control.natives.culture_locations"]
 source = "22cd15ccfd172dca"
 text = '''文化规模'''
 
 ["control.natives.culture_locations.about"]
-source = "c66e7ad7d8982807"
-text = '''一个文化平均拥有的地点数。'''
+source = "eca4a30fc5e3f130"
+text = '''每种文化的平均地点数。'''
 
 ["control.natives.religion_locations"]
 source = "6b57337037e9608e"
 text = '''宗教规模'''
 
 ["control.natives.religion_locations.about"]
-source = "2ab84225cb22d337"
-text = '''一个宗教平均拥有的地点数。'''
+source = "fec318b8b40e41d8"
+text = '''每种宗教的平均地点数。'''
 
 ["control.natives.tribe_locations"]
 source = "230525cb0038444c"
 text = '''部落规模'''
 
 ["control.natives.tribe_locations.about"]
-source = "67fc7774a8ba3e94"
-text = '''一个部落平均拥有的地点数。'''
+source = "216f2f33cccd7526"
+text = '''每个部落的平均地点数。'''
 
 ["control.natives.empire_permille"]
 source = "492aaf62e6d759a9"
 text = '''非凡民族'''
 
 ["control.natives.empire_permille.about"]
-source = "da5a02b9e0acab8d"
-text = '''各文化中心孕育非凡发展轨迹的概率。大帝国、海上联盟、高地邦联、分裂之国或神圣中心能否形成并延续到1337年，由历史决定。'''
+source = "0d64e7c7641bb850"
+text = '''围绕文化发源地形成大型政体（大帝国、海洋同盟、高原邦联、分裂王国或圣地中心）并存续至1337年的概率。'''
 
 ["control.natives.state_locations"]
 source = "f02a5b0258f32933"
 text = '''国家规模'''
 
 ["control.natives.state_locations.about"]
-source = "55dbb684b36e32f9"
-text = '''一个原住民国家平均拥有的地点数。'''
+source = "31ade1218638da0f"
+text = '''每个原生国家政权的平均地点数。'''
 
 ["unit.percent"]
 source = "e97d7e5f669ea3fa"
@@ -923,8 +1855,8 @@ source = "e3b0c44298fc1c14"
 text = ''''''
 
 ["install"]
-source = "6f9a79fcb2631bc9"
-text = '''完成后加入游戏'''
+source = "6b09c8a346d328c9"
+text = '''完成后添加到EU5'''
 
 ["generate"]
 source = "49e49bb4401e67bd"
@@ -947,88 +1879,88 @@ source = "e20846d20bcd60f0"
 text = '''就绪。'''
 
 ["running"]
-source = "b87aac63638e00ec"
-text = '''正在进行：{stages}'''
+source = "c6d1c7be8fac8901"
+text = '''正在运行：{stages}'''
 
 ["eta"]
-source = "fb8476b38ef48519"
-text = '''预计还需 {time}'''
+source = "16bb539435e6e978"
+text = '''剩余约 {time}'''
 
 ["finished"]
 source = "c15031f5b768b892"
 text = '''用时{seconds}秒完成。'''
 
 ["failed"]
-source = "b050917e5e3b9da2"
-text = "未能完成：{message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "失败：{message}\n\n{report_hint}"
 
 ["report_hint"]
-source = "971e4fa23733b587"
-text = '''如需报告，请打开设置并点击“保存诊断信息”。'''
+source = "fb95ebb054a2ef6f"
+text = '''如需反馈问题，请打开“设置…”并点击“保存诊断信息…”。'''
 
 ["error_world_file"]
-source = "626c100184b9a4cf"
-text = '''无法使用该文件：文件已损坏，或不是世界文件。（{detail}）'''
+source = "07f42597c4c0957f"
+text = '''世界文件无效或已损坏（{detail}）。'''
 
 ["error_settings"]
-source = "f1edf544f93508bb"
-text = '''无法使用这些设置。（{detail}）'''
+source = "60b59e098ad0d400"
+text = '''设置无效（{detail}）。'''
 
 ["cancelled"]
-source = "1e1e9d54a0a12f87"
-text = '''已取消。你的游戏没有任何改动。'''
+source = "1a7360e88f1f207a"
+text = '''已取消。未改动任何游戏文件。'''
 
 ["ready_no_game"]
-source = "fbbc35b197ae01d4"
-text = '''请先在设置中选择游戏文件夹。'''
+source = "9f186ef26c6cbf87"
+text = '''请先在“设置…”中指定EU5文件夹。'''
 
 ["ready_no_profile"]
-source = "5410df6eb3b98906"
-text = '''请在设置中选择档案，或关闭加入游戏。'''
+source = "9c5cdda55403b854"
+text = '''请在“设置…”中选择一个EU5配置文件，或取消勾选“完成后添加到EU5”。'''
 
 ["ready_busy"]
-source = "3d09fa493c04b1f7"
+source = "a6f1d68170c82104"
 text = '''生成器正忙。'''
 
 ["too_many_locations"]
-source = "b4a78edf445b4075"
-text = '''这个世界将有约{count}个地点；EU5约可承受32,000个，生成器会保持在{budget}以下。请增大地点或海域的大小，或减少陆地。'''
+source = "163ec174372081a8"
+text = '''估算共 {count} 个地点，超出安全上限 {budget}（EU5 上限约 32,000）。请增大地点或海域尺寸，或减少陆地面积。'''
 
 ["outside_range"]
-source = "2ed39ef60bd66af6"
-text = '''此代码设定的数值超出了生成器允许的范围：{names}。'''
+source = "024b968125f447ee"
+text = '''超出允许范围的数值：{names}。'''
 
 ["estimate"]
-source = "8141923fca351c19"
-text = '''全球总计：约{count}个地点（EU5引擎上限：~32,000）。'''
+source = "ea08d3ee81c58e51"
+text = '''世界总计：约 {count} 个地点（EU5 上限：约 32,000）。'''
 
 ["estimate_tip"]
-source = "8ee429c8b642b1d2"
-text = "在EU5中，“地点”不仅包含陆地省份，还包括全球的海域和湖泊（其中大部分属于保持游戏原样的土地）。\n\n游戏引擎采用16位索引（最大约32,767）。为防止游戏崩溃，生成器将总数严格控制在31,200以下。\n\n为什么选择“陆地较多”时地点数量可能会减少：\n海域同样被计为地点。陆地面积增加意味着海洋面积缩小（海域地点减少），同时生成器会自动放大大型陆地的地块尺寸以避免超出引擎上限。因此地点总数可能会减少，这是正常的预算平衡机制，并非错误。"
+source = "bf996798ed6ff7b8"
+text = "EU5 会把全图的陆地地点、海域和湖泊合并计数（大部分在旧世界）。引擎采用 16 位索引（上限约 32,767），因此生成器会将总量控制在 31,200 以内。\n\n陆地增加会挤压海域空间，同时系统会自动放大陆地地点以满足上限，因此总地点数反而可能下降。"
 
 ["name_hint"]
-source = "453d4a9fcef62708"
-text = '''这个世界的名称（最多{limit}个字符）'''
+source = "96b8751816ffcc78"
+text = '''世界名称（最多 {limit} 个字符）'''
 
 ["retitle_later"]
-source = "4bfbafc4c2ab883b"
-text = '''名称已保存。游戏此刻正在使用这个世界的文件，因此模组列表会在世界再次加入后显示新名称。'''
+source = "d149eb638edaee4a"
+text = '''名称已保存。EU5 正在占用该模组文件，新名称将在重新安装后显示。'''
 
 ["preview_hidden"]
-source = "8862387a4461b924"
-text = '''生成的土地作为未知之地被隐藏。'''
+source = "55c83e24e9fe2de5"
+text = '''生成的陆地已被未知之地遮盖。'''
 
 ["preview_shown"]
-source = "2e1547f1f7dc4cf9"
-text = '''生成的土地已显示。'''
+source = "ee6c26fa44fc1c99"
+text = '''生成的陆地已显示。'''
 
 ["preview_missing"]
-source = "c21d71a0de202b2f"
-text = '''这个世界没有图片。'''
+source = "880f12e5c75ddfb3"
+text = '''无预览图片。'''
 
 ["zoom_hint"]
-source = "fe797f35f2c60a7c"
-text = '''滚轮缩放，拖动移动，双击适应窗口。'''
+source = "e409407b8064e581"
+text = '''滚轮缩放，拖动平移，双击适应视图。'''
 
 ["detail.code"]
 source = "8673890241aa4925"
@@ -1059,40 +1991,40 @@ source = "1ade60abe93f5cfc"
 text = '''生成器'''
 
 ["detail.place"]
-source = "1daaa38f33cd860e"
-text = '''位置'''
+source = "15b61974b2707a7b"
+text = '''地点'''
 
 ["detail.reproduce"]
-source = "1cd6bb5973fa2be5"
-text = '''重新生成'''
+source = "e66d62bd7e2147d8"
+text = '''可重现性'''
 
 ["repro.none"]
-source = "ff9f69a21f3ce02b"
-text = '''此世界没有复现记录，无法验证原始游戏版本和模组的确切内容。'''
+source = "504dff73c27e7217"
+text = '''无重现记录。无法验证原始游戏版本与生成文件。'''
 
 ["repro.same_algorithm"]
-source = "66763ff6d6860af0"
-text = '''生成器{release}使用与本生成器相同的算法生成了它：只要游戏文件相同，结果会逐字节一致。检查即可确认。'''
+source = "03b891f3d6bb941d"
+text = '''使用同一算法构建（{release}）：只要游戏文件一致，生成的文件将逐字节完全相同。'''
 
 ["repro.identical"]
-source = "214b6041efb8bb29"
-text = '''已检查：重新生成后，全部{count}个文件都相同。'''
+source = "5bb411e028267bb2"
+text = '''已验证：全部 {count} 个文件逐字节完全一致。'''
 
 ["repro.differs"]
-source = "7a13d7a38d54b305"
-text = '''已检查：重新生成后，有{count}个文件不同，第一个是{first}。'''
+source = "17a6626a8da2e953"
+text = '''存在差异：{count} 个文件不同（首个：{first}）。'''
 
 ["repro.other_algorithm"]
-source = "eae91d973c5bf75b"
-text = '''生成器{release}使用了与本生成器不同的算法，因此同一代码在这里会得到另一个世界。原版世界由生成器{release}生成。'''
+source = "3806f8395e440a45"
+text = '''由不同算法构建（{release}）；在此重新生成会得到不同的世界。要还原原世界请使用 {release}。'''
 
 ["repro.other_inputs"]
-source = "314a09e94f5efadf"
-text = '''游戏文件自生成以来已经改变（{count}处不同）：同一代码在这个游戏中会得到另一个世界。如需保持原样，请保留这个世界的模组。'''
+source = "60106abfc57cb809"
+text = '''自创建以来游戏文件已发生变化（{count} 处不同）；重新生成会得到不同的世界。保留此模组即可维持原貌。'''
 
 ["repro.newer_format"]
-source = "c904c7d67406f708"
-text = '''由较新的生成器（{release}）生成，本生成器无法读取其记录。'''
+source = "fd903fa4627f1c35"
+text = '''由更新版生成器创建（{release}）；不支持此记录格式。'''
 
 ["part.peoples"]
 source = "1c52fde02da2ec5e"
@@ -1101,6 +2033,266 @@ text = '''新的民族'''
 ["part.resources"]
 source = "e34cf607cbcec7ff"
 text = '''新的资源'''
+
+["part.edits"]
+source = "edfd5aec451f49cc"
+text = '''自定义标记与名称'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''黄金'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''白银'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''宝石'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''珍珠'''
+
+["custom.missing"]
+source = "f6c8afa838214360"
+text = '''资料库中缺少引用的名称列表或修改记录，已跳过。'''
+
+["custom.real_americas"]
+source = "2e01726c79ea442c"
+text = '''保留真实美洲时无法应用自定义名称或资源。'''
+
+["custom.old_epoch"]
+source = "1b2a96eb6058d669"
+text = '''标记与重命名需要纪元 {needed} 或更高版本（当前世界为纪元 {epoch}）。'''
+
+["custom.nothing"]
+source = "877e77553e1f25df"
+text = '''尚无修改：请先标记一个地点或重命名某处。'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''食物与动物'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''经济作物与奢侈品'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''金属、石材与燃料'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''森林与采集品'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''贵重货物'''
+
+["resources.find"]
+source = "63519cf9db3b0acf"
+text = '''查找资源'''
+
+["resources.find_none"]
+source = "c1acd049b87b0beb"
+text = '''没有匹配“{query}”的资源。'''
+
+["resources.reset_family"]
+source = "7cd3175e9e7c15bd"
+text = '''将此组重置为世界类型默认值'''
+
+["customs.title"]
+source = "0cb1eb43e1065a71"
+text = '''自定义名称与标记'''
+
+["names.intro"]
+source = "d4cccc20a50c395e"
+text = '''在程序随机命名之前优先使用的自定义名称，每行一个。'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''地点'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''省份'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''区域'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''大区'''
+
+["names.placeholder"]
+source = "1928c72dc023fb25"
+text = '''每行一个名称'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} 个名称'''
+
+["names.rules"]
+source = "c75170bc3f2bed43"
+text = '''最多 {limit} 个字符：字母、数字、空格、连字符、撇号与句点。拉丁字母名称会按语言音译，其他文字按原样保留。'''
+
+["names.import"]
+source = "6e98a6c96e5da519"
+text = '''导入文本文件…'''
+
+["names.import_tip"]
+source = "9a9d15668c115b2e"
+text = '''从文本文件加载名称，每行一个。'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''清空所有列表'''
+
+["customs.carried"]
+source = "96979d1dfdbcbcd8"
+text = '''正沿用打开世界中的 {marks} 处标记与 {renames} 处重命名（仅对该片陆地有效）。'''
+
+["customs.left_out"]
+source = "378a0ef5f2e1c023"
+text = '''陆地设置已更改，因此携带的标记与重命名无法生效。恢复原陆地设置即可继续使用。'''
+
+["customs.drop"]
+source = "1025284b7147f5c7"
+text = '''舍弃携带的修改'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''编辑'''
+
+["edit.intro"]
+source = "8c5d73520547a0db"
+text = '''修改物产或重命名地名。点击应用前不会生效；应用后将在同一陆地上创建一个新版本。'''
+
+["edit.find"]
+source = "003117c6fadd36a5"
+text = '''按名称查找地点'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''原料'''
+
+["edit.mark_selected"]
+source = "1eaa0affe699b6f6"
+text = '''标记所选地点'''
+
+["edit.brush"]
+source = "db321bc02f17eb99"
+text = '''资源画笔'''
+
+["edit.brush_none"]
+source = "e6869d05562b8574"
+text = '''选择一种资源'''
+
+["edit.paint_hint"]
+source = "f1a369d1468d68a5"
+text = '''点击或拖动为地点分配所选资源；点击已标记地点可清除。按住右键拖动可平移地图。'''
+
+["edit.names_hint"]
+source = "2ee8bb49e08920e0"
+text = '''在地图上点选一个地点即可修改它及其省份、地区和区域的名称。'''
+
+["edit.names"]
+source = "a240d904d4055187"
+text = '''地名'''
+
+["edit.pending"]
+source = "54ae644fbb47b1f0"
+text = '''待应用改动'''
+
+["edit.pending_none"]
+source = "b86bec57502c40c1"
+text = '''暂无待应用改动。'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''已标记 {marks} · 已重命名 {renames}'''
+
+["edit.apply"]
+source = "6ba7ed409031be16"
+text = '''应用为新版本'''
+
+["edit.apply_tip"]
+source = "54f5c0b8aff253b1"
+text = '''在同一片陆地上将你的标记与重命名保存为该世界的新版本。'''
+
+["edit.how"]
+source = "bd7de0a9261ec55d"
+text = '''应用方式'''
+
+["edit.mode_patch"]
+source = "c147dc9df02a4bfb"
+text = '''为成品世界打补丁'''
+
+["edit.mode_patch_tip"]
+source = "e865f5ad3b840ff4"
+text = '''几秒内直接更新资源文件，效果完全一致。人口、社会与历史由气候与地形决定，因此保持不变。修改地名或旧版构建需要完整重建。'''
+
+["edit.mode_rebuild"]
+source = "de682dd1ffad77c5"
+text = '''重建世界'''
+
+["edit.mode_rebuild_tip"]
+source = "7b3f45bf27e19a89"
+text = '''在相同陆地上使用你的资源与地名从头重新生成世界。需要数分钟。'''
+
+["edit.how_note"]
+source = "aa6e742501ba160a"
+text = '''手动修改模组文件会导致地图数据、报告与校验和不一致。'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''放弃更改'''
+
+["edit.take_back"]
+source = "c3812fc4acb861d5"
+text = '''移除'''
+
+["edit.locate"]
+source = "33bcd6d446ef50ac"
+text = '''在地图中显示'''
+
+["edit.pins"]
+source = "f685bcb17585220e"
+text = '''实心图钉：已应用 · 空心图钉：待应用'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''{place} 的新名称'''
+
+["edit.rename_back"]
+source = "6abe9f598d219579"
+text = '''撤销重命名'''
+
+["edit.renamed"]
+source = "05487af3f074b4f3"
+text = '''已重命名'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''停止涂画'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''地点'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''省份'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''区域'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''大区'''
 
 ["part.peoples.button"]
 source = "32d36ec3dc905625"
@@ -1111,56 +2303,56 @@ source = "9f2f4d34b10e5bf7"
 text = '''新的资源'''
 
 ["part.peoples.tip"]
-source = "7256de9b80a3a85e"
-text = '''在同一块大陆上重新生成国家、文化、宗教和名称。陆地不变。'''
+source = "4d25b53b82c0141a"
+text = '''在相同陆地上重新生成国家、文化、宗教与名称。'''
 
 ["part.resources.tip"]
-source = "415cf8682ce69b67"
-text = '''在同一块大陆上重新生成原材料与金银。陆地和民族不变。'''
+source = "9911079d84a99e05"
+text = '''不改变陆地与民族，仅重新生成资源、黄金与白银。'''
 
 ["edit_same_land"]
-source = "377b7ea7a3d96c06"
-text = '''同样的陆地，换一套设置'''
+source = "817ecb7de20e1678"
+text = '''保留陆地并换用新设置'''
 
 ["edit_same_land_tip"]
-source = "ccc60e6a8ad5a618"
-text = '''带着种子打开这个世界的设置，在同一片陆地上更改民族或资源的设置。'''
+source = "5c690b99f0ee8ffd"
+text = '''用此世界的种子与陆地设置打开“新世界”，方便调整民族或资源。'''
 
 ["previous_version"]
 source = "21d886b74bc1abe1"
 text = '''上一个版本'''
 
 ["keep_both"]
-source = "6a44d37116dd7c0d"
-text = '''这个也保留在游戏中'''
+source = "fe04883f14087ea6"
+text = '''在EU5中保留上一版本'''
 
 ["keep_both_tip"]
-source = "bbdca9254f8bb1fa"
-text = '''除非勾选此项，新版本会在游戏中替换这个世界。游戏中的每个世界都占用1GB以上的空间。'''
+source = "1066576ceff4b63d"
+text = '''默认情况下，新版本会在EU5中替换当前版本。每个已安装模组会占用超过 1 GB 空间。'''
 
 ["not_world_file"]
-source = "cef953c94d5691f8"
-text = '''这不是世界文件（.rnworld 或 .rnworld-mod）。'''
+source = "2b36536cc4aaceea"
+text = '''不是有效的世界文件（.rnworld 或 .rnworld-mod）。'''
 
 ["imported"]
-source = "8d0ea11d7ffb0c47"
-text = '''世界已加入列表，处于遮盖状态。揭开它即可查看地图。'''
+source = "f99ed876d19fdc9c"
+text = '''世界已导入（已遮盖）。公开后即可查看地图。'''
 
 ["imported_again"]
-source = "dd4ee3af9b0ca85e"
-text = '''你已经有这个世界了；它保持原样。'''
+source = "ad8733979e3a38aa"
+text = '''此世界已在你的资料库中。'''
 
 ["no_mod_to_send"]
-source = "e3b7363ed3b4a1af"
-text = '''这个世界在这里没有可发送的模组：请先把它加入游戏，或先生成它。'''
+source = "3a7ed18e1237cf5b"
+text = '''未找到该世界的已构建模组。请先将其添加到EU5或先生成。'''
 
 ["open_world_file"]
 source = "b20aa10a6bcd2811"
 text = '''打开世界文件…'''
 
 ["open_world_file_tip"]
-source = "3010238481b95870"
-text = '''从 .rnworld 文件导入世界，或从 .rnworld-mod 文件导入已构建的世界。'''
+source = "933f24435d0e61c5"
+text = '''导入 .rnworld 配方文件或已构建的 .rnworld-mod 压缩包。'''
 
 ["world_files"]
 source = "7f058e5cf089a3eb"
@@ -1171,40 +2363,40 @@ source = "ccb29307fc55e62c"
 text = '''保存世界文件…'''
 
 ["export_file_tip"]
-source = "911be34bc5f2c7ca"
-text = '''把这个世界的代码、记录和地图写入一个小文件，便于发布或发送。其中不含任何游戏内容。'''
+source = "4f986967c2eae1d5"
+text = '''将代码、记录与预览地图存为轻量的 .rnworld 文件以便分享（不含游戏文件）。'''
 
 ["send_built"]
-source = "8af3933be4147db3"
-text = '''迁移已构建的世界…'''
+source = "b7b280cd993df284"
+text = '''导出已构建世界…'''
 
 ["send_built_tip"]
-source = "047b2b02a2fa3fb3"
-text = '''把整个模组写入一个文件，带到你的另一台电脑上。'''
+source = "eb301ca4c445fe77"
+text = '''将完整模组打包为 .rnworld-mod 文件，便于迁移到另一台电脑。'''
 
 ["send_built_warning"]
-source = "6a88a7e91f2b232e"
-text = '''此文件包含世界的模组，约1GB，其中含有从游戏地图派生的图像。它用于在你自己的电脑之间迁移世界，而不是用于分享。另一台电脑只有在游戏文件相同时才会接受它。要继续吗？'''
+source = "12753438cf349fbf"
+text = '''这会打包约 1 GB 的完整模组，其中包含派生自EU5的文件。请仅用于游戏文件一致的个人电脑之间迁移，切勿公开分发。是否继续？'''
 
 ["copy_mod"]
-source = "f25df969e7e57e2d"
-text = '''把模组复制到文件夹…'''
+source = "3152cd8dcdd4c6da"
+text = '''复制模组到文件夹…'''
 
 ["copy_mod_tip"]
-source = "7e1479cc3c7ddb55"
-text = '''把这个世界的模组复制到你选择的文件夹，以便手动管理。'''
+source = "b274753bf9bf5af4"
+text = '''将此世界的模组文件复制到指定文件夹。'''
 
 ["task.copy"]
-source = "548e2087de0d5b96"
+source = "5629380703f8497e"
 text = '''正在复制模组…'''
 
 ["task.receive"]
-source = "8d3b860b93f6e75e"
-text = '''正在导入已构建的世界…'''
+source = "345edeab098abd91"
+text = '''正在导入已构建世界…'''
 
 ["task.send"]
-source = "ff78a7d5ab27ab07"
-text = '''正在写出已构建的世界…'''
+source = "43d2225b118e6828"
+text = '''正在导出已构建世界…'''
 
 ["file_saved"]
 source = "482f5b2eebc6b886"
@@ -1223,16 +2415,16 @@ source = "30a531d0e5c94ed2"
 text = '''比较世界'''
 
 ["compare_need_two"]
-source = "ef2be38dfe1c110d"
-text = '''需要两个已揭开地图的世界才能比较。'''
+source = "54aaa88a6194d2a3"
+text = '''至少需要两个已公开地图的世界才能对比。'''
 
 ["save_picture"]
-source = "bb1ed31b2c6d66f5"
+source = "3867f27b2857bca1"
 text = '''保存图片…'''
 
 ["save_picture_tip"]
-source = "d020e4c333d37577"
-text = '''将显示的图片保存为PNG；在生成的土地揭开之前，图片是被遮盖的。'''
+source = "383aaac42e780ec0"
+text = '''将当前预览保存为 PNG（未公开前仍保持遮盖）。'''
 
 ["picture_saved"]
 source = "482f5b2eebc6b886"
@@ -1267,52 +2459,52 @@ source = "21b6a798321a49f7"
 text = '''发展度'''
 
 ["layer.land.tip"]
-source = "a03117b5186e8673"
-text = '''植被与气候；山地颜色较深，寒冷处有雪。'''
+source = "ab60c3707946c65a"
+text = '''带山体阴影的气候与植被分布。'''
 
 ["layer.countries.tip"]
-source = "193b9cf9c94c5ff7"
-text = '''哪片土地归谁所有；白点为首都。'''
+source = "629f14ed5d3d075a"
+text = '''国界与疆域；首都以白点标示。'''
 
 ["layer.cultures.tip"]
-source = "dd6968b8e6ed78c4"
-text = '''每个地点的文化；变化处有分界线。'''
+source = "3eb38aa4e4670bd5"
+text = '''各地点的文化。'''
 
 ["layer.religions.tip"]
-source = "d32998efe57520d8"
-text = '''每个地点的宗教；变化处有分界线。'''
+source = "dc4deacb79f9297c"
+text = '''各地点的宗教。'''
 
 ["layer.resources.tip"]
-source = "5c7040ce7d9f74c7"
-text = '''每个地点的原材料；黄金、白银、宝石和珍珠会发亮。'''
+source = "2f5e9b441a790f43"
+text = '''各地点的原料物产；珍贵物产会高亮显示。'''
 
 ["layer.development.tip"]
-source = "7346fc0b9c0af07a"
-text = '''每个地点的初始发展度：暗为低，亮为高。'''
+source = "b41f0aed78485426"
+text = '''开局发展度：越暗越低，越亮越高。'''
 
 ["reveal_world"]
-source = "d63e537d568b9aba"
-text = '''揭开这个世界'''
+source = "e2c31248eec425fe"
+text = '''公开世界'''
 
 ["reveal_world_tip"]
-source = "6d03c0632ec309b2"
-text = '''在生成器中显示这个世界的地图。除非设置另有规定，游戏的模组列表仍会保持遮盖。'''
+source = "963110d23fc8a4fc"
+text = '''在生成器中显示此世界的地图。除非在“设置…”或游玩前调整，在EU5中仍保持遮盖。'''
 
 ["covered_maps"]
-source = "b7ffdf58f84cd59b"
-text = '''这个世界生成的土地被遮盖着，好让你在游戏中再去发现它们。揭开它们即可在游玩前查看其国家、文化、宗教和资源。'''
+source = "579edb6af5ba51bf"
+text = '''地图目前掩藏在未知之地之下，供你在游戏中亲自探索。点击“公开世界”即可现在查看国家、文化、宗教与资源。'''
 
 ["no_atlas"]
-source = "87cac289c6484f74"
-text = '''此世界的地图集缺失。请打开包含其地图的世界文件以恢复地图集。'''
+source = "b5edd7b622d7ba3b"
+text = '''缺少图集数据。导入包含地图的 .rnworld 文件即可恢复。'''
 
 ["facts_hint"]
-source = "c45ebe1186c80167"
-text = '''将鼠标移到地图上，查看那里有什么。'''
+source = "73fff60b53caaf73"
+text = '''将鼠标悬停在地图上即可查看地点详情。'''
 
 ["search_hint"]
-source = "9a81c8371c86e8ab"
-text = '''查找国家、文化、宗教、资源或地点'''
+source = "89e1aa1adad5b834"
+text = '''搜索国家、文化、宗教、资源或地名'''
 
 ["legend"]
 source = "7482e374b5bddc0a"
@@ -1343,8 +2535,8 @@ source = "abfd7adb689e5c89"
 text = '''无人居住'''
 
 ["legend.not_recorded"]
-source = "47e87a4b7529b680"
-text = '''此世界未记录'''
+source = "b37c7879f6c359f6"
+text = '''未记录'''
 
 ["legend.lowest"]
 source = "5c590931c7cc2ade"
@@ -1399,12 +2591,12 @@ source = "140bedbf9c3f6d56"
 text = '''无'''
 
 ["card.rule"]
-source = "6c2a8c8c3d12f4a1"
-text = '''按游戏规则视为“{region}”'''
+source = "a54556577fd16ac2"
+text = '''原版规则区域：{region}'''
 
 ["card.rule_tip"]
-source = "625919ff2c92a3da"
-text = '''本体游戏中针对“{region}”的事件、革新和 AI 目标在此生效。这个世界为该区域另起了名字。'''
+source = "4e44af2df2471bc8"
+text = '''在随机生成的国名下，套用 {region} 的原版事件、思潮与AI目标。'''
 
 ["fact.country"]
 source = "701d021d08c54579"
@@ -1426,69 +2618,77 @@ text = '''资源'''
 source = "5b828861aec15d60"
 text = '''人口'''
 
+["fact.development"]
+source = "21b6a798321a49f7"
+text = '''发展度'''
+
 ["summary"]
 source = "1a599cbd890423a0"
 text = '''{countries}个国家（{states}个国家政权，{tribes}个部落） · {cultures}种文化 · {religions}种宗教 · {locations}个地点（陆地{land}个）'''
 
 ["check"]
-source = "9d60841e0a7891df"
-text = '''检查'''
+source = "eea2745e2867a677"
+text = '''校验'''
 
 ["check_tip"]
-source = "6124291f2cd0c606"
-text = '''重新生成这个世界，并将每个文件与首次生成时比较。需要游戏；耗时与生成一个世界相同。'''
+source = "16ae706bb39ac41a"
+text = '''重新生成此世界并与原版逐一校验每个文件。耗时与正常生成相当。'''
 
 ["custom_none"]
 source = "140bedbf9c3f6d56"
 text = '''无'''
 
 ["custom_some"]
-source = "db3cb1c116f0a410"
-text = '''改动{count}项'''
+source = "d0798989b2773997"
+text = '''已改 {count} 项'''
 
 ["place.in_game"]
-source = "c1f197d6ae0cecc7"
-text = '''已在游戏中：{path}'''
+source = "803c2f1a3180e095"
+text = '''已安装：{path}'''
 
 ["place.kept"]
-source = "716eb5c10a97acc1"
-text = '''在生成器旁，不在游戏中'''
+source = "e78f740f4bb2b9dd"
+text = '''仅保存在资料库（未加入EU5）'''
 
 ["place.code_only"]
-source = "90b380decd0f7b8d"
-text = '''不在游戏中。加入时将根据代码重新生成（约{seconds}秒）。'''
+source = "37fe38cd89ff05aa"
+text = '''仅有代码（未安装；重建约需 {seconds} 秒）'''
 
 ["other_build"]
-source = "8da6ddee43ce8460"
-text = '''为游戏版本{made}生成；你的版本是{current}。加入时会为你的版本重新生成：同一代码在另一个版本上就是另一个世界。'''
+source = "69991961ba28b3bc"
+text = '''针对EU5 {made} 构建（当前安装：{current}）。重建将在当前版本上生成不同的世界。'''
+
+["other_build_checking"]
+source = "7f8b303fbbab3403"
+text = '''针对EU5 {made} 构建（当前安装：{current}）。正在检查已改动的游戏文件…'''
 
 ["other_build_same"]
-source = "bde12956110b557b"
-text = '''为游戏版本{made}生成；你的版本是{current}，而生成它所用的文件都没有变化，因此可以照常使用。'''
+source = "78b8e0fb8d452818"
+text = '''针对EU5 {made} 构建（当前安装：{current}）。相关游戏文件一致，可直接游玩。'''
 
 ["standalone"]
-source = "b6d7e4aa65dc2e7e"
-text = '''这个世界是一个完整的模组：在播放集中勾选它即可单独游玩。用“保存世界文件”来分享它的代码和地图集。'''
+source = "ae8521dc31fbc87e"
+text = '''独立模组：在播放集中启用即可游玩。使用“保存世界文件…”可分享给他人。'''
 
 ["add"]
-source = "c69a3dd1ca9d5040"
-text = '''加入游戏'''
+source = "8a5825d3e7dfe6c2"
+text = '''添加到游戏'''
 
 ["remove"]
-source = "b81efb13538fe4b9"
-text = '''从游戏中移除'''
+source = "a4212e11d6101d69"
+text = '''从游戏移除'''
 
 ["select_all_worlds"]
 source = "1fc9a387654d410f"
 text = '''全选'''
 
 ["selection_hint"]
-source = "b537ff237277d924"
-text = '''按住Ctrl点击可选择多个世界；按住Shift点击可选择一个范围。'''
+source = "2e69b86c6b20396f"
+text = '''Ctrl+点击可多选；Shift+点击可连选范围。'''
 
 ["selection_count"]
-source = "d5e9e37b3c98b203"
-text = '''已选{count}个 · 在游戏中{installed}个'''
+source = "84038ebfe357c2a0"
+text = '''已选 {count} 个 · 游戏中 {installed} 个'''
 
 ["remove_count"]
 source = "6c22a944e48e4042"
@@ -1499,16 +2699,16 @@ source = "9186f6da0ec3ba00"
 text = '''移除（{count}）'''
 
 ["remove_tip"]
-source = "53f9a900e9ce46ea"
-text = '''从EU5中移除所选模组。世界代码和图片会保留。'''
+source = "3fc712a931e95df6"
+text = '''从EU5移除所选模组，同时保留其世界代码与预览。'''
 
 ["remove_none"]
 source = "f639b98a2c61e291"
 text = '''请先选择一个已安装的世界。'''
 
 ["remove_no_profile"]
-source = "30c0c5ebcba942a8"
-text = '''请先在设置中选择EU5档案。'''
+source = "bd8cd8fa91298ba7"
+text = '''请先在“设置…”中指定EU5配置文件。'''
 
 ["delete_count"]
 source = "7376e41431243b45"
@@ -1519,8 +2719,8 @@ source = "22779a77f1c59d24"
 text = '''删除（{count}）…'''
 
 ["delete_tip"]
-source = "aa0346399fc89243"
-text = '''从库中删除所选世界，连同其保存的地图、备注、保留的模组文件和已安装的模组。'''
+source = "48b55b40f666a1e0"
+text = '''永久删除所选世界、预览、备注以及EU5中的对应模组。'''
 
 ["delete_none"]
 source = "faf90f6fb115dc7f"
@@ -1531,24 +2731,24 @@ source = "5bbd021f21ab2acf"
 text = '''删除{count}个世界？'''
 
 ["delete_many_question"]
-source = "8e07c808cd2bfc35"
-text = "要从库中永久删除这{count}个世界，并从EU5中移除其已安装的模组吗？它们保存的地图、备注和保留的模组文件都会被删除。\n\n{names}"
+source = "754007d4d7183c18"
+text = "确定从资料库永久删除这 {count} 个世界，并移除它们的EU5模组吗？备注、地图和模组文件都将丢失。\n\n{names}"
 
 ["batch_delete_failed"]
-source = "fdc1bce609452891"
-text = '''删除{done}个世界后，未能删除“{name}”：{message}'''
+source = "77a8c715a954c3df"
+text = '''已删除 {done} 个世界后，删除“{name}”失败：{message}'''
 
 ["batch_removed"]
-source = "1765dbfcf5b5a27a"
-text = '''所选模组已从EU5中移除。世界代码和图片已保留。'''
+source = "3b2eab288dc4fa67"
+text = '''已从EU5移除所选模组（代码与预览已保留）。'''
 
 ["batch_deleted"]
-source = "5725dcdf7e2643f3"
-text = '''所选世界已删除。'''
+source = "4a041ed0328a94e9"
+text = '''已删除所选世界。'''
 
 ["batch_cancelled"]
-source = "0c2f571551bfe2ad"
-text = '''已停止。列表显示的是已完成的改动。'''
+source = "7d85ee19f295a9fe"
+text = '''已停止。已经完成的操作已生效。'''
 
 ["open_folder"]
 source = "6a9084025c4bf3e1"
@@ -1559,8 +2759,8 @@ source = "49a0053f3b0d5045"
 text = '''复制代码'''
 
 ["like_this"]
-source = "c5ac52caf1b41abe"
-text = '''用这些设置新建世界'''
+source = "7053af30af9689bc"
+text = '''用此设置新建世界'''
 
 ["delete"]
 source = "c49b06b4c661ee22"
@@ -1571,16 +2771,16 @@ source = "522a787a83dddac3"
 text = '''删除这个世界？'''
 
 ["delete_question"]
-source = "fa99445b18d116c0"
-text = '''“{name}”将从游戏和生成器中移除。它的世界代码可以重新生成它。'''
+source = "efe8bd4fc497f6f7"
+text = '''确定将“{name}”从EU5移除并从资料库删除吗？日后仍可用其世界代码重新生成。'''
 
 ["task.add"]
-source = "d2d376a9e945a751"
-text = '''正在加入游戏…'''
+source = "ed1701889ef3ceb6"
+text = '''正在添加到游戏…'''
 
 ["task.remove"]
-source = "c191fce448827548"
-text = '''正在从游戏中移除…'''
+source = "e11da54eb0cbab64"
+text = '''正在从游戏移除…'''
 
 ["task.delete"]
 source = "43b5894c3e4e2b24"
@@ -1591,440 +2791,148 @@ source = "ec963ffc911b8401"
 text = '''正在检查…'''
 
 ["task_failed"]
-source = "b050917e5e3b9da2"
-text = "未能完成：{message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "失败：{message}\n\n{report_hint}"
 
 ["diagnostics"]
 source = "77d2c21988dc5725"
 text = '''保存诊断信息…'''
 
 ["diagnostics_tip"]
-source = "d177e924fcd6fb51"
-text = '''把生成器的日志以及关于本机、游戏和你的世界的报告打包成一个文件，用于报告错误。不会发送到任何地方；你的名字和文件夹会被隐去。'''
+source = "cd57728cdb18ab63"
+text = '''将日志以及系统/世界诊断信息保存为单个文件以便提交反馈。个人名称与路径会脱敏处理；不会自动上传任何内容。'''
 
 ["diagnostics_title"]
 source = "52fe7bd9f8dba9b9"
 text = '''保存诊断信息'''
 
 ["diagnostics_saved"]
-source = "ef867c11f7e5697d"
-text = "已保存。如有需要可以先查看一下，再附到你的报告中：\n{path}"
+source = "e4547416b6de5e09"
+text = "诊断信息已保存至：\n{path}"
 
 ["diagnostics_failed"]
-source = "ba28e35f48d96465"
-text = '''无法写入文件：{problem}'''
+source = "63a143193cd5af4f"
+text = '''无法保存诊断信息：{problem}'''
 
 ["stray_about"]
-source = "d3dcd2e05fba5145"
-text = '''生成器未能恢复此模组的库记录。它在游戏中的文件夹为 {folder}。其文件未被更改。'''
+source = "d65beedd45ebeb34"
+text = '''在 {folder} 发现未登记的EU5模组。其文件未作任何改动。'''
 
 ["tick_unknown"]
-source = "4a3bdf3a4d535241"
-text = '''请确认你的播放集中，RNW世界里只勾选了“{name}”。'''
+source = "f4265e3c47ab450f"
+text = '''请确保你的播放集中只启用了“{name}”这一个RNW世界。'''
 
 ["tick_self_untick"]
-source = "c63e9e7f0d7290fa"
-text = '''在你的播放集中勾选“{name}”，并取消勾选其他RNW世界。'''
+source = "4244d32160dcf0c0"
+text = '''请在你的播放集中启用“{name}”，并禁用其他RNW世界。'''
 
 ["tick_self"]
-source = "07849d445ea9ff7a"
-text = '''在你的播放集中勾选“{name}”。'''
+source = "844958628414054c"
+text = '''请在你的播放集中启用“{name}”。'''
 
 ["untick_others"]
-source = "bc66f4a33e6675ab"
-text = '''在你的播放集中取消勾选其他RNW世界。'''
+source = "5bac366928a78a7b"
+text = '''请在你的播放集中禁用其他RNW世界。'''
 
 ["playset_replaced"]
-source = "3697cb68566ee9ba"
-text = '''在你的播放集中，“{mod}”排在这个世界之后，并且含有与世界路径相同的文件，例如{files}。这样EU5会读取该模组的文件而不是世界的文件，新大陆可能到处都是黏土，地图模式也会是空的。请在加载顺序中把“{mod}”移到这个世界之前，或取消勾选它。'''
+source = "31da55b1ec546b58"
+text = '''“{mod}”在加载顺序中排在此世界之后，覆盖了共有文件（例如 {files}），可能导致到处出现黏土以及地图模式空白。请将“{mod}”移至此世界之前或将其禁用。'''
 
 ["playset_worlds"]
-source = "66b2a640b6014023"
-text = '''在你的播放集中勾选了不止一个RNW世界（另外还有{names}）。它们的文件会互相覆盖，因此新大陆可能出错，例如到处都是黏土、地图模式为空。'''
+source = "035db19174a58a0d"
+text = '''你的播放集中同时启用了多个RNW世界（包括 {names}）。它们的文件会互相冲突，可能破坏地图模式或使世界各地充满黏土。'''
+
+["playset_missing_scenario"]
+source = "d7eedfd332d282c1"
+text = '''需要 {mods}，但你当前的播放集中尚未启用它。请在加载顺序中于此世界之前启用 {mods}。'''
+
+["playset_scenario_order"]
+source = "cabc06ae18b06456"
+text = '''{mods} 排在此世界之后加载，会覆盖其开局配置与脚本。请在加载顺序中将 {mods} 移至此世界之前。'''
+
+["playset_scenario_conflict"]
+source = "733d4280531d8559"
+text = '''你当前的播放集中启用了 {mods}，但此世界适用于原版 1337 年。请禁用 {mods} 或重新生成兼容世界。'''
 
 ["next_fresh"]
-source = "26a83c991aa99660"
-text = '''在EU5中：{tick} 这会重新加载模组。然后开始一局1337年的新游戏。'''
+source = "8bb66d919d836998"
+text = '''在EU5中：{tick} 然后开始一局 1337 年新游戏。'''
+
+["next_fresh.year"]
+source = "fc8636efbf7c04c3"
+text = '''在EU5中：{tick} 然后开始一局 {year} 年新游戏。'''
 
 ["next_fresh_switch"]
-source = "d9bc2cd7b64f1d10"
-text = '''在EU5中切换到另一个播放集再切换回来，这会重新加载模组，然后开始一局1337年的新游戏。'''
+source = "cc8c5d9f617e7fed"
+text = '''在EU5中切换到另一个播放集再切回来以重新加载模组，然后开始一局 1337 年新游戏。'''
+
+["next_fresh_switch.year"]
+source = "54f55532d0ef56ad"
+text = '''在EU5中切换到另一个播放集再切回来以重新加载模组，然后开始一局 {year} 年新游戏。'''
 
 ["next_played"]
-source = "9ec3a8f4b480881a"
-text = '''启动EU5后你已经玩过一局，之后再开始另一个世界会导致游戏崩溃。请关闭EU5并重新启动。{tick} 然后开始一局1337年的新游戏。'''
+source = "55d924aa1b4e4cd8"
+text = '''你已在本次EU5会话中开过游戏；此时直接启动另一个世界会导致EU5崩溃。请重启EU5。{tick} 然后开始一局 1337 年新游戏。'''
+
+["next_played.year"]
+source = "7b6cd9d50814721b"
+text = '''你已在本次EU5会话中开过游戏；此时直接启动另一个世界会导致EU5崩溃。请重启EU5。{tick} 然后开始一局 {year} 年新游戏。'''
 
 ["next_start"]
 source = "2d8795764c63fcc4"
 text = '''启动EU5。{tick} 然后开始一局1337年的新游戏。'''
 
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''启动EU5。{tick} 然后开始一局{year}年的新游戏。'''
+
 ["next_unknown"]
-source = "41f10e1b14772e13"
-text = '''{tick} 然后，如果启动EU5以来还没开始过游戏，就切换到另一个播放集再切换回来，并开始一局1337年的新游戏；否则请先重启EU5。'''
+source = "7472ed25cf9ba79b"
+text = '''{tick} 若尚未开始对局，切换一次播放集即可重新加载模组；否则请先重启EU5，再开始一局 1337 年新游戏。'''
+
+["next_unknown.year"]
+source = "ddad70f218f67523"
+text = '''{tick} 若尚未开始对局，切换一次播放集即可重新加载模组；否则请先重启EU5，再开始一局 {year} 年新游戏。'''
 
 ["resources"]
-source = "e8929b864948ef37"
-text = '''{threads}个线程，可用内存{free} GiB'''
+source = "768ae5aa2344caae"
+text = '''{threads} 线程，{free} GiB 可用内存'''
 
 ["resources_unknown"]
 source = "e23f2106daf4e4b1"
 text = '''{threads}个线程'''
-
-["stage.load map"]
-source = "e537d733dce55d79"
-text = '''正在读取世界地图'''
-
-["stage.select canvas"]
-source = "08322653444624b8"
-text = '''正在选择要替换的区域'''
-
-["stage.vanilla reads"]
-source = "3c8b16be15157a3f"
-text = '''正在读取游戏数据'''
-
-["stage.vanilla geometry"]
-source = "cc40ae9da6352cab"
-text = '''正在测量游戏的地点'''
-
-["stage.vanilla localization keys"]
-source = "5d6474dd82c4cc82"
-text = '''正在收集游戏的文本键'''
-
-["stage.vanilla climate"]
-source = "c2ed6261d84dad20"
-text = '''正在学习游戏的气候'''
-
-["stage.vanilla material levels"]
-source = "c567e0e2d5b98350"
-text = '''正在学习游戏的地形材质'''
-
-["stage.vanilla natives"]
-source = "3426c314190a1c67"
-text = '''正在学习游戏的原住民'''
-
-["stage.generate world"]
-source = "e84556e6a019ab76"
-text = '''正在生成大陆、海洋和地势'''
-
-["stage.land character"]
-source = "94b500a5492c54ca"
-text = '''正在确定气候、地面与荒地'''
-
-["stage.settle coasts"]
-source = "e2cd040b59052112"
-text = '''正在为每段海岸设置港口'''
-
-["stage.water shapes"]
-source = "86189bc7022099c2"
-text = '''正在塑造海湾、海峡和洋流'''
-
-["stage.identities"]
-source = "e14e8033766d3d1b"
-text = '''正在为地点、区域和地区命名'''
-
-["stage.world checks"]
-source = "8d1bb38cef2ca390"
-text = '''正在检查完成的地图'''
-
-["stage.water textures"]
-source = "4ef7590b1b28e969"
-text = '''正在绘制水面和海岸'''
-
-["stage.biomes and rivers"]
-source = "4206b1f546140a20"
-text = '''正在生成植被与河流'''
-
-["stage.slot tables"]
-source = "c84fa407cadaa012"
-text = '''正在准备地形材质'''
-
-["stage.location rasters"]
-source = "f126e7af80e75f1c"
-text = '''正在绘制地点地图'''
-
-["stage.png encoding"]
-source = "ca6ff7403235db3e"
-text = '''正在压缩地图'''
-
-["stage.terrain decals"]
-source = "afccac1753249f1e"
-text = '''正在雕琢地形'''
-
-["stage.vegetation instances"]
-source = "3fa3e8fd70c4851a"
-text = '''正在种植树木和草地'''
-
-["stage.natives"]
-source = "de062b10c1938a64"
-text = '''正在建立原住民社会'''
-
-["stage.stories"]
-source = "097307f6b7fc3b67"
-text = '''正在编写故事与可成立国家'''
-
-["stage.atlas"]
-source = "7228f7d6a2926fda"
-text = '''正在为生成器绘制世界地图'''
-
-["stage.texts"]
-source = "f414224df1fa792b"
-text = '''正在写入名称、开局状态和脚本'''
-
-["stage.script remap"]
-source = "8549e7e97d5045a1"
-text = '''正在使游戏脚本适配新地图'''
-
-["stage.spline network"]
-source = "6114d5ba73b773c9"
-text = '''正在铺设道路'''
-
-["stage.selection cover"]
-source = "68b3317aa5e643cf"
-text = '''正在于国家选择界面隐藏新土地'''
-
-["stage.write files"]
-source = "083badfcd3605f57"
-text = '''正在写入模组文件'''
-
-["stage.land cells"]
-source = "f33f54aa6215d771"
-text = '''正在将陆地划分为地点'''
-
-["stage.sea cells"]
-source = "118e1ac752aabda4"
-text = '''正在将海洋划分为海域'''
-
-["stage.relief"]
-source = "74ea42c343487a9a"
-text = '''正在抬升山脉与河谷'''
-
-["stage.terrain"]
-source = "349511ebba803dea"
-text = '''正在构建地形'''
-
-["stage.candidates"]
-source = "2a892bfd45c8d0f3"
-text = '''正在绘制大陆草图'''
-
-["stage.install"]
-source = "a6e5d85ef9ce3cbc"
-text = '''正在把世界安装到你的档案中'''
-
-["stage.compare inputs"]
-source = "1fe1e92443638ab8"
-text = '''正在将游戏文件与生成这个世界时所用的文件比较'''
-
-["stage.waiting for the game"]
-source = "3796d1c0f7d512f6"
-text = '''正在等待游戏释放上一个世界：请在播放集中取消勾选并应用，或关闭游戏'''
-
-["error.code.prefix"]
-source = "a4ece9429a17cada"
-text = '''世界代码以{prefix}开头。'''
-
-["error.code.short"]
-source = "0dd5d68df589578a"
-text = '''世界代码太短。'''
-
-["error.code.typo"]
-source = "a95b743c53657352"
-text = '''世界代码有输入错误：校验值不匹配。'''
-
-["error.code.format"]
-source = "9faae2046129538f"
-text = '''此世界代码来自更新的或不同的生成器。'''
-
-["error.code.damaged"]
-source = "81cbea66ce059baa"
-text = '''世界代码中改动过的设置已损坏。'''
-
-["error.code.extra"]
-source = "342b6e6badd7c5fa"
-text = '''世界代码末尾有多余的数据。'''
-
-["error.code.characters"]
-source = "2114e3add9ec678c"
-text = '''世界代码中含有不可能出现在其中的字符。'''
-
-["error.destination.one"]
-source = "93130a85f7a96c32"
-text = '''请为世界只选择一个位置。'''
-
-["error.destination.outside"]
-source = "5463f7a655b549db"
-text = '''目标位置必须在游戏文件夹之外。'''
-
-["error.destination.folder"]
-source = "ad7b7c82ea68f13a"
-text = '''请为模组选择一个已存在的文件夹。'''
-
-["error.destination.exists"]
-source = "a64875e2c0f3edc3"
-text = '''{file}已存在。请为世界文件另选一个名称。'''
-
-["error.destination.profile"]
-source = "2f9f5b6d5619b37d"
-text = '''没有可以加入世界的档案。请选择一个档案，或不加入。'''
-
-["error.land_image.gone"]
-source = "e6b07cf126932f17"
-text = '''这个世界的陆地绘制在一张库中已不存在的图片上。请重新打开世界文件，或选择该图片，以生成世界。'''
-
-["error.check.no_record"]
-source = "28aeb84f6374f291"
-text = '''此世界没有复现记录，因此无法验证模组的原始内容。'''
-
-["error.check.bundle"]
-source = "c2284a0becacbcfe"
-text = '''库中这个世界的文件已不是生成它时的那些文件。'''
-
-["error.version.other_algorithm"]
-source = "ebc31764ab568e88"
-text = '''生成器{release}使用了与本生成器不同的算法来生成这个世界，因此它的版本不会落在同样的陆地上。请改为用相同的设置新建世界，或使用能生成原版世界的生成器{release}。'''
-
-["error.install.in_use"]
-source = "8f4e29768c251b73"
-text = '''游戏正在使用{mod}。请在播放集中取消勾选并应用，或关闭游戏。'''
-
-["error.pictures.missing"]
-source = "d3eddbbb04e82f93"
-text = '''{folder}的图片已丢失，因此无法更改它在游戏中的图片。'''
-
-["error.cover.missing"]
-source = "fd633ea58a7c310b"
-text = '''{folder}保存的国家选择遮盖已丢失。'''
-
-["error.picture.unwritten"]
-source = "17b62235c3b8c217"
-text = '''无法写入{folder}的图片。'''
-
-["error.transfer.bundle"]
-source = "3573ac4baa20047d"
-text = '''库中这个世界的文件已不再包含{name}，因此无法迁移。'''
-
-["error.transfer.no_mod"]
-source = "f0d89be22465b46d"
-text = '''此文件中没有模组。请把它作为世界文件打开。'''
-
-["error.transfer.no_record"]
-source = "5b8bd7b86c53e97e"
-text = '''此世界没有复现记录，因此无法验证其游戏文件。'''
-
-["error.transfer.have"]
-source = "3e1d33d97a5fc3cf"
-text = '''库中已有这个世界。请先删除它，再接收这份副本。'''
-
-["error.transfer.foreign"]
-source = "b48b43adec0095d1"
-text = '''文件中的模组不是由本生成器生成的。'''
-
-["error.transfer.other_game"]
-source = "d14c4889ee041877"
-text = '''这不是生成该世界时所用的游戏：其地图文件不同。请在这里根据代码重新生成世界。'''
-
-["error.transfer.no_listing"]
-source = "afc60f3999f87cc1"
-text = '''该文件没有列出游戏文件，因此无法与这个游戏核对。'''
-
-["error.transfer.changed"]
-source = "8dc1de34d02263d7"
-text = '''生成该世界时所用的游戏文件中有{count}个已发生变化，例如{names}。请在这里根据代码重新生成世界。'''
-
-["error.mask.unreadable"]
-source = "d9f075c4781b2514"
-text = '''无法读取图片（{error}）。'''
-
-["error.mask.size"]
-source = "80dca932e860d07b"
-text = '''图片尺寸为{width} × {height}。每边至少需要{side}像素，总计不超过{millions}百万像素。'''
-
-["error.mask.share"]
-source = "bf2f8fd0a968f2bc"
-text = '''图片中陆地占{share} %；一个世界需要{low} %到{high} %。白色为陆地，黑色为海洋。'''
-
-["error.mask.file"]
-source = "f05a267ab9f03342"
-text = '''无法读取{name}（{error}）。'''
-
-["error.mask.aspect"]
-source = "ec2c2a21a1b9bad6"
-text = '''图片的宽度是高度的{given}倍，而新大陆区域是{wanted}倍。请按此比例绘制，例如{width} × {height}像素。'''
-
-["error.fantasy.no_room"]
-source = "1ed07f2f4f3ceec4"
-text = '''奇幻大陆放不进该大陆的区域。请为这个大陆选择另一种世界类型，或换一个种子。'''
-
-["error.fantasy.cut"]
-source = "f20e42df61a3085a"
-text = '''这个种子的奇幻大陆超出了其图片的边缘。请换一个种子。'''
-
-["error.candidates.count"]
-source = "81923dac5a6dc04a"
-text = '''请选择1到{count}幅草图。'''
-
-["error.candidates.drawn"]
-source = "75f72c48760efe1b"
-text = '''草图需要生成的陆地。请先改回生成的陆地。'''
-
-["retry_new_seed"]
-source = "616e3b176052b958"
-text = '''使用新种子生成'''
-
-["generation_sea_error"]
-source = "59cda87b6dcfc08c"
-text = '''生成器无法为此世界构建一致的海洋。技术详情：{detail}'''
-
-["generation_file_error"]
-source = "9fb1e9710c36801b"
-text = '''无法读取或写入文件。请检查文件位置、权限和可用磁盘空间。技术详情：{detail}'''
-
-["generation_unsupported_build"]
-source = "c3ee42b149e54a2b"
-text = '''此版本的 Random New World 不支持已安装的 EU5 地图文件。请更新生成器或切换到受支持的 EU5 版本。'''
-
-["generation_unexpected_error"]
-source = "385c18532f5953e5"
-text = '''意外错误导致世界生成停止。技术详情：{detail}'''
-
-["generation_location_limit"]
-source = "8ef86c5ef04fbee6"
-text = '''此世界有 {count} 个地点，超过了 {limit} 的安全上限。请在高级设置中增大陆地或海洋地点的大小，或尝试其他种子。'''
-
-["generation_river_error"]
-source = "7983d60076c0a425"
-text = '''生成器无法为此世界绘制有效的河流网络。技术详情：{detail}'''
 
 ["layer.population"]
 source = "5b828861aec15d60"
 text = '''人口'''
 
 ["layer.population.tip"]
-source = "4249dc47babb25f8"
-text = '''每个地点的居住人数：越暗越少，越亮越多。'''
+source = "381725bab8bba0be"
+text = '''各地点人口密度：越暗越少，越亮越多。'''
 
 ["layer.climate"]
 source = "b56901697f36e278"
 text = '''气候'''
 
 ["layer.climate.tip"]
-source = "4ab9b6c4836b8d1e"
-text = '''每个地点的气候，从极地到热带。'''
+source = "e5541040fd3c7c91"
+text = '''从极地到热带的各地点气候。'''
 
 ["layer.terrain"]
 source = "5dd6e0396c9df27d"
 text = '''地形'''
 
 ["layer.terrain.tip"]
-source = "c718bc88486586ab"
-text = '''平原、丘陵、高原、山地和湿地。'''
+source = "d616240446984345"
+text = '''平地、丘陵、高原、山地与湿地。'''
 
 ["layer.areas"]
 source = "2d36715a6cc6b6dd"
 text = '''区域'''
 
 ["layer.areas.tip"]
-source = "496b18aa8214e795"
-text = '''地点所归属的区域；区域交界处有线。'''
+source = "a61262a5563d526b"
+text = '''汇集若干地点的地理区域。'''
 
 ["found.area"]
 source = "024dc204d7ba77a8"
@@ -2047,15 +2955,15 @@ source = "a52ace420f2175d0"
 text = '''全部'''
 
 ["library.in_game"]
-source = "63734772475c67a9"
-text = '''在游戏中'''
+source = "88a30612baf9a37b"
+text = '''游戏中'''
 
 ["library.empty"]
-source = "066e3f9c76822999"
-text = '''还没有世界。生成一个，或打开世界文件。'''
+source = "f6af7a09d9929da2"
+text = '''还没有世界。点击生成或打开一个世界文件。'''
 
 ["library.no_match"]
-source = "abdf411206f82768"
+source = "71eb87909b793108"
 text = '''没有匹配的世界。'''
 
 ["library.clear"]
@@ -2095,28 +3003,28 @@ source = "74a883a037bc227f"
 text = '''设置'''
 
 ["shortcut.paste"]
-source = "a0cbac928b377e75"
-text = '''在任意位置粘贴世界代码'''
+source = "9f497e05b0d8ad19"
+text = '''粘贴世界代码'''
 
 ["shortcut.library"]
-source = "385e50bf636176ea"
-text = '''在库中移动'''
+source = "ac487f6ff00ccb0f"
+text = '''浏览资料库'''
 
 ["shortcut.lenses"]
 source = "7f6a5f50bb078b85"
 text = '''地图图层'''
 
 ["shortcut.zoom"]
-source = "124bf74cb076cc32"
-text = '''放大、缩小、适应地图'''
+source = "866d89445766a3f3"
+text = '''缩放／适应地图'''
 
 ["shortcut.overlays"]
-source = "d7e93e32dd9de6fb"
-text = '''地图上的名称和国界'''
+source = "8eb4f17dc23beb30"
+text = '''切换地名与边界'''
 
 ["shortcut.clear"]
-source = "4788a6fce18c48bd"
-text = '''取消地图上的选择'''
+source = "cea4d2e010b8fd52"
+text = '''清除选择'''
 
 ["settings.theme"]
 source = "3907fa7f80722a6f"
@@ -2138,25 +3046,105 @@ text = '''浅色'''
 source = "5d4e04e358a3f535"
 text = '''未知之地'''
 
+["settings.experimental"]
+source = "6c39e69019727335"
+text = '''实验性功能'''
+
+["settings.experimental.about"]
+source = "0affbc53dceaabe4"
+text = '''尚未完成的功能，后续版本中可能会改动或移除。'''
+
+["epoch.title"]
+source = "0d4593739cca99b9"
+text = '''算法纪元'''
+
+["epoch.about"]
+source = "774a88a1e8b941a2"
+text = '''使用早期算法生成世界，使旧版代码仍能还原相同地理。'''
+
+["epoch.choice"]
+source = "874b582be5fc8886"
+text = '''纪元{epoch}：版本{release}'''
+
+["epoch.choice.current"]
+source = "c6e08c48fe5cc9f5"
+text = '''纪元{epoch}：版本{release}（当前）'''
+
+["epoch.followed"]
+source = "446c4afa7274e398"
+text = '''来自版本 {release} 的代码：使用纪元 {epoch} 以还原原始结果。'''
+
+["epoch.unavailable"]
+source = "ec66b0493826b0e8"
+text = '''纪元 {epoch} 不可用（支持：{first}–{last}）。'''
+
+["settings.classic_window"]
+source = "e95e76b5102b5598"
+text = '''使用经典窗口'''
+
+["settings.classic_window.about"]
+source = "bfcaf89efc49f384"
+text = '''下次启动时生效。现代窗口无法打开时也会自动改用它。'''
+
+["panes.library"]
+source = "c5ac46db4284d33f"
+text = '''切换资料库面板'''
+
+["panes.inspector"]
+source = "0e89ce36362fba81"
+text = '''切换检视面板'''
+
 ["forge.drawn"]
-source = "8e6fcbccb2f17d49"
-text = '''本次抽到：{type}。新种子会重新抽取。'''
+source = "70f540dbe6c4fa50"
+text = '''抽取类型：{type}。更换种子将重新抽取。'''
 
 ["dock.budget"]
 source = "95c61170318a2851"
 text = '''地点'''
 
 ["dock.forging"]
-source = "99756b11702a3e59"
+source = "703b17df62241807"
 text = '''正在生成世界…'''
 
+["progress.phase_of"]
+source = "671f436a02efdf7b"
+text = '''第 {number} 阶段，共 {count} 个'''
+
+["progress.steps_tip"]
+source = "5bcb94c83c7f58e9"
+text = '''当前阶段已完成的步骤'''
+
+["progress.state.done"]
+source = "a4c3ed04a95a3da1"
+text = '''已完成'''
+
+["progress.state.running"]
+source = "c071cf5f5ed6f884"
+text = '''进行中'''
+
+["progress.state.partial"]
+source = "d1955376acc00a8a"
+text = '''部分完成，等待中'''
+
+["progress.state.waiting"]
+source = "80cfa3e7f28dde4d"
+text = '''等待中'''
+
 ["dock.open_world"]
-source = "a8243d8157edb905"
+source = "888e87cec8777630"
 text = '''打开世界'''
 
 ["candidates.use"]
-source = "aae71e996aabed80"
+source = "96b6461555d7d997"
 text = '''使用此大陆'''
+
+["candidates.chosen"]
+source = "57fd7a0cf33f2666"
+text = '''已选'''
+
+["candidates.queued"]
+source = "661ff40a07e037bb"
+text = '''队列中'''
 
 ["stat.countries"]
 source = "e45d4cbade71ec65"
@@ -2179,59 +3167,59 @@ source = "34d38cc16d524dd7"
 text = '''陆地地点'''
 
 ["stat.locations"]
-source = "2b72d3517e051498"
-text = '''含海洋和湖泊共 {count}'''
+source = "855857a7483f9875"
+text = '''含海洋与湖泊共 {count}'''
 
 ["world.terra_incognita"]
 source = "c151b299877b72b0"
 text = '''未知之地'''
 
 ["world.versions_intro"]
-source = "659fa904ea0ef96e"
-text = '''版本保留这片大陆，只重新生成其中一部分。版本在库中列于其世界之下。'''
+source = "1892a063f3f3e5b3"
+text = '''保留此大陆并仅重新生成其中一部分，从而创建新版本。各版本会收拢显示在原世界之下。'''
 
 ["world.like_tip"]
-source = "8e527b1ee5bf78cb"
-text = '''以此世界的类型和设置、新的种子打开一个新世界。'''
+source = "5652eacc0c641177"
+text = '''换一个新种子复制此世界的类型和设置。'''
 
 ["world.undo_tip"]
-source = "c210c5be0859b53b"
-text = '''回到此版本所基于的版本。'''
+source = "24eac0b0b5def2e9"
+text = '''恢复产生此世界的上一版本。'''
 
 ["compare.linked"]
-source = "ce0303d2209dd81a"
-text = '''同步移动'''
+source = "e6547d6097e0770e"
+text = '''同步视角'''
 
 ["map.loading"]
-source = "a1c8685cea230a2c"
-text = '''正在展开地图集…'''
+source = "7c8befec7864d8ef"
+text = '''正在载入地图…'''
 
 ["map.political"]
 source = "95f628f9473e39cd"
 text = '''国界'''
 
 ["map.labels"]
-source = "c3b29e6eef2cc49b"
-text = '''名称'''
+source = "934b8899c3d918d4"
+text = '''地名标签'''
 
 ["map.locations"]
-source = "c07bab24e0e4b905"
-text = '''放大时显示地点边界'''
+source = "cd23e014f8e23b2a"
+text = '''地点边界（放大后显示）'''
 
 ["map.copy_view"]
-source = "ca4d11c8805190b1"
-text = '''将此视图复制为图片'''
+source = "e7beaee10024f3d9"
+text = '''将当前画面复制为图片'''
 
 ["map.copied"]
-source = "994104d88d448af5"
-text = '''视图已复制到剪贴板。'''
+source = "ca17d39e1cbe43f8"
+text = '''已将当前画面复制到剪贴板。'''
 
 ["map.focus"]
 source = "ad6b25be8a5b09fb"
 text = '''仅地图'''
 
 ["map.fit"]
-source = "cca7aec3cf35006e"
+source = "7d3b4216b4d1d4ce"
 text = '''适应地图'''
 
 ["map.zoom_in"]
@@ -2243,40 +3231,24 @@ source = "bc7b631a689b45ca"
 text = '''缩小'''
 
 ["map.minimap"]
-source = "abc938e8f3734fc6"
-text = '''概览：点击即可前往'''
+source = "0dd0d41412c77367"
+text = '''小地图：点击跳转'''
 
 ["map.clear"]
 source = "83b12c2216efb4fd"
 text = '''清除'''
 
 ["map.no_results"]
-source = "eb1fa11281bc28f6"
-text = '''未找到。'''
+source = "c9a4ff4843dbab2b"
+text = '''无结果。'''
 
 ["map.showing"]
 source = "2a5f7a682264ac8f"
 text = '''正在显示 {name}'''
 
 ["map.legend_hint"]
-source = "e7c0b115f7a8cf13"
-text = '''单击条目只显示该项，双击前往该处。单击地点可固定其信息卡。'''
-
-["panes.library"]
-source = "f2850dc48434e9b5"
-text = '''显示或隐藏库'''
-
-["panes.inspector"]
-source = "2fdf9228ab318654"
-text = '''显示或隐藏侧边栏'''
-
-["candidates.chosen"]
-source = "c6da331eadbee0e2"
-text = '''已选'''
-
-["candidates.queued"]
-source = "bf8188fd11de8976"
-text = '''已在队列中'''
+source = "b1efcb151ae67891"
+text = '''单击独显，双击聚焦。点击地点即可固定详情卡片。'''
 
 ["map.tribes"]
 source = "5ba6198f78ffedef"
@@ -2287,28 +3259,8 @@ source = "fa27b2a2c46e563f"
 text = '''显示部落'''
 
 ["map.show_tribes_tip"]
-source = "f44b63a2f6a8c558"
-text = '''部落也是国家，但游戏的政治地图不为它们着色；除非勾选此项，这张地图也一样。'''
-
-["settings.classic_window"]
-source = "d20a1931880987ab"
-text = '''使用经典窗口'''
-
-["settings.classic_window.about"]
-source = "ab220ff06d3f952f"
-text = '''下次启动时生效。新窗口无法打开时，也会自动打开经典窗口。'''
-
-["other_build_checking"]
-source = "d55536ad2a070ed9"
-text = '''为游戏版本 {made} 制作；你的版本是 {current}。正在将制作它所用的文件与游戏文件进行比较…'''
-
-["group.resources"]
-source = "e89b30aa1dc30a6a"
-text = '''资源'''
-
-["group.resources.about"]
-source = "fc2206254ef4d13c"
-text = '''相对分布权重：1×使用原版频率，0移除该资源。气候和地形仍会影响分布。增加一种资源会减少其他资源可占据的地点，但不改变每个地点的产量。如果某个地点没有适合的已启用资源，生成将停止。'''
+source = "d047bccec44823bf"
+text = '''在政治地图上显示部落（默认与EU5一致，保持隐藏）。'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
@@ -2334,6 +3286,14 @@ text = '''蜂蜡'''
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''骆驼'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
 text = '''辣椒'''
@@ -2350,6 +3310,14 @@ text = '''黏土'''
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''丁香'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
 text = '''煤炭'''
@@ -2363,6 +3331,14 @@ source = "527859c0ad13e24c"
 text = '''可可'''
 
 ["control.resources.cocoa.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''咖啡'''
+
+["control.resources.coffee.about"]
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
@@ -2387,6 +3363,14 @@ source = "bffa19d72a210421"
 text = '''染料'''
 
 ["control.resources.dyes.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''大象'''
+
+["control.resources.elephants.about"]
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
@@ -2419,6 +3403,14 @@ source = "db0e2c9d6e0a5bcb"
 text = '''毛皮'''
 
 ["control.resources.fur.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''马匹'''
+
+["control.resources.horses.about"]
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
@@ -2510,11 +3502,51 @@ text = '''汞'''
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''杂谷'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''橄榄'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''胡椒'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
 ["control.resources.potato"]
 source = "c0db23fce130033e"
 text = '''马铃薯'''
 
 ["control.resources.potato.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''稻米'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''藏红花'''
+
+["control.resources.saffron.about"]
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
@@ -2542,11 +3574,35 @@ text = '''沙'''
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''丝绸'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
 text = '''石料'''
 
 ["control.resources.stone.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''糖'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''茶叶'''
+
+["control.resources.tea.about"]
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
@@ -2566,11 +3622,27 @@ text = '''烟草'''
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''小麦'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
 text = '''野味'''
 
 ["control.resources.wild_game.about"]
+source = "315ae64b7c4b8091"
+text = '''相对于原版的分布权重。设为0可移除此资源。'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''葡萄酒'''
+
+["control.resources.wine.about"]
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
 
@@ -2581,58 +3653,6 @@ text = '''羊毛'''
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
 text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["type.wall"]
-source = "e302f89b5d80c74c"
-text = '''高墙'''
-
-["type.wall.about"]
-source = "ca86859f0c629220"
-text = '''笔直南北延伸的大陆，带有山脉和两侧陆地。允许断裂时，程序生成的海岸可能形成岛屿和狭窄海峡。'''
-
-["group.wall"]
-source = "e302f89b5d80c74c"
-text = '''高墙'''
-
-["control.new_world.wall_width_permille"]
-source = "7587d042711fcdc6"
-text = '''高墙宽度'''
-
-["control.new_world.wall_width_permille.about"]
-source = "ed46ede2804adb86"
-text = '''最大宽度占生成区域的比例。高墙先从陆地总量中分得自己的陆地：越宽，留给两侧大陆的就越少，最宽时只剩几座岛屿。'''
-
-["control.new_world.wall_position_permille"]
-source = "0dd527cf2049760f"
-text = '''高墙位置'''
-
-["control.new_world.wall_position_permille.about"]
-source = "e24180840c880c30"
-text = '''从西到东的位置。高墙会绕开挡路的受保护岛屿。'''
-
-["control.new_world.wall_coast_permille"]
-source = "8b5e30417714cb5b"
-text = '''海岸曲折度'''
-
-["control.new_world.wall_coast_permille.about"]
-source = "baf46134e0eb032f"
-text = '''笔直大陆带内海湾、岛屿和海岸变化的强度。'''
-
-["control.new_world.wall_ridge_permille"]
-source = "2b3a0d92299882f8"
-text = '''纵向山脉'''
-
-["control.new_world.wall_ridge_permille.about"]
-source = "9951cccbe63b5be5"
-text = '''纵向山脉的高度。'''
-
-["control.new_world.wall_allow_gaps"]
-source = "e0a2ff291ed6da8a"
-text = '''允许高墙断裂'''
-
-["control.new_world.wall_allow_gaps.about"]
-source = "0f6122a6366c9748"
-text = '''允许密度场形成岛屿和海上通道。关闭后确保陆地核心连续。陆地量、尺度和海岸曲折度共同决定结果。'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2650,13 +3670,21 @@ text = '''没有历史记录'''
 source = "2a7607c61f61ac9a"
 text = '''1337年的社会'''
 
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''{year}年的社会'''
+
 ["history.chronicle"]
 source = "619aad1b467af62e"
 text = '''编年史'''
 
 ["history.relations"]
-source = "73afc5e500f85168"
-text = '''首日的好感'''
+source = "a885c12813f7d704"
+text = '''开局好感'''
+
+["history.inheritance"]
+source = "b849349447d50508"
+text = '''共同传承'''
 
 ["history.opinion_of"]
 source = "e25fa64eb57a9783"
@@ -2670,10 +3698,6 @@ text = '''{label}：{value}'''
 source = "3236a8e2d23dd88d"
 text = '''{label}：{value}，每年{fade}'''
 
-["history.inheritance"]
-source = "b849349447d50508"
-text = '''共同传承'''
-
 ["history.position"]
 source = "6e84a2549a8d07f3"
 text = '''政府：{government} · 国家等级：{rank}'''
@@ -2681,6 +3705,10 @@ text = '''政府：{government} · 国家等级：{rank}'''
 ["history.axis"]
 source = "12851adbf1ec80f5"
 text = '''{axis}：{value} — {cause}（{year}年）'''
+
+["history.axis_plain"]
+source = "cfa7580b1f341b1c"
+text = '''{axis}：{value}'''
 
 ["history.shared"]
 source = "90a4d2b24076176a"
@@ -2710,34 +3738,6 @@ text = '''神圣中心'''
 source = "5d47364eeea86569"
 text = '''分裂之国'''
 
-["control.natives.turbulence_permille"]
-source = "c767486ed60a9a9f"
-text = '''历史动荡'''
-
-["control.natives.turbulence_permille.about"]
-source = "d0afc69ea72a3585"
-text = '''战役开始前三个世纪中冲突与政治变革发生的频率。'''
-
-["quick.turbulence"]
-source = "c767486ed60a9a9f"
-text = '''历史动荡'''
-
-["quick.turbulence.about"]
-source = "b046a1ac8e49ed3e"
-text = '''1337年以前的冲突与政治变革。'''
-
-["quick.turbulence.calm"]
-source = "38f6b83e2dc175c7"
-text = '''平静'''
-
-["quick.turbulence.varied"]
-source = "bceec6185b968230"
-text = '''多变'''
-
-["quick.turbulence.turbulent"]
-source = "434f9e629dbfd65a"
-text = '''动荡'''
-
 ["history.ambitions"]
 source = "492aaf62e6d759a9"
 text = '''非凡民族'''
@@ -2747,12 +3747,20 @@ source = "f195b96c0634604c"
 text = '''{kind} — {name}：{status}'''
 
 ["history.fulfilled"]
-source = "8b645141dcc543ea"
-text = '''已形成并延续至1337年'''
+source = "f684da8370ee5bc4"
+text = '''成立并存续至 1337 年'''
+
+["history.fulfilled.year"]
+source = "4ca3ec2cce71bbde"
+text = '''成立并存续至 {year} 年'''
 
 ["history.unfulfilled"]
 source = "c543015c03639056"
 text = '''未延续至1337年'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''未延续至{year}年'''
 
 ["history.tab_place"]
 source = "e9463dccf0541a97"
@@ -2771,28 +3779,32 @@ source = "d3e1c5f8a6e240fc"
 text = '''起源'''
 
 ["history.society_note"]
-source = "0f75fb9aa278d855"
-text = '''此国在1337年的政府、国家等级与社会价值观，按游戏所示显示，并附上最后塑造每项价值的事件。'''
+source = "7a6ea9517b85f2ac"
+text = '''1337年的政体、等级与社会价值观，以及塑造每项价值观的最近事件。'''
+
+["history.society_note.year"]
+source = "4e84650cc3509bee"
+text = '''{year}年的政体、等级与社会价值观，以及塑造每项价值观的最近事件。'''
 
 ["history.chronicle_note"]
-source = "17ea9dc671533b54"
-text = '''已记载的最重要事件，由早到晚排列。'''
+source = "f129c4b02712cccf"
+text = '''已记录的主要事件，由早到晚排列。'''
 
 ["history.relations_note"]
-source = "76c4fb4081f48673"
-text = '''此国在首日对其他国家的好感，按游戏列出的方式逐行显示：来自其条约的好感与来自其记载往事的好感。文化、宗教、语言、边境等方面的好感由游戏自行加上。'''
+source = "822f8fe627195ea1"
+text = '''源自条约与过往事件的对他国开局评价。EU5 还会叠加文化、宗教、语言与接壤修正。'''
 
 ["history.total"]
-source = "f54034f796df436e"
-text = '''这些行的总和'''
+source = "c9b3c38247f744e1"
+text = '''总计'''
 
 ["history.yearly"]
 source = "c2cfadc6d1ca33f4"
 text = '''每年{value}'''
 
 ["history.no_relations"]
-source = "4d17010a44cc790c"
-text = '''开局时未设定对其他国家的好感'''
+source = "c6a1adb0b7f5e0fb"
+text = '''开局时无预设关系'''
 
 ["history.owner_changes"]
 source = "773a7e5592ff2b8d"
@@ -2803,1441 +3815,433 @@ source = "e3ba2b95c8ba182b"
 text = '''社会价值观'''
 
 ["history.no_values"]
-source = "07535fe0c5f92f75"
-text = '''这个世界创建于记录社会价值观之前。创建新世界即可查看。'''
+source = "7935448198a18dd3"
+text = '''此较早版本的世界未记录社会价值观。生成新世界即可查看。'''
 
-["fact.development"]
-source = "21b6a798321a49f7"
-text = '''发展度'''
+["stage.load map"]
+source = "c3c8d6e2bb97a2e2"
+text = '''正在读取世界地图'''
 
-["history.axis_plain"]
-source = "cfa7580b1f341b1c"
-text = '''{axis}：{value}'''
+["stage.select canvas"]
+source = "4a7cc040e52b97aa"
+text = '''正在选定生成区域'''
 
-["randomize_settings"]
-source = "98f6600015a0966d"
-text = '''重新随机设置'''
+["stage.vanilla reads"]
+source = "b9327494f72495c4"
+text = '''正在读取游戏数据'''
 
-["randomize_settings.about"]
-source = "d6b934034f73e359"
-text = '''保留种子，重新随机选择世界类型和高级设置。'''
+["stage.vanilla geometry"]
+source = "af233fb6b95cf902"
+text = '''正在测量游戏地点'''
 
-["type.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
+["stage.vanilla localization keys"]
+source = "366f1e6b5b9cdd41"
+text = '''正在收集本地化键名'''
 
-["type.omerika.about"]
-source = "6ac6e66a11361f4c"
-text = '''熟悉的新世界，焕然重塑。总体形状相同，地理却截然不同。'''
+["stage.vanilla climate"]
+source = "befc8c25abd6bde8"
+text = '''正在读取游戏气候'''
 
-["type.fantasy"]
-source = "8bed700ef887c9fc"
-text = '''奇幻大陆'''
+["stage.vanilla material levels"]
+source = "5d79fb70547b7e3a"
+text = '''正在读取地形材质'''
 
-["type.fantasy.about"]
-source = "8e0f9ceb0aa05cc6"
-text = '''为这个世界创造的大陆，拥有手绘奇幻地图般曲折的海岸、内海和岛链，并以区域能容纳的最大尺寸放置。创造它大约需要半分钟。'''
-
-["group.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
-
-["control.new_world.template_permille"]
-source = "0b66c7a3f44045a2"
-text = '''与美洲的相似度'''
-
-["control.new_world.template_permille.about"]
-source = "f4883b0dfd38fb42"
-text = '''陆地在多大程度上遵循真实美洲的布局：北美洲与南美洲由地峡相连。数值低时只留下隐约的影子，数值高时则保留各大陆的位置与大小。无论取何值，海岸线、海洋、山脉与河流都是全新生成的。'''
-
-["group.fantasy"]
-source = "da326d0857320633"
-text = '''奇幻大陆'''
-
-["control.new_world.fantasy_permille"]
-source = "7843a803a4841364"
-text = '''奇幻轮廓'''
-
-["control.new_world.fantasy_permille.about"]
-source = "2bdc643024186504"
-text = '''为大陆赋予为这个世界创造的奇幻大陆的轮廓：曲折的海岸、内海、岛链。低数值只是略有暗示；在 100 % 时海岸沿着轮廓走。陆地多少仍由世界类型决定，因此岛屿仍是岛屿，并聚集在轮廓之内。创造它大约需要半分钟。'''
+["stage.vanilla natives"]
+source = "c56a43027f7a420e"
+text = '''正在读取原住民设置'''
 
 ["stage.vanilla Americas"]
-source = "ccb3c0aa64b52c69"
-text = '''正在读取游戏原有的美洲'''
-
-["control.new_world.keep_geography"]
-source = "e0e1cb42b1884575"
-text = '''保留真实的美洲'''
-
-["control.new_world.keep_geography.about"]
-source = "8a604db947b5994e"
-text = '''仅生成民族'''
-
-["control.new_world.keep_geography.info"]
-source = "d0a8d4ea574a2dbe"
-text = '''美洲完全保持游戏所绘的样子：不会生成或更改任何陆地、海岸、地势、河流或地点。只生成其中的民族：国家、文化、宗教、历史、法律以及1337年的其余社会。陆地、海洋、地图和资源设置不适用，美洲在大厅中也不会被遮盖。'''
-
-["error.candidates.real"]
-source = "50020d09ce8b62af"
-text = '''保留真实美洲的世界没有可供勾画的陆地。'''
-
-["part.resources.real"]
-source = "231a7f1347ab9b86"
-text = '''保留真实美洲的世界使用游戏原有的资源，没有可重新生成的内容。'''
-
-["editor.open"]
-source = "60c0db7d7b3fb78e"
-text = '''陆地编辑器…'''
-
-["editor.open_tip"]
-source = "e63d89cd7f4d5b7c"
-text = '''选择世界所生成大陆的陆地：自己绘制，从现成的陆地或草绘的大陆开始，或带来您自己的图片。地形分六种类型绘制，生成器会告诉您它将如何处理。'''
-
-["editor.edit"]
-source = "ea532e98dc1718e8"
-text = '''在编辑器中编辑'''
-
-["editor.title"]
-source = "741fe99063eb5947"
-text = '''陆地编辑器'''
-
-["editor.preparing"]
-source = "6441bdcfc20faf2a"
-text = '''正在从游戏地图中截取区域…'''
-
-["editor.preparing_hint"]
-source = "ca7f1740121d3e8d"
-text = '''首次需要几秒钟；区域会被保存，供下次使用。'''
-
-["editor.loading"]
-source = "2efe6cdfe991fab2"
-text = '''正在打开画布…'''
-
-["editor.failed"]
-source = "b53dd0415d3a2754"
-text = '''无法截取区域。'''
-
-["editor.close"]
-source = "7d9eb7acb13e2462"
-text = '''关闭'''
-
-["editor.cancel"]
-source = "19766ed6ccb2f4a3"
-text = '''取消'''
-
-["editor.use"]
-source = "9648de1d008135aa"
-text = '''使用此陆地'''
-
-["editor.use_tip"]
-source = "5a6f463f3eabadac"
-text = '''在此图上生成新世界。'''
-
-["editor.use_blocked"]
-source = "4393eab3f2421076"
-text = '''生成器还无法用此图生成世界；请查看右侧的说明。'''
-
-["editor.used"]
-source = "db3bfb4ad32023c6"
-text = '''新世界将在您绘制的陆地上生成。'''
-
-["editor.undo"]
-source = "a8283ade31856f71"
-text = '''撤销'''
-
-["editor.redo"]
-source = "74273989b0966e23"
-text = '''重做'''
-
-["editor.zoom_in"]
-source = "0e47f09a748fa132"
-text = '''放大'''
-
-["editor.zoom_out"]
-source = "bc7b631a689b45ca"
-text = '''缩小'''
-
-["editor.zoom_fit"]
-source = "ea7e755a18d06161"
-text = '''显示整个画布'''
-
-["editor.zoom_100"]
-source = "74cdbe70e394d004"
-text = '''实际大小'''
-
-["editor.layer.drawing"]
-source = "4f6d08084be4e7c3"
-text = '''显示您的绘图'''
-
-["editor.layer.americas"]
-source = "844e366e5c8b4303"
-text = '''显示游戏原有的陆地'''
-
-["editor.layer.islands"]
-source = "dcc743a8b7be8c94"
-text = '''显示旧世界的岛群'''
-
-["editor.layer.margin"]
-source = "2561d8bdb9cffdbd"
-text = '''显示海岸边距：画在斜线带中的陆地将被舍弃'''
-
-["editor.tools"]
-source = "ea93d6a262ecb87a"
-text = '''工具'''
-
-["editor.tool.brush"]
-source = "8624ca0fcb3cd60d"
-text = '''画笔'''
-
-["editor.tool.eraser"]
-source = "a2d596894428c75f"
-text = '''橡皮（清除图层内容）'''
-
-["editor.tool.fill"]
-source = "033955d469b620d6"
-text = '''填充'''
-
-["editor.tool.line"]
-source = "d7852cd0d2453e8c"
-text = '''直线'''
-
-["editor.tool.rectangle"]
-source = "0306996228eb0b74"
-text = '''矩形'''
-
-["editor.tool.ellipse"]
-source = "cb1ee8cb964f2362"
-text = '''椭圆'''
-
-["editor.tool.pan"]
-source = "d6dda48073e6dc99"
-text = '''移动视图（或按住空格键）'''
-
-["editor.kinds"]
-source = "5c0153fc3e0e213b"
-text = '''绘制内容'''
-
-["editor.kind.sea"]
-source = "76b3af333dbac074"
-text = '''海洋'''
-
-["editor.kind.land"]
-source = "b6baff9358ddd8f7"
-text = '''陆地'''
-
-["editor.kind.mountains"]
-source = "0e9b3aa04e8a8308"
-text = '''山脉'''
-
-["editor.kind.highlands"]
-source = "42d6fd618932575d"
-text = '''高地'''
-
-["editor.kind.lowlands"]
-source = "778543d86246f062"
-text = '''低地'''
-
-["editor.kind.lake"]
-source = "52082793941524be"
-text = '''湖泊'''
-
-["editor.kind.sea.tip"]
-source = "a86d66f0f24d1603"
-text = '''开阔水域；它会盖住下方图层的陆地，因此能开出海湾和海峡'''
-
-["editor.kind.land.tip"]
-source = "e77b3a7d1c538203"
-text = '''普通陆地：地形由生成器决定'''
-
-["editor.kind.mountains.tip"]
-source = "44baa0d7d37d4080"
-text = '''山脉：此处会隆起山脉或高峰'''
-
-["editor.kind.highlands.tip"]
-source = "fb3aa629b9575d2e"
-text = '''高地：丘陵和高原'''
-
-["editor.kind.lowlands.tip"]
-source = "f06314b33fa64e13"
-text = '''低地：平原和山谷'''
-
-["editor.kind.lake.tip"]
-source = "01b55f279084d7a6"
-text = '''湖泊：被陆地环绕的水域'''
-
-["editor.size"]
-source = "1af851907331c0ed"
-text = '''大小'''
-
-["editor.on_ground"]
-source = "7a8e3dd0a4a2ad04"
-text = '''地形仅画在陆地上'''
-
-["editor.on_ground_tip"]
-source = "41ac105fdb5a4f78"
-text = '''山脉、高地和低地只会画在陆地上，不会画在海洋或湖泊上。'''
-
-["editor.filled"]
-source = "9c51d32381e7a045"
-text = '''填充图形'''
-
-["editor.hint"]
-source = "c5e54f5fab5d526a"
-text = '''用画笔涂画陆地，或从右侧的现成陆地开始。'''
-
-["editor.start"]
-source = "8d974ef2c7a013ca"
-text = '''将陆地添加为图层'''
-
-["editor.reroll"]
-source = "fe223c925f14f43e"
-text = '''重新生成'''
-
-["editor.reroll_tip"]
-source = "8c964ee81520b48b"
-text = '''为每个现成陆地生成另一种形状'''
-
-["editor.preset.supercontinent"]
-source = "2bcaef12e98803f1"
-text = '''超大陆'''
-
-["editor.preset.two_continents"]
-source = "3934912d7a602cf6"
-text = '''两块大陆'''
-
-["editor.preset.three_continents"]
-source = "1753319a67b38b62"
-text = '''三块大陆'''
-
-["editor.preset.archipelago"]
-source = "875b7406b52b0fa2"
-text = '''群岛'''
-
-["editor.preset.island_chain"]
-source = "454d9384b30e78e4"
-text = '''岛链'''
-
-["editor.preset.ring"]
-source = "b3f952e8b6787ce0"
-text = '''环形'''
-
-["editor.preset.crescent"]
-source = "f65678294f3b5f71"
-text = '''新月形'''
-
-["editor.preset.scattered"]
-source = "6cc98682072010a2"
-text = '''散落的岛屿'''
-
-["editor.americas"]
-source = "80e3026403729d93"
-text = '''游戏中的美洲'''
-
-["editor.own.africa"]
-source = "cb4e0ac2ca44e3c8"
-text = '''游戏中的非洲'''
-
-["editor.own.oceania"]
-source = "1054d2b32a907467"
-text = '''游戏中的大洋洲'''
-
-["editor.sketch"]
-source = "561bef5d36a97b04"
-text = '''草图 {number}'''
-
-["editor.decorate"]
-source = "1500b943fcc83323"
-text = '''添加地形'''
-
-["editor.decorate_tip"]
-source = "96e03749b78383aa"
-text = '''为普通陆地添加山脉、高地、低地和湖泊，放在单独的图层上。您已绘制的部分保持不变。'''
-
-["editor.add.mountains"]
-source = "2cf0cc0de2217709"
-text = '''山脉'''
-
-["editor.add.highlands"]
-source = "42d6fd618932575d"
-text = '''高地'''
-
-["editor.add.lowlands"]
-source = "778543d86246f062"
-text = '''低地'''
-
-["editor.add.lakes"]
-source = "ef4efa1111fdef42"
-text = '''湖泊'''
-
-["editor.decorate_run"]
-source = "692e7ee660f5970c"
-text = '''添加到陆地'''
-
-["editor.nothing_added"]
-source = "9d7a93d8a0a00333"
-text = '''没有添加任何内容：没有可添加的普通陆地。'''
-
-["editor.check"]
-source = "ac383636c6946523"
-text = '''生成器将如何处理'''
-
-["editor.checking"]
-source = "ec963ffc911b8401"
-text = '''正在检查…'''
-
-["editor.check.land"]
-source = "5b5d48b3363eb3a9"
-text = '''陆地占画布的 {share} %。'''
-
-["editor.check.share"]
-source = "bcb2a6fbebc06626"
-text = '''陆地占画布的 {share} %；世界需要 {low} % 到 {high} %。'''
-
-["editor.check.outside_all"]
-source = "0ae840e858373e68"
-text = '''几乎所有陆地都在区域之外或海岸边距内（仅剩 {kept} %）。请在较亮的区域内绘制，远离斜线带。'''
-
-["editor.check.lake_open"]
-source = "8911f39fee1d9e2a"
-text = '''与海相通的湖泊：{count} 个（已在画布上圈出）。湖泊是被陆地环绕的水域：请在湖与海之间留出一条陆地带，或将其画成海洋。'''
-
-["editor.check.dropped"]
-source = "b2c081fa78fe760e"
-text = '''{dropped} % 的陆地位于区域之外或海岸边距内，将被舍弃。'''
-
-["editor.check.specks"]
-source = "86b80d234027943a"
-text = '''小于最小岛屿、将被移除的陆地碎块：{count} 块。'''
-
-["editor.check.islands"]
-source = "43cfc4601bfd4094"
-text = '''陆地触及的旧世界岛群：{count} 组。每组都会作为一个整体移动到最近的开阔海域。'''
-
-["editor.picture"]
-source = "9a1c54f55e7cfb1c"
-text = '''图片'''
-
-["editor.fantasy_head"]
-source = "8bed700ef887c9fc"
-text = '''奇幻大陆'''
-
-["editor.fantasy_about"]
-source = "b1f77d1278419ae8"
-text = '''任何地图上都没有的大陆：曲折的海岸、内海和岛链，每次都不一样。它作为一个适合区域的图层放入，可以移动、缩放或在上面涂画。'''
-
-["editor.fantasy"]
-source = "9405ad341fd59db0"
-text = '''创造奇幻大陆'''
-
-["editor.fantasy_tip"]
-source = "cc41a0bc3f6b2aa0"
-text = '''大约需要半分钟；每次点击都会创造一个新的大陆。'''
-
-["editor.fantasy_stop"]
-source = "0e00c3ca86ec47cb"
-text = '''停止创造（{percent}%）'''
-
-["editor.fantasy_layer"]
-source = "985b7b893fdef411"
-text = '''奇幻大陆 {seed}'''
-
-["editor.fantasy_missing"]
-source = "587c74e16ea93e3b"
-text = '''此版本的生成器无法创造奇幻大陆。'''
-
-["editor.import"]
-source = "fefcb13660ca5f68"
-text = '''将图片导入为图层…'''
-
-["editor.export"]
-source = "d4ad76c90156e777"
-text = '''保存绘图…'''
-
-["editor.clear"]
-source = "d42ef3dee508ad4c"
-text = '''清空画布'''
-
-["editor.fit.stretched"]
-source = "1a4b2206eb79b98c"
-text = '''图片已拉伸以适应画布。'''
-
-["editor.fit.centered"]
-source = "46d4757e4a4f2756"
-text = '''图片比例与画布不同，已居中放置。'''
-
-["editor.keys"]
-source = "5ece55b81185ae7e"
-text = '''B 画笔 · E 橡皮 · G 填充 · V 移动图层 · 1–6 类型 · [ ] 大小 · 右键取色 · 空格移动视图'''
-
-["error.mask.lake_open"]
-source = "c0572bc2ba55387d"
-text = '''您标记的湖泊与海相通，位置约在距左边 {left} %、距顶部 {top} % 处：湖泊是被陆地环绕的水域。请在湖与海之间留出一条陆地带，或将这片水域画成海洋。'''
-
-["editor.sketch_run"]
-source = "c5155b83bf3f8a52"
-text = '''草绘大陆'''
-
-["editor.sketch_tip"]
-source = "3c24f3e9e632987c"
-text = '''按此世界的设置草绘六块大陆，它们会加入上方的现成陆地。'''
-
-["editor.as_is"]
-source = "2256c329230fd44a"
-text = '''直接使用图片…'''
-
-["editor.as_is_tip"]
-source = "c6930696b0cc8f4c"
-text = '''按图片原始大小生成世界，不在此处编辑：海岸线可以比编辑器画布更精细。'''
-
-["editor.drop"]
-source = "10a2c101f3b652c8"
-text = '''拖放图片以添加为图层'''
-
-["editor.group_ready"]
-source = "c38b0ef175ce7c4e"
-text = '''现成陆地'''
-
-["editor.group_known"]
-source = "a0807f6a093ad68a"
-text = '''著名陆地'''
-
-["editor.group_sketches"]
-source = "1e0d3da863b2dcb0"
-text = '''草绘的大陆'''
-
-["editor.land.westeros"]
-source = "93ceb9c21e57ccfc"
-text = '''维斯特洛'''
-
-["editor.land.tamriel"]
-source = "8f4cfa489e2b6b29"
-text = '''泰姆瑞尔'''
-
-["editor.land.kalimdor"]
-source = "cbaca2663cc1eacf"
-text = '''卡利姆多'''
-
-["editor.land.ansalon"]
-source = "57db4d540d7253f0"
-text = '''安萨隆'''
-
-["settings.experimental"]
-source = "6c39e69019727335"
-text = '''实验性功能'''
-
-["settings.experimental.about"]
-source = "1b4e4c052fc67782"
-text = '''仍在试用中的功能。每项功能会显示在它起作用的地方，且都可能在以后的版本中更改或移除。'''
-
-["epoch.title"]
-source = "0d4593739cca99b9"
-text = '''算法纪元'''
-
-["epoch.about"]
-source = "564b73cc2c42fc29"
-text = '''按生成器早期版本的方式生成世界，适用于旧的代码和旧的世界。相同的种子和设置只有在同一纪元下才会得到相同的世界。'''
-
-["epoch.choice"]
-source = "874b582be5fc8886"
-text = '''纪元{epoch}：版本{release}'''
-
-["epoch.choice.current"]
-source = "c6e08c48fe5cc9f5"
-text = '''纪元{epoch}：版本{release}（当前）'''
-
-["epoch.followed"]
-source = "7face6208484cae9"
-text = '''此代码由版本{release}生成，因此世界按纪元{epoch}生成，与该版本一致。'''
-
-["epoch.unavailable"]
-source = "c8034a4f55614434"
-text = '''无法选择纪元{epoch}。开启实验性功能后，本生成器可生成纪元{first}至{last}。'''
-
-["error.epoch.stamp"]
-source = "0a0469d8c4467849"
-text = '''此世界代码标记为版本{release}（纪元{stamped}），但请求的是纪元{asked}。较早纪元的世界需要带有该纪元标记的代码。'''
-
-["continent.title"]
-source = "6c048f26d3b8b473"
-text = '''大洲'''
-
-["continent.america"]
-source = "98d7f113aa13e672"
-text = '''美洲'''
-
-["continent.africa"]
-source = "c4a371acd7c3df8b"
-text = '''非洲'''
-
-["continent.oceania"]
-source = "4773281fa64f3446"
-text = '''大洋洲'''
-
-["continent.choose"]
-source = "6c2ae46b1a7ee90a"
-text = '''请至少选择一个大洲。'''
-
-["continent.africa.asia_connection"]
-source = "a936e75dbefa2ad8"
-text = '''必须与亚洲陆路相连'''
-
-["continent.africa.asia_connection.info"]
-source = "79c32474a5944dd8"
-text = '''非洲可以在阿拉伯半岛沿岸的任意地点或原版陆地边界与亚洲相连。关闭此选项后，种子也可能让海洋隔开非洲和亚洲。'''
-
-["continent.africa.asia_connection.vanilla"]
-source = "b2bdaeffca0a7133"
-text = '''要求在原版陆地边界相连'''
-
-["continent.africa.asia_connection.vanilla.info"]
-source = "2c8981bc4ede203f"
-text = '''只要非洲和亚洲在原版陆地边界相连，就满足要求。种子还可能在阿拉伯半岛沿岸生成另一处陆地连接。选择「保留马穆鲁克」时建议启用，以便其非洲和亚洲领地保持陆路相通。'''
-
-["continent.africa.iberia_connection"]
-source = "5ee2a669bea0356b"
-text = '''允许与伊比利亚陆路相连（无海峡）'''
-
-["continent.africa.iberia_connection.about"]
-source = "bc27270c6e759856"
-text = '''地中海可能变成内海'''
-
-["continent.africa.iberia_connection.info"]
-source = "90ae09b44d872954"
-text = '''在某些世界中，非洲会在直布罗陀海峡所在之处与伊比利亚陆路相连。此时地中海无法通往大西洋，其港口也无法经海路抵达新世界。关闭此选项时，伊比利亚始终保留海峡。若开启了“保留环球航行路线”，而该世界没有其他航线，则会在生成陆地的其他位置开凿一条狭窄的水道。'''
-
-["continent.africa.iberia_connection.required"]
-source = "ec15b629f5350160"
-text = '''必须与伊比利亚陆路相连'''
-
-["continent.sea_circumnavigation"]
-source = "53af14619d0e417c"
-text = '''保留环球航行路线'''
-
-["continent.morocco"]
-source = "ead901867c258d8d"
-text = '''摩洛哥在伊比利亚的领地'''
-
-["continent.morocco.restore"]
-source = "6af853c1bac1ff29"
-text = '''保留摩洛哥'''
-
-["continent.morocco.emirate"]
-source = "fd5a738503ffb1fc"
-text = '''阿尔赫西拉斯独立'''
-
-["continent.morocco.castile"]
-source = "2a7ea7589f95b0fb"
-text = '''并入卡斯蒂利亚'''
-
-["continent.morocco.granada"]
-source = "6f3054c413324372"
-text = '''并入格拉纳达'''
-
-["continent.mamluks"]
-source = "0c2904920c905cc4"
-text = '''马穆鲁克在亚洲的领地'''
-
-["continent.mamluks.restore"]
-source = "a9fb6aa8de82c155"
-text = '''保留马穆鲁克'''
-
-["continent.mamluks.damascus"]
-source = "063f2a9ba88d6b2d"
-text = '''独立的大马士革苏丹国'''
-
-["continent.realms"]
-source = "f0e7f914b42f75b3"
-text = '''非洲国家'''
-
-["continent.realms.about"]
-source = "09b07d58fd7c1b1e"
-text = '''所选国家会在生成的土地上保留其真实名称、统治者、人民和事件。'''
+source = "1f6183d5e7effe2b"
+text = '''正在读取原版美洲'''
+
+["stage.generate world"]
+source = "c22146818563eaf7"
+text = '''正在生成大陆、海洋与地势'''
+
+["stage.relief"]
+source = "646fdb38fd990295"
+text = '''正在生成地势'''
+
+["stage.sea cells"]
+source = "b27ebd952adde685"
+text = '''正在划分海域'''
+
+["stage.land cells"]
+source = "d09b0aa03c16eb64"
+text = '''正在划分陆地地点'''
+
+["stage.land character"]
+source = "cd42ec34350c2e42"
+text = '''正在分配气候、地形与荒地'''
+
+["stage.settle coasts"]
+source = "c6255fe88250563c"
+text = '''正在布置沿海港口'''
+
+["stage.water shapes"]
+source = "072d03d54bebe382"
+text = '''正在生成海湾、海峡与洋流'''
+
+["stage.identities"]
+source = "4c17f4de1d5a12fb"
+text = '''正在命名地点、地区与区域'''
+
+["stage.world checks"]
+source = "d862b83d372c850d"
+text = '''正在校验地图'''
+
+["stage.water textures"]
+source = "4fb3768a191d3b6f"
+text = '''正在生成水域与海岸贴图'''
+
+["stage.biomes and rivers"]
+source = "fe498b08f94a89d9"
+text = '''正在生成生态群系与河流'''
+
+["stage.slot tables"]
+source = "c84fa407cadaa012"
+text = '''正在准备地形材质'''
+
+["stage.location rasters"]
+source = "7e4ac8d97b5960f9"
+text = '''正在绘制地点分布图'''
+
+["stage.png encoding"]
+source = "1a4aaab4d55e7bdb"
+text = '''正在压缩地图贴图'''
+
+["stage.terrain decals"]
+source = "24a41ac79bf90b8a"
+text = '''正在生成地形贴花'''
+
+["stage.vegetation instances"]
+source = "3692c4cd66890c90"
+text = '''正在布置植被'''
+
+["stage.natives"]
+source = "2cab877631073051"
+text = '''正在生成原生社会'''
+
+["stage.stories"]
+source = "5cb22e015b490107"
+text = '''正在生成事件与可成立国家'''
+
+["stage.atlas"]
+source = "159d5abef2011fa0"
+text = '''正在渲染预览图集'''
+
+["stage.texts"]
+source = "af0138cd5d3dea9c"
+text = '''正在写入本地化、开局设置与脚本'''
+
+["stage.script remap"]
+source = "37f92dbb434f1348"
+text = '''正在重映射游戏脚本'''
+
+["stage.spline network"]
+source = "deba0107f35c0b37"
+text = '''正在生成道路网'''
+
+["stage.selection cover"]
+source = "468aad7f199b0279"
+text = '''正在生成未知之地遮罩'''
+
+["stage.write files"]
+source = "4212c6824fb2e42b"
+text = '''正在写入模组文件'''
+
+["stage.terrain"]
+source = "8d21520b209c7fd1"
+text = '''正在构建地形'''
+
+["stage.candidates"]
+source = "2a892bfd45c8d0f3"
+text = '''正在绘制大陆草图'''
+
+["stage.install"]
+source = "6111f5f492c8c398"
+text = '''正在将模组安装到配置文件夹'''
+
+["stage.compare inputs"]
+source = "c0a99c25eab97128"
+text = '''正在校验游戏文件'''
+
+["stage.patch"]
+source = "af0c433989d3fc6f"
+text = '''正在应用资源修改'''
+
+["stage.waiting for the game"]
+source = "fe6523b3de7b4f3b"
+text = '''正在等待EU5释放上一版模组（请在播放集中禁用它或关闭游戏）'''
 
 ["phase.map"]
-source = "becea031a6e8a36b"
-text = '''正在读取游戏地图'''
+source = "da2d1273954a3009"
+text = '''读取游戏地图'''
 
 ["phase.land"]
 source = "b1a3a4038c622de2"
 text = '''正在生成陆地与海洋'''
 
 ["phase.game"]
-source = "33436c33a3455487"
-text = '''正在学习游戏原有的土地'''
+source = "b9327494f72495c4"
+text = '''读取游戏数据'''
 
 ["phase.nature"]
-source = "ddba545e19cd48ef"
+source = "75e41e8ab363e617"
 text = '''气候、海岸与河流'''
 
 ["phase.names"]
-source = "113d1ff79eb6466a"
-text = '''正在命名并检查地图'''
+source = "73c6634d94b8dad8"
+text = '''命名与地图校验'''
 
 ["phase.terrain"]
-source = "8677eb5e75953b8a"
-text = '''正在绘制地形'''
+source = "8e7c6486d94c3303"
+text = '''生成地形'''
 
 ["phase.peoples"]
-source = "286d52b8392fe49a"
-text = '''正在建立民族及其历史'''
+source = "d858134d1bdddaa2"
+text = '''生成民族与历史'''
 
 ["phase.mod"]
-source = "7f9242d43d976453"
-text = '''正在写入模组'''
+source = "4212c6824fb2e42b"
+text = '''写入模组文件'''
 
 ["phase.install"]
-source = "d67b6ac8ce47aed1"
-text = '''正在安装到你的配置'''
+source = "cbd64a25d69ada1d"
+text = '''安装到配置文件'''
 
 ["stage_joining"]
-source = "c8463955917defba"
-text = '''正在将各大陆合并为一张地图'''
-
-["continent.america_real"]
-source = "58756ba7fdaa70c6"
-text = '''游戏原版美洲'''
-
-["progress.phase_of"]
-source = "671f436a02efdf7b"
-text = '''第 {number} 阶段，共 {count} 个'''
-
-["progress.steps_tip"]
-source = "d790635ec598a4bd"
-text = '''本阶段已完成的步骤 / 此世界要执行的步骤'''
-
-["progress.state.done"]
-source = "a4c3ed04a95a3da1"
-text = '''已完成'''
-
-["progress.state.running"]
-source = "c071cf5f5ed6f884"
-text = '''进行中'''
-
-["progress.state.partial"]
-source = "c628985d6630061d"
-text = '''部分完成，正在等待另一阶段'''
-
-["progress.state.waiting"]
-source = "80cfa3e7f28dde4d"
-text = '''等待中'''
-
-["whole_world"]
-source = "f33596d01e818615"
-text = '''整个世界'''
-
-["sketch.open"]
-source = "cca4a3107781e368"
-text = '''草绘大陆…'''
-
-["sketch.open_tip"]
-source = "54c56a33e3493e48"
-text = '''用每次不同的新种子将已开启的大陆草绘六次，然后挑选你喜欢的一个。草图展示世界将拥有的陆地；需要一点时间。'''
-
-["editor.real_americas"]
-source = "c76164e3d799654f"
-text = '''美洲保留游戏原有的陆地，因此没有可绘制的内容。'''
-
-["editor.not_drawn"]
-source = "cdd3d347c83a105f"
-text = '''此世界不生成{continent}，因此没有可绘制的内容。'''
-
-["editor.continent"]
-source = "099b592263a65c89"
-text = '''大陆'''
-
-["editor.continent_tip"]
-source = "f9b79f8c19b90054"
-text = '''绘制{continent}的陆地'''
-
-["editor.sketch_composed"]
-source = "234344329649986d"
-text = '''开启其他大陆时，草图展示的是整个世界：请在新世界页面用“草绘大陆”选择一个，编辑器就会提供它在这块大陆上的陆地作为起点。'''
-
-["editor.composed_start"]
-source = "73b88cac7ac2b482"
-text = '''您选择的草图'''
-
-["map.kept"]
-source = "38cbbe95bac7db82"
-text = '''保留自游戏的土地'''
-
-["map.kept_tip"]
-source = "70efdb9e845b1756"
-text = '''此世界按游戏原样保留的陆地，显示出来以便看清生成的大陆位于何处；它并非生成器所造，因此地图上没有关于它的更多信息。'''
-
-["editor.world"]
-source = "5698699cca158406"
-text = '''在世界中'''
-
-["editor.world_tip"]
-source = "eae59df3163b1cf3"
-text = '''边框是您在游戏地图上绘制{continent}的画布：框内的灰色是您的陆地将占据的区域。'''
-
-["editor.world_tip_others"]
-source = "5fd5994745d2f72b"
-text = '''边框是您在游戏地图上绘制{continent}的画布：框内较浅的灰色是您的陆地将占据的区域；较深的灰色标出本世界生成的其他大陆。草绘大陆即可看到它们各自的位置。'''
-
-["editor.world_sketch"]
-source = "a7f51d54c6465fb7"
-text = '''边框是您绘制{continent}的画布，显示在您选择的草图上：其他大陆保持草图中的样子，您在这里绘制的陆地将取代草图给这块大陆的陆地。'''
-
-["editor.tool.move"]
-source = "f9f9639922edca37"
-text = '''移动并缩放图层：拖动图层或其控制点（按住 Shift 可不保持比例）'''
-
-["editor.layers"]
-source = "0bcd66e677f4ee72"
-text = '''图层'''
-
-["editor.layers.name"]
-source = "00c0c0f44759e050"
-text = '''图层 {number}'''
-
-["editor.layers.add"]
-source = "5e2d746ffcfddea7"
-text = '''新建图层（Ctrl+Shift+N）'''
-
-["editor.layers.duplicate"]
-source = "57ef7c71089f1432"
-text = '''复制图层（Ctrl+J）'''
-
-["editor.layers.merge"]
-source = "42fc5975e3c6afdc"
-text = '''向下合并（Ctrl+E）'''
-
-["editor.layers.up"]
-source = "0a8739eac70be2bc"
-text = '''上移图层'''
-
-["editor.layers.down"]
-source = "2a8b4fa3a2fc056d"
-text = '''下移图层'''
-
-["editor.layers.delete"]
-source = "65f213772b9c5334"
-text = '''删除图层'''
-
-["editor.layers.drag"]
-source = "8fc69e1c185e63bf"
-text = '''拖动以调整顺序'''
-
-["editor.layers.hide"]
-source = "0639a498d03225a2"
-text = '''隐藏图层'''
-
-["editor.layers.show"]
-source = "d148096b62001770"
-text = '''显示图层'''
-
-["editor.layers.rename"]
-source = "2836c1fad7764204"
-text = '''双击重命名'''
-
-["editor.layers.tip"]
-source = "d2d2513109c4b6c2"
-text = '''把每块陆地、山脉或湖泊画在各自的图层上，再用移动工具移动图层并调整大小。生成器会一并接收所有可见图层。'''
-
-["editor.layers.hidden"]
-source = "8bab17d5d0832f7b"
-text = '''您正在绘制的图层已隐藏，请先显示它。'''
-
-["editor.layers.full"]
-source = "4af4ab3a1d6a3b94"
-text = '''一幅绘图最多包含 {count} 个图层。'''
-
-["editor.layers.cannot_merge"]
-source = "c18eb47224c60874"
-text = '''图层只能合并到它下面的图层，并且两者都必须可见。'''
-
-["editor.layers.copy"]
-source = "938a641865022b5a"
-text = '''{name} 副本'''
-
-["editor.layers.place"]
-source = "274bbcdeca4fdc01"
-text = '''位置和大小'''
-
-["editor.layers.left"]
-source = "58eb9032e3bb83f0"
-text = '''左'''
-
-["editor.layers.top"]
-source = "d5cdfcf7ff75338f"
-text = '''上'''
-
-["editor.layers.width"]
-source = "3019947b6daf18b0"
-text = '''宽度'''
-
-["editor.layers.height"]
-source = "bfe2eca401797325"
-text = '''高度'''
-
-["editor.layers.lock"]
-source = "eef46f524b18078c"
-text = '''保持比例'''
-
-["editor.layers.original"]
-source = "097c5b7689bb87ac"
-text = '''原始大小'''
-
-["editor.layers.fit"]
-source = "f02beec495b91bd0"
-text = '''适应区域'''
-
-["resources.missing"]
-source = "676eb5327eb48bce"
-text = '''非本地资源'''
-
-["resources.missing.about"]
-source = "2d8930d5f364713a"
-text = '''原版中该大洲不存在的资源。设为高于 0× 时，将按全球气候与地形规律分布。'''
-
-["control.new_world.world_resources"]
-source = "844683c81a4e17dc"
-text = '''全部世界资源'''
-
-["control.new_world.world_resources.about"]
-source = "fc7fb4fafa89f887"
-text = '''可在「高级」中调整单项资源'''
-
-["control.new_world.world_resources.info"]
-source = "1d966092e974a1a6"
-text = "允许原版世界各地的资源按相匹配的气候与地形出现在该大洲，而不限于本地原有物产。\n\n包括该大洲原本没有的资源在内，也可在「高级」标签页的「资源」中单独添加或调节。"
-
-["control.resources.camels"]
-source = "0276c49cf917a4d8"
-text = '''骆驼'''
-
-["control.resources.camels.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.cloves"]
-source = "bf0b1b5e3ac9972c"
-text = '''丁香'''
-
-["control.resources.cloves.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.coffee"]
-source = "b0e1f06cf1e7d466"
-text = '''咖啡'''
-
-["control.resources.coffee.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.elephants"]
-source = "4b3677ab651c4b93"
-text = '''大象'''
-
-["control.resources.elephants.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.horses"]
-source = "e53aaddf4617f154"
-text = '''马匹'''
-
-["control.resources.horses.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.millet"]
-source = "e8b99ec3dbb43d0b"
-text = '''杂谷'''
-
-["control.resources.millet.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.olives"]
-source = "9557e533cf368590"
-text = '''橄榄'''
-
-["control.resources.olives.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.pepper"]
-source = "d9538cf97df1f8d5"
-text = '''胡椒'''
-
-["control.resources.pepper.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.rice"]
-source = "1b9bc7b7376e6c5c"
-text = '''稻米'''
-
-["control.resources.rice.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.saffron"]
-source = "6d763d187f2c6d34"
-text = '''藏红花'''
-
-["control.resources.saffron.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.silk"]
-source = "6600bcecc950dac9"
-text = '''丝绸'''
-
-["control.resources.silk.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.sugar"]
-source = "36ae8256d3933d00"
-text = '''糖'''
-
-["control.resources.sugar.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.tea"]
-source = "017979e8299034d8"
-text = '''茶叶'''
-
-["control.resources.tea.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.wheat"]
-source = "cca303e99f5f821d"
-text = '''小麦'''
-
-["control.resources.wheat.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.resources.wine"]
-source = "3889e6c049489fc3"
-text = '''葡萄酒'''
-
-["control.resources.wine.about"]
-source = "315ae64b7c4b8091"
-text = '''相对于原版的分布权重。设为0可移除此资源。'''
-
-["control.new_world.scenario"]
-source = "2fcb5d374697f5ff"
-text = '''剧本'''
-
-["control.new_world.scenario.about"]
-source = "152b2876963f9ff9"
-text = '''基础开局年份或剧本模组。'''
-
-["scenario.title"]
-source = "2fcb5d374697f5ff"
-text = '''剧本'''
-
-["scenario.about"]
-source = "23bf88e6c0969646"
-text = '''选择此世界所兼容的开局年份或大型剧本模组。'''
-
-["scenario.vanilla"]
-source = "bb43cff934e2cfa7"
-text = '''原版 (1337)'''
-
-["scenario.vanilla.about"]
-source = "8dff3b67337daeb2"
-text = '''标准 EU5 1337年开局，可选生成非洲和大洋洲。'''
-
-["scenario.1444"]
-source = "197797541d6c9d51"
-text = '''1444 — The Dawn of Discovery'''
-
-["scenario.1444.about"]
-source = "f82f8ea5242e78cf"
-text = '''1444 — The Dawn of Discovery 模组兼容模式（仅生成美洲；保留1444年的旧世界、非洲与大洋洲）。'''
-
-["error.scenario.missing"]
-source = "4b9addbb84ee3e6e"
-text = '''找不到 {mod}（创意工坊 ID {workshop_id}）。请安装或订阅该模组，或手动选择其文件夹。'''
-
-["error.scenario.invalid"]
-source = "909a3d51a924aefb"
-text = '''{mod} 的文件夹（{path}）中不包含 EU5 模组文件。'''
-
-["playset_missing_scenario"]
-source = "17bf4ace2ccb96db"
-text = '''此世界适配 {mods}，但你当前的播放集中未勾选它。请在加载顺序中于此世界之前启用 {mods}，以便 EU5 正确加载其开局年份和配置。'''
-
-["playset_scenario_order"]
-source = "ae3b0b6cab0251fa"
-text = '''{mods} 在你的播放集中排在此世界之后，会覆盖生成的新大陆配置与脚本。请在加载顺序中将 {mods} 移至此世界之前。'''
-
-["playset_scenario_conflict"]
-source = "ec72b573d4170660"
-text = '''你当前的播放集中启用了 {mods}，但此世界适配原版1337年开局。请取消勾选 {mods}，或为其重新生成一个兼容世界。'''
-
-["history.profile.year"]
-source = "94feffab29667814"
-text = '''{year}年的社会'''
-
-["history.fulfilled.year"]
-source = "348ec7824eebad41"
-text = '''已形成并延续至{year}年'''
-
-["history.unfulfilled.year"]
-source = "6029910b65dbc6e7"
-text = '''未延续至{year}年'''
-
-["history.society_note.year"]
-source = "8078f4e6941b517a"
-text = '''此国在{year}年的政府、国家等级与社会价值观，按游戏所示显示，并附上最后塑造每项价值的事件。'''
-
-["next_fresh.year"]
-source = "c3efe267aac97494"
-text = '''在EU5中：{tick} 这会重新加载模组。然后开始一局{year}年的新游戏。'''
-
-["next_fresh_switch.year"]
-source = "a6cbf0b9561d85af"
-text = '''在EU5中切换到另一个播放集再切换回来，这会重新加载模组，然后开始一局{year}年的新游戏。'''
-
-["next_played.year"]
-source = "7085e58daa43894c"
-text = '''启动EU5后你已经玩过一局，之后再开始另一个世界会导致游戏崩溃。请关闭EU5并重新启动。{tick} 然后开始一局{year}年的新游戏。'''
-
-["next_start.year"]
-source = "7f75b0acac3bc75d"
-text = '''启动EU5。{tick} 然后开始一局{year}年的新游戏。'''
-
-["next_unknown.year"]
-source = "db8d6905f30db99d"
-text = '''{tick} 然后，如果启动EU5以来还没开始过游戏，就切换到另一个播放集再切换回来，并开始一局{year}年的新游戏；否则请先重启EU5。'''
+source = "52596d8090dd880e"
+text = '''正在将各大洲合入世界地图'''
+
+["error.code.prefix"]
+source = "1a8b5235970c0133"
+text = '''世界代码必须以 {prefix} 开头。'''
+
+["error.code.short"]
+source = "cc40f1e3d93affe2"
+text = '''世界代码过短。'''
+
+["error.code.typo"]
+source = "055183bd63f1c33f"
+text = '''世界代码校验和无效。'''
+
+["error.code.format"]
+source = "b65125aad5fc4eb1"
+text = '''世界代码来自更新或不兼容的生成器版本。'''
+
+["error.code.damaged"]
+source = "fcf824e3a48f6428"
+text = '''世界代码中的设置数据已损坏。'''
+
+["error.code.extra"]
+source = "639e46f6665e0f6f"
+text = '''世界代码末尾包含意外的多余数据。'''
+
+["error.code.characters"]
+source = "638b02d7a9e39259"
+text = '''世界代码包含无效字符。'''
+
+["error.destination.one"]
+source = "1367a43a44de4d7e"
+text = '''请只选择一个输出目标。'''
+
+["error.destination.outside"]
+source = "3269b7f3329f5c67"
+text = '''输出目标必须在EU5文件夹之外。'''
+
+["error.destination.folder"]
+source = "ad7b7c82ea68f13a"
+text = '''请为模组选择一个已存在的文件夹。'''
+
+["error.destination.exists"]
+source = "5061f97695aa299b"
+text = '''{file} 已存在。请换一个文件名。'''
+
+["error.destination.profile"]
+source = "a2b98c6e7d23de8b"
+text = '''未选择EU5配置文件。请选择配置文件或取消勾选“完成后添加到EU5”。'''
+
+["error.land_image.gone"]
+source = "cdcb92af773e39f2"
+text = '''资料库中缺少此世界的自定义陆地图片。请重新导入世界文件或再次选取图片。'''
 
 ["error.customs.gone"]
-source = "cbc5a260b3fa4b6b"
-text = '''这个世界是用你自己的名称列表或编辑生成的，库中已不存在它们。请重新打开世界文件，以生成世界。'''
+source = "f1c92f5d3ff9c61a"
+text = '''资料库中缺少此世界的自定义名称列表或修改记录。请重新导入世界文件以恢复。'''
 
 ["error.custom.empty"]
-source = "03ca7ff7473b0bb9"
+source = "c6f0c35d96ed78fc"
 text = '''名称不能为空。'''
 
 ["error.custom.long"]
-source = "68195e4e172659cc"
-text = '''名称最多{limit}个字符：{name}…'''
+source = "f6321635b4764e5f"
+text = '''名称超过 {limit} 个字符：{name}…'''
 
 ["error.custom.char"]
-source = "18213c11c3e064b2"
-text = '''名称只能包含字母、数字、空格、连字符、撇号和句点，不能包含{char}（{name}…）。'''
+source = "c0ad9d6cb7be13ea"
+text = '''名称中含有无效字符 {char}（{name}…）。允许使用：字母、数字、空格、连字符、撇号与句点。'''
 
 ["error.custom.letter"]
-source = "3d605465e739e82a"
-text = '''名称必须包含一个字母：{name}'''
+source = "d29890553294258c"
+text = '''名称至少要包含一个字母：{name}'''
 
 ["error.custom.edge"]
-source = "4db0a51de2d8a0f8"
+source = "512fc9f86401de37"
 text = '''名称不能以连字符、撇号或句点开头或结尾：{name}'''
 
 ["error.custom.marks_elsewhere"]
-source = "61de0ca84301556a"
-text = '''你的标记指向了{count}个不是本世界普通陆地的地点，例如{place}：它们是为另一块陆地做的。请基于它们所属的世界来生成此世界。'''
+source = "b166ef995654ebbd"
+text = '''{count} 处资源标记指向来自另一片陆地的非陆地或缺失地点（例如 {place}）。'''
 
 ["error.custom.renames_elsewhere"]
-source = "221a3b7fae623e0a"
-text = '''你的重命名涉及本世界没有的{count}个地方，例如{place}：它们是为另一块陆地做的。请基于它们所属的世界来生成此世界。'''
-
-["part.edits"]
-source = "1792d45fa8050bf2"
-text = '''你的标记和名称'''
-
-["material.goods_gold"]
-source = "6249df4367d0a2e0"
-text = '''黄金'''
-
-["material.silver"]
-source = "a0b43df06f52085e"
-text = '''白银'''
-
-["material.gems"]
-source = "6024329694ab96e5"
-text = '''宝石'''
-
-["material.pearls"]
-source = "0a5ab8478f749f57"
-text = '''珍珠'''
-
-["custom.missing"]
-source = "a9abd084e3999f44"
-text = '''代码引用的名称列表或编辑不在你的库中，因此被略去。'''
-
-["custom.real_americas"]
-source = "8b59129bdb0d83a0"
-text = '''真实的美洲保留游戏自带的名称和资源，没有地方写入你自己的内容。'''
-
-["custom.old_epoch"]
-source = "048884f85382dc2e"
-text = '''标记和重命名需要由当前生成器（纪元{needed}）生成的世界；这个世界生成于纪元{epoch}。'''
-
-["custom.nothing"]
-source = "36ca59f0cd4042ff"
-text = '''还没有任何改动：请先标记一个地点或重命名一个地方。'''
-
-["error.custom.other_land"]
-source = "75fc7ede04e5d6ea"
-text = '''你的标记和重命名是为另一块陆地做的，不是这个世界的陆地（不同的种子或陆地设置会生成不同的地点），所以无法在这里使用。'''
-
-["family.food"]
-source = "caf9100a4984534d"
-text = '''食物与动物'''
-
-["family.luxury"]
-source = "037936a4655f1e3c"
-text = '''经济作物与奢侈品'''
-
-["family.mines"]
-source = "5e82cf61a780ad46"
-text = '''金属、石材与燃料'''
-
-["family.gathered"]
-source = "32d84ea3f2948a42"
-text = '''森林与采集品'''
-
-["family.precious"]
-source = "bd68db24880c2f51"
-text = '''贵重货物'''
-
-["resources.find"]
-source = "1abf3cb9193c83a4"
-text = '''查找资源'''
-
-["resources.find_none"]
-source = "fe37ad2a29c246d2"
-text = '''没有与“{query}”匹配的资源。'''
-
-["resources.reset_family"]
-source = "0ab0d1df9e06377c"
-text = '''将此组恢复为世界类型的值'''
-
-["customs.title"]
-source = "ca653058409c4f67"
-text = '''你的名称与标记'''
-
-["names.intro"]
-source = "a2d582789b2968bf"
-text = '''各民族会优先使用这些名称，之后才由生成器自行编造：每行一个。超出列表的地点沿用生成的名称。'''
-
-["names.kind.locations"]
-source = "95c61170318a2851"
-text = '''地点'''
-
-["names.kind.provinces"]
-source = "cf688007f70222ab"
-text = '''省份'''
-
-["names.kind.areas"]
-source = "2d36715a6cc6b6dd"
-text = '''区域'''
-
-["names.kind.regions"]
-source = "610c65d84510bef5"
-text = '''大区'''
-
-["names.placeholder"]
-source = "4fce119346a3164e"
-text = '''每行一个名称'''
-
-["names.count"]
-source = "394a63a81896b77e"
-text = '''{count} 个名称'''
-
-["names.rules"]
-source = "e7d0a457bb2a26f3"
-text = '''最多 {limit} 个字符：字母、数字、空格、连字符、撇号和句点。拉丁字母会像生成的名称一样按各语言的文字书写；其他文字的字母保持你输入的样子。'''
-
-["names.import"]
-source = "374c109b0d5b202c"
-text = '''导入文本文件…'''
-
-["names.import_tip"]
-source = "f3692afe7921ef35"
-text = '''添加文本文件中的名称，每行一个。'''
-
-["names.clear"]
-source = "287edd0770623bde"
-text = '''清空所有列表'''
-
-["customs.carried"]
-source = "143e9af8485545c6"
-text = '''此页面带有你打开的世界中的 {marks} 个标记和 {renames} 个重命名，它们只适用于那块陆地。'''
-
-["customs.left_out"]
-source = "c6fea453ce493c89"
-text = '''陆地设置已更改，因此标记和重命名不会用于这个世界。把陆地改回去即可继续使用。'''
-
-["customs.drop"]
-source = "6d593baf6c5f6b4b"
-text = '''舍弃标记和重命名'''
-
-["tab.edit"]
-source = "464c4ffd019e1e96"
-text = '''编辑'''
-
-["edit.intro"]
-source = "556ffcc6556dabda"
-text = '''给地点换一种原料，或给场所起新名字。点击应用之前不会有任何改变；结果是这个世界在同一块陆地上的一个版本。'''
-
-["edit.brush"]
-source = "e85def87579ad87c"
-text = '''要涂画的资源'''
-
-["edit.brush_none"]
-source = "cda69cc905ae0429"
-text = '''未选择资源'''
-
-["edit.paint_hint"]
-source = "35cc5e617b282f07"
-text = '''在地点上点击或拖动即可赋予所选资源；点击已有该资源的地点可取消标记。用鼠标右键拖动来移动地图。'''
-
-["edit.names_hint"]
-source = "42359824ec7a2457"
-text = '''在地图上选择一个地点，即可重命名它以及周围的省份、区域和大区。'''
-
-["edit.names"]
-source = "0b0fee7e87326fc9"
-text = '''此处的名称'''
-
-["edit.pending"]
-source = "72470b1c47af02e2"
-text = '''尚未应用'''
-
-["edit.pending_none"]
-source = "b702bcc20f70e1ed"
-text = '''目前没有：涂画一种资源或重命名一个地点吧。'''
-
-["edit.summary"]
-source = "872016e6873410c2"
-text = '''已标记 {marks} · 已重命名 {renames}'''
-
-["edit.apply"]
-source = "6331be6f084d0560"
-text = '''应用为新版本'''
-
-["edit.apply_tip"]
-source = "d7b8fdd17c0379ae"
-text = '''把你的标记和名称应用为这个世界在同一块陆地上的新版本；新版本排在这个世界之下。'''
-
-["edit.discard"]
-source = "f9bfa3dc7c8fcdea"
-text = '''放弃更改'''
-
-["edit.take_back"]
-source = "6ad0e986cb0c4f52"
-text = '''撤销此项'''
-
-["edit.locate"]
-source = "a2cb714a928755c0"
-text = '''在地图上显示'''
-
-["edit.pins"]
-source = "03f2c477fc024235"
-text = '''你的标记：实心。尚未应用的：带圆环。'''
-
-["edit.rename_field"]
-source = "dea0549d69be5717"
-text = '''{place} 的新名称'''
-
-["edit.rename_back"]
-source = "1915367368162fab"
-text = '''撤销重命名'''
-
-["edit.renamed"]
-source = "51ceb3bec70db100"
-text = '''由你重命名'''
-
-["edit.stop_paint"]
-source = "4fc4297e0972ad98"
-text = '''停止涂画'''
-
-["edit.place.location"]
-source = "15b61974b2707a7b"
-text = '''地点'''
-
-["edit.place.province"]
-source = "abfcecfabeb7545e"
-text = '''省份'''
-
-["edit.place.area"]
-source = "024dc204d7ba77a8"
-text = '''区域'''
-
-["edit.place.region"]
-source = "d3a008ef1335692d"
-text = '''大区'''
-
-["edit.find"]
-source = "68be6c9163336e8a"
-text = '''按名称查找地点'''
-
-["edit.material"]
-source = "ab58f8b2c4353d96"
-text = '''原料'''
-
-["edit.mark_selected"]
-source = "d3ce450e83d1b85d"
-text = '''标记所选地点'''
-
-["edit.how"]
-source = "cdefc722bee33181"
-text = '''应用方式'''
-
-["edit.mode_patch"]
-source = "3d85ddf6120faf86"
-text = '''编辑已生成的世界'''
-
-["edit.mode_patch_tip"]
-source = "bd518268448643a4"
-text = '''把新资源直接写进这个世界自己的文件：被标记地点的资源和地图的资源列表。只需几秒，得到的文件与重新生成时完全相同。人口、民族、国家和历史是按气候、植被和地形而不是按资源来安排的，所以保持原样。重命名，以及由其他版本生成或文件已被改动的世界，需要重新生成。'''
-
-["edit.mode_rebuild"]
-source = "d8439c80eb61e219"
-text = '''重新生成世界'''
-
-["edit.mode_rebuild_tip"]
-source = "0d0498b7d1a255e7"
-text = '''在同一块陆地上重新运行生成器，根据你的资源和名称重新生成每一层。需要几分钟。'''
-
-["edit.how_note"]
-source = "999c7401871599b2"
-text = '''在模组文件里手动改资源，只完成了其中一部分：地图数据、报告和校验和仍然描述着旧资源，世界也就无法通过自身的检查。'''
+source = "1ac7f9c7a95a0cf3"
+text = '''{count} 处重命名指向来自另一片陆地且本世界不存在的地点（例如 {place}）。'''
 
 ["error.custom.place_marked"]
-source = "1674bd93dee0547a"
-text = '''你的标记中有{count}个落在了含有本世界特殊资源地（例如{place}）的地点上：富矿或渔场会保留它被选定时的资源。请去掉这些标记。'''
+source = "8d6dd5cc3b44090b"
+text = '''{count} 处标记落在特殊资源地点上（例如 {place}）。请先移除这些标记。'''
 
 ["error.patch.gone"]
-source = "cba27bd865c86494"
-text = '''这个世界的文件已经不在了，所以只能重新生成。'''
+source = "a6645592417cb9d7"
+text = '''缺少世界文件；需要完整重建。'''
 
 ["error.patch.changed"]
-source = "f9cd4a68609910df"
-text = '''这个世界的文件已不是生成时的样子，所以只能重新生成。'''
+source = "75b1fa9130d7868d"
+text = '''世界文件已被外部修改；需要完整重建。'''
 
 ["error.patch.names"]
-source = "08da09aa09f6b9d1"
-text = '''重命名会写进每种语言的文本，所以含有重命名的草稿要重新生成。'''
+source = "a0fc6c213a5dfba3"
+text = '''修改地名会影响所有语言的本地化文本，需要完整重建。'''
 
 ["error.patch.old"]
-source = "4bdb15c2ba2315d6"
-text = '''这个世界生成时，生成器还不会保存它抽取的资源，所以只有重新生成才能更改它的标记。'''
+source = "18e816da34487b65"
+text = '''此世界早于资源补丁功能前生成；需要完整重建。'''
 
 ["error.patch.build"]
-source = "ed3a23b8c6ae97f8"
-text = '''这个世界由生成器的另一个版本生成，所以只能重新生成。'''
+source = "cdb2a125f075b13b"
+text = '''由其他版本生成；需要完整重建。'''
 
 ["error.patch.same"]
-source = "a8c8d275c93850ce"
-text = '''这些标记这个世界已经有了。'''
+source = "aec278043b793a2f"
+text = '''没有需要应用的新资源标记。'''
 
-["stage.patch"]
-source = "018a0dc42213da92"
-text = '''正在把标记写入世界的文件'''
+["error.custom.other_land"]
+source = "02c5f5d5399ed482"
+text = '''标记与重命名属于另一片陆地（种子或陆地设置不同）。'''
+
+["error.check.no_record"]
+source = "c19cd3ed3f59e564"
+text = '''未找到此世界的可重现性记录。'''
+
+["error.check.bundle"]
+source = "1a01920a3f97537d"
+text = '''资料库文件已与最初生成结果不一致。'''
+
+["error.version.other_algorithm"]
+source = "3c5ca4b8ff2ab4fc"
+text = '''使用 {release} 的不同算法生成；在此创建新版本无法贴合同一陆地。请新建世界或换用 {release}。'''
+
+["error.epoch.stamp"]
+source = "539a900f4d6353ac"
+text = '''代码标记为 {release}（纪元 {stamped}），但请求的是纪元 {asked}。'''
+
+["error.install.in_use"]
+source = "00fa8b6aec3d6c20"
+text = '''EU5 正在使用 {mod}。请在播放集中将其禁用并应用，或关闭游戏。'''
+
+["error.pictures.missing"]
+source = "657db16d96bbde3f"
+text = '''缺少 {folder} 的预览图片。'''
+
+["error.cover.missing"]
+source = "cb68a9c63233b7fe"
+text = '''缺少为 {folder} 保存的选国界面遮罩。'''
+
+["error.picture.unwritten"]
+source = "ebe238e4352ce4b6"
+text = '''无法写入 {folder} 的预览图片。'''
+
+["error.transfer.bundle"]
+source = "f3711070a0512075"
+text = '''资料库文件中缺少 {name}；无法打包世界。'''
+
+["error.transfer.no_mod"]
+source = "5832067fbe0928f5"
+text = '''文件中不包含已构建模组。请作为 .rnworld 文件打开。'''
+
+["error.transfer.no_record"]
+source = "332bddba6303374e"
+text = '''没有可重现性记录；无法校验游戏文件。'''
+
+["error.transfer.have"]
+source = "ed707b49c62bbd9b"
+text = '''此世界已在资料库中。若要导入此副本，请先删除原条目。'''
+
+["error.transfer.foreign"]
+source = "7217c400bbac9b8c"
+text = '''该模组并非由 Random New World 创建。'''
+
+["error.transfer.other_game"]
+source = "0f7d67a3944fd0fa"
+text = '''游戏地图文件与构建该世界的机器不一致。请改用代码重新生成。'''
+
+["error.transfer.no_listing"]
+source = "e17721fcde46e819"
+text = '''压缩包中缺少游戏文件清单；无法校验兼容性。'''
+
+["error.transfer.changed"]
+source = "935f0e7b8bfd81bc"
+text = '''{count} 个游戏文件与原始构建不同（例如 {names}）。请改用代码重新生成此世界。'''
+
+["error.mask.unreadable"]
+source = "32fd937899393d24"
+text = '''无法读取图片（{error}）。'''
+
+["error.mask.size"]
+source = "a330fcdcd45227a2"
+text = '''图片尺寸为 {width} × {height} px（单边最小 {side} px，总像素最多 {millions}M）。'''
+
+["error.mask.share"]
+source = "149a5955b2c18efd"
+text = '''图片陆地占比为 {share}%（必须在 {low}%–{high}% 之间）。白色代表陆地，黑色代表海洋。'''
+
+["error.mask.lake_open"]
+source = "034a01ad0399d9d1"
+text = '''位于（{left}%, {top}%）的标记湖泊触及公海。请用陆地围住湖泊或将其涂为海洋。'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''无法读取 {name}（{error}）。'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''图片宽高比为 {given}:1（应为 {wanted}:1，例如 {width} × {height} px）。'''
+
+["error.candidates.count"]
+source = "81923dac5a6dc04a"
+text = '''请选择1到{count}幅草图。'''
+
+["error.candidates.drawn"]
+source = "6956217f3681b8e3"
+text = '''草图需要程序生成的陆地。请先切回程序生成陆地。'''
+
+["error.candidates.real"]
+source = "b9d5d58efa7cb3bb"
+text = '''保留真实美洲时无法生成草图。'''
+
+["error.fantasy.no_room"]
+source = "168f3b2b83de9903"
+text = '''奇幻陆块放不进该大洲区域。请换用其他世界类型或种子。'''
+
+["error.fantasy.cut"]
+source = "09dc3409a9455347"
+text = '''奇幻陆块裁到了画布边缘。请换用其他种子。'''
+
+["error.scenario.missing"]
+source = "271e0f4dbc14c83a"
+text = '''找不到 {mod}（创意工坊 ID {workshop_id}）。请先从 Steam 创意工坊下载该模组（或指定其文件夹），并在播放集中启用。'''
+
+["error.scenario.invalid"]
+source = "5f56ee49bf9b850a"
+text = '''{mod} 的文件夹（{path}）不是有效的EU5模组。'''

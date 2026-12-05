@@ -217,7 +217,7 @@ def test_without_the_features_a_world_of_an_older_epoch_has_no_versions(
     controller.set_experimental(False)
     problem = controller.version_problem(world)
     assert problem is not None
-    assert "would not be on the same land" in problem
+    assert "not match the same land" in problem
     assert controller.reroll_selected("peoples") == problem
     assert asked == [OLDER]
     assert controller.phase is Phase.FINISHED

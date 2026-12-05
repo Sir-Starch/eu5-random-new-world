@@ -206,7 +206,7 @@ def test_a_file_is_a_layer_of_its_own_size(tmp_path: Path) -> None:
     assert left == 0
     junk = tmp_path / "junk.png"
     _ = junk.write_bytes(b"junk")
-    with pytest.raises(studio.StudioError, match="cannot be read"):
+    with pytest.raises(studio.StudioError, match="Could not read image"):
         _ = studio.layer_of(area, junk)
 
 

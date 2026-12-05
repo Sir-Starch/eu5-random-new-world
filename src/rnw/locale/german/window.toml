@@ -1,38 +1,170 @@
+["continent.title"]
+source = "6c048f26d3b8b473"
+text = '''Kontinente'''
+
+["whole_world"]
+source = "f33596d01e818615"
+text = '''Die ganze Welt'''
+
+["continent.america"]
+source = "98d7f113aa13e672"
+text = '''Amerika'''
+
+["continent.america_real"]
+source = "58756ba7fdaa70c6"
+text = '''Amerika wie im Spiel'''
+
+["continent.africa"]
+source = "c4a371acd7c3df8b"
+text = '''Afrika'''
+
+["continent.oceania"]
+source = "4773281fa64f3446"
+text = '''Ozeanien'''
+
+["continent.choose"]
+source = "6c2ae46b1a7ee90a"
+text = '''Wähle mindestens einen Kontinent.'''
+
+["continent.morocco"]
+source = "ead901867c258d8d"
+text = '''Marokkos iberische Besitzungen'''
+
+["continent.morocco.restore"]
+source = "6af853c1bac1ff29"
+text = '''Marokko erhalten'''
+
+["continent.morocco.emirate"]
+source = "fd5a738503ffb1fc"
+text = '''Unabhängiges Algeciras'''
+
+["continent.morocco.castile"]
+source = "2a7ea7589f95b0fb"
+text = '''Kastilien anschließen'''
+
+["continent.morocco.granada"]
+source = "6f3054c413324372"
+text = '''Granada anschließen'''
+
+["continent.mamluks"]
+source = "0c2904920c905cc4"
+text = '''Mamlukische Gebiete in Asien'''
+
+["continent.mamluks.restore"]
+source = "a9fb6aa8de82c155"
+text = '''Mamluken behalten'''
+
+["continent.mamluks.damascus"]
+source = "063f2a9ba88d6b2d"
+text = '''Unabhängiges Sultanat von Damaskus'''
+
+["continent.realms"]
+source = "f0e7f914b42f75b3"
+text = '''Afrikanische Reiche'''
+
+["continent.realms.about"]
+source = "353ab6af7b2aeca4"
+text = '''Behält den Originalnamen, Herrscher, das Volk und die Ereignisse auf erzeugtem Land bei.'''
+
+["continent.africa.asia_connection"]
+source = "f8854c5929ab6647"
+text = '''Landverbindung nach Asien erzwingen'''
+
+["continent.africa.asia_connection.info"]
+source = "9faaa4a1da77a7b0"
+text = '''Afrika kann entlang der arabischen Küste oder an der ursprünglichen Grenze mit Asien verbunden sein. Ist diese Option aus, kann ein Meer dazwischen liegen.'''
+
+["continent.africa.asia_connection.vanilla"]
+source = "434c2cf9eb099eaa"
+text = '''Ursprüngliche Grenze Afrika–Asien erzwingen'''
+
+["continent.africa.asia_connection.vanilla.info"]
+source = "f77ae3a91b273304"
+text = '''Erfordert eine Landbrücke an der ursprünglichen Sinai-Grenze (weitere Verbindungen am Arabischen Meer bleiben möglich). Empfohlen, wenn die Mamluken erhalten bleiben.'''
+
+["continent.africa.iberia_connection"]
+source = "3ee0213a4bff2262"
+text = '''Landbrücke nach Iberien erlauben (ohne Meerenge)'''
+
+["continent.africa.iberia_connection.about"]
+source = "1c96822b6f9df2c2"
+text = '''Kann die Straße von Gibraltar schließen'''
+
+["continent.africa.iberia_connection.info"]
+source = "d2841c587efd8d1a"
+text = '''Erlaubt eine Landverbindung zwischen Afrika und Iberien bei Gibraltar, wodurch das Mittelmeer zum Binnenmeer wird. Ausgeschaltet bleibt die Meerenge offen. Ist „Eine Seeroute um die Welt erhalten“ aktiv und gibt es keinen anderen Weg, entsteht anderswo ein schmaler Kanal.'''
+
+["continent.africa.iberia_connection.required"]
+source = "135db0f5b91c3b0f"
+text = '''Landbrücke nach Iberien erzwingen'''
+
+["continent.sea_circumnavigation"]
+source = "53af14619d0e417c"
+text = '''Eine Seeroute um die Welt erhalten'''
+
+["control.natives.turbulence_permille"]
+source = "c767486ed60a9a9f"
+text = '''Historische Unruhe'''
+
+["control.natives.turbulence_permille.about"]
+source = "0b3e13991e459dd4"
+text = '''Häufigkeit von Konflikten und politischen Umbrüchen in den drei Jahrhunderten vor 1337.'''
+
+["quick.turbulence"]
+source = "c767486ed60a9a9f"
+text = '''Historische Unruhe'''
+
+["quick.turbulence.about"]
+source = "985b3e367ddf5700"
+text = '''Konflikte und Umbrüche vor 1337.'''
+
+["quick.turbulence.calm"]
+source = "38f6b83e2dc175c7"
+text = '''Ruhig'''
+
+["quick.turbulence.varied"]
+source = "bceec6185b968230"
+text = '''Abwechslungsreich'''
+
+["quick.turbulence.turbulent"]
+source = "434f9e629dbfd65a"
+text = '''Unruhig'''
+
 ["undo_roll"]
 source = "d3ba4753973fc1f9"
 text = '''Neuwurf rückgängig'''
 
 ["task.undo"]
-source = "3ca5c54e7c549b10"
-text = '''Stelle die vorige Fassung wieder her'''
+source = "b4a04cc8ab8d4323"
+text = '''Vorherige Fassung wird wiederhergestellt…'''
 
 ["task.reroll"]
-source = "51224f1a5edee274"
-text = '''Erstelle neue Fassung…'''
+source = "b962f3a7ef0139ff"
+text = '''Neue Fassung wird erstellt…'''
 
 ["copy_tag"]
 source = "6d38d2a846422e7f"
 text = '''Kennung kopieren'''
 
 ["copy_picture"]
-source = "05decf94ea187240"
+source = "3cb27ae0fbca8ae3"
 text = '''Bild kopieren'''
 
 ["destination.library"]
-source = "09a9c9fa074db7d9"
-text = '''Mod in der Bibliothek behalten'''
+source = "c2a5bbbdc2fb314d"
+text = '''In Bibliothek speichern'''
 
 ["destination.mod"]
-source = "0ad3383f1dce480d"
-text = '''Mod in einen Ordner kopieren'''
+source = "9551c9f8aea02772"
+text = '''Mod in Ordner exportieren'''
 
 ["destination.world"]
 source = "172c07cba6c2dd6c"
 text = '''Nur Weltdatei'''
 
 ["destination_choose"]
-source = "9772ff884d42d946"
-text = '''Ziel wählen...'''
+source = "427b72deceaa0aa3"
+text = '''Ziel wählen…'''
 
 ["destination_missing"]
 source = "dd64b96d7c6d9026"
@@ -63,12 +195,12 @@ source = "04965e23cd9e8fb9"
 text = '''Notizen gespeichert.'''
 
 ["candidates"]
-source = "0e7b026bc70eba63"
-text = '''Kontinent wählen...'''
+source = "aa002b245ec13eaa"
+text = '''Kontinent wählen…'''
 
 ["candidates_hint"]
-source = "3058778ded719ecd"
-text = '''Sehen Sie sich vor dem Erstellen einer Welt sechs Kontinentskizzen an. Das deckt deren Land auf. Wählen Sie eine, um ihren Startwert und ihre Einstellungen zu übernehmen, oder legen Sie die gelungenen in die Warteschlange. Die endgültige Küstenlinie kann sich leicht verschieben, wenn die Orte entstehen.'''
+source = "f3ef7eb0311a71ca"
+text = '''Sechs Kontinentskizzen vorab ansehen (deckt das Gelände auf). Eine wählen, um Startwert und Einstellungen zu übernehmen, oder Favoriten in die Warteschlange legen. Die endgültige Küste kann sich beim Bilden der Orte leicht verschieben.'''
 
 ["candidate_item"]
 source = "82a3979eef3cad60"
@@ -91,44 +223,44 @@ source = "dd95d861c51b5f8b"
 text = '''Fügen Sie zuerst eine Welt zur Warteschlange hinzu.'''
 
 ["queue_count"]
-source = "bc608dfbf45c2100"
-text = '''{count} ausstehend'''
+source = "a1602ae91079640e"
+text = '''{count} in Warteschlange'''
 
 ["queue_added"]
-source = "062d1d74e6832c40"
+source = "0d0d32a4c8623228"
 text = '''Zur Warteschlange hinzugefügt: Startwert {seed}.'''
 
 ["queue_duplicate"]
-source = "cc963cb486f50f9f"
-text = '''Diese Welt steht schon in der Warteschlange oder wird gerade erstellt.'''
+source = "42f4cbd191956569"
+text = '''Diese Welt ist bereits in der Warteschlange oder in Arbeit.'''
 
 ["queue_follows"]
-source = "31f0553787b04419"
-text = '''Die Warteschlange startet von selbst, sobald die Welt in Arbeit fertig ist.'''
+source = "8a9d195c0d3d25bd"
+text = '''Die Warteschlange startet automatisch nach Abschluss der laufenden Erstellung.'''
 
 ["queue_remove"]
-source = "b7ff8baa60675423"
-text = '''Aus der Warteschlange entfernen'''
+source = "c0b9d9e9ac1df5dc"
+text = '''Aus Warteschlange entfernen'''
 
 ["queue_making"]
-source = "c5b71ca57f800d0a"
-text = '''Wird gerade erstellt'''
+source = "3607d4f487c6bde6"
+text = '''Wird erstellt'''
 
 ["queue_failed_count"]
-source = "83f4e4bf337d63cb"
-text = '''Nicht erstellt: {count}'''
+source = "cd8f5051cba3686a"
+text = '''{count} fehlgeschlagen'''
 
 ["queue_failed_hint"]
-source = "cc0fb58bc56dc804"
-text = '''Eine Welt, die nicht erstellt werden konnte, bleibt mit ihrem Fehler in der Warteschlange, und die nächste beginnt. Starten Sie die Warteschlange, um es erneut zu versuchen, oder entfernen Sie die Welt.'''
+source = "0469ab19a564f45d"
+text = '''Fehlgeschlagene Welten bleiben mit ihrer Fehlermeldung in der Warteschlange, während die nächste startet. Warteschlange erneut starten oder Einträge entfernen.'''
 
 ["queue_all_failed"]
-source = "48e071ce6cca7cbf"
-text = '''Keine der {count} Welten konnte erstellt werden. Letzter Fehler: {message}'''
+source = "a89ddf0c6a3ccf4e"
+text = '''Alle {count} Welten sind fehlgeschlagen. Letzter Fehler: {message}'''
 
 ["finished_queue_failed"]
-source = "00c97fcbb87461c4"
-text = '''Fertig in {seconds} s. Nicht erstellt: {count}; sie bleiben mit ihren Fehlern in der Warteschlange.'''
+source = "33e128abf53b0a2b"
+text = '''Fertig in {seconds} s. {count} fehlgeschlagen (mit Fehlermeldung in der Warteschlange).'''
 
 ["game"]
 source = "5c412a262086b970"
@@ -143,12 +275,12 @@ source = "a4fe65264ef7dbb3"
 text = '''Sprache'''
 
 ["language.game"]
-source = "3bbba19c86874410"
-text = '''Wie das Spiel: {language}'''
+source = "4a82856f74b27748"
+text = '''Wie im Spiel ({language})'''
 
 ["language.restart"]
-source = "0a1870181520b1b9"
-text = '''Der Generator spricht die neue Sprache ab dem nächsten Start.'''
+source = "88ac01f74d756b0c"
+text = '''Wird beim nächsten Start wirksam.'''
 
 ["browse"]
 source = "93c6b664dce6c207"
@@ -191,32 +323,60 @@ source = "244bfdc5f13ec886"
 text = '''Landquellen und Vorschauen'''
 
 ["output"]
-source = "1eeb900ab78c39cb"
-text = '''Speicherort'''
+source = "b2439bcb8dee14b6"
+text = '''Ausgabe'''
 
 ["output_hint"]
-source = "fbb6fdcf5f923bd7"
-text = '''Jede Welt bleibt in Ihrer Bibliothek. Fügen Sie ihren Mod jetzt zu EU5 hinzu, heben Sie ihn für später auf oder speichern Sie eine Kopie in einem anderen Ordner. Eine Weltdatei enthält das Rezept und die Karten.'''
+source = "9d47ecf941c53083"
+text = '''Jede Welt bleibt in Ihrer Bibliothek. Sie können den Mod direkt zu EU5 hinzufügen, für später aufbewahren oder in einen Ordner exportieren. Weltdateien enthalten das Rezept und die Vorschaukarten.'''
 
 ["queue_title"]
-source = "a27578fd3a7a3f5e"
-text = '''Mehrere Welten erstellen'''
+source = "0314eb6ca964d894"
+text = '''Stapelverarbeitung'''
 
 ["queue_hint"]
-source = "55c445d7af0996fb"
-text = '''Fügen Sie die aktuellen Einstellungen zur Warteschlange hinzu und ändern Sie dann Startwert oder Optionen für die nächste Welt. Während eine Welt erstellt wird, können Sie die nächsten vorbereiten und hinzufügen: Die Warteschlange läuft von selbst weiter. Andernfalls starten Sie die Warteschlange, wenn alles hinzugefügt ist.'''
+source = "b5945923c25afc52"
+text = '''Aktuelle Einstellungen zur Warteschlange hinzufügen, dann Startwert oder Optionen für die nächste Welt ändern. Weitere Welten können auch während der Generierung eingereiht werden.'''
 
 ["progress_details"]
 source = "a7d418eaf220511e"
 text = '''Einzelschritte anzeigen'''
+
+["retry_new_seed"]
+source = "2f1784ddca3e3725"
+text = '''Mit neuem Startwert versuchen'''
+
+["generation_unsupported_build"]
+source = "c3ee42b149e54a2b"
+text = '''Diese Version von Random New World unterstützt die installierten EU5-Kartendateien nicht. Aktualisiere den Generator oder wechsle zu einer unterstützten EU5-Version.'''
+
+["generation_sea_error"]
+source = "e9917a66d5e99e5a"
+text = '''Kein gültiges Ozeannetz erzeugbar. Details: {detail}'''
+
+["generation_file_error"]
+source = "76bc69a75e9faa6c"
+text = '''Datei konnte nicht gelesen oder geschrieben werden. Pfad, Rechte und Speicherplatz prüfen. Details: {detail}'''
+
+["generation_location_limit"]
+source = "e38283f1efad1e78"
+text = '''Diese Welt hat {count} Orte und überschreitet das Sicherheitslimit von {limit}. Land- oder Meereszonengröße unter „Erweitert“ erhöhen oder anderen Startwert wählen.'''
+
+["generation_river_error"]
+source = "c85902e49d50efe5"
+text = '''Kein gültiges Flussnetz erzeugbar. Details: {detail}'''
+
+["generation_unexpected_error"]
+source = "d376355ba7f23bd7"
+text = '''Unerwarteter Fehler bei der Generierung. Details: {detail}'''
 
 ["generation_install"]
 source = "ed7ffaf064794ac2"
 text = '''Der fertige Mod wird zu Ihrem EU5-Profil hinzugefügt.'''
 
 ["generation_keep"]
-source = "92b157d42d51b4a1"
-text = '''Die fertige Welt bleibt in Ihrer Bibliothek.'''
+source = "90f345884324f5fb"
+text = '''Die fertige Welt wird in Ihrer Bibliothek gespeichert.'''
 
 ["generation_copy"]
 source = "c59824bd5b1eaa91"
@@ -231,19 +391,19 @@ source = "2764b4c1b7b57015"
 text = '''Vor dem Spielen'''
 
 ["world_visibility_hint"]
-source = "6a31a45fb98a79a3"
-text = '''Gilt nur für diese Welt. Aktualisiert ihr Mod-Bild und die Karte der Länderauswahl, ohne sie neu zu erstellen. Damit EU5 die Änderung neu lädt, schließen Sie den Mod-Manager im Hauptmenü und öffnen ihn wieder.'''
+source = "80fd0f758e93cedd"
+text = '''Gilt nur für diese Welt. Aktualisiert Mod-Vorschau und Länderauswahlkarte ohne Neuerstellung. Mod-Manager im Hauptmenü von EU5 neu öffnen, um die Änderung zu laden.'''
 
 ["visibility_updated"]
-source = "83ddb4528c0c8352"
-text = '''Die Sichtbarkeit dieser Welt wurde geändert. Schließen Sie den Mod-Manager im Hauptmenü und öffnen Sie ihn wieder, damit EU5 die Änderung neu lädt.'''
+source = "3f3b7702a9865ca4"
+text = '''Sichtbarkeit aktualisiert. Mod-Manager im Hauptmenü von EU5 zum Neuladen neu öffnen.'''
 
 ["tab.tools"]
 source = "f692ca48462027a8"
 text = '''Fassungen und Dateien'''
 
 ["world_versions"]
-source = "7ce072f0da5cf56e"
+source = "8575fabb8fa63687"
 text = '''Fassung erstellen'''
 
 ["world_share"]
@@ -251,8 +411,8 @@ source = "39a5a934252b2aaa"
 text = '''Teilen und exportieren'''
 
 ["world_details"]
-source = "29af469824c1ee6b"
-text = '''Angaben zur Welt und Prüfungen'''
+source = "7533a6dd9cc15cf0"
+text = '''Details und Prüfung'''
 
 ["close"]
 source = "7d9eb7acb13e2462"
@@ -271,36 +431,36 @@ source = "0029a3aa08ba73e8"
 text = '''Profil · {profile}'''
 
 ["game_missing"]
-source = "a61a4349f0cb79c8"
-text = '''EU5 wurde nicht gefunden. Weltdateien öffnen und ihre Karten ansehen können Sie trotzdem; zum Erstellen einer Welt braucht es die Dateien des Spiels. Öffnen Sie die Einstellungen und wählen Sie seinen Ordner.'''
+source = "b68fc2b1c82b147d"
+text = '''EU5 nicht gefunden. Weltdateien und Karten lassen sich trotzdem öffnen, zum Erzeugen neuer Welten sind jedoch Spieldateien nötig. EU5-Ordner in den Einstellungen festlegen.'''
 
 ["profile_missing"]
-source = "b303732828e02c48"
-text = '''Kein EU5-Profil gefunden. Starten Sie das Spiel einmal, damit es eines anlegt, oder wählen Sie seinen Ordner in den Einstellungen.'''
+source = "38cca0eb49f3b114"
+text = '''Kein EU5-Profil gefunden. Spiel einmal starten oder den Profilordner in den Einstellungen festlegen.'''
 
 ["not_a_game"]
-source = "a17bf5986615747f"
-text = '''Dieser Ordner ist keine EU5-Installation (game/in_game/map_data fehlt).'''
+source = "ad7475e1bbf027ac"
+text = '''Kein gültiger EU5-Ordner (game/in_game/map_data fehlt).'''
 
 ["not_a_profile"]
-source = "534de3c12b965d56"
-text = '''Diesen Ordner gibt es nicht.'''
+source = "3706cce557e5dd20"
+text = '''Ordner existiert nicht.'''
 
 ["lobby_cover"]
 source = "44c59194df93c574"
 text = '''Terra incognita in der Lobby'''
 
 ["lobby_cover_about"]
-source = "5581fdbe9e88ca24"
-text = '''Verbirgt die erzeugten Länder vor dem Spielen'''
+source = "b6ca534fe259093d"
+text = '''Verbirgt erzeugte Länder vor Spielbeginn'''
 
 ["lobby_cover_hint"]
-source = "337d031e6fe83e3e"
-text = '''Verdeckt die erzeugten Kontinente als Terra incognita auf der Karte der Länderwahl und in den Bildern dieser Welt, damit Sie sie vor dem Spielen nicht sehen. Ohne Häkchen werden sie dort gezeigt. Sie können das später auf der Seite der Welt ändern, ohne sie neu zu erstellen.'''
+source = "9da58c81648c8ca6"
+text = '''Verdeckt erzeugte Kontinente auf der Länderauswahlkarte und in Vorschaubildern als Terra incognita, bis Sie spielen. Später jederzeit ohne Neuerstellung änderbar.'''
 
 ["about_generator"]
-source = "5cb1898c7f0ebe50"
-text = '''Random New World erzeugt neue Kontinente für EU5: Amerika, Afrika und Ozeanien, einzeln oder zusammen. Jede Welt ist ein vollständiger eigener Mod: Aktivieren Sie ihn in Ihrer Gruppe, um ihn zu spielen. Teilen Sie ihren Code oder ihre Weltdatei. Der Generator selbst muss nicht aktiviert werden.'''
+source = "3e0e49df11c2f52a"
+text = '''Erzeugt neue Kontinente für EU5: Amerika, Afrika und Ozeanien, einzeln oder zusammen. Jede Welt ist eine eigenständige Mod: in Ihrer Gruppe aktivieren oder Code bzw. Weltdatei teilen. Der Generator selbst muss nicht aktiviert werden.'''
 
 ["about"]
 source = "a26ed0ddb5a99c42"
@@ -319,8 +479,8 @@ source = "c6a7a9d0395ffb02"
 text = '''Prozeduraler Kontinentgenerator für Europa Universalis V'''
 
 ["about_description"]
-source = "f5861d9ce4d4aa95"
-text = "Random New World erstellt eine echte prozedurale Geografie, Klimate, Biome, Flüsse, Kulturen und Reiche für die Kontinente von Europa Universalis V, die Sie wählen (Amerika, Afrika, Ozeanien), und lässt den Rest der Welt so, wie das Spiel ihn hat.\n\nJede generierte Welt ist eine vollständige, eigenständige Mod: aktivieren Sie sie in Ihrem Playset zum Spielen. Teilen Sie den Weltcode oder die Exportdatei."
+source = "703b26747df28ff5"
+text = "Erzeugt neue Geografie, Klimate, Flüsse und Gesellschaften für ausgewählte Kontinente (Amerika, Afrika oder Ozeanien) und lässt den Rest der EU5-Welt unverändert.\n\nJede Welt ist eine eigenständige Mod: in Ihrer Gruppe aktivieren oder Weltcode bzw. Exportdatei teilen."
 
 ["about_author"]
 source = "d95082a2ee57f3e4"
@@ -375,12 +535,12 @@ source = "df1ed7e861e234e5"
 text = '''{when} · {place}'''
 
 ["list.in_game"]
-source = "5cd2f5ec45977230"
+source = "a2c82bc6201f97e8"
 text = '''im Spiel'''
 
 ["list.kept"]
-source = "20b0afe7382b5bc7"
-text = '''nicht im Spiel'''
+source = "4a9c1b80a92a8398"
+text = '''in Bibliothek'''
 
 ["list.code_only"]
 source = "31f2d67ab5545388"
@@ -391,7 +551,7 @@ source = "652aec2b439f9cc1"
 text = '''Nicht registrierte Welt'''
 
 ["stray_line"]
-source = "3b35f49baee714a7"
+source = "d87a9e3fc4e0b472"
 text = '''{folder} · im Spiel'''
 
 ["type"]
@@ -403,16 +563,16 @@ source = "2bcaef12e98803f1"
 text = '''Superkontinent'''
 
 ["type.supercontinent.about"]
-source = "a66f7a8e65dd236c"
-text = '''Eine große Landmasse mit einigen Inseln.'''
+source = "7ec5f8c540f164cf"
+text = '''Eine große Landmasse mit wenigen Inseln.'''
 
 ["type.continents"]
 source = "6c048f26d3b8b473"
 text = '''Kontinente'''
 
 ["type.continents.about"]
-source = "ed5cc238d29c1abb"
-text = '''Große Kontinente, oft durch Landengen verbunden wie die Amerikas, und Inseln.'''
+source = "55c684bddce39b45"
+text = '''Große Kontinente, oft durch Landengen verbunden, samt umliegenden Inseln.'''
 
 ["type.small_continents"]
 source = "9676e7e8b078ed3c"
@@ -427,40 +587,140 @@ source = "875b7406b52b0fa2"
 text = '''Archipel'''
 
 ["type.archipelago.about"]
-source = "e68ebd3c93716386"
-text = '''Fünf bis elf große Inseln und viele kleine: eine Welt der Schiffe.'''
+source = "cba6bbd3bdf9eefe"
+text = '''Fünf bis elf große Inseln und viele kleinere.'''
+
+["control.new_world.wall_allow_gaps"]
+source = "e0a2ff291ed6da8a"
+text = '''Lücken in der Mauer erlauben'''
+
+["control.new_world.wall_allow_gaps.about"]
+source = "2e95e0f7653328b6"
+text = '''Erlaubt Meerengen und Inseln in der Mauer. Deaktivieren für eine durchgehende Landmasse.'''
+
+["type.wall"]
+source = "e302f89b5d80c74c"
+text = '''Die Mauer'''
+
+["type.wall.about"]
+source = "aefa45ef4e57c799"
+text = '''Ein Nord-Süd-Kontinent mit zentralem Gebirgszug. Kann bei erlaubten Lücken in Inseln und Meerengen zerfallen.'''
+
+["group.wall"]
+source = "e302f89b5d80c74c"
+text = '''Die Mauer'''
+
+["control.new_world.wall_width_permille"]
+source = "7587d042711fcdc6"
+text = '''Breite der Mauer'''
+
+["control.new_world.wall_width_permille.about"]
+source = "13c7f9829aaa93c9"
+text = '''Maximale Breite als Anteil der Fläche. Beansprucht zuerst das Land-Budget und lässt Seitenkontinenten weniger Platz.'''
+
+["control.new_world.wall_position_permille"]
+source = "0dd527cf2049760f"
+text = '''Position der Mauer'''
+
+["control.new_world.wall_position_permille.about"]
+source = "2ac9eb87ec4849ed"
+text = '''West-Ost-Position. Umgeht geschützte Inseln auf seinem Weg.'''
+
+["control.new_world.wall_coast_permille"]
+source = "8b5e30417714cb5b"
+text = '''Küstengliederung'''
+
+["control.new_world.wall_coast_permille.about"]
+source = "3028c1e364eba499"
+text = '''Ausprägung von Buchten, Halbinseln und Küsteninseln entlang der Mauer.'''
+
+["control.new_world.wall_ridge_permille"]
+source = "2b3a0d92299882f8"
+text = '''Gebirgskamm'''
+
+["control.new_world.wall_ridge_permille.about"]
+source = "ecdb351016e099d2"
+text = '''Höhe des Längsgebirges.'''
+
+["type.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["type.omerika.about"]
+source = "4e1c842d7cf609c0"
+text = '''Folgt den groben Umrissen Amerikas mit neuen Küsten, Geländen, Flüssen und Völkern.'''
+
+["type.fantasy"]
+source = "8bed700ef887c9fc"
+text = '''Fantasy-Kontinent'''
+
+["type.fantasy.about"]
+source = "46e538a242de8406"
+text = '''Erzeugt eine handgezeichnet wirkende Landmasse mit zerklüfteten Küsten und Binnenmeeren passend zur Fläche. Dauert etwa 30 Sekunden.'''
+
+["group.omerika"]
+source = "1c3f4a5d97195341"
+text = '''Omerika'''
+
+["control.new_world.template_permille"]
+source = "0b66c7a3f44045a2"
+text = '''Ähnlichkeit mit den Amerikas'''
+
+["control.new_world.template_permille.about"]
+source = "d7b804fb4d6f8209"
+text = '''Wie genau das Land Nord- und Südamerika folgt. Niedrige Werte lassen nur grobe Umrisse; hohe bewahren Lage und Größe. Küsten, Gelände und Flüsse sind immer neu.'''
+
+["group.fantasy"]
+source = "da326d0857320633"
+text = '''Fantasy-Land'''
+
+["control.new_world.fantasy_permille"]
+source = "7843a803a4841364"
+text = '''Fantasy-Form'''
+
+["control.new_world.fantasy_permille.about"]
+source = "08944ea1f7d2b588"
+text = '''Passt die Küste an eine erzeugte Fantasie-Landmasse an. Niedrige Werte deuten sie nur an, 100 % folgt ihr genau bei gleichbleibender Landmenge. Dauert etwa 30 Sekunden.'''
 
 ["type.islands"]
 source = "6cc98682072010a2"
 text = '''Verstreute Inseln'''
 
 ["type.islands.about"]
-source = "3dea08a0afa912dc"
-text = '''Ein Meer voller kleiner Inseln, ohne große Landmasse.'''
+source = "ebc2509e58958e05"
+text = '''Verstreute kleine Inseln ohne große Kontinente.'''
 
 ["type.random"]
 source = "67bc484430fe87ba"
 text = '''Zufällig'''
 
 ["type.random.about"]
-source = "ffef648f7e7c728b"
-text = '''Einer der Welttypen, bei der Auswahl und bei jedem Druck auf die Schaltfläche Zufällig gezogen. Die Werte unter Erweitert sind die des gezogenen Typs.'''
+source = "6d5d26b4e216a7c7"
+text = '''Wählt beim Anklicken oder über „Zufällig“ einen Welttyp und dessen Werte unter „Erweitert“.'''
 
 ["type.chaos"]
 source = "2e113a659e47144a"
 text = '''Totales Chaos'''
 
+["randomize_settings"]
+source = "98f6600015a0966d"
+text = '''Einstellungen neu auslosen'''
+
+["randomize_settings.about"]
+source = "1fee245f3934f530"
+text = '''Welttyp und erweiterte Einstellungen bei gleichem Startwert neu auswürfeln.'''
+
 ["type.chaos.about"]
-source = "4796005ed198012e"
-text = '''Ein beim Auswählen zufällig gezogener Welttyp, und jeder Wert unter Erweitert zufällig gezogen innerhalb seines spielbaren Bereichs.'''
+source = "2d15c836e2630f2c"
+text = '''Wählt einen zufälligen Welttyp und setzt jede Option unter „Erweitert“ zufällig im spielbaren Bereich.'''
 
 ["quick"]
 source = "b22d2b06765851eb"
 text = '''Grundlagen'''
 
 ["quick_hint"]
-source = "8c832a2fa2f25cec"
-text = '''Hier wählen Sie das grobe Verhältnis. „Erweitert“ bietet genaue Werte.'''
+source = "93394a94cebae138"
+text = '''Hier grobe Balance wählen oder unter „Erweitert“ feinabstimmen.'''
 
 ["quick.custom"]
 source = "6cdfd271da635d49"
@@ -471,8 +731,8 @@ source = "b6baff9358ddd8f7"
 text = '''Land'''
 
 ["quick.land.about"]
-source = "52a229d1736ab6eb"
-text = '''Wie viel von der Fläche des Kontinents Land ist. Mehr Land macht die Orte etwas größer, damit die Welt innerhalb der 32.000 Orte bleibt, die EU5 annimmt.'''
+source = "586df98fd6ac4c17"
+text = '''Landanteil der Kontinentfläche. Mehr Land vergrößert Orte leicht, um unter EU5s Limit von 32.000 Orten zu bleiben.'''
 
 ["quick.land.little"]
 source = "117361268a0facb6"
@@ -491,8 +751,8 @@ source = "1e0a8378b7a75bd9"
 text = '''Ureinwohner'''
 
 ["quick.peoples.about"]
-source = "03c7422d54e23eec"
-text = '''Wie viele Völker auf dem Kontinent leben und wie viele kulturelle Zentren es gibt.'''
+source = "eb301d42713ac3f9"
+text = '''Anzahl der indigenen Völker und Kulturzentren.'''
 
 ["quick.peoples.few"]
 source = "9a4303881564a221"
@@ -511,8 +771,8 @@ source = "04b3dcb87be3e083"
 text = '''Einheimische Staaten'''
 
 ["quick.states.about"]
-source = "019db7cb7cc9699f"
-text = '''Wie viel des bewohnten Landes Staaten statt Stämmen gehört.'''
+source = "7c0108ede2dac85d"
+text = '''Anteil bewohnten Landes unter organisierten Staaten statt Stämmen.'''
 
 ["quick.states.few"]
 source = "9a4303881564a221"
@@ -531,8 +791,8 @@ source = "492aaf62e6d759a9"
 text = '''Außergewöhnliche Völker'''
 
 ["quick.empires.about"]
-source = "da5a02b9e0acab8d"
-text = '''Chance auf einen außergewöhnlichen Entwicklungspfad um jeden kulturellen Herd. Die Geschichte bestimmt, ob ein Großreich, Seebund, eine Hochlandkonföderation, ein geteiltes Reich oder heiliges Zentrum entsteht und bis 1337 überdauert.'''
+source = "0d64e7c7641bb850"
+text = '''Wahrscheinlichkeit eines Großreichs (Großimperium, Seebund, Hochlandbund, geteiltes Reich oder heiliges Zentrum) um ein Kulturzentrum bis 1337.'''
 
 ["quick.empires.never"]
 source = "6300ef800bb88429"
@@ -555,8 +815,8 @@ source = "41942c9793d8f0ae"
 text = '''Gold und Silber'''
 
 ["quick.wealth.about"]
-source = "95692635f7e43ddf"
-text = '''Wie oft Gold, Silber, Edelsteine und Perlen vorkommen.'''
+source = "3712cced1bebfec5"
+text = '''Häufigkeit von Gold, Silber, Edelsteinen und Perlen.'''
 
 ["quick.wealth.scarce"]
 source = "4a996fcca93fb323"
@@ -591,100 +851,692 @@ source = "f3380f7b44bd70af"
 text = '''Einfügen'''
 
 ["code_hint"]
-source = "f72a2cc345363493"
-text = '''Fügen Sie einen Weltcode ein, um dieselbe Welt zu erhalten, erstellt von einem Generator derselben Art.'''
+source = "7128eef87a7bf4eb"
+text = '''Weltcode einfügen, um dieselbe Welt mit einer passenden Generatorversion erneut zu erzeugen.'''
 
 ["other_version"]
-source = "cd4edd423d1119be"
-text = '''Dieser Code stammt von Generator {made}; dies ist {current}, der daraus eine andere Welt macht. Das Original erstellt Generator {made}.'''
+source = "db2d52c12be2b1f3"
+text = '''Erstellt mit Generator {made} (aktuell: {current}). Für das exakte Original ist Version {made} nötig.'''
 
 ["other_changes"]
-source = "cb6ba02bc1591efa"
-text = '''Dieser Code ändert auch Einstellungen, die das Fenster nicht zeigt; sie bleiben erhalten.'''
+source = "3821901ba4685abd"
+text = '''Dieser Code enthält versteckte Einstellungen; sie bleiben erhalten.'''
 
 ["needs_land_image"]
-source = "481f1651885f3db0"
-text = '''Das Land dieser Welt ist auf einem Bild gezeichnet. Wählen Sie das Bild über „Land aus einem Bild“.'''
+source = "4c05c6cd522292e5"
+text = '''Diese Welt verwendet ein eigenes Landbild. Über „Land aus Bild…“ auswählen.'''
 
 ["land_image"]
 source = "4b6ea32b544af5c3"
 text = '''Land aus einem Bild…'''
 
 ["land_image_tip"]
-source = "702588360cbfabf5"
-text = '''Baue die Welt auf einem Land, das du selbst gezeichnet oder anderswo erstellt hast: ein Bild mit Weiß für Land und Schwarz für Meer, im Seitenverhältnis des Gebiets der Neuen Welt. Farben markieren das Gelände: Braun für Gebirge, Gold für Hochland, Hellgrün für Tiefland und Blau für Seen. Der Rest wird darauf erzeugt.'''
+source = "1e5b8ce2160da0b5"
+text = '''Welt aus eigenem Bild erzeugen: Weiß = Land, Schwarz = Meer, im Seitenverhältnis der Neuen Welt. Optionale Geländefarben: Braun = Gebirge, Gold = Hochland, Hellgrün = Tiefland, Blau = Seen.'''
 
 ["land_template"]
 source = "ec4afdef9bceb8d5"
 text = '''Vorlage speichern…'''
 
 ["land_template_tip"]
-source = "e071abeb98d87c91"
-text = '''Speichert ein Bild des Gebiets, das die Neue Welt füllen kann, aus der Karte deines Spiels, damit du dein Land in einem beliebigen Programm darauf zeichnen kannst: male Land weiß oder in den Geländefarben von Land aus einem Bild. Das hellere Grau sind die Amerikas des Spiels, das dunklere Grau die Inselgruppen der Alten Welt.'''
+source = "bce98cb8663e8984"
+text = '''Vorlage der Spielfläche für externe Bildprogramme exportieren. Land weiß malen (oder Geländefarben aus „Land aus Bild“ nutzen). Hellgrau markiert Amerika im Spiel, Dunkelgrau die Inseln der Alten Welt.'''
 
 ["task.template"]
-source = "562fb1abc40a9754"
-text = '''Zeichne die Vorlage…'''
+source = "01644ddce624ce37"
+text = '''Vorlage wird erstellt…'''
 
 ["task.fantasy"]
-source = "e6a6e2a4b270091f"
-text = '''Fantasy-Kontinent wird erfunden…'''
+source = "f5b582c168dfe4b2"
+text = '''Fantasie-Landmasse wird erzeugt…'''
 
 ["land_image_chosen"]
-source = "4d9e51e05f272e57"
-text = '''Das Land ist auf einem Bild gezeichnet ({id}).'''
+source = "71c0892911f7d52b"
+text = '''Eigenes Landbild aktiv ({id}).'''
 
 ["land_image_of"]
-source = "5405514d126895f3"
-text = '''Das Land von {continent} ist auf einem Bild gezeichnet ({id}).'''
+source = "0d223da2ed0a8338"
+text = '''Eigenes Landbild für {continent} aktiv ({id}).'''
 
 ["land_image_clear"]
-source = "925ff49784a59104"
-text = '''Zurück zu erzeugtem Land'''
+source = "120e5dc26aff33dd"
+text = '''Prozedurales Land nutzen'''
 
 ["land_image_title"]
-source = "9fa18dec8f915068"
+source = "d1d451e56cf4a4b5"
 text = '''Landbild wählen'''
 
 ["land_image_files"]
-source = "63c1f6d6c9b93179"
+source = "8d94b0ba272e9fda"
 text = '''Bilder (*.png *.jpg *.jpeg *.bmp *.tif *.tiff)'''
 
+["map.kept"]
+source = "ba18819aee307cb8"
+text = '''Original-Länder'''
+
+["map.kept_tip"]
+source = "52f009d48495adf7"
+text = '''Unveränderte Originalgebiete des Spiels zur Orientierung. Dazu liegen keine generierten Daten vor.'''
+
+["sketch.open"]
+source = "cca4a3107781e368"
+text = '''Kontinente skizzieren…'''
+
+["sketch.open_tip"]
+source = "3a6bb13b3c6dc705"
+text = '''Sechs schnelle Kontinentvorschauen mit verschiedenen Startwerten erzeugen. Dauert wenige Sekunden.'''
+
+["editor.real_americas"]
+source = "e20f61a6d6398e93"
+text = '''Amerika nutzt die Originalgeografie und kann nicht bearbeitet werden.'''
+
+["editor.not_drawn"]
+source = "d13c493cbc3567fb"
+text = '''{continent} wird in dieser Welt nicht erzeugt.'''
+
+["editor.continent"]
+source = "099b592263a65c89"
+text = '''Kontinent'''
+
+["editor.continent_tip"]
+source = "ef9e7af86b474faf"
+text = '''Landmasse für {continent} zeichnen'''
+
+["editor.sketch_composed"]
+source = "980dca4bc058ba10"
+text = '''Bei mehreren Kontinenten zeigen Skizzen die gesamte Welt. Über „Kontinente skizzieren“ eine auswählen, um sie hier als Startebene zu nutzen.'''
+
+["editor.composed_start"]
+source = "3ab16a6201506b96"
+text = '''Gewählte Skizze'''
+
+["editor.world"]
+source = "0d852e2e112b9f63"
+text = '''Weltposition'''
+
+["editor.world_tip"]
+source = "4db8e567c208331d"
+text = '''Lage der Zeichenfläche für {continent} auf der Weltkarte. Grau markiert die Spielfläche.'''
+
+["editor.world_tip_others"]
+source = "79164f2b3c0d4d2f"
+text = '''Lage der Zeichenfläche für {continent} auf der Weltkarte. Hellgrau ist ihre Spielfläche; Dunkelgrau markiert andere erzeugte Kontinente.'''
+
+["editor.world_sketch"]
+source = "9018255d6a8001cb"
+text = '''Zeigt die Zeichenfläche für {continent} über der gewählten Skizze. Andere Kontinente bleiben skizziert, Ihre Zeichnung ersetzt {continent}.'''
+
+["editor.open"]
+source = "60c0db7d7b3fb78e"
+text = '''Land-Editor…'''
+
+["editor.open_tip"]
+source = "fed33eb1345fcd9f"
+text = '''Eigene Küsten und Gelände für einen Kontinent zeichnen oder importieren, ausgehend von Vorlagen, Skizzen oder einem Bild.'''
+
+["editor.edit"]
+source = "8ac75fb959fa7d78"
+text = '''Im Land-Editor öffnen'''
+
+["editor.title"]
+source = "741fe99063eb5947"
+text = '''Land-Editor'''
+
+["editor.preparing"]
+source = "9d9ec918e8f36204"
+text = '''Kartenbereich wird vorbereitet…'''
+
+["editor.preparing_hint"]
+source = "aaeb4ae67033a604"
+text = '''Dauert beim ersten Mal wenige Sekunden und wird danach zwischengespeichert.'''
+
+["editor.loading"]
+source = "5bf832162def0251"
+text = '''Zeichenfläche wird geladen…'''
+
+["editor.failed"]
+source = "156cba02e7994e93"
+text = '''Kartenbereich konnte nicht vorbereitet werden.'''
+
+["editor.close"]
+source = "7d9eb7acb13e2462"
+text = '''Schließen'''
+
+["editor.cancel"]
+source = "19766ed6ccb2f4a3"
+text = '''Abbrechen'''
+
+["editor.use"]
+source = "9648de1d008135aa"
+text = '''Dieses Land verwenden'''
+
+["editor.use_tip"]
+source = "79d19cd784c7e1ef"
+text = '''Diese Landmasse für die neue Welt verwenden.'''
+
+["editor.use_blocked"]
+source = "42bfc7e0b790b1e9"
+text = '''Diese Landmasse ist noch nicht verwendbar; Hinweise rechts prüfen.'''
+
+["editor.used"]
+source = "78613ec080594f3e"
+text = '''Eigene Landmasse übernommen.'''
+
+["editor.undo"]
+source = "a8283ade31856f71"
+text = '''Rückgängig'''
+
+["editor.redo"]
+source = "74273989b0966e23"
+text = '''Wiederholen'''
+
+["editor.zoom_in"]
+source = "0e47f09a748fa132"
+text = '''Vergrößern'''
+
+["editor.zoom_out"]
+source = "bc7b631a689b45ca"
+text = '''Verkleinern'''
+
+["editor.zoom_fit"]
+source = "438c41a7af193cb5"
+text = '''Fläche einpassen'''
+
+["editor.zoom_100"]
+source = "74cdbe70e394d004"
+text = '''Originalgröße'''
+
+["editor.layer.drawing"]
+source = "97f2f346bf2e3324"
+text = '''Zeichnung anzeigen'''
+
+["editor.layer.americas"]
+source = "d6bd36af628fcb7b"
+text = '''Original-Land anzeigen'''
+
+["editor.layer.islands"]
+source = "96afd066f2034165"
+text = '''Inseln der Alten Welt anzeigen'''
+
+["editor.layer.margin"]
+source = "4af66c5358c80792"
+text = '''Küstenrand anzeigen (Land im schraffierten Streifen wird entfernt)'''
+
+["editor.tools"]
+source = "ea93d6a262ecb87a"
+text = '''Werkzeuge'''
+
+["editor.tool.brush"]
+source = "8624ca0fcb3cd60d"
+text = '''Pinsel'''
+
+["editor.tool.eraser"]
+source = "6471462f124447dd"
+text = '''Radierer (löscht Ebene)'''
+
+["editor.tool.fill"]
+source = "033955d469b620d6"
+text = '''Füllen'''
+
+["editor.tool.line"]
+source = "d7852cd0d2453e8c"
+text = '''Linie'''
+
+["editor.tool.rectangle"]
+source = "0306996228eb0b74"
+text = '''Rechteck'''
+
+["editor.tool.ellipse"]
+source = "cb1ee8cb964f2362"
+text = '''Ellipse'''
+
+["editor.tool.move"]
+source = "cc38d49c0a730350"
+text = '''Ebenen verschieben und skalieren (Umschalt gibt Seitenverhältnis frei)'''
+
+["editor.tool.pan"]
+source = "bd5060ec884a0f6a"
+text = '''Ansicht verschieben (oder Leertaste halten)'''
+
+["editor.kinds"]
+source = "d283d09fcfd451b7"
+text = '''Geländeart'''
+
+["editor.kind.sea"]
+source = "76b3af333dbac074"
+text = '''Meer'''
+
+["editor.kind.land"]
+source = "b6baff9358ddd8f7"
+text = '''Land'''
+
+["editor.kind.mountains"]
+source = "0e9b3aa04e8a8308"
+text = '''Gebirge'''
+
+["editor.kind.highlands"]
+source = "42d6fd618932575d"
+text = '''Hochland'''
+
+["editor.kind.lowlands"]
+source = "778543d86246f062"
+text = '''Tiefland'''
+
+["editor.kind.lake"]
+source = "52082793941524be"
+text = '''See'''
+
+["editor.kind.sea.tip"]
+source = "f6697b1266acdfd0"
+text = '''Offenes Meer: überdeckt untere Ebenen für Buchten und Meerengen'''
+
+["editor.kind.land.tip"]
+source = "a7719fb1210274a5"
+text = '''Normales Land: Generator wählt Höhenprofil'''
+
+["editor.kind.mountains.tip"]
+source = "d54de29dd68ee877"
+text = '''Gebirge: Gebirgszüge und Gipfel'''
+
+["editor.kind.highlands.tip"]
+source = "fb3aa629b9575d2e"
+text = '''Hochland: Hügel und Plateaus'''
+
+["editor.kind.lowlands.tip"]
+source = "f06314b33fa64e13"
+text = '''Tiefland: flache Ebenen und Täler'''
+
+["editor.kind.lake.tip"]
+source = "13a9eba05aad1358"
+text = '''See: von Land umschlossenes Binnengewässer'''
+
+["editor.layers"]
+source = "0bcd66e677f4ee72"
+text = '''Ebenen'''
+
+["editor.layers.name"]
+source = "00c0c0f44759e050"
+text = '''Ebene {number}'''
+
+["editor.layers.add"]
+source = "5e2d746ffcfddea7"
+text = '''Neue Ebene (Ctrl+Shift+N)'''
+
+["editor.layers.duplicate"]
+source = "57ef7c71089f1432"
+text = '''Ebene duplizieren (Ctrl+J)'''
+
+["editor.layers.merge"]
+source = "aca61a6e3bc4bf69"
+text = '''Nach unten vereinen (Strg+E)'''
+
+["editor.layers.up"]
+source = "c87208b75bf5a95b"
+text = '''Ebene nach oben'''
+
+["editor.layers.down"]
+source = "0e2fb57f29cbec5b"
+text = '''Ebene nach unten'''
+
+["editor.layers.delete"]
+source = "65f213772b9c5334"
+text = '''Ebene löschen'''
+
+["editor.layers.drag"]
+source = "ef86a0ed928794a4"
+text = '''Ziehen zum Neuordnen'''
+
+["editor.layers.hide"]
+source = "0639a498d03225a2"
+text = '''Ebene ausblenden'''
+
+["editor.layers.show"]
+source = "d148096b62001770"
+text = '''Ebene einblenden'''
+
+["editor.layers.rename"]
+source = "2836c1fad7764204"
+text = '''Doppelklick zum Umbenennen'''
+
+["editor.layers.tip"]
+source = "49a161bde869d7fd"
+text = '''Landmassen, Gebirge oder Seen auf eigenen Ebenen anordnen und mit „Verschieben“ platzieren. Sichtbare Ebenen werden zusammengeführt.'''
+
+["editor.layers.hidden"]
+source = "dc57b2699647b615"
+text = '''Aktive Ebene ist ausgeblendet; zum Zeichnen einblenden.'''
+
+["editor.layers.full"]
+source = "b302cecbca07cf66"
+text = '''Maximal {count} Ebenen zulässig.'''
+
+["editor.layers.cannot_merge"]
+source = "94da07b3c6ed9ef8"
+text = '''Kann nur mit einer sichtbaren Ebene direkt darunter vereint werden.'''
+
+["editor.layers.copy"]
+source = "938a641865022b5a"
+text = '''{name} Kopie'''
+
+["editor.layers.place"]
+source = "274bbcdeca4fdc01"
+text = '''Position und Größe'''
+
+["editor.layers.left"]
+source = "58eb9032e3bb83f0"
+text = '''Links'''
+
+["editor.layers.top"]
+source = "d5cdfcf7ff75338f"
+text = '''Oben'''
+
+["editor.layers.width"]
+source = "3019947b6daf18b0"
+text = '''Breite'''
+
+["editor.layers.height"]
+source = "bfe2eca401797325"
+text = '''Höhe'''
+
+["editor.layers.lock"]
+source = "c7548fc8f41bbb4a"
+text = '''Seitenverhältnis sperren'''
+
+["editor.layers.original"]
+source = "097c5b7689bb87ac"
+text = '''Originalgröße'''
+
+["editor.layers.fit"]
+source = "bc471e907347de71"
+text = '''An Fläche anpassen'''
+
+["editor.size"]
+source = "1af851907331c0ed"
+text = '''Größe'''
+
+["editor.on_ground"]
+source = "7a8e3dd0a4a2ad04"
+text = '''Gelände nur auf Land'''
+
+["editor.on_ground_tip"]
+source = "ac1e7c464089debf"
+text = '''Gebirge, Hochland und Tiefland nur auf bestehendes Land malen.'''
+
+["editor.filled"]
+source = "9c51d32381e7a045"
+text = '''Gefüllte Formen'''
+
+["editor.hint"]
+source = "c54975a98c007949"
+text = '''Land mit dem Pinsel malen oder rechts eine Vorlage wählen.'''
+
+["editor.start"]
+source = "4c89c604d6862a3f"
+text = '''Landebene hinzufügen'''
+
+["editor.sketch_run"]
+source = "c5155b83bf3f8a52"
+text = '''Kontinente skizzieren'''
+
+["editor.sketch_tip"]
+source = "9930aa1cdca3c41a"
+text = '''Sechs schnelle Kontinentskizzen mit den aktuellen Einstellungen erzeugen.'''
+
+["editor.as_is"]
+source = "095ad69864c6ed28"
+text = '''Rohbild verwenden…'''
+
+["editor.as_is_tip"]
+source = "b079e04254ea3f6e"
+text = '''Externes Bild direkt in voller Auflösung ohne Bearbeitung hier verwenden.'''
+
+["editor.drop"]
+source = "976b95bd0ab5fa5a"
+text = '''Bild hier ablegen, um es als Ebene hinzuzufügen'''
+
+["editor.reroll"]
+source = "fe223c925f14f43e"
+text = '''Neu würfeln'''
+
+["editor.reroll_tip"]
+source = "ee7c87b8ec898a4b"
+text = '''Neue Formen für Vorlagen erzeugen'''
+
+["editor.preset.supercontinent"]
+source = "2bcaef12e98803f1"
+text = '''Superkontinent'''
+
+["editor.preset.two_continents"]
+source = "3934912d7a602cf6"
+text = '''Zwei Kontinente'''
+
+["editor.preset.three_continents"]
+source = "1753319a67b38b62"
+text = '''Drei Kontinente'''
+
+["editor.preset.archipelago"]
+source = "875b7406b52b0fa2"
+text = '''Archipel'''
+
+["editor.preset.island_chain"]
+source = "454d9384b30e78e4"
+text = '''Inselkette'''
+
+["editor.preset.ring"]
+source = "b3f952e8b6787ce0"
+text = '''Ring'''
+
+["editor.preset.crescent"]
+source = "f65678294f3b5f71"
+text = '''Sichel'''
+
+["editor.preset.scattered"]
+source = "6cc98682072010a2"
+text = '''Verstreute Inseln'''
+
+["editor.americas"]
+source = "a2284339a53f0ad9"
+text = '''Original-Amerika'''
+
+["editor.own.africa"]
+source = "4c9674d5b7597092"
+text = '''Original-Afrika'''
+
+["editor.own.oceania"]
+source = "048507696edde76b"
+text = '''Original-Ozeanien'''
+
+["editor.group_ready"]
+source = "954f93fe1c66ae44"
+text = '''Vorlagen'''
+
+["editor.group_known"]
+source = "d2115035a6f5807d"
+text = '''Bekannte Länder'''
+
+["editor.group_sketches"]
+source = "1e0d3da863b2dcb0"
+text = '''Skizzierte Kontinente'''
+
+["editor.land.westeros"]
+source = "93ceb9c21e57ccfc"
+text = '''Westeros'''
+
+["editor.land.tamriel"]
+source = "8f4cfa489e2b6b29"
+text = '''Tamriel'''
+
+["editor.land.kalimdor"]
+source = "cbaca2663cc1eacf"
+text = '''Kalimdor'''
+
+["editor.land.ansalon"]
+source = "57db4d540d7253f0"
+text = '''Ansalon'''
+
+["editor.sketch"]
+source = "561bef5d36a97b04"
+text = '''Skizze {number}'''
+
+["editor.decorate"]
+source = "1500b943fcc83323"
+text = '''Gelände hinzufügen'''
+
+["editor.decorate_tip"]
+source = "e8a7721191ca5e59"
+text = '''Erzeugt Gebirge, Hochland, Tiefland und Seen auf normalem Land als eigene Ebene.'''
+
+["editor.add.mountains"]
+source = "2cf0cc0de2217709"
+text = '''Gebirgsketten'''
+
+["editor.add.highlands"]
+source = "42d6fd618932575d"
+text = '''Hochland'''
+
+["editor.add.lowlands"]
+source = "778543d86246f062"
+text = '''Tiefland'''
+
+["editor.add.lakes"]
+source = "ef4efa1111fdef42"
+text = '''Seen'''
+
+["editor.decorate_run"]
+source = "e24246dc060701e2"
+text = '''Gelände erzeugen'''
+
+["editor.nothing_added"]
+source = "b8110c14a9e37958"
+text = '''Kein normales Land zum Ergänzen vorhanden.'''
+
+["editor.check"]
+source = "68e1ca575295bb56"
+text = '''Prüfung'''
+
+["editor.checking"]
+source = "ec963ffc911b8401"
+text = '''Wird geprüft …'''
+
+["editor.check.land"]
+source = "2204bb569ce58543"
+text = '''Land bedeckt {share} % der Fläche.'''
+
+["editor.check.share"]
+source = "857ab60c677fad4d"
+text = '''Land bedeckt {share} % der Fläche (erforderlich: {low} % bis {high} %).'''
+
+["editor.check.outside_all"]
+source = "a37523f92a0abce4"
+text = '''Fast das gesamte Land liegt außerhalb des Bereichs oder im Küstenrand ({kept} % behalten). Im helleren Bereich abseits der Schraffur zeichnen.'''
+
+["editor.check.lake_open"]
+source = "681def44ae2d55b3"
+text = '''{count} See(n) berühren das offene Meer (eingekreist). Mit Land umschließen oder als Meer malen.'''
+
+["editor.check.dropped"]
+source = "b2a665ff073a14bb"
+text = '''{dropped} % des Landes liegt außerhalb des Bereichs oder im Küstenrand und wird entfernt.'''
+
+["editor.check.specks"]
+source = "fa3a640e7e28bb76"
+text = '''{count} winzige Insel(n) unter Mindestgröße werden entfernt.'''
+
+["editor.check.islands"]
+source = "e438741393c4d1bd"
+text = '''{count} Inselgruppe(n) der Alten Welt überlappen und rücken ins nächste offene Meer.'''
+
+["editor.picture"]
+source = "1aa4cb0bcca76e92"
+text = '''Bild'''
+
+["editor.fantasy_head"]
+source = "f5ae32209a7f5ff7"
+text = '''Fantasie-Landmasse'''
+
+["editor.fantasy_about"]
+source = "7f2c2556cf995e34"
+text = '''Erzeugt eine einzigartige Landmasse mit zerklüfteten Küsten und Binnenmeeren als Ebene für den Spielbereich.'''
+
+["editor.fantasy"]
+source = "7dc3498445bf2860"
+text = '''Fantasie-Landmasse erzeugen'''
+
+["editor.fantasy_tip"]
+source = "a87046c72596d4d0"
+text = '''Dauert etwa 30 Sekunden; jeder Klick erzeugt eine neue Form.'''
+
+["editor.fantasy_stop"]
+source = "4381ce637200f0b8"
+text = '''Anhalten ({percent}%)'''
+
+["editor.fantasy_layer"]
+source = "281931cb5cd46686"
+text = '''Fantasie-Landmasse {seed}'''
+
+["editor.fantasy_missing"]
+source = "c6f056d2c06c0131"
+text = '''Fantasie-Landmassen sind in diesem Build nicht verfügbar.'''
+
+["editor.import"]
+source = "dd1067f574a654e4"
+text = '''Bild als Ebene importieren…'''
+
+["editor.export"]
+source = "02fd1663612c2078"
+text = '''Zeichnung exportieren…'''
+
+["editor.clear"]
+source = "e26207bab58b6279"
+text = '''Fläche leeren'''
+
+["editor.fit.stretched"]
+source = "b0b79131a2ef0d7a"
+text = '''Bild auf Zeichenfläche gestreckt.'''
+
+["editor.fit.centered"]
+source = "d9036729d065059f"
+text = '''Bild auf Zeichenfläche zentriert (anderes Seitenverhältnis).'''
+
+["editor.keys"]
+source = "aacd31100adea9f2"
+text = '''B Pinsel · E Radierer · G Füllen · V Ebenen · 1–6 Gelände · [ ] Größe · Rechtsklick Pipette · Leertaste Schwenken'''
+
 ["rolled_code"]
-source = "c7a2542a82443e5b"
-text = '''Dies ist eine Fassung ihres Kontinents: {parts} neu erstellt.'''
+source = "feff0f53a1d954e9"
+text = '''Fassung dieses Kontinents: {parts} neu erzeugt.'''
 
 ["bad_seed"]
-source = "44ef600e2e130e3a"
-text = '''Ein Startwert ist eine ganze Zahl von 0 bis 18446744073709551615.'''
+source = "6eded17d669a78be"
+text = '''Startwert muss eine ganze Zahl von 0 bis 18446744073709551615 sein.'''
 
 ["customize"]
 source = "c5276e27afba47df"
 text = '''Anpassen'''
 
 ["customize_hint"]
-source = "c8bba9279cdcb41b"
-text = '''Jeder Wert hier ergibt noch eine spielbare Welt: seltsame Formen und knappes Gold dürfen Sie wählen, und die Bereiche enden dort, wo der Generator oder das Spiel versagen würde.'''
+source = "eeaeb6931cc79359"
+text = '''Alle Werte innerhalb dieser Grenzen ergeben spielbare Welten. Begrenzungen verhindern Fehler im Generator oder Spiel.'''
 
 ["customized"]
-source = "8b46c6074c90a678"
-text = '''geändert gegenüber der Weltart: {count}'''
+source = "9c11ed14f0b3ae88"
+text = '''geändert: {count}'''
 
 ["untested"]
 source = "089b71123d238bd4"
 text = '''ungetestet'''
 
 ["untested_notice"]
-source = "8471a4d9a051d766"
-text = '''Einige Werte liegen außerhalb des Getesteten.'''
+source = "0fa0ab410239644d"
+text = '''Einige Werte liegen außerhalb des getesteten Bereichs.'''
 
 ["reset"]
 source = "daee7606b339f3c3"
 text = '''Zurücksetzen'''
 
 ["reset_all"]
-source = "ca6a476ace72d566"
-text = '''Alles auf die Weltart zurücksetzen'''
+source = "d78880706ecf9007"
+text = '''Alle auf Welttyp zurücksetzen'''
 
 ["group.land"]
 source = "e2c1842113819854"
@@ -697,6 +1549,70 @@ text = '''Karte'''
 ["group.peoples"]
 source = "6dba535c0de36030"
 text = '''Völker'''
+
+["group.resources"]
+source = "e89b30aa1dc30a6a"
+text = '''Ressourcen'''
+
+["group.resources.about"]
+source = "fc2206254ef4d13c"
+text = '''Relative Platzierungsgewichte: 1× entspricht dem Grundspiel, 0 entfernt eine Ressource. Klima und Gelände bestimmen weiterhin die Verteilung. Mehr von einer Ressource lässt weniger Orte für andere übrig; die Produktion je Ort bleibt gleich. Ohne passende aktivierte Ressource wird die Erzeugung abgebrochen.'''
+
+["resources.missing"]
+source = "676eb5327eb48bce"
+text = '''Nichtheimische Ressourcen'''
+
+["resources.missing.about"]
+source = "2d8930d5f364713a"
+text = '''Ressourcen, die auf diesem Kontinent im Grundspiel fehlen. Über 0× werden sie anhand weltweiter Klimazonen und Geländeformen verteilt.'''
+
+["control.new_world.world_resources"]
+source = "844683c81a4e17dc"
+text = '''Alle Weltressourcen'''
+
+["control.new_world.world_resources.about"]
+source = "fc7fb4fafa89f887"
+text = '''Einzelne Ressourcen unter Erweitert'''
+
+["control.new_world.world_resources.info"]
+source = "1d966092e974a1a6"
+text = "Lässt Ressourcen aus der gesamten Grundspielwelt in passendem Klima und Gelände auf diesem Kontinent entstehen statt nur seiner heimischen Güter.\n\nEinzelne Ressourcen, einschließlich solcher, die diesem Kontinent fehlen, lassen sich auch im Reiter ‚Erweitert‘ unter ‚Ressourcen‘ hinzufügen oder anpassen."
+
+["control.new_world.scenario"]
+source = "2fcb5d374697f5ff"
+text = '''Szenario'''
+
+["control.new_world.scenario.about"]
+source = "152b2876963f9ff9"
+text = '''Basis-Startdatum oder Szenario-Mod.'''
+
+["scenario.title"]
+source = "2fcb5d374697f5ff"
+text = '''Szenario'''
+
+["scenario.about"]
+source = "23bf88e6c0969646"
+text = '''Wählen Sie, für welches Startdatum oder welche Mod diese Welt erzeugt wird.'''
+
+["scenario.vanilla"]
+source = "bb43cff934e2cfa7"
+text = '''Vanilla (1337)'''
+
+["scenario.vanilla.about"]
+source = "8dff3b67337daeb2"
+text = '''Standardmäßiger EU5-Start 1337 mit optionaler Erzeugung von Afrika und Ozeanien.'''
+
+["scenario.1444"]
+source = "197797541d6c9d51"
+text = '''1444 — The Dawn of Discovery'''
+
+["scenario.1444.about"]
+source = "8670ec4fb34f465e"
+text = '''Kompatibilitätsmodus für die Mod 1444 — The Dawn of Discovery für jede Kombination aus Amerika, Afrika und Ozeanien.'''
+
+["scenario.mod_warning"]
+source = "76e0d940120bcad8"
+text = '''{mod} muss vor dem Generieren bereits aus dem Steam Workshop heruntergeladen sein und anschließend in der aktiven Gruppe vor dieser Welt aktiviert werden.'''
 
 ["control.new_world.land_permille"]
 source = "b6baff9358ddd8f7"
@@ -711,8 +1627,24 @@ source = "d70604e843046137"
 text = '''Empfohlen'''
 
 ["control.new_world.expand_oceans.info"]
-source = "33baefdfaf77a7d2"
-text = "Gibt der Neuen Welt mehr Platz, damit ihre Kontinente nicht dem Umriss Amerikas folgen müssen. Die Alte Welt bleibt erhalten; Inseln im Weg bleiben stehen oder ziehen in freies Wasser um.\n\nDrängt sich das Land an die Küsten der Alten Welt, deaktivieren Sie diese Option nicht, sondern erhöhen Sie stattdessen „Abstand zu den bewahrten Küsten“ unter „Erweitert“ (Land und Meer). Das Land rückt dann zur Mitte des Ozeans, ohne dass sich die Landmenge ändert, und die Kontinente können weiterhin jede Form annehmen. Wer das Häkchen entfernt, beschränkt die Neue Welt auf das ursprüngliche Band um Amerika."
+source = "fd2afca8de86979d"
+text = "Gibt der Neuen Welt mehr Platz, sodass Kontinente nicht auf den ursprünglichen Amerika-Streifen beschränkt bleiben. Inseln der Alten Welt bleiben oder rücken ins offene Meer.\n\nDrängt das Land zu nah an die Küsten der Alten Welt, lassen Sie diese Option an und erhöhen Sie „Abstand zu den bewahrten Küsten“ unter „Erweitert“ (Land und Meer). Das schiebt die Kontinente zur Ozeanmitte ohne Landverlust."
+
+["part.resources.real"]
+source = "ac1fdfa1b36d1de3"
+text = '''Ressourcen können nicht neu erzeugt werden, solange das echte Amerika bleibt.'''
+
+["control.new_world.keep_geography"]
+source = "e0e1cb42b1884575"
+text = '''Echte Amerikas behalten'''
+
+["control.new_world.keep_geography.about"]
+source = "8a604db947b5994e"
+text = '''Nur Völker'''
+
+["control.new_world.keep_geography.info"]
+source = "33322226bcd74b7e"
+text = '''Lässt die Geografie Amerikas unverändert – nur Staaten, Kulturen, Religionen, Geschichte und Gesetze werden erzeugt. Land-, Ozean-, Karten- und Ressourcenoptionen gelten nicht, und Amerika wird in der Lobby nicht verdeckt.'''
 
 ["control.new_world.reveal_at_start"]
 source = "e1c28d96cc9cb7ce"
@@ -723,43 +1655,43 @@ source = "ed8a19dd636b4dba"
 text = '''Für Mehrspieler'''
 
 ["control.new_world.reveal_at_start.info"]
-source = "e793d3ba514a2204"
-text = '''Zu Beginn einer Kampagne entdeckt das Land jedes Spielers jedes Gebiet dieses erzeugten Kontinents, Land und Meer, sodass alle Spieler ihn vom ersten Tag an sehen. Vom Computer gesteuerte Länder erhalten dies nicht: Sie finden ihn durch Erkundung, wie im Spiel. Standardmäßig aus: Der Kontinent wartet dann darauf, von allen entdeckt zu werden. Für Amerika wird das Ereignis des Spiels, das die Entdeckung der Neuen Welt verkündet, nicht ausgelöst, weil die Entdeckung bereits gemacht ist.'''
+source = "8b4126b8140d240c"
+text = '''Deckt diesen Kontinent (Land und Meer) zu Spielbeginn für alle menschlichen Spieler auf. KI-Länder erkunden normal. Standardmäßig aus. Für Amerika entfällt das Entdeckungsereignis.'''
 
 ["control.new_world.land_permille.about"]
-source = "37136e1c0e9c9395"
-text = '''Wie viel von der Fläche des Kontinents Land ist.'''
+source = "73634aba8a71e518"
+text = '''Landanteil an der Kontinentfläche.'''
 
 ["control.new_world.centre_permille"]
 source = "a12b6888de34bbf6"
 text = '''Abstand zu den bewahrten Küsten'''
 
 ["control.new_world.centre_permille.about"]
-source = "40ce2903abaf6b41"
-text = '''Höher: Das Land liegt näher an der Mitte seines Gebiets, weiter von den bewahrten Küsten ringsum. Die Landmenge ändert sich nicht. Die Mauer ignoriert es.'''
+source = "69e637930a4988a2"
+text = '''Schiebt Land zur Gebietsmitte weg von bewahrten Küsten, ohne die Landmenge zu ändern. Von „Die Mauer“ ignoriert.'''
 
 ["control.new_world.feature_px"]
 source = "cd947acb27155143"
 text = '''Größe der Landmassen'''
 
 ["control.new_world.feature_px.about"]
-source = "3002a5e7a5190fb3"
-text = '''Groß: wenige große Landmassen. Klein: viele Inseln.'''
+source = "0a0b0bfe4d6d3c33"
+text = '''Größer: wenige große Landmassen. Kleiner: mehr Inseln.'''
 
 ["control.new_world.min_island_px"]
 source = "106d0e95fe3fe013"
 text = '''Kleinste Insel'''
 
 ["control.new_world.min_island_px.about"]
-source = "ea723d77a203225f"
-text = '''Kleinere Inseln versinken.'''
+source = "01dbd3ef8784b94d"
+text = '''Kleinere Inseln werden entfernt.'''
 
 ["control.new_world.persistence_permille"]
 source = "86bba0d82da6f0d5"
 text = '''Zerklüftete Küsten'''
 
 ["control.new_world.persistence_permille.about"]
-source = "de94bac1d3657790"
+source = "4b973e14dac6d465"
 text = '''Höher: zerklüftetere Küsten und mehr Inselchen.'''
 
 ["control.new_world.octaves"]
@@ -767,7 +1699,7 @@ source = "f60e7523e64525bf"
 text = '''Küstendetail'''
 
 ["control.new_world.octaves.about"]
-source = "09cde1b5a935f8c7"
+source = "917a5efc38af307d"
 text = '''Detailschichten der Küstenlinie.'''
 
 ["control.new_world.max_lake_px"]
@@ -775,136 +1707,136 @@ source = "3e9700a12bd157d6"
 text = '''Größter See'''
 
 ["control.new_world.max_lake_px.about"]
-source = "3e480673a7b85569"
-text = '''Seen werden bis ungefähr zu dieser Größe angelegt. Große abgeschlossene Becken können Binnenmeere bilden.'''
+source = "42de02f81d3aaa93"
+text = '''Maximale Seegröße. Große geschlossene Becken bilden Binnenmeere.'''
 
 ["control.new_world.wasteland_permille"]
 source = "4b415ab1819fb1f6"
 text = '''Ödland'''
 
 ["control.new_world.wasteland_permille.about"]
-source = "7f15f21996df4288"
-text = '''Anteil des Landes, den niemand besiedeln kann.'''
+source = "ab2f03accd4a9311"
+text = '''Anteil unpassierbarer Ödlande.'''
 
 ["control.new_world.precious_permille"]
 source = "1c32df89f67a4e86"
 text = '''Gold, Silber und Edelsteine'''
 
 ["control.new_world.precious_permille.about"]
-source = "627e955417cf6795"
-text = '''Wie oft Gold, Silber, Edelsteine und Perlen vorkommen; 100 % ist so oft wie im Spiel.'''
+source = "12cbcc5d34733478"
+text = '''Häufigkeit von Gold, Silber, Edelsteinen und Perlen (100 % = Originalwert).'''
 
 ["control.new_world.location_px"]
 source = "f9e8850d8a95bc43"
 text = '''Ortsgröße'''
 
 ["control.new_world.location_px.about"]
-source = "748f1d4ff3cd8629"
-text = '''Kleiner: mehr Orte. EU5 verkraftet insgesamt etwa 32.000 Orte; eine Welt mit mehr lehnt der Generator ab.'''
+source = "ec9c54ee933e7ed9"
+text = '''Kleinere Werte erzeugen mehr Orte. EU5 unterstützt maximal ~32.000 Orte; bei Überschreitung bricht die Generierung ab.'''
 
 ["control.new_world.sea_zone_px"]
 source = "cce5eac2b6b2bfac"
 text = '''Größe der Seezonen'''
 
 ["control.new_world.sea_zone_px.about"]
-source = "6b2ccfa728d8af25"
-text = '''Kleiner: mehr Seezonen.'''
+source = "82af74847f30e719"
+text = '''Kleinere Werte erzeugen mehr Meereszonen.'''
 
 ["control.new_world.province_size"]
 source = "02583edafee78ebf"
 text = '''Orte je Provinz'''
 
 ["control.new_world.province_size.about"]
-source = "8d7d49eb6f791144"
-text = '''Aus wie vielen Orten eine Provinz besteht.'''
+source = "c3052381d0333805"
+text = '''Zielanzahl an Orten pro Provinz.'''
 
 ["control.natives.population_permille"]
 source = "5b828861aec15d60"
 text = '''Bevölkerung'''
 
 ["control.natives.population_permille.about"]
-source = "4fefa6c8a3b34b3a"
-text = '''Wie viele Menschen auf dem erzeugten Land leben; 100 % ist die Zahl der Menschen je Ort im Spiel selbst.'''
+source = "4370697bbc6cbc26"
+text = '''Bevölkerungsdichte auf erzeugtem Land (100 % = Originalwert).'''
 
 ["control.natives.peasant_peak_permille"]
 source = "3c4a12b1562b26cc"
 text = '''Bauernanteil'''
 
 ["control.natives.peasant_peak_permille.about"]
-source = "e1cd0bb7adbe7f1e"
-text = '''Obergrenze des Anteils der Bevölkerung eines Ortes, der bei voller gesellschaftlicher Komplexität Bauern sind. Gilt für alle bewohnten Gebiete, auch außerhalb von Staaten. Weniger komplexe oder weniger fruchtbare Orte bleiben stärker von Stammesangehörigen geprägt. Gesamtbevölkerung und landwirtschaftliche Mindestvoraussetzung für Staaten bleiben unverändert.'''
+source = "f6d0ef4f763ae307"
+text = '''Maximaler Bauernanteil bewohnter Orte bei voller sozialer Komplexität. Weniger entwickelte oder karge Gebiete bleiben stärker stammesgeprägt. Gesamtbevölkerung und Agrarschwelle für Staaten bleiben gleich.'''
 
 ["control.natives.state_share_permille"]
 source = "827b094c2b486457"
 text = '''Land der Staaten'''
 
 ["control.natives.state_share_permille.about"]
-source = "d403f6c7489f62e8"
-text = '''Zielanteil des bewohnten Landes für einheimische Staaten (Vanilla: 11 %). Wo Landwirtschaft und Bevölkerung nicht ausreichen, kann der tatsächliche Anteil niedriger sein.'''
+source = "3e00b934546a4174"
+text = '''Zielanteil bewohnten Landes für indigene Staaten (Original: 11 %). Wo Landwirtschaft oder Bevölkerung nicht reichen, liegt der Anteil niedriger.'''
 
 ["control.natives.state_spread_permille"]
 source = "8f96ec1c6d41080e"
 text = '''Einzelne Staaten'''
 
 ["control.natives.state_spread_permille.about"]
-source = "a5e368305d5e52f0"
-text = '''Anteil des Staatslandes in kleinen Gruppen von Staaten fern der großen Zentren (normal 1337: etwa 15 %).'''
+source = "f9de5f819dd09dce"
+text = '''Anteil von Staatsland in isolierten Staaten abseits großer Zentren (Original 1337: ~15 %).'''
 
 ["control.natives.organized_permille"]
 source = "f5701b4e75bb0076"
 text = '''Organisierte Völker'''
 
 ["control.natives.organized_permille.about"]
-source = "6321734327f6764c"
-text = '''Anteil der Kulturen, die in Stämmen organisiert sind.'''
+source = "8fe4ab7408ce4f58"
+text = '''Anteil der in Stämmen organisierten Kulturen.'''
 
 ["control.natives.hearths_per_10k"]
 source = "fd978882c9d4343d"
 text = '''Kulturelle Herde'''
 
 ["control.natives.hearths_per_10k.about"]
-source = "071bc7006ab66c63"
-text = '''Alte Kulturzentren je 10.000 Orte; um sie wachsen Staaten.'''
+source = "23457b6f935404f3"
+text = '''Kulturzentren je 10.000 Orte; Staaten entstehen bevorzugt um sie herum.'''
 
 ["control.natives.culture_locations"]
 source = "22cd15ccfd172dca"
 text = '''Kulturgröße'''
 
 ["control.natives.culture_locations.about"]
-source = "c66e7ad7d8982807"
-text = '''Orte einer Kultur, im Durchschnitt.'''
+source = "eca4a30fc5e3f130"
+text = '''Durchschnittliche Orte pro Kultur.'''
 
 ["control.natives.religion_locations"]
 source = "6b57337037e9608e"
 text = '''Religionsgröße'''
 
 ["control.natives.religion_locations.about"]
-source = "2ab84225cb22d337"
-text = '''Orte einer Religion, im Durchschnitt.'''
+source = "fec318b8b40e41d8"
+text = '''Durchschnittliche Orte pro Religion.'''
 
 ["control.natives.tribe_locations"]
 source = "230525cb0038444c"
 text = '''Stammesgröße'''
 
 ["control.natives.tribe_locations.about"]
-source = "67fc7774a8ba3e94"
-text = '''Orte eines Stammes, im Durchschnitt.'''
+source = "216f2f33cccd7526"
+text = '''Durchschnittliche Orte pro Stamm.'''
 
 ["control.natives.empire_permille"]
 source = "492aaf62e6d759a9"
 text = '''Außergewöhnliche Völker'''
 
 ["control.natives.empire_permille.about"]
-source = "da5a02b9e0acab8d"
-text = '''Chance auf einen außergewöhnlichen Entwicklungspfad um jeden kulturellen Herd. Die Geschichte bestimmt, ob ein Großreich, Seebund, eine Hochlandkonföderation, ein geteiltes Reich oder heiliges Zentrum entsteht und bis 1337 überdauert.'''
+source = "0d64e7c7641bb850"
+text = '''Wahrscheinlichkeit eines Großreichs (Großimperium, Seebund, Hochlandbund, geteiltes Reich oder heiliges Zentrum) um ein Kulturzentrum bis 1337.'''
 
 ["control.natives.state_locations"]
 source = "f02a5b0258f32933"
 text = '''Staatsgröße'''
 
 ["control.natives.state_locations.about"]
-source = "55dbb684b36e32f9"
-text = '''Orte eines einheimischen Staates, im Durchschnitt.'''
+source = "31ade1218638da0f"
+text = '''Durchschnittliche Orte pro Staat.'''
 
 ["unit.percent"]
 source = "e97d7e5f669ea3fa"
@@ -923,8 +1855,8 @@ source = "e3b0c44298fc1c14"
 text = ''''''
 
 ["install"]
-source = "6f9a79fcb2631bc9"
-text = '''Nach Fertigstellung zum Spiel hinzufügen'''
+source = "6b09c8a346d328c9"
+text = '''Nach Abschluss zu EU5 hinzufügen'''
 
 ["generate"]
 source = "49e49bb4401e67bd"
@@ -947,88 +1879,88 @@ source = "e20846d20bcd60f0"
 text = '''Bereit.'''
 
 ["running"]
-source = "b87aac63638e00ec"
-text = '''Arbeite: {stages}'''
+source = "c6d1c7be8fac8901"
+text = '''Läuft: {stages}'''
 
 ["eta"]
-source = "fb8476b38ef48519"
-text = '''Noch etwa {time}'''
+source = "16bb539435e6e978"
+text = '''Noch ~{time}'''
 
 ["finished"]
 source = "c15031f5b768b892"
 text = '''Fertig in {seconds} s.'''
 
 ["failed"]
-source = "b050917e5e3b9da2"
-text = "Das hat nicht geklappt: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "Fehlgeschlagen: {message}\n\n{report_hint}"
 
 ["report_hint"]
-source = "971e4fa23733b587"
-text = '''Um es zu melden, öffnen Sie die Einstellungen und klicken Sie auf „Diagnose speichern“.'''
+source = "fb95ebb054a2ef6f"
+text = '''Für Fehlerberichte Einstellungen öffnen und „Diagnose speichern“ wählen.'''
 
 ["error_world_file"]
-source = "626c100184b9a4cf"
-text = '''Die Datei ist nicht verwendbar: Sie ist beschädigt oder keine Weltdatei. ({detail})'''
+source = "07f42597c4c0957f"
+text = '''Ungültige oder beschädigte Weltdatei ({detail}).'''
 
 ["error_settings"]
-source = "f1edf544f93508bb"
-text = '''Diese Einstellungen sind nicht verwendbar. ({detail})'''
+source = "60b59e098ad0d400"
+text = '''Ungültige Einstellungen ({detail}).'''
 
 ["cancelled"]
-source = "1e1e9d54a0a12f87"
-text = '''Abgebrochen. In Ihrem Spiel wurde nichts geändert.'''
+source = "1a7360e88f1f207a"
+text = '''Abgebrochen. Keine Spieldateien geändert.'''
 
 ["ready_no_game"]
-source = "fbbc35b197ae01d4"
-text = '''Wählen Sie zuerst den Spielordner in den Einstellungen.'''
+source = "9f186ef26c6cbf87"
+text = '''Zuerst den EU5-Ordner in den Einstellungen festlegen.'''
 
 ["ready_no_profile"]
-source = "5410df6eb3b98906"
-text = '''Wählen Sie ein Profil in den Einstellungen oder schalten Sie das Hinzufügen zum Spiel aus.'''
+source = "9c5cdda55403b854"
+text = '''EU5-Profil in den Einstellungen wählen oder „Zu EU5 hinzufügen“ deaktivieren.'''
 
 ["ready_busy"]
-source = "3d09fa493c04b1f7"
-text = '''Der Generator ist beschäftigt.'''
+source = "a6f1d68170c82104"
+text = '''Generator ist beschäftigt.'''
 
 ["too_many_locations"]
-source = "b4a78edf445b4075"
-text = '''Diese Welt hätte etwa {count} Orte; EU5 verkraftet etwa 32.000, und der Generator bleibt unter {budget}. Vergrößern Sie die Orte oder Seezonen oder verringern Sie das Land.'''
+source = "163ec174372081a8"
+text = '''Geschätzte {count} Orte überschreiten das sichere Limit von {budget} (EU5-Maximum ~32.000). Orts- oder Meereszonengröße erhöhen oder Landanteil senken.'''
 
 ["outside_range"]
-source = "2ed39ef60bd66af6"
-text = '''Dieser Code setzt Werte jenseits dessen, was der Generator erlaubt: {names}.'''
+source = "024b968125f447ee"
+text = '''Werte außerhalb des erlaubten Bereichs: {names}.'''
 
 ["estimate"]
-source = "8141923fca351c19"
-text = '''Weltweit insgesamt: etwa {count} Orte (EU5-Engine-Limit: ~32.000).'''
+source = "ea08d3ee81c58e51"
+text = '''Welt gesamt: ~{count} Orte (EU5-Limit: ~32.000).'''
 
 ["estimate_tip"]
-source = "8ee429c8b642b1d2"
-text = "In EU5 zählen neben Landprovinzen auch Seezonen und Seen weltweit als Orte (die meisten davon gehören zu den Ländern, die wie im Spiel bleiben).\n\nDie Engine nutzt einen 16-Bit-Index (maximal ~32.767). Um Abstürze zu verhindern, hält der Generator die Gesamtzahl sicher unter 31.200.\n\nWarum bei „viel Land“ weniger Orte angezeigt werden können:\nSeezonen sind ebenfalls Orte. Mehr Land bedeutet weniger Meeresfläche (weniger Seezonen), und bei großen Landmassen werden die Landorte automatisch vergrößert, um das Limit nicht zu überschreiten. Die Gesamtzahl kann dadurch sinken – dies ist eine reguläre Budgetanpassung und kein Fehler."
+source = "bf996798ed6ff7b8"
+text = "EU5 zählt Landorte, Meereszonen und Seen weltweit zusammen (der Großteil entfällt auf die Alte Welt). Die Engine nutzt einen 16-Bit-Index (max. ~32.767), daher bleibt der Generator unter 31.200 Orten.\n\nMehr Land lässt weniger Platz für Meereszonen und vergrößert Landorte automatisch, wodurch die Gesamtzahl sinken kann."
 
 ["name_hint"]
-source = "453d4a9fcef62708"
-text = '''Name dieser Welt (bis zu {limit} Zeichen)'''
+source = "96b8751816ffcc78"
+text = '''Weltname (bis zu {limit} Zeichen)'''
 
 ["retitle_later"]
-source = "4bfbafc4c2ab883b"
-text = '''Der Name ist gespeichert. Das Spiel hält gerade die Dateien dieser Welt, daher zeigt die Modliste den Namen, nachdem die Welt erneut hinzugefügt wurde.'''
+source = "d149eb638edaee4a"
+text = '''Name gespeichert. Da EU5 die Mod-Dateien nutzt, erscheint der neue Name erst nach Neuinstallation.'''
 
 ["preview_hidden"]
-source = "8862387a4461b924"
-text = '''Die erzeugten Länder sind als Terra incognita verdeckt.'''
+source = "55c83e24e9fe2de5"
+text = '''Erzeugte Länder sind durch Terra incognita verdeckt.'''
 
 ["preview_shown"]
-source = "2e1547f1f7dc4cf9"
-text = '''Die erzeugten Länder werden gezeigt.'''
+source = "ee6c26fa44fc1c99"
+text = '''Erzeugte Länder sind sichtbar.'''
 
 ["preview_missing"]
-source = "c21d71a0de202b2f"
-text = '''Diese Welt hat kein Bild.'''
+source = "880f12e5c75ddfb3"
+text = '''Kein Vorschaubild.'''
 
 ["zoom_hint"]
-source = "fe797f35f2c60a7c"
-text = '''Mausrad zum Zoomen, ziehen zum Verschieben, Doppelklick zum Einpassen.'''
+source = "e409407b8064e581"
+text = '''Scrollen zum Zoomen, Ziehen zum Verschieben, Doppelklick zum Einpassen.'''
 
 ["detail.code"]
 source = "8673890241aa4925"
@@ -1059,40 +1991,40 @@ source = "1ade60abe93f5cfc"
 text = '''Generator'''
 
 ["detail.place"]
-source = "1daaa38f33cd860e"
-text = '''Ort'''
+source = "15b61974b2707a7b"
+text = '''Speicherort'''
 
 ["detail.reproduce"]
-source = "1cd6bb5973fa2be5"
-text = '''Neu erstellt'''
+source = "e66d62bd7e2147d8"
+text = '''Reproduzierbarkeit'''
 
 ["repro.none"]
-source = "ff9f69a21f3ce02b"
-text = '''Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihre ursprüngliche Spielversion und der genaue Modinhalt können nicht geprüft werden.'''
+source = "504dff73c27e7217"
+text = '''Kein Reproduktionsprotokoll. Ursprüngliche Spielversion und Ausgabe nicht prüfbar.'''
 
 ["repro.same_algorithm"]
-source = "66763ff6d6860af0"
-text = '''Generator {release} hat sie mit dem Algorithmus dieses Generators erstellt: Bei gleichen Spieldateien kommt sie Byte für Byte gleich heraus. Eine Prüfung zeigt es.'''
+source = "03b891f3d6bb941d"
+text = '''Mit demselben Algorithmus ({release}) erstellt: liefert bei gleichen Spieldateien bitgenau identische Dateien.'''
 
 ["repro.identical"]
-source = "214b6041efb8bb29"
-text = '''Geprüft: neu erstellt, alle {count} Dateien sind gleich.'''
+source = "5bb411e028267bb2"
+text = '''Geprüft: Alle {count} Dateien stimmen bitgenau überein.'''
 
 ["repro.differs"]
-source = "7a13d7a38d54b305"
-text = '''Geprüft: neu erstellt, {count} Dateien sind nicht gleich, die erste ist {first}.'''
+source = "17a6626a8da2e953"
+text = '''Abweichung: {count} Dateien unterscheiden sich (erste: {first}).'''
 
 ["repro.other_algorithm"]
-source = "eae91d973c5bf75b"
-text = '''Generator {release} hat sie mit einem anderen Algorithmus als diesem erstellt; derselbe Code ergibt hier eine andere Welt. Das Original erstellt Generator {release}.'''
+source = "3806f8395e440a45"
+text = '''Mit anderem Algorithmus ({release}) erstellt; eine Neuerstellung hier ergibt eine andere Welt. Für das Original {release} nutzen.'''
 
 ["repro.other_inputs"]
-source = "314a09e94f5efadf"
-text = '''Die Spieldateien haben sich seit ihrer Erstellung geändert ({count} weichen ab): Derselbe Code ergibt bei diesem Spiel eine andere Welt. Behalten Sie den Mod dieser Welt, um sie so zu haben, wie sie ist.'''
+source = "60106abfc57cb809"
+text = '''Spieldateien haben sich seit Erstellung geändert ({count} Abweichungen); Neuerstellung ergibt eine andere Welt. Mod behalten, um sie zu bewahren.'''
 
 ["repro.newer_format"]
-source = "c904c7d67406f708"
-text = '''Von einem neueren Generator ({release}) erstellt, dessen Aufzeichnung dieser nicht lesen kann.'''
+source = "fd903fa4627f1c35"
+text = '''Von neuerem Generator ({release}) erstellt; Protokollformat nicht unterstützt.'''
 
 ["part.peoples"]
 source = "1c52fde02da2ec5e"
@@ -1101,6 +2033,266 @@ text = '''neue Völker'''
 ["part.resources"]
 source = "e34cf607cbcec7ff"
 text = '''neue Rohstoffe'''
+
+["part.edits"]
+source = "edfd5aec451f49cc"
+text = '''eigene Markierungen und Namen'''
+
+["material.goods_gold"]
+source = "6249df4367d0a2e0"
+text = '''Gold'''
+
+["material.silver"]
+source = "a0b43df06f52085e"
+text = '''Silber'''
+
+["material.gems"]
+source = "6024329694ab96e5"
+text = '''Edelsteine'''
+
+["material.pearls"]
+source = "0a5ab8478f749f57"
+text = '''Perlen'''
+
+["custom.missing"]
+source = "f6c8afa838214360"
+text = '''Verlinkte Namenslisten oder Bearbeitungen fehlen in der Bibliothek und wurden übersprungen.'''
+
+["custom.real_americas"]
+source = "2e01726c79ea442c"
+text = '''Bei Beibehaltung des echten Amerikas sind keine eigenen Namen oder Ressourcen möglich.'''
+
+["custom.old_epoch"]
+source = "1b2a96eb6058d669"
+text = '''Markierungen und Umbenennungen erfordern Epoche {needed} oder neuer (diese Welt nutzt Epoche {epoch}).'''
+
+["custom.nothing"]
+source = "877e77553e1f25df"
+text = '''Noch keine Änderungen: zuerst einen Ort markieren oder umbenennen.'''
+
+["family.food"]
+source = "caf9100a4984534d"
+text = '''Nahrung und Tiere'''
+
+["family.luxury"]
+source = "037936a4655f1e3c"
+text = '''Handelspflanzen und Luxusgüter'''
+
+["family.mines"]
+source = "5e82cf61a780ad46"
+text = '''Metalle, Stein und Brennstoffe'''
+
+["family.gathered"]
+source = "32d84ea3f2948a42"
+text = '''Wald und Sammelgut'''
+
+["family.precious"]
+source = "bd68db24880c2f51"
+text = '''Kostbare Güter'''
+
+["resources.find"]
+source = "63519cf9db3b0acf"
+text = '''Ressource suchen'''
+
+["resources.find_none"]
+source = "c1acd049b87b0beb"
+text = '''Keine Ressource passt zu „{query}“.'''
+
+["resources.reset_family"]
+source = "7cd3175e9e7c15bd"
+text = '''Gruppe auf Welttyp zurücksetzen'''
+
+["customs.title"]
+source = "0cb1eb43e1065a71"
+text = '''Eigene Namen und Markierungen'''
+
+["names.intro"]
+source = "d4cccc20a50c395e"
+text = '''Eigene Namen, die vor der prozeduralen Namensgebung verwendet werden (einer pro Zeile).'''
+
+["names.kind.locations"]
+source = "95c61170318a2851"
+text = '''Orte'''
+
+["names.kind.provinces"]
+source = "cf688007f70222ab"
+text = '''Provinzen'''
+
+["names.kind.areas"]
+source = "2d36715a6cc6b6dd"
+text = '''Gebiete'''
+
+["names.kind.regions"]
+source = "610c65d84510bef5"
+text = '''Regionen'''
+
+["names.placeholder"]
+source = "1928c72dc023fb25"
+text = '''Ein Name pro Zeile'''
+
+["names.count"]
+source = "394a63a81896b77e"
+text = '''{count} Namen'''
+
+["names.rules"]
+source = "c75170bc3f2bed43"
+text = '''Bis zu {limit} Zeichen: Buchstaben, Ziffern, Leerzeichen, Bindestriche, Apostrophe und Punkte. Lateinische Namen werden je Sprache transliteriert; andere Schriften bleiben unverändert.'''
+
+["names.import"]
+source = "6e98a6c96e5da519"
+text = '''Textdatei importieren…'''
+
+["names.import_tip"]
+source = "9a9d15668c115b2e"
+text = '''Namen aus einer Textdatei laden (einer pro Zeile).'''
+
+["names.clear"]
+source = "287edd0770623bde"
+text = '''Alle Listen leeren'''
+
+["customs.carried"]
+source = "96979d1dfdbcbcd8"
+text = '''{marks} Markierungen und {renames} Umbenennungen aus der geöffneten Welt übernommen (nur für dieses Land gültig).'''
+
+["customs.left_out"]
+source = "378a0ef5f2e1c023"
+text = '''Landeinstellungen wurden geändert; übernommene Markierungen und Umbenennungen greifen nicht. Ursprüngliche Landeinstellungen wiederherstellen, um sie zu nutzen.'''
+
+["customs.drop"]
+source = "1025284b7147f5c7"
+text = '''Übernommene Änderungen verwerfen'''
+
+["tab.edit"]
+source = "464c4ffd019e1e96"
+text = '''Bearbeiten'''
+
+["edit.intro"]
+source = "8c5d73520547a0db"
+text = '''Rohstoffe ändern oder Orte umbenennen. Änderungen greifen erst nach Übernahme und erzeugen eine neue Fassung auf demselben Land.'''
+
+["edit.find"]
+source = "003117c6fadd36a5"
+text = '''Ort nach Namen suchen'''
+
+["edit.material"]
+source = "ab58f8b2c4353d96"
+text = '''Rohstoff'''
+
+["edit.mark_selected"]
+source = "1eaa0affe699b6f6"
+text = '''Gewählte Orte markieren'''
+
+["edit.brush"]
+source = "db321bc02f17eb99"
+text = '''Ressourcen-Pinsel'''
+
+["edit.brush_none"]
+source = "e6869d05562b8574"
+text = '''Ressource wählen'''
+
+["edit.paint_hint"]
+source = "f1a369d1468d68a5"
+text = '''Klicken oder ziehen, um Ressource zuzuweisen; auf markierten Ort klicken zum Entfernen. Rechtsklick zieht die Karte.'''
+
+["edit.names_hint"]
+source = "2ee8bb49e08920e0"
+text = '''Einen Ort auf der Karte wählen, um ihn sowie Provinz, Gebiet und Region umzubenennen.'''
+
+["edit.names"]
+source = "a240d904d4055187"
+text = '''Ortsnamen'''
+
+["edit.pending"]
+source = "54ae644fbb47b1f0"
+text = '''Ausstehende Änderungen'''
+
+["edit.pending_none"]
+source = "b86bec57502c40c1"
+text = '''Keine ausstehenden Änderungen.'''
+
+["edit.summary"]
+source = "872016e6873410c2"
+text = '''{marks} markiert · {renames} umbenannt'''
+
+["edit.apply"]
+source = "6ba7ed409031be16"
+text = '''Als neue Fassung übernehmen'''
+
+["edit.apply_tip"]
+source = "54f5c0b8aff253b1"
+text = '''Markierungen und Umbenennungen als neue Fassung auf demselben Land speichern.'''
+
+["edit.how"]
+source = "bd7de0a9261ec55d"
+text = '''Übernahmeart'''
+
+["edit.mode_patch"]
+source = "c147dc9df02a4bfb"
+text = '''Fertige Welt patchen'''
+
+["edit.mode_patch_tip"]
+source = "e865f5ad3b840ff4"
+text = '''Schreibt neue Ressourcen in Sekunden direkt in die Weltdateien mit identischem Ergebnis. Bevölkerung, Völker und Geschichte hängen von Klima und Gelände ab und bleiben unverändert. Umbenennungen oder ältere Builds erfordern eine Neuerstellung.'''
+
+["edit.mode_rebuild"]
+source = "de682dd1ffad77c5"
+text = '''Welt neu erzeugen'''
+
+["edit.mode_rebuild_tip"]
+source = "7b3f45bf27e19a89"
+text = '''Erstellt die Welt von Grund auf neu auf demselben Land mit Ihren Ressourcen und Namen. Dauert einige Minuten.'''
+
+["edit.how_note"]
+source = "aa6e742501ba160a"
+text = '''Manuelle Änderungen an Mod-Dateien lassen Kartendaten, Berichte und Prüfsummen veraltet.'''
+
+["edit.discard"]
+source = "f9bfa3dc7c8fcdea"
+text = '''Änderungen verwerfen'''
+
+["edit.take_back"]
+source = "c3812fc4acb861d5"
+text = '''Entfernen'''
+
+["edit.locate"]
+source = "33bcd6d446ef50ac"
+text = '''Auf Karte zeigen'''
+
+["edit.pins"]
+source = "f685bcb17585220e"
+text = '''Gefüllte Markierung: aktiv · Ring: ausstehend'''
+
+["edit.rename_field"]
+source = "dea0549d69be5717"
+text = '''Neuer Name für {place}'''
+
+["edit.rename_back"]
+source = "6abe9f598d219579"
+text = '''Umbenennung rückgängig'''
+
+["edit.renamed"]
+source = "05487af3f074b4f3"
+text = '''Umbenannt'''
+
+["edit.stop_paint"]
+source = "4fc4297e0972ad98"
+text = '''Malen beenden'''
+
+["edit.place.location"]
+source = "15b61974b2707a7b"
+text = '''Ort'''
+
+["edit.place.province"]
+source = "abfcecfabeb7545e"
+text = '''Provinz'''
+
+["edit.place.area"]
+source = "024dc204d7ba77a8"
+text = '''Gebiet'''
+
+["edit.place.region"]
+source = "d3a008ef1335692d"
+text = '''Region'''
 
 ["part.peoples.button"]
 source = "32d36ec3dc905625"
@@ -1111,56 +2303,56 @@ source = "9f2f4d34b10e5bf7"
 text = '''Neue Rohstoffe'''
 
 ["part.peoples.tip"]
-source = "7256de9b80a3a85e"
-text = '''Länder, Kulturen, Religionen und Namen auf genau diesem Kontinent neu erstellen. Das Land ändert sich nicht.'''
+source = "4d25b53b82c0141a"
+text = '''Länder, Kulturen, Religionen und Namen auf demselben Land neu erzeugen.'''
 
 ["part.resources.tip"]
-source = "415cf8682ce69b67"
-text = '''Rohstoffe, Gold und Silber auf genau diesem Kontinent neu erstellen. Land und Völker ändern sich nicht.'''
+source = "9911079d84a99e05"
+text = '''Ressourcen, Gold und Silber neu erzeugen, ohne Land oder Völker zu ändern.'''
 
 ["edit_same_land"]
-source = "377b7ea7a3d96c06"
-text = '''Gleiches Land, andere Einstellungen'''
+source = "817ecb7de20e1678"
+text = '''Land mit neuen Einstellungen wiederverwenden'''
 
 ["edit_same_land_tip"]
-source = "ccc60e6a8ad5a618"
-text = '''Die Einstellungen dieser Welt mit ihrem Startwert öffnen, um die Einstellungen der Völker oder Rohstoffe auf demselben Land zu ändern.'''
+source = "5c690b99f0ee8ffd"
+text = '''Öffnet „Neue Welt“ mit Startwert und Landeinstellungen dieser Welt zum Anpassen von Völkern oder Ressourcen.'''
 
 ["previous_version"]
 source = "21d886b74bc1abe1"
 text = '''Vorige Fassung'''
 
 ["keep_both"]
-source = "6a44d37116dd7c0d"
-text = '''Diese auch im Spiel behalten'''
+source = "fe04883f14087ea6"
+text = '''Vorherige Fassung in EU5 behalten'''
 
 ["keep_both_tip"]
-source = "bbdca9254f8bb1fa"
-text = '''Eine neue Fassung ersetzt diese Welt im Spiel, sofern dies nicht angehakt ist. Jede Welt im Spiel belegt über ein Gigabyte.'''
+source = "1066576ceff4b63d"
+text = '''Standardmäßig ersetzt die neue Fassung diese Welt in EU5. Jede installierte Mod belegt über 1 GB.'''
 
 ["not_world_file"]
-source = "cef953c94d5691f8"
-text = '''Das ist keine Weltdatei (.rnworld oder .rnworld-mod).'''
+source = "2b36536cc4aaceea"
+text = '''Keine gültige Weltdatei (.rnworld oder .rnworld-mod).'''
 
 ["imported"]
-source = "8d0ea11d7ffb0c47"
-text = '''Die Welt ist verdeckt in Ihrer Liste. Decken Sie sie auf, um ihre Karten zu sehen.'''
+source = "f99ed876d19fdc9c"
+text = '''Welt importiert (verdeckt). Zum Ansehen der Karten aufdecken.'''
 
 ["imported_again"]
-source = "dd4ee3af9b0ca85e"
-text = '''Diese Welt hatten Sie schon; sie ist unverändert.'''
+source = "ad8733979e3a38aa"
+text = '''Diese Welt befindet sich bereits in Ihrer Bibliothek.'''
 
 ["no_mod_to_send"]
-source = "e3b7363ed3b4a1af"
-text = '''Diese Welt hat hier keinen Mod zum Senden: Fügen Sie sie zuerst zum Spiel hinzu oder erstellen Sie sie.'''
+source = "3a7ed18e1237cf5b"
+text = '''Kein gebauter Mod vorhanden. Zuerst zu EU5 hinzufügen oder erzeugen.'''
 
 ["open_world_file"]
 source = "b20aa10a6bcd2811"
 text = '''Weltdatei öffnen…'''
 
 ["open_world_file_tip"]
-source = "3010238481b95870"
-text = '''Eine Welt aus einer .rnworld-Datei übernehmen oder eine fertige aus einer .rnworld-mod.'''
+source = "933f24435d0e61c5"
+text = '''Eine .rnworld-Rezeptdatei oder ein fertiges .rnworld-mod-Archiv importieren.'''
 
 ["world_files"]
 source = "7f058e5cf089a3eb"
@@ -1171,40 +2363,40 @@ source = "ccb29307fc55e62c"
 text = '''Weltdatei speichern…'''
 
 ["export_file_tip"]
-source = "911be34bc5f2c7ca"
-text = '''Code, Aufzeichnung und Karten dieser Welt in eine kleine Datei schreiben, um sie zu veröffentlichen oder zu verschicken. Sie enthält nichts aus dem Spiel.'''
+source = "4f986967c2eae1d5"
+text = '''Code, Protokoll und Vorschaukarten in eine kleine .rnworld-Datei zum Teilen speichern (ohne Spieldateien).'''
 
 ["send_built"]
-source = "8af3933be4147db3"
-text = '''Fertige Welt übertragen…'''
+source = "b7b280cd993df284"
+text = '''Fertige Welt exportieren…'''
 
 ["send_built_tip"]
-source = "047b2b02a2fa3fb3"
-text = '''Den ganzen Mod in eine Datei schreiben, um ihn auf einen anderen Ihrer Rechner zu bringen.'''
+source = "eb301ca4c445fe77"
+text = '''Gesamte Mod als .rnworld-mod-Datei für einen anderen PC verpacken.'''
 
 ["send_built_warning"]
-source = "6a88a7e91f2b232e"
-text = '''Diese Datei enthält den Mod der Welt, etwa ein Gigabyte, mit Bildern, die aus der Karte des Spiels abgeleitet sind. Sie dient dazu, die Welt zwischen Ihren eigenen Rechnern zu bewegen, nicht zum Teilen. Der andere Rechner nimmt sie nur mit denselben Spieldateien an. Fortfahren?'''
+source = "12753438cf349fbf"
+text = '''Verpackt die komplette ~1-GB-Mod inklusive aus EU5 abgeleiteter Dateien. Nur für den Transfer zwischen eigenen PCs mit identischen Spieldateien gedacht, nicht zum Teilen. Fortfahren?'''
 
 ["copy_mod"]
-source = "f25df969e7e57e2d"
-text = '''Mod in einen Ordner kopieren…'''
+source = "3152cd8dcdd4c6da"
+text = '''Mod in Ordner kopieren…'''
 
 ["copy_mod_tip"]
-source = "7e1479cc3c7ddb55"
-text = '''Den Mod dieser Welt in einen Ordner Ihrer Wahl kopieren, um ihn von Hand zu verwalten.'''
+source = "b274753bf9bf5af4"
+text = '''Mod-Dateien dieser Welt in einen eigenen Ordner kopieren.'''
 
 ["task.copy"]
-source = "548e2087de0d5b96"
-text = '''Kopiere den Mod…'''
+source = "5629380703f8497e"
+text = '''Mod wird kopiert…'''
 
 ["task.receive"]
-source = "8d3b860b93f6e75e"
-text = '''Übernehme eine fertige Welt…'''
+source = "345edeab098abd91"
+text = '''Fertige Welt wird importiert…'''
 
 ["task.send"]
-source = "ff78a7d5ab27ab07"
-text = '''Schreibe die fertige Welt…'''
+source = "43d2225b118e6828"
+text = '''Fertige Welt wird exportiert…'''
 
 ["file_saved"]
 source = "482f5b2eebc6b886"
@@ -1223,16 +2415,16 @@ source = "30a531d0e5c94ed2"
 text = '''Welten vergleichen'''
 
 ["compare_need_two"]
-source = "ef2be38dfe1c110d"
-text = '''Zum Vergleichen braucht es zwei Welten mit aufgedeckten Karten.'''
+source = "54aaa88a6194d2a3"
+text = '''Zum Vergleichen sind mindestens zwei Welten mit aufgedeckten Karten nötig.'''
 
 ["save_picture"]
-source = "bb1ed31b2c6d66f5"
+source = "3867f27b2857bca1"
 text = '''Bild speichern…'''
 
 ["save_picture_tip"]
-source = "d020e4c333d37577"
-text = '''Das gezeigte Bild als PNG speichern; es ist verdeckt, solange die erzeugten Länder nicht aufgedeckt sind.'''
+source = "383aaac42e780ec0"
+text = '''Aktuelle Vorschau als PNG speichern (bleibt bis zum Aufdecken verdeckt).'''
 
 ["picture_saved"]
 source = "482f5b2eebc6b886"
@@ -1267,52 +2459,52 @@ source = "21b6a798321a49f7"
 text = '''Entwicklung'''
 
 ["layer.land.tip"]
-source = "a03117b5186e8673"
-text = '''Vegetation und Klima; Berge dunkler, Schnee in der Kälte.'''
+source = "ab60c3707946c65a"
+text = '''Klima und Vegetation mit Schummerung.'''
 
 ["layer.countries.tip"]
-source = "193b9cf9c94c5ff7"
-text = '''Wem welches Land gehört; Hauptstädte sind die weißen Punkte.'''
+source = "629f14ed5d3d075a"
+text = '''Ländergrenzen und Gebiete; Hauptstädte als weiße Punkte.'''
 
 ["layer.cultures.tip"]
-source = "dd6968b8e6ed78c4"
-text = '''Die Kultur jedes Ortes; Linien, wo sie wechselt.'''
+source = "3eb38aa4e4670bd5"
+text = '''Kulturen je Ort.'''
 
 ["layer.religions.tip"]
-source = "d32998efe57520d8"
-text = '''Die Religion jedes Ortes; Linien, wo sie wechselt.'''
+source = "dc4deacb79f9297c"
+text = '''Religionen je Ort.'''
 
 ["layer.resources.tip"]
-source = "5c7040ce7d9f74c7"
-text = '''Der Rohstoff jedes Ortes; Gold, Silber, Edelsteine und Perlen leuchten.'''
+source = "2f5e9b441a790f43"
+text = '''Rohstoffe je Ort; Edelgüter hervorgehoben.'''
 
 ["layer.development.tip"]
-source = "7346fc0b9c0af07a"
-text = '''Wie entwickelt jeder Ort beginnt: dunkel ist niedrig, hell ist hoch.'''
+source = "b41f0aed78485426"
+text = '''Startentwicklung: dunkler ist niedriger, heller ist höher.'''
 
 ["reveal_world"]
-source = "d63e537d568b9aba"
-text = '''Diese Welt aufdecken'''
+source = "e2c31248eec425fe"
+text = '''Welt aufdecken'''
 
 ["reveal_world_tip"]
-source = "6d03c0632ec309b2"
-text = '''Die Karten dieser Welt im Generator zeigen. Die Modliste des Spiels hält sie weiter verdeckt, sofern die Einstellungen nichts anderes sagen.'''
+source = "963110d23fc8a4fc"
+text = '''Karten im Generator anzeigen. In EU5 bleibt die Welt verdeckt, sofern nicht anders eingestellt.'''
 
 ["covered_maps"]
-source = "b7ffdf58f84cd59b"
-text = '''Die erzeugten Länder dieser Welt sind verdeckt, damit Sie sie erst im Spiel kennenlernen. Decken Sie sie auf, um ihre Länder, Kulturen, Religionen und Rohstoffe vor dem Spielen zu sehen.'''
+source = "579edb6af5ba51bf"
+text = '''Karten sind unter Terra incognita verborgen, um sie im Spiel zu entdecken. Aufdecken, um Länder, Kulturen, Religionen und Ressourcen jetzt anzusehen.'''
 
 ["no_atlas"]
-source = "87cac289c6484f74"
-text = '''Der Atlas dieser Welt fehlt. Öffne eine Weltdatei mit ihren Karten, um ihn wiederherzustellen.'''
+source = "b5edd7b622d7ba3b"
+text = '''Atlasdaten fehlen. Eine .rnworld-Datei mit Karten importieren, um sie wiederherzustellen.'''
 
 ["facts_hint"]
-source = "c45ebe1186c80167"
-text = '''Fahren Sie über die Karte, um zu sehen, was dort liegt.'''
+source = "73fff60b53caaf73"
+text = '''Maus über die Karte bewegen, um einen Ort zu prüfen.'''
 
 ["search_hint"]
-source = "9a81c8371c86e8ab"
-text = '''Land, Kultur, Religion, Rohstoff oder Ort suchen'''
+source = "89e1aa1adad5b834"
+text = '''Land, Kultur, Religion, Ressource oder Ort suchen'''
 
 ["legend"]
 source = "7482e374b5bddc0a"
@@ -1343,8 +2535,8 @@ source = "abfd7adb689e5c89"
 text = '''Unbewohnt'''
 
 ["legend.not_recorded"]
-source = "47e87a4b7529b680"
-text = '''In dieser Welt nicht verzeichnet'''
+source = "b37c7879f6c359f6"
+text = '''Nicht verzeichnet'''
 
 ["legend.lowest"]
 source = "5c590931c7cc2ade"
@@ -1399,12 +2591,12 @@ source = "140bedbf9c3f6d56"
 text = '''keines'''
 
 ["card.rule"]
-source = "6c2a8c8c3d12f4a1"
-text = '''Zählt nach den Spielregeln als „{region}“'''
+source = "a54556577fd16ac2"
+text = '''Original-Regelregion: {region}'''
 
 ["card.rule_tip"]
-source = "625919ff2c92a3da"
-text = '''Hier gelten die Ereignisse, Fortschritte und KI-Ziele des Grundspiels für „{region}“. Die Welt gibt der Region einen eigenen Namen.'''
+source = "4e44af2df2471bc8"
+text = '''Nutzt Basisspiel-Ereignisse, Fortschritte und KI-Ziele für {region} unter einem erzeugten Namen.'''
 
 ["fact.country"]
 source = "701d021d08c54579"
@@ -1426,68 +2618,76 @@ text = '''Rohstoff'''
 source = "5b828861aec15d60"
 text = '''Bevölkerung'''
 
+["fact.development"]
+source = "21b6a798321a49f7"
+text = '''Entwicklung'''
+
 ["summary"]
 source = "1a599cbd890423a0"
 text = '''{countries} Länder ({states} Staaten, {tribes} Stämme) · {cultures} Kulturen · {religions} Religionen · {locations} Orte ({land} Land)'''
 
 ["check"]
-source = "9d60841e0a7891df"
+source = "eea2745e2867a677"
 text = '''Prüfen'''
 
 ["check_tip"]
-source = "6124291f2cd0c606"
-text = '''Diese Welt neu erstellen und jede Datei mit dem ersten Mal vergleichen. Braucht das Spiel; dauert so lange wie das Erstellen einer Welt.'''
+source = "16ae706bb39ac41a"
+text = '''Welt erneut erzeugen und jede Datei mit dem Original abgleichen. Dauert so lange wie eine Generierung.'''
 
 ["custom_none"]
 source = "140bedbf9c3f6d56"
 text = '''keine'''
 
 ["custom_some"]
-source = "db3cb1c116f0a410"
+source = "d0798989b2773997"
 text = '''{count} geändert'''
 
 ["place.in_game"]
-source = "c1f197d6ae0cecc7"
-text = '''Im Spiel: {path}'''
+source = "803c2f1a3180e095"
+text = '''Installiert: {path}'''
 
 ["place.kept"]
-source = "716eb5c10a97acc1"
-text = '''Beim Generator, nicht im Spiel'''
+source = "e78f740f4bb2b9dd"
+text = '''Nur in Bibliothek (nicht in EU5)'''
 
 ["place.code_only"]
-source = "90b380decd0f7b8d"
-text = '''Nicht im Spiel. Beim Hinzufügen wird sie aus ihrem Code neu erstellt (etwa {seconds} s).'''
+source = "37fe38cd89ff05aa"
+text = '''Nur Code (nicht installiert; Erstellung dauert ~{seconds} s)'''
 
 ["other_build"]
-source = "8da6ddee43ce8460"
-text = '''Für Spiel-Build {made} erstellt; Sie haben {current}. Beim Hinzufügen wird sie für Ihren Build neu erstellt: Derselbe Code auf einem anderen Build ist eine eigene Welt.'''
+source = "69991961ba28b3bc"
+text = '''Für EU5-Build {made} erstellt (installiert: {current}). Neuerstellung hier erzeugt eine andere Welt.'''
+
+["other_build_checking"]
+source = "7f8b303fbbab3403"
+text = '''Für EU5-Build {made} erstellt (installiert: {current}). Prüfe geänderte Spieldateien…'''
 
 ["other_build_same"]
-source = "bde12956110b557b"
-text = '''Für Spiel-Build {made} erstellt; Sie haben {current}, und keine der Dateien, aus denen sie erstellt wurde, hat sich geändert, sie funktioniert also unverändert.'''
+source = "78b8e0fb8d452818"
+text = '''Für EU5-Build {made} erstellt (installiert: {current}). Relevante Spieldateien sind identisch; direkt nutzbar.'''
 
 ["standalone"]
-source = "b6d7e4aa65dc2e7e"
-text = '''Diese Welt ist ein vollständiger Mod: Aktivieren Sie ihn in Ihrer Gruppe, um ihn für sich allein zu spielen. Mit „Weltdatei speichern“ teilen Sie Code und Atlas.'''
+source = "ae8521dc31fbc87e"
+text = '''Eigenständige Mod: in Ihrer Gruppe zum Spielen aktivieren. Zum Teilen „Weltdatei speichern“ nutzen.'''
 
 ["add"]
-source = "c69a3dd1ca9d5040"
+source = "8a5825d3e7dfe6c2"
 text = '''Zum Spiel hinzufügen'''
 
 ["remove"]
-source = "b81efb13538fe4b9"
-text = '''Aus dem Spiel entfernen'''
+source = "a4212e11d6101d69"
+text = '''Aus Spiel entfernen'''
 
 ["select_all_worlds"]
 source = "1fc9a387654d410f"
 text = '''Alle auswählen'''
 
 ["selection_hint"]
-source = "b537ff237277d924"
-text = '''Strg-Klick wählt mehrere Welten; Umschalt-Klick wählt einen Bereich.'''
+source = "2e69b86c6b20396f"
+text = '''Strg+Klick für Mehrfachauswahl; Umschalt+Klick für einen Bereich.'''
 
 ["selection_count"]
-source = "d5e9e37b3c98b203"
+source = "84038ebfe357c2a0"
 text = '''{count} ausgewählt · {installed} im Spiel'''
 
 ["remove_count"]
@@ -1499,16 +2699,16 @@ source = "9186f6da0ec3ba00"
 text = '''Entfernen ({count})'''
 
 ["remove_tip"]
-source = "53f9a900e9ce46ea"
-text = '''Die gewählten Mods aus EU5 entfernen. Weltcodes und Bilder bleiben erhalten.'''
+source = "3fc712a931e95df6"
+text = '''Ausgewählte Mods aus EU5 entfernen; Codes und Vorschaubilder bleiben erhalten.'''
 
 ["remove_none"]
 source = "f639b98a2c61e291"
 text = '''Wählen Sie zuerst eine installierte Welt.'''
 
 ["remove_no_profile"]
-source = "30c0c5ebcba942a8"
-text = '''Wählen Sie zuerst das EU5-Profil in den Einstellungen.'''
+source = "bd8cd8fa91298ba7"
+text = '''Zuerst das EU5-Profil in den Einstellungen festlegen.'''
 
 ["delete_count"]
 source = "7376e41431243b45"
@@ -1519,8 +2719,8 @@ source = "22779a77f1c59d24"
 text = '''Löschen ({count})…'''
 
 ["delete_tip"]
-source = "aa0346399fc89243"
-text = '''Die gewählten Welten aus der Bibliothek löschen, samt gespeicherten Karten, Notizen, aufbewahrten Mod-Dateien und installierten Mods.'''
+source = "48b55b40f666a1e0"
+text = '''Ausgewählte Welten samt Vorschaubildern, Notizen und EU5-Mods dauerhaft löschen.'''
 
 ["delete_none"]
 source = "faf90f6fb115dc7f"
@@ -1531,24 +2731,24 @@ source = "5bbd021f21ab2acf"
 text = '''{count} Welten löschen?'''
 
 ["delete_many_question"]
-source = "8e07c808cd2bfc35"
-text = "Diese {count} Welten endgültig aus der Bibliothek löschen und ihre installierten Mods aus EU5 entfernen? Ihre gespeicherten Karten, Notizen und aufbewahrten Mod-Dateien werden gelöscht.\n\n{names}"
+source = "754007d4d7183c18"
+text = "{count} Welten dauerhaft aus der Bibliothek löschen und ihre EU5-Mods entfernen? Notizen, Karten und Mod-Dateien gehen verloren.\n\n{names}"
 
 ["batch_delete_failed"]
-source = "fdc1bce609452891"
-text = '''„{name}“ konnte nach dem Löschen von {done} Welten nicht gelöscht werden: {message}'''
+source = "77a8c715a954c3df"
+text = '''Löschen von „{name}“ nach {done} Welten fehlgeschlagen: {message}'''
 
 ["batch_removed"]
-source = "1765dbfcf5b5a27a"
-text = '''Die gewählten Mods wurden aus EU5 entfernt. Weltcodes und Bilder bleiben erhalten.'''
+source = "3b2eab288dc4fa67"
+text = '''Ausgewählte Mods aus EU5 entfernt (Codes und Vorschauen behalten).'''
 
 ["batch_deleted"]
-source = "5725dcdf7e2643f3"
-text = '''Die gewählten Welten wurden gelöscht.'''
+source = "4a041ed0328a94e9"
+text = '''Ausgewählte Welten gelöscht.'''
 
 ["batch_cancelled"]
-source = "0c2f571551bfe2ad"
-text = '''Angehalten. Die Liste zeigt die bereits vorgenommenen Änderungen.'''
+source = "7d85ee19f295a9fe"
+text = '''Gestoppt. Bereits ausgeführte Änderungen bleiben bestehen.'''
 
 ["open_folder"]
 source = "6a9084025c4bf3e1"
@@ -1559,8 +2759,8 @@ source = "49a0053f3b0d5045"
 text = '''Code kopieren'''
 
 ["like_this"]
-source = "c5ac52caf1b41abe"
-text = '''Neue Welt mit diesen Einstellungen'''
+source = "7053af30af9689bc"
+text = '''Neue Welt aus Einstellungen'''
 
 ["delete"]
 source = "c49b06b4c661ee22"
@@ -1571,16 +2771,16 @@ source = "522a787a83dddac3"
 text = '''Diese Welt löschen?'''
 
 ["delete_question"]
-source = "fa99445b18d116c0"
-text = '''„{name}“ wird aus dem Spiel und aus dem Generator entfernt. Ihr Weltcode kann sie wieder erstellen.'''
+source = "efe8bd4fc497f6f7"
+text = '''„{name}“ aus EU5 entfernen und aus der Bibliothek löschen? Über den Weltcode jederzeit neu erzeugbar.'''
 
 ["task.add"]
-source = "d2d376a9e945a751"
-text = '''Füge zum Spiel hinzu…'''
+source = "ed1701889ef3ceb6"
+text = '''Wird zum Spiel hinzugefügt…'''
 
 ["task.remove"]
-source = "c191fce448827548"
-text = '''Nehme sie aus dem Spiel…'''
+source = "e11da54eb0cbab64"
+text = '''Wird aus dem Spiel entfernt…'''
 
 ["task.delete"]
 source = "43b5894c3e4e2b24"
@@ -1591,440 +2791,148 @@ source = "ec963ffc911b8401"
 text = '''Prüfe…'''
 
 ["task_failed"]
-source = "b050917e5e3b9da2"
-text = "Das hat nicht geklappt: {message}\n\n{report_hint}"
+source = "fd3911b47da6da5e"
+text = "Fehlgeschlagen: {message}\n\n{report_hint}"
 
 ["diagnostics"]
 source = "77d2c21988dc5725"
 text = '''Diagnose speichern…'''
 
 ["diagnostics_tip"]
-source = "d177e924fcd6fb51"
-text = '''Die Protokolle des Generators und einen Bericht über diesen Rechner, das Spiel und Ihre Welten in eine Datei für einen Fehlerbericht packen. Nichts wird irgendwohin gesendet; Ihr Name und Ihre Ordner werden unkenntlich gemacht.'''
+source = "cd57728cdb18ab63"
+text = '''Protokolle sowie System- und Weltdiagnose für Fehlerberichte in eine Datei speichern. Persönliche Namen und Pfade werden geschwärzt; nichts wird automatisch gesendet.'''
 
 ["diagnostics_title"]
 source = "52fe7bd9f8dba9b9"
 text = '''Diagnose speichern'''
 
 ["diagnostics_saved"]
-source = "ef867c11f7e5697d"
-text = "Gespeichert. Sehen Sie sie gern durch und hängen Sie sie an Ihren Bericht an:\n{path}"
+source = "e4547416b6de5e09"
+text = "Diagnose gespeichert unter:\n{path}"
 
 ["diagnostics_failed"]
-source = "ba28e35f48d96465"
-text = '''Die Datei konnte nicht geschrieben werden: {problem}'''
+source = "63a143193cd5af4f"
+text = '''Diagnose konnte nicht gespeichert werden: {problem}'''
 
 ["stray_about"]
-source = "d3dcd2e05fba5145"
-text = '''Der Generator konnte den Bibliothekseintrag dieses Mods nicht wiederherstellen. Im Spiel liegt er im Ordner {folder}. Seine Dateien bleiben unverändert.'''
+source = "d65beedd45ebeb34"
+text = '''Nicht registrierte EU5-Mod in {folder} gefunden. Dateien wurden nicht verändert.'''
 
 ["tick_unknown"]
-source = "4a3bdf3a4d535241"
-text = '''Achten Sie darauf, dass unter den RNW-Welten in Ihrer Gruppe nur „{name}“ aktiviert ist.'''
+source = "f4265e3c47ab450f"
+text = '''Sicherstellen, dass in Ihrer Gruppe nur „{name}“ unter den RNW-Welten aktiviert ist.'''
 
 ["tick_self_untick"]
-source = "c63e9e7f0d7290fa"
-text = '''Aktivieren Sie „{name}“ und deaktivieren Sie die anderen RNW-Welten in Ihrer Gruppe.'''
+source = "4244d32160dcf0c0"
+text = '''„{name}“ aktivieren und andere RNW-Welten in Ihrer Gruppe deaktivieren.'''
 
 ["tick_self"]
-source = "07849d445ea9ff7a"
-text = '''Aktivieren Sie „{name}“ in Ihrer Gruppe.'''
+source = "844958628414054c"
+text = '''„{name}“ in Ihrer Gruppe aktivieren.'''
 
 ["untick_others"]
-source = "bc66f4a33e6675ab"
-text = '''Deaktivieren Sie die anderen RNW-Welten in Ihrer Gruppe.'''
+source = "5bac366928a78a7b"
+text = '''Andere RNW-Welten in Ihrer Gruppe deaktivieren.'''
 
 ["playset_replaced"]
-source = "3697cb68566ee9ba"
-text = '''„{mod}“ steht in Ihrer Gruppe hinter dieser Welt und enthält Dateien mit denselben Pfaden wie die Welt, zum Beispiel {files}. EU5 liest dann die Dateien dieser Mod statt der Dateien der Welt, und die Neue Welt kann überall Lehm und leere Kartenmodi haben. Setzen Sie „{mod}“ in der Ladereihenfolge vor diese Welt oder deaktivieren Sie die Mod.'''
+source = "31da55b1ec546b58"
+text = '''„{mod}“ lädt nach dieser Welt und überschreibt gemeinsame Dateien (z. B. {files}), was überall Lehm und leere Kartenmodi verursachen kann. „{mod}“ vor diese Welt schieben oder deaktivieren.'''
 
 ["playset_worlds"]
-source = "66b2a640b6014023"
-text = '''In Ihrer Gruppe ist mehr als eine RNW-Welt aktiviert (auch {names}). Ihre Dateien überschreiben sich gegenseitig, daher kann die Neue Welt falsch aussehen, zum Beispiel mit Lehm überall und leeren Kartenmodi.'''
+source = "035db19174a58a0d"
+text = '''Mehrere RNW-Welten sind in Ihrer Gruppe aktiviert (u. a. {names}). Ihre Dateien überschreiben sich gegenseitig und können Kartenmodi zerstören.'''
+
+["playset_missing_scenario"]
+source = "d7eedfd332d282c1"
+text = '''Erfordert {mods}, das in der aktiven Gruppe fehlt. {mods} vor dieser Welt aktivieren.'''
+
+["playset_scenario_order"]
+source = "cabc06ae18b06456"
+text = '''{mods} lädt nach dieser Welt und überschreibt Einrichtung und Skripte. {mods} vor diese Welt verschieben.'''
+
+["playset_scenario_conflict"]
+source = "733d4280531d8559"
+text = '''{mods} ist in der aktiven Gruppe aktiv, aber diese Welt ist für das Standard-1337 gedacht. {mods} deaktivieren oder kompatible Welt erzeugen.'''
 
 ["next_fresh"]
-source = "26a83c991aa99660"
-text = '''In EU5: {tick} Das lädt die Mods neu. Starten Sie dann ein neues Spiel 1337.'''
+source = "8bb66d919d836998"
+text = '''In EU5: {tick} Dann ein neues Spiel 1337 starten.'''
+
+["next_fresh.year"]
+source = "fc8636efbf7c04c3"
+text = '''In EU5: {tick} Dann ein neues Spiel {year} starten.'''
 
 ["next_fresh_switch"]
-source = "d9bc2cd7b64f1d10"
-text = '''Wechseln Sie in EU5 zu einer anderen Gruppe und zurück zu Ihrer, was die Mods neu lädt, und starten Sie dann ein neues Spiel 1337.'''
+source = "cc8c5d9f617e7fed"
+text = '''In EU5 zu einer anderen Gruppe und zurück wechseln, um Mods neu zu laden, dann ein neues Spiel 1337 starten.'''
+
+["next_fresh_switch.year"]
+source = "54f55532d0ef56ad"
+text = '''In EU5 zu einer anderen Gruppe und zurück wechseln, um Mods neu zu laden, dann ein neues Spiel {year} starten.'''
 
 ["next_played"]
-source = "9ec3a8f4b480881a"
-text = '''Sie haben seit dem Start von EU5 schon gespielt, und eine danach gestartete andere Welt bringt das Spiel zum Absturz. Schließen Sie EU5 und starten Sie es neu. {tick} Starten Sie dann ein neues Spiel 1337.'''
+source = "55d924aa1b4e4cd8"
+text = '''Sie haben in dieser EU5-Sitzung bereits eine Partie gestartet; eine andere Welt führt jetzt zum Absturz. Starten Sie EU5 neu. {tick} Starten Sie dann ein neues Spiel 1337.'''
+
+["next_played.year"]
+source = "7b6cd9d50814721b"
+text = '''Sie haben in dieser EU5-Sitzung bereits eine Partie gestartet; eine andere Welt führt jetzt zum Absturz. Starten Sie EU5 neu. {tick} Starten Sie dann ein neues Spiel {year}.'''
 
 ["next_start"]
 source = "2d8795764c63fcc4"
 text = '''Starten Sie EU5. {tick} Starten Sie dann ein neues Spiel 1337.'''
 
+["next_start.year"]
+source = "7f75b0acac3bc75d"
+text = '''Starten Sie EU5. {tick} Starten Sie dann ein neues Spiel {year}.'''
+
 ["next_unknown"]
-source = "41f10e1b14772e13"
-text = '''{tick} Wurde seit dem Start von EU5 noch kein Spiel begonnen, wechseln Sie dann zu einer anderen Gruppe und zurück und starten Sie ein neues Spiel 1337; andernfalls starten Sie EU5 zuerst neu.'''
+source = "7472ed25cf9ba79b"
+text = '''{tick} Wenn noch keine Partie gestartet wurde, Gruppe zum Neuladen wechseln; sonst EU5 zuerst neu starten und dann ein neues Spiel 1337 beginnen.'''
+
+["next_unknown.year"]
+source = "ddad70f218f67523"
+text = '''{tick} Wenn noch keine Partie gestartet wurde, Gruppe zum Neuladen wechseln; sonst EU5 zuerst neu starten und dann ein neues Spiel {year} beginnen.'''
 
 ["resources"]
-source = "e8929b864948ef37"
-text = '''{threads} Threads, {free} GiB freier Speicher'''
+source = "768ae5aa2344caae"
+text = '''{threads} Threads, {free} GiB freier RAM'''
 
 ["resources_unknown"]
 source = "e23f2106daf4e4b1"
 text = '''{threads} Threads'''
-
-["stage.load map"]
-source = "e537d733dce55d79"
-text = '''Lese die Weltkarte'''
-
-["stage.select canvas"]
-source = "08322653444624b8"
-text = '''Wähle das zu ersetzende Gebiet'''
-
-["stage.vanilla reads"]
-source = "3c8b16be15157a3f"
-text = '''Lese die Daten des Spiels'''
-
-["stage.vanilla geometry"]
-source = "cc40ae9da6352cab"
-text = '''Vermesse die Orte des Spiels'''
-
-["stage.vanilla localization keys"]
-source = "5d6474dd82c4cc82"
-text = '''Sammle die Textschlüssel des Spiels'''
-
-["stage.vanilla climate"]
-source = "c2ed6261d84dad20"
-text = '''Lerne die Klimazonen des Spiels'''
-
-["stage.vanilla material levels"]
-source = "c567e0e2d5b98350"
-text = '''Lerne die Geländematerialien des Spiels'''
-
-["stage.vanilla natives"]
-source = "3426c314190a1c67"
-text = '''Lerne die Ureinwohner des Spiels'''
-
-["stage.generate world"]
-source = "e84556e6a019ab76"
-text = '''Erzeuge Kontinente, Meere und Relief'''
-
-["stage.land character"]
-source = "94b500a5492c54ca"
-text = '''Wähle Klima, Boden und Ödland'''
-
-["stage.settle coasts"]
-source = "e2cd040b59052112"
-text = '''Gebe jeder Küste einen Hafen'''
-
-["stage.water shapes"]
-source = "86189bc7022099c2"
-text = '''Forme Buchten, Meerengen und Strömungen'''
-
-["stage.identities"]
-source = "e14e8033766d3d1b"
-text = '''Benenne Orte, Gebiete und Regionen'''
-
-["stage.world checks"]
-source = "8d1bb38cef2ca390"
-text = '''Prüfe die fertige Karte'''
-
-["stage.water textures"]
-source = "4ef7590b1b28e969"
-text = '''Male Wasser und Küsten'''
-
-["stage.biomes and rivers"]
-source = "4206b1f546140a20"
-text = '''Lasse Vegetation und Flüsse wachsen'''
-
-["stage.slot tables"]
-source = "c84fa407cadaa012"
-text = '''Bereite die Geländematerialien vor'''
-
-["stage.location rasters"]
-source = "f126e7af80e75f1c"
-text = '''Zeichne die Ortskarte'''
-
-["stage.png encoding"]
-source = "ca6ff7403235db3e"
-text = '''Komprimiere die Karten'''
-
-["stage.terrain decals"]
-source = "afccac1753249f1e"
-text = '''Forme das Gelände'''
-
-["stage.vegetation instances"]
-source = "3fa3e8fd70c4851a"
-text = '''Pflanze Bäume und Gras'''
-
-["stage.natives"]
-source = "de062b10c1938a64"
-text = '''Gründe einheimische Gesellschaften'''
-
-["stage.stories"]
-source = "097307f6b7fc3b67"
-text = '''Schreibe Geschichten und gründbare Länder'''
-
-["stage.atlas"]
-source = "7228f7d6a2926fda"
-text = '''Zeichne die Weltkarte für den Generator'''
-
-["stage.texts"]
-source = "f414224df1fa792b"
-text = '''Schreibe Namen, Startaufstellung und Skripte'''
-
-["stage.script remap"]
-source = "8549e7e97d5045a1"
-text = '''Passe die Spielskripte an die neue Karte an'''
-
-["stage.spline network"]
-source = "6114d5ba73b773c9"
-text = '''Lege die Straßen an'''
-
-["stage.selection cover"]
-source = "68b3317aa5e643cf"
-text = '''Verberge die neuen Länder auf dem Länderauswahlbildschirm'''
-
-["stage.write files"]
-source = "083badfcd3605f57"
-text = '''Schreibe die Dateien des Mods'''
-
-["stage.land cells"]
-source = "f33f54aa6215d771"
-text = '''Teile das Land in Orte'''
-
-["stage.sea cells"]
-source = "118e1ac752aabda4"
-text = '''Teile die Meere in Zonen'''
-
-["stage.relief"]
-source = "74ea42c343487a9a"
-text = '''Hebe Berge und Täler'''
-
-["stage.terrain"]
-source = "349511ebba803dea"
-text = '''Baue das Gelände'''
-
-["stage.candidates"]
-source = "2a892bfd45c8d0f3"
-text = '''Skizziere Kontinente'''
-
-["stage.install"]
-source = "a6e5d85ef9ce3cbc"
-text = '''Installiere die Welt in Ihr Profil'''
-
-["stage.compare inputs"]
-source = "1fe1e92443638ab8"
-text = '''Vergleiche die Spieldateien mit denen, aus denen diese Welt erstellt wurde'''
-
-["stage.waiting for the game"]
-source = "3796d1c0f7d512f6"
-text = '''Warte, bis das Spiel die vorige Welt freigibt: Deaktivieren Sie sie in der Gruppe und wenden Sie die Gruppe an, oder schließen Sie das Spiel'''
-
-["error.code.prefix"]
-source = "a4ece9429a17cada"
-text = '''Ein Weltcode beginnt mit {prefix}.'''
-
-["error.code.short"]
-source = "0dd5d68df589578a"
-text = '''Der Weltcode ist zu kurz.'''
-
-["error.code.typo"]
-source = "a95b743c53657352"
-text = '''Der Weltcode hat einen Tippfehler: Seine Prüfsumme stimmt nicht.'''
-
-["error.code.format"]
-source = "9faae2046129538f"
-text = '''Dieser Weltcode stammt von einem neueren oder anderen Generator.'''
-
-["error.code.damaged"]
-source = "81cbea66ce059baa"
-text = '''Die geänderten Einstellungen im Weltcode sind beschädigt.'''
-
-["error.code.extra"]
-source = "342b6e6badd7c5fa"
-text = '''Am Ende des Weltcodes sind überzählige Daten.'''
-
-["error.code.characters"]
-source = "2114e3add9ec678c"
-text = '''Der Weltcode enthält Zeichen, die in keinem vorkommen können.'''
-
-["error.destination.one"]
-source = "93130a85f7a96c32"
-text = '''Wählen Sie ein Ziel für die Welt.'''
-
-["error.destination.outside"]
-source = "5463f7a655b549db"
-text = '''Das Ziel muss außerhalb des Spielordners liegen.'''
-
-["error.destination.folder"]
-source = "ad7b7c82ea68f13a"
-text = '''Wählen Sie einen vorhandenen Ordner für den Mod.'''
-
-["error.destination.exists"]
-source = "a64875e2c0f3edc3"
-text = '''{file} gibt es schon. Wählen Sie einen anderen Namen für die Weltdatei.'''
-
-["error.destination.profile"]
-source = "2f9f5b6d5619b37d"
-text = '''Es gibt kein Profil, zu dem die Welt hinzugefügt werden kann. Wählen Sie eines oder fügen Sie sie nicht hinzu.'''
-
-["error.land_image.gone"]
-source = "e6b07cf126932f17"
-text = '''Das Land dieser Welt ist auf einem Bild gezeichnet, das die Bibliothek nicht mehr hat. Öffnen Sie die Weltdatei erneut oder wählen Sie das Bild, um die Welt zu erstellen.'''
-
-["error.check.no_record"]
-source = "28aeb84f6374f291"
-text = '''Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihr ursprünglicher Modinhalt kann daher nicht geprüft werden.'''
-
-["error.check.bundle"]
-source = "c2284a0becacbcfe"
-text = '''Die Dateien der Welt in der Bibliothek sind nicht mehr die, aus denen sie erstellt wurde.'''
-
-["error.version.other_algorithm"]
-source = "ebc31764ab568e88"
-text = '''Generator {release} hat diese Welt mit einem anderen Algorithmus als dieser Generator erstellt; eine Version davon läge daher nicht auf demselben Land. Erstellen Sie stattdessen eine neue Welt mit denselben Einstellungen oder verwenden Sie Generator {release}, der das Original erstellt.'''
-
-["error.install.in_use"]
-source = "8f4e29768c251b73"
-text = '''Das Spiel verwendet {mod}. Deaktivieren Sie ihn in der Gruppe und wenden Sie die Gruppe an, oder schließen Sie das Spiel.'''
-
-["error.pictures.missing"]
-source = "d3eddbbb04e82f93"
-text = '''Die Bilder von {folder} fehlen, daher kann sein Bild im Spiel nicht geändert werden.'''
-
-["error.cover.missing"]
-source = "fd633ea58a7c310b"
-text = '''Die gespeicherte Abdeckung der Länderwahl von {folder} fehlt.'''
-
-["error.picture.unwritten"]
-source = "17b62235c3b8c217"
-text = '''Das Bild von {folder} konnte nicht geschrieben werden.'''
-
-["error.transfer.bundle"]
-source = "3573ac4baa20047d"
-text = '''Die Dateien der Welt in der Bibliothek enthalten {name} nicht mehr, daher kann sie nicht übertragen werden.'''
-
-["error.transfer.no_mod"]
-source = "f0d89be22465b46d"
-text = '''Diese Datei enthält keinen Mod. Öffnen Sie sie als Weltdatei.'''
-
-["error.transfer.no_record"]
-source = "5b8bd7b86c53e97e"
-text = '''Für diese Welt fehlt der Reproduzierbarkeitsnachweis. Ihre Spieldateien können daher nicht geprüft werden.'''
-
-["error.transfer.have"]
-source = "3e1d33d97a5fc3cf"
-text = '''Die Bibliothek hat diese Welt schon. Löschen Sie sie zuerst, um diese Kopie zu übernehmen.'''
-
-["error.transfer.foreign"]
-source = "b48b43adec0095d1"
-text = '''Der Mod in der Datei wurde nicht von diesem Generator erstellt.'''
-
-["error.transfer.other_game"]
-source = "d14c4889ee041877"
-text = '''Dies ist nicht das Spiel, aus dem die Welt erstellt wurde: Die Dateien seiner Karte weichen ab. Erstellen Sie die Welt hier aus ihrem Code neu.'''
-
-["error.transfer.no_listing"]
-source = "afc60f3999f87cc1"
-text = '''Die Datei listet keine Spieldateien auf, daher kann dieses Spiel nicht damit abgeglichen werden.'''
-
-["error.transfer.changed"]
-source = "8dc1de34d02263d7"
-text = '''{count} Spieldateien, aus denen die Welt erstellt wurde, sind nicht mehr wie zuvor, zum Beispiel {names}. Erstellen Sie die Welt hier aus ihrem Code neu.'''
-
-["error.mask.unreadable"]
-source = "d9f075c4781b2514"
-text = '''Das Bild kann nicht gelesen werden ({error}).'''
-
-["error.mask.size"]
-source = "80dca932e860d07b"
-text = '''Das Bild ist {width} × {height} groß. Es muss in jeder Richtung mindestens {side} Pixel und insgesamt höchstens {millions} Millionen Pixel haben.'''
-
-["error.mask.share"]
-source = "bf2f8fd0a968f2bc"
-text = '''Das Bild ist zu {share} % Land; eine Welt braucht zwischen {low} % und {high} %. Weiß ist Land, Schwarz ist Meer.'''
-
-["error.mask.file"]
-source = "f05a267ab9f03342"
-text = '''{name} kann nicht gelesen werden ({error}).'''
-
-["error.mask.aspect"]
-source = "ec2c2a21a1b9bad6"
-text = '''Das Bild ist {given}-mal so breit wie hoch; das Gebiet der Neuen Welt {wanted}-mal. Zeichnen Sie es in diesem Verhältnis, zum Beispiel {width} × {height} Pixel.'''
-
-["error.fantasy.no_room"]
-source = "1ed07f2f4f3ceec4"
-text = '''Der Fantasy-Kontinent passt nicht in das Gebiet des Kontinents. Wähle für diesen Kontinent einen anderen Welttyp oder einen anderen Startwert.'''
-
-["error.fantasy.cut"]
-source = "f20e42df61a3085a"
-text = '''Der Fantasy-Kontinent dieses Startwerts reicht über den Rand seines Bildes hinaus. Wähle einen anderen Startwert.'''
-
-["error.candidates.count"]
-source = "81923dac5a6dc04a"
-text = '''Wählen Sie zwischen 1 und {count} Skizzen.'''
-
-["error.candidates.drawn"]
-source = "75f72c48760efe1b"
-text = '''Skizzen brauchen erzeugtes Land. Kehren Sie zuerst zu erzeugtem Land zurück.'''
-
-["retry_new_seed"]
-source = "616e3b176052b958"
-text = '''Mit neuem Startwert erzeugen'''
-
-["generation_sea_error"]
-source = "59cda87b6dcfc08c"
-text = '''Der Generator konnte für diese Welt keinen stimmigen Ozean erzeugen. Technisches Detail: {detail}'''
-
-["generation_file_error"]
-source = "9fb1e9710c36801b"
-text = '''Eine Datei konnte nicht gelesen oder geschrieben werden. Prüfe ihren Speicherort, die Berechtigungen und den freien Speicherplatz. Technisches Detail: {detail}'''
-
-["generation_unsupported_build"]
-source = "c3ee42b149e54a2b"
-text = '''Diese Version von Random New World unterstützt die installierten EU5-Kartendateien nicht. Aktualisiere den Generator oder wechsle zu einer unterstützten EU5-Version.'''
-
-["generation_unexpected_error"]
-source = "385c18532f5953e5"
-text = '''Ein unerwarteter Fehler hat die Welterstellung gestoppt. Technisches Detail: {detail}'''
-
-["generation_location_limit"]
-source = "8ef86c5ef04fbee6"
-text = '''Diese Welt hat {count} Orte und überschreitet damit die Sicherheitsgrenze von {limit}. Erhöhe unter Erweitert die Größe der Land- oder Seeorte oder versuche einen anderen Startwert.'''
-
-["generation_river_error"]
-source = "7983d60076c0a425"
-text = '''Der Generator konnte für diese Welt kein gültiges Flussnetz zeichnen. Technisches Detail: {detail}'''
 
 ["layer.population"]
 source = "5b828861aec15d60"
 text = '''Bevölkerung'''
 
 ["layer.population.tip"]
-source = "4249dc47babb25f8"
-text = '''Wie viele Menschen an jedem Ort leben: dunkel wenige, hell viele.'''
+source = "381725bab8bba0be"
+text = '''Bevölkerungsdichte je Ort: dunkler = weniger, heller = mehr.'''
 
 ["layer.climate"]
 source = "b56901697f36e278"
 text = '''Klima'''
 
 ["layer.climate.tip"]
-source = "4ab9b6c4836b8d1e"
-text = '''Das Klima jedes Ortes, von arktisch bis tropisch.'''
+source = "e5541040fd3c7c91"
+text = '''Klima je Ort, von arktisch bis tropisch.'''
 
 ["layer.terrain"]
 source = "5dd6e0396c9df27d"
 text = '''Gelände'''
 
 ["layer.terrain.tip"]
-source = "c718bc88486586ab"
-text = '''Flachland, Hügel, Hochebenen, Berge und Feuchtgebiete.'''
+source = "d616240446984345"
+text = '''Flachland, Hügel, Hochebenen, Gebirge und Feuchtgebiete.'''
 
 ["layer.areas"]
 source = "2d36715a6cc6b6dd"
 text = '''Gebiete'''
 
 ["layer.areas.tip"]
-source = "496b18aa8214e795"
-text = '''Die Gebiete, zu denen die Orte gehören; Linien, wo eines endet.'''
+source = "a61262a5563d526b"
+text = '''Geografische Gebiete, die Orte gruppieren.'''
 
 ["found.area"]
 source = "024dc204d7ba77a8"
@@ -2047,16 +2955,16 @@ source = "a52ace420f2175d0"
 text = '''Alle'''
 
 ["library.in_game"]
-source = "63734772475c67a9"
+source = "88a30612baf9a37b"
 text = '''Im Spiel'''
 
 ["library.empty"]
-source = "066e3f9c76822999"
-text = '''Noch keine Welten. Erstelle eine oder öffne eine Weltdatei.'''
+source = "f6af7a09d9929da2"
+text = '''Noch keine Welten. Neue erzeugen oder Weltdatei öffnen.'''
 
 ["library.no_match"]
-source = "abdf411206f82768"
-text = '''Keine Welt passt.'''
+source = "71eb87909b793108"
+text = '''Keine passenden Welten.'''
 
 ["library.clear"]
 source = "83b12c2216efb4fd"
@@ -2095,28 +3003,28 @@ source = "74a883a037bc227f"
 text = '''Einstellungen'''
 
 ["shortcut.paste"]
-source = "a0cbac928b377e75"
-text = '''Weltcode überall einfügen'''
+source = "9f497e05b0d8ad19"
+text = '''Weltcode einfügen'''
 
 ["shortcut.library"]
-source = "385e50bf636176ea"
-text = '''Durch die Bibliothek gehen'''
+source = "ac487f6ff00ccb0f"
+text = '''Bibliothek durchsuchen'''
 
 ["shortcut.lenses"]
 source = "7f6a5f50bb078b85"
 text = '''Kartenebenen'''
 
 ["shortcut.zoom"]
-source = "124bf74cb076cc32"
-text = '''Karte vergrößern, verkleinern, einpassen'''
+source = "866d89445766a3f3"
+text = '''Karte zoomen / einpassen'''
 
 ["shortcut.overlays"]
-source = "d7e93e32dd9de6fb"
-text = '''Namen und Landesgrenzen auf der Karte'''
+source = "8eb4f17dc23beb30"
+text = '''Namen und Grenzen umschalten'''
 
 ["shortcut.clear"]
-source = "4788a6fce18c48bd"
-text = '''Eine Auswahl auf der Karte aufheben'''
+source = "cea4d2e010b8fd52"
+text = '''Auswahl aufheben'''
 
 ["settings.theme"]
 source = "3907fa7f80722a6f"
@@ -2138,25 +3046,105 @@ text = '''Hell'''
 source = "5d4e04e358a3f535"
 text = '''Terra incognita'''
 
+["settings.experimental"]
+source = "6c39e69019727335"
+text = '''Experimentelle Funktionen'''
+
+["settings.experimental.about"]
+source = "0affbc53dceaabe4"
+text = '''Unfertige Funktionen, die sich in künftigen Versionen ändern oder entfallen können.'''
+
+["epoch.title"]
+source = "0d4593739cca99b9"
+text = '''Algorithmus-Epoche'''
+
+["epoch.about"]
+source = "774a88a1e8b941a2"
+text = '''Erzeugt Welten mit einem älteren Algorithmus, sodass alte Codes dieselbe Geografie liefern.'''
+
+["epoch.choice"]
+source = "874b582be5fc8886"
+text = '''Epoche {epoch}: Version {release}'''
+
+["epoch.choice.current"]
+source = "c6e08c48fe5cc9f5"
+text = '''Epoche {epoch}: Version {release} (aktuell)'''
+
+["epoch.followed"]
+source = "446c4afa7274e398"
+text = '''Code aus Version {release}: nutzt Epoche {epoch} für das Original.'''
+
+["epoch.unavailable"]
+source = "ec66b0493826b0e8"
+text = '''Epoche {epoch} nicht verfügbar (unterstützt: {first}–{last}).'''
+
+["settings.classic_window"]
+source = "e95e76b5102b5598"
+text = '''Klassisches Fenster nutzen'''
+
+["settings.classic_window.about"]
+source = "bfcaf89efc49f384"
+text = '''Ab dem nächsten Start. Öffnet auch automatisch, wenn das moderne Fenster nicht startet.'''
+
+["panes.library"]
+source = "c5ac46db4284d33f"
+text = '''Bibliothek ein-/ausblenden'''
+
+["panes.inspector"]
+source = "0e89ce36362fba81"
+text = '''Seitenleiste ein-/ausblenden'''
+
 ["forge.drawn"]
-source = "8e6fcbccb2f17d49"
-text = '''Diesmal gezogen: {type}. Ein neuer Seed zieht erneut.'''
+source = "70f540dbe6c4fa50"
+text = '''Gewählter Typ: {type}. Ein neuer Startwert würfelt neu.'''
 
 ["dock.budget"]
 source = "95c61170318a2851"
 text = '''Orte'''
 
 ["dock.forging"]
-source = "99756b11702a3e59"
-text = '''Die Welt entsteht…'''
+source = "703b17df62241807"
+text = '''Welt wird erzeugt…'''
+
+["progress.phase_of"]
+source = "671f436a02efdf7b"
+text = '''Phase {number} von {count}'''
+
+["progress.steps_tip"]
+source = "5bcb94c83c7f58e9"
+text = '''Abgeschlossene Schritte in dieser Phase'''
+
+["progress.state.done"]
+source = "a4c3ed04a95a3da1"
+text = '''erledigt'''
+
+["progress.state.running"]
+source = "c071cf5f5ed6f884"
+text = '''läuft'''
+
+["progress.state.partial"]
+source = "d1955376acc00a8a"
+text = '''teilweise fertig, wartet'''
+
+["progress.state.waiting"]
+source = "80cfa3e7f28dde4d"
+text = '''wartet'''
 
 ["dock.open_world"]
-source = "a8243d8157edb905"
+source = "888e87cec8777630"
 text = '''Welt öffnen'''
 
 ["candidates.use"]
-source = "aae71e996aabed80"
-text = '''Diesen Kontinent nehmen'''
+source = "96b6461555d7d997"
+text = '''Kontinent verwenden'''
+
+["candidates.chosen"]
+source = "57fd7a0cf33f2666"
+text = '''Gewählt'''
+
+["candidates.queued"]
+source = "661ff40a07e037bb"
+text = '''In Warteschlange'''
 
 ["stat.countries"]
 source = "e45d4cbade71ec65"
@@ -2179,59 +3167,59 @@ source = "34d38cc16d524dd7"
 text = '''Orte an Land'''
 
 ["stat.locations"]
-source = "2b72d3517e051498"
-text = '''{count} mit Meeren und Seen'''
+source = "855857a7483f9875"
+text = '''{count} inkl. Meere und Seen'''
 
 ["world.terra_incognita"]
 source = "c151b299877b72b0"
 text = '''Terra incognita'''
 
 ["world.versions_intro"]
-source = "659fa904ea0ef96e"
-text = '''Eine Fassung behält diesen Kontinent und erstellt einen Teil davon neu. Fassungen stehen in der Bibliothek unter ihrer Welt.'''
+source = "1892a063f3f3e5b3"
+text = '''Erstellt eine neue Fassung auf demselben Kontinent und erzeugt einen Teil neu. Fassungen erscheinen eingerückt unter ihrer Welt.'''
 
 ["world.like_tip"]
-source = "8e527b1ee5bf78cb"
-text = '''Öffnet eine neue Welt mit Typ und Einstellungen dieser Welt und einem neuen Seed.'''
+source = "5652eacc0c641177"
+text = '''Welttyp und Einstellungen mit neuem Startwert übernehmen.'''
 
 ["world.undo_tip"]
-source = "c210c5be0859b53b"
-text = '''Zur Fassung zurückkehren, aus der diese entstand.'''
+source = "24eac0b0b5def2e9"
+text = '''Auf die vorherige Fassung zurückgehen.'''
 
 ["compare.linked"]
-source = "ce0303d2209dd81a"
-text = '''Gemeinsam bewegen'''
+source = "e6547d6097e0770e"
+text = '''Kameras koppeln'''
 
 ["map.loading"]
-source = "a1c8685cea230a2c"
-text = '''Atlas wird entrollt…'''
+source = "7c8befec7864d8ef"
+text = '''Karte wird geladen…'''
 
 ["map.political"]
 source = "95f628f9473e39cd"
 text = '''Landesgrenzen'''
 
 ["map.labels"]
-source = "c3b29e6eef2cc49b"
+source = "934b8899c3d918d4"
 text = '''Namen'''
 
 ["map.locations"]
-source = "c07bab24e0e4b905"
-text = '''Ortsgrenzen beim Hineinzoomen'''
+source = "cd23e014f8e23b2a"
+text = '''Ortsgrenzen (bei Zoom)'''
 
 ["map.copy_view"]
-source = "ca4d11c8805190b1"
-text = '''Diese Ansicht als Bild kopieren'''
+source = "e7beaee10024f3d9"
+text = '''Ansicht als Bild kopieren'''
 
 ["map.copied"]
-source = "994104d88d448af5"
-text = '''Die Ansicht ist in der Zwischenablage.'''
+source = "ca17d39e1cbe43f8"
+text = '''Ansicht in Zwischenablage kopiert.'''
 
 ["map.focus"]
 source = "ad6b25be8a5b09fb"
 text = '''Nur die Karte'''
 
 ["map.fit"]
-source = "cca7aec3cf35006e"
+source = "7d3b4216b4d1d4ce"
 text = '''Karte einpassen'''
 
 ["map.zoom_in"]
@@ -2243,40 +3231,24 @@ source = "bc7b631a689b45ca"
 text = '''Verkleinern'''
 
 ["map.minimap"]
-source = "abc938e8f3734fc6"
-text = '''Übersicht: klicken, um dorthin zu gehen'''
+source = "0dd0d41412c77367"
+text = '''Übersicht: zum Springen klicken'''
 
 ["map.clear"]
 source = "83b12c2216efb4fd"
 text = '''Leeren'''
 
 ["map.no_results"]
-source = "eb1fa11281bc28f6"
-text = '''Nichts gefunden.'''
+source = "c9a4ff4843dbab2b"
+text = '''Keine Treffer.'''
 
 ["map.showing"]
 source = "2a5f7a682264ac8f"
 text = '''Zeigt {name}'''
 
 ["map.legend_hint"]
-source = "e7c0b115f7a8cf13"
-text = '''Einen Eintrag anklicken, um nur ihn zu zeigen, doppelklicken, um hinzugehen. Einen Ort anklicken, um seine Karte zu behalten.'''
-
-["panes.library"]
-source = "f2850dc48434e9b5"
-text = '''Bibliothek ein- oder ausblenden'''
-
-["panes.inspector"]
-source = "2fdf9228ab318654"
-text = '''Seitenleiste ein- oder ausblenden'''
-
-["candidates.chosen"]
-source = "c6da331eadbee0e2"
-text = '''Gewählt'''
-
-["candidates.queued"]
-source = "bf8188fd11de8976"
-text = '''In der Warteschlange'''
+source = "b1efcb151ae67891"
+text = '''Klick zum Isolieren, Doppelklick zum Fokussieren. Ort anklicken, um Karte anzuheften.'''
 
 ["map.tribes"]
 source = "5ba6198f78ffedef"
@@ -2287,28 +3259,8 @@ source = "fa27b2a2c46e563f"
 text = '''Stämme zeigen'''
 
 ["map.show_tribes_tip"]
-source = "f44b63a2f6a8c558"
-text = '''Stämme sind auch Länder, doch die politische Karte des Spiels färbt sie nicht ein; diese Karte auch nicht, außer wenn dies angehakt ist.'''
-
-["settings.classic_window"]
-source = "d20a1931880987ab"
-text = '''Klassisches Fenster verwenden'''
-
-["settings.classic_window.about"]
-source = "ab220ff06d3f952f"
-text = '''Ab dem nächsten Start. Das klassische Fenster öffnet sich auch von selbst, wenn dieses neue es nicht kann.'''
-
-["other_build_checking"]
-source = "d55536ad2a070ed9"
-text = '''Für Spielversion {made} erstellt; du hast {current}. Die Dateien, aus denen sie erstellt wurde, werden mit denen des Spiels verglichen…'''
-
-["group.resources"]
-source = "e89b30aa1dc30a6a"
-text = '''Ressourcen'''
-
-["group.resources.about"]
-source = "fc2206254ef4d13c"
-text = '''Relative Platzierungsgewichte: 1× entspricht dem Grundspiel, 0 entfernt eine Ressource. Klima und Gelände bestimmen weiterhin die Verteilung. Mehr von einer Ressource lässt weniger Orte für andere übrig; die Produktion je Ort bleibt gleich. Ohne passende aktivierte Ressource wird die Erzeugung abgebrochen.'''
+source = "d047bccec44823bf"
+text = '''Stämme auf der politischen Karte einblenden (standardmäßig wie in EU5 verborgen).'''
 
 ["control.resources.alum"]
 source = "e1075959f4aa30a0"
@@ -2334,6 +3286,14 @@ text = '''Bienenwachs'''
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
+["control.resources.camels"]
+source = "0276c49cf917a4d8"
+text = '''Kamele'''
+
+["control.resources.camels.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
 ["control.resources.chili"]
 source = "cec50fd4cb13e84b"
 text = '''Chili'''
@@ -2350,6 +3310,14 @@ text = '''Ton'''
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
+["control.resources.cloves"]
+source = "bf0b1b5e3ac9972c"
+text = '''Nelken'''
+
+["control.resources.cloves.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
 ["control.resources.coal"]
 source = "4cc1d6e9f8574bb5"
 text = '''Kohle'''
@@ -2363,6 +3331,14 @@ source = "527859c0ad13e24c"
 text = '''Kakao'''
 
 ["control.resources.cocoa.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.coffee"]
+source = "b0e1f06cf1e7d466"
+text = '''Kaffee'''
+
+["control.resources.coffee.about"]
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
@@ -2387,6 +3363,14 @@ source = "bffa19d72a210421"
 text = '''Farbstoffe'''
 
 ["control.resources.dyes.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.elephants"]
+source = "4b3677ab651c4b93"
+text = '''Elefanten'''
+
+["control.resources.elephants.about"]
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
@@ -2419,6 +3403,14 @@ source = "db0e2c9d6e0a5bcb"
 text = '''Pelze'''
 
 ["control.resources.fur.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.horses"]
+source = "e53aaddf4617f154"
+text = '''Pferde'''
+
+["control.resources.horses.about"]
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
@@ -2510,11 +3502,51 @@ text = '''Quecksilber'''
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
+["control.resources.millet"]
+source = "e8b99ec3dbb43d0b"
+text = '''Urkorn'''
+
+["control.resources.millet.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.olives"]
+source = "9557e533cf368590"
+text = '''Oliven'''
+
+["control.resources.olives.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.pepper"]
+source = "d9538cf97df1f8d5"
+text = '''Pfeffer'''
+
+["control.resources.pepper.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
 ["control.resources.potato"]
 source = "c0db23fce130033e"
 text = '''Kartoffeln'''
 
 ["control.resources.potato.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.rice"]
+source = "1b9bc7b7376e6c5c"
+text = '''Reis'''
+
+["control.resources.rice.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.saffron"]
+source = "6d763d187f2c6d34"
+text = '''Safran'''
+
+["control.resources.saffron.about"]
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
@@ -2542,11 +3574,35 @@ text = '''Sand'''
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
+["control.resources.silk"]
+source = "6600bcecc950dac9"
+text = '''Seide'''
+
+["control.resources.silk.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
 ["control.resources.stone"]
 source = "6ffa6b8b1c9fa11c"
 text = '''Stein'''
 
 ["control.resources.stone.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.sugar"]
+source = "36ae8256d3933d00"
+text = '''Zucker'''
+
+["control.resources.sugar.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.tea"]
+source = "017979e8299034d8"
+text = '''Tee'''
+
+["control.resources.tea.about"]
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
@@ -2566,11 +3622,27 @@ text = '''Tabak'''
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
+["control.resources.wheat"]
+source = "cca303e99f5f821d"
+text = '''Weizen'''
+
+["control.resources.wheat.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
 ["control.resources.wild_game"]
 source = "c0ee4ab2a7682557"
 text = '''Wild'''
 
 ["control.resources.wild_game.about"]
+source = "315ae64b7c4b8091"
+text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
+
+["control.resources.wine"]
+source = "3889e6c049489fc3"
+text = '''Wein'''
+
+["control.resources.wine.about"]
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
 
@@ -2581,58 +3653,6 @@ text = '''Wolle'''
 ["control.resources.wool.about"]
 source = "315ae64b7c4b8091"
 text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["type.wall"]
-source = "e302f89b5d80c74c"
-text = '''Die Mauer'''
-
-["type.wall.about"]
-source = "ca86859f0c629220"
-text = '''Ein gerader Nord-Süd-Kontinent mit Gebirgskamm und Land auf beiden Seiten. Prozedurale Küsten können Inseln und schmale Meerengen bilden, wenn Lücken erlaubt sind.'''
-
-["group.wall"]
-source = "e302f89b5d80c74c"
-text = '''Die Mauer'''
-
-["control.new_world.wall_width_permille"]
-source = "7587d042711fcdc6"
-text = '''Breite der Mauer'''
-
-["control.new_world.wall_width_permille.about"]
-source = "ed46ede2804adb86"
-text = '''Maximale Breite als Anteil des Generierungsgebiets. Die Mauer nimmt ihr Land zuerst aus dem Landanteil: Je breiter sie ist, desto weniger bleibt für die Kontinente daneben, bis nur noch einige Inseln übrig sind.'''
-
-["control.new_world.wall_position_permille"]
-source = "0dd527cf2049760f"
-text = '''Position der Mauer'''
-
-["control.new_world.wall_position_permille.about"]
-source = "e24180840c880c30"
-text = '''Position von West nach Ost. Die Mauer umgeht geschützte Inseln, die ihr im Weg liegen.'''
-
-["control.new_world.wall_coast_permille"]
-source = "8b5e30417714cb5b"
-text = '''Küstengliederung'''
-
-["control.new_world.wall_coast_permille.about"]
-source = "baf46134e0eb032f"
-text = '''Stärke der Buchten, Inseln und Küstenvariationen im geraden Kontinentalstreifen.'''
-
-["control.new_world.wall_ridge_permille"]
-source = "2b3a0d92299882f8"
-text = '''Gebirgskamm'''
-
-["control.new_world.wall_ridge_permille.about"]
-source = "9951cccbe63b5be5"
-text = '''Höhe der längs verlaufenden Gebirgskette.'''
-
-["control.new_world.wall_allow_gaps"]
-source = "e0a2ff291ed6da8a"
-text = '''Lücken in der Mauer erlauben'''
-
-["control.new_world.wall_allow_gaps.about"]
-source = "0f6122a6366c9748"
-text = '''Das Dichtefeld darf Inseln und Seewege bilden. Für einen durchgehenden Landkern deaktivieren. Landmenge, Maßstab und Küstengliederung bestimmen das Ergebnis.'''
 
 ["history.title"]
 source = "a257e343055a304d"
@@ -2650,13 +3670,21 @@ text = '''Keine Geschichte aufgezeichnet'''
 source = "2a7607c61f61ac9a"
 text = '''Gesellschaft im Jahr 1337'''
 
+["history.profile.year"]
+source = "94feffab29667814"
+text = '''Gesellschaft im Jahr {year}'''
+
 ["history.chronicle"]
 source = "619aad1b467af62e"
 text = '''Chronik'''
 
 ["history.relations"]
-source = "73afc5e500f85168"
-text = '''Meinungen am ersten Tag'''
+source = "a885c12813f7d704"
+text = '''Anfangsmeinungen'''
+
+["history.inheritance"]
+source = "b849349447d50508"
+text = '''Gemeinsames Erbe'''
 
 ["history.opinion_of"]
 source = "e25fa64eb57a9783"
@@ -2670,10 +3698,6 @@ text = '''{label}: {value}'''
 source = "3236a8e2d23dd88d"
 text = '''{label}: {value}, {fade} pro Jahr'''
 
-["history.inheritance"]
-source = "b849349447d50508"
-text = '''Gemeinsames Erbe'''
-
 ["history.position"]
 source = "6e84a2549a8d07f3"
 text = '''Regierung: {government} · Landesrang: {rank}'''
@@ -2681,6 +3705,10 @@ text = '''Regierung: {government} · Landesrang: {rank}'''
 ["history.axis"]
 source = "12851adbf1ec80f5"
 text = '''{axis}: {value} — {cause} ({year})'''
+
+["history.axis_plain"]
+source = "cfa7580b1f341b1c"
+text = '''{axis}: {value}'''
 
 ["history.shared"]
 source = "90a4d2b24076176a"
@@ -2710,34 +3738,6 @@ text = '''Heiliges Zentrum'''
 source = "5d47364eeea86569"
 text = '''Geteiltes Reich'''
 
-["control.natives.turbulence_permille"]
-source = "c767486ed60a9a9f"
-text = '''Historische Unruhe'''
-
-["control.natives.turbulence_permille.about"]
-source = "d0afc69ea72a3585"
-text = '''Wie häufig Konflikte und politische Veränderungen in den drei Jahrhunderten vor Kampagnenbeginn auftreten.'''
-
-["quick.turbulence"]
-source = "c767486ed60a9a9f"
-text = '''Historische Unruhe'''
-
-["quick.turbulence.about"]
-source = "b046a1ac8e49ed3e"
-text = '''Konflikte und politische Veränderungen vor 1337.'''
-
-["quick.turbulence.calm"]
-source = "38f6b83e2dc175c7"
-text = '''Ruhig'''
-
-["quick.turbulence.varied"]
-source = "bceec6185b968230"
-text = '''Abwechslungsreich'''
-
-["quick.turbulence.turbulent"]
-source = "434f9e629dbfd65a"
-text = '''Unruhig'''
-
 ["history.ambitions"]
 source = "492aaf62e6d759a9"
 text = '''Außergewöhnliche Völker'''
@@ -2747,12 +3747,20 @@ source = "f195b96c0634604c"
 text = '''{kind} — {name}: {status}'''
 
 ["history.fulfilled"]
-source = "8b645141dcc543ea"
+source = "f684da8370ee5bc4"
 text = '''entstanden und bis 1337 erhalten'''
+
+["history.fulfilled.year"]
+source = "4ca3ec2cce71bbde"
+text = '''entstanden und bis {year} erhalten'''
 
 ["history.unfulfilled"]
 source = "c543015c03639056"
 text = '''bis 1337 nicht erhalten'''
+
+["history.unfulfilled.year"]
+source = "6029910b65dbc6e7"
+text = '''bis {year} nicht erhalten'''
 
 ["history.tab_place"]
 source = "e9463dccf0541a97"
@@ -2771,28 +3779,32 @@ source = "d3e1c5f8a6e240fc"
 text = '''Ursprung'''
 
 ["history.society_note"]
-source = "0f75fb9aa278d855"
-text = '''Regierung, Rang und Gesellschaftswerte dieses Landes im Jahr 1337, wie das Spiel sie zeigt, und das Ereignis, das jeden Wert zuletzt geprägt hat.'''
+source = "7a6ea9517b85f2ac"
+text = '''Regierung, Rang und Gesellschaftswerte 1337 samt letztem prägenden Ereignis.'''
+
+["history.society_note.year"]
+source = "4e84650cc3509bee"
+text = '''Regierung, Rang und Gesellschaftswerte {year} samt letztem prägenden Ereignis.'''
 
 ["history.chronicle_note"]
-source = "17ea9dc671533b54"
-text = '''Die bedeutendsten verzeichneten Ereignisse, das älteste zuerst.'''
+source = "f129c4b02712cccf"
+text = '''Wichtigste verzeichnete Ereignisse, älteste zuerst.'''
 
 ["history.relations_note"]
-source = "76c4fb4081f48673"
-text = '''Die Meinung dieses Landes über andere am ersten Tag, Zeile für Zeile, wie das Spiel sie aufführt: die Meinungen aus seinen Verträgen und aus seiner verzeichneten Vergangenheit. Eigene für Kultur, Religion, Sprache, Grenzen und mehr fügt das Spiel selbst hinzu.'''
+source = "822f8fe627195ea1"
+text = '''Anfangsmeinung zu anderen Ländern aus Verträgen und früheren Ereignissen. EU5 ergänzt Modifikatoren für Kultur, Religion, Sprache und Grenzen.'''
 
 ["history.total"]
-source = "f54034f796df436e"
-text = '''Die Summe dieser Zeilen'''
+source = "c9b3c38247f744e1"
+text = '''Gesamt'''
 
 ["history.yearly"]
 source = "c2cfadc6d1ca33f4"
 text = '''{value} pro Jahr'''
 
 ["history.no_relations"]
-source = "4d17010a44cc790c"
-text = '''Zu Spielbeginn ist keine Meinung über ein anderes Land festgelegt'''
+source = "c6a1adb0b7f5e0fb"
+text = '''Keine voreingestellten Meinungen zu Spielbeginn'''
 
 ["history.owner_changes"]
 source = "773a7e5592ff2b8d"
@@ -2803,1441 +3815,433 @@ source = "e3ba2b95c8ba182b"
 text = '''Gesellschaftswerte'''
 
 ["history.no_values"]
-source = "07535fe0c5f92f75"
-text = '''Diese Welt entstand, bevor die Gesellschaftswerte festgehalten wurden. Erstelle eine neue Welt, um sie zu sehen.'''
+source = "7935448198a18dd3"
+text = '''Gesellschaftswerte wurden für diese ältere Welt nicht aufgezeichnet. Neue Welt erzeugen, um sie zu sehen.'''
 
-["fact.development"]
-source = "21b6a798321a49f7"
-text = '''Entwicklung'''
+["stage.load map"]
+source = "c3c8d6e2bb97a2e2"
+text = '''Weltkarte laden'''
 
-["history.axis_plain"]
-source = "cfa7580b1f341b1c"
-text = '''{axis}: {value}'''
+["stage.select canvas"]
+source = "4a7cc040e52b97aa"
+text = '''Generierungsbereich wählen'''
 
-["randomize_settings"]
-source = "98f6600015a0966d"
-text = '''Einstellungen neu auslosen'''
+["stage.vanilla reads"]
+source = "b9327494f72495c4"
+text = '''Spieldaten lesen'''
 
-["randomize_settings.about"]
-source = "d6b934034f73e359"
-text = '''Lost einen neuen Welttyp und neue erweiterte Einstellungen aus. Der Startwert bleibt gleich.'''
+["stage.vanilla geometry"]
+source = "af233fb6b95cf902"
+text = '''Spielorte vermessen'''
 
-["type.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
+["stage.vanilla localization keys"]
+source = "366f1e6b5b9cdd41"
+text = '''Textschlüssel sammeln'''
 
-["type.omerika.about"]
-source = "6ac6e66a11361f4c"
-text = '''Eine vertraute Neue Welt, neu gedacht. Gleiche Grundform, völlig andere Geografie.'''
+["stage.vanilla climate"]
+source = "befc8c25abd6bde8"
+text = '''Spielklimate lesen'''
 
-["type.fantasy"]
-source = "8bed700ef887c9fc"
-text = '''Fantasy-Kontinent'''
+["stage.vanilla material levels"]
+source = "5d79fb70547b7e3a"
+text = '''Geländematerialien lesen'''
 
-["type.fantasy.about"]
-source = "8e0f9ceb0aa05cc6"
-text = '''Ein für diese Welt erfundener Kontinent mit den zerklüfteten Küsten, Binnenmeeren und Inselketten einer handgezeichneten Fantasy-Karte, so groß, wie er in sein Gebiet passt. Das Erfinden dauert etwa eine halbe Minute.'''
-
-["group.omerika"]
-source = "1c3f4a5d97195341"
-text = '''Omerika'''
-
-["control.new_world.template_permille"]
-source = "0b66c7a3f44045a2"
-text = '''Ähnlichkeit mit den Amerikas'''
-
-["control.new_world.template_permille.about"]
-source = "f4883b0dfd38fb42"
-text = '''Wie genau das Land der Anordnung der echten Amerikas folgt: Nord- und Südamerika, durch eine Landenge verbunden. Ein niedriger Wert lässt nur ein loses Echo, ein hoher behält Lage und Größe der Kontinente bei. Küsten, Meere, Gebirge und Flüsse sind bei jedem Wert neu.'''
-
-["group.fantasy"]
-source = "da326d0857320633"
-text = '''Fantasy-Land'''
-
-["control.new_world.fantasy_permille"]
-source = "7843a803a4841364"
-text = '''Fantasy-Form'''
-
-["control.new_world.fantasy_permille.about"]
-source = "2bdc643024186504"
-text = '''Gibt dem Kontinent die Umrisse eines für diese Welt erfundenen Fantasy-Kontinents: zerklüftete Küsten, Binnenmeere, Inselketten. Niedrige Werte deuten sie nur an; bei 100 % folgt die Küste ihnen. Wie viel Land es gibt, bestimmt weiter der Welttyp, Inseln bleiben also Inseln und sammeln sich innerhalb der Umrisse. Das Erfinden dauert etwa eine halbe Minute.'''
+["stage.vanilla natives"]
+source = "c56a43027f7a420e"
+text = '''Indigene Völker lesen'''
 
 ["stage.vanilla Americas"]
-source = "ccb3c0aa64b52c69"
-text = '''Lese die Amerikas des Spiels'''
-
-["control.new_world.keep_geography"]
-source = "e0e1cb42b1884575"
-text = '''Echte Amerikas behalten'''
-
-["control.new_world.keep_geography.about"]
-source = "8a604db947b5994e"
-text = '''Nur Völker'''
-
-["control.new_world.keep_geography.info"]
-source = "d0a8d4ea574a2dbe"
-text = '''Die Amerikas bleiben genau so, wie das Spiel sie zeichnet: Es wird weder Land noch Küste, Relief, Fluss oder Ort erzeugt oder verändert. Erzeugt werden nur ihre Völker: Staaten, Kulturen, Religionen, Geschichte, Gesetze und die übrige Gesellschaft von 1337. Die Einstellungen für Land, Ozean, Karte und Ressourcen gelten nicht, und die Amerikas werden in der Lobby nicht verdeckt.'''
-
-["error.candidates.real"]
-source = "50020d09ce8b62af"
-text = '''Eine Welt, die die echten Amerikas behält, hat kein Land zum Skizzieren.'''
-
-["part.resources.real"]
-source = "231a7f1347ab9b86"
-text = '''Eine Welt, die die echten Amerikas behält, hat die Ressourcen des Spiels: Es gibt keine, die neu gewürfelt werden könnten.'''
-
-["editor.open"]
-source = "60c0db7d7b3fb78e"
-text = '''Land-Editor…'''
-
-["editor.open_tip"]
-source = "e63d89cd7f4d5b7c"
-text = '''Wähle das Land eines Kontinents, den die Welt erzeugt: zeichne es, beginne mit einem fertigen Land oder einem skizzierten Kontinent oder bringe ein eigenes Bild mit. Das Gelände wird in sechs Arten gemalt, und der Generator sagt, was er daraus macht.'''
-
-["editor.edit"]
-source = "ea532e98dc1718e8"
-text = '''Im Editor bearbeiten'''
-
-["editor.title"]
-source = "741fe99063eb5947"
-text = '''Land-Editor'''
-
-["editor.preparing"]
-source = "6441bdcfc20faf2a"
-text = '''Das Gebiet wird aus der Spielkarte geschnitten …'''
-
-["editor.preparing_hint"]
-source = "ca7f1740121d3e8d"
-text = '''Beim ersten Mal dauert es einige Sekunden; das Gebiet wird für das nächste Mal gespeichert.'''
-
-["editor.loading"]
-source = "2efe6cdfe991fab2"
-text = '''Das Blatt wird geöffnet …'''
-
-["editor.failed"]
-source = "b53dd0415d3a2754"
-text = '''Das Gebiet konnte nicht geschnitten werden.'''
-
-["editor.close"]
-source = "7d9eb7acb13e2462"
-text = '''Schließen'''
-
-["editor.cancel"]
-source = "19766ed6ccb2f4a3"
-text = '''Abbrechen'''
-
-["editor.use"]
-source = "9648de1d008135aa"
-text = '''Dieses Land verwenden'''
-
-["editor.use_tip"]
-source = "5a6f463f3eabadac"
-text = '''Die neue Welt auf dieser Zeichnung aufbauen.'''
-
-["editor.use_blocked"]
-source = "4393eab3f2421076"
-text = '''Aus dieser Zeichnung kann der Generator noch keine Welt machen; sieh rechts, was er dazu sagt.'''
-
-["editor.used"]
-source = "db3bfb4ad32023c6"
-text = '''Die neue Welt wird auf deinem Land aufgebaut.'''
-
-["editor.undo"]
-source = "a8283ade31856f71"
-text = '''Rückgängig'''
-
-["editor.redo"]
-source = "74273989b0966e23"
-text = '''Wiederholen'''
-
-["editor.zoom_in"]
-source = "0e47f09a748fa132"
-text = '''Vergrößern'''
-
-["editor.zoom_out"]
-source = "bc7b631a689b45ca"
-text = '''Verkleinern'''
-
-["editor.zoom_fit"]
-source = "ea7e755a18d06161"
-text = '''Das ganze Blatt anzeigen'''
-
-["editor.zoom_100"]
-source = "74cdbe70e394d004"
-text = '''Originalgröße'''
-
-["editor.layer.drawing"]
-source = "4f6d08084be4e7c3"
-text = '''Deine Zeichnung anzeigen'''
-
-["editor.layer.americas"]
-source = "844e366e5c8b4303"
-text = '''Das Land des Spiels anzeigen'''
-
-["editor.layer.islands"]
-source = "dcc743a8b7be8c94"
-text = '''Die Inselgruppen der Alten Welt anzeigen'''
-
-["editor.layer.margin"]
-source = "2561d8bdb9cffdbd"
-text = '''Den Küstenrand anzeigen: Land im schraffierten Streifen wird verworfen'''
-
-["editor.tools"]
-source = "ea93d6a262ecb87a"
-text = '''Werkzeuge'''
-
-["editor.tool.brush"]
-source = "8624ca0fcb3cd60d"
-text = '''Pinsel'''
-
-["editor.tool.eraser"]
-source = "a2d596894428c75f"
-text = '''Radierer (leert die Ebene)'''
-
-["editor.tool.fill"]
-source = "033955d469b620d6"
-text = '''Füllen'''
-
-["editor.tool.line"]
-source = "d7852cd0d2453e8c"
-text = '''Linie'''
-
-["editor.tool.rectangle"]
-source = "0306996228eb0b74"
-text = '''Rechteck'''
-
-["editor.tool.ellipse"]
-source = "cb1ee8cb964f2362"
-text = '''Ellipse'''
-
-["editor.tool.pan"]
-source = "d6dda48073e6dc99"
-text = '''Ansicht verschieben (oder Leertaste halten)'''
-
-["editor.kinds"]
-source = "5c0153fc3e0e213b"
-text = '''Was gemalt wird'''
-
-["editor.kind.sea"]
-source = "76b3af333dbac074"
-text = '''Meer'''
-
-["editor.kind.land"]
-source = "b6baff9358ddd8f7"
-text = '''Land'''
-
-["editor.kind.mountains"]
-source = "0e9b3aa04e8a8308"
-text = '''Gebirge'''
-
-["editor.kind.highlands"]
-source = "42d6fd618932575d"
-text = '''Hochland'''
-
-["editor.kind.lowlands"]
-source = "778543d86246f062"
-text = '''Tiefland'''
-
-["editor.kind.lake"]
-source = "52082793941524be"
-text = '''See'''
-
-["editor.kind.sea.tip"]
-source = "a86d66f0f24d1603"
-text = '''Offenes Wasser: Es überdeckt das Land der Ebenen darunter und schneidet so Buchten und Meerengen'''
-
-["editor.kind.land.tip"]
-source = "e77b3a7d1c538203"
-text = '''Einfaches Land: der Generator wählt das Relief'''
-
-["editor.kind.mountains.tip"]
-source = "44baa0d7d37d4080"
-text = '''Gebirge: hier erheben sich eine Kette oder hohe Gipfel'''
-
-["editor.kind.highlands.tip"]
-source = "fb3aa629b9575d2e"
-text = '''Hochland: Hügel und Plateaus'''
-
-["editor.kind.lowlands.tip"]
-source = "f06314b33fa64e13"
-text = '''Tiefland: flache Ebenen und Täler'''
-
-["editor.kind.lake.tip"]
-source = "01b55f279084d7a6"
-text = '''Ein See: von Land umschlossenes Wasser'''
-
-["editor.size"]
-source = "1af851907331c0ed"
-text = '''Größe'''
-
-["editor.on_ground"]
-source = "7a8e3dd0a4a2ad04"
-text = '''Gelände nur auf Land'''
-
-["editor.on_ground_tip"]
-source = "41ac105fdb5a4f78"
-text = '''Gebirge, Hochland und Tiefland werden nur auf Land gemalt, nie auf Meer oder Seen.'''
-
-["editor.filled"]
-source = "9c51d32381e7a045"
-text = '''Gefüllte Formen'''
-
-["editor.hint"]
-source = "c5e54f5fab5d526a"
-text = '''Male Land mit dem Pinsel oder beginne rechts mit einem fertigen Land.'''
-
-["editor.start"]
-source = "8d974ef2c7a013ca"
-text = '''Land als Ebene hinzufügen'''
-
-["editor.reroll"]
-source = "fe223c925f14f43e"
-text = '''Neu würfeln'''
-
-["editor.reroll_tip"]
-source = "8c964ee81520b48b"
-text = '''Eine andere Form für jedes fertige Land'''
-
-["editor.preset.supercontinent"]
-source = "2bcaef12e98803f1"
-text = '''Superkontinent'''
-
-["editor.preset.two_continents"]
-source = "3934912d7a602cf6"
-text = '''Zwei Kontinente'''
-
-["editor.preset.three_continents"]
-source = "1753319a67b38b62"
-text = '''Drei Kontinente'''
-
-["editor.preset.archipelago"]
-source = "875b7406b52b0fa2"
-text = '''Archipel'''
-
-["editor.preset.island_chain"]
-source = "454d9384b30e78e4"
-text = '''Inselkette'''
-
-["editor.preset.ring"]
-source = "b3f952e8b6787ce0"
-text = '''Ring'''
-
-["editor.preset.crescent"]
-source = "f65678294f3b5f71"
-text = '''Sichel'''
-
-["editor.preset.scattered"]
-source = "6cc98682072010a2"
-text = '''Verstreute Inseln'''
-
-["editor.americas"]
-source = "80e3026403729d93"
-text = '''Die Amerikas des Spiels'''
-
-["editor.own.africa"]
-source = "cb4e0ac2ca44e3c8"
-text = '''Das Afrika des Spiels'''
-
-["editor.own.oceania"]
-source = "1054d2b32a907467"
-text = '''Das Ozeanien des Spiels'''
-
-["editor.sketch"]
-source = "561bef5d36a97b04"
-text = '''Skizze {number}'''
-
-["editor.decorate"]
-source = "1500b943fcc83323"
-text = '''Gelände hinzufügen'''
-
-["editor.decorate_tip"]
-source = "96e03749b78383aa"
-text = '''Fügt einfachem Land Gebirgsketten, Hochland, Tiefland und Seen auf einer eigenen Ebene hinzu. Was du gemalt hast, bleibt.'''
-
-["editor.add.mountains"]
-source = "2cf0cc0de2217709"
-text = '''Gebirgsketten'''
-
-["editor.add.highlands"]
-source = "42d6fd618932575d"
-text = '''Hochland'''
-
-["editor.add.lowlands"]
-source = "778543d86246f062"
-text = '''Tiefland'''
-
-["editor.add.lakes"]
-source = "ef4efa1111fdef42"
-text = '''Seen'''
-
-["editor.decorate_run"]
-source = "692e7ee660f5970c"
-text = '''Zum Land hinzufügen'''
-
-["editor.nothing_added"]
-source = "9d7a93d8a0a00333"
-text = '''Es wurde nichts hinzugefügt: Es gibt kein einfaches Land dafür.'''
-
-["editor.check"]
-source = "ac383636c6946523"
-text = '''Was der Generator tun wird'''
-
-["editor.checking"]
-source = "ec963ffc911b8401"
-text = '''Wird geprüft …'''
-
-["editor.check.land"]
-source = "5b5d48b3363eb3a9"
-text = '''Land macht {share} % des Blattes aus.'''
-
-["editor.check.share"]
-source = "bcb2a6fbebc06626"
-text = '''Land macht {share} % des Blattes aus; eine Welt braucht zwischen {low} % und {high} %.'''
-
-["editor.check.outside_all"]
-source = "0ae840e858373e68"
-text = '''Fast das ganze Land liegt außerhalb des Gebiets oder in seinem Küstenrand ({kept} % bleiben übrig). Zeichne im helleren Gebiet, abseits des schraffierten Streifens.'''
-
-["editor.check.lake_open"]
-source = "8911f39fee1d9e2a"
-text = '''Seen, die zum Meer offen sind: {count} (auf dem Blatt eingekreist). Ein See ist von Land umschlossenes Wasser: lass einen Landstreifen zwischen ihm und dem Meer oder male ihn als Meer.'''
-
-["editor.check.dropped"]
-source = "b2c081fa78fe760e"
-text = '''{dropped} % des Landes liegen außerhalb des Gebiets oder in seinem Küstenrand und werden verworfen.'''
-
-["editor.check.specks"]
-source = "86b80d234027943a"
-text = '''Landstücke, die kleiner als die kleinste Insel sind und entfernt werden: {count}.'''
-
-["editor.check.islands"]
-source = "43cfc4601bfd4094"
-text = '''Inselgruppen der Alten Welt, die das Land erreicht: {count}. Jede wird als ein Stück in das nächste offene Meer verschoben.'''
-
-["editor.picture"]
-source = "9a1c54f55e7cfb1c"
-text = '''Bild'''
-
-["editor.fantasy_head"]
-source = "8bed700ef887c9fc"
-text = '''Fantasy-Kontinent'''
-
-["editor.fantasy_about"]
-source = "b1f77d1278419ae8"
-text = '''Ein Kontinent, den keine Karte kennt: zerklüftete Küsten, Binnenmeere und Inselketten, jedes Mal neu. Er kommt als Ebene, die ins Gebiet passt, und lässt sich verschieben, skalieren und übermalen.'''
-
-["editor.fantasy"]
-source = "9405ad341fd59db0"
-text = '''Fantasy-Kontinent erfinden'''
-
-["editor.fantasy_tip"]
-source = "cc41a0bc3f6b2aa0"
-text = '''Dauert etwa eine halbe Minute; jeder Klick erfindet einen neuen Kontinent.'''
-
-["editor.fantasy_stop"]
-source = "0e00c3ca86ec47cb"
-text = '''Erfinden abbrechen ({percent} %)'''
-
-["editor.fantasy_layer"]
-source = "985b7b893fdef411"
-text = '''Fantasy-Kontinent {seed}'''
-
-["editor.fantasy_missing"]
-source = "587c74e16ea93e3b"
-text = '''Diese Version des Generators kann keine Fantasy-Kontinente erfinden.'''
-
-["editor.import"]
-source = "fefcb13660ca5f68"
-text = '''Bild als Ebene importieren …'''
-
-["editor.export"]
-source = "d4ad76c90156e777"
-text = '''Zeichnung speichern …'''
-
-["editor.clear"]
-source = "d42ef3dee508ad4c"
-text = '''Blatt leeren'''
-
-["editor.fit.stretched"]
-source = "1a4b2206eb79b98c"
-text = '''Das Bild wurde auf das Blatt gestreckt.'''
-
-["editor.fit.centered"]
-source = "46d4757e4a4f2756"
-text = '''Das Bild hat andere Proportionen als das Blatt; es wurde darauf zentriert.'''
-
-["editor.keys"]
-source = "5ece55b81185ae7e"
-text = '''B Pinsel · E Radierer · G Füllen · V Ebenen verschieben · 1–6 Arten · [ ] Größe · rechte Taste wählt eine Art · Leertaste verschiebt die Ansicht'''
-
-["error.mask.lake_open"]
-source = "c0572bc2ba55387d"
-text = '''Ein von dir markierter See öffnet sich zum Meer, etwa {left} % von links und {top} % von oben: Ein See ist von Land umschlossenes Wasser. Lass einen Landstreifen zwischen See und Meer oder male das Wasser als Meer.'''
-
-["editor.sketch_run"]
-source = "c5155b83bf3f8a52"
+source = "1f6183d5e7effe2b"
+text = '''Original-Amerika lesen'''
+
+["stage.generate world"]
+source = "c22146818563eaf7"
+text = '''Kontinente, Meere und Relief erzeugen'''
+
+["stage.relief"]
+source = "646fdb38fd990295"
+text = '''Relief erzeugen'''
+
+["stage.sea cells"]
+source = "b27ebd952adde685"
+text = '''Meereszonen einteilen'''
+
+["stage.land cells"]
+source = "d09b0aa03c16eb64"
+text = '''Landorte einteilen'''
+
+["stage.land character"]
+source = "cd42ec34350c2e42"
+text = '''Klima, Gelände und Ödland zuweisen'''
+
+["stage.settle coasts"]
+source = "c6255fe88250563c"
+text = '''Küstenhäfen setzen'''
+
+["stage.water shapes"]
+source = "072d03d54bebe382"
+text = '''Buchten, Meerengen und Strömungen formen'''
+
+["stage.identities"]
+source = "4c17f4de1d5a12fb"
+text = '''Orte, Gebiete und Regionen benennen'''
+
+["stage.world checks"]
+source = "d862b83d372c850d"
+text = '''Karte prüfen'''
+
+["stage.water textures"]
+source = "4fb3768a191d3b6f"
+text = '''Wasser- und Küstentexturen erzeugen'''
+
+["stage.biomes and rivers"]
+source = "fe498b08f94a89d9"
+text = '''Biome und Flüsse erzeugen'''
+
+["stage.slot tables"]
+source = "c84fa407cadaa012"
+text = '''Bereite die Geländematerialien vor'''
+
+["stage.location rasters"]
+source = "7e4ac8d97b5960f9"
+text = '''Ortskarte zeichnen'''
+
+["stage.png encoding"]
+source = "1a4aaab4d55e7bdb"
+text = '''Kartentexturen komprimieren'''
+
+["stage.terrain decals"]
+source = "24a41ac79bf90b8a"
+text = '''Gelände-Decals erzeugen'''
+
+["stage.vegetation instances"]
+source = "3692c4cd66890c90"
+text = '''Vegetation platzieren'''
+
+["stage.natives"]
+source = "2cab877631073051"
+text = '''Indigene Gesellschaften erzeugen'''
+
+["stage.stories"]
+source = "5cb22e015b490107"
+text = '''Ereignisse und formbare Länder erzeugen'''
+
+["stage.atlas"]
+source = "159d5abef2011fa0"
+text = '''Vorschau-Atlas rendern'''
+
+["stage.texts"]
+source = "af0138cd5d3dea9c"
+text = '''Lokalisierung, Setup und Skripte schreiben'''
+
+["stage.script remap"]
+source = "37f92dbb434f1348"
+text = '''Spielskripte anpassen'''
+
+["stage.spline network"]
+source = "deba0107f35c0b37"
+text = '''Straßennetz erzeugen'''
+
+["stage.selection cover"]
+source = "468aad7f199b0279"
+text = '''Terra-Incognita-Abdeckung erzeugen'''
+
+["stage.write files"]
+source = "4212c6824fb2e42b"
+text = '''Mod-Dateien schreiben'''
+
+["stage.terrain"]
+source = "8d21520b209c7fd1"
+text = '''Gelände aufbauen'''
+
+["stage.candidates"]
+source = "2a892bfd45c8d0f3"
 text = '''Kontinente skizzieren'''
 
-["editor.sketch_tip"]
-source = "3c24f3e9e632987c"
-text = '''Skizziert sechs Kontinente mit den Einstellungen dieser Welt; sie kommen zu den fertigen Ländern oben hinzu.'''
+["stage.install"]
+source = "6111f5f492c8c398"
+text = '''Mod im Profil installieren'''
 
-["editor.as_is"]
-source = "2256c329230fd44a"
-text = '''Ein Bild unverändert verwenden …'''
+["stage.compare inputs"]
+source = "c0a99c25eab97128"
+text = '''Spieldateien prüfen'''
 
-["editor.as_is_tip"]
-source = "c6930696b0cc8f4c"
-text = '''Baut die Welt auf einem Bild in seiner eigenen Größe auf, ohne es hier zu bearbeiten: Seine Küsten können feiner sein, als das Blatt des Editors hergibt.'''
+["stage.patch"]
+source = "af0c433989d3fc6f"
+text = '''Ressourcenänderungen anwenden'''
 
-["editor.drop"]
-source = "10a2c101f3b652c8"
-text = '''Bild ablegen, um es als Ebene hinzuzufügen'''
-
-["editor.group_ready"]
-source = "c38b0ef175ce7c4e"
-text = '''Fertige Länder'''
-
-["editor.group_known"]
-source = "a0807f6a093ad68a"
-text = '''Berühmte Länder'''
-
-["editor.group_sketches"]
-source = "1e0d3da863b2dcb0"
-text = '''Skizzierte Kontinente'''
-
-["editor.land.westeros"]
-source = "93ceb9c21e57ccfc"
-text = '''Westeros'''
-
-["editor.land.tamriel"]
-source = "8f4cfa489e2b6b29"
-text = '''Tamriel'''
-
-["editor.land.kalimdor"]
-source = "cbaca2663cc1eacf"
-text = '''Kalimdor'''
-
-["editor.land.ansalon"]
-source = "57db4d540d7253f0"
-text = '''Ansalon'''
-
-["settings.experimental"]
-source = "6c39e69019727335"
-text = '''Experimentelle Funktionen'''
-
-["settings.experimental.about"]
-source = "1b4e4c052fc67782"
-text = '''Funktionen, die noch erprobt werden. Jede erscheint dort, wo sie wirkt, und jede kann sich in einer späteren Version ändern oder entfallen.'''
-
-["epoch.title"]
-source = "0d4593739cca99b9"
-text = '''Algorithmus-Epoche'''
-
-["epoch.about"]
-source = "564b73cc2c42fc29"
-text = '''Erstellt die Welt so, wie es eine frühere Version des Generators tat, für Codes und Welten von früher. Derselbe Startwert und dieselben Einstellungen ergeben nur in derselben Epoche dieselbe Welt.'''
-
-["epoch.choice"]
-source = "874b582be5fc8886"
-text = '''Epoche {epoch}: Version {release}'''
-
-["epoch.choice.current"]
-source = "c6e08c48fe5cc9f5"
-text = '''Epoche {epoch}: Version {release} (aktuell)'''
-
-["epoch.followed"]
-source = "7face6208484cae9"
-text = '''Dieser Code wurde mit Version {release} erstellt; die Welt wird daher in Epoche {epoch} erstellt, so wie diese Version es tat.'''
-
-["epoch.unavailable"]
-source = "c8034a4f55614434"
-text = '''Epoche {epoch} kann nicht gewählt werden. Mit den experimentellen Funktionen erstellt dieser Generator die Epochen {first} bis {last}.'''
-
-["error.epoch.stamp"]
-source = "0a0469d8c4467849"
-text = '''Dieser Weltcode trägt die Version {release}, die Epoche {stamped} erstellte, verlangt wurde aber Epoche {asked}. Eine Welt einer älteren Epoche braucht einen Code mit deren Kennzeichen.'''
-
-["continent.title"]
-source = "6c048f26d3b8b473"
-text = '''Kontinente'''
-
-["continent.america"]
-source = "98d7f113aa13e672"
-text = '''Amerika'''
-
-["continent.africa"]
-source = "c4a371acd7c3df8b"
-text = '''Afrika'''
-
-["continent.oceania"]
-source = "4773281fa64f3446"
-text = '''Ozeanien'''
-
-["continent.choose"]
-source = "6c2ae46b1a7ee90a"
-text = '''Wähle mindestens einen Kontinent.'''
-
-["continent.africa.asia_connection"]
-source = "a936e75dbefa2ad8"
-text = '''Landverbindung nach Asien erzwingen'''
-
-["continent.africa.asia_connection.info"]
-source = "79c32474a5944dd8"
-text = '''Afrika kann Asien an jeder Stelle der arabischen Küste oder an der ursprünglichen Landgrenze erreichen. Ist diese Option ausgeschaltet, kann der Startwert Afrika auch durch das Meer getrennt lassen.'''
-
-["continent.africa.asia_connection.vanilla"]
-source = "b2bdaeffca0a7133"
-text = '''Verbindung an der ursprünglichen Landgrenze verlangen'''
-
-["continent.africa.asia_connection.vanilla.info"]
-source = "2c8981bc4ede203f"
-text = '''Eine Landverbindung an der ursprünglichen Grenze zwischen Afrika und Asien erfüllt die Anforderung. Der Startwert kann eine weitere Verbindung an der arabischen Küste erzeugen. Empfohlen bei „Mamluken behalten“, damit ihre afrikanischen und asiatischen Besitzungen verbunden bleiben können.'''
-
-["continent.africa.iberia_connection"]
-source = "5ee2a669bea0356b"
-text = '''Landverbindung nach Iberien erlauben (ohne Meerenge)'''
-
-["continent.africa.iberia_connection.about"]
-source = "bc27270c6e759856"
-text = '''Das Mittelmeer kann zum Binnenmeer werden'''
-
-["continent.africa.iberia_connection.info"]
-source = "90ae09b44d872954"
-text = '''Manche Welten verbinden Afrika dort, wo die Straße von Gibraltar liegt, über Land mit Iberien. Das Mittelmeer hat dann keinen Ausgang zum Atlantik, und seine Häfen erreichen die Neue Welt nicht über See. Ohne diese Option behält Iberien stets die Meerenge. Ist „Eine Seeroute um die Welt erhalten“ aktiv und gibt es keine andere Route, wird anderswo durch das erzeugte Land ein schmaler Kanal geschnitten.'''
-
-["continent.africa.iberia_connection.required"]
-source = "ec15b629f5350160"
-text = '''Landverbindung nach Iberien erzwingen'''
-
-["continent.sea_circumnavigation"]
-source = "53af14619d0e417c"
-text = '''Eine Seeroute um die Welt erhalten'''
-
-["continent.morocco"]
-source = "ead901867c258d8d"
-text = '''Marokkos iberische Besitzungen'''
-
-["continent.morocco.restore"]
-source = "6af853c1bac1ff29"
-text = '''Marokko erhalten'''
-
-["continent.morocco.emirate"]
-source = "fd5a738503ffb1fc"
-text = '''Unabhängiges Algeciras'''
-
-["continent.morocco.castile"]
-source = "2a7ea7589f95b0fb"
-text = '''Kastilien anschließen'''
-
-["continent.morocco.granada"]
-source = "6f3054c413324372"
-text = '''Granada anschließen'''
-
-["continent.mamluks"]
-source = "0c2904920c905cc4"
-text = '''Mamlukische Gebiete in Asien'''
-
-["continent.mamluks.restore"]
-source = "a9fb6aa8de82c155"
-text = '''Mamluken behalten'''
-
-["continent.mamluks.damascus"]
-source = "063f2a9ba88d6b2d"
-text = '''Unabhängiges Sultanat von Damaskus'''
-
-["continent.realms"]
-source = "f0e7f914b42f75b3"
-text = '''Afrikanische Reiche'''
-
-["continent.realms.about"]
-source = "09b07d58fd7c1b1e"
-text = '''Ein gewähltes Reich behält auf generiertem Land seinen echten Namen, seinen Herrscher, sein Volk und seine Ereignisse.'''
+["stage.waiting for the game"]
+source = "fe6523b3de7b4f3b"
+text = '''Warte auf Freigabe der vorherigen Mod durch EU5 (in der Gruppe deaktivieren oder Spiel schließen)'''
 
 ["phase.map"]
-source = "becea031a6e8a36b"
-text = '''Lese die Karte des Spiels'''
+source = "da2d1273954a3009"
+text = '''Spielkarte lesen'''
 
 ["phase.land"]
 source = "b1a3a4038c622de2"
 text = '''Erzeuge Land und Meere'''
 
 ["phase.game"]
-source = "33436c33a3455487"
-text = '''Lerne von den Ländern des Spiels'''
+source = "b9327494f72495c4"
+text = '''Spieldaten lesen'''
 
 ["phase.nature"]
-source = "ddba545e19cd48ef"
+source = "75e41e8ab363e617"
 text = '''Klima, Küsten und Flüsse'''
 
 ["phase.names"]
-source = "113d1ff79eb6466a"
-text = '''Benenne und prüfe die Karte'''
+source = "73c6634d94b8dad8"
+text = '''Benennung und Kartenprüfung'''
 
 ["phase.terrain"]
-source = "8677eb5e75953b8a"
-text = '''Male das Gelände'''
+source = "8e7c6486d94c3303"
+text = '''Gelände erzeugen'''
 
 ["phase.peoples"]
-source = "286d52b8392fe49a"
-text = '''Gründe Völker und ihre Geschichte'''
+source = "d858134d1bdddaa2"
+text = '''Völker und Geschichte erzeugen'''
 
 ["phase.mod"]
-source = "7f9242d43d976453"
-text = '''Schreibe den Mod'''
+source = "4212c6824fb2e42b"
+text = '''Mod-Dateien schreiben'''
 
 ["phase.install"]
-source = "d67b6ac8ce47aed1"
-text = '''Installiere in Ihr Profil'''
+source = "cbd64a25d69ada1d"
+text = '''Im Profil installieren'''
 
 ["stage_joining"]
-source = "c8463955917defba"
-text = '''Füge die Kontinente zu einer Karte zusammen'''
-
-["continent.america_real"]
-source = "58756ba7fdaa70c6"
-text = '''Amerika wie im Spiel'''
-
-["progress.phase_of"]
-source = "671f436a02efdf7b"
-text = '''Phase {number} von {count}'''
-
-["progress.steps_tip"]
-source = "d790635ec598a4bd"
-text = '''Erledigte Schritte dieser Phase, von denen, die diese Welt ausführt'''
-
-["progress.state.done"]
-source = "a4c3ed04a95a3da1"
-text = '''erledigt'''
-
-["progress.state.running"]
-source = "c071cf5f5ed6f884"
-text = '''läuft'''
-
-["progress.state.partial"]
-source = "c628985d6630061d"
-text = '''teilweise erledigt, wartet auf eine andere Phase'''
-
-["progress.state.waiting"]
-source = "80cfa3e7f28dde4d"
-text = '''wartet'''
-
-["whole_world"]
-source = "f33596d01e818615"
-text = '''Die ganze Welt'''
-
-["sketch.open"]
-source = "cca4a3107781e368"
-text = '''Kontinente skizzieren…'''
-
-["sketch.open_tip"]
-source = "54c56a33e3493e48"
-text = '''Die eingeschalteten Kontinente sechsmal skizzieren, jedes Mal mit einem neuen Seed, und den gewünschten wählen. Eine Skizze zeigt das Land, das die Welt haben wird; das dauert eine kleine Weile.'''
-
-["editor.real_americas"]
-source = "c76164e3d799654f"
-text = '''Amerika behält das Land des Spiels, daher gibt es nichts zu zeichnen.'''
-
-["editor.not_drawn"]
-source = "cdd3d347c83a105f"
-text = '''{continent} wird in dieser Welt nicht erzeugt, daher gibt es nichts zu zeichnen.'''
-
-["editor.continent"]
-source = "099b592263a65c89"
-text = '''Kontinent'''
-
-["editor.continent_tip"]
-source = "f9b79f8c19b90054"
-text = '''Das Land von {continent} zeichnen'''
-
-["editor.sketch_composed"]
-source = "234344329649986d"
-text = '''Mit weiteren eingeschalteten Kontinenten zeigt eine Skizze die ganze Welt: Wählen Sie eine mit „Kontinente skizzieren“ auf der Seite der neuen Welt, und der Editor bietet ihr Land dieses Kontinents als Ausgangspunkt an.'''
-
-["editor.composed_start"]
-source = "73b88cac7ac2b482"
-text = '''Die gewählte Skizze'''
-
-["map.kept"]
-source = "38cbbe95bac7db82"
-text = '''Länder aus dem Spiel'''
-
-["map.kept_tip"]
-source = "70efdb9e845b1756"
-text = '''Land, das diese Welt so behält, wie das Spiel es hat. Es wird gezeigt, damit Sie sehen, wo die erzeugten Kontinente liegen; der Generator hat es nicht erschaffen, daher zeigt die Karte nichts weiter davon.'''
-
-["editor.world"]
-source = "5698699cca158406"
-text = '''In der Welt'''
-
-["editor.world_tip"]
-source = "eae59df3163b1cf3"
-text = '''Der Rahmen ist das Blatt, auf dem Sie {continent} zeichnen, auf der Karte des Spiels: Das Grau darin ist die Fläche, die Ihr Land füllt.'''
-
-["editor.world_tip_others"]
-source = "5fd5994745d2f72b"
-text = '''Der Rahmen ist das Blatt, auf dem Sie {continent} zeichnen, auf der Karte des Spiels: Das hellere Grau darin ist die Fläche, die Ihr Land füllt. Das dunklere Grau markiert die anderen Kontinente, die diese Welt erzeugt; skizzieren Sie die Kontinente, um sie an ihrem Platz zu sehen.'''
-
-["editor.world_sketch"]
-source = "a7f51d54c6465fb7"
-text = '''Der Rahmen ist das Blatt, auf dem Sie {continent} zeichnen, gezeigt auf der gewählten Skizze: Die anderen Kontinente sind so, wie sie sie gezeichnet hat, und was Sie hier zeichnen, ersetzt das Land, das die Skizze diesem Kontinent gab.'''
-
-["editor.tool.move"]
-source = "f9f9639922edca37"
-text = '''Ebenen verschieben und skalieren: Ebene oder Griffe ziehen (Umschalt gibt die Proportionen frei)'''
-
-["editor.layers"]
-source = "0bcd66e677f4ee72"
-text = '''Ebenen'''
-
-["editor.layers.name"]
-source = "00c0c0f44759e050"
-text = '''Ebene {number}'''
-
-["editor.layers.add"]
-source = "5e2d746ffcfddea7"
-text = '''Neue Ebene (Ctrl+Shift+N)'''
-
-["editor.layers.duplicate"]
-source = "57ef7c71089f1432"
-text = '''Ebene duplizieren (Ctrl+J)'''
-
-["editor.layers.merge"]
-source = "42fc5975e3c6afdc"
-text = '''Mit der Ebene darunter vereinen (Ctrl+E)'''
-
-["editor.layers.up"]
-source = "0a8739eac70be2bc"
-text = '''Ebene nach oben'''
-
-["editor.layers.down"]
-source = "2a8b4fa3a2fc056d"
-text = '''Ebene nach unten'''
-
-["editor.layers.delete"]
-source = "65f213772b9c5334"
-text = '''Ebene löschen'''
-
-["editor.layers.drag"]
-source = "8fc69e1c185e63bf"
-text = '''Ziehen, um die Reihenfolge zu ändern'''
-
-["editor.layers.hide"]
-source = "0639a498d03225a2"
-text = '''Ebene ausblenden'''
-
-["editor.layers.show"]
-source = "d148096b62001770"
-text = '''Ebene einblenden'''
-
-["editor.layers.rename"]
-source = "2836c1fad7764204"
-text = '''Doppelklick zum Umbenennen'''
-
-["editor.layers.tip"]
-source = "d2d2513109c4b6c2"
-text = '''Male jedes Land, Gebirge oder jeden See auf einer eigenen Ebene und verschiebe und skaliere die Ebenen dann mit dem Verschieben-Werkzeug. Der Generator erhält die sichtbaren Ebenen zusammen.'''
-
-["editor.layers.hidden"]
-source = "8bab17d5d0832f7b"
-text = '''Die Ebene, auf der du malst, ist ausgeblendet: Blende sie zuerst ein.'''
-
-["editor.layers.full"]
-source = "4af4ab3a1d6a3b94"
-text = '''Eine Zeichnung enthält höchstens {count} Ebenen.'''
-
-["editor.layers.cannot_merge"]
-source = "c18eb47224c60874"
-text = '''Eine Ebene lässt sich nur mit der Ebene darunter vereinen, und nur wenn beide sichtbar sind.'''
-
-["editor.layers.copy"]
-source = "938a641865022b5a"
-text = '''{name} Kopie'''
-
-["editor.layers.place"]
-source = "274bbcdeca4fdc01"
-text = '''Position und Größe'''
-
-["editor.layers.left"]
-source = "58eb9032e3bb83f0"
-text = '''Links'''
-
-["editor.layers.top"]
-source = "d5cdfcf7ff75338f"
-text = '''Oben'''
-
-["editor.layers.width"]
-source = "3019947b6daf18b0"
-text = '''Breite'''
-
-["editor.layers.height"]
-source = "bfe2eca401797325"
-text = '''Höhe'''
-
-["editor.layers.lock"]
-source = "eef46f524b18078c"
-text = '''Proportionen beibehalten'''
-
-["editor.layers.original"]
-source = "097c5b7689bb87ac"
-text = '''Originalgröße'''
-
-["editor.layers.fit"]
-source = "f02beec495b91bd0"
-text = '''In das Gebiet einpassen'''
-
-["resources.missing"]
-source = "676eb5327eb48bce"
-text = '''Nichtheimische Ressourcen'''
-
-["resources.missing.about"]
-source = "2d8930d5f364713a"
-text = '''Ressourcen, die auf diesem Kontinent im Grundspiel fehlen. Über 0× werden sie anhand weltweiter Klimazonen und Geländeformen verteilt.'''
-
-["control.new_world.world_resources"]
-source = "844683c81a4e17dc"
-text = '''Alle Weltressourcen'''
-
-["control.new_world.world_resources.about"]
-source = "fc7fb4fafa89f887"
-text = '''Einzelne Ressourcen unter Erweitert'''
-
-["control.new_world.world_resources.info"]
-source = "1d966092e974a1a6"
-text = "Lässt Ressourcen aus der gesamten Grundspielwelt in passendem Klima und Gelände auf diesem Kontinent entstehen statt nur seiner heimischen Güter.\n\nEinzelne Ressourcen, einschließlich solcher, die diesem Kontinent fehlen, lassen sich auch im Reiter ‚Erweitert‘ unter ‚Ressourcen‘ hinzufügen oder anpassen."
-
-["control.resources.camels"]
-source = "0276c49cf917a4d8"
-text = '''Kamele'''
-
-["control.resources.camels.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.cloves"]
-source = "bf0b1b5e3ac9972c"
-text = '''Nelken'''
-
-["control.resources.cloves.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.coffee"]
-source = "b0e1f06cf1e7d466"
-text = '''Kaffee'''
-
-["control.resources.coffee.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.elephants"]
-source = "4b3677ab651c4b93"
-text = '''Elefanten'''
-
-["control.resources.elephants.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.horses"]
-source = "e53aaddf4617f154"
-text = '''Pferde'''
-
-["control.resources.horses.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.millet"]
-source = "e8b99ec3dbb43d0b"
-text = '''Urkorn'''
-
-["control.resources.millet.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.olives"]
-source = "9557e533cf368590"
-text = '''Oliven'''
-
-["control.resources.olives.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.pepper"]
-source = "d9538cf97df1f8d5"
-text = '''Pfeffer'''
-
-["control.resources.pepper.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.rice"]
-source = "1b9bc7b7376e6c5c"
-text = '''Reis'''
-
-["control.resources.rice.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.saffron"]
-source = "6d763d187f2c6d34"
-text = '''Safran'''
-
-["control.resources.saffron.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.silk"]
-source = "6600bcecc950dac9"
-text = '''Seide'''
-
-["control.resources.silk.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.sugar"]
-source = "36ae8256d3933d00"
-text = '''Zucker'''
-
-["control.resources.sugar.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.tea"]
-source = "017979e8299034d8"
-text = '''Tee'''
-
-["control.resources.tea.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.wheat"]
-source = "cca303e99f5f821d"
-text = '''Weizen'''
-
-["control.resources.wheat.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.resources.wine"]
-source = "3889e6c049489fc3"
-text = '''Wein'''
-
-["control.resources.wine.about"]
-source = "315ae64b7c4b8091"
-text = '''Relatives Platzierungsgewicht gegenüber dem Grundspiel. 0 entfernt diese Ressource.'''
-
-["control.new_world.scenario"]
-source = "2fcb5d374697f5ff"
-text = '''Szenario'''
-
-["control.new_world.scenario.about"]
-source = "152b2876963f9ff9"
-text = '''Basis-Startdatum oder Szenario-Mod.'''
-
-["scenario.title"]
-source = "2fcb5d374697f5ff"
-text = '''Szenario'''
-
-["scenario.about"]
-source = "23bf88e6c0969646"
-text = '''Wählen Sie, für welches Startdatum oder welche Mod diese Welt erzeugt wird.'''
-
-["scenario.vanilla"]
-source = "bb43cff934e2cfa7"
-text = '''Vanilla (1337)'''
-
-["scenario.vanilla.about"]
-source = "8dff3b67337daeb2"
-text = '''Standardmäßiger EU5-Start 1337 mit optionaler Erzeugung von Afrika und Ozeanien.'''
-
-["scenario.1444"]
-source = "197797541d6c9d51"
-text = '''1444 — The Dawn of Discovery'''
-
-["scenario.1444.about"]
-source = "f82f8ea5242e78cf"
-text = '''Kompatibilitätsmodus für die Mod 1444 — The Dawn of Discovery (nur Amerika; bewahrt die Alte Welt, Afrika und Ozeanien aus 1444).'''
-
-["error.scenario.missing"]
-source = "4b9addbb84ee3e6e"
-text = '''{mod} konnte nicht gefunden werden (Workshop-ID {workshop_id}). Installieren oder abonnieren Sie die Mod oder wählen Sie ihren Ordner aus.'''
-
-["error.scenario.invalid"]
-source = "909a3d51a924aefb"
-text = '''Der Ordner für {mod} ({path}) enthält keine EU5-Moddateien.'''
-
-["playset_missing_scenario"]
-source = "17bf4ace2ccb96db"
-text = '''Diese Welt ist für {mods} gedacht, das in Ihrem aktiven Playset nicht aktiviert ist. Aktivieren Sie {mods} vor dieser Welt in Ihrer Ladereihenfolge, damit EU5 Startdatum und Setup lädt.'''
-
-["playset_scenario_order"]
-source = "ae3b0b6cab0251fa"
-text = '''{mods} wird in Ihrem Playset nach dieser Welt geladen und überschreibt das Setup und die Skripte der erzeugten Neuen Welt. Setzen Sie {mods} in der Ladereihenfolge vor diese Welt.'''
-
-["playset_scenario_conflict"]
-source = "ec72b573d4170660"
-text = '''{mods} ist in Ihrem aktiven Playset aktiviert, aber diese Welt nutzt den Vanilla-Start 1337. Deaktivieren Sie {mods} oder erzeugen Sie eine Welt dafür.'''
-
-["history.profile.year"]
-source = "94feffab29667814"
-text = '''Gesellschaft im Jahr {year}'''
-
-["history.fulfilled.year"]
-source = "348ec7824eebad41"
-text = '''entstanden und bis {year} erhalten'''
-
-["history.unfulfilled.year"]
-source = "6029910b65dbc6e7"
-text = '''bis {year} nicht erhalten'''
-
-["history.society_note.year"]
-source = "8078f4e6941b517a"
-text = '''Regierung, Rang und Gesellschaftswerte dieses Landes im Jahr {year}, wie das Spiel sie zeigt, und das Ereignis, das jeden Wert zuletzt geprägt hat.'''
-
-["next_fresh.year"]
-source = "c3efe267aac97494"
-text = '''In EU5: {tick} Das lädt die Mods neu. Starten Sie dann ein neues Spiel {year}.'''
-
-["next_fresh_switch.year"]
-source = "a6cbf0b9561d85af"
-text = '''Wechseln Sie in EU5 zu einer anderen Gruppe und zurück zu Ihrer, was die Mods neu lädt, und starten Sie dann ein neues Spiel {year}.'''
-
-["next_played.year"]
-source = "7085e58daa43894c"
-text = '''Sie haben seit dem Start von EU5 schon gespielt, und eine danach gestartete andere Welt bringt das Spiel zum Absturz. Schließen Sie EU5 und starten Sie es neu. {tick} Starten Sie dann ein neues Spiel {year}.'''
-
-["next_start.year"]
-source = "7f75b0acac3bc75d"
-text = '''Starten Sie EU5. {tick} Starten Sie dann ein neues Spiel {year}.'''
-
-["next_unknown.year"]
-source = "db8d6905f30db99d"
-text = '''{tick} Wurde seit dem Start von EU5 noch kein Spiel begonnen, wechseln Sie dann zu einer anderen Gruppe und zurück und starten Sie ein neues Spiel {year}; andernfalls starten Sie EU5 zuerst neu.'''
+source = "52596d8090dd880e"
+text = '''Kontinente zur Weltkarte zusammenführen'''
+
+["error.code.prefix"]
+source = "1a8b5235970c0133"
+text = '''Weltcode muss mit {prefix} beginnen.'''
+
+["error.code.short"]
+source = "cc40f1e3d93affe2"
+text = '''Weltcode ist zu kurz.'''
+
+["error.code.typo"]
+source = "055183bd63f1c33f"
+text = '''Ungültige Prüfsumme im Weltcode.'''
+
+["error.code.format"]
+source = "b65125aad5fc4eb1"
+text = '''Weltcode stammt von einer neueren oder inkompatiblen Generatorversion.'''
+
+["error.code.damaged"]
+source = "fcf824e3a48f6428"
+text = '''Einstellungsdaten im Weltcode sind beschädigt.'''
+
+["error.code.extra"]
+source = "639e46f6665e0f6f"
+text = '''Weltcode enthält unerwartete Zusatzdaten.'''
+
+["error.code.characters"]
+source = "638b02d7a9e39259"
+text = '''Weltcode enthält ungültige Zeichen.'''
+
+["error.destination.one"]
+source = "1367a43a44de4d7e"
+text = '''Ein einzelnes Ziel wählen.'''
+
+["error.destination.outside"]
+source = "3269b7f3329f5c67"
+text = '''Ziel muss außerhalb des EU5-Ordners liegen.'''
+
+["error.destination.folder"]
+source = "ad7b7c82ea68f13a"
+text = '''Vorhandenen Ordner für die Mod wählen.'''
+
+["error.destination.exists"]
+source = "5061f97695aa299b"
+text = '''{file} existiert bereits. Anderen Dateinamen wählen.'''
+
+["error.destination.profile"]
+source = "a2b98c6e7d23de8b"
+text = '''Kein EU5-Profil gewählt. Eines wählen oder „Zu EU5 hinzufügen“ abwählen.'''
+
+["error.land_image.gone"]
+source = "cdcb92af773e39f2"
+text = '''Das eigene Landbild dieser Welt fehlt in der Bibliothek. Weltdatei neu importieren oder Bild erneut wählen.'''
 
 ["error.customs.gone"]
-source = "cbc5a260b3fa4b6b"
-text = '''Diese Welt wurde mit Ihren eigenen Namenslisten oder Änderungen erstellt, und die Bibliothek hat sie nicht mehr. Öffnen Sie die Weltdatei erneut, um die Welt zu erstellen.'''
+source = "f1c92f5d3ff9c61a"
+text = '''Eigene Namenslisten oder Bearbeitungen fehlen in der Bibliothek. Weltdatei zum Wiederherstellen neu importieren.'''
 
 ["error.custom.empty"]
-source = "03ca7ff7473b0bb9"
-text = '''Ein Name darf nicht leer sein.'''
+source = "c6f0c35d96ed78fc"
+text = '''Name darf nicht leer sein.'''
 
 ["error.custom.long"]
-source = "68195e4e172659cc"
-text = '''Ein Name hat höchstens {limit} Zeichen: {name}…'''
+source = "f6321635b4764e5f"
+text = '''Name überschreitet {limit} Zeichen: {name}…'''
 
 ["error.custom.char"]
-source = "18213c11c3e064b2"
-text = '''Ein Name erlaubt Buchstaben, Ziffern, Leerzeichen, Bindestriche, Apostrophe und Punkte, aber nicht {char} ({name}…).'''
+source = "c0ad9d6cb7be13ea"
+text = '''Ungültiges Zeichen {char} im Namen ({name}…). Erlaubt: Buchstaben, Ziffern, Leerzeichen, Bindestriche, Apostrophe und Punkte.'''
 
 ["error.custom.letter"]
-source = "3d605465e739e82a"
-text = '''Ein Name braucht einen Buchstaben: {name}'''
+source = "d29890553294258c"
+text = '''Name muss mindestens einen Buchstaben enthalten: {name}'''
 
 ["error.custom.edge"]
-source = "4db0a51de2d8a0f8"
-text = '''Ein Name darf nicht mit einem Bindestrich, Apostroph oder Punkt beginnen oder enden: {name}'''
+source = "512fc9f86401de37"
+text = '''Name darf nicht mit Bindestrich, Apostroph oder Punkt beginnen oder enden: {name}'''
 
 ["error.custom.marks_elsewhere"]
-source = "61de0ca84301556a"
-text = '''Ihre Markierungen nennen {count} Orte, die in dieser Welt kein gewöhnliches Land sind, etwa {place}: Sie wurden für ein anderes Land gemacht. Erstellen Sie diese Welt aus der Welt, zu der sie gehören.'''
+source = "b166ef995654ebbd"
+text = '''{count} Ressourcenmarkierungen verweisen auf fehlende oder Nicht-Land-Orte (z. B. {place}) einer anderen Landmasse.'''
 
 ["error.custom.renames_elsewhere"]
-source = "221a3b7fae623e0a"
-text = '''Ihre Umbenennungen betreffen {count} Orte, die diese Welt nicht hat, etwa {place}: Sie wurden für ein anderes Land gemacht. Erstellen Sie diese Welt aus der Welt, zu der sie gehören.'''
-
-["part.edits"]
-source = "1792d45fa8050bf2"
-text = '''Ihre Markierungen und Namen'''
-
-["material.goods_gold"]
-source = "6249df4367d0a2e0"
-text = '''Gold'''
-
-["material.silver"]
-source = "a0b43df06f52085e"
-text = '''Silber'''
-
-["material.gems"]
-source = "6024329694ab96e5"
-text = '''Edelsteine'''
-
-["material.pearls"]
-source = "0a5ab8478f749f57"
-text = '''Perlen'''
-
-["custom.missing"]
-source = "a9abd084e3999f44"
-text = '''Der Code nennt Namenslisten oder Änderungen, die nicht in Ihrer Bibliothek sind; sie bleiben deshalb weg.'''
-
-["custom.real_americas"]
-source = "8b59129bdb0d83a0"
-text = '''Das echte Amerika behält die Namen und Ressourcen des Spiels: Es gibt nichts, wohin Ihre eigenen kämen.'''
-
-["custom.old_epoch"]
-source = "048884f85382dc2e"
-text = '''Markierungen und Umbenennungen brauchen eine Welt des aktuellen Generators (Epoche {needed}); diese Welt stammt aus Epoche {epoch}.'''
-
-["custom.nothing"]
-source = "36ca59f0cd4042ff"
-text = '''Noch nichts geändert: Markieren Sie zuerst einen Ort oder benennen Sie einen Ort um.'''
-
-["error.custom.other_land"]
-source = "75fc7ede04e5d6ea"
-text = '''Ihre Markierungen und Umbenennungen wurden für ein anderes Land als das dieser Welt gemacht (ein anderer Seed oder andere Landeinstellungen erzeugen andere Orte) und lassen sich hier nicht verwenden.'''
-
-["family.food"]
-source = "caf9100a4984534d"
-text = '''Nahrung und Tiere'''
-
-["family.luxury"]
-source = "037936a4655f1e3c"
-text = '''Handelspflanzen und Luxusgüter'''
-
-["family.mines"]
-source = "5e82cf61a780ad46"
-text = '''Metalle, Stein und Brennstoffe'''
-
-["family.gathered"]
-source = "32d84ea3f2948a42"
-text = '''Wald und Sammelgut'''
-
-["family.precious"]
-source = "bd68db24880c2f51"
-text = '''Kostbare Güter'''
-
-["resources.find"]
-source = "1abf3cb9193c83a4"
-text = '''Ressource suchen'''
-
-["resources.find_none"]
-source = "fe37ad2a29c246d2"
-text = '''Keine Ressource passt zu „{query}“.'''
-
-["resources.reset_family"]
-source = "0ab0d1df9e06377c"
-text = '''Diese Gruppe auf die Weltart zurücksetzen'''
-
-["customs.title"]
-source = "ca653058409c4f67"
-text = '''Ihre Namen und Markierungen'''
-
-["names.intro"]
-source = "a2d582789b2968bf"
-text = '''Namen, die die Völker zuerst ziehen, bevor der Generator welche erfindet: ein Name pro Zeile. Orte jenseits Ihrer Liste behalten erzeugte Namen.'''
-
-["names.kind.locations"]
-source = "95c61170318a2851"
-text = '''Orte'''
-
-["names.kind.provinces"]
-source = "cf688007f70222ab"
-text = '''Provinzen'''
-
-["names.kind.areas"]
-source = "2d36715a6cc6b6dd"
-text = '''Gebiete'''
-
-["names.kind.regions"]
-source = "610c65d84510bef5"
-text = '''Regionen'''
-
-["names.placeholder"]
-source = "4fce119346a3164e"
-text = '''Ein Name pro Zeile'''
-
-["names.count"]
-source = "394a63a81896b77e"
-text = '''{count} Namen'''
-
-["names.rules"]
-source = "e7d0a457bb2a26f3"
-text = '''Bis zu {limit} Zeichen: Buchstaben, Ziffern, Leerzeichen, Bindestriche, Apostrophe und Punkte. Lateinische Buchstaben werden wie die erzeugten Namen in der Schrift jeder Sprache geschrieben; Buchstaben anderer Schriften bleiben, wie Sie sie tippen.'''
-
-["names.import"]
-source = "374c109b0d5b202c"
-text = '''Textdatei importieren …'''
-
-["names.import_tip"]
-source = "f3692afe7921ef35"
-text = '''Fügt die Namen einer Textdatei hinzu, einen pro Zeile.'''
-
-["names.clear"]
-source = "287edd0770623bde"
-text = '''Alle Listen leeren'''
-
-["customs.carried"]
-source = "143e9af8485545c6"
-text = '''Diese Seite übernimmt {marks} Markierungen und {renames} Umbenennungen aus der geöffneten Welt. Sie passen nur zu diesem Land.'''
-
-["customs.left_out"]
-source = "c6fea453ce493c89"
-text = '''Die Landeinstellungen haben sich geändert, daher bleiben Markierungen und Umbenennungen in dieser Welt außen vor. Stellen Sie das Land zurück, um sie zu nutzen.'''
-
-["customs.drop"]
-source = "6d593baf6c5f6b4b"
-text = '''Markierungen und Umbenennungen verwerfen'''
-
-["tab.edit"]
-source = "464c4ffd019e1e96"
-text = '''Bearbeiten'''
-
-["edit.intro"]
-source = "556ffcc6556dabda"
-text = '''Geben Sie Orten einen anderen Rohstoff oder Plätzen einen neuen Namen. Nichts ändert sich, bis Sie es anwenden; das Ergebnis ist eine Version dieser Welt auf demselben Land.'''
-
-["edit.brush"]
-source = "e85def87579ad87c"
-text = '''Ressource zum Malen'''
-
-["edit.brush_none"]
-source = "cda69cc905ae0429"
-text = '''Keine Ressource gewählt'''
-
-["edit.paint_hint"]
-source = "35cc5e617b282f07"
-text = '''Klicken oder ziehen Sie über Orte, um ihnen die gewählte Ressource zu geben; ein Klick auf einen Ort, der sie schon hat, nimmt die Markierung zurück. Mit der rechten Maustaste ziehen, um die Karte zu verschieben.'''
-
-["edit.names_hint"]
-source = "42359824ec7a2457"
-text = '''Wählen Sie einen Ort auf der Karte, um ihn und die umgebende Provinz, das Gebiet und die Region umzubenennen.'''
-
-["edit.names"]
-source = "0b0fee7e87326fc9"
-text = '''Namen hier'''
-
-["edit.pending"]
-source = "72470b1c47af02e2"
-text = '''Noch nicht angewendet'''
-
-["edit.pending_none"]
-source = "b702bcc20f70e1ed"
-text = '''Noch nichts: Malen Sie eine Ressource oder benennen Sie einen Ort um.'''
-
-["edit.summary"]
-source = "872016e6873410c2"
-text = '''{marks} markiert · {renames} umbenannt'''
-
-["edit.apply"]
-source = "6331be6f084d0560"
-text = '''Als neue Version anwenden'''
-
-["edit.apply_tip"]
-source = "d7b8fdd17c0379ae"
-text = '''Wendet Ihre Markierungen und Namen als neue Version dieser Welt auf demselben Land an; die neue Version steht unter dieser Welt.'''
-
-["edit.discard"]
-source = "f9bfa3dc7c8fcdea"
-text = '''Änderungen verwerfen'''
-
-["edit.take_back"]
-source = "6ad0e986cb0c4f52"
-text = '''Das zurücknehmen'''
-
-["edit.locate"]
-source = "a2cb714a928755c0"
-text = '''Auf der Karte zeigen'''
-
-["edit.pins"]
-source = "03f2c477fc024235"
-text = '''Ihre Markierungen: gefüllt. Noch nicht angewendet: umrandet.'''
-
-["edit.rename_field"]
-source = "dea0549d69be5717"
-text = '''Neuer Name für {place}'''
-
-["edit.rename_back"]
-source = "1915367368162fab"
-text = '''Umbenennung zurücknehmen'''
-
-["edit.renamed"]
-source = "51ceb3bec70db100"
-text = '''Von Ihnen umbenannt'''
-
-["edit.stop_paint"]
-source = "4fc4297e0972ad98"
-text = '''Malen beenden'''
-
-["edit.place.location"]
-source = "15b61974b2707a7b"
-text = '''Ort'''
-
-["edit.place.province"]
-source = "abfcecfabeb7545e"
-text = '''Provinz'''
-
-["edit.place.area"]
-source = "024dc204d7ba77a8"
-text = '''Gebiet'''
-
-["edit.place.region"]
-source = "d3a008ef1335692d"
-text = '''Region'''
-
-["edit.find"]
-source = "68be6c9163336e8a"
-text = '''Ort nach Namen suchen'''
-
-["edit.material"]
-source = "ab58f8b2c4353d96"
-text = '''Rohstoff'''
-
-["edit.mark_selected"]
-source = "d3ce450e83d1b85d"
-text = '''Gewählte Orte markieren'''
-
-["edit.how"]
-source = "cdefc722bee33181"
-text = '''So wird angewendet'''
-
-["edit.mode_patch"]
-source = "3d85ddf6120faf86"
-text = '''Fertige Welt bearbeiten'''
-
-["edit.mode_patch_tip"]
-source = "bd518268448643a4"
-text = '''Schreibt die neuen Ressourcen direkt in die Dateien dieser Welt: die Ressource der markierten Orte und die Ressourcenliste der Karte. Das dauert wenige Sekunden und ergibt dieselben Dateien wie eine Neuerzeugung. Bevölkerung, Völker, Länder und Geschichte werden nach Klima, Vegetation und Relief platziert, nicht nach Ressource, und bleiben deshalb unverändert. Umbenennungen sowie Welten einer anderen Version oder mit veränderten Dateien erfordern eine Neuerzeugung.'''
-
-["edit.mode_rebuild"]
-source = "d8439c80eb61e219"
-text = '''Welt neu erzeugen'''
-
-["edit.mode_rebuild_tip"]
-source = "0d0498b7d1a255e7"
-text = '''Führt den Generator auf demselben Land erneut aus und erzeugt jede Ebene neu aus Ihren Ressourcen und Namen. Das dauert Minuten.'''
-
-["edit.how_note"]
-source = "999c7401871599b2"
-text = '''Eine Ressource von Hand in den Dateien eines Mods zu ändern, erledigt nur einen Teil davon: Kartendaten, Bericht und Prüfsummen beschreiben weiter die alte Ressource, und die Welt besteht ihre eigene Prüfung nicht mehr.'''
+source = "1ac7f9c7a95a0cf3"
+text = '''{count} Umbenennungen betreffen Orte außerhalb dieser Welt (z. B. {place}) auf einer anderen Landmasse.'''
 
 ["error.custom.place_marked"]
-source = "1674bd93dee0547a"
-text = '''{count} Ihrer Markierungen liegen auf Orten mit einem der außergewöhnlichen Ressourcenplätze der Welt, etwa {place}: Eine reiche Ader oder Fischerei behält die Ressource, für die sie gewählt wurde. Entfernen Sie diese Markierungen.'''
+source = "8d6dd5cc3b44090b"
+text = '''{count} Markierungen liegen auf besonderen Ressourcenorten (z. B. {place}). Diese zuerst entfernen.'''
 
 ["error.patch.gone"]
-source = "cba27bd865c86494"
-text = '''Die Dateien dieser Welt sind nicht mehr da, sie kann also nur neu erzeugt werden.'''
+source = "a6645592417cb9d7"
+text = '''Weltdateien fehlen; vollständige Neuerstellung erforderlich.'''
 
 ["error.patch.changed"]
-source = "f9cd4a68609910df"
-text = '''Die Dateien dieser Welt sind nicht mehr die, mit denen sie erzeugt wurde, sie kann also nur neu erzeugt werden.'''
+source = "75b1fa9130d7868d"
+text = '''Weltdateien wurden extern geändert; vollständige Neuerstellung erforderlich.'''
 
 ["error.patch.names"]
-source = "08da09aa09f6b9d1"
-text = '''Eine Umbenennung wird in die Texte jeder Sprache geschrieben, ein Entwurf mit Umbenennungen wird daher neu erzeugt.'''
+source = "a0fc6c213a5dfba3"
+text = '''Umbenennungen betreffen alle Sprachen und erfordern eine vollständige Neuerstellung.'''
 
 ["error.patch.old"]
-source = "4bdb15c2ba2315d6"
-text = '''Diese Welt entstand, bevor der Generator die gezogenen Ressourcen aufbewahrte; ihre Markierungen lassen sich daher nur durch eine Neuerzeugung ändern.'''
+source = "18e816da34487b65"
+text = '''Welt wurde vor Unterstützung des Ressourcen-Patchings erstellt; vollständige Neuerstellung erforderlich.'''
 
 ["error.patch.build"]
-source = "ed3a23b8c6ae97f8"
-text = '''Diese Welt wurde mit einer anderen Version des Generators erzeugt, sie kann also nur neu erzeugt werden.'''
+source = "cdb2a125f075b13b"
+text = '''Von einer anderen Version erstellt; vollständige Neuerstellung erforderlich.'''
 
 ["error.patch.same"]
-source = "a8c8d275c93850ce"
-text = '''Diese Markierungen hat diese Welt bereits.'''
+source = "aec278043b793a2f"
+text = '''Keine neuen Ressourcenmarkierungen vorhanden.'''
 
-["stage.patch"]
-source = "018a0dc42213da92"
-text = '''Schreibe die Markierungen in die Dateien der Welt'''
+["error.custom.other_land"]
+source = "02c5f5d5399ed482"
+text = '''Markierungen und Umbenennungen gehören zu einer anderen Landmasse (anderer Startwert oder andere Landeinstellungen).'''
+
+["error.check.no_record"]
+source = "c19cd3ed3f59e564"
+text = '''Kein Reproduktionsprotokoll für diese Welt gefunden.'''
+
+["error.check.bundle"]
+source = "1a01920a3f97537d"
+text = '''Bibliotheksdateien stimmen nicht mehr mit der ursprünglichen Erstellung überein.'''
+
+["error.version.other_algorithm"]
+source = "3c5ca4b8ff2ab4fc"
+text = '''Mit {release} unter anderem Algorithmus erstellt; eine neue Fassung hier ergäbe nicht dasselbe Land. Neue Welt starten oder {release} verwenden.'''
+
+["error.epoch.stamp"]
+source = "539a900f4d6353ac"
+text = '''Code trägt Version {release} (Epoche {stamped}), aber Epoche {asked} wurde angefordert.'''
+
+["error.install.in_use"]
+source = "00fa8b6aec3d6c20"
+text = '''EU5 verwendet {mod}. In der Gruppe deaktivieren und anwenden oder Spiel schließen.'''
+
+["error.pictures.missing"]
+source = "657db16d96bbde3f"
+text = '''Vorschaubilder für {folder} fehlen.'''
+
+["error.cover.missing"]
+source = "cb68a9c63233b7fe"
+text = '''Gespeicherte Länderauswahl-Abdeckung für {folder} fehlt.'''
+
+["error.picture.unwritten"]
+source = "ebe238e4352ce4b6"
+text = '''Vorschaubild für {folder} konnte nicht geschrieben werden.'''
+
+["error.transfer.bundle"]
+source = "f3711070a0512075"
+text = '''{name} fehlt in der Bibliothek; Welt kann nicht gepackt werden.'''
+
+["error.transfer.no_mod"]
+source = "5832067fbe0928f5"
+text = '''Datei enthält keine gebaute Mod. Als .rnworld-Datei öffnen.'''
+
+["error.transfer.no_record"]
+source = "332bddba6303374e"
+text = '''Kein Reproduktionsprotokoll gefunden; Spieldateien nicht prüfbar.'''
+
+["error.transfer.have"]
+source = "ed707b49c62bbd9b"
+text = '''Diese Welt ist bereits in der Bibliothek. Zum Importieren erst löschen.'''
+
+["error.transfer.foreign"]
+source = "7217c400bbac9b8c"
+text = '''Mod wurde nicht mit Random New World erstellt.'''
+
+["error.transfer.other_game"]
+source = "0f7d67a3944fd0fa"
+text = '''Karten-Spieldateien weichen vom Erstellungsrechner ab. Welt stattdessen über ihren Code neu erzeugen.'''
+
+["error.transfer.no_listing"]
+source = "e17721fcde46e819"
+text = '''Archiv enthält keine Spieldateiliste; Kompatibilität nicht prüfbar.'''
+
+["error.transfer.changed"]
+source = "935f0e7b8bfd81bc"
+text = '''{count} Spieldateien weichen vom ursprünglichen Build ab (z. B. {names}). Welt stattdessen über ihren Code neu erzeugen.'''
+
+["error.mask.unreadable"]
+source = "32fd937899393d24"
+text = '''Bild konnte nicht gelesen werden ({error}).'''
+
+["error.mask.size"]
+source = "a330fcdcd45227a2"
+text = '''Bildgröße beträgt {width} × {height} px (min. {side} px pro Seite, max. {millions} Mio. Pixel gesamt).'''
+
+["error.mask.share"]
+source = "149a5955b2c18efd"
+text = '''Bild hat {share} % Land (erlaubt: {low} %–{high} %). Weiß ist Land, Schwarz ist Meer.'''
+
+["error.mask.lake_open"]
+source = "034a01ad0399d9d1"
+text = '''Markierter See bei ({left} %, {top} %) berührt das offene Meer. Mit Land umschließen oder als Meer malen.'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''{name} konnte nicht gelesen werden ({error}).'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''Bildseitenverhältnis ist {given}:1 (erwartet {wanted}:1, z. B. {width} × {height} px).'''
+
+["error.candidates.count"]
+source = "81923dac5a6dc04a"
+text = '''Wählen Sie zwischen 1 und {count} Skizzen.'''
+
+["error.candidates.drawn"]
+source = "6956217f3681b8e3"
+text = '''Skizzen erfordern prozedurales Land. Zuerst auf erzeugtes Land zurückwechseln.'''
+
+["error.candidates.real"]
+source = "b9d5d58efa7cb3bb"
+text = '''Skizzen sind bei Beibehaltung des echten Amerikas nicht möglich.'''
+
+["error.fantasy.no_room"]
+source = "168f3b2b83de9903"
+text = '''Fantasie-Landmasse passt nicht in den Kontinentbereich. Anderen Welttyp oder Startwert wählen.'''
+
+["error.fantasy.cut"]
+source = "09dc3409a9455347"
+text = '''Fantasie-Landmasse schneidet den Rand der Zeichenfläche. Anderen Startwert wählen.'''
+
+["error.scenario.missing"]
+source = "271e0f4dbc14c83a"
+text = '''{mod} (Workshop-ID {workshop_id}) nicht gefunden. Lade die Mod zuerst aus dem Steam Workshop herunter (oder wähle ihren Ordner) und aktiviere sie in deiner Gruppe.'''
+
+["error.scenario.invalid"]
+source = "5f56ee49bf9b850a"
+text = '''Ordner für {mod} ({path}) ist keine gültige EU5-Mod.'''

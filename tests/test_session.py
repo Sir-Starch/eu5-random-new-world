@@ -108,7 +108,7 @@ def test_the_window_says_what_to_do_in_eu5_for_one_world_at_a_time(tmp_path: Pat
     _active(profile)
     _log(profile, LAUNCH, BUILT)
     played = controller.next_step(world)
-    assert played.startswith(text("next_played", tick="").split(" Close")[0])
+    assert played.startswith(text("next_played", tick="").split(" Restart")[0])
     assert text("tick_self", name="Mine") in played
     _log(profile, LAUNCH, BUILT, EXIT)
     assert controller.next_step(world).startswith("Start EU5.")
