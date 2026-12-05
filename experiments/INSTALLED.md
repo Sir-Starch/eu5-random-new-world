@@ -6,6 +6,34 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-05, **1.4.0 development / epoch 65 — a continent forms against the shore it must join** (981704e).
+[V-EXEC] Installed `rnw_exp_world_fwxslh6pwf` (a new folder; no other world, save, playset or
+preference was touched) for EU5 1.4.9 / build 26655995: the Fantasy world type with America generated and
+Africa and Oceania as Fantasy continents, seed 1007, Africa required to join Asia at the original border
+(the default with the Mamluks kept). In the world's preview its Africa lies against Sinai and the Arabian shore with no bridge
+across the sea, and has the shape of the sketch of the same seed. Made by `rnw world CODE
+--install` in 324 s; the record was copied into the native and Proton libraries and verified with
+`library.load_one` and `recovery._verify_bundle_files`. NOT GAME VALIDATED.
+
+Measured on the final code (seeds 1000, 1007, 1014, 1021, Africa alone, `regional_coasts`): 42 of 44
+bridges of the noise presets (continents, archipelago; Asia, Iberia, both required) have no length and
+the longest is 0.8 locations; 13 of 19 of the Fantasy continent have none and the longest is 3.3. Epoch 64
+is unchanged: the hashes of the land and the bridges of continents and archipelago, seeds 1000 and 1007,
+are equal to those of the previous code. At epoch 65 an Africa that must join neither also changes (its
+far optional landings are dropped: 1376 px and more in the worlds compared); worlds without Africa
+(the pending reference) are unchanged.
+
+The updated `rnw_exp_hub` (also the larger, progress-showing continent sketches of 8d37d08 and 541a4e5) passed
+both offscreen Wine self-tests and the installed-file check. Candidate
+`local_data/hub-updates/1.4.0-1796503086215693502/rnw_exp_hub` (built from 981704e in the worktree
+`sketch-preview`, not merged into `main` yet). Backup `.rnw-hub-backups/1.4.0-1796503164909703894`. Windows
+wheel SHA-256 `11e7526a42c41a3af2afdbeb0d701077abf67cfe54e60ed82329986847d7984b`. Checks run, not the
+whole `make check`: `ruff format --check` and `ruff check` over the tree, strict `basedpyright` (0 errors),
+`pytest` (4,284 passed, 29 skipped), `vitest` (104 passed) and `svelte-check` (0 errors); the Rust
+sources (`native/`, `desktop/src-tauri/`) have no change since 3d8e3d1, so `cargo test` was not rerun. The
+Linux source window was not rebuilt (it belongs to `main`'s checkout).
+No EU5 launch or control by the agent.
+
 2026-12-04, **1.4.0 development / epoch 65 — marks written into a finished world** (C575, 311d476, 342f3a0).
 [V-EXEC] Installed `rnw_exp_world_scxqc4jz6y` (a new folder; no other world, save, playset or preference
 was touched) for EU5 1.4.9 / build 26655995: continents, America only, seed 424242, a version of the
