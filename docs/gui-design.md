@@ -219,7 +219,12 @@ each with its own progress (and, for several continents, the map with the contin
 far); a finished sketch shows, and may be chosen or queued, at once, and a Cancel above the cards
 keeps the ones that are finished. The sketches take the fantasy networks in the order of their
 numbers (`fantasy_land._Turns`), so the first is ready long before the last; the bar is the mean
-of the sketches' shares, not the stages of the land model. The land editor draws the land of any continent the world
+of the sketches' shares. A sketch's share is a share of its time, not of its continents: the plan of
+the whole map and each continent's land tell how far they are (`rnw.landprogress`: stages of
+`newworld.finished_land`, strips of `_coasts`, the fantasy mask and the plan's stages) and
+`app.candidates` gives each part the share it takes (`PLAN_SECONDS`, `LAND_SECONDS`,
+`FANTASY_SECONDS`, measured at eight threads), so the bar moves steadily and says how long is
+left. When a stage changes its time, measure these again. The land editor draws the land of any continent the world
 generates (America, Africa, Oceania): a switch in its header changes the continent, each with
 its own sheet (cut from the game's map as the export plans it for the world's seed, so a drawing
 fits what is made), draft and picture, and the new world's page lists each drawn continent with

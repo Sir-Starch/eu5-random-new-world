@@ -13,7 +13,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw import epoch
+from rnw import epoch, landprogress
 from rnw.eu5_canvas import (
     NEW_WORLD,
     SLIT_RADIUS,
@@ -132,6 +132,12 @@ CONTINENTS: Final[Mapping[str, Continent]] = MappingProxyType(
 
 AFRICA: Final[str] = "africa"
 AFRICA_NUMBER: Final[int] = tuple(CONTINENTS).index(AFRICA)
+# How far a plan has come (``rnw.landprogress``, 0 to 1) at the end of its stages, from their
+# measured share of its time (the whole map's: about nine seconds, most of them the shared water).
+PLAN_CLAIMS_DONE: Final[float] = 0.005
+PLAN_SHARED_DONE: Final[float] = 0.69
+PLAN_CLAIMED_DONE: Final[float] = 0.76
+PLAN_SLITS_DONE: Final[float] = 0.94
 
 
 def retired_atlantic_islands(game_map: Eu5Map, generated: Collection[str]) -> NDArray[np.bool_]:
@@ -653,7 +659,9 @@ def _shared_water(  # noqa: PLR0913 - the map, shared claims and coastal excepti
     arabian_frontier: NDArray[np.bool_],
 ) -> SharedWater:
     selected_land, cores = _continental_cores(game_map, sea)
+    landprogress.report(0.14)
     eurasian = _eurasian_waters(game_map, claims, sea, CONTINENTS)
+    landprogress.report(0.28)
     kept = sea & np.array(
         [
             continent not in selected
@@ -687,6 +695,7 @@ def _shared_water(  # noqa: PLR0913 - the map, shared claims and coastal excepti
     # The installed open-ocean colours include a few disconnected specks
     # inside retained land. Keep their ownership, and let the identity pass
     # handle each original remainder rather than generating isolated ports.
+    landprogress.report(0.34)
     water = sea[game_map.labels]
     parts = label_components(water.astype(np.int32), wrap_x=True)
     counts = np.bincount(parts[water], minlength=int(parts.max()) + 1)
@@ -704,7 +713,9 @@ def _shared_water(  # noqa: PLR0913 - the map, shared claims and coastal excepti
         owners[rows] = np.where(
             result[block] >= 0, result[block], np.where(water_or_land, belongs, -1)
         )
+    landprogress.report(0.67)
     owners = _own_enclosed_specks(owners, specks, parts)
+    landprogress.report(0.75)
     owners = _rejoin_fragments(
         labels,
         owners,
@@ -1693,11 +1704,14 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
     frontier = (
         _arabian_frontier(game_map, sea, spared) if AFRICA in selected else np.zeros_like(sea)
     )
-    shared = (
-        _shared_water(game_map, claims, sea, selected, retained_tolls, arabian_frontier=frontier)
-        if complete
-        else None
-    )
+    with landprogress.span(PLAN_CLAIMS_DONE, PLAN_SHARED_DONE):
+        shared = (
+            _shared_water(
+                game_map, claims, sea, selected, retained_tolls, arabian_frontier=frontier
+            )
+            if complete
+            else None
+        )
     released = (
         None
         if complete
@@ -1755,6 +1769,10 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
                 domain.mask[:, columns] &= ~occupied[domain.rows, original]
                 occupied[domain.rows, original] |= domain.mask[:, columns]
             planned[key] = domain
+            landprogress.report(
+                PLAN_SHARED_DONE
+                + (PLAN_CLAIMED_DONE - PLAN_SHARED_DONE) * len(planned) / len(selected)
+            )
     if NEW_WORLD in selected:
         america = (
             _claim(
@@ -1775,6 +1793,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
         for crop, original in america.spans():
             america.mask[:, crop] &= ~occupied[america.rows, original]
             occupied[america.rows, original] |= america.mask[:, crop]
+        landprogress.report(PLAN_CLAIMED_DONE)
     if shared is not None:
         for first in range(0, len(game_map.labels), BAND_ROWS):
             rows = slice(first, first + BAND_ROWS)
@@ -1803,9 +1822,11 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
                 if key in planned
             ],
         )
+    landprogress.report(PLAN_CLAIMED_DONE)
     domains = _take_slits(
         game_map, domains, {*closed_waters} - {*retained_tolls, *NAVAL_ANCHORS}, algorithm
     )
+    landprogress.report(PLAN_SLITS_DONE)
     return tuple(
         _african_interfaces(
             game_map, domain, solid, frontier, required=required, vanilla=vanilla, variable=variable

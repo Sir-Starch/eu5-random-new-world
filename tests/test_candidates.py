@@ -211,7 +211,9 @@ def test_a_cancel_after_the_first_sketch_keeps_it(
 def test_a_composed_sketch_shows_each_continent_as_it_is_finished(
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """The map so far goes to the watcher after each continent, and the share grows with them."""
+    """The map so far goes to the watcher after each continent, and the share grows with them:
+    by what the parts cost (the plan, then each continent), not by a step for each continent."""
+    from rnw import landprogress  # noqa: PLC0415 - this test alone
     from rnw.continent_domains import CONTINENTS, Domain  # noqa: PLC0415 - this test alone
     from rnw.model import CellClass  # noqa: PLC0415 - this test alone
     from rnw.newworld import FinishedLand  # noqa: PLC0415 - this test alone
@@ -236,18 +238,22 @@ def test_a_composed_sketch_shows_each_continent_as_it_is_finished(
         geography: dict[str, object]
 
         def plan(self, _map: object, _seed: int) -> tuple[Domain, ...]:
+            # The plan and each land tell how far they are, as the real ones do.
+            landprogress.report(0.5)
             return domains
 
     def load(_root: Path) -> Map:
         return Map(np.zeros((32, 64), dtype=np.int32))
 
-    def inputs(_root: object, _settings: object) -> Plan:
-        return Plan({})
+    def inputs(_root: object, settings: Settings) -> Plan:
+        return Plan({region.key: region.new_world for region in settings.continents.regions})
 
     def no_inputs(*_args: object, **_keywords: object) -> None:
         return None
 
     def finish(_domain: object, _inputs: object) -> FinishedLand:
+        landprogress.report(0.25)
+        landprogress.report(0.75)
         return coasts
 
     monkeypatch.setattr(candidates, "load_map", load)
@@ -269,7 +275,22 @@ def test_a_composed_sketch_shows_each_continent_as_it_is_finished(
     assert [item.seed for item in heard] == [11, 12]
     mine = [move for move in moved if move.seed == 11]
     pictures = [move for move in mine if move.picture is not None]
-    assert [move.share for move in pictures] == [0.5, 1.0]
+    plan = candidates.PLAN_SECONDS
+    africa = candidates.LAND_SECONDS["africa"]
+    oceania = candidates.LAND_SECONDS["oceania"]
+    total = plan + africa + oceania
+    assert [move.share for move in pictures] == pytest.approx([(plan + africa) / total, 1.0])
+    # Between the maps the bar moves with what each stage tells, in the shares the parts cost.
+    shares = [move.share for move in mine]
+    for expected in (
+        0.5 * plan / total,
+        (plan + 0.25 * africa) / total,
+        (plan + 0.75 * africa) / total,
+        (plan + africa + 0.25 * oceania) / total,
+        (plan + africa + 0.75 * oceania) / total,
+    ):
+        assert any(share == pytest.approx(expected) for share in shares)
+    assert len(shares) > len(pictures) + 3
     first, second = (move.picture for move in pictures)
     assert first is not None
     assert second is not None

@@ -22,11 +22,12 @@ import secrets
 from concurrent.futures import ThreadPoolExecutor, as_completed
 from contextlib import contextmanager
 from dataclasses import dataclass
+from types import MappingProxyType
 from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw import fantasy_land, fantasy_shape, landcache, tagfont
+from rnw import fantasy_land, fantasy_shape, landcache, landprogress, tagfont
 from rnw.eu5_map import load_map
 from rnw.eu5_nw_export import composition_inputs, regional_coasts, regional_land_inputs
 from rnw.messages import say
@@ -47,7 +48,7 @@ if TYPE_CHECKING:
     from rnw.eu5_map import Eu5Map
     from rnw.landmask import LandMask
     from rnw.newworld import FinishedLand
-    from rnw.settings import Settings
+    from rnw.settings import NewWorldSettings, Settings
 
 STEP: Final[int] = 8
 # A world of several continents is sketched in the colours of a world's picture
@@ -110,9 +111,16 @@ class Moved:
 # finish, which is the order of the seeds when the machine can make one fantasy land at a time).
 type Watch = Callable[[Moved], None]
 type Ready = Callable[[Candidate], None]
-# The share of a sketch that its first land makes up: the rest is the coasts, the drawing and
-# keeping the land for its world.
-LAND_SHARE: Final[float] = 0.85
+# What the parts of a composed sketch cost, in seconds measured on the 1337 map at eight threads
+# (the plan of the whole map, a continent's coasts by its key, and a continent that is a fantasy
+# land whichever it is): the bar of a sketch moves by their shares, so that what takes longest
+# moves it most and the bar says how much of the time is left.
+PLAN_SECONDS: Final[float] = 9.0
+LAND_SECONDS: Final[Mapping[str, float]] = MappingProxyType(
+    {"america": 10.0, "africa": 8.0, "oceania": 5.0}
+)
+OTHER_LAND_SECONDS: Final[float] = 8.0
+FANTASY_SECONDS: Final[float] = 16.0
 
 
 def roll(count: int) -> list[int]:
@@ -167,8 +175,11 @@ def sketch(  # noqa: PLR0913 - the sketches' inputs and the two ways to hear of 
             checkpoint()
             # The relief is let go at once: a sketch keeps only its masks. A fantasy shape is a
             # draft (``fantasy_shape.drafting``), so that land is not the world's to keep.
-            with _watched(index, seed, watch) as tell, fantasy_shape.drafting():
-                tell.land(0, 1)
+            with (
+                _watched(index, seed, watch) as tell,
+                fantasy_shape.drafting(),
+                tell.land(0.0, 1.0),
+            ):
                 land, ocean, lakes = land_stage(domain.copy(), seed, shape, template)[:3]
             fantasy = shape.fantasy_permille or shape.fantasy_whole
             if cache is not None and digest is not None and not fantasy:
@@ -224,10 +235,15 @@ def sketch_composed(  # noqa: PLR0913 - as ``sketch``
             checkpoint()
             picture = base.copy()
             land_pixels = area_pixels = 0
-            domains = composition.plan(game_map, seed)
-            for position, domain in enumerate(domains):
+            costs = _costs(composition.geography)
+            total = PLAN_SECONDS + sum(costs.values())
+            start = PLAN_SECONDS / total
+            with tell.land(0.0, start):
+                domains = composition.plan(game_map, seed)
+            tell.reached(start)
+            for domain in domains:
+                share = costs[domain.continent.key] / total
                 checkpoint()
-                tell.land(position, len(domains))
                 inputs = regional_land_inputs(
                     game_map,
                     domain,
@@ -236,11 +252,13 @@ def sketch_composed(  # noqa: PLR0913 - as ``sketch``
                     algorithm=settings.algorithm,
                     drawings=drawings,
                 )
-                coasts = regional_coasts(domain, inputs)
+                with tell.land(start, start + share):
+                    coasts = regional_coasts(domain, inputs)
                 _paint(picture, domain, coasts)
                 land_pixels += int(np.count_nonzero(coasts.land))
                 area_pixels += int(np.count_nonzero(coasts.domain))
-                tell.done(position + 1, len(domains), picture)
+                start += share
+                tell.done(start, picture)
             return Candidate(
                 seed, picture, land_pixels * 1000 // max(1, area_pixels), composed=True
             )
@@ -288,8 +306,8 @@ class _Tell:
         self._seed: int = seed
         self._watch: Watch | None = watch
         self._share: float = 0.0
-        self._position: int = 0
-        self._count: int = 1
+        self._start: float = 0.0
+        self._end: float = 1.0
 
     def _tell(self, share: float, picture: NDArray[np.uint8] | None) -> None:
         # A mask that starts again (a draw that did not fit) never takes the bar back.
@@ -297,17 +315,29 @@ class _Tell:
             self._share = max(self._share, share)
             self._watch(Moved(self._index, self._seed, self._share, picture))
 
-    def land(self, position: int, count: int) -> None:
-        """The ``position``-th of ``count`` lands begins: its fantasy masks report to this."""
-        self._position, self._count = position, count
-        _ = fantasy_shape.progress.set(self._mask)
+    @contextmanager
+    def land(self, start: float, end: float) -> Generator[None]:
+        """Within it, the land built by this thread is the part of the sketch between ``start`` and
+        ``end`` (0 to 1): how far its stages are (``rnw.landprogress``) and, for a fantasy land,
+        how far its mask is, move the bar between them."""
+        self._start, self._end = start, end
+        mask = fantasy_shape.progress.set(landprogress.report)
+        try:
+            with landprogress.reporting(self._land):
+                yield
+        finally:
+            fantasy_shape.progress.reset(mask)
 
-    def _mask(self, share: float) -> None:
-        self._tell((self._position + LAND_SHARE * share) / self._count, None)
+    def _land(self, share: float) -> None:
+        self._tell(self._start + (self._end - self._start) * share, None)
 
-    def done(self, finished: int, count: int, picture: NDArray[np.uint8]) -> None:
-        """``finished`` of ``count`` lands are drawn on ``picture``, the map so far."""
-        self._tell(finished / count, picture.copy())
+    def reached(self, share: float) -> None:
+        """The sketch is ``share`` (0 to 1) done."""
+        self._tell(share, None)
+
+    def done(self, share: float, picture: NDArray[np.uint8]) -> None:
+        """The sketch is ``share`` (0 to 1) done and ``picture`` is the map so far."""
+        self._tell(share, picture.copy())
 
 
 @contextmanager
@@ -322,6 +352,17 @@ def _watched(index: int, seed: int, watch: Watch | None) -> Generator[_Tell]:
     finally:
         fantasy_shape.progress.reset(progress)
         fantasy_land.turn.reset(turn)
+
+
+def _costs(geography: Mapping[str, NewWorldSettings]) -> dict[str, float]:
+    """The seconds each continent's land takes a sketch (``LAND_SECONDS``, or ``FANTASY_SECONDS``
+    when it is a fantasy land), by its key."""
+    return {
+        key: FANTASY_SECONDS
+        if settings.fantasy_whole
+        else LAND_SECONDS.get(key, OTHER_LAND_SECONDS)
+        for key, settings in geography.items()
+    }
 
 
 def _kept_world(game_map: Eu5Map) -> NDArray[np.uint8]:

@@ -9,21 +9,37 @@
   draws the land to itself when it is made: a noise land is lifted towards the shore and no coast
   margin holds it off the shore, so the continent's mass forms beside Asia or Iberia, and the
   Fantasy continent is laid with its coast against the shore and may reach it. A bridge is left
-  only for the last locations: of 63 bridges measured (the noise worlds and the Fantasy continent,
-  four seeds each, joining Asia, Iberia or both) 55 are no length at all and the longest is 3.3
-  locations. The price is size for the Fantasy continent: about two thirds to the whole of its
+  only for the last locations: of 107 bridges measured (the four noise presets and the Fantasy
+  continent, four seeds each, joining Asia, Iberia or both) 96 are no length at all; none in the
+  noise worlds is longer than 0.8 locations, and three of the Fantasy continent's are longer than
+  3 (3.2, 8.5 and 11.9: its mask fits nowhere against that shore at any size, and the bridge
+  reaches the rest of the way). The price is size for the Fantasy continent: about two thirds to the whole of its
   usual side when it is pressed against the shore. A landing
   the seed may add (the Arabian one beside the original border, a strait's) is made only where the
   continent is within 3 locations of the shore, in every Africa of epoch 65, whatever it must join:
   a seed whose continent lies farther leaves it separated by sea, as the option allows, instead of
   a worm. Worlds of epoch 64 and earlier, and worlds without Africa, are byte for byte unchanged.
 
+  The land also no longer leaves slits of sea along the shore it joins. A generated coast is
+  ragged and the retained shore is straight, so pressing one against the other left pockets and
+  channels a few pixels wide: no sea, and no way to a location. Water within two reaches of the
+  retained land that no disc of half a location fits in is now land (the closing of the land and
+  the retained land together), after the coasts, after each strait and after the bridges. The
+  edge of the zone the shore pulls the land from is no longer cut along the coast margin's hard
+  edge: that cut made one-pixel seas that a strait could not remove, so the strait was cut again
+  and again (Africa's land took 31 s instead of 8).
+
 - **Continent sketches are larger and show their progress.** The sketches fill the window's middle
   in as many columns as make them largest. Each shows its share while it is made, and for several
   continents the map as far as it is done; a sketch that is finished can be chosen or queued while
   the others are still made, and **Cancel** keeps the finished ones. The six Fantasy masks are made
   in the order of the sketches' numbers, so the first is ready long before the last. The classic
-  window's sketch dialog is larger. No world byte changes.
+  window's sketch dialog is larger. The bar of a sketch of several continents is no longer a
+  step for each continent (0 %, 33 %, 100 %, in the first of which most of the time passed): the
+  plan of the map and each continent's stages (the relief, the coasts, the straits, the shaping,
+  the bridges and the fantasy mask) tell how far they are, and each part is as long on the bar as
+  it takes (the plan about nine seconds, a continent from five to sixteen), so the bar moves
+  steadily and its share says how much of the time is left. No world byte changes.
 
 - **Your own names and raw materials (epoch 65).** The **World** tab has a **Your names and
   marks** section: a list of names for each of locations, provinces, areas and regions, one name on
