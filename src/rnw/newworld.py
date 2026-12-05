@@ -100,6 +100,10 @@ BRIDGE_EDGE: Final[int] = 700  # roughness_permille of the edge noise
 BRIDGE_SWELL_PERIOD: Final[int] = 6000  # permille of a location: along the axis
 BRIDGE_MEANDER: Final[int] = 1800  # extra thousandths of a block a noisy block costs, at most
 BRIDGE_TRIES: Final[int] = 12
+# A link the seed may make or not (the Arabian landing beside the original border, a strait's
+# landing) is made only where the continent lies within this many locations of its site, from
+# ``epoch.NATURAL_LINKS``: farther, a bridge is a long worm, and a world is as good without it.
+OPTIONAL_LINK_LOCATIONS: Final[int] = 3
 BRIDGE_WIND_SPACING: Final[int] = 4000  # permille of a location: between the winding's waypoints
 BRIDGE_WIND_AMPLITUDE: Final[tuple[int, int]] = (1200, 3000)  # permille of a location: sideways
 BRIDGE_LANDING_SCALE: Final[int] = 700  # permille: the bridge to a strait's landing is slighter
@@ -109,6 +113,14 @@ BRIDGE_LANDING_SCALE: Final[int] = 700  # permille: the bridge to a strait's lan
 CENTRE_REACH_PX: Final[int] = 2400
 CENTRE_LIFT: Final[int] = NOISE_SCALE
 CENTRE_STEP: Final[int] = 4
+# From ``epoch.NATURAL_LINKS`` the density that land is the top share of is pulled towards a shore
+# the continent must join (``_Pull``): lifted by up to SITE_LIFT elevation units, falling smoothly
+# to nothing SITE_REACH_FEATURES land scales away, and with no coast ramp holding the land off the
+# edge within SITE_FREE_LOCATIONS locations of the shore. The land share does not change, only
+# where the land lies, so a landmass forms against the shore instead of a bridge crossing the sea.
+SITE_LIFT: Final[int] = 4 * NOISE_SCALE
+SITE_REACH_FEATURES: Final[int] = 3
+SITE_FREE_LOCATIONS: Final[int] = 12
 WOBBLE_PX: Final[int] = 16
 WOBBLE_PERIOD: Final[int] = 48
 WOBBLE_PASSES: Final[int] = 64
@@ -326,13 +338,14 @@ PERCENT: Final[int] = 100
 MIN_KEPT_PERCENT: Final[int] = 50
 
 
-def land_stage(
+def land_stage(  # noqa: PLR0913 - the domain, the seed, the settings and what shapes the land.
     domain: NDArray[np.bool_],
     seed: int,
     settings: NewWorldSettings,
     template: NDArray[np.bool_] | None = None,
     *,
     outside_land: NDArray[np.bool_] | None = None,
+    sites: Sequence[NDArray[np.bool_]] = (),
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_], NDArray[np.int32]]:
     """Return land, ocean, lake masks and the shaped elevation.
 
@@ -344,8 +357,12 @@ def land_stage(
     if settings.fantasy_whole:
         # The Fantasy world type: the fantasy land itself, laid whole where it fits, is the land as
         # a drawing would be; it has no relief of its own here (``fantasy_shape.whole_land``).
-        drawn = fantasy_shape.whole_land(domain, seed, settings)
-        land, ocean, lakes = _land_from_mask(domain, drawn, settings)
+        drawn = fantasy_shape.whole_land(domain, seed, settings, sites)
+        contact = None
+        if sites:
+            reach = fantasy_shape.contact_px(settings.coast_margin_px, settings.location_px)
+            contact = fantasy_shape.contact_zone([site & domain for site in sites], reach)
+        land, ocean, lakes = _land_from_mask(domain, drawn, settings, contact=contact)
         return land, ocean, lakes, np.zeros(domain.shape, dtype=np.int32)
     relief = _field(
         seed,
@@ -363,7 +380,7 @@ def land_stage(
     if settings.fantasy_permille:
         omerika.add_to(relief, fantasy_shape.prepare(domain, seed, settings, relief))
     land, ocean, lakes, elevation = _natural_land(
-        domain, seed, settings, relief, outside_land=outside_land
+        domain, seed, settings, relief, outside_land=outside_land, sites=sites
     )
     if shape is not None:
         omerika.check_joined(land, shape)
@@ -393,8 +410,12 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
     budget_px: int | None = None,
     outside: NDArray[np.bool_] | None = None,
     outside_land: NDArray[np.bool_] | None = None,
+    sites: Sequence[NDArray[np.bool_]] = (),
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_], NDArray[np.int32]]:
     """Construct natural coasts from a density field, preserving the requested land budget.
+
+    ``sites`` are the shores of retained land the continent must join: the density is pulled
+    towards them (``_Pull``).
 
     The budget is the land share of ``settings``, or ``budget_px`` pixels when a caller has
     already spent part of it elsewhere (The Wall). ``outside`` is what lies beyond the canvas's
@@ -416,6 +437,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
     contact = (
         None if outside_land is None else distance_from(outside_land, ramp + 1, octagonal=True)
     )
+    pull = _pull(sites, domain, settings) if sites else None
     wobble = _field(
         seed,
         "new_world_edge",
@@ -441,6 +463,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
         settings=settings,
         budget_px=budget_px,
         contact=contact,
+        pull=pull,
     )
     for _ in range(MAX_STRAITS):
         checkpoint()
@@ -457,8 +480,9 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
             settings=settings,
             budget_px=budget_px,
             contact=contact,
+            pull=pull,
         )
-    del relief, offset, guard, open_shore, contact
+    del relief, offset, guard, open_shore, contact, pull
     # Isthmuses, inland seas and then lakes are made before islands are counted, so none
     # leaves a speck behind.
     ocean = _ocean(domain, land, shore)[1]
@@ -670,8 +694,13 @@ def _land_from_mask(
     drawn: NDArray[np.bool_],
     settings: NewWorldSettings,
     lakes: NDArray[np.bool_] | None = None,
+    *,
+    contact: NDArray[np.bool_] | None = None,
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_]]:
     """Land, ocean and lakes of a land that is drawn, not generated (``rnw.landmask``).
+
+    ``contact`` marks where the land must meet the retained shore (``fantasy_shape.contact_zone``):
+    the coast margin does not keep it off the edge of the domain there.
 
     ``lakes`` are the pixels the drawing marks as lakes; they stay lakes, and a marked lake
     that land does not enclose is refused.
@@ -686,6 +715,8 @@ def _land_from_mask(
     guard[:, [0, -1]] = True
     shore = distance_from(guard, margin, octagonal=True) < margin
     del guard
+    if contact is not None:
+        shore &= ~contact
     wanted = drawn & domain
     land = wanted & ~shore
     asked, kept = int(np.count_nonzero(wanted)), int(np.count_nonzero(land))
@@ -778,6 +809,33 @@ def _centre_lift(guard: NDArray[np.bool_], permille: int) -> NDArray[np.int32] |
     return (smooth * CENTRE_LIFT * permille // (PERMILLE * PERMILLE)).astype(np.int32)
 
 
+@dataclass(frozen=True, slots=True, eq=False)
+class _Pull:
+    """The shores the land is pulled towards: the distance of every pixel from the nearest of them
+    (``near``, no more than ``reach``), and how close to them the coast ramp holds no land off."""
+
+    near: NDArray[np.int32]
+    reach: int
+    free: int
+
+
+def _pull(
+    sites: Sequence[NDArray[np.bool_]], domain: NDArray[np.bool_], settings: NewWorldSettings
+) -> _Pull | None:
+    """The pull of ``sites`` on the land of ``domain``; None when there is no site in it."""
+    wanted = np.zeros_like(domain)
+    for site in sites:
+        wanted |= site & domain
+    if not wanted.any():
+        return None
+    reach = SITE_REACH_FEATURES * settings.feature_px
+    return _Pull(
+        distance_from(wanted, reach, octagonal=True),
+        reach,
+        settings.coast_margin_px + SITE_FREE_LOCATIONS * settings.location_px,
+    )
+
+
 def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and the ramp.
     domain: NDArray[np.bool_],
     guard: NDArray[np.bool_],
@@ -788,6 +846,7 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
     settings: NewWorldSettings,
     budget_px: int | None = None,
     contact: NDArray[np.int32] | None = None,
+    pull: _Pull | None = None,
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.int32]]:
     """Lower the relief over a ramp from the guard and keep the land budget.
 
@@ -803,6 +862,8 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
     shore = edge < settings.coast_margin_px
     if contact is not None:
         shore &= contact > settings.coast_margin_px
+    if pull is not None:
+        shore &= pull.near + offset > pull.free
     height, width = (int(size) for size in edge.shape)
     elevation = np.empty((height, width), dtype=np.int32)
     lift = _centre_lift(guard, settings.centre_permille)
@@ -816,7 +877,16 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
             # retained terrain. The same density field still decides if it reaches.
             fade = np.minimum(contact[rows] - 1, ramp).clip(0)
             penalty = penalty * (ramp + fade) // (2 * ramp)
+        near = None if pull is None else pull.near[rows].astype(np.int64)
+        if pull is not None and near is not None:
+            # the zone's edge wobbles with the coast ramp's, so it is no octagon's straight side
+            held = np.clip(near + offset[rows] - pull.free, 0, ramp)
+            penalty = penalty * (held * PERMILLE // ramp) // PERMILLE
         elevation[rows] = (relief[rows] - np.maximum(0, penalty)).astype(np.int32)
+        if pull is not None and near is not None:
+            unit = (pull.reach - np.minimum(near, pull.reach)) * PERMILLE // pull.reach
+            smooth = unit * unit * (3 * PERMILLE - 2 * unit) // (PERMILLE * PERMILLE)
+            elevation[rows] += (smooth * SITE_LIFT // PERMILLE).astype(np.int32)
         if lift is not None:
             blocks = lift[first // CENTRE_STEP : -(-rows.stop // CENTRE_STEP)]
             spread = np.repeat(np.repeat(blocks, CENTRE_STEP, axis=0), CENTRE_STEP, axis=1)
@@ -958,6 +1028,7 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
     whole: NDArray[np.bool_] | None = None,
     keep_seas: bool = False,
     random_landing: bool = False,
+    reach: int | None = None,
 ) -> Approach | None:
     """Raise a land bridge from a seeded shore to the continent: a bent, swelling ridge of land.
 
@@ -970,6 +1041,8 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
     The sites of ``interface`` are tried in the order of their distance from the continent
     (the largest land) and a seeded jitter. On the Arabian shore, the seed instead orders sites
     along the full frontier and varies the width. The first feasible bridge is made.
+
+    With ``reach`` only sites within that many pixels of the continent are tried.
     """
     step = max(8, settings.location_px // 2)
     sites = np.argwhere(interface & domain)
@@ -999,6 +1072,8 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
             i,
         ),
     )
+    if reach is not None:
+        candidates = [index for index in candidates if int(distance[index]) <= reach]
     ground = _BridgeGround(land, domain, shore, interface, continent, outside_land, settings, scale)
     if whole is not None:
         open_water = _touching_open_sea(whole, outside_land)
@@ -1274,7 +1349,12 @@ def _regional_approaches(  # noqa: PLR0913 - coastal construction inputs.
     outside_land: NDArray[np.bool_] | None,
     settings: NewWorldSettings,
     seed: int,
+    algorithm: int = epoch.CURRENT,
 ) -> tuple[tuple[Approach, ...], tuple[int, int] | None]:
+    # From ``epoch.NATURAL_LINKS`` a link the seed may make or not is made only where it is short.
+    optional = (
+        OPTIONAL_LINK_LOCATIONS * settings.location_px if algorithm >= epoch.NATURAL_LINKS else None
+    )
     links: list[Approach] = []
     if interface is not None:
         approach = _land_approach(
@@ -1306,6 +1386,7 @@ def _regional_approaches(  # noqa: PLR0913 - coastal construction inputs.
             scale=700 + SplitMix64(key).below(1101),
             whole=domain,
             random_landing=True,
+            reach=None if arabian.required else optional,
         )
         if approach is not None:
             links.append(approach)
@@ -1343,6 +1424,7 @@ def _regional_approaches(  # noqa: PLR0913 - coastal construction inputs.
             scale=BRIDGE_LANDING_SCALE,
             whole=domain,
             keep_seas=True,
+            reach=optional,
         )
         if approach is not None:
             links.append(approach)
@@ -1861,6 +1943,7 @@ def _first_land(  # noqa: PLR0913, PLR0917 - the domain, seed, settings and the 
     lakes: NDArray[np.bool_] | None = None,
     *,
     outside_land: NDArray[np.bool_] | None = None,
+    sites: Sequence[NDArray[np.bool_]] = (),
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_]]:
     """Land, ocean and lake masks of the domain: drawn, kept from a sketch or made now."""
     if drawn is None and lakes is not None:
@@ -1882,7 +1965,9 @@ def _first_land(  # noqa: PLR0913, PLR0917 - the domain, seed, settings and the 
             message = "The kept land stage does not fit the domain"
             raise ValueError(message)
         return stage
-    land, ocean, lakes, _ = land_stage(domain, seed, settings, template, outside_land=outside_land)
+    land, ocean, lakes, _ = land_stage(
+        domain, seed, settings, template, outside_land=outside_land, sites=sites
+    )
     return land, ocean, lakes
 
 
@@ -1906,6 +1991,19 @@ class FinishedLand:
     landing: tuple[int, int] | None
 
 
+def _required_sites(
+    land_interface: NDArray[np.bool_] | None,
+    arabian: ArabianApproach | None,
+    iberia_interface: NDArray[np.bool_] | None,
+) -> list[NDArray[np.bool_]]:
+    """The retained shores the continent must reach, the one to lay it against first: Asia at the
+    original border, Iberia, the Arabian shore when it is required."""
+    sites = [land_interface, iberia_interface]
+    if arabian is not None and arabian.required:
+        sites.append(arabian.interface)
+    return [site for site in sites if site is not None and site.any()]
+
+
 def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world``.
     domain: NDArray[np.bool_],
     *,
@@ -1924,6 +2022,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
     on_placed: Callable[[tuple[tuple[int, int], ...]], None] | None = None,
+    algorithm: int = epoch.CURRENT,
 ) -> FinishedLand:
     """The land, sea and lakes of ``generate_new_world`` with the same inputs, and no more: the
     first land, the island groups placed, the ocean islands, the regional approaches, the
@@ -1949,6 +2048,11 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
         template,
         lakes_drawn,
         outside_land=outside_land if arabian is None else None,
+        sites=(
+            _required_sites(land_interface, arabian, iberia_interface)
+            if algorithm >= epoch.NATURAL_LINKS
+            else ()
+        ),
     )
     del land_domain
     whole = domain
@@ -1981,6 +2085,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
         outside_land=outside_land,
         settings=settings,
         seed=seed,
+        algorithm=algorithm,
     )
     land, ocean, _ = pinch(land, ocean, shore)
     # Narrowing can detach a small pocket from the ocean. Classify the finished coasts,
@@ -2083,6 +2188,7 @@ def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
         island_sites=island_sites,
         reserve_north=reserve_north,
         on_placed=on_placed,
+        algorithm=algorithm,
     )
     whole, domain, moves = coasts.whole, coasts.domain, coasts.moves
     land, ocean, lakes = coasts.land, coasts.ocean, coasts.lakes

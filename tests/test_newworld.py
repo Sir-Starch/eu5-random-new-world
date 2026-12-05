@@ -197,6 +197,27 @@ def test_required_asian_approach_stays_playable_through_the_generated_land() -> 
     assert np.all(world.labels[asia] == -1)
 
 
+def test_land_is_pulled_to_a_shore_it_must_join_and_keeps_its_share() -> None:
+    domain = np.zeros((300, 520), dtype=bool)
+    domain[18:282, 16:388] = True
+    shore = np.zeros_like(domain)
+    shore[175:196, 387] = True
+    settings = replace(SMALL, feature_px=140, land_permille=310, wasteland_permille=0)
+    gaps: list[tuple[int, int]] = []
+    for seed in (3, 4, 5, 6):
+        plain = land_stage(domain, seed, settings)[0]
+        pulled = land_stage(domain, seed, settings, sites=[shore])[0]
+        plain_gap = int(distance_from(plain, 400, octagonal=True)[shore].min())
+        pulled_gap = int(distance_from(pulled, 400, octagonal=True)[shore].min())
+        gaps.append((plain_gap, pulled_gap))
+        assert (
+            abs(int(np.count_nonzero(pulled)) - int(np.count_nonzero(plain)))
+            <= int(np.count_nonzero(plain)) * 25 // 100
+        )
+    assert all(pulled <= 1 for _, pulled in gaps)
+    assert any(plain > 4 * SMALL.location_px for plain, _ in gaps)
+
+
 def _longest_straight(mask: NDArray[np.bool_], *, band: int, gap: int = 2, step: int = 3) -> int:
     """The longest stretch of set pixels of ``mask`` that lies within a ``band``-pixel wide strip
     along some line, at any angle (every ``step`` degrees), without a break over ``gap``."""

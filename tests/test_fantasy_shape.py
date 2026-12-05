@@ -287,6 +287,46 @@ def test_a_fitted_land_holds_no_more_than_its_share_and_a_land_that_fits_nowhere
         _ = fantasy_shape.fit(closed, land, margin=12)
 
 
+def _shore_site(blocked: NDArray[np.bool_], rows: slice) -> NDArray[np.bool_]:
+    """The open pixels beside the blocked area in ``rows``: a shore that land must meet."""
+    beside = distance_from(blocked, 2, octagonal=True) == 1
+    site = np.zeros_like(blocked)
+    site[rows] = beside[rows] & ~blocked[rows]
+    return site
+
+
+def test_a_land_that_must_meet_a_shore_lies_against_it_and_keeps_its_margin_elsewhere() -> None:
+    height, width, margin = 500, 900, 12
+    blocked = _room(height, width)
+    land = _mask()
+    site = _shore_site(blocked, slice(380, 420))
+    free = fantasy_shape.fit(blocked, land, margin=margin)
+    placed = fantasy_shape.fit(blocked, land, margin=margin, sites=[site], open_px=260)
+    gap_free = int(
+        distance_from(_laid_whole(land, (height, width), free) & ~blocked, 900)[site].min()
+    )
+    laid = _laid_whole(land, (height, width), placed) & ~blocked
+    gap = int(distance_from(laid, 900)[site].min())
+    assert gap <= margin
+    assert gap < gap_free
+    # Beyond the reach of the site the land keeps off the shore as it does without one.
+    far = distance_from(site, 400, octagonal=True) > 260 + 40
+    rows, columns = np.nonzero(laid & far)
+    edge = distance_from(blocked, 4 * margin, octagonal=True)[rows, columns]
+    assert int(edge.min()) > margin
+
+
+def test_a_land_that_cannot_meet_its_shore_is_laid_where_it_fits() -> None:
+    height, width, margin = 500, 900, 12
+    blocked = _room(height, width)
+    land = _mask()
+    # a site on the canvas's frame, where no part of a land can stand clear of it
+    frame = np.zeros_like(blocked)
+    frame[2, 400:450] = True
+    placed = fantasy_shape.fit(blocked, land, margin=margin, sites=[frame], open_px=40)
+    assert placed == fantasy_shape.fit(blocked, land, margin=margin)
+
+
 def test_the_fantasy_world_types_land_is_the_fantasy_land_uncut(
     mask: NDArray[np.bool_],
 ) -> None:

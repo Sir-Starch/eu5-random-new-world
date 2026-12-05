@@ -172,6 +172,9 @@ DAWN_OF_DISCOVERY: Final[int] = (
 )
 FANTASY_LANDS: Final[int] = 65  # 1.4.0: a continent's land may take an invented fantasy shape.
 CUSTOM_WORDS: Final[int] = 65  # 1.4.0: the player's name lists and marks on single locations.
+NATURAL_LINKS: Final[int] = (
+    65  # 1.4.0: a land the continent must join lies against it; optional links are short.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -202,6 +205,7 @@ SWITCHES: Final[dict[str, int]] = {
     "DAWN_OF_DISCOVERY": DAWN_OF_DISCOVERY,
     "FANTASY_LANDS": FANTASY_LANDS,
     "CUSTOM_WORDS": CUSTOM_WORDS,
+    "NATURAL_LINKS": NATURAL_LINKS,
 }
 
 

@@ -2,6 +2,29 @@
 
 ## Unreleased
 
+- **A continent that must join Asia or Iberia lies against it (epoch 65).** With **Require a
+  land connection to Asia**, **Require a connection at the original land border** or **Require
+  the land connection to Iberia**, the land used to lie wherever the noise put it and a bridge
+  crossed the sea from there: a worm of up to 57 locations, or a straight ridge. Now the shore
+  draws the land to itself when it is made: a noise land is lifted towards the shore and no coast
+  margin holds it off the shore, so the continent's mass forms beside Asia or Iberia, and the
+  Fantasy continent is laid with its coast against the shore and may reach it. A bridge is left
+  only for the last locations: of 63 bridges measured (the noise worlds and the Fantasy continent,
+  four seeds each, joining Asia, Iberia or both) 55 are no length at all and the longest is 3.3
+  locations. The price is size for the Fantasy continent: about two thirds to the whole of its
+  usual side when it is pressed against the shore. A landing
+  the seed may add (the Arabian one beside the original border, a strait's) is made only where the
+  continent is within 3 locations of the shore, in every Africa of epoch 65, whatever it must join:
+  a seed whose continent lies farther leaves it separated by sea, as the option allows, instead of
+  a worm. Worlds of epoch 64 and earlier, and worlds without Africa, are byte for byte unchanged.
+
+- **Continent sketches are larger and show their progress.** The sketches fill the window's middle
+  in as many columns as make them largest. Each shows its share while it is made, and for several
+  continents the map as far as it is done; a sketch that is finished can be chosen or queued while
+  the others are still made, and **Cancel** keeps the finished ones. The six Fantasy masks are made
+  in the order of the sketches' numbers, so the first is ready long before the last. The classic
+  window's sketch dialog is larger. No world byte changes.
+
 - **Your own names and raw materials (epoch 65).** The **World** tab has a **Your names and
   marks** section: a list of names for each of locations, provinces, areas and regions, one name on
   each line (or imported from a text file), which the peoples draw first before the generator

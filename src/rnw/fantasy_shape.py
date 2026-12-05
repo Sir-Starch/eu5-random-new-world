@@ -50,7 +50,7 @@ from rnw.rng import derive_seed
 from rnw.topology import distance_from, euclidean_distance, label_components
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Generator
+    from collections.abc import Callable, Generator, Sequence
 
     from numpy.typing import NDArray
 
@@ -87,6 +87,19 @@ PLATEAU_TOLERANCE: Final[int] = NOISE_SCALE // 1024
 FIT_BLOCK: Final[int] = 8
 FIT_POSITIONS: Final[int] = 24
 FIT_CHUNK: Final[int] = 32
+# A continent that must meet retained land (Asia at Sinai, Iberia) is laid with its own coast
+# against it, not far off and joined by a long bridge (``fit`` with ``sites``): the mask's land
+# blocks stand at up to TOUCH_POINTS places of the site, and within CONTACT_LOCATIONS locations
+# (and the coast margin) of it the land may reach the retained shore.
+TOUCH_POINTS: Final[int] = 8
+# The land that stands at the site is a piece of the continent, not a spit or an islet: its
+# anchors are the pixels of its largest part, ANCHOR_DEPTH mask pixels inside the coast, at most
+# ANCHOR_PIXELS of them (evenly along the land).
+ANCHOR_DEPTH: Final[int] = 1
+ANCHOR_PIXELS: Final[int] = 400
+# The distance a site's nearness is measured to: farther than any canvas is wide.
+_FAR: Final[int] = 1 << 14
+CONTACT_LOCATIONS: Final[int] = 18
 # The masks kept made in this process (a sketch's land, then its world's, ask for the same one).
 KEPT_MASKS: Final[int] = 8
 # A land sketch, drawn at an eighth of the map, lays the cascade's first stages only (256 px, a
@@ -327,8 +340,135 @@ def _centres(top: int, bottom: int, left: int, right: int) -> NDArray[np.int64]:
     return np.array(places, dtype=np.int64)
 
 
-def fit(
-    blocked: NDArray[np.bool_], land: NDArray[np.bool_], *, margin: int = 0, most_px: int = 0
+def contact_px(margin: int, location_px: int) -> int:
+    """How far from a site that must be met (``fit``'s ``sites``) the land may reach the retained
+    shore: the coast margin and ``CONTACT_LOCATIONS`` locations."""
+    return margin + CONTACT_LOCATIONS * location_px
+
+
+def contact_zone(sites: Sequence[NDArray[np.bool_]], reach: int) -> NDArray[np.bool_]:
+    """The pixels within ``reach`` of any of ``sites``, where land may come up to the shore."""
+    wanted = sites[0].copy()
+    for site in sites[1:]:
+        wanted |= site
+    return distance_from(wanted, reach, octagonal=True) < reach
+
+
+def _anchors(site: NDArray[np.bool_]) -> NDArray[np.int64]:
+    """Up to ``TOUCH_POINTS`` pixels of ``site``, evenly along it in reading order."""
+    points = np.argwhere(site).astype(np.int64)
+    if not len(points):
+        message = "A site the fantasy land must meet has no pixel"
+        raise FantasyShapeError(message)
+    chosen = np.unique(np.linspace(0, len(points) - 1, TOUCH_POINTS).astype(np.int64))
+    return points[chosen]
+
+
+def _land_anchors(land: NDArray[np.bool_]) -> NDArray[np.int64]:
+    """The pixels of the mask's land that stand at a site, in halves of a mask pixel from its
+    corner (rows, columns): those of its largest part, ``ANCHOR_DEPTH`` inside the coast, or its
+    own pixels if none lies so deep; ``ANCHOR_PIXELS`` of them at most, evenly."""
+    parts = label_components(land.astype(np.int32))
+    sizes = np.bincount(parts[land], minlength=int(parts.max()) + 1)
+    large = land & (parts == int(np.argmax(sizes)))
+    inside = large & (distance_from(~land, ANCHOR_DEPTH + 1) > ANCHOR_DEPTH)
+    points = np.argwhere(inside if inside.any() else large).astype(np.int64)
+    chosen = np.unique(np.linspace(0, len(points) - 1, ANCHOR_PIXELS).astype(np.int64))
+    return 2 * points[chosen] + 1
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class _Search:
+    """What a fit looks at: how far every pixel is from the blocked ones, the zone of the sites
+    (where a block meets the retained shore and keeps nothing off) and the canvas's size."""
+
+    room: NDArray[np.int32]
+    zone: NDArray[np.bool_] | None
+    height: int
+    width: int
+
+    def clear(
+        self,
+        centres: NDArray[np.int64],
+        offsets: tuple[NDArray[np.int64], NDArray[np.int64]],
+        need: int,
+    ) -> tuple[NDArray[np.bool_], NDArray[np.int64], NDArray[np.int64]]:
+        """Which of ``centres`` have every block clear (``need`` from the blocked pixels and the
+        frame, or within the zone), and the places of the blocks."""
+        rows = centres[:, :1] + offsets[0][None, :]
+        columns = centres[:, 1:] + offsets[1][None, :]
+        # clear of the frame as of a blocked pixel: the frame's distance is a straight line's
+        on = (
+            (rows > need)
+            & (rows < self.height - 1 - need)
+            & (columns > need)
+            & (columns < self.width - 1 - need)
+        )
+        clear = np.zeros(rows.shape, dtype=np.bool_)
+        clear[on] = self.room[rows[on], columns[on]] > need
+        if self.zone is not None:
+            # a block within reach of a site meets the retained shore, which keeps nothing off
+            clear[on] |= self.zone[rows[on], columns[on]]
+        return clear.all(axis=1), rows, columns
+
+
+@dataclass(frozen=True, slots=True, eq=False)
+class _Touch:
+    """How a land is laid against the shores it must meet: the places of the first shore, the
+    pixels of the mask's land that stand there, how near every pixel is to each shore and the
+    middle of the open canvas."""
+
+    places: NDArray[np.int64]
+    pixels: NDArray[np.int64]
+    nearness: tuple[NDArray[np.int32], ...]
+    middle: NDArray[np.int64]
+
+
+def _touching(  # noqa: PLR0913, PLR0917 - the search, the shores, the blocks, the clearance and the sizes.
+    search: _Search,
+    touch: _Touch,
+    offsets: tuple[NDArray[np.int64], NDArray[np.int64]],
+    need: int,
+    side: int,
+    size: int,
+) -> Placement | None:
+    """The centre at which a pixel of the mask's land (``size`` pixels wide, laid ``side`` wide)
+    stands on a place of the first shore and every block is clear, that of them nearest all the
+    shores, then the middle; None if no such centre is clear."""
+    pixel_offsets = np.stack(
+        [
+            touch.pixels[:, 0] * side // (2 * size) - side // 2,
+            touch.pixels[:, 1] * side // (2 * size) - side // 2,
+        ],
+        axis=1,
+    )
+    stood = touch.places[:, None, :] - pixel_offsets[None, :, :]
+    centres = np.unique(stood.reshape(-1, 2), axis=0)
+    away = ((centres - touch.middle[None, :]) ** 2).sum(axis=1)
+    centres = centres[np.lexsort((centres[:, 1], centres[:, 0], away))]
+    best: tuple[int, int, int, int] | None = None
+    for first in range(0, len(centres), FIT_CHUNK):
+        chunk = centres[first : first + FIT_CHUNK]
+        fits, rows, columns = search.clear(chunk, offsets, need)
+        for index in np.flatnonzero(fits):
+            on = (rows[index] >= 0) & (rows[index] < search.height) & (columns[index] >= 0)
+            on &= columns[index] < search.width
+            gap = sum(
+                int(near[rows[index][on], columns[index][on]].min()) for near in touch.nearness
+            )
+            if best is None or (gap, first + int(index)) < best[:2]:
+                best = (gap, first + int(index), int(chunk[index][0]), int(chunk[index][1]))
+    return None if best is None else Placement(best[2], best[3], side)
+
+
+def fit(  # noqa: PLR0913 - one search: the bounds, the sizes, the places, the sites.
+    blocked: NDArray[np.bool_],
+    land: NDArray[np.bool_],
+    *,
+    margin: int = 0,
+    most_px: int = 0,
+    sites: Sequence[NDArray[np.bool_]] = (),
+    open_px: int = 0,
 ) -> Placement:
     """The largest placement of the mask ``land`` on the canvas of ``blocked`` at which none of its
     land lies on or within ``margin`` pixels of a ``blocked`` pixel or of the canvas's frame, and it
@@ -340,6 +480,13 @@ def fit(
     half-diagonal on the canvas. The side is found by halving between an eighth of the open
     bounds and the largest the bounds and ``most_px`` allow, the centre among ``FIT_POSITIONS``
     by ``FIT_POSITIONS`` places across the bounds. A land that fits nowhere is refused.
+
+    With ``sites`` (the shores of retained land that the continent must meet) the land is laid
+    against them. A block within ``open_px`` of a site need not keep clear of the blocked pixels;
+    the centres tried are those that stand a pixel of the land's largest part (``ANCHOR_DEPTH``
+    inside its coast) on a place of the first site; of those that fit, the one nearest all the
+    sites, then the one nearest the middle, is taken. A land that cannot meet the first site at
+    any size is placed as without sites.
     """
     height, width = (int(size) for size in blocked.shape)
     top, bottom, left, right = _bounds(~blocked)
@@ -364,34 +511,45 @@ def fit(
         return (FIT_BLOCK + 2) * side * 781 // (size * 1000) + 2
 
     reach = margin + clearance(max(largest, smallest)) + 1
-    room = distance_from(blocked, reach, octagonal=True)
     centres = _centres(top, bottom, left, right)
+    search = _Search(
+        distance_from(blocked, reach, octagonal=True),
+        contact_zone(sites, open_px) if sites else None,
+        height,
+        width,
+    )
+    touch = (
+        _Touch(
+            _anchors(sites[0]),
+            _land_anchors(land),
+            tuple(distance_from(site, _FAR, octagonal=True) for site in sites),
+            np.array([(top + bottom) // 2, (left + right) // 2], dtype=np.int64),
+        )
+        if sites
+        else None
+    )
 
     def found(side: int) -> Placement | None:
         checkpoint()
         need = margin + clearance(side)
-        offset_rows = centre_rows * side // (2 * size) - side // 2
-        offset_columns = centre_columns * side // (2 * size) - side // 2
+        offsets = (
+            centre_rows * side // (2 * size) - side // 2,
+            centre_columns * side // (2 * size) - side // 2,
+        )
+        if touch is not None:
+            return _touching(search, touch, offsets, need, side, size)
         for first in range(0, len(centres), FIT_CHUNK):
             chunk = centres[first : first + FIT_CHUNK]
-            rows = chunk[:, :1] + offset_rows[None, :]
-            columns = chunk[:, 1:] + offset_columns[None, :]
-            # clear of the frame as of a blocked pixel: the frame's distance is a straight line's
-            on = (
-                (rows > need)
-                & (rows < height - 1 - need)
-                & (columns > need)
-                & (columns < width - 1 - need)
-            )
-            clear = np.zeros(rows.shape, dtype=np.bool_)
-            clear[on] = room[rows[on], columns[on]] > need
-            fits = np.flatnonzero(clear.all(axis=1))
+            fits = np.flatnonzero(search.clear(chunk, offsets, need)[0])
             if len(fits):
                 row, column = chunk[int(fits[0])]
                 return Placement(int(row), int(column), side)
         return None
 
     best = found(smallest)
+    if best is None and sites:
+        # no site can be met: the land lies where it fits, and a bridge reaches the site
+        return fit(blocked, land, margin=margin, most_px=most_px)
     if best is None or smallest > largest:
         raise FantasyShapeError(say("fantasy.no_room"))
     low, high = smallest, largest
@@ -406,19 +564,33 @@ def fit(
 
 
 def whole_land(
-    domain: NDArray[np.bool_], seed: int, settings: NewWorldSettings
+    domain: NDArray[np.bool_],
+    seed: int,
+    settings: NewWorldSettings,
+    sites: Sequence[NDArray[np.bool_]] = (),
 ) -> NDArray[np.bool_]:
     """The land of the Fantasy world type: the fantasy land of the continent's ``seed`` itself, as
     large as fits the ``domain`` a coast margin from its edge (``fit``), holding at most the
     world's land share (``land_permille``, the location budget's bound), and nothing of it cut:
-    the first of its fantasy lands that stands clear of its own picture's frame (``whole_draw``)."""
+    the first of its fantasy lands that stands clear of its own picture's frame (``whole_draw``).
+
+    ``sites`` are the shores of retained land the continent must meet (Asia at Sinai, Iberia):
+    the land is laid against the first of them, and where it lies within ``contact_px`` of one
+    it reaches the retained shore, so that a short bridge, if any, joins the rest."""
     land = mask_land(seed, draft=_drafting.get(), draw=whole_draw(seed))
     if not clear_of_frame(land, 1):
         raise FantasyShapeError(say("fantasy.cut"))
     guard = ~domain
     guard[:, [0, -1]] = True
     most = int(np.count_nonzero(domain)) * settings.land_permille // PERMILLE
-    placement = fit(guard, land, margin=settings.coast_margin_px, most_px=most)
+    placement = fit(
+        guard,
+        land,
+        margin=settings.coast_margin_px,
+        most_px=most,
+        sites=[site & domain for site in sites],
+        open_px=contact_px(settings.coast_margin_px, settings.location_px),
+    )
     del guard
     return _laid_land(
         _signed_distance(land, 2), (int(domain.shape[0]), int(domain.shape[1])), placement

@@ -50,6 +50,36 @@ along the Arabian shore. In settings these are `require_asia_connection` and
 `require_vanilla_asia_connection`. Both default to on with **Keep Mamluks**. The
 Sultanate of Damascus defaults to the optional mode.
 
+**The land forms against the shore it must join** (epoch 65, `NATURAL_LINKS`). A required link
+(the original border, Iberia, or the Arabian shore when it is required without the original
+border) is no longer made by a bridge across the sea from land that lies wherever the noise put it:
+that was a worm of up to 57 locations, or a straight ridge, in every world type measured (noise
+presets and the Fantasy continent, seeds 1000, 1007, 1014, 1021). Instead the
+shore *pulls* the land at construction. `finished_land` hands the required shores (`_required_sites`:
+the original border first, then Iberia, then the Arabian one) to the first land. A noise land
+(`newworld._Pull`) is lifted by up to `SITE_LIFT` elevation units that fall smoothly to nothing
+`SITE_REACH_FEATURES` land scales from the shore, and the coast ramp does not hold it off the
+domain's edge within `SITE_FREE_LOCATIONS` locations of it; the land share does not change, only where
+the land lies, so the continent's mass forms beside Asia or Iberia. The Fantasy continent's mask
+(`fantasy_shape.fit` with `sites`) cannot be pulled, so it is moved: its largest part's pixels
+are tried at up to `TOUCH_POINTS` places of the first shore (the centres are those that stand a
+pixel of the land, `ANCHOR_DEPTH` inside its coast, on the shore), the land may reach the retained
+coast within `CONTACT_LOCATIONS` locations of a shore (a block there need not keep its coast margin),
+and the largest size at which some such place fits is taken, the one nearest the other required
+shores then the middle of the open canvas. A mask that cannot meet its shore at any size is laid
+where it fits and a bridge reaches the shore as before. The price is size: a mask pressed to a
+corner of the canvas is about two thirds to the whole of the size it has in the middle (six seeds), and a land the
+shore's coast is concave to (Sinai) loses the most. The land bridge stays as the guarantee, and in
+the worlds measured (seeds 1000, 1007, 1014, 1021; every bridge counted, of a required link or
+a landing the seed made) 42 of 44 in the noise presets are no length at all (the others 0.8
+locations), and 13 of 19 in the Fantasy continent (the longest 3.3; a composed sketch of another
+seed had one of 6.2). The links the seed may make or not (the Arabian landing beside the original
+border, a strait's landing) are made only where the continent lies within `OPTIONAL_LINK_LOCATIONS`
+locations of the shore, in every Africa of epoch 65 (so a world that must join neither changes too,
+its far landings dropped, 1376 px and more in the worlds measured): farther, they were the longest
+worms, and the continent stays separated by sea, as the option "Require a land connection to
+Asia" being off allows.
+
 A bridge starts at a seeded site and reaches the main generated land by routing
 over a noisy landscape (`land_bridge.py`). Waypoints bend its axis, and its
 width and irregular edges vary with the seed. A candidate must connect both

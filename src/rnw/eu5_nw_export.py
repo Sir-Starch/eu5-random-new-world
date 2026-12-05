@@ -5054,6 +5054,7 @@ class ContinentLand:
     land_interface: NDArray[np.bool_] | None
     iberia_interface: NDArray[np.bool_] | None = None
     arabian: ArabianApproach | None = None
+    algorithm: int = epoch.CURRENT
 
 
 def regional_land_inputs(  # noqa: PLR0913 - the map, the domain and what shapes its land.
@@ -5090,6 +5091,7 @@ def regional_land_inputs(  # noqa: PLR0913 - the map, the domain and what shapes
         )
         if name == "africa"
         else None,
+        algorithm,
     )
 
 
@@ -5187,6 +5189,7 @@ def regional_coasts(domain: Domain, inputs: ContinentLand) -> FinishedLand:
         strait=domain.strait,
         island_sites=domain.island_sites,
         reserve_north=domain.north_water_rows,
+        algorithm=inputs.algorithm,
     )
 
 

@@ -1088,9 +1088,12 @@ def test_the_plan_grows_from_the_anchors_and_is_the_same_beyond_their_reach() ->
     assert np.array_equal(sea[:, :8], graded[:, :8])
 
 
-def _beside_retained_land(algorithm: int, retained: int | None) -> NewWorld:
+def _beside_retained_land(
+    algorithm: int, retained: int | None, *, land_permille: int = 420
+) -> NewWorld:
     """A land whose east shore meets a retained patch of locations of ``retained`` pixels each
-    along a land interface, made as the epoch ``algorithm`` makes it."""
+    along a land interface, made as the epoch ``algorithm`` makes it. From epoch 65 the land forms
+    against the shore it must join, so a larger ``land_permille`` is what makes it reach far."""
     domain = np.zeros((400, 1100), dtype=bool)
     domain[18:382, 16:760] = True
     patch = np.zeros_like(domain)
@@ -1104,7 +1107,7 @@ def _beside_retained_land(algorithm: int, retained: int | None) -> NewWorld:
         min_cell_px=30,
         wasteland_permille=0,
         feature_px=300,
-        land_permille=420,
+        land_permille=land_permille,
     )
     return generate_new_world(
         domain,
@@ -1144,30 +1147,34 @@ def test_cells_beside_retained_land_grow_from_its_locations_from_epoch_65_only()
     # no epoch has any, as in a land beside a retained neighbour that has none.
     older = _beside_retained_land(epoch.CONTACT_SIZES - 1, retained)
     assert np.array_equal(older.labels, ignored.labels)
-    # The sea is cut another way from epoch 65 (``CLEAN_SEAS``): compare the land alone.
-    kept = _land_partition(ignored)
-    assert np.array_equal(_land_partition(_beside_retained_land(epoch.CONTACT_SIZES, None)), kept)
+    # The sea is cut another way from epoch 65 (``CLEAN_SEAS``), and the land forms against the
+    # shore it must join (``NATURAL_LINKS``): compare the land of epoch 65 alone.
+    base = _beside_retained_land(epoch.CONTACT_SIZES, None)
+    kept = _land_partition(base)
     # Locations much larger than the plan's cells do not bind it.
     huge = _beside_retained_land(epoch.CONTACT_SIZES, 10**7)
     assert np.array_equal(_land_partition(huge), kept)
     graded = _beside_retained_land(epoch.CONTACT_SIZES, retained)
-    # The cell that met the patch was ten times the size of its locations, and now they are
-    # cells within a few times it, as the neighbours of vanilla's locations are.
-    before = _px_of_cells_touching(ignored, slice(120, 280), 759)
+    # The cell that met the patch was nearly ten times the size of its locations, and now they
+    # are cells within a few times it, as the neighbours of vanilla's locations are.
+    before = _px_of_cells_touching(base, slice(120, 280), 759)
     after = _px_of_cells_touching(graded, slice(120, 280), 759)
     assert before
-    assert min(before) >= 10 * retained
+    assert min(before) >= 9 * retained
     assert after[len(after) // 2] <= 3 * retained
     assert len(after) > len(before)
     # The land has a few cells more, the smaller ones beside the patch.
     assert sum(kind is CellClass.LAND for kind in graded.classes) > sum(
-        kind is CellClass.LAND for kind in ignored.classes
+        kind is CellClass.LAND for kind in base.classes
     )
 
 
 def test_the_land_beyond_the_reach_of_retained_land_keeps_its_cells() -> None:
-    ignored = _beside_retained_land(epoch.CONTACT_SIZES, None)
-    graded = _beside_retained_land(epoch.CONTACT_SIZES, 600)
+    # A land that is mostly land, so that though it forms against the patch (epoch 65) it lies far
+    # from it too.
+    ignored = _beside_retained_land(epoch.CONTACT_SIZES, None, land_permille=800)
+    graded = _beside_retained_land(epoch.CONTACT_SIZES, 600, land_permille=800)
+    assert not np.array_equal(ignored.labels, graded.labels)
     # The plan narrows within some two hundred pixels of the patch, and the cells beyond four
     # hundred of it are the cells the land had: not the pixels, which the growth competes for
     # (a cell sped up or slowed by a neighbour), but as near as makes no difference.
@@ -1182,7 +1189,7 @@ def test_the_land_beyond_the_reach_of_retained_land_keeps_its_cells() -> None:
         union = int(mask.sum()) + int(np.count_nonzero(graded.labels == best)) - shared
         assert shared * 10 >= union * 9
         kept += 1
-    assert kept >= 5
+    assert kept >= 8
 
 
 def test_the_sizes_of_retained_locations_must_cover_the_retained_land() -> None:
