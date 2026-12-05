@@ -6,6 +6,28 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-06, **1.4.0 development / epoch 65 — no slits of sea where the land joins the shore, and a sketch bar that follows the work** (914b47a, 332715b).
+[V-EXEC] Installed `rnw_exp_world_r45u5dbizd` (a new folder; the 16 mods already there, the profile's
+other files, saves and playsets were not touched; checked by hash) for EU5 1.4.9 / build 26655995: the
+land and settings of `rnw_exp_world_fwxslh6pwf` (Fantasy world type, America generated, Africa and
+Oceania Fantasy continents, seed 1007) with the peoples drawn again, because that world's id and the id of
+its resources reroll are taken. 1 493 files; made by `rnw world CODE --data-dir ...` (no install) and
+installed with the staged script, the record copied into the native and Proton libraries and verified with
+`library.load_one`. Export invariants: 0 Old World contacts lost, 0 sea cells cut off, 0 land cells
+without port access. NOT GAME VALIDATED. The hub was built and installed with `update_local_hub.py` (window
+shell and bridge self-tests passed; the previous hub is retained in `.rnw-hub-backups`), so the window shows
+the sketch bar by time.
+
+What changed: water that no disc of 6 pixels fits in, within 12 pixels of both the land and the retained
+land, is land (`newworld._weld`); gulfs, straits and lakes stay. The pull zone's edge no longer ends at the
+coast margin's hard edge (Africa's noise land 8 s again, from 31 s). A sketch's share is by the time its
+parts take (the plan about 9 s, a continent 5 to 16 s). Measured on the final code (seeds 1000, 1007, 1014,
+1021, Africa alone, joining Asia, Iberia or both): of 107 bridges 93 have no length; the longest of the
+noise presets (four) is 1.2 locations, and the Fantasy continent has 10 of 19 without one and three of
+6.2, 8.5 and 11.9 (the same worlds on 981704e: 6.2, 8.5 and 11.9; the figure 3.3 there was not
+reproducible). Epoch 64 is unchanged: the hashes of the land and bridges of continents and archipelago,
+seeds 1000 and 1007, are equal to those of the code before.
+
 2026-12-05, **1.4.0 development / epoch 65 — a continent forms against the shore it must join** (981704e).
 [V-EXEC] Installed `rnw_exp_world_fwxslh6pwf` (a new folder; no other world, save, playset or
 preference was touched) for EU5 1.4.9 / build 26655995: the Fantasy world type with America generated and
