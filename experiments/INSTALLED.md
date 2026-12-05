@@ -2655,3 +2655,32 @@ year; they could never fire. [V-EXEC] They now start after the history ends (the
 unchanged); the same world code was regenerated and only `rnw_memory.txt` and the receipts were
 copied into the installed `kirnu5jagr`. In the working session the game logged no native with
 `invalid government type` and two native `Removing invalid policy` lines (one country).
+
+2026-12-05, **Kept African holdings take good islands across a strait** (source `5fbaefc`, pending
+epoch 65, 1.4.0 in development). [V-GAME] owner's report on world `rnw_exp_world_fwxslh6pwf`
+(seed 1007, Fantasy; Africa, America and Oceania): Morocco's 86 holdings were one land-joined stretch
+that wound a thin corridor into the interior while habitable islands nearer Iberia stayed free.
+[V-LOCAL] Read from the world's atlas and from its finished land graph (1,481 African locations,
+95 land stretches): the island of 10 locations 265 px from Iberia (mean penalty -98, one wet cell
+from Morocco's land) and several smaller ones were free; the old growth ordered every land location
+before any crossing, so it never reached them. [V-EXEC] A crossing is now a cost, not a tier (at most
+two wet cells, 300 penalty points each, three locations or more per island). On the same graph Morocco's
+mean habitability penalty falls from 518 to 92, its mean distance from the Iberian holdings from 860
+to 703 px, the corridor and the southern arc are gone, free cells of penalty 0 or less within two wet
+cells and nearer Iberia than its farthest holding fall from 8 to 1, and the worst holding's penalty
+from 2,949 to 843. The Mamluks (68 locations, one piece) and, with all three kept, Ethiopia, Kilwa
+and Mali come out exactly as before. The world is installed as a **resources reroll of the owner's
+code** (same land, same Africa; the owner's own world stays as it is), read back from its atlas: the
+same shape as the model. The world is not game-validated.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| Owner's seed-1007 world, resources rerolled | `rnw_exp_world_zzkjmoyopu` | `9695aace41000ae6565022c8407f88d6fcc2da46ba25e65e655cf1550347ac87` |
+
+[V-EXEC] Updated `rnw_exp_hub` to the same source (the Linux window binary is unchanged). Both
+offscreen Wine self-tests passed and the updater verified the installed files. The previous hub is
+retained in `.rnw-hub-backups/1.4.0-1796507854051921813`. The Windows wheel SHA-256 is
+`6a6ef40844c9affaafd29197a4174ba7f7525daf593f0823432aba701681c447`. Format, lint and strict types are
+clean and 4,288 Python tests passed (29 skipped); the Rust kernels are unchanged and were not rerun.
+The pending epoch-65 reference world and the frozen epoch-64 reference both reproduce byte for byte
+on EU5 1.4.9 (the reference worlds hold no kept African holdings, so the golden is unchanged).
