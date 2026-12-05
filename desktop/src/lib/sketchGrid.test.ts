@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { ASPECT, CARD_EXTRA, GAP, MIN_CARD, PAD, sketchGrid } from "./sketchGrid";
+import { ASPECT, CARD_EXTRA, GAP, MAX_CARD, MIN_CARD, PAD, sketchGrid } from "./sketchGrid";
 
 describe("sketchGrid", () => {
   it("fills a wide, tall pane with six sketches in two rows of three", () => {
@@ -28,7 +28,12 @@ describe("sketchGrid", () => {
     expect(sketchGrid(6, 200, 150)).toEqual({ columns: 1, card: MIN_CARD });
   });
 
-  it("lays one sketch out at the pane's size", () => {
+  it("lays one sketch out at the pane's size, up to the largest card", () => {
     expect(sketchGrid(1, 800, 600).columns).toBe(1);
+    expect(sketchGrid(1, 2000, 1500)).toEqual({ columns: 1, card: MAX_CARD });
+  });
+
+  it("puts a few sketches of the largest size side by side", () => {
+    expect(sketchGrid(2, 2000, 1500)).toEqual({ columns: 2, card: MAX_CARD });
   });
 });

@@ -270,6 +270,38 @@ def test_sketched_continents_stay_on_the_page_and_are_queued_one_by_one(
     assert len(cast("list[object]", bridge.state()["candidates"])) == 2
 
 
+def test_unfinished_sketches_are_told_with_their_progress_and_each_picture_is_encoded_once(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    from rnw.gui.controller import Sketching  # noqa: PLC0415 - this test alone
+
+    bridge = _bridge(tmp_path, fake_export)
+    controller = bridge.controller
+    picture = np.zeros((2, 2, 3), dtype=np.uint8)
+    controller.candidates = [Candidate(5, picture, 250)]
+    controller.sketching = Sketching(
+        [5, 6, 7], composed=True, shares={6: 0.4}, ready={5}, pictures={6: (2, picture)}
+    )
+    assert bridge.state()["sketch"] == {
+        "total": 3,
+        "composed": True,
+        "pending": [
+            {"seed": "6", "share": 0.4, "picture": 2},
+            {"seed": "7", "share": 0.0, "picture": 0},
+        ],
+    }
+    partial = cast("dict[str, str]", bridge.call("sketch_pictures", {}))
+    assert list(partial) == ["6"]
+    assert partial["6"].startswith("data:image/png;base64,")
+    ready = cast("list[str]", bridge.call("candidate_pictures", {}))
+    assert len(ready) == 1
+    again = cast("dict[str, str]", bridge.call("sketch_pictures", {}))
+    assert again["6"] is partial["6"]
+    controller.sketching = None
+    assert bridge.state()["sketch"] is None
+    assert bridge.call("sketch_pictures", {}) == {}
+
+
 def test_the_tauri_bridge_sets_and_encodes_the_peasant_mix(
     tmp_path: Path, fake_export: Exporter
 ) -> None:

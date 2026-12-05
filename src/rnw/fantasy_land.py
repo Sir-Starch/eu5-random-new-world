@@ -24,10 +24,13 @@ refused), so a world code that asks for a fantasy land makes the same world ever
 
 from __future__ import annotations
 
+import heapq
 import itertools
 import json
 import math
 import threading
+from contextlib import contextmanager
+from contextvars import ContextVar
 from dataclasses import dataclass
 from functools import cache, partial
 from importlib import resources
@@ -40,7 +43,7 @@ from rnw import _native, parallel
 from rnw.rng import derive_seed
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping
+    from collections.abc import Callable, Generator, Mapping
     from importlib.resources.abc import Traversable
     from typing import IO
 
@@ -78,8 +81,38 @@ class FantasyError(Exception):
     """The model is missing or is not one this module reads."""
 
 
-# One mask at a time: each takes every core and nearly 4 GiB (land sketches run side by side).
-_making = threading.Lock()
+class _Turns:
+    """One mask at a time, granted in order: the lowest ``turn`` first, those of the same turn in
+    the order they asked. Each mask takes every core and nearly 4 GiB, so land sketches side by
+    side wait for each other; this lets the first sketch's masks go before the second's, so the
+    sketches are ready one after another instead of all at the end."""
+
+    def __init__(self) -> None:
+        self._changed: threading.Condition = threading.Condition()
+        self._held: bool = False
+        self._waiting: list[tuple[int, int]] = []
+        self._arrivals: itertools.count[int] = itertools.count()
+
+    @contextmanager
+    def hold(self, turn: int) -> Generator[None]:
+        with self._changed:
+            mine = (turn, next(self._arrivals))
+            heapq.heappush(self._waiting, mine)
+            while self._held or self._waiting[0] != mine:
+                _ = self._changed.wait()
+            _ = heapq.heappop(self._waiting)
+            self._held = True
+        try:
+            yield
+        finally:
+            with self._changed:
+                self._held = False
+                self._changed.notify_all()
+
+
+_making = _Turns()
+# The turn this thread's masks take (``_Turns``): the number of the sketch it makes them for.
+turn: ContextVar[int] = ContextVar("fantasy_turn", default=0)
 
 
 @dataclass(frozen=True, slots=True)
@@ -619,7 +652,7 @@ def make(
     if not _native.fantasy_fused():
         message = "Fantasy lands need a processor with fused multiply-adds (FMA, any since 2013)"
         raise FantasyError(message)
-    with _making:
+    with _making.hold(turn.get()):
         return _make(model, seed, tick, levels)
 
 

@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import itertools
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING
 
@@ -18,6 +19,8 @@ if TYPE_CHECKING:
     from pathlib import Path
 
     from numpy.typing import NDArray
+
+    from rnw.settings import Settings
 
 
 @dataclass(frozen=True, slots=True)
@@ -147,3 +150,129 @@ def _all(pixels: NDArray[np.uint8], colour: tuple[int, int, int]) -> bool:
     """Whether every pixel of ``pixels`` has ``colour``."""
     same: NDArray[np.bool_] = np.equal(pixels, np.array(colour, dtype=np.uint8))
     return bool(same.all())
+
+
+def _stubbed(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Settings]:
+    """A canvas of 160 by 192 pixels the sketches' land stage runs on, as the tests above."""
+    domain = np.ones((160, 192), dtype=np.bool_)
+    canvas = Canvas(
+        0, 0, domain, (160, 192), np.zeros(1, dtype=np.bool_), np.zeros(1, dtype=np.bool_)
+    )
+
+    def load(_root: Path) -> MapStub:
+        return MapStub(np.zeros((1, 1), dtype=np.int32))
+
+    def select(_map: MapStub, _band: int, *, expanded: bool, algorithm: int = 0) -> Canvas:
+        _ = (expanded, algorithm)
+        return canvas
+
+    monkeypatch.setattr(candidates, "load_map", load)
+    monkeypatch.setattr(landcache, "select_canvas", select)
+    return tmp_path, replace(PRESETS["continents"], new_world=SMALL)
+
+
+@pytest.mark.parametrize("threads", ["1", "4"])
+def test_each_sketch_is_heard_when_it_is_ready_and_the_list_keeps_the_order_of_the_seeds(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, threads: str
+) -> None:
+    monkeypatch.setenv("RNW_THREADS", threads)
+    root, settings = _stubbed(tmp_path, monkeypatch)
+    seeds = [3, 5, 8, 13]
+    heard: list[candidates.Candidate] = []
+    moved: list[candidates.Moved] = []
+    found = candidates.sketch(root, settings, seeds, ready=heard.append, watch=moved.append)
+    assert [item.seed for item in found] == seeds
+    assert sorted(item.seed for item in heard) == seeds
+    for one in heard:
+        assert any(one is item for item in found)
+    # A land of one piece tells where each sketch begins, and never takes the bar back.
+    for seed in seeds:
+        shares = [move.share for move in moved if move.seed == seed]
+        assert shares == sorted(shares)
+
+
+def test_a_cancel_after_the_first_sketch_keeps_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("RNW_THREADS", "1")
+    root, settings = _stubbed(tmp_path, monkeypatch)
+    progress = Progress()
+    heard: list[int] = []
+
+    def ready(found: candidates.Candidate) -> None:
+        heard.append(found.seed)
+        progress.cancel()
+
+    with active(progress), pytest.raises(Cancelled):
+        _ = candidates.sketch(root, settings, [3, 5, 8], ready=ready)
+    assert heard == [3]
+
+
+def test_a_composed_sketch_shows_each_continent_as_it_is_finished(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    """The map so far goes to the watcher after each continent, and the share grows with them."""
+    from rnw.continent_domains import CONTINENTS, Domain  # noqa: PLC0415 - this test alone
+    from rnw.model import CellClass  # noqa: PLC0415 - this test alone
+    from rnw.newworld import FinishedLand  # noqa: PLC0415 - this test alone
+    from rnw.settings import build_settings  # noqa: PLC0415 - this test alone
+
+    @dataclass(frozen=True, slots=True)
+    class Map:
+        labels: NDArray[np.int32]
+        classes: tuple[CellClass, ...] = (CellClass.SEA,)
+
+    mask = np.ones((16, 24), dtype=np.bool_)
+    land = np.zeros_like(mask)
+    land[:, 12:] = True
+    coasts = FinishedLand(mask, mask, land, ~land, np.zeros_like(mask), (), (), None)
+    domains = (
+        Domain(CONTINENTS["africa"], 0, 64, mask, mask.copy(), first_row=0),
+        Domain(CONTINENTS["oceania"], 24, 64, mask, mask.copy(), first_row=16),
+    )
+
+    @dataclass(frozen=True, slots=True)
+    class Plan:
+        geography: dict[str, object]
+
+        def plan(self, _map: object, _seed: int) -> tuple[Domain, ...]:
+            return domains
+
+    def load(_root: Path) -> Map:
+        return Map(np.zeros((32, 64), dtype=np.int32))
+
+    def inputs(_root: object, _settings: object) -> Plan:
+        return Plan({})
+
+    def no_inputs(*_args: object, **_keywords: object) -> None:
+        return None
+
+    def finish(_domain: object, _inputs: object) -> FinishedLand:
+        return coasts
+
+    monkeypatch.setattr(candidates, "load_map", load)
+    monkeypatch.setattr(candidates, "composition_inputs", inputs)
+    monkeypatch.setattr(candidates, "regional_land_inputs", no_inputs)
+    monkeypatch.setattr(candidates, "regional_coasts", finish)
+    monkeypatch.setenv("RNW_THREADS", "1")
+    settings = build_settings("continents", {"continents": {"africa": True, "oceania": True}})
+    moved: list[candidates.Moved] = []
+    heard: list[candidates.Candidate] = []
+    found = candidates.sketch_composed(
+        None,  # pyright: ignore[reportArgumentType]
+        settings,
+        [11, 12],
+        ready=heard.append,
+        watch=moved.append,
+    )
+    assert [item.seed for item in found] == [11, 12]
+    assert [item.seed for item in heard] == [11, 12]
+    mine = [move for move in moved if move.seed == 11]
+    pictures = [move for move in mine if move.picture is not None]
+    assert [move.share for move in pictures] == [0.5, 1.0]
+    first, second = (move.picture for move in pictures)
+    assert first is not None
+    assert second is not None
+    # The map after the first continent differs from the one after both.
+    assert not np.array_equal(first, second)
+    assert all(a.share <= b.share for a, b in itertools.pairwise(mine))

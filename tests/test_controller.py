@@ -472,6 +472,63 @@ def test_sketched_continents_are_queued_with_the_settings_they_were_sketched_wit
     assert {world.seed for world in controller.worlds} == {5, 7}
 
 
+def test_sketches_show_as_they_are_ready_and_a_cancel_keeps_the_ready_ones(
+    tmp_path: Path,
+    fake_export: Exporter,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from rnw.app import candidates  # noqa: PLC0415 - this test alone
+    from rnw.progress import checkpoint  # noqa: PLC0415 - this test alone
+
+    controller = _controller(tmp_path, fake_export)
+    controller.install = False
+    picture = np.zeros((2, 2, 3), dtype=np.uint8)
+    first_ready, release = threading.Event(), threading.Event()
+
+    def sketch(
+        _game: Path,
+        _settings: object,
+        seeds: list[int],
+        *,
+        ready: candidates.Ready,
+        watch: candidates.Watch,
+        **_rest: object,
+    ) -> list[Candidate]:
+        watch(candidates.Moved(0, seeds[0], 0.5))
+        ready(Candidate(seeds[0], picture, 300))
+        watch(candidates.Moved(1, seeds[1], 0.4, picture))
+        first_ready.set()
+        assert release.wait(10)
+        checkpoint()
+        return []
+
+    def roll(count: int) -> list[int]:
+        return [5, 6, 7, 8][:count]
+
+    monkeypatch.setattr(candidates, "roll", roll)
+    monkeypatch.setattr(candidates, "sketch", sketch)
+    assert controller.sketch_candidates(3) is None
+    assert first_ready.wait(10)
+    sketching = controller.sketching
+    assert sketching is not None
+    assert sketching.pending() == [6, 7]
+    assert [found.seed for found in controller.candidates] == [5]
+    # One sketch finished, one at 0.4 and one not begun: the bar is the mean.
+    assert controller.fraction == (1 + 0.4 + 0) / 3
+    assert sketching.pictures[6][0] == 1
+    # A finished sketch can be taken at once, while the others are still being made.
+    assert controller.enqueue_candidate(0) is None
+    assert [job.code.seed for job in controller.queue] == [5]
+    controller.choose_candidate(0)
+    assert controller.seed == 5
+    controller.cancel()
+    release.set()
+    controller.wait(10)
+    assert controller.phase is Phase.CANCELLED
+    assert controller.sketching is None
+    assert [found.seed for found in controller.candidates] == [5]
+
+
 def test_undo_restores_the_previous_roll_in_the_game_without_forgetting_either_world(
     tmp_path: Path,
     fake_export: Exporter,

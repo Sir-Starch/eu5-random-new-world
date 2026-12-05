@@ -12,15 +12,18 @@
   const busy = $derived(!!s?.busy);
   const running = $derived(busy && (s?.task === "generate" || s?.task === "queue"));
   const sketching = $derived(busy && s?.task === "candidates");
+  // The sketches still being made: each shows as a card with its progress, the finished ones
+  // first.
+  const unfinished = $derived(s?.sketch?.pending ?? []);
   const percent = $derived(Math.round((s?.fraction ?? 0) * 100));
   const ours = $derived(s?.task === "generate" || s?.task === "queue");
   // While a world is made the next one can be prepared: the controls stay free for it.
   const locked = $derived(busy && !n?.preparable);
   // Sketches of several continents show the whole map, a drawn America on it too.
-  const composedSketches = $derived(!!s?.candidates[0]?.composed);
+  const composedSketches = $derived(!!(s?.sketch?.composed ?? s?.candidates[0]?.composed));
   // The continents whose land is drawn in an image, by key.
   const drawn = $derived(Object.entries(n?.drawn ?? {}));
-  const sketched = $derived(!!s?.candidates.length && !sketching && (!drawn.length || composedSketches));
+  const sketched = $derived((sketching || !!s?.candidates.length) && (!drawn.length || composedSketches));
   // A world of one continent says it as it always did; with several each is named.
   function drawnText(key: string, id: string): string {
     return (n?.drawable.length ?? 0) > 1 ? t("land_image_of", { continent: t(`continent.${key}`), id }) : (n?.land_mask_text ?? "");
@@ -54,17 +57,40 @@
   let stageWidth = $state(0);
   let stageHeight = $state(0);
   let hintHeight = $state(0);
-  const grid = $derived(sketchGrid(s?.candidates.length ?? 0, stageWidth, stageHeight - hintHeight - QUEUE_ROOM - 10));
+  let headHeight = $state(0);
+  const grid = $derived(
+    sketchGrid(
+      (s?.candidates.length ?? 0) + unfinished.length,
+      stageWidth,
+      stageHeight - headHeight - hintHeight - QUEUE_ROOM - 20,
+    ),
+  );
+  const sketchDone = $derived(s?.sketch ? s.sketch.total - unfinished.length : (s?.candidates.length ?? 0));
   let dismissed = $state(-1);
   let pictures = $state<string[]>([]);
   let sketches = "";
+  // The map an unfinished sketch has so far (several continents), by seed.
+  let partial = $state<Record<string, string>>({});
+  let partials = "";
 
   $effect(() => {
     const key = (s?.candidates ?? []).map((c) => c.seed).join(",");
     if (key === sketches) return;
     sketches = key;
-    pictures = [];
-    if (key) void app.call<string[]>("candidate_pictures").then((found) => sketches === key && (pictures = found ?? []));
+    // A sketch finished beside the ones shown keeps them on screen while its picture comes.
+    if (!key) pictures = [];
+    else void app.call<string[]>("candidate_pictures").then((found) => sketches === key && (pictures = found ?? []));
+  });
+
+  $effect(() => {
+    const key = unfinished
+      .filter((one) => one.picture)
+      .map((one) => `${one.seed}:${one.picture}`)
+      .join(",");
+    if (key === partials) return;
+    partials = key;
+    if (!key) partial = {};
+    else void app.call<Record<string, string>>("sketch_pictures").then((found) => partials === key && (partial = found ?? {}));
   });
 </script>
 
@@ -140,6 +166,20 @@
 
     {#if sketched}
       <div class="sketches">
+        {#if sketching}
+          <div class="sketching" aria-live="polite" bind:clientHeight={headHeight}>
+            <div class="run-top">
+              <span class="spinner"></span>
+              <div class="run-title">
+                <h2>{s?.phase === "cancelling" ? t("cancelling") : t("stage.candidates")}</h2>
+              </div>
+              <span class="num count">{sketchDone} / {s?.sketch?.total ?? sketchDone}</span>
+              <span class="num percent">{percent} %</span>
+              <button class="btn small" disabled={s?.phase !== "running"} onclick={() => app.call("cancel")}>{t("cancel")}</button>
+            </div>
+            <div class="progress"><span style:width={`${percent}%`}></span></div>
+          </div>
+        {/if}
         <p class="hint" bind:clientHeight={hintHeight}>{t("candidates_hint")}</p>
         <div
           class="grid"
@@ -155,7 +195,7 @@
                 class="sketch"
                 role="option"
                 aria-selected={chosen}
-                disabled={busy}
+                disabled={busy && !sketching}
                 title={t("candidates.use")}
                 onclick={() => app.call("choose_candidate", { index })}
               >
@@ -170,13 +210,28 @@
               <button
                 class="btn small add"
                 class:queued={candidate.queued}
-                disabled={candidate.queued || !n?.preparable}
+                disabled={candidate.queued || !(n?.preparable || sketching)}
                 title={t("queue_hint")}
                 onclick={() => app.enqueue(index)}
               >
                 <Icon name={candidate.queued ? "check" : "plus"} />
                 <span>{candidate.queued ? t("candidates.queued") : t("enqueue")}</span>
               </button>
+            </div>
+          {/each}
+          {#each unfinished as one, place (one.seed)}
+            <div class="card pending" aria-busy="true">
+              <div class="sketch">
+                <span class="picture">
+                  {#if partial[one.seed]}<img src={partial[one.seed]} alt="" />{/if}
+                  <span class="veil" class:over={!!partial[one.seed]}><span class="pill"><span class="spinner"></span><span class="num">{Math.round(one.share * 100)} %</span></span></span>
+                </span>
+                <span class="caption">
+                  <span class="num">{(s?.candidates.length ?? 0) + place + 1}</span>
+                  <code class="faint seed">{one.seed}</code>
+                </span>
+              </div>
+              <div class="wait"><div class="progress"><span style:width={`${Math.round(one.share * 100)}%`}></span></div></div>
             </div>
           {/each}
         </div>
@@ -441,6 +496,16 @@
     gap: 10px;
     padding: 12px;
   }
+  .sketching {
+    display: grid;
+    gap: 8px;
+    width: min(100%, 620px);
+    margin: 0 auto;
+  }
+  .sketching .count {
+    color: var(--text-2);
+    font-size: 12px;
+  }
   .grid {
     display: grid;
     width: 100%;
@@ -489,6 +554,7 @@
     color: var(--accent-text);
   }
   .picture {
+    position: relative;
     display: block;
     aspect-ratio: 2 / 1;
     overflow: hidden;
@@ -500,6 +566,38 @@
     height: 100%;
     object-fit: contain;
     image-rendering: pixelated;
+  }
+  .veil {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: color-mix(in srgb, var(--map-bg) 55%, transparent);
+    color: var(--text);
+    font-size: 13px;
+  }
+  /* A map shown so far stays clear: only the percentage sits on it. */
+  .veil.over {
+    background: transparent;
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 10px;
+    border: 1px solid var(--line-2);
+    border-radius: var(--radius);
+    background: color-mix(in srgb, var(--panel) 85%, transparent);
+  }
+  .pending .wait {
+    display: flex;
+    align-items: center;
+    height: 26px;
+    padding: 0 2px;
+  }
+  .pending .wait .progress {
+    flex: 1;
   }
   .caption {
     display: flex;

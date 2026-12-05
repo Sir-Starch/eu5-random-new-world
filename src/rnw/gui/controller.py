@@ -14,7 +14,7 @@ import json
 import threading
 import time
 import traceback
-from dataclasses import dataclass, replace
+from dataclasses import dataclass, field, replace
 from enum import Enum
 from pathlib import Path
 from typing import TYPE_CHECKING, Final, Protocol, cast
@@ -115,6 +115,9 @@ from rnw.wording import render
 if TYPE_CHECKING:
     from collections.abc import Callable, Collection
 
+    import numpy as np
+    from numpy.typing import NDArray
+
     from rnw.app.library import World
     from rnw.atlas import Atlas
     from rnw.landarea import AreaInputs, LandArea
@@ -124,6 +127,8 @@ if TYPE_CHECKING:
 SEED_MAX: Final[int] = (1 << 64) - 1
 ERROR_LOG: Final[str] = "last-error.log"
 NEW: Final[str] = "new"
+# The least time between two news of the sketches' progress to the window.
+SKETCH_TELL_SECONDS: Final[float] = 0.25
 # What a version made by marks and renames is called (the other versions' are ``rnw.layers.PARTS``).
 EDITS_PART: Final[str] = "edits"
 # The worlds whose documents are held in memory (``Controller.held_customs``).
@@ -253,6 +258,30 @@ def _check(
     return service.check(world, game=game, data=data, progress=progress, algorithms=algorithms)
 
 
+@dataclass(slots=True)
+class Sketching:
+    """The continent sketches being made: their seeds, how far each one is and, for a world of
+    several continents, the map each has so far (by seed, with a number that grows with each
+    change, so that a window fetches a picture once)."""
+
+    seeds: list[int]
+    composed: bool
+    shares: dict[int, float] = field(default_factory=dict)
+    ready: set[int] = field(default_factory=set)
+    pictures: dict[int, tuple[int, NDArray[np.uint8]]] = field(default_factory=dict)
+
+    def fraction(self) -> float:
+        """The share of all the sketches' work that is done."""
+        if not self.seeds:
+            return 0.0
+        done = sum(1.0 if seed in self.ready else self.shares.get(seed, 0.0) for seed in self.seeds)
+        return min(1.0, done / len(self.seeds))
+
+    def pending(self) -> list[int]:
+        """The seeds not yet sketched, in order."""
+        return [seed for seed in self.seeds if seed not in self.ready]
+
+
 class Controller:
     """The window's state and the actions the buttons call."""
 
@@ -343,8 +372,12 @@ class Controller:
         # The installed game's continent of each region, by the game's folder and build.
         self._regions: tuple[tuple[Path, str], dict[str, str]] | None = None
         self._words: dict[int, tuple[Atlas, tuple[str, Path | None], atlas.Words]] = {}
+        # The sketches made so far, in the order they were finished (``choose_candidate`` and
+        # ``enqueue_candidate`` take their numbers from this list), and the ones still being made.
         self.candidates: list[candidates.Candidate] = []
         self.candidate_code: WorldCode | None = None
+        self.sketching: Sketching | None = None
+        self._sketch_told: float = 0.0
         # The worlds waiting for the thread, the first of them the one it is making now during a
         # queue run. Both the window's thread and the worker change it, always under the lock.
         self.queue: list[service.Request] = []
@@ -2221,19 +2254,60 @@ class Controller:
             seeds = candidates.roll(count)
         except candidates.CandidateError as error:
             return explain(error)
-        self.candidates, self.candidate_code = [], None
+        settings = code.settings()
+        sketching = Sketching(seeds, composed=bool(settings.continents.regions))
+        # The sketches show as they are made; the player may take a finished one at once.
+        self.candidates, self.candidate_code, self.sketching = [], code, sketching
+
+        def moved(change: candidates.Moved) -> None:
+            with self._lock:
+                sketching.shares[change.seed] = max(
+                    sketching.shares.get(change.seed, 0.0), change.share
+                )
+                if change.picture is not None:
+                    number = sketching.pictures.get(change.seed, (0, change.picture))[0] + 1
+                    sketching.pictures[change.seed] = (number, change.picture)
+                self.fraction = sketching.fraction()
+            self._sketch_changed(force=change.picture is not None)
+
+        def ready(found: candidates.Candidate) -> None:
+            with self._lock:
+                self.candidates.append(found)
+                sketching.ready.add(found.seed)
+                _ = sketching.pictures.pop(found.seed, None)
+                self.fraction = sketching.fraction()
+            self._sketch_changed(force=True)
 
         def work(_progress: Progress) -> None:
-            found = candidates.sketch(
-                game.directory, code.settings(), seeds, cache=cache, drawings=drawn
-            )
-            with self._lock:
-                self.candidates, self.candidate_code = found, code
+            try:
+                _ = candidates.sketch(
+                    game.directory,
+                    settings,
+                    seeds,
+                    cache=cache,
+                    drawings=drawn,
+                    ready=ready,
+                    watch=moved,
+                )
+            finally:
+                with self._lock:
+                    self.sketching = None
 
         return self._run(Task.CANDIDATES, NEW, work)
 
+    def _sketch_changed(self, *, force: bool) -> None:
+        """Tell the window the sketches moved: at most a few times a second, unless ``force``."""
+        now = time.monotonic()
+        if force or now - self._sketch_told >= SKETCH_TELL_SECONDS:
+            self._sketch_told = now
+            self._changed()
+
     def choose_candidate(self, index: int) -> None:
-        if self.busy or self.candidate_code is None or not 0 <= index < len(self.candidates):
+        if (
+            (self.busy and self.task is not Task.CANDIDATES)
+            or self.candidate_code is None
+            or not 0 <= index < len(self.candidates)
+        ):
             return
         code = self._in_epoch(with_new_seed(self.candidate_code, self.candidates[index].seed))
         _ = self.use_code(encode(code))
@@ -2251,11 +2325,13 @@ class Controller:
         if self.candidate_code is None or not 0 <= index < len(self.candidates):
             return None
         return self._enqueue(
-            self._in_epoch(with_new_seed(self.candidate_code, self.candidates[index].seed))
+            self._in_epoch(with_new_seed(self.candidate_code, self.candidates[index].seed)),
+            sketching_ok=True,
         )
 
-    def _enqueue(self, code: WorldCode) -> str | None:
-        reason = text("ready_busy") if not self.can_prepare else self.setup_problem(code)
+    def _enqueue(self, code: WorldCode, *, sketching_ok: bool = False) -> str | None:
+        free = self.can_prepare or (sketching_ok and self.task is Task.CANDIDATES)
+        reason = text("ready_busy") if not free else self.setup_problem(code)
         if reason is not None or self.game is None:
             return reason
         name = encode(code)
@@ -2280,7 +2356,7 @@ class Controller:
             waiting = {encode(job.code) for job in self.queue}
         return {
             index
-            for index, found in enumerate(self.candidates)
+            for index, found in enumerate(list(self.candidates))
             if encode(self._in_epoch(with_new_seed(code, found.seed))) in waiting
         }
 
@@ -2857,7 +2933,9 @@ class Controller:
 
     def _on_update(self, update: Update) -> None:
         with self._lock:
-            self.fraction = update.fraction
+            # The sketches' bar is their own: the stages of the one land model are no measure.
+            sketching = self.sketching if self.task is Task.CANDIDATES else None
+            self.fraction = update.fraction if sketching is None else sketching.fraction()
             self.running = update.running
             if update.finished:
                 self.finished = self.finished | {update.stage}

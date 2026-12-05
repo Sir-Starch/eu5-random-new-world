@@ -19,13 +19,14 @@ This reads the installed game (the map and the canvas), so it is game-side.
 from __future__ import annotations
 
 import secrets
-from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import ThreadPoolExecutor, as_completed
+from contextlib import contextmanager
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw import fantasy_shape, landcache, tagfont
+from rnw import fantasy_land, fantasy_shape, landcache, tagfont
 from rnw.eu5_map import load_map
 from rnw.eu5_nw_export import composition_inputs, regional_coasts, regional_land_inputs
 from rnw.messages import say
@@ -36,7 +37,7 @@ from rnw.progress import checkpoint, run_stage, running
 from rnw.settings import AMERICA, drawn_ids
 
 if TYPE_CHECKING:
-    from collections.abc import Mapping
+    from collections.abc import Callable, Generator, Mapping
     from pathlib import Path
 
     from numpy.typing import NDArray
@@ -94,19 +95,41 @@ class Candidate:
     composed: bool = False
 
 
+@dataclass(frozen=True, slots=True, eq=False)
+class Moved:
+    """How far one sketch is: ``share`` of its work (0 to 1) and, for a world of several
+    continents, the map with the continents finished so far on it (None: nothing to show yet)."""
+
+    index: int
+    seed: int
+    share: float
+    picture: NDArray[np.uint8] | None = None
+
+
+# What the work tells its watcher: a sketch moved, and a sketch is ready (in the order they
+# finish, which is the order of the seeds when the machine can make one fantasy land at a time).
+type Watch = Callable[[Moved], None]
+type Ready = Callable[[Candidate], None]
+# The share of a sketch that its first land makes up: the rest is the coasts, the drawing and
+# keeping the land for its world.
+LAND_SHARE: Final[float] = 0.85
+
+
 def roll(count: int) -> list[int]:
     """``count`` fresh seeds, from the system's secure source."""
     check_count(count)
     return [secrets.randbits(64) for _ in range(count)]
 
 
-def sketch(
+def sketch(  # noqa: PLR0913 - the sketches' inputs and the two ways to hear of them
     game_dir: Path,
     settings: Settings,
     seeds: list[int],
     *,
     cache: Path | None = None,
     drawings: Mapping[str, LandMask] | None = None,
+    ready: Ready | None = None,
+    watch: Watch | None = None,
 ) -> list[Candidate]:
     """The land of each seed on the canvas of ``settings``, drawn at an eighth of the map.
 
@@ -114,10 +137,14 @@ def sketch(
     (the land cache of ``rnw.app.service``) each sketch's land stage is kept for its world.
     A world of several continents is sketched whole (``sketch_composed``); ``drawings`` are then
     the images the continents' lands are drawn from, by the continent's key, when there are any.
+    ``ready`` hears each sketch as it is finished and ``watch`` how far each one is; the list
+    returned is in the order of the seeds.
     """
     check_count(len(seeds))
     if settings.continents.regions:
-        return sketch_composed(game_dir, settings, seeds, drawings=drawings)
+        return sketch_composed(
+            game_dir, settings, seeds, drawings=drawings, ready=ready, watch=watch
+        )
     if settings.mask.id:
         message = say("candidates.drawn")
         raise CandidateError(message)
@@ -136,11 +163,12 @@ def sketch(
     with running("candidates"):
         digest = None if cache is None else landcache.domain_digest(domain, template)
 
-        def one(seed: int) -> Candidate:
+        def one(index: int, seed: int) -> Candidate:
             checkpoint()
             # The relief is let go at once: a sketch keeps only its masks. A fantasy shape is a
             # draft (``fantasy_shape.drafting``), so that land is not the world's to keep.
-            with fantasy_shape.drafting():
+            with _watched(index, seed, watch) as tell, fantasy_shape.drafting():
+                tell.land(0, 1)
                 land, ocean, lakes = land_stage(domain.copy(), seed, shape, template)[:3]
             fantasy = shape.fantasy_permille or shape.fantasy_whole
             if cache is not None and digest is not None and not fantasy:
@@ -149,28 +177,24 @@ def sketch(
             return _draw(seed, domain, land, lakes)
 
         workers = worker_count(len(seeds), bytes_each=STAGE_BYTES_PER_PIXEL * domain.size)
-        if workers == 1:
-            found = [one(seed) for seed in seeds]
-        else:
-            pool = ThreadPoolExecutor(max_workers=workers)
-            try:
-                found = [job.result() for job in [pool.submit(one, seed) for seed in seeds]]
-            finally:
-                pool.shutdown(wait=True, cancel_futures=True)
+        found = _run(seeds, workers, one, ready)
     if cache is not None:
         landcache.prune(cache)
     return found
 
 
-def sketch_composed(
+def sketch_composed(  # noqa: PLR0913 - as ``sketch``
     game_dir: Path,
     settings: Settings,
     seeds: list[int],
     *,
     drawings: Mapping[str, LandMask] | None = None,
+    ready: Ready | None = None,
+    watch: Watch | None = None,
 ) -> list[Candidate]:
     """The whole map for each seed with the continents of ``settings`` generated on it, at an
-    eighth of its size in the colours of a world's picture.
+    eighth of its size in the colours of a world's picture. ``ready`` and ``watch`` are told as
+    in ``sketch``; a continent is on its map as soon as its coasts are finished.
 
     Each continent's area is planned for the seed and its coasts are finished exactly as its
     world makes them (``rnw.eu5_nw_export.regional_coasts``), so the sketch shows the world the
@@ -192,16 +216,18 @@ def sketch_composed(
     base = _kept_world(game_map)
     with running("candidates"):
 
-        def one(seed: int) -> Candidate:
-            with fantasy_shape.drafting():
-                return _composed_one(seed)
+        def one(index: int, seed: int) -> Candidate:
+            with _watched(index, seed, watch) as tell, fantasy_shape.drafting():
+                return _composed_one(seed, tell)
 
-        def _composed_one(seed: int) -> Candidate:
+        def _composed_one(seed: int, tell: _Tell) -> Candidate:
             checkpoint()
             picture = base.copy()
             land_pixels = area_pixels = 0
-            for domain in composition.plan(game_map, seed):
+            domains = composition.plan(game_map, seed)
+            for position, domain in enumerate(domains):
                 checkpoint()
+                tell.land(position, len(domains))
                 inputs = regional_land_inputs(
                     game_map,
                     domain,
@@ -214,6 +240,7 @@ def sketch_composed(
                 _paint(picture, domain, coasts)
                 land_pixels += int(np.count_nonzero(coasts.land))
                 area_pixels += int(np.count_nonzero(coasts.domain))
+                tell.done(position + 1, len(domains), picture)
             return Candidate(
                 seed, picture, land_pixels * 1000 // max(1, area_pixels), composed=True
             )
@@ -222,13 +249,79 @@ def sketch_composed(
         workers = worker_count(
             len(seeds), bytes_each=COMPOSED_BYTES_PER_PIXEL * game_map.labels.size
         )
-        if workers == 1:
-            return [one(seed) for seed in seeds]
+        return _run(seeds, workers, one, ready)
+
+
+def _run(
+    seeds: list[int],
+    workers: int,
+    one: Callable[[int, int], Candidate],
+    ready: Ready | None,
+) -> list[Candidate]:
+    """``one`` for each seed (its number and the seed), ``workers`` at a time; ``ready`` hears
+    each sketch as it finishes. The sketches are returned in the order of the seeds. A sketch that
+    fails or is cancelled stops the rest."""
+    found: dict[int, Candidate] = {}
+    if workers == 1:
+        for index, seed in enumerate(seeds):
+            found[index] = one(index, seed)
+            if ready is not None:
+                ready(found[index])
+    else:
         pool = ThreadPoolExecutor(max_workers=workers)
         try:
-            return [job.result() for job in [pool.submit(one, seed) for seed in seeds]]
+            jobs = {pool.submit(one, index, seed): index for index, seed in enumerate(seeds)}
+            for job in as_completed(jobs):
+                found[jobs[job]] = job.result()
+                if ready is not None:
+                    ready(found[jobs[job]])
         finally:
             pool.shutdown(wait=True, cancel_futures=True)
+    return [found[index] for index in range(len(seeds))]
+
+
+class _Tell:
+    """What one sketch tells its watcher, from its own thread."""
+
+    def __init__(self, index: int, seed: int, watch: Watch | None) -> None:
+        self._index: int = index
+        self._seed: int = seed
+        self._watch: Watch | None = watch
+        self._share: float = 0.0
+        self._position: int = 0
+        self._count: int = 1
+
+    def _tell(self, share: float, picture: NDArray[np.uint8] | None) -> None:
+        # A mask that starts again (a draw that did not fit) never takes the bar back.
+        if self._watch is not None and (picture is not None or share > self._share):
+            self._share = max(self._share, share)
+            self._watch(Moved(self._index, self._seed, self._share, picture))
+
+    def land(self, position: int, count: int) -> None:
+        """The ``position``-th of ``count`` lands begins: its fantasy masks report to this."""
+        self._position, self._count = position, count
+        _ = fantasy_shape.progress.set(self._mask)
+
+    def _mask(self, share: float) -> None:
+        self._tell((self._position + LAND_SHARE * share) / self._count, None)
+
+    def done(self, finished: int, count: int, picture: NDArray[np.uint8]) -> None:
+        """``finished`` of ``count`` lands are drawn on ``picture``, the map so far."""
+        self._tell(finished / count, picture.copy())
+
+
+@contextmanager
+def _watched(index: int, seed: int, watch: Watch | None) -> Generator[_Tell]:
+    """Within it, this thread's fantasy masks are made in the turn of sketch ``index`` and report
+    to the sketch's watcher."""
+    tell = _Tell(index, seed, watch)
+    turn = fantasy_land.turn.set(index)
+    progress = fantasy_shape.progress.set(None)
+    try:
+        yield tell
+    finally:
+        fantasy_shape.progress.reset(progress)
+        fantasy_land.turn.reset(turn)
 
 
 def _kept_world(game_map: Eu5Map) -> NDArray[np.uint8]:

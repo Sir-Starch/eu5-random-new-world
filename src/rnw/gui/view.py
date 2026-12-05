@@ -218,6 +218,7 @@ def state(controller: Controller, choices: Choices) -> dict[str, object]:
         "world": _world(c, choices),
         "stray": _stray(c),
         "candidates": _candidates(c),
+        "sketch": _sketch(c),
     }
 
 
@@ -231,8 +232,29 @@ def _candidates(c: Controller) -> list[dict[str, object]]:
             "queued": index in waiting,
             "composed": found.composed,
         }
-        for index, found in enumerate(c.candidates)
+        for index, found in enumerate(list(c.candidates))
     ]
+
+
+def _sketch(c: Controller) -> dict[str, object] | None:
+    """The sketches still being made: how many there are in all and, of each one not ready, how
+    far it is and the number of the map it has so far (0 when it has none)."""
+    sketching = c.sketching
+    if sketching is None:
+        return None
+    pending = sketching.pending()
+    return {
+        "total": len(sketching.seeds),
+        "composed": sketching.composed,
+        "pending": [
+            {
+                "seed": str(seed),
+                "share": round(sketching.shares.get(seed, 0.0), 3),
+                "picture": sketching.pictures.get(seed, (0, None))[0],
+            }
+            for seed in pending
+        ],
+    }
 
 
 def _status(c: Controller) -> str:

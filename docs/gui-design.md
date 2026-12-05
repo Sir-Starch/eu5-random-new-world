@@ -209,11 +209,17 @@ with a filter and a reset for each family. For the new world,
 the middle shows its land: continent sketches to pick from (the chosen one is marked, each has
 Add to queue; with Africa or Oceania switched on each sketch is the whole map, the generated
 continents in the colours of a world's picture over the darker lands kept from the game, planned
-and coasted by the export's own code for that seed), the land image (with Edit in the editor), or
+and coasted by the export's own code for that seed; the cards take the pane, as many columns as
+make them largest, `lib/sketchGrid.ts`), the land image (with Edit in the editor), or
 a blank sheet ruled like a map with **Sketch continents…** and **Land editor…**, the two land
 buttons that also stand in the page's header, whose subtitle lists the continents and their types.
 A disabled button says why in its tooltip (no game, no continent to draw, the real Americas, a
-drawn continent without its picture). The land editor draws the land of any continent the world
+drawn continent without its picture). While sketches are made the cards are there from the start,
+each with its own progress (and, for several continents, the map with the continents finished so
+far); a finished sketch shows, and may be chosen or queued, at once, and a Cancel above the cards
+keeps the ones that are finished. The sketches take the fantasy networks in the order of their
+numbers (`fantasy_land._Turns`), so the first is ready long before the last; the bar is the mean
+of the sketches' shares, not the stages of the land model. The land editor draws the land of any continent the world
 generates (America, Africa, Oceania): a switch in its header changes the continent, each with
 its own sheet (cut from the game's map as the export plans it for the world's seed, so a drawing
 fits what is made), draft and picture, and the new world's page lists each drawn continent with

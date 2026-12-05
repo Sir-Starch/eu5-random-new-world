@@ -339,3 +339,39 @@ def test_a_build_without_the_model_says_so(tmp_path: Path, monkeypatch: pytest.M
     controller = _controller(tmp_path)
     assert controller.make_fantasy_land(5)
     assert not controller.busy
+
+
+def test_masks_are_made_in_the_order_of_their_turns_and_a_free_turn_waits_for_nobody() -> None:
+    """One mask at a time, the lowest turn first (a land sketch's masks go before the next
+    sketch's); the ones of a turn in the order they asked."""
+    import threading  # noqa: PLC0415 - this test alone
+    import time  # noqa: PLC0415 - this test alone
+
+    turns = fantasy_land._Turns()  # pyright: ignore[reportPrivateUsage]
+    order: list[int] = []
+    holding = threading.Event()
+    release = threading.Event()
+
+    def first() -> None:
+        with turns.hold(9):
+            holding.set()
+            _ = release.wait(10)
+
+    def wait(turn: int) -> None:
+        with turns.hold(turn):
+            order.append(turn)
+
+    keeper = threading.Thread(target=first)
+    keeper.start()
+    assert holding.wait(10)
+    waiting = [threading.Thread(target=wait, args=(turn,)) for turn in (2, 0, 1, 0)]
+    for thread in waiting:
+        thread.start()
+        time.sleep(0.05)
+    release.set()
+    for thread in (keeper, *waiting):
+        thread.join(10)
+    assert order == [0, 0, 1, 2]
+    # With nobody holding, a late turn does not wait for an earlier one that never comes.
+    with turns.hold(5):
+        pass

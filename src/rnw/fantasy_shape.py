@@ -50,7 +50,7 @@ from rnw.rng import derive_seed
 from rnw.topology import distance_from, euclidean_distance, label_components
 
 if TYPE_CHECKING:
-    from collections.abc import Generator
+    from collections.abc import Callable, Generator
 
     from numpy.typing import NDArray
 
@@ -125,6 +125,9 @@ def _model(*, draft: bool = False) -> fantasy_land.Model:
 
 
 _drafting: ContextVar[bool] = ContextVar("fantasy_drafting", default=False)
+# Where this thread's masks tell how far they are (a land sketch's progress): the share of the
+# current mask done, 0 to 1. It starts again with each mask.
+progress: ContextVar[Callable[[float], None] | None] = ContextVar("fantasy_progress", default=None)
 
 
 @contextmanager
@@ -173,6 +176,14 @@ def whole_draw(seed: int) -> int:
     raise FantasyShapeError(say("fantasy.cut"))
 
 
+def _tick(share: float) -> None:
+    """A mask's share done: stop if the job was cancelled, tell whoever watches this thread."""
+    checkpoint()
+    watcher = progress.get()
+    if watcher is not None:
+        watcher(share)
+
+
 def mask_land(seed: int, *, draft: bool = False, draw: int = 0) -> NDArray[np.bool_]:
     """The land of the ``draw``-th fantasy mask of a continent's ``seed`` (``fantasy_land.make``
     of ``model_seed``), or its draft, read-only; the last few are kept."""
@@ -185,7 +196,7 @@ def mask_land(seed: int, *, draft: bool = False, draw: int = 0) -> NDArray[np.bo
         grey = fantasy_land.make(
             _model(draft=draft),
             model_seed(seed, draw),
-            tick=lambda _share: checkpoint(),
+            tick=_tick,
         )
     except fantasy_land.FantasyError as error:
         raise FantasyShapeError(str(error)) from error

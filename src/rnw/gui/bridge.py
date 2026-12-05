@@ -45,6 +45,9 @@ from rnw.settings import AMERICA
 if TYPE_CHECKING:
     from collections.abc import Callable, Sequence
 
+    import numpy as np
+    from numpy.typing import NDArray
+
     from rnw.app.library import World
     from rnw.landarea import LandArea
     from rnw.settings import NewWorldSettings
@@ -56,6 +59,8 @@ TICK: Final[float] = 1.0
 # As the Qt window: notice worlds added by another copy of the generator, while idle.
 POLL: Final[float] = 2.0
 CLOSE_WAIT: Final[float] = 15.0
+# The sketches' encoded pictures kept at once (a dozen sketches and their maps so far).
+SKETCH_URLS_KEPT: Final[int] = 48
 SELF_TEST: Final[str] = "--self-test"
 DESCRIPTION: Final[str] = "The generator behind the Tauri window, spoken to as JSON lines."
 PNG_URL: Final[str] = "data:image/png;base64,"
@@ -130,6 +135,8 @@ class Bridge:
         self.dirty: threading.Event = threading.Event()
         self.dirty.set()
         controller.subscribe(self.dirty.set)
+        # The sketches' pictures as data URLs, by seed and map number (``_sketch_png``).
+        self._sketch_urls: dict[tuple[int, int], str] = {}
         c = controller
         self.methods: dict[str, Callable[[Params], object]] = {
             "hello": self.hello,
@@ -193,6 +200,7 @@ class Bridge:
             "use_land_picture": self.use_land_picture,
             "sketch_candidates": lambda _p: c.sketch_candidates(),
             "candidate_pictures": self.candidate_pictures,
+            "sketch_pictures": self.sketch_pictures,
             "choose_candidate": lambda p: c.choose_candidate(_int(p, "index")),
             "enqueue": lambda _p: self.enqueue(None),
             "enqueue_candidate": lambda p: self.enqueue(_int(p, "index")),
@@ -419,7 +427,31 @@ class Bridge:
         return self.controller.use_land_picture(data, _continent(params))
 
     def candidate_pictures(self, _params: Params) -> list[str]:
-        return [view.array_picture(found.picture) for found in self.controller.candidates]
+        """The finished sketches' pictures; each is encoded once, however often the window asks."""
+        return [
+            self._sketch_png(found.seed, 0, found.picture)
+            for found in list(self.controller.candidates)
+        ]
+
+    def sketch_pictures(self, _params: Params) -> dict[str, str]:
+        """The map each unfinished sketch has so far, by seed."""
+        sketching = self.controller.sketching
+        if sketching is None:
+            return {}
+        return {
+            str(seed): self._sketch_png(seed, number, picture)
+            for seed, (number, picture) in list(sketching.pictures.items())
+        }
+
+    def _sketch_png(self, seed: int, number: int, picture: NDArray[np.uint8]) -> str:
+        """The picture as a data URL; ``number`` tells a map the sketch has since changed."""
+        key = (seed, number)
+        found = self._sketch_urls.get(key)
+        if found is None:
+            if len(self._sketch_urls) >= SKETCH_URLS_KEPT:
+                self._sketch_urls.clear()
+            found = self._sketch_urls[key] = view.array_picture(picture)
+        return found
 
     def _destination_problem(self) -> str | None:
         """A destination other than the library needs its folder or file chosen first."""
@@ -436,7 +468,8 @@ class Bridge:
     def enqueue(self, index: int | None) -> str | None:
         """Keep the world chosen now, or the sketched continent ``index``, for the queue."""
         c = self.controller
-        if not c.can_prepare:
+        # A sketch that is finished can be queued while the others are still being made.
+        if not (c.can_prepare or (index is not None and c.task is Task.CANDIDATES)):
             return window.text("ready_busy")
         problem = self._destination_problem()
         if problem is not None:

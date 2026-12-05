@@ -280,6 +280,9 @@ export interface State {
   stray: StrayState | null;
   /** The sketches; ``composed``: the whole map with several continents on it. */
   candidates: { seed: string; land: number; queued: boolean; composed: boolean }[];
+  /** The sketches still being made, or null: how many there are in all, and of each one not
+   * ready its share done and the number of the map it has so far (0: none, ``sketch_pictures``). */
+  sketch: { total: number; composed: boolean; pending: { seed: string; share: number; picture: number }[] } | null;
 }
 
 export interface LayerBundle {

@@ -1834,7 +1834,8 @@ class MainWindow(QMainWindow):
         controller = self.controller
         if (
             controller.task is Task.CANDIDATES
-            and controller.phase is Phase.FINISHED
+            and controller.phase in {Phase.FINISHED, Phase.CANCELLED}
+            and bool(controller.candidates)
             and self._sketched != controller.runs
         ):
             self._sketched = controller.runs
