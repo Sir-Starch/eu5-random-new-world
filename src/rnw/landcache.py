@@ -142,6 +142,8 @@ def cache_key(  # noqa: C901, PLR0912, PLR0913, PLR0917 - hash each independent 
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
     outside_sizes: NDArray[np.int32] | None = None,
+    protected_land: NDArray[np.bool_] | None = None,
+    mediterranean_water: NDArray[np.bool_] | None = None,
 ) -> str:
     # The first number is the layout of the construction (11: the drainage plan the rivers are
     # drawn along; 10: the game's location sizes the cells are spaced by; 9: the epoch the world
@@ -195,6 +197,8 @@ def cache_key(  # noqa: C901, PLR0912, PLR0913, PLR0917 - hash each independent 
         (b"iberia_interface", iberia_interface),
         (b"strait", strait),
         (b"outside_sizes", outside_sizes),
+        (b"protected_land", protected_land),
+        (b"mediterranean_water", mediterranean_water),
     ):
         if neighbor is None:
             continue
@@ -570,6 +574,8 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
     outside_sizes: NDArray[np.int32] | None = None,
+    protected_land: NDArray[np.bool_] | None = None,
+    mediterranean_water: NDArray[np.bool_] | None = None,
 ) -> NewWorld:
     """The cells and relief of the continent, read from the cache when it was made before.
 
@@ -605,6 +611,8 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
             island_sites=island_sites,
             reserve_north=reserve_north,
             outside_sizes=outside_sizes,
+            protected_land=protected_land,
+            mediterranean_water=mediterranean_water,
         )
     )
     target = None if cache is None or key is None else cache / key
@@ -616,7 +624,13 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
         return world
     stage = None
     regional = map_rows is not None or outside_land is not None
-    sketchable = outside_land is None and not reserve_north and map_rows in (None, (0, len(domain)))
+    sketchable = (
+        outside_land is None
+        and protected_land is None
+        and mediterranean_water is None
+        and not reserve_north
+        and map_rows in (None, (0, len(domain)))
+    )
     if cache is not None and drawn is None and sketchable:
         shape = (int(domain.shape[0]), int(domain.shape[1]))
         digest = domain_digest(domain, template if settings.template_permille else None)
@@ -646,6 +660,8 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
         island_sites=island_sites,
         reserve_north=reserve_north,
         outside_sizes=outside_sizes,
+        protected_land=protected_land,
+        mediterranean_water=mediterranean_water,
     )
     if not regional:
         world = seal_pockets(world)

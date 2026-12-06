@@ -198,6 +198,10 @@ class Domain:
     join_iberia: bool = False
     # 1 keeps water at the European shore, 2 admits an African landing.
     strait: NDArray[np.uint8] | None = None
+    # Retained non-joinable dry land and islands that coasts and bridges must keep clear of.
+    protected_land: NDArray[np.bool_] | None = None
+    # Retained Mediterranean sea basin outside the domain when Gibraltar is joined by land.
+    mediterranean_water: NDArray[np.bool_] | None = None
     island_sites: tuple[tuple[int, int, int], ...] = ()
     shared_ocean: bool = False
     north_water_rows: int = 0
@@ -1083,6 +1087,74 @@ def _interface(inside: NDArray[np.bool_], neighbor: NDArray[np.bool_]) -> NDArra
     return inside & touching
 
 
+def _mediterranean_basin(
+    game_map: Eu5Map,
+    domain: Domain,
+    local: NDArray[np.int32],
+    mediterranean: Collection[str],
+) -> NDArray[np.bool_] | None:
+    """Retained Mediterranean open water outside ``domain`` when Iberia is joined by land."""
+    if not domain.join_iberia or not mediterranean or not game_map.areas:
+        return None
+    med_set = frozenset(mediterranean)
+    med_cells = np.fromiter(
+        (
+            kind is CellClass.SEA and not closed and area in med_set
+            for kind, closed, area in zip(
+                game_map.classes, game_map.ambiguous, game_map.areas, strict=True
+            )
+        ),
+        dtype=bool,
+        count=len(game_map.keys),
+    )
+    if not med_cells.any():
+        return None
+    sea = np.fromiter(
+        (
+            kind is CellClass.SEA and not closed
+            for kind, closed in zip(game_map.classes, game_map.ambiguous, strict=True)
+        ),
+        dtype=bool,
+        count=len(game_map.keys),
+    )
+    retained_sea = (~domain.mask) & sea[local]
+    parts = label_components(retained_sea.astype(np.int32))
+    med_parts = np.unique(parts[retained_sea & med_cells[local]])
+    med_parts = med_parts[med_parts > 0]
+    if not med_parts.size:
+        return None
+    sizes = np.bincount(parts.ravel(), minlength=int(parts.max()) + 1)
+    floor = max(1, int(sizes[med_parts].max()) // 4)
+    keep = med_parts[sizes[med_parts] >= floor]
+    return retained_sea & np.isin(parts, keep)
+
+
+def _protected_outside_land(  # noqa: PLR0913 - dry land, join rules and local window.
+    game_map: Eu5Map,
+    domain: Domain,
+    solid: NDArray[np.bool_],
+    passable: NDArray[np.bool_],
+    local: NDArray[np.int32],
+    *,
+    mainland_asia: NDArray[np.bool_] | None,
+    coast: NDArray[np.bool_] | None,
+) -> NDArray[np.bool_]:
+    """Retained dry land and islands outside ``domain`` that coasts and bridges may never join."""
+    member = _membership(game_map, domain.continent.key)
+    protected = (solid & ~member)[local] & ~domain.mask
+    if mainland_asia is not None:
+        # Protect Asian sea shores (such as the Gulf of Aqaba) unless specifically targeted by a
+        # planned Arabian bridge interface, while keeping dry inland Sinai joinable.
+        sea = domain.mask & ~domain.footprint
+        sea_edge = _interface(mainland_asia & ~domain.mask, sea)
+        if coast is not None:
+            sea_edge &= ~_interface(mainland_asia & ~domain.mask, coast)
+        protected &= ~((mainland_asia & ~domain.mask) & ~sea_edge)
+    if domain.join_iberia:
+        protected &= ~((iberian_link_land(game_map) & passable & solid)[local] & ~domain.mask)
+    return protected
+
+
 def _african_interfaces(  # noqa: PLR0913 - the shoreline and the requested links to it.
     game_map: Eu5Map,
     domain: Domain,
@@ -1092,21 +1164,49 @@ def _african_interfaces(  # noqa: PLR0913 - the shoreline and the requested link
     required: bool,
     vanilla: bool,
     variable: bool,
+    mediterranean: Collection[str] = (),
+    algorithm: int = epoch.CURRENT,
 ) -> Domain:
     local = _read(game_map.labels[domain.rows], domain.first_column, domain.mask.shape[1])
     asian = (_membership(game_map, "asia") & solid)[local]
     # All retained Asian land is a barrier for drainage. Only the mainland can be a landing.
     retained = asian if domain.contact_land is None else asian | domain.contact_land
-    if not vanilla and not variable:
-        return replace(domain, contact_land=retained)
     passable = np.fromiter((kind is CellClass.LAND for kind in game_map.classes), dtype=bool)
-    original = _interface(domain.footprint & solid[local], asian & passable[local])
-    coast = None
-    if variable:
+    mainland_land = None
+    if vanilla or variable:
         mainland = label_components(asian.astype(np.int32))
         adjoining = mainland[_interface(asian, domain.footprint & solid[local])]
         mainland_land = asian & np.isin(mainland, np.unique(adjoining)) & passable[local]
+    coast = None
+    if variable and mainland_land is not None:
         coast = _interface(domain.mask & frontier[local], mainland_land)
+    protected = (
+        _protected_outside_land(
+            game_map,
+            domain,
+            solid,
+            passable,
+            local,
+            mainland_asia=mainland_land,
+            coast=coast,
+        )
+        if algorithm >= epoch.NATURAL_LINKS
+        else None
+    )
+    med_water = (
+        _mediterranean_basin(game_map, domain, local, mediterranean)
+        if algorithm >= epoch.NATURAL_LINKS
+        else None
+    )
+    if not vanilla and not variable:
+        return replace(
+            domain,
+            contact_land=retained,
+            protected_land=protected,
+            mediterranean_water=med_water,
+        )
+    original = _interface(domain.footprint & solid[local], asian & passable[local])
+    if variable and coast is not None:
         if vanilla:
             # An extra landing must be a separate connection, away from the original border.
             separation = max(1, 300 * domain.map_width // REFERENCE_WIDTH)
@@ -1119,6 +1219,8 @@ def _african_interfaces(  # noqa: PLR0913 - the shoreline and the requested link
         vanilla_asia_interface=original if vanilla else None,
         contact_land=retained,
         join_asia=required,
+        protected_land=protected,
+        mediterranean_water=med_water,
     )
 
 
@@ -1671,6 +1773,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
     iberia_connection: str = "off",
     retained_tolls: Collection[str] = (),
     closed_waters: Collection[str] = (),
+    mediterranean: Collection[str] = (),
     algorithm: int = epoch.CURRENT,
 ) -> tuple[Domain, ...]:
     """Plan selected regions once, dividing shared oceans before generating any land.
@@ -1829,7 +1932,15 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
     landprogress.report(PLAN_SLITS_DONE)
     return tuple(
         _african_interfaces(
-            game_map, domain, solid, frontier, required=required, vanilla=vanilla, variable=variable
+            game_map,
+            domain,
+            solid,
+            frontier,
+            required=required,
+            vanilla=vanilla,
+            variable=variable,
+            mediterranean=mediterranean,
+            algorithm=algorithm,
         )
         if domain.continent.key == AFRICA
         else domain

@@ -24,16 +24,21 @@ from rnw.eu5_canvas import Canvas, CanvasError, OceanRemainder
 from rnw.eu5_map import RIVER_LAND, RIVER_WATER, Eu5Map
 from rnw.eu5_newworld import outside_contacts, regional_geometry
 from rnw.eu5_nw_export import (
+    NewWorldExportError,
+    _check_africa_coasts_and_seas,  # pyright: ignore[reportPrivateUsage]
     _replacement_water_links,  # pyright: ignore[reportPrivateUsage]
     _wasteland_shore,  # pyright: ignore[reportPrivateUsage]
     settled_biomes,
 )
 from rnw.eu5_seas import Coast, mediterranean_crossing
 from rnw.model import CellClass
-from rnw.newworld import derive_world
+from rnw.newworld import NewWorld, derive_world
 from rnw.ports import ForeignCoast, pair_lengths, relabel
+from rnw.topology import adjacency_pairs, unpack_pairs
 
 if TYPE_CHECKING:
+    from numpy.typing import NDArray
+
     from rnw.eu5_newworld import Plan
     from rnw.eu5_seas import Water
 
@@ -366,3 +371,127 @@ def test_composed_continents_keep_the_area_planned_for_each_cell() -> None:
     assert out.world.planned.tolist() == [40, 55, 0]
     with pytest.raises(CanvasError, match="area planned for their cells"):
         _ = compose_regions(game, (replace(africa, world=counted[0]), oceania))
+
+
+def _mediterranean_export_fixture(
+    *, sever_med: bool = False, island_touches_africa: bool = False
+) -> tuple[
+    Eu5Map, Canvas, NewWorld, Plan, set[tuple[int, int]], set[tuple[int, int]], NDArray[np.int64]
+]:
+    # 0=mainland Europe (Spain/Aragon coast), 1=Malta island, 2=western Med,
+    # 3=central Med (replaced by generated Africa), 4=Atlantic ocean.
+    installed = np.full((12, 20), 4, dtype=np.int32)
+    installed[0:4, 0:6] = 0
+    installed[0:4, 6:18] = 2
+    installed[4:12, 6:18] = 3
+    installed[7:9, 10:12] = 1
+    game = cast(
+        "Eu5Map",
+        cast(
+            "object",
+            SimpleNamespace(
+                keys=("aragon", "malta", "west_med", "central_med", "atlantic"),
+                continents=("europe", "europe", "europe", "africa", "atlantic_ocean_continent"),
+                classes=(
+                    CellClass.LAND,
+                    CellClass.LAND,
+                    CellClass.SEA,
+                    CellClass.SEA,
+                    CellClass.SEA,
+                ),
+                ambiguous=np.zeros(5, dtype=bool),
+                areas=("valencia_area", "sicily_area", "west_med", "central_med", "atlantic"),
+                regions=("iberia_region", "italy_region", "med_region", "med_region", "oceans"),
+                labels=installed,
+            ),
+        ),
+    )
+    canvas = Canvas(
+        0,
+        0,
+        (installed == 3),
+        installed.shape,
+        np.array([False, False, False, True, False]),
+        np.zeros(5, dtype=bool),
+    )
+    gen = np.full((12, 20), -1, dtype=np.int32)
+    gen[4:12, 6:18] = 0  # replaced sea
+    if sever_med:
+        gen[4:6, 6:18] = 1  # ring sealing Malta's sea pocket from west_med and atlantic
+        gen[10:12, 6:18] = 1
+        gen[4:12, 6:8] = 1
+        gen[4:12, 16:18] = 1
+    if island_touches_africa:
+        gen[6:10, 9:13] = 1
+    gen[7:9, 10:12] = -1  # keep Malta itself outside generated cells
+    world = derive_world(gen, (CellClass.SEA, CellClass.LAND), np.zeros_like(gen), wrap_x=False)
+    plan = cast(
+        "Plan",
+        cast(
+            "object",
+            SimpleNamespace(
+                cells=[
+                    SimpleNamespace(key="rnw_sea", continent="africa"),
+                    SimpleNamespace(key="rnw_land", continent="africa"),
+                ]
+            ),
+        ),
+    )
+    final = np.where(gen >= 0, gen + 5, installed)
+    before = set(unpack_pairs(adjacency_pairs(installed, wrap_x=False)))
+    after = set(unpack_pairs(adjacency_pairs(final, wrap_x=False)))
+    present = np.bincount(final.ravel(), minlength=7).astype(np.int64)
+    return game, canvas, world, plan, before, after, present
+
+
+def test_check_africa_coasts_and_seas_catches_island_touch_and_med_disconnect() -> None:
+    game, canvas, world, plan, before, after, present = _mediterranean_export_fixture()
+    _check_africa_coasts_and_seas(
+        game,
+        canvas,
+        world,
+        plan,
+        before=before,
+        after=after,
+        present=present,
+        impassable=set(),
+        iberian_link=False,
+        mediterranean=("west_med", "central_med"),
+        checks={},
+    )
+
+    game, canvas, world, plan, before, after, present = _mediterranean_export_fixture(
+        island_touches_africa=True
+    )
+    with pytest.raises(NewWorldExportError, match="Retained island malta"):
+        _check_africa_coasts_and_seas(
+            game,
+            canvas,
+            world,
+            plan,
+            before=before,
+            after=after,
+            present=present,
+            impassable=set(),
+            iberian_link=False,
+            mediterranean=("west_med", "central_med"),
+            checks={},
+        )
+
+    game, canvas, world, plan, before, after, present = _mediterranean_export_fixture(
+        sever_med=True
+    )
+    with pytest.raises(NewWorldExportError, match="cut off from the Mediterranean sea network"):
+        _check_africa_coasts_and_seas(
+            game,
+            canvas,
+            world,
+            plan,
+            before=before,
+            after=after,
+            present=present,
+            impassable=set(),
+            iberian_link=False,
+            mediterranean=("west_med", "central_med"),
+            checks={},
+        )

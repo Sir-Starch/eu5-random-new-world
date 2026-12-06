@@ -380,12 +380,14 @@ def _land_anchors(land: NDArray[np.bool_]) -> NDArray[np.int64]:
 @dataclass(frozen=True, slots=True, eq=False)
 class _Search:
     """What a fit looks at: how far every pixel is from the blocked ones, the zone of the sites
-    (where a block meets the retained shore and keeps nothing off) and the canvas's size."""
+    (where a block meets the retained shore and keeps nothing off), any hard-blocked shores that
+    ``zone`` may never cross and the canvas's size."""
 
     room: NDArray[np.int32]
     zone: NDArray[np.bool_] | None
     height: int
     width: int
+    hard_room: NDArray[np.int32] | None = None
 
     def clear(
         self,
@@ -394,7 +396,8 @@ class _Search:
         need: int,
     ) -> tuple[NDArray[np.bool_], NDArray[np.int64], NDArray[np.int64]]:
         """Which of ``centres`` have every block clear (``need`` from the blocked pixels and the
-        frame, or within the zone), and the places of the blocks."""
+        frame, or within the zone while still clear of ``hard_room``), and the places of the
+        blocks."""
         rows = centres[:, :1] + offsets[0][None, :]
         columns = centres[:, 1:] + offsets[1][None, :]
         # clear of the frame as of a blocked pixel: the frame's distance is a straight line's
@@ -409,6 +412,8 @@ class _Search:
         if self.zone is not None:
             # a block within reach of a site meets the retained shore, which keeps nothing off
             clear[on] |= self.zone[rows[on], columns[on]]
+        if self.hard_room is not None:
+            clear[on] &= self.hard_room[rows[on], columns[on]] > need
         return clear.all(axis=1), rows, columns
 
 
@@ -469,6 +474,7 @@ def fit(  # noqa: PLR0913 - one search: the bounds, the sizes, the places, the s
     most_px: int = 0,
     sites: Sequence[NDArray[np.bool_]] = (),
     open_px: int = 0,
+    hard_blocked: NDArray[np.bool_] | None = None,
 ) -> Placement:
     """The largest placement of the mask ``land`` on the canvas of ``blocked`` at which none of its
     land lies on or within ``margin`` pixels of a ``blocked`` pixel or of the canvas's frame, and it
@@ -517,6 +523,9 @@ def fit(  # noqa: PLR0913 - one search: the bounds, the sizes, the places, the s
         contact_zone(sites, open_px) if sites else None,
         height,
         width,
+        hard_room=(
+            None if hard_blocked is None else distance_from(hard_blocked, reach, octagonal=True)
+        ),
     )
     touch = (
         _Touch(
@@ -549,7 +558,7 @@ def fit(  # noqa: PLR0913 - one search: the bounds, the sizes, the places, the s
     best = found(smallest)
     if best is None and sites:
         # no site can be met: the land lies where it fits, and a bridge reaches the site
-        return fit(blocked, land, margin=margin, most_px=most_px)
+        return fit(blocked, land, margin=margin, most_px=most_px, hard_blocked=hard_blocked)
     if best is None or smallest > largest:
         raise FantasyShapeError(say("fantasy.no_room"))
     low, high = smallest, largest
@@ -568,6 +577,8 @@ def whole_land(
     seed: int,
     settings: NewWorldSettings,
     sites: Sequence[NDArray[np.bool_]] = (),
+    *,
+    hard_blocked: NDArray[np.bool_] | None = None,
 ) -> NDArray[np.bool_]:
     """The land of the Fantasy world type: the fantasy land of the continent's ``seed`` itself, as
     large as fits the ``domain`` a coast margin from its edge (``fit``), holding at most the
@@ -582,6 +593,10 @@ def whole_land(
         raise FantasyShapeError(say("fantasy.cut"))
     guard = ~domain
     guard[:, [0, -1]] = True
+    hard_guard = None
+    if hard_blocked is not None:
+        hard_guard = hard_blocked.copy()
+        hard_guard[:, [0, -1]] = True
     most = int(np.count_nonzero(domain)) * settings.land_permille // PERMILLE
     placement = fit(
         guard,
@@ -590,8 +605,9 @@ def whole_land(
         most_px=most,
         sites=[site & domain for site in sites],
         open_px=contact_px(settings.coast_margin_px, settings.location_px),
+        hard_blocked=hard_guard,
     )
-    del guard
+    del guard, hard_guard
     return _laid_land(
         _signed_distance(land, 2), (int(domain.shape[0]), int(domain.shape[1])), placement
     )

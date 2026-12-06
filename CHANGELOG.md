@@ -2,6 +2,14 @@
 
 ## Unreleased
 
+- **Africa protects retained islands, non-joinable coasts and Mediterranean sea links (epoch 65).**
+  Retained European and Asian islands (such as Malta, Pantelleria, Sicily, the Balearics, Cyprus,
+  Socotra and Farasan) and non-link mainland shores (such as Valencia, Murcia, Portugal and the Gulf
+  of Aqaba) now keep their coastal water buffer unconditionally in both noise and Fantasy Africa
+  generation, and at most receive a thin pedestrian strait crossing when strait links are active.
+  Closed-basin strait routing and export validation verify that every retained Mediterranean island
+  and coastal holding keeps navigable sea connectivity to the Mediterranean sea network.
+
 - **Native Linux distribution.** The x86-64 AppImage and the Arch User Repository package
   `eu5-random-new-world-bin` carry the generator, its Tauri window with WebKitGTK, and the
   classic Qt window. The AppImage can launch on systems without FUSE.

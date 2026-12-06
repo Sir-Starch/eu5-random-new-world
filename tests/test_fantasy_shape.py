@@ -426,3 +426,25 @@ def test_a_whole_continent_is_the_first_draw_that_stands_clear_of_its_pictures_e
     monkeypatch.setattr(fantasy_shape, "mask_land", always_cut)
     with pytest.raises(fantasy_shape.FantasyShapeError, match="clips the edge"):
         _ = fantasy_shape.whole_draw(7)
+
+
+def test_hard_blocked_keeps_islands_clear_even_inside_contact_zone() -> None:
+    """``contact_zone`` never lets a placed fantasy mask overlap ``hard_blocked`` islands."""
+    height, width, margin = 500, 900, 12
+    blocked = _room(height, width)
+    island = np.zeros_like(blocked)
+    island[340:370, 320:360] = True
+    blocked |= island
+    site = _shore_site(blocked & ~island, slice(380, 420))
+    placed = fantasy_shape.fit(
+        blocked,
+        _mask(),
+        margin=margin,
+        sites=[site],
+        open_px=300,
+        hard_blocked=island,
+    )
+    laid = _laid_whole(_mask(), (height, width), placed) & ~blocked
+    rows, columns = np.nonzero(laid)
+    clearance = distance_from(island, 4 * margin, octagonal=True)[rows, columns]
+    assert int(clearance.min()) > margin

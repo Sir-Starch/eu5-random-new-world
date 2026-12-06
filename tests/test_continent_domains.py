@@ -990,3 +990,66 @@ def test_the_retained_land_beside_a_domain_carries_the_size_of_its_location() ->
     america = next(d for d in plan_domains(game, _settings(("america",))))
     assert america.contact_land is None
     assert contact_sizes(game, america) is None
+
+
+def test_africa_keeps_islands_and_non_target_iberia_protected_and_exposes_mediterranean() -> None:
+    """Islands and non-link European mainland stay in ``protected_land`` even when Iberia joins."""
+    base = _iberian_map()
+    labels = base.labels.copy()
+    labels[100:130, 560:590] = 10  # retained European Mediterranean sea beside Iberia/France
+    game = cast(
+        "Eu5Map",
+        cast(
+            "object",
+            SimpleNamespace(
+                **{
+                    **vars(base),
+                    "keys": (*base.keys, "med_sea"),
+                    "continents": (*base.continents, "europe"),
+                    "classes": (*base.classes, CellClass.SEA),
+                    "ambiguous": np.array([*base.ambiguous, False]),
+                    "labels": labels,
+                    "regions": (*base.regions, "med_region"),
+                    "areas": (
+                        "atlantic_sea_area",
+                        "america_area",
+                        "africa_area",
+                        "asia_area",
+                        "africa_west_area",
+                        "atlantic_south_area",
+                        "andalusia_area",
+                        "paris_area",
+                        "balearics_area",
+                        "north_portugal_area",
+                        "med_sea_area",
+                    ),
+                }
+            ),
+        ),
+    )
+    selected = {"africa": CONTINENTS["africa"].geography()}
+    joined = plan_domains(
+        game,
+        selected,
+        seed=42,
+        iberia_connection="required",
+        mediterranean=("med_sea_area",),
+    )[0]
+    assert joined.protected_land is not None
+    protected = _in_world(joined, joined.protected_land, game.labels.shape)
+    assert protected[game.labels == 8].all()  # Balearics island stays protected
+    assert protected[game.labels == 9].all()  # Portugal mainland stays protected
+    assert not protected[game.labels == 6].any()  # Andalusia link area is joinable
+    assert joined.mediterranean_water is not None
+    assert np.any(_in_world(joined, joined.mediterranean_water, game.labels.shape))
+
+    strait = plan_domains(
+        game,
+        selected,
+        seed=42,
+        iberia_connection="off",
+        mediterranean=("med_sea_area",),
+    )[0]
+    assert strait.mediterranean_water is None
+    assert strait.protected_land is not None
+    assert _in_world(strait, strait.protected_land, game.labels.shape)[game.labels == 6].all()

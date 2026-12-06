@@ -1773,7 +1773,301 @@ def _sea_neighbours(
     return sea, neighbours
 
 
-def _check_world(  # noqa: C901, PLR0913, PLR0915, PLR0917 - check the raster and hierarchy together.
+def _eurasian_islands(
+    game_map: Eu5Map,
+    before: Collection[tuple[int, int]],
+    present: NDArray[np.int64],
+) -> frozenset[int]:
+    """Dry European/Asian vanilla locations not in the largest Eurasian landmass component."""
+    vanilla_count = len(game_map.keys)
+    dry_eurasian = {
+        cell
+        for cell in range(vanilla_count)
+        if game_map.classes[cell] not in {CellClass.SEA, CellClass.LAKE}
+        and game_map.continents[cell] in {"europe", "asia"}
+    }
+    if len(dry_eurasian) <= 1:
+        return frozenset()
+    adj: dict[int, list[int]] = {}
+    for low, high in before:
+        if low in dry_eurasian and high in dry_eurasian:
+            adj.setdefault(low, []).append(high)
+            adj.setdefault(high, []).append(low)
+    seen: set[int] = set()
+    components: list[tuple[int, set[int]]] = []
+    for start in sorted(dry_eurasian):
+        if start in seen:
+            continue
+        comp: set[int] = {start}
+        seen.add(start)
+        queue = deque([start])
+        while queue:
+            cur = queue.popleft()
+            for nxt in adj.get(cur, ()):
+                if nxt not in seen:
+                    seen.add(nxt)
+                    comp.add(nxt)
+                    queue.append(nxt)
+        size = sum(int(present[cell]) for cell in comp)
+        components.append((size, comp))
+    if len(components) <= 1:
+        return frozenset()
+    mainland = max(components, key=lambda item: (item[0], len(item[1])))[1]
+    return frozenset(cell for _, comp in components if comp is not mainland for cell in comp)
+
+
+def _mediterranean_sea_components(
+    med_vanilla_seas: set[int],
+    sea_graph: Mapping[int, list[int]],
+) -> list[set[int]]:
+    seen_sea: set[int] = set()
+    components: list[set[int]] = []
+    for start in sorted(med_vanilla_seas):
+        if start in seen_sea:
+            continue
+        comp: set[int] = {start}
+        seen_sea.add(start)
+        queue = deque([start])
+        while queue:
+            cur = queue.popleft()
+            for nxt in sea_graph.get(cur, ()):
+                if nxt not in seen_sea:
+                    seen_sea.add(nxt)
+                    comp.add(nxt)
+                    queue.append(nxt)
+        components.append(comp)
+    return components
+
+
+def _check_mediterranean_shores(  # noqa: PLR0913 - sea graph, islands & Med set.
+    game_map: Eu5Map,
+    canvas: Canvas,
+    before_seas: Mapping[int, list[int]],
+    after_seas: Mapping[int, list[int]],
+    *,
+    main_med: set[int],
+    islands: frozenset[int],
+    strait_coast: NDArray[np.bool_] | None,
+    med_set: frozenset[str],
+) -> None:
+    """Every retained European/Asian Mediterranean shore must reach ``main_med`` by sea."""
+    for cell in range(len(game_map.keys)):
+        if canvas.removed[cell] or game_map.classes[cell] is not CellClass.LAND:
+            continue
+        if game_map.continents[cell] not in {"europe", "asia"}:
+            continue
+        if strait_coast is not None and bool(strait_coast[cell]) and cell not in islands:
+            continue
+        if not any(game_map.areas[s] in med_set for s in before_seas.get(cell, ())):
+            continue
+        if not any(s in main_med for s in after_seas.get(cell, ())):
+            message = (
+                f"Retained Mediterranean location {game_map.keys[cell]} is cut off "
+                "from the Mediterranean sea network"
+            )
+            raise NewWorldExportError(message)
+
+
+def _check_mediterranean_connectivity(  # noqa: PLR0913 - sea graph and basin checks.
+    game_map: Eu5Map,
+    canvas: Canvas,
+    before_seas: Mapping[int, list[int]],
+    after_seas: Mapping[int, list[int]],
+    sea_graph: Mapping[int, list[int]],
+    *,
+    is_navigable: Callable[[int], bool],
+    islands: frozenset[int],
+    strait_coast: NDArray[np.bool_] | None,
+    iberian_link: bool,
+    mediterranean: Collection[str],
+) -> None:
+    """Verify Mediterranean seas and retained European/Asian coasts stay reachable by sea."""
+    if not mediterranean or not game_map.areas:
+        return
+    vanilla_count = len(game_map.keys)
+    med_set = frozenset(mediterranean)
+    med_vanilla_seas = {
+        cell
+        for cell in range(vanilla_count)
+        if not canvas.removed[cell] and is_navigable(cell) and game_map.areas[cell] in med_set
+    }
+    if not med_vanilla_seas:
+        return
+    outer_vanilla_seas = {
+        cell
+        for cell in range(vanilla_count)
+        if not canvas.removed[cell] and is_navigable(cell) and game_map.areas[cell] not in med_set
+    }
+    med_components = _mediterranean_sea_components(med_vanilla_seas, sea_graph)
+    main_med = max(
+        med_components,
+        key=lambda comp: (sum(node in med_vanilla_seas for node in comp), len(comp)),
+    )
+    if not iberian_link:
+        if any(node not in main_med for node in med_vanilla_seas):
+            message = "The Mediterranean sea basin was split without an Iberian land link"
+            raise NewWorldExportError(message)
+        if outer_vanilla_seas and not any(node in main_med for node in outer_vanilla_seas):
+            message = "The Mediterranean sea basin is cut off from the open ocean"
+            raise NewWorldExportError(message)
+    else:
+        trapped = next(
+            (
+                next(node for node in comp if node in med_vanilla_seas)
+                for comp in med_components
+                if comp is not main_med and not any(node in outer_vanilla_seas for node in comp)
+            ),
+            None,
+        )
+        if trapped is not None:
+            message = (
+                f"Mediterranean sea zone {game_map.keys[trapped]} is trapped in a closed pocket"
+            )
+            raise NewWorldExportError(message)
+    _check_mediterranean_shores(
+        game_map,
+        canvas,
+        before_seas,
+        after_seas,
+        main_med=main_med,
+        islands=islands,
+        strait_coast=strait_coast,
+        med_set=med_set,
+    )
+
+
+def _check_africa_contacts_and_ports(  # noqa: PLR0913 - coastal graph invariants.
+    game_map: Eu5Map,
+    canvas: Canvas,
+    world: NewWorld,
+    plan: Plan,
+    *,
+    after: Collection[tuple[int, int]],
+    before_seas: Mapping[int, list[int]],
+    after_seas: Mapping[int, list[int]],
+    islands: frozenset[int],
+    strait_coast: NDArray[np.bool_] | None,
+    has_asia_link: bool,
+) -> None:
+    """Verify retained islands and non-joinable European/Asian shores never meet or lose seas."""
+    vanilla_count = len(game_map.keys)
+    african_non_sea = {
+        index
+        for index, cell in enumerate(plan.cells)
+        if cell.continent == "africa" and world.classes[index] is not CellClass.SEA
+    }
+    african_land = {
+        index
+        for index, cell in enumerate(plan.cells)
+        if cell.continent == "africa" and world.classes[index] is CellClass.LAND
+    }
+    for low, high in after:
+        if low >= vanilla_count or high < vanilla_count or canvas.removed[low]:
+            continue
+        gen = high - vanilla_count
+        if low in islands and gen in african_non_sea:
+            message = (
+                f"Retained island {game_map.keys[low]} meets generated African land "
+                f"({plan.cells[gen].key})"
+            )
+            raise NewWorldExportError(message)
+        if (
+            gen in african_land
+            and game_map.classes[low] is CellClass.LAND
+            and game_map.continents[low] in {"europe", "asia"}
+            and not (has_asia_link and game_map.continents[low] == "asia" and low not in islands)
+            and not (strait_coast is not None and bool(strait_coast[low]))
+        ):
+            message = f"Retained location {game_map.keys[low]} meets generated African land"
+            raise NewWorldExportError(message)
+
+    for cell in range(vanilla_count):
+        if canvas.removed[cell] or game_map.classes[cell] is not CellClass.LAND:
+            continue
+        if game_map.continents[cell] not in {"europe", "asia"} or not before_seas.get(cell):
+            continue
+        allowed_asia = has_asia_link and game_map.continents[cell] == "asia" and cell not in islands
+        allowed_iberia = strait_coast is not None and bool(strait_coast[cell])
+        if (cell in islands or (not allowed_asia and not allowed_iberia)) and not after_seas.get(
+            cell
+        ):
+            kind = "Retained island" if cell in islands else "Retained coastal location"
+            message = f"{kind} {game_map.keys[cell]} lost all navigable sea access"
+            raise NewWorldExportError(message)
+
+
+def _check_africa_coasts_and_seas(  # noqa: PLR0913 - islands, coasts & Med checks.
+    game_map: Eu5Map,
+    canvas: Canvas,
+    world: NewWorld,
+    plan: Plan,
+    *,
+    before: Collection[tuple[int, int]],
+    after: Collection[tuple[int, int]],
+    present: NDArray[np.int64],
+    impassable: set[int] | frozenset[int],
+    iberian_link: bool,
+    mediterranean: Collection[str],
+    checks: Mapping[str, int],
+) -> None:
+    """Verify Africa keeps retained islands, non-joinable shores and Mediterranean sea routes."""
+    vanilla_count = len(game_map.keys)
+    islands = _eurasian_islands(game_map, before, present)
+
+    def is_navigable(node: int) -> bool:
+        if node < vanilla_count:
+            return game_map.classes[node] is CellClass.SEA and not game_map.ambiguous[node]
+        gen = node - vanilla_count
+        return world.classes[gen] is CellClass.SEA and gen not in impassable
+
+    before_seas: dict[int, list[int]] = {}
+    for low, high in before:
+        if is_navigable(high):
+            before_seas.setdefault(low, []).append(high)
+        if is_navigable(low):
+            before_seas.setdefault(high, []).append(low)
+
+    after_seas: dict[int, list[int]] = {}
+    sea_graph: dict[int, list[int]] = {}
+    for low, high in after:
+        low_sea = is_navigable(low)
+        high_sea = is_navigable(high)
+        if low_sea and high_sea:
+            sea_graph.setdefault(low, []).append(high)
+            sea_graph.setdefault(high, []).append(low)
+        if low < vanilla_count and high_sea:
+            after_seas.setdefault(low, []).append(high)
+        if high < vanilla_count and low_sea:
+            after_seas.setdefault(high, []).append(low)
+
+    strait_coast = iberian_link_land(game_map) if iberian_link else None
+    _check_africa_contacts_and_ports(
+        game_map,
+        canvas,
+        world,
+        plan,
+        after=after,
+        before_seas=before_seas,
+        after_seas=after_seas,
+        islands=islands,
+        strait_coast=strait_coast,
+        has_asia_link=checks.get("africa_asia_land_contacts", 0) > 0,
+    )
+    _check_mediterranean_connectivity(
+        game_map,
+        canvas,
+        before_seas,
+        after_seas,
+        sea_graph,
+        is_navigable=is_navigable,
+        islands=islands,
+        strait_coast=strait_coast,
+        iberian_link=iberian_link,
+        mediterranean=mediterranean,
+    )
+
+
+def _check_world(  # noqa: C901, PLR0912, PLR0913, PLR0915, PLR0917 - check the raster and hierarchy together.
     game_map: Eu5Map,
     canvas: Canvas,
     world: NewWorld,
@@ -1786,6 +2080,7 @@ def _check_world(  # noqa: C901, PLR0913, PLR0915, PLR0917 - check the raster an
     inland_sizes: NDArray[np.int64] | None = None,
     iberian_link: bool = False,
     outside_water: Collection[int] | None = None,
+    mediterranean: Collection[str] = (),
     algorithm: int = epoch.CURRENT,
 ) -> tuple[dict[str, int], frozenset[int]]:
     """Connectivity, sea reachability and Old World contact preservation.
@@ -1911,6 +2206,20 @@ def _check_world(  # noqa: C901, PLR0913, PLR0915, PLR0917 - check the raster an
         stats["impassable_ocean_borders_changed"] = len(impassable_ocean_edges)
         if "africa" in generated_continents:
             stats.update(_african_contacts(game_map, plan, world, after, iberian_link=iberian_link))
+            if algorithm >= epoch.NATURAL_LINKS:
+                _check_africa_coasts_and_seas(
+                    game_map,
+                    canvas,
+                    world,
+                    plan,
+                    before=before,
+                    after=after,
+                    present=present,
+                    impassable=impassable,
+                    iberian_link=iberian_link,
+                    mediterranean=mediterranean,
+                    checks=stats,
+                )
     return stats, frozenset(low for low, high in after if low < vanilla_count <= high)
 
 
@@ -2067,12 +2376,14 @@ def composed_bindings(  # noqa: PLR0913 - finished coast and original geographic
     return ports, remap
 
 
-def check_composed_map(
+def check_composed_map(  # noqa: PLR0913 - map, canvas, plan, waters, regions and Med.
     game_map: Eu5Map,
     canvas: Canvas,
     plan: Plan,
     water: Water,
     geography: Mapping[str, NewWorldSettings],
+    *,
+    mediterranean: Collection[str] = (),
 ) -> dict[str, int]:
     """Run the geographic export checks against one finished multi-continent map."""
     world = water.coast.world
@@ -2086,6 +2397,7 @@ def check_composed_map(
         min(geography.values(), key=inland_sea_min_area),
         generated_continents=frozenset(geography),
         outside_water=water.coast.outside_water,
+        mediterranean=mediterranean,
     )
     return counts
 
@@ -5054,6 +5366,7 @@ class CompositionInputs:
     iberia_connection: str = "off"
     require_vanilla_asia_connection: bool = False
     algorithm: int = epoch.CURRENT
+    mediterranean: frozenset[str] = frozenset()
 
     def plan(self, game_map: Eu5Map, seed: int) -> tuple[Domain, ...]:
         """The continents' domains, as the export plans them for ``seed``."""
@@ -5067,6 +5380,7 @@ class CompositionInputs:
                 iberia_connection=self.iberia_connection,
                 retained_tolls=self.retained_tolls,
                 closed_waters=self.closed_waters,
+                mediterranean=self.mediterranean,
                 algorithm=self.algorithm,
             )
         )
@@ -5107,6 +5421,7 @@ def composition_inputs(game_dir: GameSource, settings: Settings) -> CompositionI
             region.require_vanilla_asia_connection for region in settings.continents.regions
         ),
         algorithm=settings.algorithm,
+        mediterranean=mediterranean_areas(game_dir) if "africa" in geography else frozenset(),
     )
 
 
@@ -5257,6 +5572,8 @@ def regional_coasts(domain: Domain, inputs: ContinentLand) -> FinishedLand:
         island_sites=domain.island_sites,
         reserve_north=domain.north_water_rows,
         algorithm=inputs.algorithm,
+        protected_land=domain.protected_land,
+        mediterranean_water=domain.mediterranean_water,
     )
 
 
@@ -5387,6 +5704,8 @@ def _regional_worlds(  # noqa: PLR0913 - settings and the inputs shared by each 
             outside_sizes=(
                 contact_sizes(game_map, domain) if algorithm >= epoch.CONTACT_SIZES else None
             ),
+            protected_land=domain.protected_land,
+            mediterranean_water=domain.mediterranean_water,
         )
         if terrain is None or world_box is None or domain.contact_land is None:
             return WorldRegion(domain, world)
@@ -5580,6 +5899,9 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     geometry = vanilla.geometries.result()
     hashes = localization.result()
     keys = KeySpace(hashes | static_hashes())
+    mediterranean: frozenset[str] = (
+        mediterranean_areas(overlay) if "africa" in geography else frozenset()
+    )
     plan = run_stage(
         "identities",
         lambda: _composed_identities(
@@ -5595,7 +5917,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             geography=geography,
             keys=keys,
             seed=seed,
-            mediterranean=mediterranean_areas(overlay) if "africa" in geography else frozenset(),
+            mediterranean=mediterranean,
             algorithm=settings.algorithm,
         ),
     )
@@ -5641,6 +5963,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             inland_sizes=_inland_sizes(shared, shapes.coast, geography),
             iberian_link=any(region.domain.join_iberia for region in regions),
             outside_water=shapes.coast.outside_water,
+            mediterranean=mediterranean,
             algorithm=settings.algorithm,
         ),
     )

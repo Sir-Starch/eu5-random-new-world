@@ -626,3 +626,42 @@ def test_the_weld_keeps_off_the_coast_margin() -> None:
     shore[:, 176:180] = True
     welded = newworld._weld(land, domain, retained, shore)  # pyright: ignore[reportPrivateUsage]
     assert not welded[shore].any()
+
+
+def test_protected_island_inside_africa_domain_keeps_margin_and_sea_route() -> None:
+    """An island inside the domain keeps ``coast_margin_px`` and routes out to the Med sea."""
+    height, width = 220, 300
+    domain = np.zeros((height, width), dtype=bool)
+    domain[15:205, 15:260] = True
+    # Protected European island inside Africa's sea + Mediterranean sea border along the north.
+    island = np.zeros_like(domain)
+    island[95:115, 145:165] = True
+    domain &= ~island
+    med_water = np.zeros_like(domain)
+    med_water[:15, 15:260] = True
+    asia = np.zeros_like(domain)
+    asia[90:130, 260:] = True
+    interface = np.zeros_like(domain)
+    interface[100:120, 259] = True
+
+    settings = replace(SMALL, feature_px=80, land_permille=450, wasteland_permille=0)
+    coasts = newworld.finished_land(
+        domain.copy(),
+        seed=7,
+        settings=settings,
+        outside_land=asia,
+        land_interface=interface,
+        protected_land=island,
+        mediterranean_water=med_water,
+    )
+    clearance = distance_from(island, 4 * settings.coast_margin_px, octagonal=True)
+    assert int(clearance[coasts.land].min()) >= settings.coast_margin_px
+    # Island moat reaches Mediterranean water through navigable ocean pixels.
+    adj = np.zeros_like(island)
+    adj[1:] |= island[:-1]
+    adj[:-1] |= island[1:]
+    adj[:, 1:] |= island[:, :-1]
+    adj[:, :-1] |= island[:, 1:]
+    water = (domain & ~coasts.land) | med_water
+    parts = label_components(water.astype(np.int32))
+    assert np.intersect1d(np.unique(parts[adj & ~island]), np.unique(parts[med_water])).size > 0
