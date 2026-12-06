@@ -131,7 +131,13 @@ def match_origin(atlas: Atlas, preview: NDArray[np.uint8]) -> tuple[int, int, in
 def kept_land(
     atlas: Atlas, origin: tuple[int, int, int, int], preview: NDArray[np.uint8]
 ) -> NDArray[np.bool_]:
-    """The box's pixels that the world's picture shows as land kept from the game."""
+    """The box's pixels that the world's picture shows as land kept from the game.
+
+    The picture has a pixel to every eighth of the map and the box a cell to every fourth, so
+    half of the cells look at a pixel four map pixels from their own. Where the kept land meets
+    the world's own, that pixel can lie on the world's land, and the cell, which is kept land,
+    would be drawn as a strip of sea a cell wide between the two. A cell of none of the world's
+    locations that lies between a cell of one and a cell of kept land is therefore kept land."""
     row, column, _height, width = origin
     rows, columns = preview.shape[:2]
     box_rows, box_columns = atlas.size
@@ -139,8 +145,19 @@ def kept_land(
     picture_columns = (
         ((column + np.arange(box_columns) * atlas.scale) % width) // PREVIEW_STEP
     ).clip(0, columns - 1)
-    kept = _any_colour(preview, (KEPT_LAND,))
-    return kept[np.ix_(picture_rows, picture_columns)]
+    kept = _any_colour(preview, (KEPT_LAND,))[np.ix_(picture_rows, picture_columns)]
+    between = (atlas.labels == 0) & ~kept & _beside(kept) & _beside(atlas.labels > 0)
+    return kept | between
+
+
+def _beside(found: NDArray[np.bool_]) -> NDArray[np.bool_]:
+    """The cells that have a cell of ``found`` directly above, below, left or right of them."""
+    beside = np.zeros_like(found)
+    beside[1:] |= found[:-1]
+    beside[:-1] |= found[1:]
+    beside[:, 1:] |= found[:, :-1]
+    beside[:, :-1] |= found[:, 1:]
+    return beside
 
 
 def continents_of(atlas: Atlas, regions: Mapping[str, str]) -> NDArray[np.int8]:

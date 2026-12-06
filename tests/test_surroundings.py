@@ -78,6 +78,32 @@ def test_an_old_atlas_is_placed_where_its_picture_shows_it(row: int, column: int
     assert not kept[found.labels > 0].any()
 
 
+def test_a_cell_between_the_worlds_land_and_kept_land_is_kept_land() -> None:
+    """The picture has a pixel to every eighth of the map and the box a cell to every fourth:
+    where the kept land meets the world's own, the pixel under the first kept cell lies on the
+    world's land, and that cell would be drawn as a strip of sea between the two."""
+    world = np.full((HEIGHT, WIDTH), KEPT_SEA, dtype=np.int8)
+    world[64:200, :12] = LAND
+    world[64:200, 12:] = KEPT
+    found = _atlas(world, 64, 0, 32, 16)
+    kept = surroundings.kept_land(found, (64, 0, HEIGHT, WIDTH), _preview(world))
+    assert (found.labels[:, :3] > 0).all()
+    assert not kept[:, :3].any()
+    assert kept[:, 3:].all()
+
+
+def test_open_sea_beside_the_worlds_land_stays_sea() -> None:
+    """A cell of the sea between the world's land and kept land is not closed: only the one
+    that touches both is."""
+    world = np.full((HEIGHT, WIDTH), KEPT_SEA, dtype=np.int8)
+    world[64:200, :12] = LAND
+    world[64:200, 28:] = KEPT
+    found = _atlas(world, 64, 0, 32, 16)
+    kept = surroundings.kept_land(found, (64, 0, HEIGHT, WIDTH), _preview(world))
+    assert not kept[:, 3:7].any()
+    assert kept[:, 8:].all()
+
+
 def test_a_recorded_place_is_used_as_it_is() -> None:
     world = _map(3)
     found = replace(_atlas(world, 64, 40, 32, 64), origin=(64, 40, HEIGHT, WIDTH))

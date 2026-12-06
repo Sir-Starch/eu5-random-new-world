@@ -127,7 +127,9 @@ of its own.
 - *Progress*: the continents of the world being made as its title; when it is made, Open the
   world selects it.
 - *Maps*: the lands kept from the game in one grey under the open sea (`mapstyle.kept_alpha`,
-  blurred and stepped so that the edge is soft), keyed in the legend as a row that is not
+  blurred and stepped so that the edge is soft; read from the world's picture at an eighth of the
+  map, except that a cell between a cell of the world's and a kept cell is kept, so the border has
+  no strip of sea a cell wide, `surroundings.kept_land`), keyed in the legend as a row that is not
   isolated, and the names of the continents (`mapstyle.continent_names`), written upper case and
   bold between the zooms 0.32 and 0.55 and faded out, for a world of several continents only.
   Both are read from `Controller.surroundings` on the drawing worker, once for an atlas; a world

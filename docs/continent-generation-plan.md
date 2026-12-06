@@ -93,7 +93,11 @@ after each strait of a noise land (`_natural_land`), to a drawn mask (`_land_fro
 the bridges and landings (`finished_land`). The zone the shore pulls the land from ends where the
 coast ramp has risen to its strength, not at the margin's edge (`_coasts`): the hard edge made
 one-pixel seas that a strait could not remove, so the strait was cut again, up to `MAX_STRAITS`
-times (Africa's noise land took 31 s instead of 8 s).
+times (Africa's noise land took 31 s instead of 8 s). On the finished Fantasy world of seed 1007
+(Africa, America and Oceania) the weld differs from the code before it by 565 px of 4.1 million of
+sea, in 29 places along the Arabian shore, the largest 346 px (finished `locations.png` of both
+worlds). The strips of sea a map view showed at that border were not in the world: the viewer drew
+kept land at the picture's eighth of the map (`app.surroundings.kept_land`).
 
 A bridge starts at a seeded site and reaches the main generated land by routing
 over a noisy landscape (`land_bridge.py`). Waypoints bend its axis, and its

@@ -27,7 +27,19 @@
   the two together), after the coasts, after each strait and after the bridges; a gulf, a strait or
   a lake between them is wider and stays. The edge of the zone the shore pulls the land from is no
   longer cut along the coast margin's hard edge: that cut made one-pixel seas that a strait could
-  not remove, so the strait was cut again and again (Africa's land took 31 s instead of 8).
+  not remove, so the strait was cut again and again (Africa's land took 31 s instead of 8). On
+  the Fantasy world of seed 1007 it closes 565 pixels in 29 places along the Arabian shore (the
+  largest 346 pixels), out of 4.1 million pixels of sea.
+
+  The map in the window no longer shows strips of sea between the generated land and the land kept
+  from the game. The window paints the kept land from the world's picture, a pixel to every eighth
+  of the map, and the generated locations a cell to every fourth: a cell of the kept side could look
+  at a pixel of the generated land and was painted as sea, a cell wide, where the finished world has
+  no water (at Sinai in that world, 63 cells in 30 strips). A cell of none of the world's locations
+  between a cell of one and a kept cell is now kept land: next to the generated land the whole
+  box of that world has 129 kept cells painted as sea, 15 after (and 14 cells of water painted as
+  kept land in 12 557, which the picture's eighth of the map gives anyway). The world's files do not
+  change.
 
 - **Continent sketches are larger and show their progress.** The sketches fill the window's middle
   in as many columns as make them largest. Each shows its share while it is made, and for several
