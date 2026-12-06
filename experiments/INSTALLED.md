@@ -6,6 +6,21 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-06, **1.4.0 development — the window paints no strip of sea where a world's land meets the land it keeps** (49c7ac4).
+[V-EXEC] Correction to the entry below. The strips of sea an owner's screenshot showed along Sinai in
+`rnw_exp_world_r45u5dbizd` (and in `fwxslh6pwf`) are not in either world: the finished `locations.png` of
+both has no water between the generated land and the kept locations (Aqaba, Makna, Haql and others). The
+window painted them: kept land is read from `preview.png` at an eighth of the map, the generated
+locations are at a fourth (`app.surroundings.kept_land`); at Sinai 63 cells in 30 strips. The weld
+(332715b) is real but small: against `fwxslh6pwf` it changes 565 px of 4.1 million of sea in 29 places along
+the Arabian shore. Now a cell of none of the world's locations between one of them and a kept cell is kept
+land: next to the generated land 129 cells painted as sea in that world's box, 15 after. No world byte
+changes, so no world was installed. The hub was built and installed with `update_local_hub.py` (window
+shell and bridge self-tests passed; previous hub retained in `.rnw-hub-backups/1.4.0-1796518151814338696`;
+Windows wheel SHA-256 `d718d23d59b51f81cc7376b2a5f2549b40feec14626991accce66381340ac5ba`). Format, lint
+and strict types are clean and 4,297 Python tests passed (29 skipped); the Rust kernels are unchanged and
+were not rerun. The window must be restarted to show it.
+
 2026-12-06, **1.4.0 development / epoch 65 — no slits of sea where the land joins the shore, and a sketch bar that follows the work** (914b47a, 332715b).
 [V-EXEC] Installed `rnw_exp_world_r45u5dbizd` (a new folder; the 16 mods already there, the profile's
 other files, saves and playsets were not touched; checked by hash) for EU5 1.4.9 / build 26655995: the
