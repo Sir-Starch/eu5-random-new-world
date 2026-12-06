@@ -79,7 +79,8 @@ def test_every_land_lies_on_the_sheet_as_the_generator_will_take_it(land_id: str
     assert found.open_lakes == ()
     land = IS_LAND_ARRAY[kinds]
     assert land.sum() * 1000 // kinds.size >= MIN_LAND_PERMILLE
-    assert not land[~landeditor.usable_area(area.area.copy(), MARGIN)].any()
+    open_sides = next(land.open for land in knownlands.known_lands() if land.id == land_id)
+    assert not land[~landeditor.usable_area(area.area.copy(), MARGIN, open_sides)].any()
     assert np.array_equal(kinds, knownlands.known_land(land_id, area, margin=MARGIN, speck=SPECK))
 
 
@@ -139,6 +140,35 @@ def test_a_land_whose_map_is_cut_runs_to_the_edges_of_the_usable_area() -> None:
     columns = np.nonzero(runs_land.any(axis=0))[0]
     assert columns.min() > 0
     assert columns.max() < runs.shape[1] - 1
+
+
+def _tall_area() -> LandArea:
+    """An area as tall as the sheet, like the Americas' canvas: its top and bottom are the map's."""
+    area = np.zeros((480, 600), dtype=np.bool_)
+    area[:, 20:-20] = True
+    return LandArea(
+        (480 * TEMPLATE_STEP, 600 * TEMPLATE_STEP), area, np.zeros_like(area), np.zeros_like(area)
+    ).at(EDITOR_STEP)
+
+
+def test_a_land_whose_map_is_cut_reaches_the_picture_edge_where_the_generator_lets_it() -> None:
+    """The generator keeps land off the side edges and the area's border, not off the top and
+    bottom of the picture (``shore_of``): a land that runs on lies against them, with no strip of
+    sea between it and the edge."""
+    area = _tall_area()
+    last = area.picture_shape[0] - 1
+    runs = knownlands.place(_cut_land(), area, 150, margin=MARGIN, speck=SPECK, open_sides="ns")
+    land = IS_LAND_ARRAY[runs]
+    assert land[0].any()
+    assert land[last].any()
+    assert landeditor.check(runs, area, SETTINGS).kept_percent == 100
+    north = knownlands.place(_cut_land(), area, 150, margin=MARGIN, speck=SPECK, open_sides="n")
+    assert IS_LAND_ARRAY[north][0].any()
+    assert not IS_LAND_ARRAY[north][last].any()
+    # A land whose map is whole keeps its coast off the edge, as before.
+    shut = IS_LAND_ARRAY[knownlands.place(_cut_land(), area, 150, margin=MARGIN, speck=SPECK)]
+    assert not shut[:MARGIN].any()
+    assert not shut[last - MARGIN + 1 :].any()
 
 
 def test_a_cut_on_one_side_reaches_only_that_edge() -> None:

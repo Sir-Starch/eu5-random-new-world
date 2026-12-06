@@ -138,6 +138,15 @@
   the eraser clears the layer. The generator still gets one picture, the visible layers together,
   and drafts keep every layer of every continent. The classic window has the same layers.
 
+- **Famous lands whose map is cut run to the edge of the canvas.** Westeros (cut at its north) and
+  Ansalon (cut at its south) are meant to run on to the edge of the picture, but the editor kept a
+  coast margin off the top and the bottom of the canvas as well, so a strip of sea six sheet pixels
+  deep was left between the land and the edge. The generator keeps drawn land off the side edges
+  and the border of the area only (the editor's own check says the same), so those two lands now
+  lie against the top or the bottom edge; with the Americas' canvas, Westeros starts on row 0 and
+  Ansalon ends on row 1023 of 1024, and the generator's drawn-land stage keeps every pixel of
+  both. Tamriel, Kalimdor, the presets and any other land are laid exactly as before.
+
 - **Cleaner sea cells (epoch 65):** generated sea cells are no longer cut as right-angled tiles.
   The game draws a border between locations as a smoothed curve, so a tile with square corners,
   stairs or a row of tiles along a coast was drawn as another shape than the locations lens

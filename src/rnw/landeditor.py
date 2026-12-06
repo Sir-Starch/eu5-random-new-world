@@ -136,12 +136,20 @@ def _unit(seed: int, name: str, shape: tuple[int, int], period: int, octaves: in
     return field.astype(np.float64) / NOISE_SCALE
 
 
-def usable_area(area: Mask, margin: int) -> Mask:
+def usable_area(area: Mask, margin: int, reaching: str = "") -> Mask:
     """Where land may be drawn: the area, a coast margin in from what lies outside it and from
-    the picture's edge (the generator keeps land off them)."""
+    the picture's side edges (the generator keeps land off them).
+
+    A ready land is kept a margin off the top and the bottom of the picture too, so that it has a
+    coast there. The generator does not ask for one (``shore_of``): ``reaching`` names (``"n"``,
+    ``"s"``; other letters are ignored) the edges that land may lie against, for a land that runs
+    on past the cut of its map."""
     outside = ~area
     outside[:, [0, -1]] = True
-    outside[[0, -1], :] = True
+    if "n" not in reaching:
+        outside[0, :] = True
+    if "s" not in reaching:
+        outside[-1, :] = True
     return distance_from(outside, margin, octagonal=True) >= margin
 
 

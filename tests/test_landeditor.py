@@ -56,6 +56,27 @@ def test_every_preset_fills_its_share_of_the_usable_area_and_keeps_off_the_edge(
         assert not np.array_equal(kinds, landeditor.make_preset(name, area, 8, margin=6)), name
 
 
+def test_the_usable_area_keeps_off_the_poles_unless_a_land_may_reach_them() -> None:
+    area = np.ones((60, 80), dtype=np.bool_)
+    shut = usable_area(area.copy(), 6)
+    assert not shut[:6].any()
+    assert not shut[-6:].any()
+    assert not shut[:, :6].any()
+    assert not shut[:, -6:].any()
+    north, south = usable_area(area.copy(), 6, "n"), usable_area(area.copy(), 6, "s")
+    assert north[0, 6:-6].all()
+    assert not north[-6:].any()
+    assert south[-1, 6:-6].all()
+    assert not south[:6].any()
+    both = usable_area(area.copy(), 6, "ns")
+    # The generator's rule (``shore_of``): only the side edges keep land off, not the poles.
+    assert np.array_equal(both[:, 6:-6], np.ones((60, 68), dtype=np.bool_))
+    assert not both[:, :6].any()
+    assert not both[:, -6:].any()
+    # The east and west letters change nothing: the side edges are always kept.
+    assert np.array_equal(usable_area(area.copy(), 6, "ew"), shut)
+
+
 def test_a_preset_that_does_not_exist_or_has_no_room_is_refused() -> None:
     area = _area()
     with pytest.raises(ValueError, match="no preset"):

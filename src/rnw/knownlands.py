@@ -261,7 +261,7 @@ def place(  # noqa: PLR0913
     land runs on: it is put to reach the edge of the usable area there, is made big enough to
     cover the usable area between two open opposite sides, and the area clips what runs past.
     Raises ``ValueError`` if no usable area is left."""
-    usable = landeditor.usable_area(area.area.copy(), margin)
+    usable = landeditor.usable_area(area.area.copy(), margin, open_sides)
     if not usable.any():
         message = "No area is left to draw on"
         raise ValueError(message)
