@@ -5,7 +5,7 @@ from __future__ import annotations
 import pytest
 
 from rnw.eu5_laws import Facts as LawFacts
-from rnw.eu5_laws import LawError, choose, complete, read_book, shown
+from rnw.eu5_laws import Identity, LawError, choose, complete, read_book, shown
 from rnw.history_values import SHOWN
 
 LAWS = """
@@ -381,3 +381,149 @@ def test_only_a_theocracy_has_a_succession_without_an_heir_religion_law() -> Non
 
     assert chosen("monarchy", exact=True) == "heir_same_religion"
     assert chosen("monarchy", exact=False) == ""
+
+
+STRICT_LAWS = (
+    LAWS
+    + """
+marriage_law = {
+\tmonogamous_marriage = { potential = { NOT = { religion.group = religion_group:muslim } } }
+\tpolygamous_marriage = { potential = { religion.group = religion_group:muslim } }
+}
+heir_religion_law = {
+\their_any_religion = {
+\t\tpotential = { succession_law = { NOT = { has_tag = empty_heir_religion_law } } }
+\t}
+\their_special_succession = {
+\t\tpotential = { succession_law = { has_tag = empty_heir_religion_law } }
+\t}
+}
+tribute_law = {
+\tpotential = { government_type != government_type:theocracy }
+\tfixed_tribute = { }
+}
+"""
+)
+STRICT_TEMPLATES = {
+    **TEMPLATES,
+    "muslim_court": (
+        "starting_technology_level = 0\n"
+        "government = { type = monarchy laws = { legal_code_law = sharia_law_policy } }\n"
+    ),
+}
+REPUBLIC = """\t\tR{n:02d} = {{ include = "republic_t" starting_technology_level = 3 government = {{
+\t\t\tlaws = {{ marriage_law = monogamous_marriage heir_religion_law = heir_any_religion
+\t\t\ttribute_law = fixed_tribute }}
+\t\t}} }}
+"""
+STRICT_THEOCRACY = """\t\tTHS = { starting_technology_level = 3 government = {
+\t\t\ttype = theocracy laws = { marriage_law = monogamous_marriage
+\t\t\their_religion_law = heir_special_succession
+\t\t\ttribute_law = fixed_tribute
+\t\t} } }
+"""
+STRICT_MONARCHY = """\t\tS{n:02d} = {{ include = "noble" government = {{ laws = {{
+\t\t\tmarriage_law = monogamous_marriage heir_religion_law = heir_any_religion
+\t\t}} }} }}
+"""
+STRICT_SETUP = SETUP.replace(
+    "\t}\n}\n",
+    "".join(REPUBLIC.format(n=n) + STRICT_MONARCHY.format(n=n) for n in range(5))
+    + STRICT_THEOCRACY
+    + "\t}\n}\n",
+)
+STRICT_BOOK = read_book(
+    law_texts=[STRICT_LAWS],
+    advance_texts=[ADVANCES],
+    templates=STRICT_TEMPLATES,
+    setup_text=STRICT_SETUP,
+    value_texts=[VALUES],
+)
+# A faith outside the Muslim group under a succession without the theocracy's tag.
+SECULAR = Identity(religion_group="folk", succession=(frozenset(), frozenset()))
+SACRED = Identity(
+    religion_group="folk",
+    succession=(frozenset({"empty_heir_religion_law"}), frozenset({"empty_heir_religion_law"})),
+)
+
+
+def _strict(
+    include: str,
+    fields: tuple[tuple[str, str], ...],
+    identity: Identity | None,
+    laws: tuple[tuple[str, str], ...] = (),
+    *,
+    exact: bool = True,
+) -> dict[str, str]:
+    return dict(
+        complete(
+            STRICT_BOOK,
+            include=include,
+            fields=fields,
+            laws=laws,
+            level=3,
+            religion="mystery",
+            culture="people",
+            exact=exact,
+            identity=identity,
+        )
+    )
+
+
+def test_a_republic_without_a_template_gets_the_laws_the_game_requires() -> None:
+    """Epoch 64 (``exact=True``) cannot decide a faith's group and leaves ``marriage_law`` empty;
+    epoch 63 (``exact=False``) leaves ``heir_religion_law`` empty too; the strict reading of
+    epoch 65 decides both as vanilla's republics hold them."""
+    epoch63 = _strict("", (("type", "republic"),), None, exact=False)
+    assert "marriage_law" not in epoch63
+    assert "heir_religion_law" not in epoch63
+    epoch64 = _strict("", (("type", "republic"),), None)
+    assert "marriage_law" not in epoch64
+    strict = _strict("", (("type", "republic"),), SECULAR)
+    assert strict["marriage_law"] == "monogamous_marriage"
+    assert strict["heir_religion_law"] == "heir_any_religion"
+
+
+def test_the_succession_tag_chooses_the_theocracys_heir_law() -> None:
+    laws = _strict("", (("type", "theocracy"),), SACRED)
+    assert laws["heir_religion_law"] == "heir_special_succession"
+
+
+def test_an_unequal_government_type_is_read_by_its_operator() -> None:
+    """``government_type != theocracy`` shows the tribute to a republic, not to a theocracy."""
+    assert "tribute_law" in _strict("", (("type", "republic"),), SECULAR)
+    assert "tribute_law" not in _strict("", (("type", "theocracy"),), SACRED)
+
+
+def test_a_template_policy_the_faith_refuses_is_replaced() -> None:
+    """A Muslim court's template sets sharia; a country of another faith writes its own code."""
+    older = complete(
+        STRICT_BOOK,
+        include="muslim_court",
+        fields=(),
+        laws=(),
+        level=0,
+        religion="mystery",
+        culture="people",
+    )
+    assert "legal_code_law" not in dict(older)
+    strict = complete(
+        STRICT_BOOK,
+        include="muslim_court",
+        fields=(),
+        laws=(),
+        level=0,
+        religion="mystery",
+        culture="people",
+        identity=SECULAR,
+    )
+    assert dict(strict)["legal_code_law"] == "traditional_law_policy"
+
+
+def test_an_undecidable_required_law_stops_generation() -> None:
+    """A government whose successions differ in the tag cannot decide the heir's religion law."""
+    unsure = Identity(
+        religion_group="folk", succession=(frozenset(), frozenset({"empty_heir_religion_law"}))
+    )
+    with pytest.raises(LawError, match="heir_religion_law"):
+        _ = _strict("", (("type", "republic"),), unsure)

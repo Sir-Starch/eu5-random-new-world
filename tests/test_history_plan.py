@@ -11,7 +11,7 @@ from typing import TYPE_CHECKING
 import numpy as np
 import pytest
 
-from rnw.epoch import NO_EXCHANGE_MARKETS
+from rnw.epoch import ESTABLISHED_STATES, NO_EXCHANGE_MARKETS
 from rnw.eu5_empires import EmpireCalibration
 from rnw.eu5_history import HistoryBootstrap, canonical_population
 from rnw.eu5_history_plan import ProjectionInputs, project_start
@@ -67,6 +67,7 @@ from rnw.societies import LandGraph, Polity, Societies, StateFloor
 
 from .history_fixtures import divided_valley, valley, valley_policy
 from .test_archetype_world import CALIBRATION
+from .test_establishment import ESTABLISHMENT
 from .test_history_societies import _trajectory_world  # pyright: ignore[reportPrivateUsage]
 from .test_laws import LAW_BOOK
 
@@ -192,6 +193,14 @@ def inputs_for(history: History) -> ProjectionInputs:
             root.geography.rules.minimum_peasants, root.geography.rules.minimum_share
         ),
         law_book=LAW_BOOK,
+        establishment=replace(
+            ESTABLISHMENT,
+            religion_groups={**ESTABLISHMENT.religion_groups, **dict.fromkeys(faiths, "folk")},
+            culture_groups={
+                **ESTABLISHMENT.culture_groups,
+                **dict.fromkeys(cultures, frozenset[str]()),
+            },
+        ),
     )
     return ProjectionInputs(
         HistoryBootstrap(root, canonical_population(pops), int(populations.sum()), 0),
@@ -270,6 +279,14 @@ def test_authority_selects_a_usable_calibrated_government(
             and dict(country.laws)["theocratic_leadership"] == "clerical_state"
             for country in plan.countries
         )
+        # Epoch 65: its peers' privileges and its faith's reform (``eu5_establishment``).
+        assert all(country.privileges for country in plan.countries)
+        first = plan.countries[0]
+        record = parse(country_records((first,))).block(first.tag, "government", "privilege")
+        assert record is not None
+        assert tuple(str(word.value) for word in record.words()) == first.privileges
+        older = project_start(replace(inputs, algorithm=ESTABLISHED_STATES - 1))
+        assert not any(c.privileges or c.reforms for c in older.countries)
 
 
 def test_vassal_lord_retains_the_proven_template_prerequisite() -> None:
@@ -420,7 +437,17 @@ def test_named_memory_limits_keep_alliance_bundles_together() -> None:
 
 @pytest.mark.parametrize(
     "defect",
-    ["ownership", "population", "axis", "opinion", "discovery", "rank", "extra_actor", "road"],
+    [
+        "ownership",
+        "population",
+        "axis",
+        "opinion",
+        "discovery",
+        "rank",
+        "extra_actor",
+        "privilege",
+        "road",
+    ],
 )
 def test_final_plan_verifier_rejects_mismatches(defect: str) -> None:
     inputs = inputs_for(divided_valley())
@@ -452,6 +479,8 @@ def test_final_plan_verifier_rejects_mismatches(defect: str) -> None:
         plan = replace(plan, countries=(replace(country, rank="rank_duchy"), *rest))
     elif defect == "extra_actor":
         plan = replace(plan, history_tags={**plan.history_tags, "extinct": "OLD"})
+    elif defect == "privilege":
+        plan = replace(plan, countries=(replace(country, privileges=("invented",)), *rest))
     else:
         plan = replace(plan, roads=((country.capital, "not_a_place"),))
     with pytest.raises(HistoryError):

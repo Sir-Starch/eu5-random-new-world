@@ -43,7 +43,7 @@ from __future__ import annotations
 
 import operator
 from collections import Counter
-from dataclasses import dataclass, field
+from dataclasses import dataclass, field, replace
 from typing import TYPE_CHECKING, Final
 
 from rnw.pdx import Block, Entry, parse
@@ -70,6 +70,9 @@ LAW_FIELDS: Final[frozenset[str]] = frozenset(
     }
 )
 DRIFT: Final[str] = "monthly_towards_"
+# The laws the game requires of every country at the start: it reports a country without them
+# ([V-GAME] EU5 1.4.9, the owner's sitting of 2026-11-20, ``initialize_from_bookmark``).
+REQUIRED: Final[tuple[str, ...]] = ("marriage_law", "heir_religion_law")
 # A policy is a mainstream choice when at least one in this many vanilla holders of the law hold
 # it: civil society (41 of 854 monarchies) is, the itinerant court (9 of 853) and a regional code
 # held by one country are not.
@@ -132,6 +135,22 @@ class LawBook:
 
 
 @dataclass(frozen=True, slots=True)
+class Identity:
+    """What the strict reading (epoch 65, ``epoch.ESTABLISHED_STATES``) also knows of a country.
+
+    ``succession`` holds the tags every possible heir selection carries and the tags some of them
+    carry."""
+
+    religion_group: str = ""
+    culture_groups: frozenset[str] = frozenset()
+    advances: frozenset[str] = frozenset()
+    succession: tuple[frozenset[str], frozenset[str]] | None = None
+    rank_level: int | None = None
+    privileges: frozenset[str] = frozenset()
+    reforms: frozenset[str] = frozenset()
+
+
+@dataclass(frozen=True, slots=True)
 class Facts:
     """What the completion knows of a country at the start."""
 
@@ -146,6 +165,8 @@ class Facts:
     # being written does not exist yet, and only a theocracy's succession has no heir religion
     # law. Before, the operator was ignored and those triggers were undecided.
     exact: bool = True
+    # Present only for the strict reading of epoch 65; ``None`` keeps the older reading.
+    identity: Identity | None = None
 
 
 def _blocks(texts: Sequence[str]) -> list[tuple[str, Block]]:
@@ -335,8 +356,108 @@ def _compare(entry: Entry, actual: int) -> bool | None:
     return None if test is None else test(actual, wanted)
 
 
+class _Unread:
+    """The strict reading leaves the entry to the older one."""
+
+
+UNREAD: Final[_Unread] = _Unread()
+LOGIC: Final[dict[str, str]] = {"and": "AND", "or": "OR", "not": "NOT", "nor": "NOR"}
+# Identity triggers whose operator the strict reading honours.
+IDENTITIES: Final[frozenset[str]] = frozenset({"government_type", "religion", "culture"})
+
+
+def _equal(entry: Entry, actual: str) -> bool | None:
+    if not actual:
+        # A religion without a group, or a country the identity does not know.
+        return None
+    wanted = _value(entry.value)
+    if entry.op in {"=", "==", "?="}:
+        return wanted == actual
+    if entry.op == "!=":
+        return wanted != actual
+    return None
+
+
+def _tagged(
+    block: Block,
+    certain: frozenset[str],
+    possible: frozenset[str],
+    combine: Callable[[list[bool | None]], bool | None] = _all,
+) -> bool | None:
+    """A block of ``has_tag`` tests on the succession law, as the logic operators combine them."""
+    results: list[bool | None] = []
+    for item in block.entries:
+        key = LOGIC.get(item.key or "", item.key or "")
+        if key == "has_tag" and isinstance(item.value, str):
+            tag = _value(item.value)
+            results.append(True if tag in certain else None if tag in possible else False)
+        elif key in {"AND", "OR", "NOT", "NOR"} and isinstance(item.value, Block):
+            inner = _tagged(item.value, certain, possible, _any if key in {"OR", "NOR"} else _all)
+            negated = key in {"NOT", "NOR"}
+            results.append(None if inner is None else (not inner) if negated else inner)
+        else:
+            results.append(None)
+    return combine(results)
+
+
+def _strict_block(  # noqa: PLR0911 - one case per scope.
+    key: str, value: Block, facts: Facts, identity: Identity
+) -> bool | _Unread | None:
+    if key in LOGIC:
+        return _entry(Entry(LOGIC[key], "=", value, -1, -1), facts)
+    if key == "succession_law":
+        if identity.succession is None:
+            return None
+        return _tagged(value, *identity.succession)
+    if key == "culture":
+        groups = [
+            item for item in value.entries if item.key == "has_culture_group" and item.op == "="
+        ]
+        if len(groups) == len(value.entries) and groups:
+            return all(_value(item.value) in identity.culture_groups for item in groups)
+        return None
+    if key == "religion":
+        found = [item for item in value.entries if item.key == "group" and item.op in {"=", "?="}]
+        if len(found) == len(value.entries) and found:
+            return all(_value(item.value) == identity.religion_group for item in found)
+        return None
+    return UNREAD
+
+
+def _strict(entry: Entry, facts: Facts, identity: Identity) -> bool | _Unread | None:  # noqa: PLR0911 - one case per trigger.
+    key, value = entry.key or "", entry.value
+    if isinstance(value, Block):
+        return _strict_block(key, value, facts, identity)
+    if key in IDENTITIES:
+        actual = {"government_type": facts.government, "religion": facts.religion}.get(
+            key, facts.culture
+        )
+        return _equal(entry, actual)
+    if key in {"has_or_had_tag", "tag"}:
+        # A generated tag is none of vanilla's.
+        return entry.op == "!="
+    if key == "religion.group":
+        return _equal(entry, identity.religion_group)
+    if key == "has_advance":
+        return _value(value) in identity.advances
+    if key == "has_estate_privilege":
+        return _value(value) in identity.privileges
+    if key == "has_variable":
+        # Only events and effects set a country's variables; a new tag has none at the start.
+        return False
+    if key == "has_reform":
+        return _value(value) in identity.reforms
+    if key == "country_rank_level":
+        return None if identity.rank_level is None else _compare(entry, identity.rank_level)
+    return UNREAD
+
+
 def _entry(entry: Entry, facts: Facts) -> bool | None:  # noqa: C901, PLR0911, PLR0912 - one case per trigger.
     key, value = entry.key or "", entry.value
+    if facts.identity is not None:
+        strict = _strict(entry, facts, facts.identity)
+        if not isinstance(strict, _Unread):
+            return strict
     if isinstance(value, Block):
         inner = [_entry(item, facts) for item in value.entries if item.key != "text"]
         if key in {"AND", "custom_tooltip", "trigger_if"} or (
@@ -515,6 +636,33 @@ def positions(book: LawBook, *, include: str, fields: Sequence[tuple[str, str]])
     return found
 
 
+def _replacements(
+    book: LawBook,
+    inherited: Mapping[str, str],
+    own: Mapping[str, str],
+    visible: Sequence[str],
+    facts: Facts,
+) -> list[tuple[str, str]]:
+    """The country's own policy for each law whose template policy its faith or government
+    refuses; the game merges the country's laws over its template's (the module's note).
+    A refused policy without an admissible replacement is left as the older epochs left it."""
+    found: list[tuple[str, str]] = []
+    for law in visible:
+        name = inherited.get(law)
+        if name is None or law in own:
+            continue
+        policy = next((p for p in book.laws[law].policies if p.name == name), None)
+        if policy is None or (
+            holds(policy.potential, facts) is not False and holds(policy.allow, facts) is not False
+        ):
+            continue
+        without = {key: value for key, value in facts.laws.items() if key != law}
+        if chosen := choose(book, law, replace(facts, laws=without)):
+            found.append((law, chosen))
+            facts = replace(facts, laws={**without, law: chosen})
+    return found
+
+
 def complete(  # noqa: PLR0913 - a country's template, own fields and identity.
     book: LawBook,
     *,
@@ -525,10 +673,14 @@ def complete(  # noqa: PLR0913 - a country's template, own fields and identity.
     religion: str,
     culture: str,
     exact: bool = True,
+    identity: Identity | None = None,
 ) -> tuple[tuple[str, str], ...]:
     """The country's own laws with a policy for every law it sees that its template leaves
     empty and that vanilla's countries of its government and level hold, in the order of the
-    installation after the ones it already writes."""
+    installation after the ones it already writes.
+
+    With an ``identity`` (epoch 65) the reading is strict, a template's policy the country
+    is refused is replaced, and every law of ``REQUIRED`` must end with a policy."""
     kind, inherited = "", dict[str, str]()
     if include:
         if include not in book.templates:
@@ -542,8 +694,17 @@ def complete(  # noqa: PLR0913 - a country's template, own fields and identity.
     standing = positions(book, include=include, fields=fields)
     current = {**inherited, **dict(laws)}
     written = list(laws)
-    facts = Facts(government, level, religion, culture, standing, current, exact)
-    for law in shown(book, facts):
+    facts = Facts(government, level, religion, culture, standing, current, exact, identity)
+    if identity is not None:
+        identity = replace(identity, advances=frozenset(_researched(book, facts)))
+        facts = replace(facts, identity=identity)
+    visible = shown(book, facts)
+    if identity is not None:
+        for law, policy in _replacements(book, inherited, dict(laws), visible, facts):
+            written.append((law, policy))
+            current[law] = policy
+            facts = replace(facts, laws=current)
+    for law in visible:
         if law in current:
             continue
         if law in book.unlocked_by and not held_at_level(book, law, facts):
@@ -553,5 +714,86 @@ def complete(  # noqa: PLR0913 - a country's template, own fields and identity.
         if policy:
             written.append((law, policy))
             current[law] = policy
-            facts = Facts(government, level, religion, culture, standing, current, exact)
+            facts = replace(facts, laws=current, identity=identity)
+    missing = [law for law in REQUIRED if law in book.laws and law not in current]
+    if identity is not None and missing:
+        message = f"A {government} of {religion} holds no admissible policy for {missing}"
+        raise LawError(message)
     return tuple(written)
+
+
+# --- Readings shared with ``eu5_establishment`` ---------------------------------------------
+
+
+def named_blocks(texts: Sequence[str]) -> list[tuple[str, Block]]:
+    """The named top-level blocks of script texts, in order."""
+    return _blocks(texts)
+
+
+def drifts(block: Block) -> tuple[str, ...]:
+    """The societal-value poles a block's ``country_modifier`` drifts toward."""
+    return _drifts(block)
+
+
+def setup_level(block: Block, templates: Mapping[str, Block]) -> int | None:
+    """A setup entry's ``starting_technology_level``, its own or its includes'."""
+    return _level(block, templates)
+
+
+def leaning(values: Mapping[str, int], axes: Sequence[str], pole: str) -> int:
+    """How far a country stands toward ``pole`` (positive) or away from it."""
+    return _leaning(values, axes, pole)
+
+
+def merged_fields(
+    book: LawBook, *, include: str, fields: Sequence[tuple[str, str]]
+) -> dict[str, str]:
+    """A country's government fields, its template's with its own in their place."""
+    merged: dict[str, str] = {}
+    if include:
+        if include not in book.templates:
+            message = f"The template {include} is not installed"
+            raise LawError(message)
+        kind, _, merged = _resolve(book.templates[include], book.templates)
+        if kind:
+            _ = merged.setdefault("type", kind)
+    merged.update(fields)
+    return merged
+
+
+def researched(book: LawBook, facts: Facts) -> frozenset[str]:
+    """The advances of the age of traditions the country starts with."""
+    return frozenset(_researched(book, facts))
+
+
+def country_facts(  # noqa: PLR0913 - a country's template, own fields and identity.
+    book: LawBook,
+    *,
+    include: str,
+    fields: Sequence[tuple[str, str]],
+    laws: Sequence[tuple[str, str]],
+    level: int,
+    religion: str,
+    culture: str,
+    identity: Identity,
+) -> Facts:
+    """The strict facts of a country whose laws are complete, with its researched advances."""
+    inherited: dict[str, str] = {}
+    if include:
+        if include not in book.templates:
+            message = f"The template {include} is not installed"
+            raise LawError(message)
+        _, inherited, _ = _resolve(book.templates[include], book.templates)
+    government = merged_fields(book, include=include, fields=fields).get("type", "")
+    standing = positions(book, include=include, fields=fields)
+    facts = Facts(
+        government,
+        level,
+        religion,
+        culture,
+        standing,
+        {**inherited, **dict(laws)},
+        exact=True,
+        identity=identity,
+    )
+    return replace(facts, identity=replace(identity, advances=researched(book, facts)))

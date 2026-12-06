@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Established state laws, privileges, reforms and starting holdings (epoch 65).** Starting
+  generated states now use strict engine-gated laws (`marriage_law`, `heir_religion_law`,
+  religion-specific laws such as `sharia_law`, and no template policy names left alongside
+  replacements), initial estate privileges, precedent-selected reforms, fortified capital seats
+  (`stockade`), and rural resource villages (`forest_village`, `farming_village`,
+  `fishing_village`, `market_village`). Worlds of epoch 64 and earlier are byte for byte unchanged.
+
 - **Drawn America in shared worlds (epoch 65).** A coastline served entirely by a protected
   ocean passage now uses that ocean's sea areas. This fixes generation failures when a drawn
   America shares the map with another generated continent.

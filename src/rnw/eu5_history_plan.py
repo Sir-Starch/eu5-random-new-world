@@ -15,9 +15,10 @@ from typing import TYPE_CHECKING, final
 
 import numpy as np
 
-from rnw.epoch import CURRENT, LAW_NEGATIONS, NO_EXCHANGE_MARKETS
+from rnw.epoch import CURRENT, ESTABLISHED_STATES, LAW_NEGATIONS, NO_EXCHANGE_MARKETS
 from rnw.eu5_archetypes import government_fields
 from rnw.eu5_empires import empire_roads, extraordinary_report, road_targets
+from rnw.eu5_establishment import Established, establish
 from rnw.eu5_history_values import profile_positions
 from rnw.eu5_laws import complete, positions
 from rnw.eu5_natives import (
@@ -95,6 +96,8 @@ class _Government:
     laws: tuple[tuple[str, str], ...]
     parliament: str
     positions: tuple[tuple[str, int], ...] = ()
+    privileges: tuple[str, ...] = ()
+    reforms: tuple[str, ...] = ()
 
 
 @final
@@ -256,26 +259,74 @@ class _Projection:
         written = government_fields(
             fields, (), profile_positions(actor.society, self.inputs.positions)
         )
+        done = Established(tuple(laws), (), ())
         if actor.tenure is Tenure.LAND and level is not None:
-            # Every law the state sees at the start holds a policy (``eu5_laws``).
-            require(vanilla.law_book is not None, "Missing installed law calibration")
-            if vanilla.law_book is not None:
-                laws = complete(
-                    vanilla.law_book,
-                    include=include,
-                    fields=written,
-                    laws=laws,
-                    level=level,
-                    religion=religion,
-                    culture=culture,
-                    exact=self.inputs.algorithm >= LAW_NEGATIONS,
-                )
+            done = self.established(
+                include=include,
+                fields=written,
+                laws=laws,
+                level=level,
+                religion=religion,
+                culture=culture,
+            )
         standing = (
             positions(vanilla.law_book, include=include, fields=written)
             if vanilla.law_book is not None
             else {}
         )
-        return _Government(include, level, written, laws, parliament, tuple(standing.items()))
+        return _Government(
+            include,
+            level,
+            written,
+            done.laws,
+            parliament,
+            tuple(standing.items()),
+            done.privileges,
+            done.reforms,
+        )
+
+    def established(  # noqa: PLR0913 - a state's template, own fields and identity.
+        self,
+        *,
+        include: str,
+        fields: tuple[tuple[str, str], ...],
+        laws: Sequence[tuple[str, str]],
+        level: int,
+        religion: str,
+        culture: str,
+    ) -> Established:
+        """Every law the state sees at the start holds a policy (``eu5_laws``); from epoch 65
+        the reading is strict and the state adds its peers' privileges and reform
+        (``eu5_establishment``)."""
+        vanilla = self.inputs.vanilla
+        book, establishment = vanilla.law_book, vanilla.establishment
+        require(book is not None, "Missing installed law calibration")
+        strict = self.inputs.algorithm >= ESTABLISHED_STATES
+        require(not strict or establishment is not None, "Missing establishment calibration")
+        if book is None:
+            return Established(tuple(laws), (), ())
+        if strict and establishment is not None:
+            return establish(
+                book,
+                establishment,
+                include=include,
+                fields=fields,
+                laws=laws,
+                level=level,
+                religion=religion,
+                culture=culture,
+            )
+        completed = complete(
+            book,
+            include=include,
+            fields=fields,
+            laws=laws,
+            level=level,
+            religion=religion,
+            culture=culture,
+            exact=self.inputs.algorithm >= LAW_NEGATIONS,
+        )
+        return Established(completed, (), ())
 
     def countries(self) -> tuple[Country, ...]:
         vanilla = self.inputs.vanilla
@@ -348,6 +399,8 @@ class _Projection:
                     memberships=memberships,
                     archetypes=roles,
                     positions=fields.positions,
+                    privileges=fields.privileges,
+                    reforms=fields.reforms,
                 )
             )
         return tuple(countries)

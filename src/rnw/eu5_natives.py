@@ -64,7 +64,9 @@ from rnw.eu5_empires import (
     travel_steps,
     unlinked,
 )
+from rnw.eu5_establishment import EstablishmentBook, read_establishment
 from rnw.eu5_history_values import check_shown, position_ranges
+from rnw.eu5_holdings import BuildingBook, read_buildings
 from rnw.eu5_laws import LawBook, read_book
 from rnw.eu5_overlay import GameSource, Overlay, encode_like, from_game
 from rnw.eu5_remap import GeographicRemap, remap_text
@@ -138,6 +140,12 @@ GOVERNMENT_TYPE_DIR: Final[str] = "game/in_game/common/government_types"
 SOCIETAL_VALUE_DIR: Final[str] = "game/in_game/common/societal_values"
 LAW_DIR: Final[str] = "game/in_game/common/laws"
 ADVANCE_DIR: Final[str] = "game/in_game/common/advances"
+PRIVILEGE_DIR: Final[str] = "game/in_game/common/estate_privileges"
+REFORM_DIR: Final[str] = "game/in_game/common/government_reforms"
+HEIR_DIR: Final[str] = "game/in_game/common/heir_selections"
+RELIGION_DIR: Final[str] = "game/in_game/common/religions"
+BUILDING_DIR: Final[str] = "game/in_game/common/building_types"
+TOWN_SETUP_DIR: Final[str] = "game/in_game/common/town_setups"
 ORGANIZATION_TYPE_DIR: Final[str] = "game/in_game/common/international_organizations"
 HOLY_SITE_DIR: Final[str] = "game/in_game/common/holy_sites"
 NAMED_COLORS: Final[str] = "game/main_menu/common/named_colors/02_map.txt"
@@ -361,6 +369,8 @@ class VanillaNatives:
     reformed: frozenset[str] = frozenset()
     law_book: LawBook | None = None
     regional_templates: RegionalTemplates | None = None
+    establishment: EstablishmentBook | None = None
+    buildings: BuildingBook | None = None
 
 
 def _milli(value: str) -> int:
@@ -947,6 +957,14 @@ def vanilla_natives(
     # The window lists the values the game shows in the game's order without reading it.
     value_texts = _texts(overlay, SOCIETAL_VALUE_DIR)
     _ = check_shown(value_texts)
+    advance_texts = _texts(overlay, ADVANCE_DIR)
+    law_book = read_book(
+        law_texts=_texts(overlay, LAW_DIR),
+        advance_texts=advance_texts,
+        templates=template_texts,
+        setup_text=setup_text,
+        value_texts=value_texts,
+    )
     return VanillaNatives(
         density=density,
         population_per_location=total // len(american),
@@ -993,12 +1011,22 @@ def vanilla_natives(
             american_includes(setup_text, set(american)),
             value_texts,
         ),
-        law_book=read_book(
-            law_texts=_texts(overlay, LAW_DIR),
-            advance_texts=_texts(overlay, ADVANCE_DIR),
-            templates=template_texts,
+        law_book=law_book,
+        establishment=read_establishment(
+            privilege_texts=_texts(overlay, PRIVILEGE_DIR),
+            reform_texts=_texts(overlay, REFORM_DIR),
+            government_texts=_texts(overlay, GOVERNMENT_TYPE_DIR),
+            heir_texts=_texts(overlay, HEIR_DIR),
+            religion_texts=_texts(overlay, RELIGION_DIR),
+            culture_texts=_texts(overlay, CULTURE_DIR),
+            law_book=law_book,
             setup_text=setup_text,
-            value_texts=value_texts,
+        ),
+        buildings=read_buildings(
+            building_texts=_texts(overlay, BUILDING_DIR),
+            advance_texts=advance_texts,
+            town_setup_texts=_texts(overlay, TOWN_SETUP_DIR),
+            setup_text=_text(overlay, f"{SETUP}/07_cities_and_buildings.txt"),
         ),
     )
 
@@ -2950,6 +2978,14 @@ def country_records(countries: tuple[Country, ...]) -> str:
         if country.parliament:
             lines.append("\t\t\tparliament = {\n")
             lines.append(f"\t\t\t\tparliament_type = {country.parliament}\n\t\t\t}}\n")
+        if country.privileges:
+            lines.append("\t\t\tprivilege = {\n")
+            lines.extend(f"\t\t\t\t{name}\n" for name in country.privileges)
+            lines.append("\t\t\t}\n")
+        if country.reforms:
+            lines.append("\t\t\treforms = {\n")
+            lines.extend(f"\t\t\t\t{name}\n" for name in country.reforms)
+            lines.append("\t\t\t}\n")
         lines.append("\t\t\truler = random\n\t\t}\n")
         if country.currency:
             lines.append(currency_lines(country.currency))

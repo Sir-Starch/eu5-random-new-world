@@ -109,7 +109,12 @@ ALGORITHM_SINCE: Final[tuple[Release, ...]] = (
         3,
         0,
     ),  # Africa and Oceania, natural wastelands, river-first geography, compact seas, city bounds.
-    (1, 4, 0),  # Africa: habitable holdings, formables, kept countries in the preview, realms.
+    (
+        1,
+        4,
+        0,
+    ),  # Africa: habitable holdings, formables, kept countries in the preview, realms,
+    # established states.
 )
 
 
@@ -181,6 +186,9 @@ NATURAL_LINKS: Final[int] = (
 DRAWN_WASTELANDS: Final[int] = (
     65  # 1.4.0: a drawing may mark wastelands, each one natural location where it can be.
 )
+ESTABLISHED_STATES: Final[int] = (
+    65  # 1.4.0: states start with their required laws, peers' privileges, reforms and buildings.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -214,6 +222,7 @@ SWITCHES: Final[dict[str, int]] = {
     "CUSTOM_WORDS": CUSTOM_WORDS,
     "NATURAL_LINKS": NATURAL_LINKS,
     "DRAWN_WASTELANDS": DRAWN_WASTELANDS,
+    "ESTABLISHED_STATES": ESTABLISHED_STATES,
 }
 
 

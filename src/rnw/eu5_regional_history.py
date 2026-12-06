@@ -9,6 +9,7 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from rnw.epoch import CURRENT
 from rnw.eu5_history import BootstrapInputs, bootstrap_history
 from rnw.eu5_history_plan import ProjectionInputs, project_start
 from rnw.eu5_natives import HIGHLAND_TOPOGRAPHIES, PlaceNamer, land_travel_cost
@@ -226,6 +227,7 @@ def project_regional_start(  # noqa: PLR0913 - historical roots, map, naming and
     holy_sites: Mapping[str, str],
     loc_keys: KeySpace,
     retained: HeldSociety | None = None,
+    algorithm: int = CURRENT,
 ) -> FinalStartPlan:
     """Project a completed local history through the normal game-start adapter.
 
@@ -263,6 +265,7 @@ def project_regional_start(  # noqa: PLR0913 - historical roots, map, naming and
                 {name: where for name, where in holy_sites.items() if where in places},
                 reach_steps=settings.hearth_reach_steps,
                 coastal_areas=coastal,
+                algorithm=algorithm,
             ),
             checkpoint=checkpoint,
         )

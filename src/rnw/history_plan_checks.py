@@ -72,6 +72,19 @@ def _country(
             and vanilla.levels.get(country.include, 0) == actor.technology,
             "A historical tribe changed its calibrated representation",
         )
+    book = vanilla.establishment
+    require(
+        not (country.privileges or country.reforms)
+        or (
+            book is not None
+            and actor.tenure is Tenure.LAND
+            and len(set(country.privileges)) == len(country.privileges)
+            and all(name in book.privileges for name in country.privileges)
+            and len(country.reforms) <= 1
+            and all(name in book.reforms for name in country.reforms)
+        ),
+        "A projected state's privileges or reform are not installed or repeat",
+    )
     calibration = vanilla.archetypes
     require(calibration is not None, "Missing history institutions")
     if calibration is not None and government.get("type") == "theocracy":

@@ -6,6 +6,26 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-06, **Established state laws, privileges, reforms and holdings** (pending epoch 65, C552).
+[V-EXEC] Installed `rnw_exp_world_dcb4hv6zjv` for EU5 1.4.9 / Steam build 26655995
+(`RNW1-081G0-00000-0KAA7-E0420-00860-2AG63-YG1W8-8G3GH-149XR-08TM0-3146N-W`,
+`supercontinent`, seed 20261102) into the Proton profile. The installed copy matches all
+913 files of the export; manifest SHA-256 is
+`288d1070f42b9ded4598366a7a5607eeb1023bb6776acd681335c42b32836d25` and deterministic
+`output` SHA-256 is `aeef8a2c8b305a9df3a0f502873fc886f9c0c4ece81189b76a74007ff848f671`
+(884 files, matching `tests/golden_world.json`). Generated New World locations write 570
+building lines (248 `stockade`, 131 `forest_village`, 87 `market_village`, 61
+`farming_village`, 43 `fishing_village`), with 26 additional `privilege` blocks, 14
+`reforms` blocks, 24 explicit `marriage_law` lines and 24 explicit `heir_religion_law` lines
+across 521 generated native tags. NOT GAME VALIDATED.
+
+[V-EXEC] Built, self-tested (Wine offscreen classic window and Tauri shell/bridge) and
+installed `rnw_exp_hub` into the Proton profile. The previous hub is retained in
+`.rnw-hub-backups/1.4.0-1796568214065089922`. Windows wheel SHA-256
+`6ef3c5c86b5173c89634a668d4cfbd0ac5d627d8d07e48af09282c98a466e21b`. The frozen epoch-64
+reference world reproduces unchanged (`older_epochs`) and `test_local_layers_keep_to_themselves`
+passes alongside the epoch-65 reference reproduction.
+
 2026-12-06, **Drawn America in shared worlds** (source `3e23334`, pending epoch 65).
 [V-EXEC] Installed `rnw_exp_world_kcmt5gsj6q` for EU5 1.4.9 / build 26655995, America and
 Africa with seed 20261207. America's editor Supercontinent drawing has no painted wastelands.

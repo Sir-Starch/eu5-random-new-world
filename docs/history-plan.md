@@ -374,6 +374,7 @@ model, and nothing adds a second set of relations later.
 | Confederations | Existing `tribal_confederation` output for landed tribes | Core |
 | Discovery | Existing helper: every holder discovers its partner's capital area | Core |
 | Markets, settlement ranks, development, roads | Existing writers, recomputed from the plan | Core |
+| Required laws, estate privileges, a precedent reform, a fortified seat and villages | `eu5_laws` strict reading, `eu5_establishment`, `eu5_holdings` (1.4.0, epoch 65) | Core |
 | AI context | `eu5_ai` from the plan | Core |
 | Named historical opinions | New: a world-generated bias file and its localization | Core, with fallback F1 |
 | Our History decision and chronicle event | New: a world-generated decision, event and localization | Core, with fallback F2 |
@@ -383,6 +384,24 @@ model, and nothing adds a second set of relations later.
 | Claims, starting cores, truces, starting wars, dynasties, rulers, ruins | — | Not in 1.2.0 ([§20](#20-beyond-120)) |
 | Formable goals, cores granted by a formation, inheritance formables, AI goals, memory events | N6–N9 ([§22](#22-goals-and-consequences-in-play-2026-11-06)) | Core (D29) |
 | Extinct predecessors | History and text only; no dead tag in a live scope | Core as context |
+
+**Established states (1.4.0, epoch 65, C552).** Comparing generated counties against vanilla
+Morocco on EU5 1.4.9 found generated states starting bare. From epoch 65 (`ESTABLISHED_STATES`),
+every generated land state starts established like vanilla states of its government. Law reading is
+strict: it honours `!=`, lower-case logic, faith and culture groups, succession tags, researched
+advances, held privileges and reforms, and country rank. Every state ends with the `marriage_law`
+and `heir_religion_law` the game requires, and template policies rejected by the state's own faith
+or identity are replaced. Privileges: candidates are those vanilla's countries of the same
+government hold, of the four common estates, whose `potential` and `allow` hold, ordered most
+widely held first up to the peers' median count for that government and level without breaking the
+`allow` of a privilege already held. Reform: at most one precedent reform held by peers of the
+government whose `potential` names the state's culture, faith or region (generic free reforms are
+not precedents). Buildings: the installation's commonest free fortification (`stockade` on vanilla
+1.4.9) at the capital unless town setup already provides one, plus rural resource villages (one per
+five owned locations, one to three per country, capital first then most populous) matching the
+location's raw material, vegetation, coast or river, with `market_village` as fallback. Armies are
+not written (vanilla writes units only for start wars), and the lobby's *Content* counters remain
+unchanged because they count tag-, culture-, faith- or government-unique scripts.
 
 **Named historical opinions.** Each projected memory between two living generated
 countries becomes one bias definition, as vanilla's pair-specific friendships are.

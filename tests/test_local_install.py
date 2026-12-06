@@ -777,10 +777,12 @@ def test_local_older_epochs_come_out_as_their_frozen_reference_worlds(
     assert record.output_count == output["count"]
 
 
-# The one file the resources layer writes: the raw material of every location and the exceptional
-# places. The peoples layer writes the start, the countries, the formables, the stories and the
-# texts, and no file of the land (``in_game/map_data``, ``in_game/gfx``, ``main_menu/gfx``).
+# The files the resources layer writes: the raw material of every location, the exceptional
+# places and, from epoch 65, the rural villages chosen by each location's drawn material. The
+# peoples layer writes the start, the countries, the formables, the stories and the texts, and no
+# file of the land (``in_game/map_data``, ``in_game/gfx``, ``main_menu/gfx``).
 RESOURCES_FILE = "in_game/map_data/location_templates.txt"
+HOLDINGS_FILE = "main_menu/setup/1337/07_cities_and_buildings.txt"
 PEOPLES_DIRS = (
     "main_menu/setup/1337/",
     "in_game/setup/countries/",
@@ -842,7 +844,7 @@ def test_local_layers_keep_to_themselves(tmp_path: Path) -> None:
     assert peoples_starts != base_starts
     assert resource_places != base_places
     assert resource_starts == base_starts
-    assert changed(base_files, resource_files) == {RESOURCES_FILE}
+    assert changed(base_files, resource_files) == {RESOURCES_FILE, HOLDINGS_FILE}
     by_peoples = changed(base_files, peoples_files)
     assert by_peoples
     assert RESOURCES_FILE not in by_peoples

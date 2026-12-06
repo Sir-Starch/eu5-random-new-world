@@ -218,6 +218,7 @@ from rnw.eu5_held_society import (
 )
 from rnw.eu5_history import installed_rules
 from rnw.eu5_history_build import build_history_start as build_start_plan
+from rnw.eu5_holdings import BuildingBook, verify_holdings
 from rnw.eu5_islands import moved_pixels_of, pacific_footprints, relocate_map, shifts
 from rnw.eu5_lobby import (
     COVER_INCLUDE,
@@ -2681,7 +2682,7 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
         PERSONALITIES: (ai_personality_lines(ai_records),),
         BUILDINGS_FILE: (
             city_lines(towns.ranks),
-            building_lines(development.villages) + held_building_lines(held),
+            building_lines(development.villages, development.holdings) + held_building_lines(held),
         ),
         "08_institutions.txt": (held_institution_lines(held),),
         "03_markets.txt": (market_lines(natives.markets),),
@@ -4163,6 +4164,16 @@ def calibrate_development(
     )
 
 
+def _holdings_book(vanilla: VanillaNatives, algorithm: int) -> BuildingBook | None:
+    """The buildings a state starts with from epoch 65 (``eu5_holdings``), else none."""
+    if algorithm < epoch.ESTABLISHED_STATES:
+        return None
+    if vanilla.buildings is None:
+        message = "Missing installed building calibration"
+        raise NewWorldExportError(message)
+    return vanilla.buildings
+
+
 def _plan_development(  # noqa: PLR0913 - development reads the calibration, world and ports.
     calibration: DevelopmentCalibration,
     *,
@@ -4174,6 +4185,8 @@ def _plan_development(  # noqa: PLR0913 - development reads the calibration, wor
     labels: NDArray[np.int32],
     docks: dict[int, tuple[int, int]],
     river_codes: NDArray[np.uint8],
+    buildings: BuildingBook | None = None,
+    drawn_materials: Sequence[str] = (),
 ) -> Development:
     wet = {CellClass.SEA, CellClass.LAKE}
     table = np.array([kind in wet for kind in (*game_map.classes, *world.classes)], dtype=bool)
@@ -4190,6 +4203,13 @@ def _plan_development(  # noqa: PLR0913 - development reads the calibration, wor
         for i, cell in enumerate(plan.cells)
         if cell.kind is CellClass.LAND
     ]
+    land = [i for i, cell in enumerate(plan.cells) if cell.kind is CellClass.LAND]
+    coastal = _coastal(world)
+    raw_materials = (
+        tuple(drawn_materials) + biomes.raw_material[len(drawn_materials) :]
+        if drawn_materials
+        else biomes.raw_material
+    )
     return build_development(
         calibration=calibration,
         natives=natives,
@@ -4197,6 +4217,9 @@ def _plan_development(  # noqa: PLR0913 - development reads the calibration, wor
         scores={
             plan.cells[cell].key: score for cell, score in zip(cells, scores.tolist(), strict=True)
         },
+        buildings=buildings,
+        materials={plan.cells[i].key: raw_materials[i] for i in land},
+        coastal={plan.cells[i].key for i in land if coastal[i]},
     )
 
 
@@ -4221,16 +4244,34 @@ def _verify_terms(
 
 
 def _verify_villages(
-    manager: Block | None, natives: FinalStartPlan, development: Development
+    manager: Block | None,
+    natives: FinalStartPlan,
+    development: Development,
+    buildings: BuildingBook | None = None,
 ) -> list[tuple[str, str]]:
     states = {c.tag: c.capital for c in natives.countries if c.kind == "state"}
+    held = {(h.tag, h.location) for h in development.holdings if h.building == VILLAGE}
     villages: list[tuple[str, str]] = []
     for entry in manager.find(VILLAGE) if manager is not None else ():
         if not isinstance(entry.value, Block):
             continue
         tag, where = entry.value.first("tag"), entry.value.first("location")
         if tag is not None and where is not None and tag.value in states:
-            villages.append((str(tag.value), str(where.value)))
+            pair = (str(tag.value), str(where.value))
+            if pair not in held:
+                villages.append(pair)
+    if development.holdings and buildings is None:
+        message = "Generated holdings were written without their building calibration"
+        raise NewWorldExportError(message)
+    if buildings is not None:
+        _ = verify_holdings(
+            manager,
+            natives.countries,
+            development.holdings,
+            buildings,
+            market=development.villages,
+            market_name=VILLAGE,
+        )
     if (
         len({where for _, where in villages}) != len(villages)
         or any(states[tag] != where for tag, where in villages)
@@ -4250,8 +4291,10 @@ def verify_development(  # noqa: PLR0913, PLR0917 - every generated development 
     new_world_keys: set[str],
     *,
     unchanged_geography: Collection[str] = (),
+    buildings: BuildingBook | None = None,
 ) -> dict[str, object]:
-    """No positional development is left; terms, harbours and villages are as planned."""
+    """No positional development is left; terms, harbours, villages and holdings are as
+    planned."""
 
     def text(relative: str) -> str:
         return outputs[_mod_path(relative)].decode("utf-8-sig")
@@ -4282,12 +4325,15 @@ def verify_development(  # noqa: PLR0913, PLR0917 - every generated development 
         message = "Generated harbour values differ from the ports or the vanilla values"
         raise NewWorldExportError(message)
     manager = parse(text(f"{SETUP_DIR}/{BUILDINGS_FILE}")).block("building_manager")
-    villages = _verify_villages(manager, natives, development)
-    return {
+    villages = _verify_villages(manager, natives, development, buildings)
+    report: dict[str, object] = {
         "development_entries": len(found),
         "harbour_values": len(harbours),
         "market_villages": len(villages),
     }
+    if development.holdings:
+        report["holdings"] = len(development.holdings)
+    return report
 
 
 def _preview(final_rgb_classes: NDArray[np.uint8]) -> bytes:
@@ -5987,6 +6033,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
                 holy_sites=sacred,
                 loc_keys=prepared.loc_keys,
                 retained=society,
+                algorithm=settings.algorithm,
             ),
             calibration,
         )
@@ -6461,6 +6508,8 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
             labels=final_labels,
             docks=docks,
             river_codes=river_codes if real_america is None else locations.result()[1],
+            buildings=_holdings_book(vanilla_start.result(), settings.algorithm),
+            drawn_materials=plan.drawn_materials,
         )
         texts, text_stats = run_stage(
             "texts",
@@ -6564,6 +6613,7 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
                 unchanged_geography=()
                 if real_america is None
                 else {game_map.keys[i] for i in real_america.keep},
+                buildings=_holdings_book(vanilla_start.result(), settings.algorithm),
             )
         )
         checkpoint()

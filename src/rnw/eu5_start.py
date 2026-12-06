@@ -46,6 +46,9 @@ class Country:
     # Where the country stands on each societal value at the start, its template's included
     # (``eu5_laws.positions``); the window shows them as the game does.
     positions: tuple[tuple[str, int], ...] = ()
+    # The estate privileges and the reform it adds to its template's (``eu5_establishment``).
+    privileges: tuple[str, ...] = ()
+    reforms: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True, slots=True)

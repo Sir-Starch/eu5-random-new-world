@@ -105,6 +105,7 @@ if TYPE_CHECKING:
 
     from numpy.typing import NDArray
 
+    from rnw.eu5_holdings import BuildingBook
     from rnw.eu5_map import Eu5Map
     from rnw.eu5_newworld import Plan
     from rnw.eu5_overlay import GameSource, Overlay
@@ -209,6 +210,7 @@ def _plan_development(  # noqa: PLR0913 - development reads the calibration, map
     natives: FinalStartPlan,
     docks: dict[int, tuple[int, int]],
     rivers: NDArray[np.uint8],
+    buildings: BuildingBook | None = None,
 ) -> Development:
     """The start's development on the game's own coasts and rivers."""
     wet = {CellClass.SEA, CellClass.LAKE}
@@ -235,6 +237,8 @@ def _plan_development(  # noqa: PLR0913 - development reads the calibration, map
         for i, cell in enumerate(plan.cells)
         if cell.kind is CellClass.LAND
     ]
+    land = [i for i, cell in enumerate(plan.cells) if cell.kind is CellClass.LAND]
+    coastal = nw._coastal(vanilla.world)
     return build_development(
         calibration=calibration,
         natives=natives,
@@ -242,6 +246,9 @@ def _plan_development(  # noqa: PLR0913 - development reads the calibration, map
         scores={
             plan.cells[cell].key: score for cell, score in zip(cells, scores.tolist(), strict=True)
         },
+        buildings=buildings,
+        materials={plan.cells[i].key: vanilla.biomes.raw_material[i] for i in land},
+        coastal={plan.cells[i].key for i in land if coastal[i]},
     )
 
 
@@ -282,7 +289,7 @@ def _society_texts(  # noqa: PLR0913 - every rewritten society file needs the sh
         PERSONALITIES: (ai_personality_lines(ai_records),),
         nw.BUILDINGS_FILE: (
             city_lines(towns.ranks),
-            building_lines(development.villages),
+            building_lines(development.villages, development.holdings),
         ),
         "08_institutions.txt": ("",),
         "03_markets.txt": (market_lines(natives.markets),),
@@ -407,6 +414,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
             settings=settings.natives,
             seed=peoples_seed,
             loc_keys=loc_keys,
+            algorithm=settings.algorithm,
             end_year=overlay.start_year,
         ),
     )
@@ -421,6 +429,7 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
         natives=natives,
         docks=_docks(overlay, vanilla, height),
         rivers=crop_rivers,
+        buildings=nw._holdings_book(calibrated, settings.algorithm),
     )
     atlas_json, atlas_png = run_stage(
         "atlas",
@@ -479,7 +488,15 @@ def _export(  # noqa: PLR0913, PLR0915 - one pass over every stage of the export
     text_checks.update(nw._verify_natives(natives, plan))
     text_checks.update(nw.verify_technology(texts, natives, calibrated))
     text_checks.update(
-        _verify_development(texts, plan, natives, development, calibration, american)
+        _verify_development(
+            texts,
+            plan,
+            natives,
+            development,
+            calibration,
+            american,
+            nw._holdings_book(calibrated, settings.algorithm),
+        )
     )
     removed_tags = nw._defined_tags(overlay, {}) - nw._defined_tags(overlay, texts)
     originals = {
@@ -686,8 +703,10 @@ def _verify_development(  # noqa: PLR0913, PLR0917 - every development record is
     development: Development,
     calibration: DevelopmentCalibration,
     american: set[str],
+    buildings: BuildingBook | None = None,
 ) -> dict[str, object]:
-    """No positional development of the Americas is left but the plan's; villages are as planned."""
+    """No positional development of the Americas is left but the plan's; villages and holdings
+    are as planned."""
     rules_text = texts[nw._mod_path(f"{nw.SETUP_DIR}/{nw.DEVELOPMENT_FILE}")].decode("utf-8-sig")
     block = parse(rules_text).block("development")
     if block is None:
@@ -708,8 +727,14 @@ def _verify_development(  # noqa: PLR0913, PLR0917 - every development record is
     manager = parse(
         texts[nw._mod_path(f"{nw.SETUP_DIR}/{nw.BUILDINGS_FILE}")].decode("utf-8-sig")
     ).block("building_manager")
-    villages = nw._verify_villages(manager, natives, development)
-    return {"development_entries": len(found), "market_villages": len(villages)}
+    villages = nw._verify_villages(manager, natives, development, buildings)
+    report: dict[str, object] = {
+        "development_entries": len(found),
+        "market_villages": len(villages),
+    }
+    if development.holdings:
+        report["holdings"] = len(development.holdings)
+    return report
 
 
 def _metadata(

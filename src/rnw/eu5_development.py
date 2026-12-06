@@ -23,13 +23,15 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
+from rnw.eu5_holdings import Holding, Spot, holding_lines, plan_holdings
 from rnw.pdx import Block, parse
 
 if TYPE_CHECKING:
-    from collections.abc import Iterable, Mapping, Sequence
+    from collections.abc import Collection, Iterable, Mapping, Sequence
 
     from numpy.typing import NDArray
 
+    from rnw.eu5_holdings import BuildingBook
     from rnw.eu5_start import FinalStartPlan
     from rnw.geography import Location
 
@@ -114,6 +116,8 @@ class Development:
     villages: tuple[tuple[str, str], ...]
     stats: dict[str, object]
     initial: dict[str, int] = field(default_factory=dict)
+    # Epoch 65: each state's fortified seat and villages (``eu5_holdings``).
+    holdings: tuple[Holding, ...] = ()
 
 
 def to_milli(value: str) -> int:
@@ -476,12 +480,13 @@ def development_lines(terms: Mapping[str, int]) -> str:
     return HEADER + body if body else ""
 
 
-def building_lines(villages: Sequence[tuple[str, str]]) -> str:
-    """Entries for ``building_manager = { ... }`` of ``07_cities_and_buildings.txt``."""
+def building_lines(villages: Sequence[tuple[str, str]], holdings: Sequence[Holding] = ()) -> str:
+    """Entries for ``building_manager = { ... }`` of ``07_cities_and_buildings.txt``: the
+    market villages, then the states' holdings of epoch 65 under their own header."""
     body = "".join(
         f"\t{VILLAGE} = {{ tag = {tag} level = 1 location = {where} }}\n" for tag, where in villages
     )
-    return HEADER + body if body else ""
+    return (HEADER + body if body else "") + holding_lines(holdings)
 
 
 def spearman_permille(first: Sequence[int], second: Sequence[int]) -> int:
@@ -517,17 +522,22 @@ def _histogram(values: Iterable[int]) -> dict[str, int]:
     return {hundredths_text(v): n for v, n in sorted(Counter(values).items())}
 
 
-def build_development(
+def build_development(  # noqa: PLR0913 - the world, its ports and, from epoch 65, its holdings.
     *,
     calibration: DevelopmentCalibration,
     natives: FinalStartPlan,
     cells: Sequence[Cell],
     scores: Mapping[str, int],
+    buildings: BuildingBook | None = None,
+    materials: Mapping[str, str] | None = None,
+    coastal: Collection[str] = (),
 ) -> Development:
     """Terms, harbours and market villages of a generated world, with their statistics.
 
     ``cells`` lists the generated land locations as (key, vegetation, climate,
     topography, river size); ``scores`` maps each port location to its shelter score.
+    With ``buildings`` (epoch 65) every state also takes its holdings, placed by the
+    locations' written ``materials`` and the ``coastal`` ones.
     """
     keys = [key for key, *_ in cells]
     harbours = harbour_values(scores, calibration.harbours) if scores else {}
@@ -555,12 +565,54 @@ def build_development(
         terms=terms, harbours=harbours, villages=villages, stats={}, initial=initial
     )
     stats = _stats(calibration, natives, cells, parts, len(states))
+    if buildings is not None:
+        holdings = establish_holdings(
+            buildings, natives, cells, villages=villages, materials=materials, coastal=coastal
+        )
+        parts = replace(parts, holdings=holdings)
+        stats["holdings"] = dict(Counter(h.building for h in holdings))
     stats["society_full_permille"] = {
         "state_land": fulls[CAPITAL],
         "city": fulls[CITY],
         "town": fulls[TOWN],
     }
     return replace(parts, stats=stats)
+
+
+def establish_holdings(  # noqa: PLR0913 - the plan, its land and its market villages.
+    buildings: BuildingBook,
+    natives: FinalStartPlan,
+    cells: Sequence[Cell],
+    *,
+    villages: Sequence[tuple[str, str]],
+    materials: Mapping[str, str] | None,
+    coastal: Collection[str],
+) -> tuple[Holding, ...]:
+    """Every state's fortified seat and villages on the written land (``eu5_holdings``)."""
+    if materials is None:
+        message = "Holdings need the written raw material of every generated location"
+        raise DevelopmentError(message)
+    coast = set(coastal)
+    sites = {
+        key: Spot(
+            rank=natives.ranks[key][0] if key in natives.ranks else "",
+            setup=natives.ranks[key][1] if key in natives.ranks else "",
+            raw_material=materials[key],
+            vegetation=vegetation,
+            topography=topography,
+            climate=climate,
+            coastal=key in coast,
+            river=river > 0,
+        )
+        for key, vegetation, climate, topography, river in cells
+    }
+    return plan_holdings(
+        buildings,
+        natives.countries,
+        sites=sites,
+        population=natives.population,
+        villages=villages,
+    )
 
 
 def generated_sites(
