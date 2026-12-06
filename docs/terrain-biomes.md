@@ -307,12 +307,11 @@ reads them, and it decides their biome and keeps each one a single location wher
 3. **Zones.** A region (drawn cells that touch) is split only by climate *group*
    (`WastelandSettings.groups`, the climates `biomes.txt` draws alike): touching cells of one group
    are a zone, and a zone smaller than `barrens.great_size` (the game's largest wasteland location,
-   read from the installed game: 1.14 million pixels on EU5 1.4.7) joins the zone it shares the
+   read from the installed game: 1,141,014 pixels on EU5 1.4.9) joins the zone it shares the
    most borders with, smallest first. Whatever is drawn no larger than that is one location; a
    larger drawing keeps apart only a climate that alone could be as great (a tundra the size of a
-   Sahara at the end of a desert). The first rule tried, the size at which the game's wastelands
-   hold half their area (about 90,000 pixels), turned the four regions of the test drawing below
-   into eleven locations, one of 17 cells, where the player asked for as few as possible.
+   Sahara at the end of a desert). A smaller threshold (the size holding half the game's wasteland
+   area) made twice as many locations of the same drawing (C576).
 4. **One biome per zone.** Each cell has its voted climate and vegetation and the kind its voted
    ground allows, choosing between flat wilds and dunes on flat ground by the game's rate for the
    patch (`_natural_kind`). The zone takes the (climate, vegetation, kind) that agrees with the most
@@ -321,10 +320,13 @@ reads them, and it decides their biome and keeps each one a single location wher
    returns the climate and vegetation of those cells (`WastelandPlan.attributes`), which
    `assign_biomes` writes before anything reads them, so every cell of the zone has the same
    attributes and `wastelands.location_units` makes it one location; no zone without a drawable
-   biome is written (`WastelandPlanError`).
+   biome is written (`WastelandPlanError`). One location has one biome, so the minority climates
+   and grounds of a merged zone take the majority's (a flat desert edge of a desert plateau is
+   plateau).
 5. **Budget.** The drawn cells, not at a polar edge, count in the world's wasteland budget, like the
    Wall's barrier; the plan places the rest naturally, and none of its units touches a drawn one of
-   the same attributes. A drawing whose wastelands exceed the highest **Wasteland** share of its land
+   the same attributes. A drawing whose wastelands fill the budget leaves no natural wastelands
+   elsewhere on that land. A drawing whose wastelands exceed the highest **Wasteland** share of its land
    (500 ‰) is refused (`mask.wastelands`, and the editor's `wastelands` refusal).
 
 There is no ceiling on the size of a location made this way. The administrative partition contracts

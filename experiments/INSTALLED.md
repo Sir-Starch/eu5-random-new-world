@@ -2725,7 +2725,7 @@ on EU5 1.4.9 (the reference worlds hold no kept African holdings, so the golden 
 2026-12-06, **Painted wastelands** (source `50e06c8`, pending epoch 65, 1.4.0 in development).
 [V-EXEC] A land-editor drawing on the continents preset (seed 20261206) with a broad western area
 from desert to the tropics, a northern patch, a ring and a stroke thinner than a location: 1,144
-wasteland cells in 5 locations, each of the natural biome of its place (C576). The ring's interior
+wasteland cells in 5 locations, each of the biome that agrees with most of its area (C576). The ring's interior
 became part of it; the stroke is one location of 16 cells. The world is not game-validated.
 
 | World | Folder | Manifest SHA-256 |
