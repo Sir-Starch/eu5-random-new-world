@@ -147,3 +147,28 @@ with another list of tests for the owner.
   commits are authorized. Push, release creation, Workshop upload and account
   actions require explicit owner authorization; carry it through the authorized
   task without asking again. Do not operate the owner's Steam UI/account.
+
+## Mandatory Git discipline
+
+These rules are strict requirements for every agent, not guidelines:
+
+- **Commit every completed task.** Every completed task must end with a local
+  commit on `main` (with `Signed-off-by`) and a substantive commit message
+  explaining what changed and why.
+- **Always integrate into `main`.** All implemented and verified functionality
+  must be merged into `main`, unless the user explicitly instructs otherwise.
+- **Clean up branches and worktrees.** When separate branches or worktrees are
+  used, the agent must itself merge them into `main`, resolve any conflicts,
+  verify the merged result, and delete the temporary branches and worktrees.
+- **No unmerged or uncommitted "done".** It is forbidden to declare or treat
+  a task as complete while changes remain uncommitted or unmerged into `main`.
+  If integration is blocked, explicitly report the blocker and stop instead of
+  declaring the task complete.
+- **Pre-completion Git check.** Before finishing work, always check `git status`,
+  verify that the required commits are present on `main`, and confirm no
+  leftover branches or worktrees created by the agent remain.
+- **Pre-release audit.** Before every release, audit all unmerged branches,
+  worktrees, uncommitted changes, and any potentially lost functionality across
+  the repository.
+- **Preserve others' work.** Never delete, reset, or overwrite uncommitted or
+  unmerged changes belonging to the user or other agents.
