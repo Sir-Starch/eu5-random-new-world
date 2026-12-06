@@ -4,8 +4,8 @@
 
 This documents the existing Qt Widgets interface, extracted from `gui/window.py`,
 `gui/maps.py` and `gui/preview.py`. ADR 0007 chooses the platform's controls and theme.
-The owner's 2026-10-22 screenshots authorize reorganizing the interface around generation,
-world management and application paths. The Tauri window ([ADR 0011](adr/0011-tauri-window.md)), the generator's window since 2026-10-30, is described in §9; §1–§8 describe the classic Qt window, its fallback, which keeps Qt Widgets and platform typography and, since 2026-11-21 (owner: Qt must not fall behind Tauri), the same functions: the land tools and editor of every continent, the queue's rows, the made world's title and button, and the map's kept lands and continent names (§6, *Parity with the Tauri window*).
+Initial 2026-10-22 design screenshots motivated reorganizing the interface around generation,
+world management and application paths. The Tauri window ([ADR 0011](adr/0011-tauri-window.md)), the generator's window since 2026-10-30, is described in §9; §1–§8 describe the classic Qt window, its fallback, which keeps Qt Widgets and platform typography and, since 2026-11-21 (feature-parity policy: Qt stays on par with Tauri), the same functions: the land tools and editor of every continent, the queue's rows, the made world's title and button, and the map's kept lands and continent names (§6, *Parity with the Tauri window*).
 
 ## 1. Structure
 
@@ -151,8 +151,8 @@ Tauri window also in Terra Incognita, section 9).
 
 ## 9. The Tauri window
 
-**Look.** A workbench that sits beside the game, the same on every system (owner reviews
-2026-10-30: the first candidate read as a website, the second as the old layout repainted).
+**Look.** A workbench that sits beside the game, the same on every system (2026-10-30
+design reviews: the first candidate read as a website, the second as the old layout repainted).
 Neutral greys with one blue accent for selection, focus and the primary action; light and dark
 (System/Dark/Light in Settings, kept per machine; Terra Incognita is a fourth, below). Noto Sans 13 px for text and map names,
 JetBrains Mono for codes; both bundled. Every pane starts with a 32 px header, so the library's
@@ -166,7 +166,7 @@ colours. The only motion is the busy spinner. Default window 1160×740, minimum 
 
 **Terra Incognita appearance.** The fourth choice of Settings → Appearance (`data-theme="incognita"`
 on the root, kept per machine in the web view's storage like the others; the classic window
-keeps the system palette). A palette alone read as the old window aged (owner review 2026-11-21),
+keeps the system palette). A palette alone read as the old window aged (2026-11-21 visual review),
 so the look is carried by surfaces and ornament, an aged chart under lamplight: the tokens in
 `desktop/src/app.css` give leather-dark panels, vellum text and antique gold; `desktop/src/incognita.css`
 adds one baked, seamless 512 px JPEG tile for each of the ground, the panes, the dialogs and the
@@ -265,15 +265,15 @@ World tab's choices) and Save and play (destination, install, queue); under ever
 queue and Generate. Folded sections stay folded. Messages that the Qt window wrote under a page
 are toasts; questions are in-window dialogs.
 
-**Maps.** The physical map is the default lens and the ground under every other (owner review
-2026-10-30: the physical map had become less beautiful, tribes were mixed with countries and
+**Maps.** The physical map is the default lens and the ground under every other (2026-10-30 visual
+review: the physical map had become less legible, tribes were mixed with countries and
 resource names hung anywhere). It is drawn from the atlas, which holds no heightmap: vegetation
 and climate colours softened across locations, relief shaded from each location's topography
 and roughened where it is mountainous (lit from four sides with a bounded, hue-keeping grade, so
 no coast goes black or burns out; rock and snow by height and by each climate's snow line; the
 numbers are `relief` in `lenses.json`, read by both windows), wetlands, water darkening from the
 coast into the open ocean around the New World, region and sea names, cities and towns. The map
-is a sheet on the window's own ground, not a piece of an endless sea (2026-11-22, owner report: a
+is a sheet on the window's own ground, not a piece of an endless sea (2026-11-22 visual feedback: a
 land cut by the picture's edge read as an island): beyond the edge lie the theme's ground (`--map-bg`)
 with a faint graticule that moves with the map, a soft shadow and a hairline along the edge in the
 colour of the window's rules (`--line-3`), drawn by the map's shader, by the canvas fallback and,
@@ -282,8 +282,8 @@ generated the map shows the lands the world keeps from the game in one grey, rea
 from the world's own picture and placed by the atlas's recorded origin (a world made before it was
 recorded is placed by matching its atlas to that picture, exactly or not at all); a world of
 several continents names America, Africa and Oceania large while the map is seen whole, each by
-its regions' continent in the installed game, and the legend keys the grey (2026-11-21, owner
-report: which continent is where, and where the game's own world lies). The other lenses
+its regions' continent in the installed game, and the legend keys the grey (2026-11-21 navigation feedback:
+which continent is where, and where the game's own world lies). The other lenses
 lay their colours over it as strongly as each needs, so the relief shows through; land that
 holds nothing of a lens shows the physical map faded. Countries colours states only, as the
 game's political map does; Show tribes in its legend adds them (kept per machine). Cultures,
@@ -310,7 +310,7 @@ live during that work; errors show the map's failure state and a later load can 
 Progress snapshots for the same world keep its map, camera, pinned place/country card and
 highlight. A change of world identity, atlas files, language or game restarts atlas loading.
 
-[V-EXEC 2026-11-08] On the owner's 13-world library, a state snapshot took about 6.7 seconds
+[V-EXEC 2026-11-08] On a 13-world test library, a state snapshot took about 6.7 seconds
 before removing the full-library atlas reads, and a median 2.9 ms afterwards. A bounded
 protocol replay on a copy of that library delivered first atlas bundles in 0.35/0.75 seconds
 and retained bundles in 0.16/0.21 seconds (including JSON serialization); six rapid requests
@@ -362,12 +362,12 @@ failure and waits for the game do not train expensive work. Timing data never en
 worlds or their reproducibility record. Both windows use this model, including the current world
 in a queue; cancellation and waiting for the game hide ETA.
 
-[V-EXEC 2026-11-08] The owner's continents generation (266.9 s, epoch 61, build 26377361)
+[V-EXEC 2026-11-08] A reference continents generation (266.9 s, epoch 61, build 26377361)
 showed the time cycling from 3:10 to 3:00 and back while the world was generated. A replay of its
 logged stage ends reproduced the cycle (14 rises): the old graph started the vanilla reads beside
 the world generation, so their forecast began "now" on each poll, and timing schema 1 had learned
 them with the generation's time included (about 52 s instead of 2 s). Replaying the 93 fresh
-generations in the owner's log (begins synthesized from the code's order, one poll per second):
+generations in the test timing log (begins synthesized from the code's order, one poll per second):
 rising ticks per run fell from 4.8 to 1.0 cold and from 5.3 to 0.5 when trained on the previous
 run; mean absolute error went from 23.2 to 21.9 s and from 17.8 to 16.3 s. Excluding the map and
 canvas from calibration took the cold error from 24.9 to 21.9 s. Timing schema 2 discards the

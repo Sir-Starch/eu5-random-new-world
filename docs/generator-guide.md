@@ -8,7 +8,7 @@ unselected continents intact. Each world becomes its own mod that you enable in 
 If you came here from Steam, start with the steps below. The default settings are enough
 for your first world; you can explore the other options whenever you want.
 
-**Current compatibility:** RNW 1.3.0 targets **EU5 1.4.\*** (latest verified: **1.4.9**, Steam build 26655995). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
+**Current compatibility:** RNW **1.3.0** (epoch 64) and **`1.4.0` dev** (epoch 65 on `main`) target **EU5 1.4.\*** (latest verified: **1.4.9**, Steam build 26655995). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
 See [known limitations](known-limitations.md) for game updates, saves and mod compatibility.
 
 ## Quick start: from Steam to your first campaign
@@ -72,6 +72,13 @@ generation and library features are available. See
 [window troubleshooting](#the-window-is-blank-or-does-not-draw-properly) if you need to switch.
 
 ## Continent, resources and peoples
+
+### Choose a scenario (1337 or 1444)
+
+At the top of **World** (under **Scenario**, in `1.4.0` dev / epoch 65), choose the campaign start the world targets:
+
+- **Vanilla (1337)** generates standard EU5 worlds (1037–1337 prehistory) with any combination of America, Africa, and Oceania.
+- **1444 — The Dawn of Discovery** generates a compatibility layer (1144–1444 prehistory) designed for the [1444 — The Dawn of Discovery](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699) total conversion mod across any combination of America, Africa, and Oceania. Subscribe to and download **1444 — The Dawn of Discovery** before generating (or pass `--mod-dir PATH` on the command line), and keep **1444 — The Dawn of Discovery** enabled **above** your generated RNW world mod in your playset. Selecting this scenario requires algorithm epoch **65** or later.
 
 ### Choose which continents to generate
 
@@ -408,13 +415,13 @@ real Americas, and a world made by an older algorithm epoch cannot take them.
 ### Mark resources and rename places on a finished world
 
 A finished world's **Edit** tab (the classic window's tab of the same name) changes single
-places. In the Tauri window choose a raw material under **Resource to paint**, then click or drag
+places. In the Tauri window choose a raw material under **Resource brush**, then click or drag
 over locations of the revealed map to give them that material; a stroke that starts on a location
 already marked with it takes the marks back. Marked locations show as pins, filled once applied and
 ringed until then. With no brush chosen, pin a location to rename it and the province, area and
 region around it. The classic window finds a location by name, marks the chosen ones with a raw
-material and renames the places of the first of them. **Not applied yet** lists every change with
-a button to take it back; nothing is written until **Apply as a new version**, which makes a
+material and renames the places of the first of them. **Pending changes** lists every change with
+a button to take it back; nothing is written until **Apply as new version**, which makes a
 version of the world on the same land, replacing the installed one unless **Keep this one in the
 game too** is ticked. Marks and renames belong to the land they were made on: versions keep them,
 a new seed or other land settings drop them, and **New world with these settings** says it carries
@@ -422,14 +429,14 @@ them and lets you drop them. A mark takes any raw material on any ordinary land 
 a location that holds one of the world's exceptional resource places (a rich lode or fishery):
 it keeps the resource it was chosen for, and the map's brush passes over it.
 
-**How to apply.** Once something is waiting, the tab offers two ways:
+**Apply method.** Once something is waiting, the tab offers two ways:
 
-- **Edit the finished world** (the default) writes the marks into the world's own files: the
+- **Patch finished world** (the default) writes the marks into the world's own files: the
   resource line of each marked location, the map's resource column and list, and the world's
   records (its id, report, checksums). It takes a few seconds and gives the very files a rebuild
   would write. The population, peoples, countries and history are placed by climate, vegetation
   and relief, not by resource, so nothing else depends on a mark.
-- **Rebuild the world** runs the generator again on the same land and makes every layer anew; it
+- **Rebuild world** runs the generator again on the same land and makes every layer anew; it
   takes minutes. Renames need it (a name is written into the texts of every language), and so does
   a world made by another release of the generator, a world whose files were changed, and a
   world made before the generator kept the resources it had drawn when it holds marks.
@@ -660,7 +667,7 @@ Tick **Experimental features** in **Settings** to show options that are not mean
 player. Unticking it hides them and returns them to their defaults.
 
 The first one is the **Algorithm epoch** on the new-world page, beside the seed and the world
-code. It lists the current epoch (the default, 64 for 1.3.0) and the older ones this generator still makes
+code. It lists the current epoch (the default: **64** in released 1.3.0; pending **65** on `main` / `1.4.0` dev) and the older ones this generator still makes
 (epoch 63 of release 1.2.2, epoch 62 of release 1.2.1 and epoch 61 of release 1.2.0). Choose an older one to make a
 world as that release made it, for a campaign that continues an old world or to compare two
 algorithms. The world code of such a world names that release, so it also opens in the older
@@ -711,7 +718,7 @@ valid world; use **Generate with a new seed** to try another one. See
 unsigned Windows binaries that Smart App Control may block.
 
 To report a failure, include the message's technical detail and the file from
-**Settings → Save diagnostics**.
+**Settings → Save diagnostics…**.
 
 ### "The generator stopped"
 
@@ -720,7 +727,7 @@ a failed world can come with it. In 1.1.0 it happened whenever **New peoples** o
 resources** began to make a version, because the line under the world had no words for that
 work; update to a release that has the fix. If it happens again, the cause is in
 `generator.log` and `last-error.log` of the generator's data folder, which
-**Settings → Save diagnostics** puts in its file: send that file with the world code.
+**Settings → Save diagnostics…** puts in its file: send that file with the world code.
 
 ### The New World is all Clay or its map modes are empty
 
@@ -770,6 +777,7 @@ replace the example paths with your own.
 uv run rnw world-code --preset small_continents --seed 42
 uv run rnw world-code --seed 42 --names name_lists.json --edits edits.json
 uv run rnw world CODE --names name_lists.json --edits edits.json
+uv run rnw world CODE --mod-dir "/path/to/1444 - The Dawn of Discovery"
 uv run rnw world CODE --out /path/to/mods
 uv run rnw world CODE --world-file /path/to/world.rnworld
 uv run rnw reroll CODE --part peoples
@@ -824,7 +832,7 @@ commands. Commands use the normal application data directory unless you set
 stores the recipe; making exactly the same world again also needs the original
 generation algorithm, resolved settings and rolls, and game inputs.
 
-RNW 1.3.0 uses **algorithm epoch 64**; 1.2.2 used **epoch 63**, 1.2.1 **epoch 62**, 1.2.0 **epoch 61**, 1.1.0 **epoch 60** and 1.0.0 **epoch 59**. An epoch identifies a
+RNW **1.3.0** uses **algorithm epoch 64** (with pending **epoch 65** in `1.4.0` development on `main`); 1.2.2 used **epoch 63**, 1.2.1 **epoch 62**, 1.2.0 **epoch 61**, 1.1.0 **epoch 60** and 1.0.0 **epoch 59**. An epoch identifies a
 generation algorithm, so the same code can produce different worlds after an epoch
 change. For development builds, a version number alone is not enough to identify the
 algorithm. Older output is not silently migrated. The [version policy](adr/0003-versioning.md)

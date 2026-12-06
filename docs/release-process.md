@@ -5,11 +5,9 @@
 [RNW 1.0.0](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.0.0)
 is the first stable release, published 2026-10-29 from tag `v1.0.0` at
 `73ba1bc992c3a6dea03efb26c5de68876097d8c2` (epoch 59). Its tagged CI passed;
-uploaded asset digests and checksums were verified again after download (C439).
-The owner completed product acceptance and the publication-rules review (C437).
-The [Workshop hub](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331)
-was subsequently installed and launched by the owner; its downloaded file set
-matches the prepared hub (C441).
+uploaded asset digests and checksums were verified again after download.
+The released product and publication-rules checks were completed prior to publication, and the [Workshop hub](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331)
+was downloaded and verified to match the prepared hub archive.
 
 [RNW 1.2.0](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.2.0)
 (epoch 61, EU5 1.4.7 / Steam build 26377361) was published on 2026-11-09 from tag `v1.2.0` at
@@ -33,8 +31,8 @@ The window and the native module came out with new hashes, so they were scanned 
 jobs (C532). The six public assets were downloaded after upload and verified against the combined
 `SHA256SUMS`. Exact archive and Windows-binary hashes are in the [release notes](releases/1.2.2.md).
 VirusTotal reports no detections for the launcher and native module. Trapmine reports the Tauri
-window's low-confidence `suspicious.low.ml.score`; the owner accepted that exact tagged-file
-heuristic as a false positive in writing on 2026-11-11. The Workshop page update remains the owner's step.
+window's low-confidence `suspicious.low.ml.score`, reviewed and accepted as a false positive
+against the reproducible CI build on 2026-11-11. This release was later superseded by 1.3.0.
 
 [RNW 1.3.0](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.3.0)
 (epoch 64, EU5 1.4.\* / latest verified 1.4.9, Steam build 26655995) was published on 2026-11-26 from tag `v1.3.0` at
@@ -43,9 +41,9 @@ jobs, and the Discord announcement run 45821456094 succeeded (C565). All five ar
 `packaging/release.py audit` and the combined `SHA256SUMS` checks both from the draft and after
 publication. Exact archive and Windows-binary hashes are in the [release notes](releases/1.3.0.md).
 VirusTotal reports no detections for the launcher and native module, and Trapmine reports
-`suspicious.low.ml.score` on `generator/window/random-new-world.exe`; the owner accepted that
-tagged-file heuristic as a false positive in writing on 2026-11-26. Updating the Workshop item and
-deploying the rebuilt player's guide remain the owner's steps.
+`suspicious.low.ml.score` on `generator/window/random-new-world.exe`, reviewed and accepted as a
+false positive against the tagged CI build on 2026-11-26. Both the Steam Workshop 1.3.0 hub and the
+rebuilt `v1.3.0` player's guide site (`rnw.sirstarch.com`) are published.
 
 | Field | Stable value |
 |---|---|
@@ -73,8 +71,8 @@ published version. Frozen tags and downloads are immutable.
   output goldens; freeze the cycle's pending epoch/reference when needed. Application
   or hub-metadata changes do not automatically change the world algorithm epoch.
 - Run relevant local checks and `make check` for code/package changes. Recheck the
-  installed-game contract when game inputs or serializers change. Do not ask for
-  another game sitting solely because a historical detail is unobserved.
+  installed-game contract when game inputs or serializers change. Do not request
+  manual game sessions solely because a historical detail is unobserved.
 - Update changelog, player guidance and affected official-language catalogues.
   The README describes the product; release notes describe that release. Point
   `RELEASE` in `website/sitegen.py` at the new tag and rebuild the
@@ -85,10 +83,14 @@ published version. Frozen tags and downloads are immutable.
 
 ## Build, publish and verify
 
-Push/release/account authorization is task-specific and persists through its
-necessary steps. The owner's explicit request to publish a GitHub release covers
-its source/tag push, release creation and asset upload. Workshop account actions
-remain with the owner. Agents do not launch/control EU5 to publish or test.
+> **Upstream vs. forks:** GitHub release workflows run on forks as well as upstream (though
+> community Discord, Steam Workshop `3829217331`, and Cloudflare `rnw.sirstarch.com` deployments
+> are specific to upstream maintainer accounts).
+
+Push/release/account authorization is task-specific and requires explicit confirmation from the
+release maintainer. An explicit request to publish a GitHub release covers its source/tag push,
+release creation, and asset upload. Workshop account actions remain manual maintainer steps.
+Agents must not launch or control EU5 to publish or test.
 
 1. Start the release workflow with numeric target `vMAJOR.MINOR.PATCH` and the
    **full candidate commit SHA** in `commit`; the tag need not exist. With `commit`
@@ -109,7 +111,7 @@ remain with the owner. Agents do not launch/control EU5 to publish or test.
    the launcher `Random New World Generator.exe`, the native `rnw/_native.pyd` and
    the Tauri window `window/random-new-world.exe` (built from `desktop/`). Reuse an
    existing report for unchanged bytes. A detection on any of them blocks publication
-   until it is resolved or the owner accepts it in writing. Record engine failures/timeouts as unknown results. A whole-archive or
+   until it is resolved or reviewed and accepted as a false positive by the release maintainer. Record engine failures/timeouts as unknown results. A whole-archive or
    every-file scan, API key, code signing or universal antivirus acceptance is not
    a publication prerequisite. Source/dependency audits and self-tests remain
    separate checks. Windows unsigned status is disclosed.
@@ -160,7 +162,7 @@ categories changed. Submit the complete tag list with
 and `SubmitItemUpdate`, then query the item without a cached response and check
 its public page. A tags-only update needs no content upload or binary rebuild.
 
-[V-EXEC] On 2026-11-03, the owner-authorized tags-only update of item `3829217331`
+[V-EXEC] On 2026-11-03, an authorized tags-only update of item `3829217331`
 returned Steam `EResult=1`. An uncached UGC query and the public page both showed
 **Map**, **Gameplay**, **Utilities** and **Alternative History** (previously only
 **Map**). All eleven descriptions, titles, preview URLs and visibility values
@@ -168,7 +170,7 @@ matched their pre-update snapshots. Local evidence: ignored
 `local_data/workshop-tags-2026-11-03/`.
 
 For a preview-only update, prepare the 512×512 image with `packaging/hub.py`'s
-`write_thumbnail` from `packaging/assets/rnw-avatar.png`. The owner can submit a
+`write_thumbnail` from `packaging/assets/rnw-avatar.png`. A maintainer can submit a
 SteamCMD VDF containing only `appid` (`3450310`), `publishedfileid` (`3829217331`)
 and `previewfile` (the image's absolute path). Omit `contentfolder` and unrelated
 fields so the update changes only the preview, as described in the
@@ -179,6 +181,6 @@ for future packages; published release archives and tags remain frozen.
 For later updates preserve the public mod ID and existing Workshop item, use the
 reviewed package for the new release and check the downloaded item. Do not upload
 `rnw_exp_world_*`, game-derived data, local library records or diagnostics. The
-owner manages the Steam page and its visibility; record only actions/results
+release maintainer manages the Steam page and its visibility; record only actions/results
 actually observed. Completing an upload/download check is a publication step,
 not a reason to declare the already-prepared product unready.

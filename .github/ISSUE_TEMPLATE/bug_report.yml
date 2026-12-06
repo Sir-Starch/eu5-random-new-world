@@ -60,7 +60,7 @@ body:
     attributes:
       label: Diagnostics
       description: |
-        Attach the file from `rnw diagnostics-file` (or *Settings → Diagnostics* in the window). It holds the generator's logs and the tail of the game's logs, with your home folder, user name, Steam IDs and e-mail addresses replaced. Please read it before attaching.
+        Attach the file from `rnw diagnostics-file` (or *Settings → Save diagnostics…* in the window). It holds the generator's logs and the tail of the game's logs, with your home folder, user name, Steam IDs and e-mail addresses replaced. Please read it before attaching.
   - type: checkboxes
     id: checks
     attributes:

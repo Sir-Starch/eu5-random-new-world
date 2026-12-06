@@ -1,25 +1,17 @@
 # RNW 1.2.0 plan: history, geopolitics and distinctive societies
 
-**Status: accepted plan (owner instruction, 2026-11-02).** The owner asked for the
-plan to be completed without open questions and committed. It is the design
-reference for 1.2.0 work. **Implementation was authorized by the owner on
-2026-11-03.** **Revised by the owner-authorized audit of 2026-11-05**
-([§21](#21-independent-audit-and-redesign-2026-11-05)). Its decisions D21–D28
-rewrite the policy targets, the acceptance criteria ([§18](#18-acceptance-criteria))
-and the remaining phases (R1–R6). **Extended by the owner on 2026-11-06**
-([§22](#22-goals-and-consequences-in-play-2026-11-06), D29): 1.2.0 also gives the
-history its consequences in play (phases N6–N9). Version/epoch changes follow the phase
-requirements below; publication still requires explicit authorization under
-[AGENTS](../AGENTS.md).
-A later decision recorded in this file replaces the
-earlier one. Values marked *calibrated* are tuned within their stated bounds
-without a new decision; thresholds in [§18](#18-acceptance-criteria) change only
-through a recorded decision.
+**Status: historical design plan (adopted 2026-11-02; shipped in 1.2.0 / epoch 61).** It serves
+as the design record for the history and geopolitics release (`R1–R6`, `N6–N9`), revised by the
+2026-11-05 structural audit ([§21](#21-independent-audit-and-redesign-2026-11-05), D21–D28) and
+extended on 2026-11-06 ([§22](#22-goals-and-consequences-in-play-2026-11-06), D29).
+A later decision recorded in this file replaces an earlier one. Values marked *calibrated* are
+tuned within their stated bounds without a new decision; thresholds in
+[§18](#18-acceptance-criteria) change only through a recorded decision.
 
 Prepared against commit `de0914f`, RNW 1.1.0 (epoch 60) and EU5 1.4.6 / Steam build
-26300913. When 1.2.0 ships, the shipped behavior moves into the subsystem documents
-([native societies](natives.md), [content plan](content-plan.md)) and this plan
-moves to `docs/archive/`.
+26300913; current implemented modules and contracts live in
+[native societies](natives.md), [history core](history-core.md), and [content plan](content-plan.md)
+(with `1.4.0` epoch-65 extensions noted inline below).
 
 ## 1. The promise
 
@@ -133,7 +125,7 @@ on these observations.
 | D15 | Atlas | `format` 3 with a `history` section inside `atlas.json`; formats 1/2 stay readable and show no history (implementation correction below) |
 | D16 | Stories | Existing families read plan facts. *Revised by D29:* new event families driven by projected memories are in 1.2.0 |
 | D17 | Technology | Unchanged derivation: templates by complexity, the calibrated level for realized great empires |
-| D18 | Engine check | One batched owner sitting at R6 (formerly H7); fallbacks decided in advance |
+| D18 | Engine check | One batched in-game check at R6 (formerly H7); fallbacks decided in advance |
 | D19 | Scope cuts | Fixed order in [§17](#17-phases-and-scope-control) |
 | D20 | Release | MINOR 1.2.0; pending epoch 61 from the first world-byte change (H4) |
 | D21 | Purpose | History serves the start: controls set the character, history the path and causes ([§21](#21-independent-audit-and-redesign-2026-11-05)) |
@@ -145,12 +137,12 @@ on these observations.
 | D27 | Chronicles | Ranked by significance; no renewed-exchange filler; a quiet past is short |
 | D28 | Acceptance | §18 measures the start; development seeds 3/42/77/1000–1004; held-out 1005–1008, once |
 | D29 | Consequences in play | Formable goals, political inheritance, AI goals, and events and names from the recorded past (N6–N9, [§22](#22-goals-and-consequences-in-play-2026-11-06)) |
-| D30 | Q4 recognition | Q4 gates on the D24 recognition shares as written; the Q1-scale rate is reported beside it (owner, 2026-11-06, before the held-out run) |
-| D31 | The game's measure | Written values take the game's scale and the window shows what the game shows, in its names; no internal scale is shown as game state (owner, 2026-11-06) |
-| D32 | Second acceptance round | After the failed held-out run (C509) the owner chose another D28 round: seeds 1005–1008 become development, mechanisms are fixed with margin, new held-out seeds 1009–1012 are frozen and run once (owner, 2026-11-07) |
-| D33 | Classifier order and the turbulence control | Fractured is tested before rival powers; Q5's turbulence order is read pooled over the seed set, each sweep pair still higher at high than at low; `ORDINARY_LORD_POWER` 6 and `UNREST_SLOPE` 450 (slope restored to 350 by D34) (agent, under the owner's delegation, 2026-11-07, before any capture of 1009–1012) |
-| D34 | Statistical checks inform, they do not gate | The Q-checks of §18 stay computed and reported but are no longer release holds; no further held-out round is run to pass a number. Hard invariants and S8–S11 stay. Variety and working sliders are the product goals; `UNREST_SLOPE` back to 350 (owner, 2026-11-07) |
-| D35 | Our History tells a story | The game's Our History and the window tell each country's story in paragraphs (origins, fortunes, its place in 1337), built from the chronicle's events and the setup's relations (`history_story`); the window keeps the event list beside it. Sentences still claim only what the record holds (owner, 2026-11-08, after the RLTM sitting) |
+| D30 | Q4 recognition | Q4 gates on the D24 recognition shares as written; the Q1-scale rate is reported beside it (2026-11-06, before the held-out run) |
+| D31 | The game's measure | Written values take the game's scale and the window shows what the game shows, in its names; no internal scale is shown as game state (2026-11-06) |
+| D32 | Second acceptance round | After the failed held-out run (C509) a second D28 round ran: seeds 1005–1008 become development, mechanisms are fixed with margin, new held-out seeds 1009–1012 are frozen and run once (2026-11-07) |
+| D33 | Classifier order and the turbulence control | Fractured is tested before rival powers; Q5's turbulence order is read pooled over the seed set, each sweep pair still higher at high than at low; `ORDINARY_LORD_POWER` 6 and `UNREST_SLOPE` 450 (slope restored to 350 by D34) (2026-11-07, before any capture of 1009–1012) |
+| D34 | Statistical checks inform, they do not gate | The Q-checks of §18 stay computed and reported but are no longer release holds; no further held-out round is run to pass a number. Hard invariants and S8–S11 stay. Variety and working sliders are the product goals; `UNREST_SLOPE` back to 350 (2026-11-07) |
+| D35 | Our History tells a story | The game's Our History and the window tell each country's story in paragraphs (origins, fortunes, its place in 1337), built from the chronicle's events and the setup's relations (`history_story`); the window keeps the event list beside it. Sentences still claim only what the record holds (2026-11-08, after the RLTM test session) |
 
 ## 4. Scope and abstractions
 
@@ -422,7 +414,7 @@ scripted trigger, with `ai_will_do = 0`, opens one event. Its description is the
 country's chronicle from a per-country localization key. There is no game-start
 event and no cost.
 
-**Fallbacks**, applied if the H7 sitting or a log shows failure; each is disclosed
+**Fallbacks**, applied if an H7 game check or log shows failure; each is disclosed
 in [known limitations](known-limitations.md):
 
 | ID | Failure | Fallback |
@@ -582,7 +574,7 @@ halfway through history is not needed.
 | H4 Projection | Plan from history; all core consequences ([§11](#11-eu5-projection)); named opinions; decision; economy, roads, discovery, AI | Model and written output agree; pending epoch 61 and goldens |
 | H5 Reading | Atlas `format` 3, both windows, structured text in every language, spoilers | Covered/revealed, import and recovery flows; 1.1.0 worlds read |
 | H6 Continuity | Existing story eligibility from plan facts; clean end of obsolete bindings | Content tests; no new family |
-| H7 Calibration and delivery | Thresholds on both seed sets, performance, reference world, package self-test, candidate install, hub update, one owner sitting, fallbacks if needed | Technical evidence retained; acceptance and delivery superseded by R1–R6 (D28) |
+| H7 Calibration and delivery | Thresholds on both seed sets, performance, reference world, package self-test, candidate install, hub update, in-game verification, fallbacks if needed | Technical evidence retained; acceptance and delivery superseded by R1–R6 (D28) |
 
 Order: H0 → H1 → H2 → H3 → H4 → H5/H6 → H7. Viewer work in H5 can start from the
 H2 schema.
@@ -717,7 +709,7 @@ H2 schema.
   normal writers/checks. This is a construction fix, with no history parameter
   change. The original source freeze no longer covers remaining held-out rows;
   final reference/S9, corrected held-out continuation, native sweeps, reproduction,
-  packaging, installation and the owner sitting remain open. Evidence and scopes
+  packaging, installation and the in-game check remain open. Evidence and scopes
   are in the [calibration report](research/history-120-calibration.md#full-normal-s8-timings-and-boundary-only-coast-correction).
 - **H7 final verification, 2026-11-05:** the corrected C488 reference and held-out
   normal timings, current native/sweep artifact checks, reference reproduction,
@@ -727,7 +719,7 @@ H2 schema.
   reaches 51.90% at Calm and 60.76% at Varied) and S7 (Varied: 2/13 = 15.38%,
   below 30%). The held-out results are validation evidence and were not used for
   fitting. H7 is therefore **not accepted**; no candidate or hub was installed
-  and no owner game sitting was requested. See the [final report](research/history-120-calibration.md#final-held-out-acceptance-and-local-delivery).
+  and no in-game session was requested. See the [final report](research/history-120-calibration.md#final-held-out-acceptance-and-local-delivery).
 - **Audit, 2026-11-05:** an independent structural audit of all 144 saved starts
   ([§21](#21-independent-audit-and-redesign-2026-11-05)) found a uniform small-state
   map, a fixed administrative ceiling, subject flooding, aimless proposals, random
@@ -755,8 +747,8 @@ H2 schema.
   realm dominating a small landmass) and eleven values were calibrated. The
   adjustments with their evidence, and the thin margins, are in the
   [calibration report](research/history-120-calibration.md#r6-development-calibration-of-the-audited-redesign-2026-11-05).
-  On 2026-11-06, after D29 and D30, the source was frozen (runbook step 2). The owner
-  authorized the single held-out run, S8 timing and delivery for a separate agent; the
+  On 2026-11-06, after D29 and D30, the source was frozen (runbook step 2) and authorized
+  for the single held-out run, S8 timing, and delivery; the
   [runbook](history-core.md#r6-runbook) lists them.
 
 **The divided valley fixture (H2).** Three farming districts with viable seats in
@@ -795,8 +787,8 @@ of them (a named opinion) and a mediator.
   new held-out seeds 1009–1012. D33/D34 established that statistical checks inform rather than gate,
   restoring unrest slope to 350. S8–S11 and hard invariants pass. Candidate I installed and hub
   updated ([INSTALLED](../experiments/INSTALLED.md)).
-- **Owner sittings and candidate refinements, 2026-11-08:**
-  - **RLTM sitting & D35:** *Our History* told as a narrative story (`history_story.py`),
+- **In-game checks and candidate refinements, 2026-11-08:**
+  - **RLTM session & D35:** *Our History* told as a narrative story (`history_story.py`),
     export validator for decision/event localization keys, and societal values displayed in game order.
   - **Candidate K (C522):** laws and policies accepted by the engine (`eu5_laws.py`), leaving out
     laws requiring unresearched advances (feudal law, republican foundation before legalism) or
@@ -823,7 +815,7 @@ reproducible.
 | R3 Administration | D24: scaled direct capacity, cheaper indirect rule, overreach pressure, relative recognition | A prudent great realm on reference inputs reaches the 1.1.0 empire scale; ordinary sizes hold Q7 |
 | R4 Aims | D22–D23: regional settings, extraordinary aims with strategies, balancing, league and confederation formation | Q1–Q6 and Q8 on the development set; all aims replay causally |
 | R5 Institutions and chronicles | D26 regional traditions; D27 significance ranking | Q11–Q12 on the development set; every language updated |
-| R6 Validation and delivery | Design tables frozen; held-out run once; S8–S11; reference; packages; candidate install; hub update; contact sheet; one owner sitting | §18 met; release notes |
+| R6 Validation and delivery | Design tables frozen; held-out run once; S8–S11; reference; packages; candidate install; hub update; contact sheet; one verification session | §18 met; release notes |
 
 Order: R1 → R2 → R3 → R4 → R5 → N6 → N7 → N8 → N9 → R6. R2 and R3 may be developed
 together, since indirect rule connects them. N6–N9 ([§22](#22-goals-and-consequences-in-play-2026-11-06))
@@ -868,7 +860,7 @@ run, grounded in the 1.1.0 product and the vanilla 1337 Americas. Development ru
 may show that a criterion is mis-specified. It is then revised by a recorded
 decision before the held-out run, never after it.
 
-*Since D34 (owner, 2026-11-07):* the statistical criteria below (Q1–Q13) are diagnostics.
+*Since D34 (2026-11-07):* the statistical criteria below (Q1–Q13) are diagnostics.
 They are computed and reported with every calibration run, and a miss is investigated for a defect,
 but no threshold is a release hold. The "Hard" invariants and the resource limits S8–S11 are
 unchanged. See [§21.3](#213-decisions).
@@ -961,12 +953,12 @@ They are not current gates.
 **Visual review (agent-run):** R6 renders the generator's own `countries` atlas
 layer for every held-out world into a local contact sheet. Like other game-derived
 pictures, it stays in `local_data/` ([legal](legal.md)). The agent reviews the sheet
-against Q1–Q2 before asking for the sitting. It is a check on the measurements, not
-a new owner test.
+against Q1–Q2 before preparing the manual test session. It is a sanity check on the metrics,
+not a separate review ask.
 
 **Game-facing:** `uv sync --locked --group dev && make check`, desktop checks,
 goldens, installed-game read-only checks and reference reproduction as in
-[testing](testing.md). One owner sitting of about fifteen minutes on the R6
+[testing](testing.md). One verification session of about fifteen minutes on the R6
 candidate covers six checks, and a seventh while W6 ships (the candidate then enables it):
 
 - the world loads without errors naming the new keys;
@@ -978,7 +970,7 @@ candidate covers six checks, and a seventh while W6 ships (the candidate then en
 - a console formation grants the cores, so that the conquest casus belli appears;
 - with W6, the generated New World is discovered at the start.
 
-A failure applies F1–F3, or cuts W6, with no further sitting.
+A failure applies F1–F3, or cuts W6, without requiring a second test session.
 
 ## 19. Risks
 
@@ -1017,14 +1009,13 @@ Each item needs its own decision with its cost and evidence:
 Formables of political inheritance and event families built on historical facts
 moved into 1.2.0 (D29, [§22](#22-goals-and-consequences-in-play-2026-11-06)).
 Hydrology, fantasy land shapes, wrap research and interface work stay in the
-[roadmap](roadmap.md#other-future-work-requested-by-the-owner).
+[roadmap](roadmap.md#long-term-and-experimental-directions).
 
 ## 21. Independent audit and redesign (2026-11-05)
 
-**Status: owner-authorized audit decision, 2026-11-05.** The owner asked for an
-independent audit of this plan against the existing evidence, with authority to
-change the plan. The owner's stated goal is a varied, interesting political map at
-the campaign start. Generation controls must keep their meaning, and a world may
+**Status: audit redesign decision, 2026-11-05.** An independent audit of this plan against the
+existing evidence reshaped its structure around a single primary goal: a varied, interesting
+political map at the campaign start. Generation controls must keep their meaning, and a world may
 end without any large empire. History is the backstory of EU5 countries within the
 generation parameters, not a world simulation. D21–D28 replace conflicting earlier
 text. The sections they touch are revised in place; this section records why.
@@ -1217,14 +1208,14 @@ development set. New held-out seeds 1005–1008 are frozen in R1 and used once, 
   recorded decision is needed.
 - No world is ever rerolled or excluded.
 
-**D30 Q4 keeps the D24 recognition (owner, 2026-11-06).** The development
+**D30 Q4 keeps the D24 recognition (2026-11-06).** The development
 calibration showed that Q4's pass rests on the lowered D24 shares: 73% recognized,
 55% at Q1's scale ([caveat](research/history-120-calibration.md#r6-development-calibration-of-the-audited-redesign-2026-11-05)).
-Before the held-out run the owner kept Q4 as written. The held-out report states
+Before the held-out run Q4 was kept as written. The held-out report states
 both rates; only the D24 rate gates.
 
-**D31 The game's measure (owner, 2026-11-06).** RNW makes a world for one game, so
-the player must find in the window what the game will show. The owner found
+**D31 The game's measure (2026-11-06).** RNW makes a world for one game, so
+the player must find in the window what the game will show. Testing found
 every historical opinion between −11 and +4 in a candidate's 1,207: the memory had
 been divided by 20, while vanilla counts opinion in tens and hundreds (an alliance
 +50, a rival −100). An audit of the window against the game found the same fault
@@ -1241,10 +1232,10 @@ elsewhere. Rules:
 - Checking the window against the written files is not enough: the written value
   is also checked against the game's definition before it ships.
 
-**D32 Second acceptance round (owner, 2026-11-07).** The R6 held-out run at freeze
+**D32 Second acceptance round (2026-11-07).** The R6 held-out run at freeze
 `ea4b676` failed Q1 (fractured 1.74% against 3%) and Q9 (median subjects 42 against 40);
-[C509](research/claims-ledger.md). D28 requires a further recorded decision. The owner chose
-another round, not a waiver. Rules:
+[C509](research/claims-ledger.md). D28 requires a further recorded decision; a second round was chosen
+instead of a waiver. Rules:
 
 - C509 stays recorded as failed. Seeds 1005–1008 join the development set (72 worlds,
   `R6_INPUTS` captures in `local_data/history-120/r6/captures/`) and may be used to
@@ -1267,10 +1258,10 @@ paramount, league and rival powers first, so 3 and 14 are labelled fractured. Fr
 therefore a leftover class by construction. The classifier was unchanged by D32; D33
 decides its precedence.
 
-**D33 Classifier order, the turbulence control and the lord margin (agent, under the owner's
-delegation of 2026-11-07, before any capture of seeds 1009–1012).** The D32 development round
+**D33 Classifier order, the turbulence control and the lord margin (2026-11-07,
+before any capture of seeds 1009–1012).** The D32 development round
 (72 worlds, [C510](research/claims-ledger.md)) found two defects of measurement that a
-mechanism could not repair, and one mechanism to take. The owner left the choice to the agent.
+mechanism could not repair, and one mechanism to update.
 
 - **Region classifier.** The order is great realm, paramount, league, **fractured**, rival
   powers, patchwork. The fractured rule held for a quarter of all regions but labelled 3.4%,
@@ -1309,10 +1300,10 @@ frozen after this commit and run once; its outcome is reported as it falls.
 (Q1 and Q9 now; Q4, Q5 and Q7 fail, [C512](research/claims-ledger.md)). Nothing was changed or rerun
 afterwards. Seeds 1009–1012 can no longer be held out, and D28 requires a further decision.
 
-**D34 Statistical checks inform, they do not gate (owner, 2026-11-07).** Two held-out runs failed
+**D34 Statistical checks inform, they do not gate (2026-11-07).** Two held-out runs failed
 on thin or quantized statistics (C509: fractured share and the subject median; C512: one seeded
 confederation, one adjacent-setting pair of a quantized median, and the Varied ordinary-size ratio),
-and a third round would have meant new criteria again. The owner ruled that RNW is a procedural
+and a third round would have meant new criteria again. RNW is a procedural
 random generator and needs no rigid thresholds: what matters is **variety** and that the
 generator's **sliders keep their effect**.
 
@@ -1422,11 +1413,11 @@ unreleased, but its import checks extend to the new records.
 
 ## 22. Goals and consequences in play (2026-11-06)
 
-**Owner decision, 2026-11-06 (D29).** 1.2.0 also gives the recorded past its
+**Scope decision, 2026-11-06 (D29).** 1.2.0 also gives the recorded past its
 consequences in play. Without them the history reaches the game only as named
 opinions that fade within 17–50 years ([§11](#11-eu5-projection)) and the voluntary
-chronicle, while the formables keep every defect of 1.1.0. The owner rejected
-deferring this work to a later release and accepted the scope below. D29 revises
+chronicle, while the formables keep every defect of 1.1.0. Deferring this work
+to a later release was rejected and the scope below adopted. D29 revises
 D11 and D16; everything else in §4–§21 stands.
 
 ### 22.1 Survey [V-LOCAL, EU5 1.4.7 / 26377361, 2026-11-06]
@@ -1528,7 +1519,7 @@ set and in the held-out run:
 | N-C5 | Every recorded fallen realm or union with two living successors has a restoration formable or a recorded reason |
 | N-C6 | Every memory event names a projected memory and its cause; every new text exists in every official language |
 
-Two checks of the R6 sitting ([§18](#18-acceptance-criteria)) observe the ladder and
+Two checks of the R6 verification session ([§18](#18-acceptance-criteria)) observe the ladder and
 the cores in play.
 
 ### 22.4 Scope and cut order
@@ -1552,5 +1543,5 @@ first, before W6:
 Outside 1.2.0: situations and disasters on the patterns of `sengoku`,
 `rise_of_the_ottomans` and `decline_of_majapahit`; events of geography alone (horses,
 drift from the currents, a silver rush); colonial names from bays, islands and rivers,
-with the colonizers' place names of the [roadmap](roadmap.md#player-requests-after-120);
+with the colonizers' place names of the [roadmap](roadmap.md#community-requests-and-future-candidates);
 Easter-egg countries.

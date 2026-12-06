@@ -1,10 +1,10 @@
 # ADR 0004: Deliver the generator as a local application with a window
 
-**Status:** Superseded 2026-10-21 by [ADR 0008](0008-workshop-worlds.md) (owner direction: the mod lives inside the game and is published on the Workshop; no separate generator program for the player). The final delivery decision is [ADR 0009](0009-hub-mod-with-generator.md). Kept for its evidence about reloads and the engine; earlier prohibitions on a separate generator below are historical owner-direction changes.
+**Status:** Superseded 2026-10-21 by [ADR 0008](0008-workshop-worlds.md) (direction to integrate inside the game and Workshop). The final delivery decision is [ADR 0009](0009-hub-mod-with-generator.md). Kept for its evidence about reloads and the engine; earlier prohibitions on a separate generator below reflect superseded direction.
 
 ## Context
 
-The owner requires that a player sets up and generates the New World without a terminal or scripts, reuses seeds comfortably, restarts the game only if that cannot be avoided, and never sees the game look frozen (2026-10-20).
+The design goal required players to configure and generate the New World without a terminal or scripts, reuse seeds comfortably, restart the game only if unavoidable, and never see the game look frozen (2026-10-20).
 
 EU5 1.4.1 cannot compute a seed's geography itself [V-LOCAL/V-EXEC C83]. The executable has no random-map generator; its `CMapGenerator` builds the province map from the locations PNG. Mods are mounted as data folders, and no way for a mod to run its own code was found [INFERRED]. Script effects change the start state (countries, owners, pops, cultures, religions, ranks), but none changes land, sea, relief or climate. The game does switch playsets while it runs and mounts every enabled mod's `in_game` folder at each new game [V-GAME C82; V-LOCAL C83].
 

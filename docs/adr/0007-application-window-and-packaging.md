@@ -1,8 +1,8 @@
 # ADR 0007: The application window is Qt, packaged with PyInstaller
 
-**Status:** Qt window choice implemented in 1.0.0; since 2026-10-30 the classic fallback beside the Tauri window (ADR 0011). Windows delivery is governed by [ADR 0009](0009-hub-mod-with-generator.md), replacing this record's earlier packaging scope. Native/development builds still use PyInstaller. The earlier owner-direction history is in [the archived roadmap](../archive/roadmap-through-1.0.md).
+**Status:** Qt window choice implemented in 1.0.0; since 2026-10-30 the classic fallback beside the Tauri window (ADR 0011). Windows delivery is governed by [ADR 0009](0009-hub-mod-with-generator.md), replacing this record's earlier packaging scope. Native/development builds still use PyInstaller. Earlier delivery history is in [the archived roadmap](../archive/roadmap-through-1.0.md).
 
-On 2026-10-30 the owner made the Tauri window ([ADR 0011](0011-tauri-window.md)) the generator's window. This record's Qt window stays as the classic fallback (`rnw.gui.classic`), opened when chosen or when the Tauri window cannot open; its packaging decisions still apply.
+On 2026-10-30 the Tauri window ([ADR 0011](0011-tauri-window.md)) became the primary generator window. This record's Qt window stays as the classic fallback (`rnw.gui.classic`), opened when chosen or when the Tauri window cannot open; its packaging decisions still apply.
 
 ## Context
 
@@ -17,7 +17,7 @@ ADR 0004 requires a window for Windows and Linux with game and profile discovery
 
 ## Decision
 
-- **Toolkit: PySide6 (Qt for Python), the Essentials wheel.** It gives native file dialogs and clipboard, high-DPI handling, an image view with zoom for the preview, threads with queued signals for progress, and the same behaviour on Windows and Linux. Its LGPL-3.0 licence allows an application that ships the Qt libraries as separate files in the package, with the licence text and a link to the Qt sources in the package ([legal](../legal.md)); the project's own licence is still the owner's decision.
+- **Toolkit: PySide6 (Qt for Python), the Essentials wheel.** It gives native file dialogs and clipboard, high-DPI handling, an image view with zoom for the preview, threads with queued signals for progress, and the same behaviour on Windows and Linux. Its LGPL-3.0 licence allows an application that ships the Qt libraries as separate files in the package, with the licence text and a link to the Qt sources in the package ([legal](../legal.md)); the repository uses MPL-2.0 ([LICENSE](../../LICENSE)).
 - **Layers.** `rnw/app/` (no toolkit) holds every rule; `rnw/gui/controller.py` holds the window's state and the generation lifecycle without importing Qt, so it is tested without a display; `rnw/gui/window.py` draws it. The generation runs in a thread of its own; progress reaches the window by signal; the window never waits on the generator.
 - **Package: PyInstaller, folder mode,** built by a script in `packaging/` and by CI jobs on Windows and Linux (artifacts only; nothing is published). Windows ships a folder with `RandomNewWorld.exe`; Linux a folder or tarball. An installer, an AppImage and code signing (without it Windows SmartScreen warns on first start) wait for the publication decision (P1) [UNKNOWN].
 - **Dependencies.** `PySide6-Essentials` is an optional group `gui` of the project and is in the `dev` group so the window is tested in CI; the generator and the command line need none of it.

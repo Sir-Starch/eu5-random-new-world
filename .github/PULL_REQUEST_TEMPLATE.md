@@ -1,16 +1,20 @@
-## What and why
+## Summary
 
-<!-- What does this change, and which issue or roadmap item does it address? -->
+<!-- Describe what this change does and why. Link any related issue. -->
 
-## How it was verified
+## Type of change
 
-<!-- Tests added or run, offline checks, and in-game observations with the game version. Label claims as in CONTRIBUTING.md (V-EXEC, V-GAME, …). -->
+- [ ] Bug fix
+- [ ] New feature or world-generation improvement
+- [ ] Performance improvement
+- [ ] Documentation or localization
+- [ ] Packaging / CI / build
 
 ## Checklist
 
-- [ ] Appropriate checks pass: `make check` for code/package changes; content/link checks for documentation only.
+- [ ] Appropriate checks pass: `make check` for code/package changes (`make desktop` if UI/Tauri code changed); content/link checks for documentation only (`docs/build_content_reference.py --check` if content catalog changed).
 - [ ] Every commit is signed off (`git commit -s`, Developer Certificate of Origin).
-- [ ] No game files, derived rasters, logs, saves or generated worlds are included. Documentation screenshots follow the approved policy in `docs/legal.md`.
-- [ ] If generated output changes: golden digests and the cycle's pending epoch/reference world are current (ADR 0003); frozen epochs are preserved. Ordinary commits do not bump the product version.
+- [ ] No game files, derived rasters, logs, saves, generated worlds, or maintainer local logs (`experiments/INSTALLED.md`) are included. Documentation screenshots follow the redaction policy in `docs/legal.md`.
+- [ ] If generated output changes: golden digests and the cycle's pending epoch are updated cleanly (`docs/adr/0003-versioning.md`); frozen epochs are preserved and the release version is not bumped in ordinary PRs.
 - [ ] Documentation and `CHANGELOG.md` (*Unreleased*) are updated where needed.
-- [ ] Any new reverse-engineered EU5 format is recorded in `docs/research/interoperability.md`.
+- [ ] Any newly reversed EU5 format is documented in `docs/research/interoperability.md`.

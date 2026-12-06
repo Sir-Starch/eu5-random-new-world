@@ -1,6 +1,6 @@
 # ADR 0012: Keep the vanilla Americas, generate only their societies
 
-**Status:** Accepted 2026-11-08 (owner's request, with the Omerika world type). Phases V1-V3
+**Status:** Accepted 2026-11-08 (alongside the Omerika world type). Phases V1-V3
 implemented 2026-11-08/09; V4 (documentation, reference) below. Their acceptance is not a release
 hold for anything already shipped.
 
@@ -8,8 +8,8 @@ hold for anything already shipped.
 
 Every RNW world replaces the New World: the land, the cells, the relief, the rivers and the
 location hierarchy are generated, and peoples, history and campaign content are built on them.
-Omerika ([terrain](../terrain-biomes.md#omerika)) keeps only the *shape* of the Americas. The owner
-also asked for an optional choice that changes **no geography at all**: the Americas stay exactly as
+Omerika ([terrain](../terrain-biomes.md#omerika)) keeps only the *shape* of the Americas. We
+also wanted an optional choice that changes **no geography at all**: the Americas stay exactly as
 the game draws them, and only countries, cultures, religions, history and the rest of the societies
 are generated.
 
@@ -53,7 +53,7 @@ no code changes) makes the export a **societies-only export** on the vanilla map
 - The map is recognisably vanilla: its quality is the game's. The generator's work is the people.
 - Physical validators (seas, locators, contacts, canvas) have nothing to check and are not run; the
   society validators are the same ones.
-- Engine behaviour of the new start is unobserved until an owner game sitting, as for every society
+- Engine behaviour of the new start remains unobserved until a manual in-game verification session, as for every society
   change.
 
 ## Phases

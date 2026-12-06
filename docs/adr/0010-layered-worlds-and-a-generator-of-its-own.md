@@ -1,8 +1,8 @@
 # ADR 0010: Layered worlds, a page of pictures, world files, and a generator that stands on its own
 
-**Status:** Accepted 2026-10-22; implemented and shipped in 1.0.0. Windows/Linux CI and release delivery are checked (C438–C439, C441); the owner accepted the product (C437). The dated code snapshot and phase table below preserve design history, not open release gates. [Current architecture](../architecture.md) and [generator guide](../generator-guide.md) describe the implementation.
+**Status:** Accepted 2026-10-22; implemented and shipped in 1.0.0. Windows/Linux CI and release delivery are checked (C438–C439, C441; 1.0.0 release accepted C437). The dated code snapshot and phase table below preserve design history, not open release gates. [Current architecture](../architecture.md) and [generator guide](../generator-guide.md) describe the implementation.
 
-## Requirements (owner, 2026-10-22)
+## Requirements (2026-10-22)
 
 1. Regenerate only a part of a world (the states, the resources) when the player likes the continent but not the rest.
 2. Show several pictures, not only the geography: a version with the countries and whatever else matters when judging a map before playing it.
@@ -16,7 +16,7 @@
 - **One seed drives everything, through named streams.** A world is a preset, a 64-bit seed and changed settings, written as a world code (`rnw.app.worldcode`). Every stage draws from `derive_seed(seed, "<stream>")`; the land (`newworld`, `relief`, `rivers`), the raw materials (`eu5_biomes._raw_materials`, stream `raw_material`) and the peoples (`eu5_natives.build_natives`: societies, cultures, religions, tags, colours, countries and place names) each take the seed as an argument [V-LOCAL: `grep derive_seed`]. No stage after the land reads `raw_material` except the texts that write it [V-LOCAL: grep]. So the parts are separable by giving each its own seed [INFERRED; the acceptance tests below prove it].
 - **A world code is append-only.** Format 2 writes a change as the number of its field in `CHANGE_FIELDS` and an unsigned LEB128 value; a number, once given, names its field for good. A code also carries the generator version.
 - **One preview.** The export draws the whole map at an eighth of its size (2048 × 1024) with the New World by class (land, wasteland, sea, lake), and the same with it covered (`pictures.py`, `eu5_nw_export._previews`). The library keeps both beside `world.json`, with the cover's files.
-- **A world is a mod of its own, and a heavy one:** 1.2 GB on disk, of which 1.1 GB is `in_game/gfx` (terrain decals, vegetation, water); the start state, texts and scripts are about 15 MB, `map_data` 15 MB [V-LOCAL: the owner's profile, 0.9.20]. By the stage weights of `progress.py` (reference seconds, 176 in all) the land's own stages are 112, what is read from the game 42, and what only the peoples and the texts need 22 [V-LOCAL; the weights are timings on the reference machine].
+- **A world is a mod of its own, and a heavy one:** 1.2 GB on disk, of which 1.1 GB is `in_game/gfx` (terrain decals, vegetation, water); the start state, texts and scripts are about 15 MB, pixels, `map_data` 15 MB [V-LOCAL: local 0.9.20 profile]. By the stage weights of `progress.py` (reference seconds, 176 in all) the land's own stages are 112, what is read from the game 42, and what only the peoples and the texts need 22 [V-LOCAL; the weights are timings on the reference machine].
 - **Names.** The mod's name in the game's list is built at export: `Random New World: Small continents, seed 7379108625698230220 (NOT GAME VALIDATED)` (`eu5_nw_export`, line 1804), about 80 characters with a 19-digit seed; the window shows `Small continents #73791` (`gui.controller.name`). The player's rename lives only in `world.json`; the game's list never sees it [V-LOCAL].
 - **The program already runs without the Workshop:** `rnw gui`, `rnw world CODE [--install]`, discovery of the game and the Proton or Windows profile through Steam's libraries, a data folder of its own, a PyInstaller folder on Linux (C104, C105). What ties it to the hub is the delivery (the Windows layout of ADR 0009) and the texts, not the code.
 
@@ -49,15 +49,15 @@ Three **layers**, each with its own seed:
 
 - A **world file** (`.rnworld`, a ZIP with a fixed layout and no code) holds `world.json` (code, name, notes, generator version, game build), the pictures and the atlas. It is small (a few megabytes). Whoever opens it gets the world made again from the code, byte for byte, by the same generator version on the same game build (C120); the pictures are there at once, before anything is generated. Paste a code, drop a file on the window, `rnw import-world FILE`, `rnw export-world`: the same operation.
 - **Untrusted input.** A file is data. The reader accepts only the names of the fixed layout, refuses paths that leave the folder, links and any size or count over the limits, and checks the hashes the file lists before it uses a byte. Nothing in a file is run.
-- **The world file stays compact (owner, 2026-10-22).** No built mod goes into it, and it never will: it is the thing a player posts, mails or pastes beside a code.
+- **The world file stays compact (2026-10-22).** No built mod goes into it, and it never will: it is the thing a player posts, mails or pastes beside a code.
 - **Moving a built mod is a function of its own**, not a mode of the world file: *Transfer a built world* writes the mod, with the world file's record, into one archive (`.rnworld-mod`) that the other side installs without generating, for example from a stronger machine to a weaker one. It is 1.2 GB and holds rasters derived from the game's map, which the legal notes keep out of anything shared (C15, [legal](../legal.md)); so it is offered as a transfer between the player's own machines, says so, and the same game build is checked before it installs. Phase G3b.
 - **A map from another tool** (a land-and-sea image or a heightmap from a painter or another generator) is a second thing, and a larger one: a land mask enters at the one stage that makes the land (`newworld._land`), is checked against the canvas (size, margins, smallest island, connectivity), and the rest is generated on it. A code cannot reproduce it, so the world's identity includes the mask's hash and the file carries the mask. Phase G4; whether it is wanted is open question 1.
 
 ### D. A generator of its own (requirement 4)
 
-**The project is first of all an independent generator** (owner, 2026-10-22). It runs natively from the command line and from its window, on Linux first, then Windows and macOS. A binary is not part of the generator; it is one way to deliver it. The Workshop mod of ADR 0009 is part of the project, not its centre: it packages the generator with a launcher for the players who take it from the Workshop, and for them everything works as it does now. Nobody is obliged to use the generator through an `.exe` in the game's mod manager.
+**The project is first of all an independent generator** (2026-10-22). It runs natively from the command line and from its window, on Linux first, then Windows and macOS. A binary is not part of the generator; it is one way to deliver it. The Workshop mod of ADR 0009 is part of the project, not its centre: it packages the generator with a launcher for the players who take it from the Workshop, and for them everything works as it does now. Nobody is obliged to use the generator through an `.exe` in the game's mod manager.
 
-Distribution (owner's table, 2026-10-22); every GitHub release is built from one tagged commit:
+Distribution plan (2026-10-22); every GitHub release is built from one tagged commit:
 
 | Channel | Format |
 |---|---|
@@ -67,7 +67,7 @@ Distribution (owner's table, 2026-10-22); every GitHub release is built from one
 | GitHub, macOS | the native generator, planned; that EU5 runs on macOS, where its profile lies and how an unsigned app passes Gatekeeper are [UNKNOWN] |
 | GitHub, source | the sources and a package (`uv tool install`, `pipx`), with no binary required; the reference form, from which every other is built |
 
-The EU5 mod with its program, which the owner named earlier the same day among the repository's releases, is also attached to the release as the Workshop item's file, for players who take it from the repository. The owner's table does not list it; it stays unless struck.
+The EU5 mod with its program is also attached to the GitHub release as the Workshop item's archive, for players who install manually from GitHub instead of subscribing on Steam.
 
 What the program itself needs, whatever the release:
 
@@ -85,10 +85,10 @@ What the program itself needs, whatever the release:
 - **The status goes to the description.** *NOT GAME VALIDATED* is in the description until 1.0 and is dropped then; a title is not the place for it.
 - **Rename reaches the game.** The generator writes the new name into the mod's metadata (a replace of one small file) and says it shows after the next playset reload; if the system refuses while the game holds the file, it says so and keeps the name for the next install.
 - **The window shows the name** without the `RNW: ` (the default `<Type> <TAG>`, or the player's), so what the player reads in the generator is what the game lists after the prefix.
-- **The tag on the picture (owner, 2026-10-22).** Worlds whose New World is covered all have the same picture in the mod list. On those, the tag is drawn in the middle of the picture in red, large, with a dark outline, in a fixed bitmap font (no font file, so the same bytes everywhere). Where the picture shows the real New World the tag is not drawn: those pictures differ already. Turning the setting *Show the New World* on or off redraws the picture with or without the tag.
+- **The tag on the picture (2026-10-22).** Worlds whose New World is covered all have the same picture in the mod list. On those, the tag is drawn in the middle of the picture in red, large, with a dark outline, in a fixed bitmap font (no font file, so the same bytes everywhere). Where the picture shows the real New World the tag is not drawn: those pictures differ already. Turning the setting *Show the New World* on or off redraws the picture with or without the tag.
 - The folder (`rnw_exp_world_<id>`) is not meant to be read and stays.
 
-### G. Reproducibility (owner, 2026-10-22: a seed alone does not give the same world in a year)
+### G. Reproducibility (2026-10-22: a seed alone does not give the same world in a year)
 
 What the world's files hold today [V-EXEC: the `report.json` of a 0.9.20 export; `rnw.app.worldcode`, `rnw.app.library`]: the code has the preset, the seed, the changes and the **product version**; the report has the generator, the product version, the RNG's version, the seed, the **fully resolved settings**, the game's fingerprint with the label of its build, and 15 map files with their hashes; the library's `world.json` has the code and the Steam build id. The gaps:
 
@@ -115,7 +115,7 @@ A hash proves a file is whole; it does not make a rebuild a reproduction. So eac
 - **Development cycles (ADR 0003, revised 2026-10-28).** Ordinary main commits keep the cycle's product target and may refine its pending epoch/reference. Only frozen releases promise reproduction by version/epoch; development candidates additionally require the exact source commit and inputs.
 - **Tests.** Golden digests are keyed by epoch; the digest of a released epoch never changes, and a changed digest without a new epoch fails. A fixture per verdict. The inputs are recorded by the interpreter's audit hook (`rnw.inputs`), which sees every open of every thread, so the list is complete by construction; a game file opened after the record is made is an error.
 
-### H. What needs the game, and what does not (owner, 2026-10-22)
+### H. What needs the game, and what does not (2026-10-22)
 
 Three kinds of data, kept apart:
 
@@ -156,7 +156,7 @@ Per world: a note, a star, a tag of the player's; compare two worlds side by sid
 | **G3b** | C, the separate transfer of a built world (`.rnworld-mod`) | The other side installs it byte for byte without generating; a different game build is refused; the legal note is in the window |
 | **G4** | The land mask from another tool; Candidates; the cache for fast variants | Mask checks fail loudly on bad images; a variant takes the time measured, not the time hoped |
 
-## The owner's answers (2026-10-22)
+## Design answers (2026-10-22)
 
 1. *A generation from elsewhere* is (a): a world the same generator made elsewhere, carried as a code or a file. A map from other tools (b) stays phase G4.
 2. *Spoilers:* the pictures of the generator's own pages are covered by default; a world is revealed by the player.
@@ -171,9 +171,9 @@ Per world: a note, a star, a tag of the player's; compare two worlds side by sid
 
 The world code stays the only thing a player needs to share a world, and grows by two small numbers. A variant is a world like any other: nothing in the mod, the library or the installer needs to know it is one, except the library's grouping. The pictures make the generator useful before the game is opened, which is also what a viewer without the game needs. The cost is code in the export (a pictures stage, the seeds of the parts) and in the window (a pictures page, the part buttons, a first-run page), and a new kind of file to read as hostile.
 
-## Installed-world recovery (owner request, 2026-10-26)
+## Installed-world recovery (2026-10-26)
 
-The owner identified automatic recognition of installed RNW mods as basic library
+Automatic recognition of installed RNW mods was added as core library
 functionality after a direct export appeared as an “Older world” (C353–C356).
 The application now adopts readable world codes in place. A nonstandard mod
 folder is a validated local alias; the library keeps its normal id-based folder.

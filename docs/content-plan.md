@@ -104,7 +104,7 @@ using that compact native plan only after exact relevant-input comparison. This
 refreshes the pending epoch-61 reference; the frozen epoch-60 reference is unchanged.
 The reused native stage is not an uncached end-to-end timing or reproduction test.
 H7 retains final calibration, normal reproduction, package/candidate delivery and
-the bounded owner-only engine observations. Local evidence is under
+bounded manual engine observations. Local evidence is under
 `local_data/history-120/h6-*`; no partial candidate or hub was installed.
 
 ## Changes and verification
@@ -116,7 +116,7 @@ when nonmetadata world files change. Translate affected player text into the
 official languages and update catalogue/reference output where definitions change.
 
 Synthetic content tests and read-only installed-game checks establish written
-syntax, dispositions, references and deterministic output. Owner sessions and logs
+syntax, dispositions, references and deterministic output. Manual game sessions and logs
 establish their own observed engine behavior. Historical per-family unknowns are
 research scope, not a demand to rerun every story before each change; use the
 [current verification workflow](testing.md).
@@ -124,4 +124,4 @@ research scope, not a demand to rerun every story before each change; use the
 The [original implementation plan](archive/content-implementation-plan-0.x.md)
 preserves the gap analysis, stage breakdown, hook experiments and final-audit
 checklists. Its per-commit versioning and pending 0.x acceptance instructions are
-superseded by the current release policy and owner acceptance.
+superseded by the current release policy ([ADR 0003](adr/0003-versioning.md)).

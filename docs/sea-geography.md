@@ -1,6 +1,6 @@
 # Sea geography
 
-Sea geography, optional ocean expansion and the route/current refinements below ship in the accepted 1.0.0 scope (C437). Dated observations describe their particular revisions; an UNKNOWN engine detail does not automatically require a new owner sitting. See [known limitations](known-limitations.md) for current player scope.
+Sea geography, optional ocean expansion and the route/current refinements below are part of the shipped baseline (1.0.0+). Dated observations describe their particular revisions; an UNKNOWN engine detail does not automatically require a new manual game session. See [known limitations](known-limitations.md) for current player scope.
 
 **Coasts along shared ocean passages, 1.4.0 / epoch 65.** The sea hierarchy reserves connected
 paths between retained seas and the shared ocean boundaries before it grows regional coastal
@@ -47,7 +47,7 @@ basin-size policy, kept stages, inland topography and names, hierarchy, exact ex
 across strip boundaries, and refusal of a broken ocean route even when an inland sea exists.
 
 **Reproduction before the correction:**
-the owner's failed queued world (continents, seed `2941179964665144373`, custom settings)
+a failed queued world (`continents`, seed `2941179964665144373`, custom settings)
 stopped with `1 generated sea zones cannot reach the Old World seas` on EU5 1.4.7 /
 build 26377361. [V-LOCAL / V-EXEC] Its exact geography cache matches the decoded world
 code and installed map. The rejected cell is 211 pixels, bounds rows 1847–1886 and
@@ -61,14 +61,14 @@ rejects every generated SEA component without a retained Old World SEA connectio
 This is an accidental ocean disconnection during strait construction and inconsistent
 validation, not evidence that EU5 forbids enclosed seas. [V-LOCAL] In this installed
 build the Caspian locations are explicitly `sea_zones`, with port rows to them.
-The owner accepts enclosed seas as geography and requests small basins as lakes rather than
+Enclosed seas are valid geography; small basins should remain lakes rather than causing
 generation failures. The reproduction above describes the preceding code; engine loading of
 the corrected candidate is not established by offline checks.
 
 **Crossings as chains of cells, thin remainders and the water at the join, 1.1.0 / epoch 60
-(owner's report on world `aszzsukifw`, 2026-11-01):** four screenshots of the owner's world showed sea
-locations with no reason to be shaped as they were. [V-GAME owner; matched to files V-LOCAL] Measured in
-the owner's installed files: (1) a perfectly rectangular strip one sea-cell wide (120 px), 1,000 px long,
+(report on world `aszzsukifw`, 2026-11-01):** four screenshots of the world showed sea
+locations with no reason to be shaped as they were. [V-GAME; matched to files V-LOCAL] Measured in
+the installed files: (1) a perfectly rectangular strip one sea-cell wide (120 px), 1,000 px long,
 in open ocean, with cells ruled by its straight sides (`rnw_sea_00271` and its neighbours); (2) a
 diagonal strip of the same kind, with arrows; (3, 4) remainders of the game's current zones that the
 canvas's boundary cut along their length (`atlantic_north_equatorial_current10`: 6,400 px, 23.9 px
@@ -99,7 +99,7 @@ thick, a bent bolt with a long tail). The causes are three rules that no longer 
   coast ramp's guard, so the coast ramp starts at its inner edge; the land share is kept by raising the
   share of the narrower interior. The Wall passes the real boundary, not its own cleared course.
 
-Measured on the owner's world code (`continents`, seed 11119257615139082485, the epoch-60 build): land
+Measured on the reported world code (`continents`, seed 11119257615139082485, the epoch-60 build): land
 33.0 % of the canvas before and 33.1 % after; the land's least distance from the boundary 150 → 476 px
 and its first percentile 267 → 632 px; sea cells longer than three times their width 34 → 15 and thinner
 than 25 px 34 → 35 (the rest are narrows and the great closed zones, whose long coasts make them
@@ -107,8 +107,8 @@ thin by the perimeter measure); thin remainders (under 30 px) of the game's zone
 cells 241 → 337, lane cells with a current 174 → 200 (more open water far from land). The export
 passes every sea invariant. [V-EXEC; in-game appearance UNKNOWN]
 
-**Currents as clear courses, 1.1.0 / epoch 60 (owner's QU3N report, 2026-11-01):** the
-owner's screenshots of world QU3N showed currents where the generated canvas meets the Old World that
+**Currents as clear courses, 1.1.0 / epoch 60 (QU3N report, 2026-11-01):** screenshots
+of world QU3N showed currents where the generated canvas meets the Old World that
 no one could read: a current of three locations that pointed sideways beside a coast, a stub of one
 cell next to a lane, a cluster of arrows pointing different ways, and one current in which two opposite
 directions met. The cause is measurable on the world (`continents`, seed 12037730821817090414, the
@@ -118,21 +118,21 @@ away from each other. The old rule interpolated every lane cell from its four ne
 any navigable water* (inverse-square weights, bent away from land, smoothed, then aligned to a straight
 corridor's axis), so nothing required the arrows to form a path. [V-EXEC; engine drawing UNKNOWN]
 
-The rule is now the one the owner stated: **either a clear, logical current, or none** (a first
+The rule is now: **either a clear, logical current, or none** (a first
 version of this change also dropped the long straight currents through the generated oceans, which
-the owner wants; they are back, below). The lane planner still decides which deep water is
+are kept below). The lane planner still decides which deep water is
 navigable (routes, crossings, completed ends); a navigable deep cell carries a current only when
 the cells form a *course* (`rnw.currents`, below). Every other lane cell stays navigable deep
 ocean without `movement_assistance`, as one of the game's 750 deep zones is [V-LOCAL 1.4.3 C234];
 nothing about ships, ports, routes or names changes. There are two kinds of course: a
 *continuation* of a current of the game into the generated water, and a *crossing* of open water,
-whose direction is that of the game's gyres at its place. In QU3N (the owner's world, rebuilt with
+whose direction is that of the game's gyres at its place. In QU3N (rebuilt with
 a peoples roll) 182 of the 248 lane cells keep a current; no two neighbours point at each other and
 no arrow points against a zone of the game that touches its cell. Exports of continents 1000,
 archipelago 42, The Wall 9 and islands 7 with the same code pass every sea invariant and keep 164, 89,
 135 and 80 current cells. [V-EXEC]
 
-A second report of the same day (the owner's The Wall J4VJ, 2026-11-01) found a long straight line
+A second report of the same day (The Wall J4VJ, 2026-11-01) found a long straight line
 of prepared lane with no current beside a cluster of arrows, and a wide cluster of arrows pointing
 every which way round retained islands. The first was a straight crossing whose deep cells are split
 by shallow strips: each deep piece was too short to be a course, and a small side twig at a junction
@@ -142,8 +142,8 @@ wide, a sea of deep cells and not a lane. Courses now run through the shallow st
 chain that continues the straight path through a junction is the course and not a branch, and a cell
 with eight or more lane cells within 2.2 typical cells (a wide stretch) carries no arrow. [V-EXEC]
 
-**Clean sea cells, 1.4.0 / pending epoch 65 (2026-11-29, C566):** the owner's report on the world
-*The Sundered Coil* (America with a drawn land mask and expanded oceans) was long thin tails,
+**Clean sea cells, 1.4.0 / pending epoch 65 (2026-11-29, C566):** visual testing on
+*The Sundered Coil* (America with a drawn land mask and expanded oceans) showed long thin tails,
 cells with many neighbours, short stubs of cells that run into closed ocean (some with
 currents), a "visual" grid that did not match the locations lens, and strips of impassable water
 between sea locations, usually round vanilla islands. Measured on the written files
@@ -154,8 +154,8 @@ shape, stubs or strips). The causes:
 - **Tiles.** The open-water grid of epoch 64 (`seacells._grid`) is made of complete axis-aligned
   rectangles. The lens draws the raster, so it shows the squares; the default view draws the
   borders as smoothed curves that cut a square's corners, round a row of tiles and leave gaps where
-  lines meet. [V-GAME owner's screenshots of one place with and without the lens; the smoothing
-  is [INFERRED] from them, not read from the engine.] In the owner's world 73 of 1,549 navigable
+  lines meet. [V-GAME screenshots of one place with and without the lens; the smoothing
+  is [INFERRED] from them, not read from the engine.] In that world 73 of 1,549 navigable
   cells were rectangles with a fill above 0.96, and 63 of them touched closed ocean.
 - **The edge of the domain.** `seacells.layout` took the straight edge of the generated domain
   for a shore, so a column or two of right-angled coastal cells ran along every border with a
@@ -208,7 +208,7 @@ From epoch 65 (`epoch.CLEAN_SEAS`):
   `report.json`); a shore that cannot be trimmed (a cell across the seam, a band over 30 % of
   the cell, a channel the band does not reach) is folded as before.
 
-Measured on the same world and code (the owner's, `rnw world` into a scratch folder, the same
+Measured on the same world and code (exported with `rnw world` into a scratch folder on the same
 installed 1.4.9 files):
 
 | | 1.3.0 | epoch 65 |
@@ -251,13 +251,13 @@ three trimmed (838 and 662 pixels), and no cell above 3.4 times. All
 five export without a validator error, the America-only worlds of this section come out byte for
 byte as before this step, and so does the pending reference world of the tests.
 
-**Cells with many neighbours.** At epoch 65 the owner's world has 7 cells with at least ten sea
+**Cells with many neighbours.** At epoch 65 *The Sundered Coil* has 7 cells with at least ten sea
 neighbours among 1,595 navigable cells (most 11); the same world with another seed has 4 among
 1,625 (most 10); the game's own sea has 6 among 4,744 (most 10). The share with at least eight
 neighbours is the same: 3.4 % and 3.8 % against 3.6 %. The excess over the game is contacts of
-under ten pixels, the corners where three or four cells meet: leaving those out the owner's
+under ten pixels, the corners where three or four cells meet: leaving those out the test
 world has 4 cells with ten neighbours and none with eleven, and the game's sea has 4 with ten and
-none above. Six of the seven in the owner's world sit among the game's own small island zones
+none above. Six of the seven sit among the game's own small island zones
 (three to seven of their neighbours are those zones, 0.15–0.74 times the median area); the
 seventh is the largest cell of the world, 3.3 times the median, with ten generated neighbours for
 its size. In epoch 64 three of the seven were cells of the grid among ten generated neighbours of
@@ -265,7 +265,7 @@ the usual size. Whether the game takes a contact of one pixel for a neighbour is
 no limit on the count is imposed: merging or shrinking generated cells does not remove contacts
 with the game's own island zones.
 
-**Compact sea cells, 1.3.0 / pending epoch 64 (2026-11-24):** the owner's report was that generated
+**Compact sea cells, 1.3.0 / pending epoch 64 (2026-11-24):** visual review noted that generated
 sea cells looked grown like land cells: crooked outlines, tails, a few cells with access to far
 more neighbours than usual, and huge cells that let a ship be on both sides of a strait, where a
 vanilla cell ends beyond the strait and mostly has straight borders. Measured on the continents
@@ -330,7 +330,7 @@ water of both sides (at least 0.15 of a cell on each); up to a cell wide 2 of 26
 thousand pixels beyond one mouth. A strait cell has a notched outline in steps of six pixels, the
 resolution of the coarse picture, where it meets its neighbours.
 
-The first partition drew disks around islands. The owner reported that both islets and the
+The first partition drew disks around islands. Review feedback noted that both islets and the
 four-location island of Parnoban received round cells. In Islands seed 7, Parnoban's four land
 locations had a bounding box of 129 by 89 pixels and one sea cell of 25,668 pixels. The installed
 vanilla map gives examples across the range. Nuku Hiva lies off-centre in its sea zone. The sea
@@ -377,8 +377,8 @@ does not; a strait, bordered by land, stays. Long cells that are not thin (a str
 thin tails of otherwise fat cells are not changed. [V-EXEC]
 
 **Thin remainders of trimmed zones, 1.1.0 / epoch 60 (same report):** the "tall narrow
-triangle touching six neighbours" in the owner's Pacific South was not one of those cells. In the
-owner's installed J4VJ files the only location that fits (tall, tail, six neighbours) is
+triangle touching six neighbours" in Pacific South was not one of those cells. In the
+installed J4VJ files the only location that fits (tall, tail, six neighbours) is
 `pacific_south_current2` [INFERRED from the description], a location of the game that the canvas
 trimmed to 29 % of its area (3,963 of 13,889 pixels): a strip 219 × 47, 12.6 pixels thick, with a
 long tail, touching six neighbours. `merge_slivers` works on generated cells and never saw it. A
@@ -399,11 +399,11 @@ coastal sea areas from Old World seas, preserving continuous naval routes while 
 regions strictly overseas. Final-map export validation explicitly verifies that no passable American
 coastal area borders an Old World sea area. [V-EXEC C456] A second check reads the written `locations.png`, `definitions.txt` and `default.map`, so the closed-ocean remainders that are recoloured only in the file count as well. [V-EXEC C497]
 
-**Routes on the actual geography, 0.13.16 / epoch 53:** the owner's 4TXC
+**Routes on the actual geography, 0.13.16 / epoch 53:** the 4TXC
 example exposed a defect in the preceding acceptance criteria. A copied crescent
 of current had only six pixels of contact at one end, while its arrows pointed
 across the passage into closed water. Reachability and an edge count did not
-establish a complete, correctly directed current. [V-GAME owner / V-EXEC C408]
+establish a complete, correctly directed current. [V-GAME / V-EXEC C408]
 
 Internal vanilla current footprints are now directional samples, not mandatory
 lane outlines. Continuous routes are selected from actual generated shores and
@@ -478,21 +478,21 @@ no new in-game result. [V-EXEC / UNKNOWN C282–C284]
 Generator 0.11.1, epoch 25 (2026-10-24; claims C232–C250). The generated New World was land with a sea
 poured round it: every sea cell was `<random word> Sea`, a coastal zone could have no port, and the
 game's own kinds of water (deep ocean with its currents, inland sea, narrows) were not used. 0.10.12
-fixed the ports, the names, the topography and gave the deep water currents; the owner's first sitting
+fixed the ports, the names, the topography and gave the deep water currents; the first game session
 with it (2026-10-24) showed what it had missed, that the game's open ocean is closed to ships: 0.10.13
 adds lanes and impassable water and 0.10.14 the straits an army can cross. This page says what the water of a world is now, why, and what is not
 known until a game reads it.
 
 ## What the game does with water
 
-Read from the installation and from the owner's logs, not assumed:
+Read from the installation and from the captured game logs, not assumed:
 
 - **Ports.** `ports.csv` gives a land location one port, a row that names one sea zone it touches
   (no land location twice in 1.4.3's file, every port to an adjacent sea [V-LOCAL C233]). The map
   checker logs `Coastal Seazone '…' has no ports connected to it` in three forms (`NO POSSIBLE
   CONNECTOR ONLY!`, `ONE CONNECTOR ONLY!`, `Possible ones …`) for a sea zone beside a land
   location that no row names, and `Location '…' is coastal but has no port setup` for a land
-  location without a row. The owner's log of 2026-10-23 had 96 lines for 48 zones and 4 for Bermuda
+  location without a row. The 2026-10-23 `error.log` had 96 lines for 48 zones and 4 for Bermuda
   and Saint Helena, and the offline reproduction on the same land gives the same three counts
   (28, 17, 3) [V-GAME/V-EXEC C232]. A sea zone beside only wasteland is not named by the checker.
 - **Topography of water.** `common/topography` has `coastal_ocean`, `ocean`, `deep_ocean` (navy
@@ -516,9 +516,9 @@ Read from the installation and from the owner's logs, not assumed:
   median 4 degrees); round the lands the coastal and ocean zones form a band that touches the
   closed ocean as often as the lanes. The navigable ocean network connects the Old World and
   New World; this does not include separate navigable basins such as the Caspian, whose locations
-  are also `sea_zones` (confirmed in 1.4.7 above). The owner's maps of 1.4.4 show grey where the
+  are also `sea_zones` (confirmed in 1.4.7 above). Game captures of 1.4.4 show grey where the
   topography map and the *Naval Range* map have the closed ocean, teal where ships may go
-  [V-LOCAL C241; V-GAME owner's sitting of 2026-10-24].
+  [V-LOCAL C241; V-GAME session of 2026-10-24].
 - **Names.** All the zones of the Black Sea are the Black Sea, the five central Mediterranean zones
   the Central Mediterranean Sea, 64 zones the North Eastern Atlantic, 49 the South China Sea, 33 the
   Caspian; the coast is full of bays, gulfs, capes, straits and coasts (109, 43, 96, 53 and 46 of
@@ -774,8 +774,8 @@ through `rnw_sea_00610`) and 1 (`rnw_loc_05265`–`rnw_loc_05290`, through `rnw_
 The 8-pixel run previously called a third mouth (`rnw_loc_05860`–`rnw_loc_05926`) is a nearby
 coastal indentation with a short land walk; that attribution is corrected here. C466's broad
 36-pixel rule wrote 61 crossings instead of 5 and changed only `adjacencies.csv`, but its
-offline validity did not establish sensible placement. [V-GAME owner, 2026-11-02] The owner
-rejected it after seeing lines along shores, parallel duplicates and same-shore shortcuts.
+offline validity did not establish sensible placement. [V-GAME, 2026-11-02] It was
+rejected after seeing lines along shores, parallel duplicates and same-shore shortcuts in-game.
 
 [V-EXEC C467] Applying the physical-throat rule to XNKG's written raster gives 11 crossings.
 The two parallel Moana/Wahilaki lines (`rnw_loc_00375` to `00397` and `00404`) disappear,
@@ -811,7 +811,7 @@ vanilla coastal area has water on every preset tried (C237).
 ## Original S1/S2 research limits (2026-10-24)
 
 These statements record the C244–C247 snapshot. C248 subsequently records the
-owner's positive sitting and disappearance of the port errors. Later route and
+successful verification session and disappearance of the port errors. Later route and
 current planning at the start of this page supersedes the old lane-end model;
 the remaining engine questions retain their observed scope, not a new test request.
 

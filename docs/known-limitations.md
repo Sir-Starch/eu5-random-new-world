@@ -1,33 +1,35 @@
 # Known limitations
 
-These limits apply to **RNW 1.3.0 / epoch 64**. For installation and everyday use, see the
+These limits apply to **RNW 1.3.0 (epoch 64, released)** and ongoing **`1.4.0` development (epoch 65 on `main`)**. For installation and everyday use, see the
 [generator guide](generator-guide.md).
 
 ## Game compatibility and saves
 
-- **RNW 1.3.0 targets official EU5 1.4.\* (latest verified: 1.4.9, Steam build 26655995).**
+- **RNW targets official EU5 1.4.\* (latest verified: 1.4.9, Steam build 26655995).**
   Most updates within the 1.4 branch do not prevent the generator from running, though
   compatibility guidance does not migrate an existing map to a different game version.
-- **New 1337 campaigns only.** A generated map cannot be added to an existing
-  campaign. Keep the exact generated world mod used by each save and continue
-  that campaign on the exact EU5 version used to generate its map. Updating the
-  generator does not migrate saves or update their maps. A world code or compact
-  `.rnworld` file stores the recipe, not a complete backup: a different generator
-  algorithm or game files can produce a different world.
+- **New campaigns matching the chosen start date only.** A generated map cannot be added to an
+  existing campaign. Start a new **1337** campaign by default (or a new **1444** campaign when
+  generated with the **1444 — The Dawn of Discovery** scenario profile on `1.4.0` dev). Keep the
+  exact generated world mod used by each save and continue that campaign on the exact EU5 version
+  used to generate its map. Updating the generator does not migrate saves or update their maps. A
+  world code or compact `.rnworld` file stores the recipe, not a complete backup: a different
+  generator algorithm or game files can produce a different world.
 - **One world at a time; restart when switching.** Enable only the generated
   world you intend to play, with the Workshop generator item disabled. Fully
   restart EU5 before switching maps or replacing a loaded world's files;
   switching within the same game session can mix map data and cause crashes.
-- **Other mods can conflict.** Map overhauls and mods replacing generated continents'
-  geography or content are the main risk; compatibility with arbitrary mod
-  combinations is not guaranteed. Refined Colonization is supported with this
-  load order: **Refined Colonization → generated RNW world mod**.
-  [Just Goods](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314) is
-  also supported. If the New World
+- **Other mods can conflict (including 1444 scenario load order).** Map overhauls and mods
+  replacing generated continents' geography or content are the main risk; compatibility with
+  arbitrary mod combinations is not guaranteed. Supported mod integrations:
+  - **Refined Colonization:** load order **Refined Colonization → generated RNW world mod**.
+  - **[Just Goods](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314):** supported.
+  - **[1444 — The Dawn of Discovery](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699)** (`1.4.0` dev / epoch 65): select the **1444** scenario in the generator (requires 1444 downloaded beforehand or `--mod-dir` on CLI) and keep **1444 — The Dawn of Discovery → generated RNW world mod** in your playset. Generated worlds target the inspected mod setup; major overhaul updates can require refreshing input compatibility checks.
+  If the New World
   shows Clay everywhere and its climate, vegetation and topography map modes are empty,
   the game has not read the world's location data; see
   [troubleshooting](generator-guide.md#the-new-world-is-all-clay-or-its-map-modes-are-empty).
-  The world's page warns when a mod after the world holds files at the same paths, or when
+  The world's page warns when a mod after the world holds files at the same paths, when a required scenario mod is missing/misordered, or when
   another RNW world is ticked.
 - **Worlds made by 1.0.0 can block colonial nations.** Their generated seas can touch
   European seas near Greenland, so the Americas no longer count as overseas for European
@@ -91,10 +93,11 @@ These limits apply to **RNW 1.3.0 / epoch 64**. For installation and everyday us
   keeps its vanilla line. The stories name places by the game's own English words in every
   language.
 - **Windows startup warnings.** The binaries are unsigned, so Smart App Control
-  may block them. The 1.2.2 Tauri window received one low-confidence machine-learning heuristic;
-  the owner accepted it as a false positive in writing. The
-  [release notes](releases/1.2.2.md#checksums-and-windows-binary-scans) list the exact files
-  and scan results. The generator requires no administrator access.
+  may block them. The 1.2.2 and 1.3.0 Tauri executables (`random-new-world.exe`) received one
+  low-confidence machine-learning heuristic on VirusTotal, reviewed as a false positive against the
+  reproducible CI builds. The [1.3.0 release notes](releases/1.3.0.md#checksums-and-windows-binary-scans)
+  and [1.2.2 release notes](releases/1.2.2.md#checksums-and-windows-binary-scans) list the exact
+  files, SHA-256 digests, and scan results. The generator requires no administrator access.
 - **The main window needs WebView2 on Windows or WebKitGTK 4.1 on Linux.**
   Without it, the classic window opens automatically, including in the usual
   Workshop/Proton setup. If the window is blank or draws incorrectly, select

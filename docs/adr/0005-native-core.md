@@ -1,6 +1,6 @@
 # ADR 0005: A Rust core for the hot kernels, Python for everything else
 
-**Status:** Accepted 2026-10-20 (owner direction to return to performance and Rust; roadmap R10).
+**Status:** Accepted 2026-10-20 (design direction to restore performance with Rust; roadmap R10).
 
 ## Context
 

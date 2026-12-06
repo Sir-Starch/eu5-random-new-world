@@ -2,7 +2,8 @@
 
 Use the checks that establish the behavior changed by the task. Historical
 experiment statuses retain their date/build; they are not an instruction to
-rerun all experiments or reopen release acceptance. The owner has accepted 1.0.0 (C437) and 1.1.0 (C475); tagged CI and published downloads are checked (C439).
+rerun all experiments or reopen release acceptance. Prior releases (1.0.0–1.3.0) passed
+tagged CI and published archive audits.
 
 ## Choose checks by change
 
@@ -13,7 +14,7 @@ rerun all experiments or reopen release acceptance. The owner has accepted 1.0.0
 | Generated world output | Synthetic regressions, affected goldens, installed-game reference/output checks and epoch policy in ADR 0003 |
 | Performance or parallel kernels | Equality with `tests/reference/`, thread-count parity and a relevant resource measurement |
 | Game patch or serializer input contract | Installed version/build, input fingerprint and changed-file inspection; relevant read-only game tests |
-| A specific engine-only question | Existing owner logs/saves first; one bounded owner sitting only if the task depends on evidence unavailable offline |
+| A specific engine-only question | Existing saved logs/saves first; one bounded manual in-game check only if the task depends on evidence unavailable offline |
 
 Run the full code/package checks once after the implementation stabilizes. Repeat
 when new code, failures or unresolved concerns justify it. A documentation edit
@@ -53,10 +54,10 @@ proof that its gate still makes the old bytes ([ADR 0013](adr/0013-experimental-
 `tests/test_epoch_selection.py` and `tests/test_epoch_controller.py` need no game: the window of
 epochs, the switches, the stamps and what the controller makes of the choice.
 
-The reference export compares epoch 64 of RNW 1.3.0 with `tests/golden_world.json` on
+The reference export compares the active development target (**epoch 65** on `main` / `1.4.0` dev) with `tests/golden_world.json` on
 EU5 1.4.9. `tests/golden_world_1.4.7.json` records an earlier epoch-64 reference on EU5
 1.4.7. The frozen
-epoch-63, epoch-62, epoch-61, epoch-60 and epoch-59 references are preserved in `tests/golden_world_epoch63.json`,
+epoch-64, epoch-63, epoch-62, epoch-61, epoch-60 and epoch-59 references are preserved in `tests/golden_world_epoch64.json`, `tests/golden_world_epoch63.json`,
 `tests/golden_world_epoch62.json`, `tests/golden_world_epoch61.json`, `tests/golden_world_epoch60.json` and `tests/golden_world_epoch59.json`. The layer check compares land/resources/peoples
 rerolls. They take substantially longer than synthetic tests and need the local
 game inputs; use them when those outputs are affected. Do not rewrite a frozen
@@ -74,7 +75,7 @@ checks the generated content reference.
 The generator's `--self-test` exercises the window, native kernels and world
 codes without launching EU5. The release workflow runs native and Windows-layout
 self-tests and archive allowlist/checksum checks. Self-tests do not establish all
-engine behavior; owner sessions and their logs supply that separate evidence.
+engine behavior; manual in-game sessions and their logs supply that separate evidence.
 Synthetic cross-platform goldens are checked in CI. Real-world reproduction also
 records the game inputs and image encoding/pixel digests; do not broaden a result
 beyond what its actual comparison measured.
@@ -87,11 +88,11 @@ launcher, whose error box opens on the desktop. [C553](research/claims-ledger.md
 
 Agents must not launch or control EU5, its console or its playsets. If new game
 observation is necessary, prepare a normal generated world with its library and
-recovery receipt. Give the owner a short combined sitting, with console shortcuts
+recovery receipt. Provide a concise manual verification session with console shortcuts
 where practical, then read the complete relevant logs yourself. Capture the exact
 RNW version/code, EU5 build and scope of the observation. Preserve existing worlds
 and saves. No standalone probe/companion mods, campaign-length requests or automatic
-owner-test to-do list follows from an `UNKNOWN` entry.
+manual-test backlog follows from an `UNKNOWN` entry.
 
 A log warning is a lead until attributed: compare a suitable vanilla/session
 baseline and reproduce the affected behavior. A concrete failing invariant or

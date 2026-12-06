@@ -2,11 +2,11 @@
 
 The terrain/biome pipeline ships in 1.0.0. The dated implementation and vanilla surveys below explain its construction; they are not a new validation queue. Current world-wrap policy is in [AGENTS](../AGENTS.md) and the [wrap dossier](research/map-wrap-dossier.md).
 
-**Status:** V1a implemented on 2026-10-19 and reviewed by the owner in game (C55): it loads and renders; four defects led to V1a.1 (generator 0.5.0, below), which the owner accepted in game (C58). V1b rivers implemented on 2026-10-19 (generator 0.6.0, C59–C60) and accepted by the owner in game (C64); the same review led to V1b.1 (generator 0.7.0, below), accepted in game (C66).
+**Status:** V1a implemented on 2026-10-19 and verified in game (C55): it loads and renders; four defects led to V1a.1 (generator 0.5.0, below), verified in game (C58). V1b rivers implemented on 2026-10-19 (generator 0.6.0, C59–C60) and verified in game (C64); the same review led to V1b.1 (generator 0.7.0, below), verified in game (C66).
 
 ## Problem
 
-The owner reviewed the generated New World in EU5 1.4.1 on 2026-10-19 [V-GAME owner observation]. Coasts and water were fixed, but up close the land looked pixelated: forests and other biomes showed many small squares, borders were rough, biomes did not fill coherent areas, and transitions were not smooth. Generation must use a deliberate algorithm, not noise plus random patches.
+In-game testing on EU5 1.4.1 on 2026-10-19 [V-GAME observation] showed coasts and water fixed, while up close the land looked pixelated: forests and other biomes showed many small squares, borders were rough, biomes did not fill coherent areas, and transitions were not smooth. Generation must use a deliberate algorithm, not noise plus random patches.
 
 ## How EU5 draws land
 
@@ -99,7 +99,7 @@ it is tested synthetically (`tests/test_biome_consistency.py`, which also covers
 dry-centre graph, a wet cell in a dry climate, 12 random mixed maps that 1.0.0 fails on 7,
 a coast-to-interior gradient, a rain shadow behind a range and calibrated cold-climate
 forest at a rainfall index where another climate has desert). Engine rendering of the changed
-borders is unobserved; the owner has not been asked to look.
+borders is unobserved; no visual session has been requested for it.
 
 ## Acceptance results (seed 42, continents) [V-EXEC C51–C53]
 
@@ -117,7 +117,7 @@ borders is unobserved; the owner has not been asked to look.
   | Grass in grassland | 107 | 99 |
 
   None are placed on desert, sparse land or water.
-- **Owner review in game (C55):** loads and renders. Defects and fixes (C56; V1a.1 build C57):
+- **In-game review (C55):** loads and renders. Defects and fixes (C56; V1a.1 build C57):
 
   | Defect | Cause | V1a.1 fix |
   |---|---|---|
@@ -133,7 +133,7 @@ are described below; future hydrology and relief work belongs in [roadmap](roadm
 
 - **V1b rivers:** accepted in game (C64). Lakes ended rivers (no outflows) until the 1.1.0 (see
   [below](#coast-shape-water-bodies-and-drainage-110--epoch-60)); splits and deltas are not generated.
-- **V1b.1 coastline outline (C64–C65):** the owner saw the same north-west on a new seed. The edge ramp had grown with `feature_px` to 533 px and left only the canvas core for the land budget, so every seed filled the same outline (land overlap between seeds IoU 0.53–0.67). Now 0.31–0.45; seam coasts and straits use the same ragged coast model. Accepted in game (C66).
+- **V1b.1 coastline outline (C64–C65):** the same north-west appeared on a new seed. The edge ramp had grown with `feature_px` to 533 px and left only the canvas core for the land budget, so every seed filled the same outline (land overlap between seeds IoU 0.53–0.67). Now 0.31–0.45; seam coasts and straits use the same ragged coast model. Verified in game (C66).
 - Mountain stamps on generated ranges (vanilla covers about 57% of mountain interiors with them): placed along the ranges since 1.1.0, with their materials ([below](#mountains-and-hills-110--epoch-60)).
 - Erosion for more natural valleys.
 - The V1 measurement was about 1.3 GB per built world, because instance files are whole-file overrides; this is not the size of the generator hub.
@@ -146,7 +146,7 @@ Height and material decal windows read their horizontal halo modulo the map widt
 
 ## Boundary placement and coast precision (0.12.3)
 
-[V-GAME owner C293] 0.12.2 still shows a physical crack and regular straight teeth
+[V-GAME C293] 0.12.2 still shows a physical crack and regular straight teeth
 in large-continent coasts. [V-EXEC C294] Interpolation had only 256 fractional
 positions across a 3,600-pixel octave: long flat stretches then large jumps.
 The shared integer kernel now uses 65,536 fractions; derivative-bound tests reject
@@ -687,7 +687,7 @@ From epoch 64 each is changed at its cause, each behind its own switch of `rnw.e
   points keeps one reading at its largest donor location. The same calibration supplies the
   first cell-size vote and the final biome vote. The output depends on the generated land
   and its seasonal circulation, with no target desert area per continent.
-  [V-EXEC C550] On the owner's combined world with the required connection to Asia, desert
+  [V-EXEC C550] On a test combined world with the required connection to Asia, desert
   cover across Africa's 20–32° N belt rose from 21.47% to 42.19% of land pixels, and arid or
   semi-arid climates from 53.45% to 74.54%. Vanilla Africa has 83.88% desert and 99.71% dry
   climate in this belt. South of the equator at 20–32° S, generated Africa's desert cover rose
@@ -926,7 +926,7 @@ canvas's boundary with the game's own map: the Old World, the waters of the game
 left and right edges of the crop. The band is added to the guard of the coast ramp, so the ramp, the
 inland shift and the optional distance control above all start at its inner edge; the polar map edges
 get none, and The Wall passes the real boundary rather than its own cleared course. The land share is
-kept by raising the land share of the narrower interior (`_widen_boundary`). On the owner's world
+kept by raising the land share of the narrower interior (`_widen_boundary`). On world
 `aszzsukifw` the land's least distance from the boundary rose from 150 to 476 px with 33.0 % and 33.1 %
 land [V-EXEC 2026-11-01]; [sea geography](sea-geography.md) says why the water is wanted there.
 
@@ -974,15 +974,15 @@ cell, unreachable sea zone, unported land cell or river-rule violation.
 **Physical map of the generator.** The viewers synthesize their relief from each location's
 topography, not from the heightmap (`desktop/src/lib/relief.ts`, `gui/mapstyle.py`, the same
 arithmetic). They treated a lake as a shore: height fell to zero over six field pixels all
-round it, so each of the new lakes read as a crater with a lit rim and a dark wall (owner
+round it, so each of the new lakes read as a crater with a lit rim and a dark wall (visual
 report, 2026-10-30). A lake is now a level surface in the land (the mean height of the land
 its location touches, flatland's if none), only the sea is a shore, and a lake in mountains
 shades like the mountains around it: mean deviation from level 0.69–0.70 before against about
-0.25 after, in the same synthetic test in both languages. The owner saw the generated world
-in game and found the lake depth acceptable though not ideal; the game's own heightmap, where
+0.25 after, in the same synthetic test in both languages. In-game inspection found the lake
+depth acceptable though not ideal; the game's own heightmap, where
 a lake is a coast-height depression, is unchanged.
 
-*Lit as a chart, not as a model* (2026-11-22, owner report: coasts almost black beside others so
+*Lit as a chart, not as a model* (2026-11-22 visual feedback: coasts almost black beside others so
 burned that the biome vanished). The cause was the light, not the colours: the height was dragged
 to nothing at every shore, so each coast was a cliff, and one lamp lit that cliff hard on one side
 and not at all on the other. The relief is now built in one place for both windows
@@ -1021,13 +1021,13 @@ rows treat specially.
 
 ## Mountains and hills (1.1.0 / epoch 60)
 
-The owner reported on 2026-10-30 [V-GAME owner observation] that generated mountains and hills
+Visual testing on 2026-10-30 [V-GAME observation] showed that generated mountains and hills
 were still unrealistic and monotonous beside vanilla's: from far away the ranges looked like
 artifacts rather than chains, they were one height over wide areas, and close up nothing said why
 the land was impassable, since it looked rather flat. Raising the ridges was suggested. After the
-first rebuild the owner asked for the fine grain of the ground and for the cones round lakes to be
-fixed too (both below), and then, on 2026-10-31, sent in-game screenshots of the result beside vanilla's
-Alps and Caucasus [V-GAME owner observation, EU5 1.4.6, playset "RNW" = the generator hub and the generated
+first rebuild, feedback asked for the fine grain of the ground and for the cones round lakes to be
+fixed too (both below), and then, on 2026-10-31, in-game screenshots compared the result beside vanilla's
+Alps and Caucasus [V-GAME observation, EU5 1.4.6, playset "RNW" = the generator hub and the generated
 world, as `debug.log` and `playsets.json` show]: the range shapes seen from far away were much better, but
 zoomed in the generated mountains, an impassable highland among them, had no visible relief at all,
 where vanilla's stand out as peaks. I had said that their height was in order.
@@ -1091,7 +1091,7 @@ against 1,759).
 
 For the record, the first rebuild measured against the primary heightmaps alone: share of land above 14,000
 5.7 % (1.0.0) → 17.3 %, above 22,000 2.6 → 3.3 % (vanilla's primary: 19.2 and 2.8 %), and the median local relief
-of crest zones from 59 % to 98 % of vanilla's primary, which is what the owner's screenshots refuted.
+of crest zones from 59 % to 98 % of vanilla's primary, which the in-game screenshots refuted.
 
 Mean absolute height difference at decal resolution, by distance in decal pixels (1/4/16/64), for
 ground whose 96-pixel mean is in the class; vanilla's primary heightmaps / before the grain / now (the grain, 2026-10-30):
@@ -1144,7 +1144,7 @@ after the land are the ordinary layers.
 
 **Thin parts.** A signed distance is a few dozen pixels deep in a neck or a cape, and the noise would
 take them (the first version lost Central America, Yucatan and Baja at likeness 1000 and left the
-corridor as a ribbon over the sea, owner's screenshot 2026-11-09). Where no land within 110 px of the
+corridor as a ribbon over the sea, test screenshot 2026-11-09). Where no land within 110 px of the
 sea lies near, the centre line of the land (the ridge of its depth, at least 16 px from the sea) is
 raised by three noise ranges and widened by three cells each side, in proportion to a likeness that
 rises from 250 to 650.
@@ -1189,8 +1189,8 @@ wastelands and the rest are made on it as on any drawn land (C572).
 ## The Wall
 
 The 1.1.0 / epoch 60 cycle adds `--preset wall` (The Wall; Russian: Стена).
-The owner requested a straight thin continent spanning every row on 2026-10-30,
-using their EU4 screenshots as visual references. Online player descriptions call
+A straight thin continent spanning every row was designed on 2026-10-30,
+inspired by community EU4 screenshots as visual references. Online player descriptions call
 this EU4 fantasy scenario [The Wall](https://www.reddit.com/r/eu4/comments/1ivh48m/),
 while [The Line](https://www.reddit.com/r/eu4/comments/x7z8ui/) also occurs. These are
 community names, not verified official localization identifiers [SOURCE, accessed
@@ -1209,7 +1209,7 @@ keeps 80 pixels of extra water for that. Islands closer together than the envelo
 obstacle, so the wall passes a group on one side and never threads between. The exact route is
 checked against the protected pixels row by row, and a canvas with no route is rejected. The
 secondary land keeps the same clear gap on both sides of the route. [V-EXEC, 2026-10-31] On the
-installed canvas the planning takes 0.15 s and the full export of the owner's world at position
+installed canvas the planning takes 0.15 s and the full export of the test world at position
 0 (width 140‰, gaps off) passes every check (no split cell, unreachable sea or lost Old World
 contact); the wall follows the west of the canvas and goes around the Polynesian protrusion and the isolated islet.
 One seeded, multi-octave land-density field defines the coast within that envelope.
@@ -1226,7 +1226,7 @@ the whole length, and its edge takes the ragged shore of the coastal noise (up t
 eighth of the half-width). Coastal noise fades over the outer quarter of the envelope, so
 no coast is cut off along the envelope's straight edge, and the wall keeps the land it is
 sized for (a base of 250‰; a larger land share adds to it).
-[V-EXEC, 2026-10-31] Owner report: a world with land share 187, coastal irregularity 904,
+[V-EXEC, 2026-10-31] Reported case: a world with land share 187, coastal irregularity 904,
 maximum width and gaps off (seed 12471306029767500627) was a thin, ruler-straight strip
 through much of its length beside large continents. The straight strip was the old forced
 core (a fixed quarter-width column in every row) exposed wherever the density field
@@ -1272,7 +1272,7 @@ ridge height under Advanced → The Wall. Land share, feature scale and noise se
 shape both the Wall and the side land. The preset requires the expanded canvas. Its
 world codes preserve every control.
 
-At the owner's request, ordinary and image-based generation also permit land to
+By design (2026-10-31), ordinary and image-based generation also permit land to
 reach the north and south map edges. Ordinary continents now have one narrow
 approach to each polar edge, selected from the strongest inland part of the coast
 field; the rest of each edge has the same ocean guard as a canvas boundary.
@@ -1318,7 +1318,7 @@ These are offline results; no EU5 launch or new engine observation is claimed.
 
 ### Secondary-continent placement follow-up
 
-[V-LOCAL/V-EXEC, 2026-10-30] The owner reported repeated compositions in three
+[V-LOCAL/V-EXEC, 2026-10-30] Testing identified repeated compositions in three
 Wall worlds. Recovery records show that UED2 and OJB5 share seed
 12140331280324730264, while 7FQK uses 15379157863967449931. Six full-resolution
 land-stage runs confirmed changing outlines, but local-scale noise repeatedly

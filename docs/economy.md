@@ -1,8 +1,7 @@
 # Start economy (phase R7)
 
 **Current scope:** start development, harbours, market villages and the later
-agrarian/market refinements are part of released 1.0.0. The owner accepted the
-tested product (C437). The calculations below preserve their original calibration
+agrarian/market refinements are part of released 1.0.0+. The calculations below preserve their original calibration
 builds and implementation measurements; an early experiment's pending status is
 not a current acceptance request. The original [R7a design](archive/r7a-development.md)
 is archived; current society/technology mechanisms are in [natives](natives.md).
@@ -37,7 +36,7 @@ Choices marked [INFERRED design]: a term that follows complexity and saturates a
 
 ## Estimate and the river term
 
-The estimate (`site_value`) sums every rule of `14_development.txt` but `road` and clamps at zero, the same function for vanilla and generated land. River size is the size of the widest width code among the location's pixels in `rivers.png`: 2 for codes 4 and 5, 4 for 11, 6 for 15, and 0 for a location with only source, join or split pixels (`RIVER_SIZES`). [V-LOCAL C500] An owner's plain-text autosave of 1.4.4 at 1338.7.2 (fifteen months after the start) holds the development the game computed: this sum matches it within 0.25 for 12,760 of 13,085 Old World land locations (97.5%, median difference 0.001); the other 325 are higher by exactly 1 or 2 for a reason not found [UNKNOWN]. The rank mapping used before (1–4, markers 1) left 26% of the locations 0.5 to 1 short. The window shows this sum as the start development of each location (plan D31). The term matters because rivers are not spread alike: generated cities have a river in 857–1000‰ of cases against 111‰ in vanilla, state capitals 702–795‰ against 463‰, because hearths and population follow river farming (C76). Leaving the term out understated generated urban development relative to vanilla.
+The estimate (`site_value`) sums every rule of `14_development.txt` but `road` and clamps at zero, the same function for vanilla and generated land. River size is the size of the widest width code among the location's pixels in `rivers.png`: 2 for codes 4 and 5, 4 for 11, 6 for 15, and 0 for a location with only source, join or split pixels (`RIVER_SIZES`). [V-LOCAL C500] A plain-text autosave of 1.4.4 at 1338.7.2 (fifteen months after the start) holds the development the game computed: this sum matches it within 0.25 for 12,760 of 13,085 Old World land locations (97.5%, median difference 0.001); the other 325 are higher by exactly 1 or 2 for a reason not found [UNKNOWN]. The rank mapping used before (1–4, markers 1) left 26% of the locations 0.5 to 1 short. The window shows this sum as the start development of each location (plan D31). The term matters because rivers are not spread alike: generated cities have a river in 857–1000‰ of cases against 111‰ in vanilla, state capitals 702–795‰ against 463‰, because hearths and population follow river farming (C76). Leaving the term out understated generated urban development relative to vanilla.
 
 ## Results (C76)
 

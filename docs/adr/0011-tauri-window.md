@@ -1,12 +1,12 @@
 # ADR 0011: A Tauri window over a Python bridge
 
-**Status:** Accepted 2026-10-30. Implemented as a candidate on 2026-10-29; the owner made it
-the generator's window on 2026-10-30, keeping the Qt window ([ADR 0007](0007-application-window-and-packaging.md))
+**Status:** Accepted 2026-10-30. Implemented as a candidate on 2026-10-29 and promoted to
+the primary generator window on 2026-10-30, keeping the Qt window ([ADR 0007](0007-application-window-and-packaging.md))
 as the classic fallback. The hub and the native packages carry it (Delivery below).
 
 ## Context
 
-The owner asked for a complete interface rework on Tauri that looks the same on every system,
+The goal was a complete interface rework on Tauri that looks consistent across systems,
 resolves the Qt window's usability problems and improves the interactive maps and lenses
 ([roadmap](../roadmap.md)). The generator, library, atlas, recovery and installation rules are
 Python, and `rnw/gui/controller.py` already holds the window's state and lifecycle without Qt.

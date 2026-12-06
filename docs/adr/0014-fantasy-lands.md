@@ -1,13 +1,13 @@
 # ADR 0014: Fantasy lands in the land editor and in generation
 
-**Status:** Accepted 2026-12-03 (owner's request: "a ready mechanism in the generator itself, at a
-normal speed"). Amended the same day: a fantasy land is also a generation setting of every
-continent, optional, that obeys the other generation settings (owner: "natively for each
+**Status:** Accepted 2026-12-03 ("a ready mechanism in the generator itself, at a
+normal speed"). Amended the same day: a fantasy land is also an optional generation setting of
+every continent that obeys the other generation settings ("natively for each
 continent, optional, and wholly subject to the generation parameters").
 
 ## Context
 
-The [fantasy land plan](../fantasy-land-plan.md) learns the owner's fantasy-continent masks and
+The [fantasy land plan](../fantasy-land-plan.md) trains on curated fantasy-continent masks and
 makes new ones of their kind. Experiment 075 trained its cascade once on all 620 masks: five
 flow-matching networks make a mask at 64 px from noise, then 128, 256 and 512 px and the native
 1254 px grey picture, each from noise and the level below. It works end to end, and its masks are
@@ -20,7 +20,7 @@ ships no machine-learning runtime, and players have no GPU to count on.
 - **The action.** *Invent a fantasy continent* in the land editor of both windows, in a block of
   its own at the top of the side panel (*Fantasy continent*: what it does, the button, a bar and
   **Cancel** in place), as the plan's first form of delivery; it began among the *Picture*
-  commands, where the owner found it read as a utility, not a feature (2026-12-04). It runs as a
+  commands, where review showed it read as a utility rather than a feature (2026-12-04). It runs as a
   task of the controller (`Task.FANTASY`), writes the mask to the data folder
   (`fantasy-lands/<seed>.png`, the last 20 kept), and the editor lays it on the sheet as a layer
   fitted inside the area a coast margin from its edge (`studio.layer_of` with the continent's
@@ -79,8 +79,8 @@ ships no machine-learning runtime, and players have no GPU to count on.
     five under 3.5 %: their islands are on the verge of joining, and the shape is a hint there).
     The fantasy coast becomes the outline of where the islands gather, not a coast of its own.
 - **The Fantasy continent world type** (`fantasy`, epoch 65, code id 8): the land is the mask
-  itself, with no world type's noise or share in its way (owner, 2026-12-04: the model's continent
-  "100 %", and in a generated world nothing of it may be cut). `new_world.fantasy_whole`
+  itself, with no world type's noise or share in its way (2026-12-04 design choice: the model's continent
+  at "100 %", and in a generated world nothing of it may be cut). `new_world.fantasy_whole`
   (`fantasy_shape.whole_land`) lays the mask whole through `fit`: the largest square at which
   every 8 px block of the mask's land (grown by a pixel for the bilinear coast) lies the coast
   margin plus the block's half-diagonal from the area's outside, the canvas's side columns and its
@@ -148,7 +148,7 @@ ships no machine-learning runtime, and players have no GPU to count on.
 
   | Stage | Steps | Calls | Beside 40 Heun steps from the same noise and the night's level below [V-EXEC] |
   |---|---|---|---|
-  | `base64` | 10 Heun from noise | 19 | nearest owner's mask 0.475 at the median (0.473); enclosed seas 2.60 (2.92; the owner's 2.46) |
+  | `base64` | 10 Heun from noise | 19 | nearest training mask 0.475 at the median (0.473); enclosed seas 2.60 (2.92; dataset 2.46) |
   | `up128` | 3 Heun from 0.7 | 5 | thin water 0.97 of the night's |
   | `up256` | 3 Heun from 0.7 | 5 | thin water 1.00; enclosed seas 1.62 (1.46) |
   | `up512` | 2 Euler from 0.5 | 2 | thin water 0.92; enclosed seas 1.17 (1.25) |
@@ -223,29 +223,29 @@ ships no machine-learning runtime, and players have no GPU to count on.
   moves by each call's pixels and the window hears about 80 updates (at most one each half per
   cent).
 - **Quality.** 48 masks of seed 1 through the first runtime (NumPy's products and noise), beside
-  the owner's 620 and the night's 48 [V-EXEC, `chain.py`]; the kernels change only rounding and
+  the 620 training masks and the night's 48 [V-EXEC, `chain.py`]; the kernels change only rounding and
   the noise is another draw of the same distribution [INFERRED: the same statistics]:
 
-  | Level | Enclosed seas (owner's, night's) | Thin sea (owner's, night's) | Specks of sea/land under 30 px (owner's, night's) |
+  | Level | Enclosed seas (dataset, night's) | Thin sea (dataset, night's) | Specks of sea/land under 30 px (dataset, night's) |
   |---|---|---|---|
   | 128 | 1.71 (1.68, 1.88) | 27.2k (28.7k, 26.3k) | 13/81 (16/91, 14/87) |
   | 256 | 1.25 (1.10, 1.46) | 14.6k (14.0k, 11.6k) | 29/175 (26/171, 17/158) |
   | 512 | 1.12 (0.79, 1.25) | 6.2k (6.4k, 4.5k) | 32/251 (33/183, 13/180) |
   | 1254 | 1.06 (0.60, 1.15) | 4.6k (4.1k, 3.1k) | 17/150 (11/81, 4/66) |
 
-  The nearest owner's mask lies 0.474 away at the median and 0.549 at most (the owner's masks to
+  The nearest training mask lies 0.474 away at the median and 0.549 at most (training masks to
   each other 0.473 and 0.579). Against the night's 40 steps, the few steps bring enclosed seas and
-  thin water nearer the owner's, and leave about twice the owner's islets under 30 px. Brought
+  thin water nearer the dataset, and leave about twice the dataset's islets under 30 px. Brought
   onto America's sheet as a layer (centred), the editor's report counts the land pieces the
   generator drops as smaller than the smallest island: 81, 149 and 117 in the lands of seeds 7, 11
-  and 13, and 110, 113, 109 and 64 in the owner's masks 1, 100, 200 and 300; 1 to 3 per cent of
-  the land falls outside the area (the owner's 2 to 6) and none is refused [V-EXEC, the real
+  and 13, and 110, 113, 109 and 64 in reference masks 1, 100, 200 and 300; 1 to 3 per cent of
+  the land falls outside the area (reference masks 2 to 6) and none is refused [V-EXEC, the real
   bridge, 2026-12-03].
 - **Memory.** The process peaks at 3.8 GiB while it makes a mask and holds 0.3 GiB after.
 - **Threads.** The kernels use the generator's pool (`parallel.configure`, ADR 0006) and nothing
   else.
-- **Distribution.** The model is in the Workshop hub itself, so a player downloads one item of
-  337 MiB and nothing from elsewhere (owner, 2026-12-03). The release workflow builds from the
+- **Distribution.** The model ships in the Workshop hub itself, so a player downloads one item of
+  337 MiB with no separate runtime download (2026-12-03). The release workflow builds from the
   repository and carries it like any file of the package. Each new export adds about 155 MB to
   the repository's history for good, so the model is written again only when its weights or its
   steps change.

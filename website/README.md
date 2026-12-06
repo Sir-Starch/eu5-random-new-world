@@ -28,7 +28,7 @@ Terra Incognita fog (`#4d443d`), caption parchment and rhumb lines from compass 
 Workshop banners (`docs/images/workshop/make_banners.py`). Titles are set in Cinzel; Russian uses
 Noto Serif in capitals and Japanese, Korean and Chinese use Noto Serif CJK, as the banners do.
 The text is Noto Sans, the generator's own face. The fog over the hero map and the rhumb
-backgrounds are drawn by `sitegen.py`. The pictures are crops of the owner-approved screenshots in
+backgrounds are drawn by `sitegen.py`. The pictures are crops of the published showcase screenshots in
 `docs/images/showcase`; each world type shows a real world of that type
 (`docs/images/showcase/world-types/<type>.jpg`, the frame that shows the type's name best), all cut
 to the same square of the New World's canvas.
@@ -37,7 +37,7 @@ The four steps show the real screens with the controls marked. Steps 2 and 3 are
 generator window in the page's own language, captured by `capture_window.mjs`: for each language
 the release tag's window runs in a browser through its development bridge with an empty data
 folder, so no library, path or setting of the capturing machine appears. Steps 1 and 4 are crops of
-an owner-approved EU5 screenshot of **Mods & DLCs**, in English; the step text names each
+a redacted EU5 screenshot of **Mods & DLCs**, in English; the step text names each
 language's own words. The sources are in `docs/images/website/`; `sitegen.py` draws the EU5 marks
 and joins the two Save and play crops.
 
@@ -96,12 +96,12 @@ is pinned in `package.json`.
 ```sh
 cd website
 npm ci
-npx wrangler login       # once, in the owner's browser
+npx wrangler login       # once, in the maintainer's browser (upstream deployment only)
 npm run check            # dry run: reads public/, uploads nothing
 npm run deploy           # publish public/ as it is committed
 ```
 
-Deploy only a committed, checked `public/`. Publishing is an owner-authorized account action.
+Deploy only a committed, checked `public/`. Publishing to `rnw.sirstarch.com` is an upstream maintainer action.
 
 [V-EXEC] 2026-11-04: first deployment with Wrangler 4.151.3. Every language page, the root,
 the stylesheet, fonts and pictures returned 200 over HTTPS; an unknown path returned the 404

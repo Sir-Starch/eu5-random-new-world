@@ -25,11 +25,40 @@ acceptance and distribution history. See [known limitations](known-limitations.m
 
 **RNW 1.0.0 / epoch 59**, released on 2026-10-29, targets **EU5 1.4.5 /
 Steam build 26211608**, including optional Across the Pillars adaptation.
-The owner accepted the tested product and completed the rules review (C437).
 [GitHub Release](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.0.0)
-is published with checked downloads (C439). The owner also installed and launched
-the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331);
-its downloaded hub matches the prepared package (C441).
+and the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331)
+were verified and published with checked downloads and hub parity.
+
+## In 1.4.0 development (pending epoch 65)
+
+Work currently on `main` targets the next release under pending output epoch **65**
+([ADR 0003](adr/0003-versioning.md); frozen 1.0.0–1.3.0 outputs remain byte-identical):
+
+- **1444 — The Dawn of Discovery scenario compatibility:** optional scenario profile reading the
+  installed 1444 overhaul mod read-only (`--mod-dir` / World tab **Scenario** selector), anchoring
+  the 300-year prehistory window to `1144–1444` across America, Africa, and Oceania while preserving
+  non-generated regions and validating playset order.
+- **Fantasy continents and shapes ([ADR 0014](adr/0014-fantasy-lands.md)):** the **Fantasy continent**
+  world type, per-continent **Fantasy shape** blend, and **Invent a fantasy continent** in the land
+  editor powered by a local five-stage CPU flow-matching cascade (`fantasy_land.py`, `experiments/072`–`075`).
+- **Layered Land editor & Paint wastelands:** multi-layer editor with move/scale/merge/reorder,
+  **Paint wastelands** (key 7 with climate-natural biomes and region splitting), and
+  flush edge alignment for cut-off famous lands (`Westeros`, `Ansalon`).
+- **Your names and marks + Edit tab:** custom lists for location/province/area/region names used
+  first during generation, plus a post-generation **Edit** tab to paint raw materials (**Patch finished world**
+  in seconds or full **Rebuild world**) and rename places (`rnw.customs`, `--names`, `--edits`).
+- **Resource families & non-native pools:** grouped collapsible **Advanced → Resources** sliders,
+  **All world resources** switch, and **Non-native resources** selection per continent.
+- **African realms, habitability & border continuity:** optional `africa.keep` (`ETH` Ethiopia,
+  `MAL` Mali, `ZAN` Kilwa), Morocco/Mamluk habitability & preview visibility, starting African
+  discovery, spatially spread African hearths (`250 ‰` default state share), graded Africa–Asia
+  border location sizes, shore-pulled African bridges, and sea-slit weld.
+- **Established starting states (`eu5_establishment.py`, `eu5_holdings.py`):** fortified capitals
+  (`stockade`), rural resource villages (`forest_village`, `farming_village`, `fishing_village`,
+  `market_village`), strict engine-gated laws (`marriage_law`, `heir_religion_law`, religion laws),
+  estate privileges, and precedent reforms.
+- **Cleaner sea cells & UI refinements:** relaxed open-water cells with obtuse corners, drawn America
+  in shared-ocean worlds, and larger progress-tracked continent sketches.
 
 | Area | Shipping capability | Current reference |
 |---|---|---|
@@ -123,10 +152,10 @@ An unobserved detail alone does not reopen acceptance or require another game se
 
 ## Released in 1.2.0: history and geopolitics
 
-*Released 2026-11-09 as RNW 1.2.0 / epoch 61. The text below is the direction and the owner
-decisions that guided it, kept as the record in the tense they were written.*
+*Released 2026-11-09 as RNW 1.2.0 / epoch 61. The text below preserves the design direction and
+decisions from that release cycle.*
 
-**Owner direction, 2026-11-02.** The next major update will focus on history and
+**Design direction, 2026-11-02.** The release focused on history and
 geopolitics, with three connected goals:
 
 - **Simulated prehistory:** simulate a history before the 1337 campaign start so
@@ -141,13 +170,13 @@ geopolitics, with three connected goals:
   relationships and play, building on geography, population, economy, culture
   and religion.
 
-**Owner clarification, 2026-11-05.** The goal is a varied, interesting political
+**Scope clarification, 2026-11-05.** The goal is a varied, interesting political
 map at the campaign start, with generation controls keeping their meaning. A
 world may have no large empire at all. History is the backstory of EU5 countries
 within the generation parameters, not a world simulation. The plan's
 [audit](history-plan.md#21-independent-audit-and-redesign-2026-11-05) applies this.
 
-**Owner decision, 2026-11-06.** 1.2.0 also gives the history its consequences in
+**Release scope decision, 2026-11-06.** 1.2.0 also gives the history its consequences in
 play, rather than leaving them for a later release: formables that set real goals
 (rights decided in play, a ladder up to a realm of each region and a fantasy empire of
 the New World, cores that open vanilla's conquest casus belli, a national formable for
@@ -155,7 +184,7 @@ independent colonies), formables restoring the realms the history records as fal
 AI goals toward them, and events driven by the recorded past. Phases N6–N9 and their
 criteria are in the [plan's §22](history-plan.md#22-goals-and-consequences-in-play-2026-11-06).
 
-**Owner decisions and refinements, 2026-11-07 – 2026-11-08.**
+**Design decisions and refinements, 2026-11-07 – 2026-11-08.**
 - **Statistical checks inform, not gate (D34, 2026-11-07):** Statistical metrics inform
   diagnostics rather than gating delivery; hard invariants and resource limits govern release.
 - **Storytelling and valid game start (D35, Candidates K & L, 2026-11-08):** *Our History*
@@ -170,35 +199,29 @@ of the general future list and into the 1.2.0 focus. The earlier
 remains background. See [native societies](natives.md) for the implemented model
 and the [content plan](content-plan.md) for the story/content boundary.
 
-The direction is agreed, and the owner accepted the detailed
-[1.2.0 plan](history-plan.md) on 2026-11-02: simulation model, decisions, EU5
-projection with fallbacks, controls, phases H0–H7, cut order and acceptance
-criteria. Implementation needs a separate instruction. This documentation
-decision does not bump the package version or algorithm epoch.
-Implementation follows [ADR 0003](adr/0003-versioning.md): 1.2.0 is a compatible
-MINOR target, and changed world output will need a pending epoch relative to the
-last frozen release. Preserve the Old World, existing worlds and saves, both
-generator windows and the one-enabled-world-mod rule.
+The [1.2.0 plan](history-plan.md) was adopted on 2026-11-02 covering the simulation model,
+decisions, EU5 projection with fallbacks, controls, phases H0–H7, cut order, and acceptance
+criteria, following [ADR 0003](adr/0003-versioning.md). Preserve the Old World, existing worlds
+and saves, both generator windows, and the one-enabled-world-mod rule.
 
 ### Workshop feedback in 1.2.0
 
-**Owner decision, 2026-11-05.** The Workshop item's 75 comments and its two pinned
-discussions were triaged on 2026-11-05 (C493). Bugs and generator errors come first,
-then requests that fit history and geopolitics. Another feature joins only when many
-players are likely to need it soon. These items ship with 1.2.0 beside the
+**Triage decision, 2026-11-05.** The Workshop item's 75 comments and two pinned
+discussions were triaged on 2026-11-05. Bugs and generator errors took priority,
+followed by requests fitting history and geopolitics. These items shipped in 1.2.0 beside the
 [history plan](history-plan.md). They leave its §18 criteria unchanged, except that
 the W2 matrix runs in R6 and the R6 candidate enables W6.
 
 | ID | Report | 1.2.0 work | Done when |
 |---|---|---|---|
 | W1 | The New World is all Clay, and its climate, vegetation, topography and resource map modes are empty (several worlds, also after 1.1.0) | [V-LOCAL] Clay is the first good in the installed `00_raw_materials.txt`. [INFERRED] The game therefore read no template for the generated locations. The world writes those templates and its export parses them, so the likely causes lie outside the generated file. Candidates: a mod after the world replaces `in_game/map_data/location_templates.txt` or another file the world writes; two worlds are enabled; or the installation is incomplete. The generator already reads the active playset for diagnostics. **Implemented 2026-11-06** (`app/playset.py`, [V-EXEC]): the world's page in both windows and the diagnostics report warn when an enabled mod after the world has files at the same paths as the world's (compared by path without case, `.metadata` and root files excluded), and when another RNW world is enabled. A later mod that defines the same keys in a file of another name is not found. Later mods whose folders the generator cannot find (a Workshop item it cannot place) are listed only in the diagnostics report, not in the window. The troubleshooting guide names the symptom | Synthetic playset fixtures for each case (`tests/test_playset.py`); text in every official language (window catalogues). The reported world stays unreproduced until its code and `error.log` arrive |
-| W2 | *Create a version* with new peoples or resources stops with "the generator stopped" | Run the version path as a matrix: presets × seeds; new peoples and new resources twice each; a world in the game and one only in the library; *Keep this one in the game too*; a drawn land image; both windows. Fix every failure at its cause. The message and the diagnostics report keep the technical detail. **Cause found and fixed 2026-11-06** (C495, [V-EXEC]): "The generator stopped" is the Rust shell's text when the bridge process ends. The state drawn while a version is made looked up `task.reroll`, a text the window never had; the `KeyError` left the bridge loop, whose work thread is a daemon, so the process and the version ended together. Since the Tauri view of 1.1.0; the classic window raised it in its refresh. The owner's `generator.log` of 2026-11-04 shows the same signature. Fixed with the text in every language, a loop that records a failed poll or state (log and `last-error.log`) and tries again, and a failed version told in the generator's own words like a new world. A real bridge run on continents 42 over a temporary profile made a version that replaced its parent, one kept beside it and one from a world only in the library. Tests in `tests/test_bridge.py`, `test_controller.py` and `test_window.py`. The matrix is step 6 of the [R6 runbook](history-core.md#r6-runbook) | Matrix passes in R6; each failure found has a test. **R6 run 2026-11-08** ([V-EXEC], source `94bf99b`): the real bridge made a new world, new peoples and new resources twice each (one with *Keep this one in the game too*), took the world out of the game and made a version from the library, on continents 42 and on a painted land image; both cells pass, no bridge death. The preset × seed sweep was not run: the cause was a missing text, not a preset or a seed. The only failure was the local driver missing a half-second *remove* task; it is fixed in the driver, not the product |
-| W3 | Found in triage: a version of a world made by an earlier algorithm epoch can get different land | [V-LOCAL] The version buttons are enabled for every world. `worldcode.rolled` records the running generator, so the land comes from the current algorithm. Epoch 61 would expose every 1.1.0 world. The version path refuses a world of another epoch and says why, in both windows and the CLI. It points to a new world with the same settings. **Implemented 2026-11-06** (C496, [V-EXEC]/[V-LOCAL]): `Controller.version_problem` decides by the world's record (`verdict`: the epoch that made its files), because the release stamped in a code is only what the code was copied from: the owner's two `History 1.2 candidate` worlds were made by 1.2.0 (epoch 61) from a code stamped 1.1.0, while `Continents GJAX` and `The Wall CWYS` are 1.1.0 worlds (epoch 60). Without a record the code's stamp decides (`worldcode.require_same_land`, also what `rnw reroll --part peoples` and `--part resources` use: they exit 2 with the reason; `--part land` still makes a new seed). Both windows switch off *New peoples*, *New resources* and *Same land, change settings* and show the reason under *Versions*; `reroll_selected` and `edit_selected` return it if called anyway. *New world with these settings* stays on. Epoch 61 is already current, so every 1.1.0 world (epoch 60) is refused; a version already made from an older world carries the current release and record, and is not detected | Tests in both windows and the CLI (`tests/test_layers.py`, `test_controller.py`, `test_bridge.py`, `test_window.py`); text in every official language |
+| W2 | *Create a version* with new peoples or resources stops with "the generator stopped" | Run the version path as a matrix: presets × seeds; new peoples and new resources twice each; a world in the game and one only in the library; *Keep this one in the game too*; a drawn land image; both windows. Fix every failure at its cause. The message and the diagnostics report keep the technical detail. **Cause found and fixed 2026-11-06** (C495, [V-EXEC]): "The generator stopped" is the Rust shell's text when the bridge process ends. The state drawn while a version is made looked up `task.reroll`, a text the window never had; the `KeyError` left the bridge loop, whose work thread is a daemon, so the process and the version ended together. Since the Tauri view of 1.1.0; the classic window raised it in its refresh. The 2026-11-04 `generator.log` shows the same signature. Fixed with the text in every language, a loop that records a failed poll or state (log and `last-error.log`) and tries again, and a failed version told in the generator's own words like a new world. A real bridge run on continents 42 over a temporary profile made a version that replaced its parent, one kept beside it and one from a world only in the library. Tests in `tests/test_bridge.py`, `test_controller.py` and `test_window.py`. The matrix is step 6 of the [R6 runbook](history-core.md#r6-runbook) | Matrix passes in R6; each failure found has a test. **R6 run 2026-11-08** ([V-EXEC], source `94bf99b`): the real bridge made a new world, new peoples and new resources twice each (one with *Keep this one in the game too*), took the world out of the game and made a version from the library, on continents 42 and on a painted land image; both cells pass, no bridge death. The preset × seed sweep was not run: the cause was a missing text, not a preset or a seed. The only failure was the local driver missing a half-second *remove* task; it is fixed in the driver, not the product |
+| W3 | Found in triage: a version of a world made by an earlier algorithm epoch can get different land | [V-LOCAL] The version buttons are enabled for every world. `worldcode.rolled` records the running generator, so the land comes from the current algorithm. Epoch 61 would expose every 1.1.0 world. The version path refuses a world of another epoch and says why, in both windows and the CLI. It points to a new world with the same settings. **Implemented 2026-11-06** (C496, [V-EXEC]/[V-LOCAL]): `Controller.version_problem` decides by the world's record (`verdict`: the epoch that made its files), because the release stamped in a code is only what the code was copied from: two `History 1.2 candidate` worlds were made by 1.2.0 (epoch 61) from a code stamped 1.1.0, while `Continents GJAX` and `The Wall CWYS` are 1.1.0 worlds (epoch 60). Without a record the code's stamp decides (`worldcode.require_same_land`, also what `rnw reroll --part peoples` and `--part resources` use: they exit 2 with the reason; `--part land` still makes a new seed). Both windows switch off *New peoples*, *New resources* and *Same land, change settings* and show the reason under *Versions*; `reroll_selected` and `edit_selected` return it if called anyway. *New world with these settings* stays on. Epoch 61 is already current, so every 1.1.0 world (epoch 60) is refused; a version already made from an older world carries the current release and record, and is not detected | Tests in both windows and the CLI (`tests/test_layers.py`, `test_controller.py`, `test_bridge.py`, `test_window.py`); text in every official language |
 | W4 | Castile cannot form a colonial nation when the New World lies close to Western Europe (reported 3 Nov, after the issue #9 fix) | Audit the C453 overseas gate at the minimum *Distance from the Old World*, on presets whose land reaches the waters by Western Europe. Check every input of passable neighbours against the export check, including moved island groups and their sea zones. Extend the check if an input is uncovered. Known limitations say that worlds made by 1.0.0 keep the defect. **Done 2026-11-06** (C497, [V-EXEC]/[SOURCE]): the reporter confirmed that the world was made by 1.0 and that a map regenerated from their own land image releases colonial nations. Four installed worlds of 1.1.0 and 1.2.0, with the expanded canvas and 24–34 moved island groups, have no passable America–Old World contact; the moved groups were already covered (the check reads the relocated map). One input was not: the closed-ocean remainders that `OceanPlan.patches` recolours exist only in the written `locations.png`. Export now also reads the written `locations.png`, `definitions.txt` and `default.map` (`eu5_overseas.py`, `tests/test_overseas_contacts.py`); it finds the three pairs of the 1.0.0 control and none in the other worlds. Validation only: the reference digest is unchanged | Audit recorded; any newly found contact is rejected by export validation |
 | W5 | The queue stops at the first failed world | A failed world stays in the queue, marked with its error, and the next world starts. *Cancel* still stops the queue. Both windows. **Implemented 2026-11-06** (C498, [V-EXEC]): `Controller.queue_errors` notes why a queued world failed; the run skips noted worlds and `start_queue` clears the notes, so *Run queue* tries them again. A run that made no world ends in `Phase.FAILED` with the last error (the count when several), one that made a world ends `FINISHED` and its status line counts the failed worlds. The Tauri queue list shows the failed rows with their errors; the classic window shows them under its queue buttons. A world started with *Generate* is not in the queue: its failure still shows *Retry* and the queue behind it waits. `rnw generate-queue` is unchanged and stops on the first failure | Tests (`tests/test_controller.py`, `test_bridge.py`, `test_window.py`); text in every official language (window catalogues) |
-| W6 | An optional reveal of the whole New World at the campaign start, for multiplayer (promised on the Workshop) | A world setting, off by default and carried in world codes. When the campaign starts, after the lobby, every country that a human plays discovers every area of the generated New World through the vanilla `discover_area` effect (the computer's countries explore as in the game), a start effect that leaves vanilla country records unchanged. Output with the setting off is unchanged. Before shipping, check the vanilla content that reacts to discovering the Americas; for example, `institution_events.txt` reads `discovered_any_in_americas_trigger`. **Implemented 2026-11-06** (C499, [V-EXEC]/[V-LOCAL]): the setting is `new_world.reveal_at_start` (0/1, last field of the compact code, omitted from the settings document while 0); with it on, the export writes `in_game/common/on_action/rnw_reveal.txt` from the written `definitions.txt` (every area under the New World's continent) and checks it against that file; the hook was first `on_game_start`, which runs before the lobby; revised 2026-11-08 (C514) to `on_game_started_after_lobby = { on_actions = { rnw_reveal_new_world } }` with `every_country = { limit = { is_human = yes } … }` (C129, C200, C206). The audit of the vanilla readers found one that fires at once: `exploration_monthly.38` ("Old World discovers New World") would reward the first exploring Old World country and notify every human in range, so the start effect sets the global variable `new_world_discovered` that the event sets itself. The reference export reproduces with the setting off. Not observed in the game: the R6 sitting | The R6 owner sitting sees the New World revealed at start |
+| W6 | An optional reveal of the whole New World at the campaign start, for multiplayer (promised on the Workshop) | A world setting, off by default and carried in world codes. When the campaign starts, after the lobby, every country that a human plays discovers every area of the generated New World through the vanilla `discover_area` effect (the computer's countries explore as in the game), a start effect that leaves vanilla country records unchanged. Output with the setting off is unchanged. Before shipping, check the vanilla content that reacts to discovering the Americas; for example, `institution_events.txt` reads `discovered_any_in_americas_trigger`. **Implemented 2026-11-06** (C499, [V-EXEC]/[V-LOCAL]): the setting is `new_world.reveal_at_start` (0/1, last field of the compact code, omitted from the settings document while 0); with it on, the export writes `in_game/common/on_action/rnw_reveal.txt` from the written `definitions.txt` (every area under the New World's continent) and checks it against that file; the hook was first `on_game_start`, which runs before the lobby; revised 2026-11-08 (C514) to `on_game_started_after_lobby = { on_actions = { rnw_reveal_new_world } }` with `every_country = { limit = { is_human = yes } … }` (C129, C200, C206). The audit of the vanilla readers found one that fires at once: `exploration_monthly.38` ("Old World discovers New World") would reward the first exploring Old World country and notify every human in range, so the start effect sets the global variable `new_world_discovered` that the event sets itself. The reference export reproduces with the setting off. Not observed in the game at 1.2.0 release | In-game verification confirms the New World is revealed at start |
 | W7 | Some countries never get *Settle the Frontier*; without markets nearby they cannot pay a colonial charter's goods either, so they cannot expand (reported 6 Nov) | **Fixed 2026-11-06** (C501, [V-LOCAL]/[V-EXEC]): the game grants the action through `settle_the_frontier_advance`, whose `potential` reads the region of the original capital: South America, `east_coast_region`, `great_plains_region` and `shiewhibak_area` in America. Vanilla has land countries elsewhere in America only in Mesoamerica, Central America and Aridoamerica, where the land beside them is owned; a generated world has them in every region. The content table kept the gate by position, so 37–62 % of the New World's land countries in three installed worlds could not settle (75 of 204, 225 of 517, 249 of 399). The world now rebinds the American part of the gate to `continent = continent:america` and keeps the African, Oceanian and tag conditions; export stops if the installed gate changes shape. The reference world gains exactly this file | Synthetic tests (`tests/test_eu5_content.py`); reference digest updated with the other 883 files unchanged |
-| W8 | The window's region names lie absurdly: Central America beside Alaska, the West Coast on the east shore, Colombia on an island in the east (owner, 6 Nov, candidate F) | **Fixed 2026-11-06** (C502, [V-EXEC]): N5 let place break physical ties only, so a region key could cross its continent for a better climate share. The subcontinent split followed the two largest islands on archipelagos. Subcontinents are now north-to-south bands in their vanilla order and shares, with one piece per landmass. Regions grow from sources laid out as vanilla's lie and take keys by place first (×8 per σ), with physical similarity second. Areas stay physical-first, with place breaking ties ([N5](research/n5-region-keys.md#place-first-for-regions-2026-11-06-c502)) **Follow-up, same day** (C503, [V-EXEC]): the window labelled the American regions, and areas without people, by the base game's names, while the world's localization gives them the world's own. Both windows now name them as the world writes them, and a place's card names the base game region whose rules apply there. Regions take their names from the culture most of their land speaks, drawn after every other place name | Seven captured worlds of every preset cover all land and pass the piece checks, with every key in its vanilla quarter; a synthetic mirrored-climate regression; the reference digest is reproduced twice; the follow-up's window line, region names and atlas column have tests in both windows, the desktop and the natives model, and the reference is reproduced twice (`e1e4699e`) |
+| W8 | The window's region names lie absurdly: Central America beside Alaska, the West Coast on the east shore, Colombia on an island in the east (reported 6 Nov, candidate F) | **Fixed 2026-11-06** (C502, [V-EXEC]): N5 let place break physical ties only, so a region key could cross its continent for a better climate share. The subcontinent split followed the two largest islands on archipelagos. Subcontinents are now north-to-south bands in their vanilla order and shares, with one piece per landmass. Regions grow from sources laid out as vanilla's lie and take keys by place first (×8 per σ), with physical similarity second. Areas stay physical-first, with place breaking ties ([N5](research/n5-region-keys.md#place-first-for-regions-2026-11-06-c502)) **Follow-up, same day** (C503, [V-EXEC]): the window labelled the American regions, and areas without people, by the base game's names, while the world's localization gives them the world's own. Both windows now name them as the world writes them, and a place's card names the base game region whose rules apply there. Regions take their names from the culture most of their land speaks, drawn after every other place name | Seven captured worlds of every preset cover all land and pass the piece checks, with every key in its vanilla quarter; a synthetic mirrored-climate regression; the reference digest is reproduced twice; the follow-up's window line, region names and atlas column have tests in both windows, the desktop and the natives model, and the reference is reproduced twice (`e1e4699e`) |
 
 W1–W4, W7 and W8 belong to the irreducible scope of 1.2.0. When time runs short, W6 is cut
 first and W5 second, before the history cut order in the plan's
@@ -217,10 +240,10 @@ first and W5 second, before the history cut order in the plan's
 - **Custom progress tracks and new cultures.** RNW uses vanilla American cultures and their
   advances.
 
-## Player requests after 1.2.0
+## Community requests and future candidates
 
-These player requests from the Workshop are candidates, not promises. Each needs its own
-scope when chosen.
+These community and Workshop requests are future candidates rather than scheduled commitments.
+Each needs concrete scoping when picked up.
 
 - **Colonizers' place names (promised on the Workshop):** a location takes the name of
   its owner's language. Vanilla does this with `<location>.<language>` keys in
@@ -235,35 +258,33 @@ scope when chosen.
 - **An option to put all organized land into settled states:** this revises the fixed
   tenure partition ([history plan §21.4](history-plan.md#214-unchanged-commitments)).
 - **Renaming generated countries** in the generator, written at construction.
-- **Terrain classes in a drawn land image** (mountain ranges, wasteland), together with
-  the fantasy-map presets below.
+- **Terrain classes in a drawn land image:** **Paint wastelands** (key 7) and **Invent a fantasy
+  continent** landed in `1.4.0` dev (`epoch 65`); explicit mountain-range painting and similar
+  terrain hints remain open if expanded further.
 - **Institutions at the start:** research whether a world mod can seed them.
-- **Curated ready-made worlds:** further standalone Workshop items, such as the published
-  Wall world, are the owner's distribution choice, not a generator release.
-- **1444 — The Dawn of Discovery:** add an optional scenario profile that reads the
-  installed mod before generation. Start with generated America and preserve the mod's
-  1444 countries, population, markets and institutions outside it. Adapt references to
-  replaced places and countries, anchor RNW's history to the scenario date, and check
-  the opening conditions for institutions and colonization. On EU5 1.4.9, the inspected
-  mod version 0.4.0 uses `setup/1337`, which RNW also writes, and its bookmark date
-  differs from `START_DATE` [V-LOCAL]. Confirm the effective date, record the mod
-  revision and input hashes with the world, and verify the combined start with Dawn of
-  Discovery loaded before the generated world. See the [Workshop mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699)
-  and [history export](history-core.md#export-integration-h4-fourth-part).
+- **Curated ready-made worlds:** standalone pre-built worlds on Steam Workshop (such as
+  *The Sundered Coil*) are separate Workshop uploads rather than generator code releases.
+- **1444 — The Dawn of Discovery (`done in 1.4.0 dev, epoch 65`):** reads the installed
+  [Workshop mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699) read-only
+  (`--mod-dir` / **Scenario** selector), overlays 1444 countries, pops, markets, and institutions
+  outside generated continents across America, Africa, and Oceania, anchors the 300-year prehistory
+  window to `1144–1444`, normalizes pinned v0.4.0 syntax slips, and checks playset load order
+  (**1444 → generated RNW world mod**). See [scenarios.py](../src/rnw/scenarios.py) and
+  [eu5_overlay.py](../src/rnw/eu5_overlay.py).
 - **More Locations:** only as an explicitly supported input layer after a payload audit
   ([assessment](research/more-locations-compatibility.md)).
 - **Generating the whole world** remains an idea for a separate project after RNW, not
   RNW planning.
 
-## Other future work requested by the owner
+## Long-term and experimental directions
 
-- **Optional continent generation** (America, Africa and Oceania, selected independently and
-  combined in one world) ships in 1.3.0; see the
+- **Optional continent generation:** America, Africa, and Oceania (selected independently and
+  combined in one world) shipped in **1.3.0**; see the
   [continent generation plan](continent-generation-plan.md) and the [changelog](../CHANGELOG.md).
-  **Eurasia** is work in progress as a future continent option.
+  **Eurasia** remains work in progress as a future continent option.
 
-These are directions, not promises for 1.0.0 or automatic tasks for every agent.
-Choose a concrete scope when work is requested; use the next release target and
+These are open directions rather than active work items or promises for every contributor.
+Choose a concrete scope when contributing; use the next release target and
 pending epoch according to [ADR 0003](adr/0003-versioning.md).
 
 - **Hydrology (future directions):** deltas and river splits in coastal plains; drainage-driven
@@ -289,8 +310,8 @@ pending epoch according to [ADR 0003](adr/0003-versioning.md).
   and exposing additional generation settings in the interface.
 - **World-wrap research:** retain the accepted mechanical fixes and visual source
   extension. Use the [dedicated dossier](research/map-wrap-dossier.md) for new
-  evidence relevant to a possible Paradox report. A historical rendering comparison
-  is a research option, not a standing request to the owner.
+  evidence relevant to a possible Paradox report. Historical rendering comparison
+  remains a research option rather than an active task.
 
 Confirmed regressions take priority when reported. Historical diagnostic warnings
 need attribution before becoming RNW bug tasks. Signing and extra platform

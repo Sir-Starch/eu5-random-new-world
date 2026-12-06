@@ -48,7 +48,7 @@ from the agent. A VirusTotal result describes the exact file scanned, including
 unsupported/failed engines, and is not a signature or a universal safety verdict.
 Unchanged binaries reuse the same report.
 
-Owner Windows 11 and Linux/Proton runs, package self-tests, tagged Linux/Windows
+Windows 11 and Linux/Proton manual verification runs, package self-tests, tagged Linux/Windows
 CI and downloaded release checks establish the shipping delivery evidence
 (C428, C438–C439, C441). They do not make claims about every OS security configuration
 or all game mechanics. [Known limitations](../known-limitations.md) records that scope.

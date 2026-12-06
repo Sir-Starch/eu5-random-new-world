@@ -1,6 +1,6 @@
 # ADR 0013: Experimental features and the choice of an algorithm epoch
 
-**Status:** Accepted 2026-11-10 (owner's request). Implemented on the first feature below.
+**Status:** Accepted 2026-11-10. Implemented on the first feature below.
 
 ## Context
 
@@ -11,8 +11,8 @@ made worlds by the current epoch only and told the player when a code or a world
 one. A player who wants to carry on an old campaign's world, to compare two epochs, or to check a
 world against an older game patch had to find and install the old generator.
 
-The owner asked for a place for features that are not ready for everyone: a box in the settings
-makes them available, and the first of them is the choice of an epoch.
+Features that are not ready for default exposure sit behind a toggle in settings:
+enabling it unlocks those options, starting with epoch selection.
 
 ## Decision
 

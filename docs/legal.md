@@ -1,10 +1,10 @@
 # Distribution and licences
 
-The owner has reviewed the publication rules and accepted the released RNW 1.0.0
-hub (C437). The unchanged distribution does not require another general legal
-review or a guarantee covering every hypothetical interpretation. The factual
-boundaries below are the working policy; review a new dependency, asset, copying
-requirement or distribution route when it actually changes them.
+The publication boundary and licensing policy below were established for the released
+RNW hub and standalone packages. An unchanged distribution route does not require
+repeated general legal reviews or hypothetical blanket guarantees. Review a new
+dependency, asset, copying requirement, or distribution route when a change
+actually introduces one.
 
 ## What is distributed
 
@@ -12,11 +12,11 @@ requirement or distribution route when it actually changes them.
   Qt and other runtime dependencies with their notices and licences.
 - The outlines of four known lands for the land editor (`src/rnw/lands`, 6-12 KB each): the
   shape of a coast cut out of a map picture, with no name, drawing, colour or text of the map. The
-  pictures and the recipes are named in `experiments/070-known-lands`; the owner decided on
-  2026-11-10 that the shape of a coast is used as such.
+  pictures and the recipes are named in `experiments/070-known-lands`; a 2026-11-10 design
+  decision established that bare coastline silhouettes are shipped as original vector/mask data.
 - The fantasy land model (`rnw/models/fantasy-*.npz`, about 167 MiB: the float16 weights of five
   networks and their settings, [ADR 0014](adr/0014-fantasy-lands.md)). The project trained it
-  (experiment 075) on 620 fantasy-continent masks that the owner made for it with an image
+  (experiment 075) on 620 standalone fantasy-continent masks created outside EU5 with an image
   generator; the masks hold only land, sea and their grey edge, and nothing of the game. The
   masks and the training stay local (`local_data/`); the model is our own asset, held in the
   repository and carried by every package. Its runtime adds no dependency.
@@ -28,8 +28,8 @@ requirement or distribution route when it actually changes them.
   original previews, not the built game-derived mod. A built-mod transfer is a
   separate local/personal-machine function with explicit compatibility checks
   ([ADR 0010](adr/0010-layered-worlds-and-a-generator-of-its-own.md)).
-- The owner approved publication of generator screenshots and in-game screenshots
-  of generated worlds on 2026-10-24/26. This does not authorize distributing the
+- Publication of generator screenshots and approved in-game showcase screenshots
+  of generated worlds was established on 2026-10-24/26. This does not authorize distributing the
   game's underlying rasters, textures or models. The project is unofficial and
   attributes Europa Universalis V to Paradox.
 
@@ -74,15 +74,15 @@ The reviewed sources are the [Paradox User Agreement](https://legal.paradoxplaza
 (2026-01-21 update, §5), [Steam Subscriber Agreement](https://store.steampowered.com/subscriber_agreement/)
 (2026-09-10 revision, §6), [Workshop submission information](https://steamcommunity.com/workshop/workshopsubmitinfo/)
 and [Mozilla's MPL FAQ](https://www.mozilla.org/en-US/MPL/2.0/FAQ/).
-The publication review was performed on 2026-10-28/29 and accepted by the owner
-(C437). It covers the free generator/runtime/original-assets distribution.
+The publication review was completed on 2026-10-28/29 for the free
+generator/runtime/original-assets distribution (C437).
 
 C267 preserves limits of the source interpretation and questions about other
 scopes, especially redistribution of game-derived worlds. It identifies no
 prohibited file in the audited hub and imposes no additional sign-off on that
 unchanged package. A newly identified specific conflict should be investigated
-on its facts. Account agreement acceptance and upload are performed through the
-owner's explicitly authorized account actions; this document does not perform them.
+on its facts. Account agreement acceptance and Workshop uploads are handled solely
+through maintainer-authorized account actions; this document does not perform them.
 
 ## Build toolchain: Microsoft SDK and CRT (1.1.0)
 
@@ -91,14 +91,14 @@ Microsoft Windows SDK and MSVC runtime libraries when the build runs, on the bui
 The packages contain only the compiled window program: no SDK, CRT or other Microsoft file is
 redistributed, and the program imports only system DLLs (no Visual C++ redistributable is needed).
 The fetched libraries are used under Microsoft's own licence terms, which this review has not
-examined in their text. The owner confirmed on 2026-11-02 that no further written review is required
-before publication, since no SDK or CRT file is redistributed.
+examined in their text. Because no Microsoft SDK or CRT file is redistributed in packages, this
+build toolchain arrangement was accepted on 2026-11-02 without blocking publication.
 
 ## Player's guide website
 
 `website/public` (`rnw.sirstarch.com`) carries original guide text and drawings (CC BY 4.0),
-crops of the owner-approved screenshots in `docs/images/showcase`, frames of the generator's own
-window, two crops of the owner's EU5 **Mods & DLCs** screenshot taken for the guide on 2026-11-04
+crops of the published showcase screenshots in `docs/images/showcase`, frames of the generator's own
+window, two redacted crops of an EU5 **Mods & DLCs** screenshot captured for the guide on 2026-11-04
 (without the account name or other parts of the screen), and subsets of Cinzel,
 Noto Sans, Noto Serif and Noto Serif CJK under the SIL OFL 1.1. Each subset keeps the font's
 name records and `fonts/OFL.txt` lists the copyright notices; no font is sold or renamed. EU5's

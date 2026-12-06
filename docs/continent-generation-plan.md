@@ -1,8 +1,8 @@
 # Optional continent generation
 
-The owner confirmed the player-facing scope on 2026-11-18 and set a four-minute
-target for the combined configuration on the development machine after the
-prototype timing on 2026-11-19. The
+Player-facing scope was finalized on 2026-11-18 with a four-minute target for the
+combined configuration on reference development hardware following the prototype timing
+on 2026-11-19. The
 [geography prototype](../experiments/071-continent-geography/README.md)
 records the initial timing cases, coastal calibration, the shared biome and
 regional resource trial, and the installed 1337 data audit.
@@ -204,8 +204,8 @@ much; the land link to Asia and the Wall's barrier stay) and the drainage plan
 of its continent lets the rivers that ran into it end there. After the sea
 zones are planned the route is checked again on the finished water and the
 export fails without one. An earlier version reserved a southern strip of the
-map for it (1.3.0 development, 2026-11-20); the owner rejected that on
-2026-11-23 as a crutch.
+map for it (1.3.0 development, 2026-11-20); that workaround was rejected on
+2026-11-23.
 
 Oceania covers the game's `oceania` continent, including Australia, New Zealand,
 New Guinea and Hawaii. Indonesia stays vanilla. Preserve the distinction between
@@ -229,7 +229,7 @@ the area's water with which it shares the most borders, even where it overlaps
 another sea on the old map. Its new cells and provinces use the game's localized name for the
 Mediterranean, and the existing areas and locations keep their local names.
 
-**Coasts the game files under another continent (2026-11-22, owner's report on `qpktias5fw`, 1.3.0 /
+**Coasts the game files under another continent (2026-11-22, report on `qpktias5fw`, 1.3.0 /
 epoch 64).** The game files the Red Sea, the Gulf of Aden, the delta mouths and Morocco's Atlantic coast
 under `asia` or `europe`, and the Mediterranean bays of the African shore under `africa` although
 the enclosed-water rule leaves them out of Africa's claim. Such a zone washes only land that is replaced,
@@ -348,7 +348,7 @@ and a location (at most `SEA_REACH` = 2, more only if the anchor's land needs it
 adds the cost of a middling stretch of ground, and an island of fewer than three
 locations pays that again for each location it lacks. A habitable island or far
 shore near the holding or Iberia therefore beats distant or poor land (on the
-owner's seed-1007 world Morocco's mean habitability penalty fell from 518 to 92 and the
+reported seed-1007 world Morocco's mean habitability penalty fell from 518 to 92 and the
 corridor into the interior disappeared), while every location stays within that
 reach of one already taken.
 Morocco's reservation takes priority if both claims reach the same location.
@@ -374,7 +374,7 @@ its name and adjective in all 11 official languages.
 
 Reserving land is not enough. The generated holdings reserved for Morocco and the
 Mamluks lie outside the regional history and received the bootstrap's pops, which
-are tribesmen on land without a hearth: the installed world of the owner's report
+are tribesmen on land without a hearth: the reported installed world
 had no peasants, slaves, burghers, towns, markets or institutions in Morocco's 86
 holdings (2,927 tribesmen) or the Mamluks' 68 (634 tribesmen against about 4,800
 pops in vanilla's Egypt). Both countries started with a tiny, nearly equal income
@@ -405,11 +405,11 @@ Morocco *Morocco*, in each language). The history does not cover them: they are 
 with no dossier, and their locations count as unowned to the history (`atlas.history_links`).
 
 [V-EXEC] `atlas.json` is outside the mod and the output digest (`record.output_entries` counts only
-the mod's files), so this needs no epoch: the owner-reported world code exported before and after
+the mod's files), so this needs no epoch: the reported world code exported before and after
 the change gives the same 1,465 mod files and output digest, and only `atlas.json` differs (Morocco
 86 locations, the Mamluks 68, both named in all 11 languages). An atlas without them still opens.
 
-[V-EXEC] The owner's combined world exported again has, for Morocco, 86 holdings
+[V-EXEC] The combined test world exported again has, for Morocco, 86 holdings
 with 1,812.2 thousand pops, 9 towns, one market and 5 buildings, and for the
 Mamluks 68 holdings with 4,807.1 thousand pops, 6 towns (Cairo a megalopolis), one
 market and 7 buildings: the donors' totals exactly, where it had 2,927 and 634

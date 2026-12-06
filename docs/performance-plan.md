@@ -1,7 +1,7 @@
 # Generation performance plan
 
-**Status:** Current optimization phase complete, 2026-11-18. The owner accepts approximately
-**3–4 minutes** for now and asked to finish this phase and defer further optimization.
+**Status:** Current optimization phase complete, 2026-11-18. Approximately
+**3–4 minutes** is accepted for this milestone and further optimization is deferred.
 Generation logic and quality are unchanged; the verified generator is installed locally.
 The original 180/120-second targets below remain unmet, deferred goals.
 It follows [ADR 0005](adr/0005-native-core.md), [ADR 0006](adr/0006-machine-resources.md)
@@ -25,13 +25,13 @@ The original engineering targets on the machine that produced the reported run w
   roughly one to two seconds during long kernels.
 
 These were engineering targets, not measured forecasts. A faster reroll of already cached
-land does not satisfy either target. On 2026-11-18 the owner accepted the approximately
-3–4-minute milestone and deferred more work; the targets are not a current release hold or
+land does not satisfy either target. On 2026-11-18 the approximately
+3–4-minute milestone was accepted and further work deferred; the targets are not a current release hold or
 an instruction to continue optimizing. Preserve the equality contract if work resumes.
 
 ## What is measured already
 
-[V-EXEC] At source revision `8c9988e9c954a1b3e43b3c10bfaa7a3b3026cfeb`, the owner's
+[V-EXEC] At source revision `8c9988e9c954a1b3e43b3c10bfaa7a3b3026cfeb`, the tested
 small-continents world `3xtvum6wfb`, seed `1145823653204280659`, epoch 64, installed build
 26377361, completed generation and installation in **432.4 seconds**. The application used
 a 31-thread budget and four overlapping stage slots. This is an observed application run,
@@ -91,7 +91,7 @@ for isolated kernel replay locally; use synthetic small fixtures in committed te
 Record a controlled pre-change run before modifying the generator. Baseline the normal
 application/service path as well as the CLI so bridge/UI overhead is visible. Include the
 complete write, verification and installation path using an isolated temporary profile;
-never benchmark by replacing the owner's existing world or changing their playset.
+never benchmark by replacing existing user worlds or altering active playsets.
 
 **Deliverable:** a ranked table of exclusive costs, memory/copy costs, critical-path effects
 and candidate changes. Detailed profiling selects work; unprofiled wall-clock runs measure
@@ -220,7 +220,7 @@ An output difference is a regression to fix, not a new epoch or a reason to rege
 Measure the principal case unprofiled at least three times before and after, sequentially
 with matched settings, resource limits and background load. Report median and range, not
 only the fastest run. Keep empty-application-cache and reusable-input-cache/new-seed cases
-separate. Use fresh isolated data directories; do not clear the owner's caches or the OS page
+separate. Use fresh isolated data directories; do not clear existing application caches or the OS page
 cache. For a warm-input run, prime only the static input cache and ensure that the benchmark
 seed has no cached geography; repeat the same benchmark seed across implementations.
 Record the uncontrolled filesystem-cache limitation. Other matrix cases need a
@@ -229,9 +229,9 @@ Windows packaged execution paths and resource behavior under the existing workfl
 
 Run `uv sync --locked --group dev && make check`, the relevant installed-game reference and
 older-epoch checks, and desktop checks if its code changes. With equal world bytes, reuse
-the existing installed candidate. Build/self-test and install the completed generator hub
-with the authorized updater; record that installation in `experiments/INSTALLED.md`. Do not
-launch EU5 or request an owner game sitting to establish an offline performance improvement.
+the existing installed candidate. Build/self-test and install a local generator hub
+only when explicitly updating a local staging profile; record staging installs in `experiments/INSTALLED.md`. Do not
+launch EU5 or request a manual game session to establish an offline performance improvement.
 
 Separately expose the existing relief/land-cell substage activity in both windows and
 recalibrate progress weights and ETA from the new measurements. New visible strings, if
@@ -378,7 +378,7 @@ the packaged Windows runtime, including extreme arithmetic cases. The Windows hu
 both offscreen self-tests and is installed with all-file verification and a retained backup.
 World epochs, goldens and the product version remain unchanged.
 
-**Further optimization is deferred by the owner.** The approximately 3–4-minute practical
+**Further optimization is deferred.** The approximately 3–4-minute practical
 milestone is accepted; the 180/120-second goals have not been achieved. The earlier 201.9-second
 static-warm observation belongs to C540 and is not a measurement of this final candidate.
 Possible later work includes the society → texts → verification critical path and repeated

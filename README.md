@@ -19,7 +19,7 @@
 
 ---
 
-**Random New World (RNW)** is a standalone desktop application (Python + Rust, with a Tauri window and classic Qt fallback) focused primarily on generating the New World, and now also supporting **Africa** and **Oceania** (with **Eurasia** work in progress) while keeping any unselected continents completely vanilla.
+**Random New World (RNW)** is a standalone desktop application (Python + Rust, with a Tauri window and classic Qt fallback) focused primarily on generating the New World, and supporting **Africa** and **Oceania** (with **Eurasia** work in progress) while keeping any unselected continents completely vanilla.
 
 Each seed simulates elevation, climate zones, drainage basins, sea currents, resources, provinces, and native civilizations from scratch, compiling the result into a standard, self-contained EU5 map mod. Every world has a short shareable **World Code** and reproduces byte-for-byte on any machine running the same game build and generator version.
 
@@ -28,7 +28,7 @@ Installed RNW mods with a valid world code are detected automatically in the gen
 ![Random New World procedural generation showcase](docs/images/showcase/rnw_showcase_full.gif)
 
 > [!IMPORTANT]
-> **Compatibility:** Targets **EU5 1.4.\*** (latest verified: **1.4.9 / Steam build 26655995**). Most updates within the 1.4 branch work without needing a generator update; RNW **1.3.0** uses algorithm epoch **64**. Keep each generated map and its campaign on the exact EU5 version used to generate it, and keep its world mod.
+> **Compatibility & Versions:** Targets **EU5 1.4.\*** (latest verified: **1.4.9 / Steam build 26655995**). Latest stable release is **RNW 1.3.0** (epoch **64**); `main` is in **1.4.0 development** (pending epoch **65**). Most updates within the 1.4 branch work without needing a generator update. Keep each generated map and its campaign on the exact EU5 version used to generate it, and keep its world mod.
 
 Read [Known limitations](docs/known-limitations.md) before playing: supported game
 build, save and mod compatibility, generation requirements and known visual issues.
@@ -37,16 +37,16 @@ build, save and mod compatibility, generation requirements and known visual issu
 
 | Layer | Capabilities |
 |---|---|
-| **Continents, Landmasses & Canvas** | Independently generate **America**, **Africa** and **Oceania** in one world and one mod, each with its own presets, quick choices, whole-map sketches and custom hand-drawn outlines. Six archetypes (*Supercontinent*, *Continents*, *Small Continents*, *Archipelago*, *Scattered Islands*, *The Wall*), plus **Random**, **Total Chaos** and *Omerika* (*Keep the real Americas* option). Optional **+65% ocean expansion** (`62.5M px` canvas), regional **Normal** location sizing, and optional/required land bridges from Africa to Asia and Iberia. |
-| **Physical Geography** | Coastal cordilleras, seasonal rainfall, drainage-first river networks and hydrologically integrated lakes; locations sized and shaped by climate, terrain and rivers; natural wastelands (dunes, plateaus, hills, flat wilds, mountains) planned from terrain and climate; vanilla-calibrated continental shelves and coastlines. |
-| **Seas & Navigation** | Compact, even open-water grid with local shore and strait partitions; guaranteed natural harbors; shape-aware water naming (gulfs, straits, bays, capes) and continuous Mediterranean sea areas; dynamic ocean currents, shipping lanes, world sea-route routing, and physical-shore army strait crossings (`adjacencies.csv`). |
+| **Continents, Landmasses & Canvas** | Independently generate **America**, **Africa** and **Oceania** in one world and one mod, each with its own presets, quick choices, whole-map sketches and layered hand-drawn masks (**Paint wastelands** and **Invent a fantasy continent** on `1.4.0` dev). Six classic archetypes (*Supercontinent*, *Continents*, *Small Continents*, *Archipelago*, *Scattered Islands*, *The Wall*), plus **Fantasy continent** and per-continent **Fantasy shape** (`1.4.0` dev, [ADR 0014](docs/adr/0014-fantasy-lands.md)), **Random**, **Total Chaos**, and *Omerika* (*Keep the real Americas*). Optional **+65% ocean expansion** (`62.5M px` canvas), regional **Normal** location sizing, and optional/required land bridges from Africa to Asia and Iberia. |
+| **Physical Geography** | Coastal cordilleras, seasonal rainfall, drainage-first river networks and hydrologically integrated lakes; locations sized and shaped by climate, terrain and rivers; natural wastelands (dunes, plateaus, hills, flat wilds, mountains) planned from terrain and climate or painted explicitly (`1.4.0` dev); vanilla-calibrated continental shelves, coastal smoothing, and seamless kept-land joins. |
+| **Seas & Navigation** | Compact, relaxed open-water grid with local shore and strait partitions; guaranteed natural harbors; shape-aware water naming (gulfs, straits, bays, capes) and continuous Mediterranean sea areas; dynamic ocean currents, shipping lanes, world sea-route routing, and physical-shore army strait crossings (`adjacencies.csv`). |
 | **Political & Region Keys** | Compact, connected locations (bounded below the engine's city-grid limit), provinces, areas, and regions. Vanilla region and area keys are mapped to generated landmasses via global integer assignment based on climate, relief, and coastal similarity. |
-| **Native Societies & History** | 300-year causal prehistory simulation (1037–1337) shaping starting polities, regional power settings, starting alliances, subjects, and opinions. Plan-based population distribution, primary identity cores, Morocco and Mamluk/Damascus African start choices, and fine-grained controls for state land targets, historical turbulence, and peasant/tribesman balance. Optional **Extraordinary Peoples** spawns (*Great Empires*, *Sea Leagues*, *Highland Confederations*, *Fractured Realms*, and *Sacred Centres*). |
-| **Economy & Institutions** | Starting development matching EU5 exact rules (including river size weighting), valid initial laws and policies, harbor capacity, market hubs, road spline networks, and tech levels derived organically from local society structure. Pooled raw-material sampling and individual 0–3× placement weights for all 34 ordinary New World RGOs alongside precious resources. |
-| **Dynamic Content & L10n** | [Procedural regional stories, formable nations ladder with missions & cores, restorations of fallen realms, narrative Our History storytelling, rare resource deposits, and colonial naming](docs/content-catalog.md) (*New X*). Settle the Frontier enabled across all New World land countries. Full localization across all **11 official EU5 languages** (including script-native transliteration and grammar for RU, ZH, JA, KO, PL, DE). |
+| **Native Societies & History** | 300-year causal prehistory simulation (`1037–1337` vanilla, or `1144–1444` with **1444 — The Dawn of Discovery** on `1.4.0` dev) shaping starting polities, regional power settings, starting alliances, subjects, and opinions. Plan-based population distribution, primary identity cores, Morocco and Mamluk/Damascus African starts, optional kept African realms (**Ethiopia**, **Kilwa**, **Mali** on `1.4.0` dev), established state buildings/laws/privileges/reforms (`1.4.0` dev), and fine-grained controls for state land targets, historical turbulence, and peasant/tribesman balance. Optional **Extraordinary Peoples** spawns (*Great Empires*, *Sea Leagues*, *Highland Confederations*, *Fractured Realms*, and *Sacred Centres*). |
+| **Economy, Resources & Customization** | Starting development matching EU5 exact rules (including river size weighting), valid initial laws and policies, harbor capacity, market hubs, road spline networks, and tech levels derived organically from society structure. Pooled raw-material sampling and 0–3× placement weights across ordinary RGOs and precious resources, plus **All world resources** / non-native sliders, **Your names and marks**, and a post-generation **Edit** tab to paint resources or rename places (`1.4.0` dev). |
+| **Dynamic Content & L10n** | [Procedural regional stories, formable nations ladder with missions & cores, restorations of fallen realms, narrative Our History storytelling, rare resource deposits, and colonial naming](docs/content-catalog.md) (*New X*). Settle the Frontier enabled across New World land countries. Full localization across all **11 official EU5 languages** (including script-native transliteration and grammar for RU, ZH, JA, KO, PL, DE). |
 | **True Terra Incognita & Look** | Spoiler-free by default: generated continents remain masked in the generator preview, mod thumbnail, and EU5 country-selection map until you explicitly choose to reveal them. Optional per-continent multiplayer reveal at game start. Includes the aged-chart **Terra Incognita** window appearance alongside Dark and Light, classic Qt parity and Valve Proton Experimental support. **Ironman and Achievements are fully supported.** |
 
-The **1.3.0** update expands RNW beyond America with optional generation of Africa and Oceania (with Eurasia work in progress), alongside natural wastelands, river-first geography, compact sea cells, pooled raw materials, the Terra Incognita window theme, and EU5 1.4.9 verification. See the [1.3.0 release notes](docs/releases/1.3.0.md), the [continent generation plan](docs/continent-generation-plan.md) and the [roadmap](docs/roadmap.md) for full design and details.
+Release **1.3.0** introduced optional Africa and Oceania generation, natural wastelands, river-first geography, compact sea cells, pooled raw materials, the Terra Incognita window theme, and EU5 1.4.9 verification. Ongoing **`1.4.0` development on `main`** adds the **1444 — The Dawn of Discovery** scenario profile, the **Fantasy continent** generator ([ADR 0014](docs/adr/0014-fantasy-lands.md)), layered land editing with painted wastelands, **Your names and marks** / **Edit** tab, optional kept African realms, and established starting states. See [1.3.0 release notes](docs/releases/1.3.0.md), [Changelog](CHANGELOG.md), and the [roadmap](docs/roadmap.md).
 
 ## Screenshots
 
@@ -165,7 +165,7 @@ No Python or Rust installation is required for the [released packages](https://g
 * **Europa Universalis V (official 1.4.*, latest verified: 1.4.9 / Steam build 26655995)** installed via Steam (Windows or Linux/Proton). Across the Pillars is optional.
 * **Python 3.12+** and **[uv](https://docs.astral.sh/uv/)**.
 * Stable **Rust** toolchain ([rustup](https://rustup.rs/)) to compile the native extension.
-* **Node.js 20+** (only needed when building the Tauri desktop window from source).
+* **Node.js 20.19+ / 22+** (only needed when building the Tauri desktop window from source).
 * **~8 GB of free RAM** during world compilation.
 
 #### Launch the GUI
@@ -173,12 +173,17 @@ No Python or Rust installation is required for the [released packages](https://g
 ```sh
 git clone https://github.com/Sir-Starch/eu5-random-new-world.git
 cd eu5-random-new-world
-uv sync --locked --group dev     # compiles the Rust core extension automatically
-uv run rnw gui                   # opens the window (--classic: the Qt window)
+uv sync --locked --group dev     # compiles the Rust core extension and includes the classic Qt window
+uv run rnw gui                   # opens the window (--classic: force the Qt window)
 
 ```
 
-The application detects your EU5 installation and user profile automatically (custom paths can be configured in *Settings*). To build the Tauri desktop window from source, run `make desktop` (requires Node.js and system WebKitGTK / WebView2 development packages). Without a local desktop build, `uv run rnw gui` opens the classic Qt window as a fallback.
+The application detects your EU5 installation and user profile automatically (custom paths can be configured in *Settings*). Without a compiled Tauri window executable, `uv run rnw gui` opens the classic Qt fallback window automatically. To build and test the Tauri desktop window (`desktop/`) from source (requires Node.js and system WebKitGTK / WebView2 development libraries):
+
+```sh
+make desktop                     # runs Svelte/TypeScript checks, Vitest, Vite build, and Tauri Rust checks
+cd desktop && npm ci && npx tauri build --no-bundle --ci
+```
 
 #### Command-Line Interface (CLI)
 
@@ -229,10 +234,11 @@ EU5_GAME_DIR=/path/to/eu5 uv run pytest -q tests/test_local_install.py
 
 ## Contributing
 
-Contributions, bug reports, and pull requests are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
+Contributions, bug reports, forks, and pull requests are welcome! Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening a PR.
 
+* **Fork & PR workflow:** Work on a topic branch in your fork, sign off commits (`git commit -s`), and run `make check` before opening a pull request against `main`.
 * **Strict clean-room rule:** Never commit proprietary game files or data extracted from an EU5 installation into this repository.
-* **Architectural invariants:** See [AGENTS.md](AGENTS.md) for engineering rules, verification evidence labels (`[V-EXEC]`, `[V-GAME]`), and coding guidelines.
+* **Architectural invariants:** See [AGENTS.md](AGENTS.md) for repository-wide engineering invariants and evidence conventions (`[V-EXEC]`, `[V-GAME]`).
 
 ## License & Legal
 

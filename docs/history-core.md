@@ -751,7 +751,7 @@ nonmetadata files. The held-out acceptance record fails S4 sweep, S5 and S7, so
 the 1.2.0 candidate does not pass H7. No profile install, hub replacement,
 playset change or EU5 session occurred. The held-out results remain validation
 data; further policy fitting requires a newly defined calibration/validation
-cycle or an owner decision that changes the acceptance thresholds.
+cycle or a design decision changing the acceptance thresholds.
 
 ## Audit redesign (R1–R5, 2026-11-05)
 
@@ -833,11 +833,11 @@ The held-out evaluation passes 12 of 14 checks: Q1 fails on fractured-region sha
 scale; its Q1-scale diagnostic is 66.7%. No knob or threshold changed after the run. Per the
 runbook, stop before step 5 pending the further decision required by plan D28. Full results are
 in the [calibration report](research/history-120-calibration.md#r6-held-out-run-2026-11-07).
-**Decision D32 (owner, 2026-11-07):** another round. Seeds 1005–1008 become development
+**Decision D32 (2026-11-07):** another round. Seeds 1005–1008 become development
 (72 worlds), mechanisms are fixed toward the stated development targets, and new held-out
 seeds 1009–1012 are frozen and run once ([plan D32](history-plan.md#21-independent-audit-and-redesign-2026-11-05)).
 Steps 2–4 repeat on the new freeze; the seeds named in them read 1009–1012 from then on.
-**Decision D34 (owner, 2026-11-07):** the statistical checks Q1–Q13 are reported diagnostics, not
+**Decision D34 (2026-11-07):** the statistical checks Q1–Q13 are reported diagnostics, not
 release holds; variety and working sliders are the goals; `UNREST_SLOPE` is back to 350. The runbook
 continues from step 5 ([plan D34](history-plan.md#213-decisions)).
 **Step 5 so far (2026-11-08, source `94bf99b`):** S8 (median −17.3%), S9 (−362 MiB), S10 (1.7 s, thin),
@@ -845,13 +845,13 @@ S11 (570,564 bytes) and the reference reproduction (884 files, `79dbf588`) pass;
 `make desktop` pass ([measurements](research/history-120-calibration.md#d34-checks-inform-they-do-not-gate-2026-11-07)).
 Candidate I is installed and hub 1.2.0 is updated ([INSTALLED](../experiments/INSTALLED.md)).
 Step 6 ran the W2 cells on continents 42 and on a painted land image only (the preset × seed sweep
-was dropped, see [roadmap W2](roadmap.md#workshop-feedback-in-120)); both pass. The owner's sitting remains.
+was dropped, see [roadmap W2](roadmap.md#workshop-feedback-in-120)); both pass. Manual in-game verification remains.
 **Status after D33, 2026-11-07:** the held-out run on seeds 1009–1012 (freeze `1f6bc79`, source
 SHA-256 `b0ff59fd…6959e`) passed 11 of 14 checks; Q1 and Q9 pass now, Q4 (one seeded highland
 confederation not realized), Q5 (one `state_locations` pair) and Q7 (Varied ratio 0.667) fail. No
 change followed the run. Per step 4 the runbook stops before step 5 pending plan D28; the seeds
 are used. Results: [calibration report](research/history-120-calibration.md#d33-held-out-run-2026-11-07).
-**Decision D33 (agent under the owner's delegation, 2026-11-07, before any capture of 1009–1012):**
+**Decision D33 (2026-11-07, before any capture of 1009–1012):**
 fractured is tested before rival powers; Q5's turbulence order is read pooled over the seed set;
 `ORDINARY_LORD_POWER` 6 and `UNREST_SLOPE` 450. All fourteen checks pass on the 72 development
 worlds ([plan D33](history-plan.md#213-decisions),
@@ -902,8 +902,8 @@ bounded workers (ADR 0006). Check the installed build first; nothing launches EU
    (`h7/timed_heldout_c488.py`, adapted to the frozen source). Then: the reference
    reproduction (`RNW_REPRODUCE=1`), `make check` and `make desktop`, packages and
    self-tests. Render the `countries` atlas layer of every held-out world into a
-   local contact sheet and review it against Q1–Q2. Install the candidate as AGENTS
-   describes and prepare the owner's fifteen-minute sitting: the checks of
+   local contact sheet and review it against Q1–Q2. Install the candidate into a temporary/test
+   folder and prepare a fifteen-minute verification session: the checks of
    [plan §18](history-plan.md#18-acceptance-criteria), each with its console line
    (the formable's tag for the formation, a country of its ladder to look from).
 6. **W2 version matrix** ([roadmap W2](roadmap.md#workshop-feedback-in-120)), run with the
@@ -918,19 +918,19 @@ bounded workers (ADR 0006). Check the installed build first; nothing launches EU
    delete the cell's `.done` and rerun. The classic window shares the controller and is
    covered by `tests/test_window.py`; no live Qt matrix is run.
 7. **W6 reveal** ([roadmap W6](roadmap.md#workshop-feedback-in-120)). The candidate that step 5
-   installs for the owner's sitting is made with the setting on: the same settings with
+   installs for the verification session is made with the setting on: the same settings with
    `new_world.reveal_at_start` = 1 (for example `rnw world-code --preset P --seed S --settings F`
    with `F` holding `{"schema":1,"new_world":{"reveal_at_start":1}}`; the world's id follows its
-   code, so it is a folder of its own). Before the sitting, check the written
+   code, so it is a folder of its own). Before launching EU5, check the written
    `in_game/common/on_action/rnw_reveal.txt` against the candidate's `definitions.txt` (the export
    already refuses a difference) and that no other mod of the profile defines
-   `on_game_started_after_lobby` with an `effect`. The last check of the sitting is that the whole
+   `on_game_started_after_lobby` with an `effect`. The last check is that the whole
    New World, sea included, is visible from the first day without fog for the country played
-   (not for the computer's countries: C519); read `debug.log` for any line naming `rnw_reveal.txt`. A failure cuts W6 and turns the setting off, with no further sitting.
-8. **W7 frontier** ([roadmap W7](roadmap.md#workshop-feedback-in-120)). Before the sitting,
+   (not for the computer's countries: C519); read `debug.log` for any line naming `rnw_reveal.txt`. A failure cuts W6 and turns the setting off without delaying release.
+8. **W7 frontier** ([roadmap W7](roadmap.md#workshop-feedback-in-120)). Before the session,
    pick from the candidate's `10_countries.txt` a land country whose capital lies in a region
    the vanilla gate leaves out (Canada, the Caribbean, Mesoamerica or the West Coast) and has
-   unowned land beside it. In the sitting, played as that country, its advances list
+   unowned land beside it. In-game, played as that country, its advances list
    *Settle the Frontier* and, once it is researched, the cabinet offers the action with a
    bordering province to pick; read `error.log` for lines naming
    `3_cabinet_actions_unlocks.txt`.

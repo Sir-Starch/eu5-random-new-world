@@ -1,6 +1,6 @@
 # ADR 0003: Product releases and algorithm epochs
 
-**Status:** Accepted 2026-10-19; revised 2026-10-28 at the owner's request for 1.0.0.
+**Status:** Accepted 2026-10-19; revised 2026-10-28 for 1.0.0.
 This revision replaces the rule that every output-changing commit raises PATCH.
 
 ## One product version
@@ -77,7 +77,7 @@ require a product release. If a shipped package itself must be corrected, use PA
   from its full SHA; a failed candidate does not consume a stable version. After
   acceptance, the local tag is `vMAJOR.MINOR.PATCH` on exactly that clean commit.
   A stable tag is immutable: fixes after tagging use another version/tag. Publication of the reviewed artifacts remains an
-  explicit owner action; a merge or tag never publishes automatically.
+  explicit maintainer action; a merge or tag never publishes automatically.
 - **Hotfixes** branch from the affected stable tag, take the next unused PATCH
   on that supported line, run the same gates, and bring the fix back to `main`.
   Never lower `main`'s target or move an existing tag to make a hotfix.

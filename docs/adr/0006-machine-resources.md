@@ -1,6 +1,6 @@
 # ADR 0006: The export reads the machine and bounds its memory
 
-**Status:** Accepted 2026-10-21 (owner direction: the generator must not cause problems for any player, its kernels must adapt to the machine, and its memory must suit EU5's requirements rather than a calculator's).
+**Status:** Accepted 2026-10-21 (design direction: the generator must remain stable across player hardware, adapt kernels to the machine, and stay well within EU5's memory envelope).
 
 ## Context
 

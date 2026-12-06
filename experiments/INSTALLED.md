@@ -1,10 +1,11 @@
 # Installation history
 
-These are dated installation, replacement and removal records, not a declaration
-that every listed folder still exists. Inspect the filesystem for current state;
-an old removal command is not an instruction to delete anything now. Current hub
-identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
-actual Workshop download and separate local library were checked in C441.
+These are dated local staging, replacement and removal records from development
+sessions, not a declaration that every listed folder still exists. Inspect the filesystem for
+current state; an old removal command is not an instruction to delete anything now. External
+pull requests and forks should leave this file untouched. Current hub identity is
+`sirstarch.randomnewworld` in local folder `rnw_exp_hub` (historically verified against
+Workshop download and a separate local library).
 
 2026-12-06, **Established state laws, privileges, reforms and holdings** (pending epoch 65, C552).
 [V-EXEC] Installed `rnw_exp_world_dcb4hv6zjv` for EU5 1.4.9 / Steam build 26655995

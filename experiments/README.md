@@ -1,6 +1,6 @@
 # Experiments
 
-This directory is the historical evidence archive. Each numbered experiment records one question about EU5 in the running game or offline: its setup, the game build, the result with evidence labels, and how to remove whatever it installed. Experiments are numbered in the order they were planned. Numbers without a folder (016–018, 020) have no record. Installed test mods are listed in [INSTALLED.md](INSTALLED.md).
+This directory is the historical evidence archive. Each numbered experiment records one question about EU5 in the running game or offline: its setup, the game build, the result with evidence labels, and how to remove whatever it installed. Experiments are numbered in the order they were planned. Numbers without a folder (016–018, 020) have no record. Maintainer local test installs are listed in [INSTALLED.md](INSTALLED.md) (contributor PRs should leave `INSTALLED.md` untouched).
 
 An installed world must also have its full application library and recovery receipt, not
 just the game mod: use the application's generation/install flow or `recovery.write`, and
@@ -11,10 +11,10 @@ they are not current tasks or release holds. Do not execute the archive as a
 checklist. Consult later fixes, [current architecture](../docs/architecture.md)
 and [testing](../docs/testing.md) before reusing a protocol.
 
-New game experiments are owner-run only, short and batched, with logs read
-afterwards. Use a normal generated world, never a standalone probe or companion
-mod. Archived probe records explain earlier investigations; they grant no current
-authorization to create or install one.
+New interactive game experiments require a manual player session and should be short and batched,
+with logs read afterwards. Use a normal generated world, never a standalone probe or companion mod.
+Archived probe records explain earlier investigations; they grant no current authorization to create
+or install one.
 
 | # | Experiment |
 |---|---|
@@ -67,13 +67,13 @@ authorization to create or install one.
 
 - [051 — Continuous map wrap](051-wrap-continuity/README.md): remove the mandatory seam strait, continue terrain/water sampling and roads across the map edges; 0.12.2, epoch 32; offline verification, no game launch.
 
-- [052 — Physical seam and coast teeth](052-physical-seam-and-coasts/README.md): exact owner-world regression, precise noise interpolation and periodic terrain placements; 0.12.3, epoch 33, offline candidate.
+- [052 — Physical seam and coast teeth](052-physical-seam-and-coasts/README.md): target-world regression, precise noise interpolation and periodic terrain placements; 0.12.3, epoch 33, offline candidate.
 
-- [053 — TR46 long observer campaign](053-tr46-observer/README.md): retrospective documentation only; all seven owner problems, twelve log diagnostic groups and an exhaustive catalog; 0.12.3 / EU5 1.4.4, no new launch or fix.
+- [053 — TR46 long observer campaign](053-tr46-observer/README.md): retrospective documentation only; all seven reported campaign issues, twelve log diagnostic groups and an exhaustive catalog; 0.12.3 / EU5 1.4.4, no new launch or fix.
 
 - [054 — Removed coast footprint](054-tr46-coast-footprint/README.md): vanilla Alaska crosses the raster edges; treaty direction is wrap-aware; 0.12.4 / epoch 34 rebuilds the offshore visual support left beside removed Alaska, with exact TR46 read-back and retained-land checks.
 
-- [055 — Wrapped river raster](055-wrap-river-raster/README.md): owner retains full mainland wrap; planar river starts/joins preserve the continuous network and remove the written-data cause of TR46’s missing-source errors; 0.12.5, epoch 35.
+- [055 — Wrapped river raster](055-wrap-river-raster/README.md): keeps full mainland wrap; planar river starts/joins preserve the continuous network and remove the written-data cause of TR46’s missing-source errors; 0.12.5, epoch 35.
 
 - [056 — Primary terrain wrap](056-primary-terrain-wrap/README.md): extend the primary edge sources across the boundary, preserve interior samples, replace outside-only duplicates and retain full mainland wrap; 0.12.6 / epoch 36, rendered seam still unobserved.
 
@@ -89,7 +89,7 @@ authorization to create or install one.
 
 - [062 — Tordesillas](062-tordesillas/README.md): continuous New World longitude axis across the raster seam, situation comparison and distribution rewrites, candidate QW6O, 0.12.9 / epoch 39.
 
-- [063 — Visual wrap and relief acceptance](063-visual-wrap-and-relief-acceptance/README.md): owner in-game visual review confirms seam absence and improved mountain relief; all completed work accepted; product version rises to 0.13.0, epoch 39.
+- [063 — Visual wrap and relief acceptance](063-visual-wrap-and-relief-acceptance/README.md): in-game visual review confirms seam absence and improved mountain relief; completed work accepted; product version rises to 0.13.0, epoch 39.
 
 - [064 — Ocean course ends](064-ocean-course-ends/README.md): reconstruct 657Q's interrupted Ruaziasleir lane, complete ocean tips before folding closed zones, and independently reject reachable dead ends; 0.13.2 / epoch 41.
 
@@ -105,6 +105,10 @@ authorization to create or install one.
 
 - [070 — Known lands](070-known-lands/README.md): outlines of four famous fantasy lands cut out of map pictures as starting points for the land editor; 1.2.2 (unreleased).
 
-- [072 — Fantasy land masks](072-fantasy-landmasks/README.md): the owner's 575 fantasy-continent masks as local training data (not tracked), manifest, measurements and the decision why; the data of the [fantasy land plan](../docs/fantasy-land-plan.md).
+- [072 — Fantasy land masks](072-fantasy-landmasks/README.md): 575 curated fantasy-continent masks used as local training data (not tracked), manifest, measurements and selection rationale for the [fantasy land plan](../docs/fantasy-land-plan.md).
 
-- [073 — Fantasy-mask harness](073-fantasy-harness/README.md): how a generator of fantasy masks is judged (register of detectors with real-vs-real bands, novelty, classifier two-sample tests, motif sheets and the owner's 16 picked motifs as four rows: fjord trees, winding cracks, island arcs, swept arms) and the baselines that pass phase 1's gate; offline, GPU.
+- [073 — Fantasy-mask harness](073-fantasy-harness/README.md): evaluation harness for generated fantasy masks (register of detectors with real-vs-real bands, novelty, classifier two-sample tests, motif sheets and 16 selected reference motifs across fjord trees, winding cracks, island arcs and swept arms) and the baselines that pass phase 1's gate; offline, GPU.
+
+- [074 — Fantasy learning curve](074-fantasy-learning-curve/README.md): phase 2 of the [fantasy land plan](../docs/fantasy-land-plan.md), testing coarse-level (`base64`, `up128`) learning curves across nested subsets of the mask dataset; offline, GPU.
+
+- [075 — Fantasy cascade](075-fantasy-cascade/README.md): five-stage flow-matching cascade (`base64` through `native` 1254 px) trained on all 620 masks of the dataset for the generator and land editor; offline, GPU.

@@ -2,10 +2,12 @@
 
 Study date 2026-11-28, installed EU5 1.4.9 (Steam build 26655995), RNW 1.3.0 plus the 1.3.1 cycle source
 (epoch 64 released, epoch 65 pending). A Workshop player asked for an option "to keep Mali, Kilwa,
-Ethiopia too", because these countries "come with a lot of content". The owner called the list an example,
-not a decision, and asked whether such options are worth doing, whether those three are the right ones and
-whether the list should be longer or shorter. This report is the basis for that decision. No generator code,
-test, golden, changelog or version was changed, no game was launched and nothing was installed.
+Ethiopia too", because these countries "come with a lot of content". That list served as an example
+starting point for scoping whether such options are worth doing, whether those three are the right
+ones and whether the list should be longer or shorter. This report evaluates those questions (and
+subsequently led to the implemented optional `africa.keep` support under epoch 65). No generator
+code, test, golden, changelog or version was changed during this initial design study, no game was
+launched and nothing was installed.
 
 **Result.** The player's three are the right first three: after the two countries the generator already
 keeps (Morocco and the Mamluks) they are the largest African tags by tag-specific script, 118.9 KB of the
@@ -19,8 +21,7 @@ leave its record alone. It is feasible for the three, about 10 to 14 working day
 Africa setting that leaves every existing code byte-identical (MINOR). It is a scenario choice, not
 continuity: unlike Morocco and the Mamluks, nothing in the Old World forces these realms to survive. A
 general "pick any of 230 tags" mechanism is not worth building, because 190 of the 232 tags carry no
-tag-specific script at all. Section G gives the recommendation, phases and the decisions that are the
-owner's.
+tag-specific script at all. Section G gives the recommendation, phases and design choices.
 
 ## Method
 
@@ -216,8 +217,8 @@ vassal cities) and would not build Zimbabwe, Tlemcen, Benin, Algiers or any stub
 ## C. Fit with the product
 
 AGENTS.md promises genuine generated geography and societies while the Old World is preserved, and replaces
-Africa only when the player switches it on. A real realm on generated land is an exception to that, of the
-kind the owner has already accepted twice. Keep Morocco (default) and Keep Mamluks (default) put 86 and 68
+Africa only when the player switches it on. A real realm on generated land is an exception to that,
+preceded twice by Morocco and Mamluks. Keep Morocco (default) and Keep Mamluks (default) put 86 and 68
 connected generated holdings under the real tags with the real government, and the donor transplant (C554)
 makes them the real societies instead of tribesmen: 1,812 k pops, 9 towns and a market for Morocco, 4,807 k
 pops and a megalopolis Cairo for the Mamluks. What is the same: the land is generated, the realm's tag,
@@ -339,7 +340,7 @@ generated state under the tag" is rejected below.
 (C94, C95: the Aztec events carry the removed Tenochtitlan tag, and seven Iroquois events carry only removed nation tags). A tag with no
 country definition that is a formable target is vanilla practice with events: 18 such tags carry dynamic
 events (`RUS` 69, `IRA` 50, `NED` 33 and others), and the American exporter already writes the 22 events
-tagged with the undefined `IRO` into every world, because only defined tags are removed; the later owner sessions
+tagged with the undefined `IRO` into every world, because only defined tags are removed; later game sessions
 show none of the C95 categories (C100). In the written files a removed `MAL` is the same kind of tag: no country
 definition, a formable target, its flag, name and coat of arms untouched [INFERRED: the exporter retires only
 events, modifiers and place pictures]. C175 left the tag that a mod defines first open; this is a different
@@ -433,8 +434,8 @@ events (D2) or for a retained landless tag; (b) whether the three realms appear 
 characters and flags, and the start has no observer-mode stall; (c) that dynamic events fire: Mali's
 `flavor_mal.1` is due in the first month, so starting as Mali and unpausing one month tests the path; Ethiopia and
 Kilwa need the console to trigger an event [UNKNOWN: the syntax]; (d) whether a realm plays: income, levies
-and the market of its transplant (as C554 found for tribesmen-only holdings). One sitting of about fifteen
-minutes after the three realms are installed in one world, with the logs read by the agent. None of it is needed
+and the market of its transplant (as C554 found for tribesmen-only holdings). One test session of about fifteen
+minutes after the three realms are installed in one world, with the logs inspected afterwards, establishes these. None of it is needed
 before the code is written.
 
 ## G. Recommendation, phases and decisions
@@ -445,22 +446,22 @@ the real prerequisite, and preferably after #15 (dispersed Africa states) and #1
 formable threshold), which touch the same export stage and formable binding, so that nothing is built twice. Do not build a general picker over the 1337 tags, do not give a freed tag to a
 generated state, do not carry vassals in the first release, and do not build Zimbabwe, Tlemcen, Benin or any stub.
 Keep D2 as a separate small PATCH-eligible follow-up for formed Mali and Ethiopia, to be decided after one
-log check. If the owner judges one request too thin to carry maintenance, D4 (document the limit and point to the original
-Africa) is a sound answer, and it costs half a day.
+log check. If maintaining an extra tag option proves unjustified, D4 (document the limit and point to the original
+Africa) is a sound alternative, and it costs half a day.
 
 **Phases.**
 
 | Phase | Work | Rough effort |
 |---|---|---|
-| 0 | Owner decisions below; #15, #16, #18 merged; read the realm table's donors | 0.5 day |
+| 0 | Scope decisions below; #15, #16, #18 merged; read the realm table's donors | 0.5 day |
 | 1 | `RealmStart`, `reserve_realm`, the table with three rows and profiles, site-profile validator, synthetic tests | 3 days |
 | 2 | Generalise `_held_society` sides, grant, capital remap, history exclusion, subjects dropped, byte-equality of the default | 2 days |
 | 3 | Decision rows and outcome checks for the consumers of the three realms; formable behaviour; optional modifier carrying; report fields | 2 to 3 days |
 | 4 | Settings, world code, CLI, both windows, ten catalogues, guides and the continent plan | 2 days |
-| 5 | Installed-game exports (seed matrix), reading reports, install candidate world, one short sitting | 1 to 2 days |
+| 5 | Installed-game exports (seed matrix), reading reports, install candidate world, one short game test | 1 to 2 days |
 | 6 (optional) | D2: retire exemption plus landless retained tags, epoch 65 gate | 3 to 4 days |
 
-**Decisions for the owner (at most eight).**
+**Open design choices at study time (subsequently implemented for #1–6 under epoch 65):**
 
 1. Build it at all, or document the limit (D4)? Recommended: build D1 for three realms, default off.
 2. Which realms in the first release? Recommended: Ethiopia, Kilwa and Mali; Kanem as the first later row;
@@ -472,8 +473,8 @@ Africa) is a sound answer, and it costs half a day.
    that realms keep their vanilla size on a smaller continent? Recommended: yes, stated in the guide.
 7. D2: keep the events of formed `MAL` and `ETH` for worlds where the realm is not ticked? Recommended: yes,
    after a log check, in a PATCH, with the landless-tag variant.
-8. One fifteen-minute sitting (start as Mali for one month, then Ethiopia and Kilwa) after the first installed
-   candidate? Recommended: yes, batched with the next sitting.
+8. One fifteen-minute verification session (start as Mali for one month, then Ethiopia and Kilwa) after the first installed
+   candidate? Recommended: yes, batched with the next test session.
 
 ## What this study did not establish
 

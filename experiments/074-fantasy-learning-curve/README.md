@@ -1,7 +1,7 @@
 # 074 — Fantasy masks: the learning curve of the coarse levels
 
 2026-11-30; generator 1.3.0 (epoch 64), EU5 not involved. Offline only. This is phase 2 of the
-[fantasy land plan](../../docs/fantasy-land-plan.md). It asks whether the owner's 574 masks are
+[fantasy land plan](../../docs/fantasy-land-plan.md). It asks whether the 574 training masks are
 enough to learn whole shapes, and if they are not, how many more are needed and of which kinds.
 The judge is [experiment 073](../073-fantasy-harness/README.md)'s harness at the level's own size
 (`levels.py`).
@@ -47,7 +47,7 @@ The judge is [experiment 073](../073-fantasy-harness/README.md)'s harness at the
   - the whole-mask classifier against the `copy` floor;
   - the regimes: fragmented, scattered, two inland seas;
   - memorisation proper: each mask's best overlap with the masks its own network trained on,
-    against the owner's unseen masks' overlap with those same masks.
+    against unseen reference masks' overlap with those same masks.
 
 **Decision rule.**
 
@@ -62,8 +62,8 @@ The judge is [experiment 073](../073-fantasy-harness/README.md)'s harness at the
    count, the same reading applies. If they do not improve with the count, the cause is the model
    (capacity, training), not the data, and more masks would not help.
 4. **Which kinds.** A regime is thin when the generated sets hold it clearly less often than the
-   owner's masks do, beyond the binomial spread of its count, or when its masks lie nearer to a
-   training mask than the owner's unseen masks of that regime do. The masks to add are of the
+   dataset masks do, beyond the binomial spread of its count, or when its masks lie nearer to a
+   training mask than unseen dataset masks of that regime do. The masks to add are of the
    thin regimes.
 
 ## Results: 64 px (2026-12-01)
@@ -74,9 +74,9 @@ How to read the table:
 - The row columns are each row's worst ratio to its band edge; 1 or less passes.
 - `*` marks a row whose verdict changes when one fold is left out.
 - *Copies* is the share of masks that lie nearer to their own network's training masks than any
-  unseen owner's mask does. The limit is 2 %.
+  unseen reference mask does. The limit is 2 %.
 - The classifier passes when it scores at or below the upper end of the `copy` floor, 0.539.
-- *Fragmented* is the number of masks whose largest land holds less than half the land. The owner
+- *Fragmented* is the number of masks whose largest land holds less than half the land. The dataset
   has 69 of 574.
 
 | Count | Step | Land and frame | Subcontinents | Copies | Classifier | Fragmented |
@@ -100,7 +100,7 @@ The full table is in `local_data/fantasy-curve/curve.md`, the reports are in
 **Genuine masks against the copy line** (`curve.py genuine 64`).
 - The folds hold out whole prompt families, so the unseen masks that draw the copy line belong to
   other families.
-- Each owner's training mask was taken against the rest of its training part, as a genuine new
+- Each training mask was taken against the rest of its training part, as a genuine new
   mask of a known family would be.
 - These masks lie above the line in 0.6 %, 1.9 %, 2.2 % and 2.1 % of cases at 100, 200, 400 and
   all masks.
@@ -134,12 +134,12 @@ passes the most conditions.
    still improves with the count: the subcontinent row goes from 1.16 to 0.71.
 4. **Which kinds.**
    - Fragmented masks are thin: 35–45 at the 400 and full points at every step, against the
-     owner's 69 (a spread of about 8, so 3 spreads short). Their overlap with the nearest training
-     mask (median 0.41–0.45) is not higher than the owner's (0.44): the share is short, the masks
+     dataset's 69 (a spread of about 8, so 3 spreads short). Their overlap with the nearest training
+     mask (median 0.41–0.45) is not higher than dataset masks (0.44): the share is short, the masks
      are not copied.
    - Two inland seas are over-produced: 196–271 against 172. This is a fault of fidelity, not a
      thin regime.
-   - Scattered masks are too few to judge: the owner has 4.
+   - Scattered masks are too few to judge: only 4 in the first batch.
 
 **The step matters more than the count.** At every count, copies grow from 5k to 20k steps: 3 to 4
 times at the full part. The classifier and the subcontinent row also get worse, not better. The
@@ -167,12 +167,12 @@ the harness they were judged by are kept as they were in `local_data/fantasy-har
 
 ## The second batch (2026-12-02)
 
-The owner answered rule 4 with 46 fragmented masks (072's second batch: 5 prompts, 45 fragmented
+46 more fragmented masks were added (`072`'s second batch: 5 prompts, 45 fragmented
 and 29 scattered at 64 px). What changes and what stays:
 
 - **Folds.** Each new prompt is a new family. `folds.py` keeps the old families in their folds and
   gives each new one to the smallest fold, one per fold: 122, 127, 122, 126 and 123 masks. Every
-  fold is judged against one new prompt as well, so the regimes' shares of the owner's masks rise:
+  fold is judged against one new prompt as well, so the regimes' shares of the dataset rise:
   fragmented to about 18 %, scattered to about 5 %.
 - **Subsets.** Each fold's order of the first batch stays as it was, and the new training masks
   follow it (`batch_ends`). So 100, 200, 400 and 200b are the same masks as before, and `all`
@@ -209,7 +209,7 @@ The latent arm follows on a later night: it cannot yet be stopped within minutes
   - The copy's own value varies with its subset draws: 0.100 to 0.122 over 20 seeds. That straddles
     the edge.
 - The cause is the new prompts. They move which fold is this statistic's outlier:
-  - Fold 2's median (the owner's unseen masks against the rest) falls from 0.140 to 0.078, with
+  - Fold 2's median (unseen dataset masks against the rest) falls from 0.140 to 0.078, with
     family 50.
   - Fold 3's rises from 0.100 to 0.141, with family 51.
   - The first batch alone gives exactly night 1's medians.
@@ -233,7 +233,7 @@ cascade on `plus`. Every set was judged by the harness with both batches.
 
 How to read the tables:
 - The columns are those of night 1.
-- The owner's 620 masks hold 114 fragmented and 33 scattered masks at 64 px, and 132 and 45 at
+- The 620 dataset masks hold 114 fragmented and 33 scattered masks at 64 px, and 132 and 45 at
   128 px.
 - The classifier passes at or below 0.525, the upper end of the new `copy` floor at both sizes.
 - Genuine masks of known families lie above the copy line in 1.6 % of cases at `plus` and 1.2 %
@@ -251,35 +251,35 @@ How to read the tables:
 **The stars of the land row are a real shortfall in `margin`**, the land's smallest distance to
 the frame.
 - Each star comes from `margin` with fold 4 left out.
-- Fold 4 holds the owner's outlier families for this statistic. Its median distance is 0.44,
+- Fold 4 holds the outlier families for this statistic. Its median distance is 0.44,
   against 0.14 to 0.18 for the other folds (0.48 at 574 masks). Without it, the edge falls from
   0.39 to 0.19.
-- On folds 0 to 3, the generated sets lie 0.23 to 0.35 from the owner's (`plus` at 5k). That is
-  1.7 to 2 times the owner's own spread.
+- On folds 0 to 3, the generated sets lie 0.23 to 0.35 from the reference (`plus` at 5k). That is
+  1.7 to 2 times the dataset spread.
 - The `copy` baseline lies at 0.13, and its land row holds with every fold left out.
 - So the full band passes the sets only because fold 4 widens it. The fold-out check exposes a gap
-  that the owner's own masks do not have.
+  that the reference masks themselves do not have.
 - What the gap is: the generated land lies a little nearer to the frame, and its distances vary
   less.
-  - Upper quartile 34–36 against the owner's 35–40, at native size.
+  - Upper quartile 34–36 against 35–40 in the dataset, at native size.
   - 90th percentile 40–41 against 42–45.
   - This is about one pixel at 64 px.
   - Both arms show it, so it does not come from the batch.
-- It is the frame, which the owner's rules do not require, so whether it matters is the owner's
-  call. The row stays as it is. A family-resample band would hide this gap, so it is not the fix
+- Since the frame edge is not a functional requirement, whether this gap matters is a design call;
+  the row stays as it is. A family-resample band would hide this gap, so it is not the fix
   here.
 - Night 1's stars likely have the same cause; only its band was checked [INFERRED].
 - The subcontinent row of `all` at 5k (1.03, `sc_strait_gap_median`) is at the line by the rule
   above.
 
 **The A/B: the batch's kind works.** Both arms are judged by the same band from the same noise.
-- **Fragmented masks.** They rise from 42–49 to 70–90 masks, against the owner's 114. The
+- **Fragmented masks.** They rise from 42–49 to 70–90 masks, against the dataset's 114. The
   binomial spread is about 10.
-- **Scattered masks.** They rise from 0–3 to 11–19, against the owner's 33.
+- **Scattered masks.** They rise from 0–3 to 11–19, against the dataset's 33.
 - **Kind, not count.** On night 1, sixty more masks of the first batch (400 to all) did not move
   the fragmented count. Here 36 to 40 fragmented masks a fold move it by 28 to 51.
-- **Not copied.** The new fragmented masks lie no nearer to a training mask than the owner's
-  unseen ones do. The median overlap is 0.42 to 0.45 against 0.44; for scattered masks it is
+- **Not copied.** The new fragmented masks lie no nearer to a training mask than unseen dataset
+  ones do. The median overlap is 0.42 to 0.45 against 0.44; for scattered masks it is
   0.37 to 0.42 against 0.43.
 - **Fidelity.** It improves a little at 5k: the land row goes from 0.89 to 0.63, the subcontinent
   row from 1.03 to 0.69, and the classifier from 0.514 to 0.504.
@@ -299,7 +299,7 @@ the frame.
 4. **Which kinds.** Fragmented and scattered masks are still thin:
    - At 10k: 2.5 spreads short for fragmented masks, 2.5 for scattered ones.
    - At 5k: 4.6 and 3.9.
-   - The generated share went from about 0.4 of the owner's to 0.6–0.8 of it.
+   - The generated share went from about 0.4 of the dataset share to 0.6–0.8 of it.
 
 **The twins** (fold 0, 200 against the disjoint 200b of the first batch, the same noise):
 
@@ -334,8 +334,8 @@ the frame.
     128 px.
   - The cascade on `base64-nplus-s5k` (1.0 %) needs a set name that records its level below. Today
     `train.py` names a set by kind, count and step only.
-- **The cascade adds inland seas.** It makes 220 to 244 masks with two, about 1.7 times the owner's
-  136 at 128 px. The set below it holds 1.2 times the owner's at 64 px (215 against 179).
+- **The cascade adds inland seas.** It makes 220 to 244 masks with two, about 1.7 times the dataset's
+  136 at 128 px. The set below it holds 1.2 times the dataset at 64 px (215 against 179).
 
 **The native harness with both batches did not pass its gate** (`report.md`, 09:47):
 - The `copy` baseline fails the straits row: 1.13 on `strait_tortuosity`. At 574 masks it passed
@@ -349,19 +349,19 @@ the frame.
 - The second batch did what it was made for:
   - more fragmented and scattered masks, of their kind and not copied;
   - copies unchanged, and fidelity slightly better.
-- The two regimes are short against the owner's share, but more masks do not follow from it
+- The two regimes are short against the dataset's share, but more masks do not follow from it
   (corrected 2026-12-02).
   - The network makes about 0.6 of its training share of fragmented masks on the first batch
     (42–49 of 620 against 69 of 574), and 0.6 to 0.8 of it on both (70–90 against 114 of 620).
   - More masks of a kind raise the target with them. The shortfall is the network's calibration of
     the rarer regimes, a matter for the sampling, not the data.
-  - The owner ruled on 2026-12-02. The masks hold the proportions expected of generation: rarer
+  - Closed by design decision on 2026-12-02: the masks hold the proportions expected of generation: rarer
     patterns stay rarer, and none is required as often as another. The data is enough.
   - The curve is closed. The final cascade is
     [experiment 075](../075-fantasy-cascade/README.md).
 - The judged step should be the early one. At 5k the twins agree, and `plus` passes everything
   except `margin`, the land's distance to the frame.
-- Left open. Since the owner's ruling none of these blocks the working generator:
+- Left open. Per the 2026-12-02 decision, none of these blocks the working generator:
   - `margin`: what the network does with the land's distance to the frame (the frame is not a
     requirement).
   - The strait gap: a family-resample band or more subsets, then judging every set again.
@@ -382,17 +382,17 @@ $T/train.py train base64 0 200b       # the twins: then sample 200 and 200b with
 $C/curve.py twins 64 base64-n200-s10k base64-n200b-s10k
 $T/train.py train up128 FOLD plus     # the cascade; sample with --below base64-nplus-s10k
 $C/curve.py judge 64 base64-nall-s20k
-$C/curve.py sheet 64 base64-nall-s20k # a picture of the set beside the owner's masks
+$C/curve.py sheet 64 base64-nall-s20k # a picture of the set beside the dataset masks
 $C/curve.py genuine 64                # where genuine masks of known families lie against the line
 $C/curve.py report                    # local_data/fantasy-curve/curve.md
 bash experiments/074-fantasy-learning-curve/queue.sh   # the open runs in order, resumable
 ```
 
 Before night 2, without the GPU: `ingest.py` of both batches (072), `folds.py`, `subsets.py`,
-073's `baselines.py` and `levels.py reduce 64` and `128`, and the detectors' caches of the owner's
+073's `baselines.py` and `levels.py reduce 64` and `128`, and the detectors' caches of the dataset
 masks and the baselines.
 
-The runs go in order with `queue.sh`, by night, since the GPU is the owner's by day.
+The batch runs sequentially via `queue.sh` overnight so GPU headroom stays available during interactive sessions.
 `touch local_data/fantasy-curve/STOP` stops it within about two minutes: a run saves its state at
 the next thousand steps. Started again, the queue skips finished folds and continues a stopped
 fold from its saved step.

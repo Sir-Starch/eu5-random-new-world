@@ -1,11 +1,11 @@
-# 072 — Fantasy land masks: the owner's training set
+# 072 — Fantasy land masks: the training dataset
 
 2026-11-29; generator **1.3.0 (epoch 64)**, EU5 not involved. Offline only.
 
 ## What it is
 
-620 black-and-white pictures of fantasy continents (white land, black sea), 1254 × 1254, made by
-the owner with an image generator, about ten per prompt, in two batches: 574 from 49 prompt
+620 black-and-white pictures of fantasy continents (white land, black sea), 1254 × 1254, generated
+with an image generator, about ten per prompt, in two batches: 574 from 49 prompt
 wordings on 2026-11-29 and 46 mostly fragmented ones from 5 on 2026-12-02 (`batches` and
 `families` in `manifest.json`; the file names carry the first 80 characters of each prompt). They
 are the training and evaluation data for a generator that learns to make masks of their kind
@@ -77,13 +77,13 @@ counts branch-point pixels, so one fork can count twice: its figures are higher.
 Tails: 123 pictures are fragmented (the largest piece under half the land), 32 scattered (under a
 quarter), 67 have two or more enclosed seas of 500 px, 15 fill less than three quarters of the
 frame, 7 touch it, 15 are under 20 % land and 10 over 45 %. Picture **0328**, a collage of ten
-small lands in one frame (not one continent), is removed on the owner's word (2026-11-30):
+small lands in one frame (not one continent), is removed during curation (2026-11-30):
 `ingest.py` skips it by its hash and lists it under `excluded` in the manifest; 574 pictures remain.
 
 ## The second batch (2026-12-02)
 
 The 64 px learning curve found fragmented masks thin in what a generator makes
-([074](../074-fantasy-learning-curve/README.md)), and the owner made 46 more of them. They are
+([074](../074-fantasy-learning-curve/README.md)), and 46 more were generated. They are
 pictures 0001–0047 of that day's folder (there is no 0041), ids **1001–1047** in the set, from 5
 prompts with 10, 10, 10, 10 and 6 pictures [V-EXEC 2026-12-02]:
 

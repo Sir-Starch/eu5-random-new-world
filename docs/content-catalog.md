@@ -287,7 +287,7 @@ slot on random land. [V-EXEC C218, C409]
 
 These are scripted naming rules, not additional starting countries or formables.
 Applying a scripted name to a country created by a console effect was not
-established in the earlier sitting; the written entries alone do not prove that
+established in the earlier game test; the written entries alone do not prove that
 every way of creating a colonial country uses them. [V-GAME C207, C210; UNKNOWN C220]
 
 ## Exceptional places and starting societies

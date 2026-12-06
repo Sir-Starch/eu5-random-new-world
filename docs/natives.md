@@ -1,9 +1,8 @@
 # Native societies (phase R6)
 
-**Current scope:** released 1.0.0 generates native populations, states, tribes,
+**Current scope:** released 1.0.0+ generates native populations, states, tribes,
 identity zones, markets, technology, empires and other extraordinary societies.
-The owner accepted the tested product (C437). Sections below preserve dated
-vanilla surveys, algorithms and per-experiment observations; their old pending
+Sections below preserve dated vanilla surveys, algorithms and per-experiment observations; their old pending
 states are not current assignments. Current code is mapped in [architecture](architecture.md),
 and campaign limits are in [known limitations](known-limitations.md).
 
@@ -315,7 +314,7 @@ does not force unsupported states or grant population.
 
 That `first` holds the opinion of `second` is inferred from the vassals holding `opinion_tyrant_overlord` of their lord [INFERRED]. The four bias keys are constants and the build fails if one is not defined in `in_game/common/biases/`. The AI picks its rivals; none are written, as the vanilla Americas have none.
 
-**Known defect (C161).** The game draws and routes roads along strips between road anchors that `in_game/gfx/map/spline_network/spline_network.splnet` holds for vanilla locations only, so each generated road pair, and each road built in play between generated locations, logs `Could not find spline network strip of type 0 between anchors a and b` over and over (125,820 lines in a 13-minute session, 83 of the 97 pairs of one world) [V-GAME owner / V-LOCAL; cause INFERRED]. Since 0.9.30 the generator makes the strips: every land contact of a generated location gets one, in a spline network written from the game's (`rnw.splnet`, `rnw.eu5_splines`, [interoperability register](research/interoperability.md) R-001, C162, C163); the game tests loaded the file without any strip error, a road network draws in the Roads lens (C166, probably 0.9.31, which keeps vanilla's order and numbering as a precaution, C165) and a 5.7-minute run at speed logged no strip error (C167); roads built in play and the empires' roads as lines are still to be confirmed ([experiment 029](../experiments/029-spline-strips/README.md)). An early report that 0.9.30 drew no road was an observation error: the owner's screen recording shows the wrong lens (proximity, not Roads) and roads drawn on the map at zoom (C168).
+**Known defect (C161).** The game draws and routes roads along strips between road anchors that `in_game/gfx/map/spline_network/spline_network.splnet` holds for vanilla locations only, so each generated road pair, and each road built in play between generated locations, log lines (`125,820` lines in a 13-minute session, 83 of the 97 pairs of one world) [V-GAME / V-LOCAL; cause INFERRED]. Since 0.9.30 the generator makes the strips: every land contact of a generated location gets one, in a spline network written from the game's (`rnw.splnet`, `rnw.eu5_splines`, [interoperability register](research/interoperability.md) R-001, C162, C163); the game tests loaded the file without any strip error, a road network draws in the Roads lens (C166, probably 0.9.31, which keeps vanilla's order and numbering as a precaution, C165) and a 5.7-minute run at speed logged no strip error (C167); roads built in play and the empires' roads as lines are still to be confirmed ([experiment 029](../experiments/029-spline-strips/README.md)). An early report that 0.9.30 drew no road was an observation error: the screen recording shows the wrong lens (proximity, not Roads) and roads drawn on the map at zoom (C168).
 
 **Report.** `report.json` section `extraordinary`: the calibration (level, rank, the four opinion types, the road bound in permille), one record per empire (tag, name, capital, locations and vassals, population and its share of the New World, level, rank, road targets, pairs and pairs per location, unlinked targets, feared neighbours, resentful vassals, the weaknesses left unwritten and why, foreign culture and religion shares of its own locations, median travel steps, share of its locations off the roads) and the five vanilla American states with most locations for comparison (CHK 23, TAR 19, COC 12, KKA 11, CYA 10 locations; foreign culture 323, 0, 0, 0 and 0 permille).
 
@@ -421,7 +420,7 @@ This is the original research scope, not a current list of untested product feat
 These are research/refinement topics, not unfinished release acceptance. Choose
 new implementation scope through the [roadmap](roadmap.md) when requested.
 
-**1.2.0 focus, owner direction 2026-11-02:** deepen societies' unique identities,
+**1.2.0 focus (design direction, 2026-11-02):** deepen societies' unique identities,
 structures and diversity, and simulate their pre-1337 history to shape complex
 starting relationships between countries. This develops the existing R6/R7
 model and R7d relationships; the accepted [1.2.0 plan](history-plan.md) holds
@@ -438,7 +437,7 @@ the design. See the [1.2.0 roadmap](roadmap.md#released-in-120-history-and-geopo
 
 ## Terra incognita edge
 
-The terra incognita shader blends visibility over one location pixel, so its edge follows the pixel steps of the location raster in vanilla and generated land alike (C69). A shader patch tried in R6b is removed at the owner's request (C72). The generated map itself is fixed instead: borders are bent again where one cell used to undo the bending everywhere (C71), natives know their coastal seas, and the terrain coastline follows the raster as closely as in vanilla (C72).
+The terra incognita shader blends visibility over one location pixel, so its edge follows the pixel steps of the location raster in vanilla and generated land alike (C69). A shader patch tried in R6b was removed after review (C72). The generated map itself is fixed instead: borders are bent again where one cell used to undo the bending everywhere (C71), natives know their coastal seas, and the terrain coastline follows the raster as closely as in vanilla (C72).
 
 ## TR46 long-run expansion follow-up (2026-10-25)
 

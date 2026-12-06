@@ -2,15 +2,14 @@
 
 **Shipping status:** 1.0.0 includes the official languages read from EU5, with
 catalogue coverage/source fingerprints checked for the target build (C431).
-The owner accepted the product (C437). Dated design questions below retain their
-original scope; maintain coverage for changed text instead of reopening the whole
-language acceptance process.
+Dated design questions below retain their original scope; maintain coverage for
+changed text rather than reopening the whole language acceptance process.
 
 This document holds what was found about how EU5 writes its texts in its eleven official
 languages, the rules the mod and the generator follow when they write theirs, the design of the
-translation machinery, and where the work stands. It is written so that someone else can pick L1
-up where it was left ([roadmap](roadmap.md) L1; owner's requirement of 2026-10-23, repeated on
-2026-10-24: translate everything, improve the English while doing it, keep to the game's style,
+translation machinery, and where the work stands. It is written so that any contributor can pick L1
+up where it was left ([roadmap](roadmap.md) L1; quality bar from 2026-10-23 / 2026-10-24:
+translate everything, improve the English while doing it, keep to the game's style,
 and keep the texts free of the marks of machine-written prose).
 
 Evidence is from the local installation: the 1.4.4 executable (Steam build 26142040) on the data
@@ -392,6 +391,6 @@ Done (2026-10-24):
 ## Translation maintenance
 
 For changed English text, update affected official-language catalogues and source
-fingerprints, then run the release coverage checks. Use owner/native-reader
+fingerprints, then run the release coverage checks. Use native-reader and community
 feedback for specific wording problems when available. No additional blanket
 language-acceptance session is pending for the released 1.0.0 scope.

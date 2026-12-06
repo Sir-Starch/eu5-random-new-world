@@ -1,35 +1,35 @@
-# Fantasy land masks: a generator that learns the owner's masks and makes new ones
+# Fantasy land masks: a generator trained on curated masks
 
-Plan, 2026-11-29. Status (2026-12-02): **phase 1 done, its gate passed, with the owner's motif
-picks as four rows of the register and the fjord row checked by three probes. Phase 2 started on
-the owner's go, and the harness at the coarse levels' size passes its gate. The 64 px learning
+Plan, 2026-11-29. Status (2026-12-02): **phase 1 done, its gate passed, with four selected
+motif groups as rows of the register and the fjord row checked by three probes. Phase 2
+completed, and the harness at the coarse levels' size passes its gate. The 64 px learning
 curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) has run:**
 - **From 400 masks up, the level sits at the pass line on every measure.** Rule 1 is not met.
   The step drives the copies; above 400 the count still improves the subcontinents. How many
   masks would be needed cannot be read.
-- **Fragmented masks are thin.** The owner made 46 more (2026-12-02, 29 of them scattered), so
-  there are 620 masks now. Night 2 trained on both batches:
-  - Against the first batch's networks, fragmented masks rose from 42–49 to 70–90 (the owner's 114)
-    and scattered masks from 0–3 to 11–19 (the owner's 33).
+- **Fragmented masks are thin.** Adding 46 more fragmented/scattered masks (2026-12-02, 29 of them
+  scattered) brought the training set to 620 masks. Night 2 trained on both batches:
+  - Against the first batch's networks, fragmented masks rose from 42–49 to 70–90 (dataset's 114)
+    and scattered masks from 0–3 to 11–19 (dataset's 33).
   - None of them are copied, the copy rate is unchanged, and fidelity is slightly better.
   - At 5k steps everything passes except `margin`. On four folds of five, the generated land lies
-    a little nearer to the frame than the owner's does, about a pixel at 64 px.
+    a little nearer to the frame than the training masks do, about a pixel at 64 px.
   - The network makes 0.6 to 0.8 of its training share of fragmented masks in both arms. This is
     the sampling's calibration, not a lack of data.
-- **The owner's ruling (2026-12-02).**
+- **Design decision (2026-12-02).**
   - The data is enough. The masks hold the proportions expected of generation: rarer patterns
     stay rarer.
   - Variety is polished mathematically, without new masks.
   - First a generator that works end to end. Phase 2 is closed.
   - The final cascade, 64 px to the native 1254 px trained once on all 620 masks, is
     [experiment 075](../experiments/075-fantasy-cascade/README.md).
-  - The harness's open items below do not block it. The owner's eyes and the land editor are the
-    acceptance of the working form.
+  - The harness's open items below do not block it. Visual review and the land editor govern
+    practical acceptance of the working form.
   - **It works end to end (2026-12-03).** One night trained it in 2 h 13 min. It makes new masks
     of the dataset's kind, 1254 px grey PNGs, in 32 s each on the GPU.
     - No stage drifts from the level it is made from: native on 512 has a land IoU of 0.985.
-    - Two calibration gaps remain at fine scale. Enclosed seas are 1.9 times the owner's,
-      compounding over the upper stages. Sea narrower than 5 px is 0.75 of the owner's.
+    - Two calibration gaps remain at fine scale. Enclosed seas are 1.9 times the dataset average,
+      compounding over the upper stages. Sea narrower than 5 px is 0.75 of the dataset average.
   - **It is in the generator (2026-12-03).** The land editor's *Invent a fantasy land* makes one
     on the processor in about 31 s on six cores, with 32 network calls instead of 395
     ([ADR 0014](adr/0014-fantasy-lands.md)).
@@ -47,12 +47,12 @@ curve ([experiment 074](../experiments/074-fantasy-learning-curve/README.md)) ha
 
 The dataset's ingest and measurements are [experiment 072](../experiments/072-fantasy-landmasks/README.md), the harness that judges a
 generator is [experiment 073](../experiments/073-fantasy-harness/README.md).
-Evidence labels as in AGENTS: [V-GAME] the owner's observation, [V-EXEC] measured here,
+Evidence labels as in AGENTS: [V-GAME] in-game observation, [V-EXEC] measured here,
 [INFERRED] a premise, [UNKNOWN] not yet measured.
 
 ## The task
 
-Learn from the owner's 574 black-and-white fantasy-continent masks, and make new masks **from
+Learn from the 574 curated black-and-white fantasy-continent masks, and make new masks **from
 noise** that are **nearly indistinguishable from them and unique**. This covers the whole shape
 of the continent, the subcontinents and how they connect (necks, straits, chains, rings), gulfs
 through the continent, crescents, curls, the bends of straits, gulfs branching like a tree,
@@ -61,11 +61,11 @@ from different examples, one part like one picture and another like another. The
 the pictures is an artefact and is not a requirement. Lands may also come longer, wider, turned,
 mirrored or built from parts, and must stay recognisable as the same kind.
 
-**The masks need no change of the world generator.** [V-GAME, owner, 2026-11-26 and 2026-11-29,
+**The masks need no change of the world generator.** [V-GAME, 2026-11-26 and 2026-11-29,
 EU5 1.4] Any of these masks, put into the land editor as a picture, gives a world whose continent
-is as good as the mask, so the network's output is a mask of the same kind. The owner then asked
-for more than the editor (2026-12-03): a fantasy land must be a generation setting of every
-continent, optional and wholly subject to the other generation settings. The generator therefore
+is as good as the mask, so the network's output is a mask of the same kind. The target then
+expanded beyond the editor (2026-12-03): a fantasy land should also be an optional generation setting
+of every continent, wholly subject to the other generation settings. The generator therefore
 also takes a mask's shape into its own land density ([ADR 0014](adr/0014-fantasy-lands.md)).
 
 ## What the 574 masks hold [V-EXEC]
@@ -86,7 +86,7 @@ Methods and full tables: the experiment's README (`analyze.py`, `structure.py`, 
   median and up to 29, Strahler order 2 for most and 3 for 1,295 of 10,790 counted (over the eight
   turns), forks opening 68 degrees (27 to 152). Narrower than 6 px only their twigs remain: 85
   trees in 21 masks. (The first harness measured only sea narrower than 6 px and reported fjord
-  trees as rare, 117 networks in 52 masks; the owner's motif picks showed trunks up to about 35 px
+  trees as rare, 117 networks in 52 masks; the selected reference motifs showed trunks up to about 35 px
   wide, and the detector now follows the channel at 6, 16 and 40 px, experiment 073.) Thin land
   tendrils are rare.
 - **Island chains.** 12 chains of four or more islands per mask (7 to 18), holding 71 % of the
@@ -101,7 +101,7 @@ Methods and full tables: the experiment's README (`analyze.py`, `structure.py`, 
 **All of it is used:**
 
 - **Every mask trains the final model.** Folds by prompt family exist only to measure.
-- **Picture 0328** (ten small lands in one frame, a collage) is removed on the owner's word;
+- **Picture 0328** (ten small lands in one frame, a collage) was removed during dataset curation;
   `ingest.py` skips it by its hash.
 - **The grey edge is kept** as the finest level's target, not thresholded. It holds the shore's
   position inside the pixel: half the coast pixels are grey, and a grey level follows the land
@@ -188,19 +188,19 @@ in the real band (phase 5).
 
 ## The pattern register (verification, never a stage)
 
-Every pattern the owner names becomes a row with a detector, its prevalence in the data and a pass
+Every curated pattern becomes a row with a detector, its prevalence in the data and a pass
 criterion. The pass criterion is that the generated distribution lies inside the band of held-out
 real masks against the training ones (the real-vs-real floor). A failed row means more capacity,
 data or labels, never a hand-made module. A pattern that lives in a few prompt families (fjord
 trees) is not held by that band: an unseen fold of families without it is as far from the training
-part as a set that has none at all. The owner's picked rows therefore also compare how much of each
+part as a set that has none at all. The selected motif rows therefore also compare how much of each
 pattern a set holds, pooled over its folds (mean per mask, share of masks holding it), against a
-band of two independent resamples of the owner's families [V-EXEC 2026-11-30, experiment 073].
+band of two independent resamples of the dataset's families [V-EXEC 2026-11-30, experiment 073].
 
 | Pattern | Detector | In the data | Pass |
 |---|---|---|---|
 | Straits: bend, tortuosity, width profile | midline of the sea between land pieces: length, tortuosity, turning, sweep, width along the line | 35,516 paths; median width 32 px, sweep 47 degrees | the distributions in the band |
-| Fjord trees (branching sea inlets) [owner's picks 256/20, 128/20, 64/17] | sea channels inside one land piece at 6, 16 and 40 px: trees, tips, Strahler order, fork angles; the picked motifs' shares | 1,349 trees narrower than 16 px in 310 masks | tree statistics and shares in the band; trees and shares pooled in the family band |
+| Fjord trees (branching sea inlets) [selected picks 256/20, 128/20, 64/17] | sea channels inside one land piece at 6, 16 and 40 px: trees, tips, Strahler order, fork angles; the picked motifs' shares | 1,349 trees narrower than 16 px in 310 masks | tree statistics and shares in the band; trees and shares pooled in the family band |
 | Winding sea cracks and fingers [256/19, 256/18, 128/18, 128/10, 64/5] | the stems of the same channels: length, length over chord, bend, width and its variation; the motifs' shares | 9 networks narrower than 16 px per mask | in the band; networks and shares pooled in the family band |
 | Island arcs and trails [256/7, 256/17, 128/15, 64/18, 256/4] | islands joined across gaps up to 32 px: chains, straightness, net turning, one-way turning, alignment of islands; the motifs' shares | 12 chains per mask, 71 % of islands | in the band; chains and shares pooled in the family band |
 | Swept arms and curling bays [256/8, 256/14, 256/15] | land arms narrower than 64 px: length, width, bend, turning, one-sidedness; the motifs' shares | 76 arms per mask | in the band; arms and shares pooled in the family band |
@@ -214,16 +214,16 @@ band of two independent resamples of the owner's families [V-EXEC 2026-11-30, ex
 | Coast texture | coast over root area, box dimension, curvature histogram, width spectra, thin shares, edge ramp | measured | in the band |
 | Character along one coast | roughness per cell of a 4 × 4 grid, and its spread inside one picture | measured | spread in the band |
 
-**Motif discovery for what nobody has named.** Cluster embeddings of real patches (64, 128 and
-256 px) and show the owner one sheet per cluster with the question "is this a pattern you care
-about?". Each answer adds rows. The owner answered on 2026-11-30: everything on the sheets
-matters, many groups are alike; the owner picked 16 rarer groups to keep, most of all the fjord
-trees (256/20, 128/20), the winding cracks (256/19) and the fjord twigs (64/17). They are the four
+**Motif discovery for unnamed patterns.** Cluster embeddings of real patches (64, 128 and
+256 px) into motif sheets by cluster to identify patterns worth preserving.
+In the 2026-11-30 review, all sheet patterns mattered (many groups overlapped), and
+16 rarer groups were selected to track explicitly — especially the fjord
+trees (256/20, 128/20), winding cracks (256/19), and fjord twigs (64/17). They are the four
 rows marked with their picks above: a hand detector carries a row where it separates the group's
 windows from the rest (the channel axis narrower than 16 px does for fjord trees and cracks, AUC
 0.84 to 0.92 over all windows), and every row carries the share of a mask's windows in each picked
 group, measured by the frozen motif model, so a generator must hold each motif as often as the
-owner's masks do; pooled over the folds, a set that loses the fjord trees in 30 % of its masks
+training masks do; pooled over the folds, a set that loses the fjord trees in 30 % of its masks
 fails the fjord row [V-EXEC 2026-11-30].
 
 ## Acceptance
@@ -243,11 +243,11 @@ fails the fjord row [V-EXEC 2026-11-30].
     redrawn must pass every row but the edge row (all do, with any fold left out). The classifiers
     also catch a loss under two pixels; the register names which pattern is off.
 - **The pattern register.** Every row is inside its band.
-- **The owner's blind sheet.** Per milestone, 48 samples are mixed with 48 real masks. It takes a
-  few minutes of looking at pictures and needs no game session. Taste decides "beautiful"; the
-  numbers say "faithful".
+- **Blind visual sheet.** Per milestone, 48 samples are mixed with 48 real masks for side-by-side
+  visual evaluation; this takes a few minutes and requires no game session. Qualitative judgement
+  evaluates aesthetic coherence while detector bands measure distribution fidelity.
 - **End to end.** A few generated masks go through the land editor's route offline into worlds,
-  as the owner's masks do.
+  the same way hand-crafted masks do.
 
 ## Delivery
 
@@ -266,8 +266,8 @@ fails the fjord row [V-EXEC 2026-11-30].
   our own kernels of the native module, the same bit for bit on every machine, with no new
   dependency, and few steps a stage from the level below ([ADR 0014](adr/0014-fantasy-lands.md)).
 - **Training** stays offline, in an isolated environment under `local_data/`.
-- **Records.** `legal.md` records the model asset and its provenance: the owner's masks, made with
-  an image generator. ADR 0014 records the chosen form.
+- **Records.** `legal.md` records the model asset and its provenance: standalone fantasy masks
+  made with an image generator outside EU5. ADR 0014 records the chosen form.
 
 ## Options considered
 
@@ -285,10 +285,10 @@ fails the fjord row [V-EXEC 2026-11-30].
 |---|---|---|---|
 | 0 | Dataset | ingest, manifest, measurements, this plan (**done 2026-11-29**) | — |
 | 1 | Harness (**done 2026-11-30**, gate passed, experiment 073) | five folds by family; 0328 removed; the grey-edge check; detectors (strait centrelines first, branch angles, curls); whole-mask and patch classifiers; novelty measures; motif sheets; the baselines | the real-vs-real floor is stable, and each baseline fails the test it should fail |
-| 2 | Learning curve (**closed 2026-12-02**, experiment 074; the owner ruled the 620 masks enough) | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 574 masks; fidelity and novelty against held-out families, with the harness at the level's own size (the owner's masks reduced the same way; only the whole-shape rows, whole-mask novelty and the whole-mask classifier apply there) | it decides whether 574 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
-| 3 | Whole shape | coarse levels with codes and labels | arrangement rows, whole-mask test at 128 and 256 px and novelty in their bands; the owner's sheet |
-| 4 | Detail | levels to the native 1254 px with the grey edge | patch tests, detail rows (strait bends, branching inlets, curls) and the whole-mask test at 1254 px in their bands; the owner's sheet |
-| 5 | Mixing and variants | code maps across examples, longer, wider, built from parts | each in its rows' and patch tests' bands; the owner's sheet |
+| 2 | Learning curve (**closed 2026-12-02**, experiment 074; 620 masks confirmed sufficient) | small coarse levels (64 to 128 px), cascade and latent alternatives, trained on 100, 200, 400 and 574 masks; fidelity and novelty against held-out families, with the harness at the level's own size (training masks reduced the same way; only the whole-shape rows, whole-mask novelty and the whole-mask classifier apply there) | it decides whether 574 masks are enough for whole shapes, and if not, how many more and which kinds (the analysers name the thin regimes) |
+| 3 | Whole shape | coarse levels with codes and labels | arrangement rows, whole-mask test at 128 and 256 px and novelty in their bands; blind sheet |
+| 4 | Detail | levels to the native 1254 px with the grey edge | patch tests, detail rows (strait bends, branching inlets, curls) and the whole-mask test at 1254 px in their bands; blind sheet |
+| 5 | Mixing and variants | code maps across examples, longer, wider, built from parts | each in its rows' and patch tests' bands; blind sheet |
 | 6 | Delivery (**in the generator 2026-12-03**, ADR 0014) | runtime, editor action in both windows, catalogues, guide, `legal.md`, ADR 0014, tests, hub | `make check`, worlds made offline from generated masks |
 
 **If a gate fails.**
@@ -300,7 +300,9 @@ fails the fjord row [V-EXEC 2026-11-30].
 ## Risks
 
 - **Memorisation of whole shapes** with 574 masks. Phase 2 measures it before anything larger is
-  built. More masks are the cheap fix, since the owner can make them.
-- **The classifier is only as strong as we train it.** The owner's blind sheet is the last judge.
+  built. Expanding the synthetic mask set is a straightforward remedy if needed.
+- **The classifier is only as strong as we train it.** Human visual inspection on blind sheets serves
+  as the final check.
 - **The range of character is the set's.** A new kind of continent needs new masks.
-- **Training load.** About 16 threads in all, at `nice` 10 (owner's rule); the GPU is used.
+- **Training load.** Keep heavy offline training bounded cleanly (~16 CPU threads at `nice 10` on
+  multi-core hosts); the GPU handles model training.
