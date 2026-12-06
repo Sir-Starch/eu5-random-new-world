@@ -1,0 +1,104 @@
+--- a/Source/WTF/wtf/glib/Sandbox.h
++++ b/Source/WTF/wtf/glib/Sandbox.h
+@@ -23,6 +23,7 @@
+ 
+ namespace WTF {
+ 
++WTF_EXPORT_PRIVATE CString portableRuntimeProgram(const char* installedPath);
+ WTF_EXPORT_PRIVATE bool isInsideFlatpak();
+ WTF_EXPORT_PRIVATE bool isInsideUnsupportedContainer();
+ WTF_EXPORT_PRIVATE bool isInsideSnap();
+--- a/Source/WTF/wtf/glib/Sandbox.cpp
++++ b/Source/WTF/wtf/glib/Sandbox.cpp
+@@ -30,9 +30,20 @@
+ #include <wtf/FileSystem.h>
+ #include <wtf/NeverDestroyed.h>
+ #include <wtf/glib/GRefPtr.h>
++#include <wtf/glib/GUniquePtr.h>
+ #include <wtf/text/CString.h>
+ 
+ namespace WTF {
++
++CString portableRuntimeProgram(const char* installedPath)
++{
++    const char* runtime = g_getenv("RNW_WEBKIT_RUNTIME");
++    if (!runtime || !g_path_is_absolute(runtime))
++        return installedPath;
++    GUniquePtr<char> name(g_path_get_basename(installedPath));
++    GUniquePtr<char> program(g_build_filename(runtime, "libexec", name.get(), nullptr));
++    return program.get();
++}
+ 
+ bool isInsideFlatpak()
+ {
+@@ -50,8 +61,9 @@
+     // docker vs podman, which permissions are given, is it privileged or unprivileged, and are unprivileged user namespaces enabled.
+     // So this just does a basic test of if `bwrap` runs successfully.
+     if (inContainer && supportedContainer == -1) {
++        CString bwrap = portableRuntimeProgram(BWRAP_EXECUTABLE);
+         const char* bwrapArgs[] = {
+-            BWRAP_EXECUTABLE,
++            bwrap.data(),
+             "--ro-bind", "/", "/",
+             "--proc", "/proc",
+             "--dev", "/dev",
+--- a/Source/WebKit/Shared/glib/ProcessExecutablePathGLib.cpp
++++ b/Source/WebKit/Shared/glib/ProcessExecutablePathGLib.cpp
+@@ -28,6 +28,7 @@
+ #include "ProcessExecutablePath.h"
+ 
+ #include <glib.h>
++#include <wtf/glib/Sandbox.h>
+ #include <wtf/FileSystem.h>
+ 
+ namespace WebKit {
+@@ -60,7 +61,8 @@
+     }
+ #endif
+ 
+-    return FileSystem::pathByAppendingComponent(FileSystem::stringFromFileSystemRepresentation(PKGLIBEXECDIR), StringView::fromLatin1(processName));
++    CString installed = FileSystem::fileSystemRepresentation(FileSystem::pathByAppendingComponent(FileSystem::stringFromFileSystemRepresentation(PKGLIBEXECDIR), StringView::fromLatin1(processName)));
++    return FileSystem::stringFromFileSystemRepresentation(WTF::portableRuntimeProgram(installed.data()).data());
+ }
+ 
+ String executablePathOfWebProcess()
+--- a/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
++++ b/Source/WebKit/UIProcess/Launcher/glib/BubblewrapLauncher.cpp
+@@ -811,11 +811,16 @@
+         }));
+     }
+ 
++    // WebKit's libraries, helpers and data live together in the portable distribution.
++    if (const char* runtime = g_getenv("RNW_WEBKIT_RUNTIME"); runtime && g_path_is_absolute(runtime))
++        bindIfExists(sandboxArgs, runtime);
++
+     addExtraPaths(launchOptions.extraSandboxPaths, sandboxArgs);
+ 
+     if (launchOptions.processType == ProcessLauncher::ProcessType::DBusProxy) {
++        CString proxy = WTF::portableRuntimeProgram(DBUS_PROXY_EXECUTABLE);
+         sandboxArgs.appendVector(Vector<CString>({
+-            "--ro-bind", DBUS_PROXY_EXECUTABLE, DBUS_PROXY_EXECUTABLE,
++            "--ro-bind", proxy, proxy,
+             "--bind", sandboxedUserRuntimeDirectory().data(), sandboxedUserRuntimeDirectory().data(),
+         }));
+ 
+@@ -960,7 +965,7 @@
+     g_subprocess_launcher_take_fd(launcher, bwrapFd, bwrapFd);
+ 
+     Vector<CString> bwrapArgs = {
+-        BWRAP_EXECUTABLE,
++        WTF::portableRuntimeProgram(BWRAP_EXECUTABLE),
+         "--args",
+         bwrapFdStr.get(),
+         "--",
+--- a/Source/WebKit/UIProcess/Launcher/glib/XDGDBusProxy.cpp
++++ b/Source/WebKit/UIProcess/Launcher/glib/XDGDBusProxy.cpp
+@@ -197,7 +197,7 @@
+     int proxyFd = argumentsToFileDescriptor(proxyArgs, "dbus-proxy");
+     GUniquePtr<char> proxyArgsStr(g_strdup_printf("--args=%d", proxyFd));
+     Vector<CString> args = {
+-        DBUS_PROXY_EXECUTABLE,
++        WTF::portableRuntimeProgram(DBUS_PROXY_EXECUTABLE),
+         proxyArgsStr.get(),
+     };
+     int nargs = args.size() + 1;

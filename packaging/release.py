@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Annotated, Final
 
 import allowlist
+import linux_appimage
 import typer
 from hub import LAUNCHER, check_no_game_files, check_programs
 
@@ -103,6 +104,45 @@ def native(
     archive = Path(shutil.make_archive(str(output / name), extension, folder.parent, folder.name))
     typer.echo(archive)
     typer.echo(checksums(output))
+
+
+@app.command()
+def appimage(
+    folder: Annotated[Path, typer.Argument(exists=True, file_okay=False)],
+    output: Annotated[Path, typer.Argument(file_okay=False)],
+    tag: Annotated[str, typer.Option()],
+    webkit: Annotated[Path, typer.Option(exists=True, file_okay=False)],
+    tools: Annotated[Path, typer.Option(exists=True, file_okay=False)],
+) -> None:
+    """Build the portable Linux release asset from the frozen application."""
+    check_tag(tag)
+    stage = output.parent / "RandomNewWorld.AppDir"
+    typer.echo(linux_appimage.build_image(folder, webkit, tools, stage, output))
+    typer.echo(checksums(output))
+
+
+@app.command()
+def aur(
+    image: Annotated[Path, typer.Argument(exists=True, dir_okay=False)],
+    output: Annotated[Path, typer.Argument(file_okay=False)],
+    tag: Annotated[str, typer.Option()],
+) -> None:
+    """Bind the AUR recipe to the exact AppImage that will be published."""
+    check_tag(tag)
+    expected = f"RandomNewWorld-{__version__}-x86_64.AppImage"
+    if image.name != expected:
+        message = f"Expected {expected}, found {image.name}"
+        raise ValueError(message)
+    with image.open("rb") as handle:
+        digest = hashlib.file_digest(handle, "sha256").hexdigest()
+    template = Path(__file__).resolve().with_name("aur") / "PKGBUILD.in"
+    recipe = template.read_text(encoding="utf-8")
+    output.mkdir(parents=True, exist_ok=True)
+    target = output / "PKGBUILD"
+    _ = target.write_text(
+        recipe.replace("@VERSION@", __version__).replace("@SHA256@", digest), encoding="utf-8"
+    )
+    typer.echo(target)
 
 
 @app.command()

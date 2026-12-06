@@ -89,6 +89,143 @@ jobs:
           path: |
             dist/release/*
             dist/source/*
+  linux-portable:
+    needs: validate
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.validate.outputs.commit }}
+      - uses: astral-sh/setup-uv@v7
+        with:
+          python-version: '3.12'
+      - uses: dtolnay/rust-toolchain@stable
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - name: Update the disposable build host to the signed Ubuntu package indexes
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get upgrade -y -o Dpkg::Options::=--force-confold
+      - run: packaging/linux/build-dependencies.sh
+      - run: uv sync --locked --group gui --group packaging
+      - run: uv run --locked --group packaging python packaging/build.py
+      - name: Fingerprint the WebKit build environment
+        id: webkit-inputs
+        run: |
+          packages=$(dpkg-query -W -f='${Package} ${Version}\n' | sort | sha256sum | cut -d ' ' -f 1)
+          echo "packages=$packages" >> "$GITHUB_OUTPUT"
+      - uses: actions/cache@v5
+        id: webkit-cache
+        with:
+          path: build/portable-webkit/install
+          key: webkit-ubuntu-22.04-${{ steps.webkit-inputs.outputs.packages }}-${{ hashFiles('packaging/linux/build-webkit.sh', 'packaging/linux/webkit-relocation.patch') }}
+      - name: Build relocatable WebKitGTK with its subprocess sandbox
+        if: steps.webkit-cache.outputs.cache-hit != 'true'
+        run: packaging/linux/build-webkit.sh build/portable-webkit
+        env:
+          RNW_WEBKIT_JOBS: '3'
+      - name: Build the static AppImage runtime
+        run: |
+          packaging/linux/build-tools.sh build/appimage-tools
+          docker run --rm -v "$PWD:/rnw" alpine@sha256:2d8a11041a92082ba21e364dec73559ce44f1de69b60fa68315f6d3774e59117 sh -ec '
+            apk add --no-cache ca-certificates curl wget bash alpine-sdk util-linux strace file autoconf automake libtool xz eudev-dev gettext-dev linux-headers meson zstd-dev zstd-static zlib-dev zlib-static clang musl-dev mimalloc-dev
+            bash /rnw/packaging/linux/build-appimage-runtime.sh /rnw/build/appimage-tools
+          '
+      - name: Package the AppImage and prepare the matching AUR recipe
+        run: |
+          uv run python packaging/release.py appimage dist/RandomNewWorld dist/linux --tag "$RELEASE_TAG" \
+            --webkit build/portable-webkit/install --tools build/appimage-tools
+          uv run python packaging/release.py aur dist/linux/*.AppImage dist/aur --tag "$RELEASE_TAG"
+          mkdir -p dist/linux-sources
+          cp build/appimage-tools/appimage-runtime-sources.tar \
+            "dist/linux-sources/RandomNewWorld-${RELEASE_TAG#v}-AppImage-runtime-sources.tar"
+          packaging/linux/ubuntu-sources.sh \
+            dist/RandomNewWorld.AppDir/usr/lib/random-new-world/licenses/linux/ubuntu-packages.tsv \
+            "dist/linux-sources/RandomNewWorld-${RELEASE_TAG#v}-Ubuntu-runtime-sources.tar"
+          uv run python packaging/release.py checksum dist/linux-sources
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RandomNewWorld-Linux-portable
+          path: dist/linux/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RandomNewWorld-Linux-runtime-sources
+          path: dist/linux-sources/*
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RandomNewWorld-AUR-recipe
+          path: dist/aur/PKGBUILD
+  linux-portable-test:
+    needs: [validate, linux-portable]
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        image: ['ubuntu:22.04', 'debian:12-slim']
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.validate.outputs.commit }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: RandomNewWorld-Linux-portable
+          path: packages
+      - name: Verify the portable application without host WebKitGTK, Qt, or FUSE
+        env:
+          SMOKE_IMAGE: ${{ matrix.image }}
+        run: |
+          (cd packages && sha256sum -c SHA256SUMS)
+          chmod +x packages/*.AppImage
+          docker run --rm --init --cap-add SYS_ADMIN --security-opt seccomp=unconfined \
+            --security-opt apparmor=unconfined -v "$PWD:/rnw:ro" "$SMOKE_IMAGE" bash -ec '
+              apt-get update -qq
+              apt-get install -y --no-install-recommends dbus-x11 xvfb xauth xdotool imagemagick jq procps tesseract-ocr
+              if ldconfig -p | grep -Eq "libwebkit2gtk|libQt6|libfuse"; then exit 1; fi
+              test ! -e /dev/fuse
+              useradd -m smoke
+              runuser -u smoke -- dbus-run-session -- xvfb-run -a -s "-screen 0 1600x1000x24" \
+                /rnw/packaging/linux/smoke.sh /rnw/packages/*.AppImage /tmp/rnw-smoke
+            '
+  aur-test:
+    needs: [validate, linux-portable]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ needs.validate.outputs.commit }}
+      - uses: actions/download-artifact@v8
+        with:
+          name: RandomNewWorld-Linux-portable
+          path: packages
+      - uses: actions/download-artifact@v8
+        with:
+          name: RandomNewWorld-AUR-recipe
+          path: aur
+      - name: Build and verify the AUR package on Arch Linux
+        run: |
+          mkdir -p aur-metadata
+          docker run --rm --init --cap-add SYS_ADMIN --security-opt seccomp=unconfined \
+            --security-opt apparmor=unconfined -v "$PWD:/rnw:ro" -v "$PWD/aur-metadata:/metadata" archlinux:base bash -ec '
+              pacman -Syu --noconfirm --needed base-devel dbus weston imagemagick jq tesseract tesseract-data-eng
+              useradd -m smoke
+              install -d -o smoke -g smoke /tmp/aur
+              cp /rnw/aur/PKGBUILD /rnw/packages/*.AppImage /tmp/aur/
+              cd /tmp/aur
+              runuser -u smoke -- makepkg --noconfirm
+              pacman -U --noconfirm ./*.pkg.tar.zst
+              if ldconfig -p | grep -Eq "libwebkit2gtk|libQt6|libfuse"; then exit 1; fi
+              runuser -u smoke -- dbus-run-session -- \
+                /rnw/packaging/linux/smoke.sh /usr/bin/random-new-world /tmp/rnw-smoke wayland
+              cp PKGBUILD /metadata/
+              runuser -u smoke -- makepkg --printsrcinfo > /metadata/.SRCINFO
+            '
+          tar -C aur-metadata -czf RandomNewWorld-AUR.tar.gz PKGBUILD .SRCINFO
+      - uses: actions/upload-artifact@v7
+        with:
+          name: RandomNewWorld-AUR
+          path: RandomNewWorld-AUR.tar.gz
   windows-build:
     needs: validate
     runs-on: ubuntu-22.04

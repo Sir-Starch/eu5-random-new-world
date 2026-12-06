@@ -61,8 +61,13 @@ licence file of those crates and npm packages. The Windows window carries Micros
 `WebView2Loader.dll` 1.0.3800.47, byte-identical to the one in the Microsoft.Web.WebView2 SDK
 package; that SDK's licence is BSD-3-Clause-style and its text travels as
 `licenses/window/WebView2Loader.txt` [SOURCE nuget.org Microsoft.Web.WebView2 1.0.3800.47,
-2026-10-30]. The web views themselves (the WebView2 runtime, WebKitGTK) are system
-components and are not redistributed.
+2026-10-30]. The web views themselves (the WebView2 runtime and WebKitGTK in the original native archive) are system components.
+The AppImage and AUR payload from 1.4.0 add a separately replaceable WebKitGTK 4.1, GTK,
+software rendering libraries and other runtime files built or collected on Ubuntu 22.04.
+`licenses/linux/` carries the package copyright texts, a manifest of exact binary and source
+versions, and the WebKit and AppImage runtime patches. Publish the Ubuntu and static runtime source archives
+alongside the AppImage. See the
+[Linux release procedure](release-process.md#native-linux-distribution).
 
 DOM regression tests use pinned Happy DOM 21.0.4 (MIT; npm metadata and local licence,
 2026-11-08). It and its added transitive dependencies are development-only, locked with

@@ -61,7 +61,9 @@ def wanted(destination: str) -> bool:
     name = destination.rsplit("/", 1)[-1]
     if any(plugin in destination for plugin in EXCLUDED_PLUGINS):
         return False
-    return not name.startswith(HOST_DESKTOP)
+    # PyInstaller puts system libraries at the top level. Wheels keep their own, sometimes
+    # private and renamed, libraries below it (for example Pillow's HarfBuzz).
+    return destination != name or not name.startswith(HOST_DESKTOP)
 
 
 # The fantasy land model (rnw.fantasy_land, ADR 0014): parts the repository holds and every package

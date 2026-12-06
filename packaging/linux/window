@@ -1,0 +1,15 @@
+#!/bin/sh
+set -eu
+window=${0%/*}
+runtime=$(CDPATH='' cd -- "$window/../runtime" && pwd -P)
+unset GTK_MODULES GTK3_MODULES GIO_EXTRA_MODULES GST_PLUGIN_PATH GST_PLUGIN_PATH_1_0
+export RNW_WEBKIT_RUNTIME="$runtime"
+export WEBKIT_INJECTED_BUNDLE_PATH="$runtime/libexec/injected-bundle"
+export GTK_EXE_PREFIX="$runtime" GTK_DATA_PREFIX="$runtime" GTK_PATH="$runtime/lib/gtk-3.0"
+export GDK_PIXBUF_MODULE_FILE="$runtime/lib/loaders.cache"
+export GSETTINGS_SCHEMA_DIR="$runtime/share/glib-2.0/schemas"
+export GIO_MODULE_DIR="$runtime/lib/gio/modules"
+export GST_PLUGIN_SYSTEM_PATH_1_0="$runtime/lib/gstreamer-1.0"
+# The private Mesa stack supplies OpenGL on machines without usable host drivers.
+export WEBKIT_DISABLE_DMABUF_RENDERER=1
+exec "$window/random-new-world.bin" "$@"

@@ -1,0 +1,39 @@
+#!/bin/sh
+set -eu
+app=$(CDPATH='' cd -- "${0%/*}/../lib/random-new-world" && pwd -P)
+runtime="$app/runtime"
+export RNW_HOST_PATH="${PATH:-/usr/bin:/bin}"
+export RNW_HOST_DATA_DIRS="${XDG_DATA_DIRS:-/usr/local/share:/usr/share}"
+export RNW_HOST_LIBRARY_PATH="${LD_LIBRARY_PATH:-}"
+export PATH="$runtime/libexec/desktop:$RNW_HOST_PATH"
+# Keep PyInstaller and both GUI toolkits on the same baseline libraries. Give the
+# bundled libraries priority, including when launched from the Steam runtime.
+export LD_LIBRARY_PATH="$runtime/lib"
+unset LD_LIBRARY_PATH_ORIG QT_PLUGIN_PATH QT_QPA_PLATFORM_PLUGIN_PATH
+export XKB_CONFIG_ROOT="$runtime/share/X11/xkb"
+export LIBGL_ALWAYS_SOFTWARE=1
+export LIBGL_DRIVERS_PATH="$runtime/lib/dri"
+export __EGL_VENDOR_LIBRARY_FILENAMES="$runtime/share/glvnd/egl_vendor.d/50_mesa.json"
+export __GLX_VENDOR_LIBRARY_NAME=mesa
+export XDG_DATA_DIRS="$runtime/share:$RNW_HOST_DATA_DIRS"
+if [ "${1:-}" = --cli ]; then
+    exec "$app/RandomNewWorld" "$@"
+fi
+
+# Ubuntu 22.04's fontconfig cannot resolve directories relative to the XML file.
+# WebKit already exposes this cache directory to its sandboxed subprocesses.
+font_cache="${XDG_CACHE_HOME:-$HOME/.cache}/fontconfig"
+mkdir -p -- "$font_cache"
+FONTCONFIG_FILE=$(mktemp "$font_cache/rnw-XXXXXX.conf")
+export FONTCONFIG_FILE
+unset FONTCONFIG_SYSROOT
+trap 'rm -f -- "$FONTCONFIG_FILE"' EXIT
+font_root=$(printf '%s' "$runtime" | sed 's/\&/\&amp;/g; s/</\&lt;/g; s/>/\&gt;/g')
+printf '%s\n' '<fontconfig>' "<dir>$font_root/share/fonts</dir>" \
+    "<include>$font_root/fonts.conf</include>" '</fontconfig>' > "$FONTCONFIG_FILE"
+
+"$app/RandomNewWorld" "$@" <&0 &
+app_pid=$!
+trap 'kill -TERM "$app_pid" 2>/dev/null || true; exit 143' TERM
+trap 'kill -INT "$app_pid" 2>/dev/null || true; exit 130' INT
+wait "$app_pid"

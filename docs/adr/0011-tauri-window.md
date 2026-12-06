@@ -58,8 +58,11 @@ Rewriting those rules in Rust or TypeScript would duplicate tested behaviour.
 ## Consequences
 
 The window program is about 6 MB on Linux and 4.4 MB on Windows, with the interface built in;
-the Python generator and the classic window's Qt stay in the packages. Linux needs WebKitGTK
-4.1, Windows needs the WebView2 runtime, which Windows 11 and current Windows 10 have. EU5's
+the Python generator and the classic window's Qt stay in the packages. The native Linux archive
+uses system WebKitGTK 4.1. The Linux AppImage and its AUR package built for 1.4.0 carry their own
+WebKitGTK 4.1 and sandbox helpers. Their launcher supplies the private libraries through the same
+pre-PyInstaller library path. Windows needs the WebView2 runtime, which Windows 11 and current
+Windows 10 have. EU5's
 Proton prefix has no WebView2 runtime [V-LOCAL 2026-10-30], so the hub run through Proton opens
 the classic window: under Wine 11.20 without WebView2 the window exits with code 3 and the Qt
 window opens with no error box, and the hub's self-test passes both windows [V-EXEC C444].

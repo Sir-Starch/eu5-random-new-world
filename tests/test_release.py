@@ -5,6 +5,7 @@ import subprocess
 import zipfile
 from typing import TYPE_CHECKING
 
+import layout
 import pytest
 import release
 
@@ -85,3 +86,21 @@ def test_checksum_file_covers_each_artifact(tmp_path: Path) -> None:
     expected = hashlib.sha256(b"linux").hexdigest()
     assert f"{expected}  linux.tar.gz" in path.read_text(encoding="ascii")
     assert len(path.read_text(encoding="ascii").splitlines()) == 2
+
+
+def test_aur_recipe_uses_the_canonical_appimage_and_its_digest(tmp_path: Path) -> None:
+    asset = tmp_path / f"RandomNewWorld-{__version__}-x86_64.AppImage"
+    _ = asset.write_bytes(b"candidate AppImage fixture")
+    release.aur(asset, tmp_path / "aur", f"v{__version__}")
+    recipe = (tmp_path / "aur" / "PKGBUILD").read_text(encoding="utf-8")
+    assert f"pkgver={__version__}\n" in recipe
+    assert f"sha256sums_x86_64=('{hashlib.sha256(asset.read_bytes()).hexdigest()}')" in recipe
+    assert "${url}/releases/download/v${pkgver}/${_appimage}" in recipe
+    assert "--appimage-extract" in recipe
+    with pytest.raises(ValueError, match="Expected RandomNewWorld"):
+        release.aur(asset.with_suffix(".zip"), tmp_path / "aur", f"v{__version__}")
+
+
+def test_frozen_layout_keeps_pillow_private_libraries() -> None:
+    assert layout.wanted("pillow.libs/libharfbuzz-example.so.0")
+    assert not layout.wanted("libharfbuzz.so.0")

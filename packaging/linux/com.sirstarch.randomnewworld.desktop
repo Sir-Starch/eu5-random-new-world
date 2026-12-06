@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Random New World
+Comment=Procedural continent generator for Europa Universalis V
+Exec=random-new-world
+Icon=com.sirstarch.randomnewworld
+Terminal=false
+Categories=Game;

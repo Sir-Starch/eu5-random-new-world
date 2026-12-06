@@ -6,3 +6,6 @@
 # Language statistics: research records are documentation.
 docs/** linguist-documentation
 experiments/** linguist-documentation
+
+# Unified diffs prefix empty context lines with a space.
+packaging/linux/*.patch whitespace=-blank-at-eol

@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Native Linux distribution.** The x86-64 AppImage and the Arch User Repository package
+  `eu5-random-new-world-bin` carry the generator, its Tauri window with WebKitGTK, and the
+  classic Qt window. The AppImage can launch on systems without FUSE.
+
 - **A lower memory peak.** The least memory a world needs (one thread) falls from 7.7 to 6.6 GiB:
   three steps of the construction, the bending of the cell borders, the check of the river raster
   and the carving of the river valleys, no longer hold whole-map 64-bit arrays. The worlds do not

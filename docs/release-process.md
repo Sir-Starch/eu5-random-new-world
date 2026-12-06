@@ -100,9 +100,9 @@ Agents must not launch or control EU5 to publish or test.
 2. Inspect the archives and self-test results. Record exact source/run identities
    and SHA-256. Never infer which build an arbitrary same-version file came from.
 3. After acceptance, tag the reviewed clean commit. Push the stable tag once and
-   verify the tagged workflow. It builds native archives, the Windows standalone
-   and Workshop/Proton layouts, and a Python source distribution; it does not
-   publish automatically. A failed frozen release is fixed under another version.
+   verify the tagged workflow. It builds native archives, the AppImage and AUR recipe,
+   the Windows standalone and Workshop/Proton layouts, and a Python source distribution.
+   Publication is a separate step. A failed frozen release is fixed under another version.
 4. Audit the downloaded archives against one `SHA256SUMS` file. The assets are the
    project source snapshot, the application archives and `SHA256SUMS`. The release
    notes give the candidate commit, the release workflow run and the SHA-256 of each
@@ -128,6 +128,45 @@ Agents must not launch or control EU5 to publish or test.
 
 Documentation-only status updates after publication do not require rebuilding the
 released binaries, moving the tag, changing the version or rescanning them.
+
+## Native Linux distribution
+
+The 1.4.0 workflow builds `RandomNewWorld-<version>-x86_64.AppImage` on Ubuntu 22.04
+(glibc 2.35). The AppImage includes Python, the generator's native extension, Qt,
+GTK/WebKitGTK 4.1 and its subprocesses, and software rendering. A static type-2 runtime
+mounts the image with FUSE when available and extracts into a private temporary directory
+otherwise. The host supplies the Linux kernel, glibc and the graphical session. The Tauri
+subprocess sandbox needs a host policy that permits user namespaces. Support is scoped to
+x86-64 glibc desktops. The existing Linux tarball remains the system-WebKitGTK build.
+
+For a local candidate on Ubuntu 22.04, install the build dependencies with
+[`build-dependencies.sh`](../packaging/linux/build-dependencies.sh) and build the usual
+`dist/RandomNewWorld` folder. Build the patched WebKitGTK under `build/portable-webkit` with
+[`build-webkit.sh`](../packaging/linux/build-webkit.sh). Fetch appimagetool and build the
+static runtime in the Alpine build container, using the exact invocation and inputs in
+[the release workflow](../.github/workflows/release.yml). Then run the AppImage and AUR
+packaging steps from that workflow. It verifies both application windows and the CLI, including
+rendered Tauri content and its WebKit subprocess on clean Ubuntu and Debian test environments
+without system WebKitGTK, Qt or FUSE. The Arch job builds and installs the AUR package and runs
+the same check in headless Weston over Wayland.
+
+[V-EXEC 2026-12-06] The 1.4.0 development AppImage built with WebKitGTK 2.50.4
+passed the CLI, the classic Qt self-test and the rendered Tauri check on clean Ubuntu 22.04
+and Debian 12 (X11). The AUR recipe built and installed that same payload on Arch Linux
+and passed those checks on Wayland, including the bundled fonts in the window decoration.
+
+For publication, attach the AppImage and both matching runtime source archives from the
+**tagged** run and include their hashes in the consolidated `SHA256SUMS`. The Ubuntu archive
+contains the corresponding sources named in the payload's `licenses/linux/ubuntu-packages.tsv`.
+The type-2 runtime archive includes the runtime source, static FUSE and SquashFS dependencies,
+build recipe, and the Alpine build packages' versions. Audit the AppImage by extracting it to a
+scratch directory with `--appimage-extract` and checking `squashfs-root/` with
+`packaging/allowlist.py`.
+
+After verifying the public AppImage's SHA-256, use the tagged run's `RandomNewWorld-AUR`
+artifact. It contains `PKGBUILD` and `.SRCINFO` for `eu5-random-new-world-bin`. The recipe
+checks the GitHub asset's digest and extracts it at package build time, then installs the
+extracted runtime and desktop entry. The AUR upload requires separate authorization.
 
 ## Workshop page and updates
 

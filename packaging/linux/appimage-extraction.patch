@@ -1,0 +1,125 @@
+--- a/src/runtime/runtime.c
++++ b/src/runtime/runtime.c
+@@ -1577,41 +1577,20 @@
+         free(abspath);
+     }
+ 
+-    if (getenv("APPIMAGE_EXTRACT_AND_RUN") != NULL || (arg && strcmp(arg, "appimage-extract-and-run") == 0)) {
+-        char* hexlified_digest = NULL;
+-
+-        // calculate MD5 hash of file, and use it to make extracted directory name "content-aware"
+-        // see https://github.com/AppImage/AppImageKit/issues/841 for more information
+-        {
+-            FILE* f = fopen(appimage_path, "rb");
+-            if (f == NULL) {
+-                perror("Failed to open AppImage file");
+-                exit(EXIT_EXECERROR);
+-            }
+-
+-            Md5Context ctx;
+-            Md5Initialise(&ctx);
+-
+-            char buf[4096];
+-            size_t bytes_read;
+-            while ((bytes_read = fread(buf, sizeof(char), sizeof(buf), f)) > 0) {
+-                Md5Update(&ctx, buf, (uint32_t) bytes_read);
+-            }
+-
+-            MD5_HASH digest;
+-            Md5Finalise(&ctx, &digest);
+-
+-            hexlified_digest = appimage_hexlify((const char*)digest.bytes, sizeof(digest.bytes));
+-        }
+-
+-        char* prefix = malloc(strlen(temp_base) + 20 + strlen(hexlified_digest) + 2);
+-        strcpy(prefix, temp_base);
+-        strcat(prefix, "/appimage_extracted_");
+-        strcat(prefix, hexlified_digest);
+-        free(hexlified_digest);
++    bool normalLaunch = !arg || strncmp(arg, "appimage-", 9) != 0;
++    if (getenv("APPIMAGE_EXTRACT_AND_RUN") != NULL
++        || (arg && strcmp(arg, "appimage-extract-and-run") == 0)
++        || (normalLaunch && access("/dev/fuse", R_OK | W_OK) != 0)) {
++        char prefix[strlen(temp_base) + sizeof("/rnw-appimage-XXXXXX")];
++        snprintf(prefix, sizeof(prefix), "%s/rnw-appimage-XXXXXX", temp_base);
++        if (!mkdtemp(prefix)) {
++            perror("Cannot create a private AppImage directory");
++            exit(EXIT_EXECERROR);
++        }
+ 
+         if (!extract_appimage(appimage_path, prefix, NULL, false, verbose)) {
+             fprintf(stderr, "Failed to extract AppImage\n");
++            rm_recursive(prefix);
+             exit(EXIT_EXECERROR);
+         }
+ 
+@@ -1666,9 +1645,6 @@
+             }
+         }
+ 
+-        // template == prefix, must be freed only once
+-        free(prefix);
+-
+         exit(status);
+     }
+ 
+@@ -1746,8 +1722,8 @@
+                     fprintf(stderr, "FUSERMOUNT_PROG set to %s\n", new_prog);
+                 }
+                 free(new_prog);
+-            } else {
+-                printf("Error: No suitable fusermount binary found on the $PATH\n");
++            } else if (verbose) {
++                fputs("No suitable fusermount binary found on PATH.\n", stderr);
+             }
+         }
+ 
+@@ -1767,17 +1743,7 @@
+         child_argv[3] = dir;
+         child_argv[4] = mount_dir;
+ 
+-        if (0 != fusefs_main(5, child_argv, fuse_mounted)) {
+-            char* title;
+-            char* body;
+-            title = "Cannot mount AppImage, please check your FUSE setup.";
+-            body = "You might still be able to extract the contents of this AppImage \n"
+-                   "if you run it with the --appimage-extract option. \n"
+-                   "See https://github.com/AppImage/AppImageKit/wiki/FUSE \n"
+-                   "for more information";
+-            printf("\n%s\n", title);
+-            printf("%s\n", body);
+-        };
++        exit(fusefs_main(5, child_argv, fuse_mounted) == 0 ? 0 : EXIT_EXECERROR);
+     } else {
+         /* in parent, child is $pid */
+         int c;
+@@ -1786,10 +1752,25 @@
+         close(keepalive_pipe[1]);
+ 
+         /* Pause until mounted */
+-        read(keepalive_pipe[0], &c, 1);
+-
+-        /* Fuse process has now daemonized, reap our child */
+-        waitpid(pid, NULL, 0);
++        ssize_t mounted;
++        do {
++            mounted = read(keepalive_pipe[0], &c, 1);
++        } while (mounted < 0 && errno == EINTR);
++
++        /* Fuse process has now daemonized or failed, reap our child. */
++        while (waitpid(pid, NULL, 0) < 0 && errno == EINTR) { }
++        if (mounted != 1) {
++            close(keepalive_pipe[0]);
++            rmdir(mount_dir);
++            if (arg && strcmp(arg, "appimage-mount") == 0) {
++                fputs("Cannot mount this AppImage with FUSE.\n", stderr);
++                exit(EXIT_EXECERROR);
++            }
++            if (setenv("APPIMAGE_EXTRACT_AND_RUN", "1", 1) == 0)
++                execv("/proc/self/exe", argv);
++            perror("Cannot restart AppImage in extraction mode");
++            exit(EXIT_EXECERROR);
++        }
+ 
+         dir_fd = open(mount_dir, O_RDONLY);
+         if (dir_fd == -1) {

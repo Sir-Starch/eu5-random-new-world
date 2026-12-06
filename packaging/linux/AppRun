@@ -1,0 +1,3 @@
+#!/bin/sh
+set -eu
+exec "${0%/*}/usr/bin/random-new-world" "$@"
