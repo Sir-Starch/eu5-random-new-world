@@ -165,6 +165,9 @@ CONTACT_SIZES: Final[int] = 65  # 1.4.0: cells beside retained land grade from i
 CLEAN_SEAS: Final[int] = (
     65  # 1.4.0: no right-angled sea tiles, the domain edge is no shore, thin closed arms are taken.
 )
+OCEAN_BOUNDARY_COASTS: Final[int] = (
+    65  # 1.4.0: a shared ocean passage may serve all of a land region's shore.
+)
 AFRICAN_HOLDING_DISCOVERY: Final[int] = 65  # 1.4.0: restored realms know their new provinces.
 EXTRA_RESOURCES: Final[int] = 65  # 1.4.0: missing world resources may join a continent's pool.
 DAWN_OF_DISCOVERY: Final[int] = (
@@ -203,6 +206,7 @@ SWITCHES: Final[dict[str, int]] = {
     "DISPERSED_STATES": DISPERSED_STATES,
     "CONTACT_SIZES": CONTACT_SIZES,
     "CLEAN_SEAS": CLEAN_SEAS,
+    "OCEAN_BOUNDARY_COASTS": OCEAN_BOUNDARY_COASTS,
     "AFRICAN_HOLDING_DISCOVERY": AFRICAN_HOLDING_DISCOVERY,
     "EXTRA_RESOURCES": EXTRA_RESOURCES,
     "DAWN_OF_DISCOVERY": DAWN_OF_DISCOVERY,

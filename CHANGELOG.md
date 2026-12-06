@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Drawn America in shared worlds (epoch 65).** A coastline served entirely by a protected
+  ocean passage now uses that ocean's sea areas. This fixes generation failures when a drawn
+  America shares the map with another generated continent.
+
 - **Paint wastelands in the land editor (epoch 65).** A new ground kind, **Wasteland** (key 7,
   violet in a picture painted elsewhere), marks impassable land, and the generator gives it the
   biome of its place: dunes or rocky plateaus in the dry belts, tundra and taiga wilds in the cold,

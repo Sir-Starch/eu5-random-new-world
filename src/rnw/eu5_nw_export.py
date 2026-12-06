@@ -4878,6 +4878,7 @@ def _composed_identities(  # noqa: PLR0913 - country-independent location geogra
     keys: KeySpace,
     seed: int,
     mediterranean: frozenset[str],
+    algorithm: int,
 ) -> Plan:
     pairs = unpack_pairs(training.pairs)
     source_cells = water.coast.source_cells
@@ -4924,6 +4925,7 @@ def _composed_identities(  # noqa: PLR0913 - country-independent location geogra
         keys=keys,
         waters=water.waters,
         mediterranean_areas=mediterranean,
+        algorithm=algorithm,
     )
     plan.oceans = plan_oceans(game_map, canvas, world, plan, hierarchy, water.zones, keys)
     plan.oceans.patches.extend(canvas.enclosed_ocean)
@@ -5548,6 +5550,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             keys=keys,
             seed=seed,
             mediterranean=mediterranean_areas(overlay) if "africa" in geography else frozenset(),
+            algorithm=settings.algorithm,
         ),
     )
     for region in regions:

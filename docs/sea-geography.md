@@ -2,6 +2,13 @@
 
 Sea geography, optional ocean expansion and the route/current refinements below ship in the accepted 1.0.0 scope (C437). Dated observations describe their particular revisions; an UNKNOWN engine detail does not automatically require a new owner sitting. See [known limitations](known-limitations.md) for current player scope.
 
+**Coasts along shared ocean passages, 1.4.0 / epoch 65.** The sea hierarchy reserves connected
+paths between retained seas and the shared ocean boundaries before it grows regional coastal
+areas. A generated land region whose entire open coast lies on those reserved paths or on
+their pinned ocean anchors uses the ocean's hierarchy for that shore. Its land region and
+ports keep their identities. A region with shore outside the reservation still grows its own
+coastal areas from those cells.
+
 **Closed basins, 1.2.0 / pending epoch 61 (2026-11-08):**
 physical water is classified before sea cells, relief, rivers and ports are built, and again
 after straits are narrowed. A basin below `min_lake_px` becomes land; a larger closed basin

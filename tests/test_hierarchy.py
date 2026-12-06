@@ -675,6 +675,53 @@ def test_surviving_ocean_anchor_does_not_sprout_a_disconnected_coastal_piece() -
     )
 
 
+def test_ocean_reservation_can_take_a_composed_regions_entire_shore() -> None:
+    graph = _grid(10, 1)
+    coasts = {"west": [0], "east": [4, 5]}
+    seas = [
+        _SeaArea(
+            "west_coast", "west", coastal=True, replaced=30, centre=(0, 0), remaining=frozenset()
+        ),
+        _SeaArea(
+            "east_coast", "east", coastal=True, replaced=30, centre=(0, 50), remaining=frozenset()
+        ),
+        _SeaArea(
+            "ocean",
+            "atlantic",
+            coastal=False,
+            replaced=30,
+            centre=(0, 40),
+            remaining=frozenset({99}),
+        ),
+    ]
+    parents = {
+        "west": ("west", "north_america", "america"),
+        "east": ("east", "north_america", "america"),
+        "ocean": ("atlantic", "atlantic_ocean", "atlantic_ocean_continent"),
+    }
+    areas, anchored = _sea_areas(
+        graph,
+        list(range(10)),
+        seas,
+        {(99, 4)},
+        coasts=coasts,
+        parents=parents,
+        keys=KeySpace(set()),
+        compose=True,
+        intercontinental={6},
+    )
+    cells = {
+        area.name: {cell for province in area.provinces for cell in province} for area in areas
+    }
+    assert set(cells) == {"west_coast", "ocean"}
+    assert anchored == {"ocean"}
+    assert {4, 5, 6} <= cells["ocean"]
+    assert cells["west_coast"] | cells["ocean"] == set(range(10))
+    assert cells["west_coast"].isdisjoint(cells["ocean"])
+    assert len(pieces(graph, sorted(cells["ocean"]))) == 1
+    _check_shores(graph, areas, coasts)
+
+
 def test_boundary_only_shore_stays_in_the_protected_ocean_hierarchy() -> None:
     graph = _grid(8, 2)
     seas = [

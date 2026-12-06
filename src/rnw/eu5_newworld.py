@@ -29,7 +29,7 @@ import numpy as np
 
 from rnw import wording
 from rnw.customs import Customs
-from rnw.epoch import CURRENT, NATURAL_WASTELANDS, SUBCONTINENT_WAISTS
+from rnw.epoch import CURRENT, NATURAL_WASTELANDS, OCEAN_BOUNDARY_COASTS, SUBCONTINENT_WAISTS
 from rnw.eu5_canvas import NEW_WORLD, OCEANS
 from rnw.eu5_regionkeys import (
     AREA_PLACE_WEIGHT,
@@ -604,12 +604,12 @@ def _coasts(
     return coasts
 
 
-def _independent_coasts(coasts: dict[str, list[int]], boundary: set[int]) -> dict[str, list[int]]:
-    """Keep only shores that can start a regional sea without touching the Old World."""
+def _independent_coasts(coasts: dict[str, list[int]], reserved: set[int]) -> dict[str, list[int]]:
+    """Keep shores available to start regional seas."""
     return {
-        region: inland
+        region: available
         for region, cells in coasts.items()
-        if (inland := [cell for cell in cells if cell not in boundary])
+        if (available := [cell for cell in cells if cell not in reserved])
     }
 
 
@@ -749,6 +749,7 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
     oceans_continents: Collection[str] = OCEANS,
     compose: bool = False,
     intercontinental: Collection[int] = (),
+    algorithm: int = CURRENT,
 ) -> tuple[list[_Area], set[str]]:
     """Independent coastal water joins its land region; the open ocean keeps its areas.
 
@@ -761,9 +762,8 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
     remainder (the first by name if a zone touches several), so it stays joined to it;
     every other ocean area starts at the open zone nearest its replaced zones. Returns
     the areas and the names of the cut ocean areas, which may have one piece per
-    stretch of remainder. A region whose only generated shore is at the Old World
-    boundary has no independent coastal sea; those zones stay in the protected ocean
-    hierarchy instead.
+    stretch of remainder. When every shore zone of a region belongs to the protected
+    ocean hierarchy, the region has no independent coastal sea.
     """
     ocean_names = {
         sea.name for sea in seas if not sea.coastal and parents[sea.name][2] in oceans_continents
@@ -787,12 +787,11 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
         for sea in seas
         if sea.name in ocean_names and (not sea.remaining or anchors.get(sea.name))
     ]
-    regions = sorted(coasts)
     shore = {zone for zones in coasts.values() for zone in zones}
     hosting = [
         cell
         for piece in pieces(graph, cells)
-        if 2 * len(piece) * (len(oceans) + len(regions)) >= len(cells)
+        if 2 * len(piece) * (len(oceans) + len(coasts)) >= len(cells)
         for cell in piece
         if cell not in touching and cell not in shore
     ]
@@ -805,10 +804,6 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
         raise IdentityError(message)
     start = {sea.name: [hosting[choice]] for sea, choice in zip(free, pairing, strict=True)}
     coastal = sum(sea.replaced for sea in seas if sea.coastal)
-    length = max(1, len(shore))
-    own = {
-        region: sum(1 for sea in seas if sea.coastal and sea.region == region) for region in regions
-    }
     ocean_sources = [
         sorted(anchors[sea.name]) if sea.remaining else start[sea.name] for sea in oceans
     ]
@@ -834,11 +829,17 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
             if pinned
             for cell in sources
         )
-    for region in regions:
-        coasts[region] = [cell for cell in coasts[region] if cell not in reserved_ocean]
-        if not coasts[region]:
-            message = f"Region {region} has no coastal sea outside the ocean boundary"
-            raise IdentityError(message)
+    independent = _independent_coasts(coasts, reserved_ocean)
+    if (lost := coasts.keys() - independent.keys()) and (
+        not compose or algorithm < OCEAN_BOUNDARY_COASTS
+    ):
+        message = f"Region {min(lost)} has no coastal sea outside the ocean boundary"
+        raise IdentityError(message)
+    coasts = independent
+    regions = sorted(coasts)
+    own = {
+        region: sum(1 for sea in seas if sea.coastal and sea.region == region) for region in regions
+    }
     shore = {zone for zones in coasts.values() for zone in zones}
     length = max(1, len(shore))
     need = {region: own[region] * MIN_AREA_ZONES for region in regions}
@@ -1193,6 +1194,7 @@ def _water_areas(  # noqa: PLR0913 - shared waters read the final coast and its 
     oceans_continents: frozenset[str] = OCEANS,
     intercontinental: frozenset[int] = NO_CELLS,
     mediterranean_areas: frozenset[str] = NO_AREAS,
+    algorithm: int = CURRENT,
 ) -> tuple[list[_Area], set[str]]:
     count = len(game_map.keys)
     is_sea = [kind is CellClass.SEA for kind in world.classes]
@@ -1278,6 +1280,7 @@ def _water_areas(  # noqa: PLR0913 - shared waters read the final coast and its 
         oceans_continents=oceans_continents,
         compose=world.wrap_x,
         intercontinental=intercontinental,
+        algorithm=algorithm,
     )
     anchored.update(retained_coasts)
     sea_areas.extend(pockets)
@@ -1368,6 +1371,7 @@ def plan_composed_identities(  # noqa: PLR0913 - regional assignments and the co
         oceans_continents=oceans,
         intercontinental=intercontinental,
         mediterranean_areas=mediterranean_areas,
+        algorithm=algorithm,
     )
     return _name_areas(
         game_map,
