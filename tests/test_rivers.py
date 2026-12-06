@@ -142,7 +142,7 @@ def test_valleys_carved_in_strips_equal_the_whole_raster_ones(
 ) -> None:
     """The reach of the distance and of the nearest class is covered by the strip halo."""
     _, relief, classes = _river_raster(strip)
-    monkeypatch.setattr(rivers_module, "STRIP_ROWS", strip)
+    monkeypatch.setattr(rivers_module, "VALLEY_ROWS", strip)
     depths = (350, 550, 850, 1150)
     native = carve_valleys(relief, classes, depths=depths, radius_px=6, floor=5700)
     expected = reference_rivers.carve_valleys(

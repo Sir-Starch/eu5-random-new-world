@@ -75,7 +75,7 @@ from rnw.watersheds import (
 )
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Collection, Sequence
+    from collections.abc import Callable, Collection, Iterator, Sequence
 
     from numpy.typing import NDArray
 
@@ -137,6 +137,7 @@ WOBBLE_PX: Final[int] = 16
 WOBBLE_PERIOD: Final[int] = 48
 WOBBLE_PASSES: Final[int] = 64
 WOBBLE_REPAIRS: Final[int] = 16
+WOBBLE_ROWS: Final[int] = 256  # rows a strip of the wobble holds: a multiple of the noise step (4)
 STRIP_ROWS: Final[int] = 1024
 FIELD_ORIGIN_LIMIT: Final[int] = 1 << 24
 INTERIOR_LIMIT: Final[int] = 512
@@ -1652,31 +1653,20 @@ def wobble_borders(  # noqa: PLR0913 - the cells, their classes, the seed and wh
     """
     shape = (int(labels.shape[0]), int(labels.shape[1]))
     kind = np.array([list(CellClass).index(value) for value in kinds], dtype=np.int64)
-    offsets = _wobble_offsets(labels, kind, seed, scale)
-    rows = np.clip(np.arange(shape[0])[:, np.newaxis] + offsets[0], 0, shape[0] - 1)
-    columns = np.clip(np.arange(shape[1])[np.newaxis, :] + offsets[1], 0, shape[1] - 1)
-    source = labels[rows, columns]
-    del rows, columns, offsets
-    valid = (labels >= 0) & (source >= 0)
-    same = valid & (kind[np.maximum(source, 0)] == kind[np.maximum(labels, 0)])
-    if fixed_sea:
-        sea_kind = list(CellClass).index(CellClass.SEA)
-        for start in range(0, shape[0], STRIP_ROWS):
-            rows = slice(start, min(shape[0], start + STRIP_ROWS))
-            same[rows] &= kind[np.maximum(labels[rows], 0)] != sea_kind
-    if fixed is not None:
-        same &= ~fixed
-    moved = np.where(same, source, labels).astype(np.int32)
-    del source, same, valid
-    counts = np.bincount(moved[moved >= 0], minlength=len(kinds))
+    moved = _displaced(labels, kind, seed, scale, fixed_sea=fixed_sea, fixed=fixed)
+    counts = np.zeros(len(kinds), dtype=np.int64)
+    for first, last in _strips(shape[0]):
+        taken = moved[first:last]
+        counts += np.bincount(taken[taken >= 0], minlength=len(kinds))
     vanished = np.flatnonzero(counts == 0)
     if vanished.size:
         restore = np.isin(labels, vanished)
         moved[restore] = labels[restore]
     parts = label_components(moved)
-    owner = np.full(int(parts.max()) + 1, -1, dtype=np.int64)
-    owner[parts.ravel()] = moved.ravel()
-    sizes = np.bincount(parts.ravel())
+    owner = _part_labels(parts, moved)
+    sizes = np.zeros(owner.size, dtype=np.int64)
+    for first, last in _strips(shape[0]):
+        sizes += np.bincount(parts[first:last].ravel(), minlength=owner.size)
     best = np.full(len(kinds), -1, dtype=np.int64)
     order = np.lexsort((np.arange(sizes.size), -sizes))
     for part in order.tolist():
@@ -1687,14 +1677,15 @@ def wobble_borders(  # noqa: PLR0913 - the cells, their classes, the seed and wh
         return labels
     keep = np.zeros(sizes.size, dtype=bool)
     keep[best] = True
-    orphan = (moved >= 0) & ~keep[parts]
+    orphan = np.empty(shape, dtype=np.bool_)
+    for first, last in _strips(shape[0]):
+        orphan[first:last] = (moved[first:last] >= 0) & ~keep[parts[first:last]]
     del parts
     left = _absorb_orphans(moved, orphan, kind)
     moved[left] = labels[left]
     for _ in range(WOBBLE_REPAIRS):
         check = label_components(moved)
-        pieces = np.zeros(int(check.max()) + 1, dtype=np.int64) - 1
-        pieces[check.ravel()] = moved.ravel()
+        pieces = _part_labels(check, moved)
         per_cell = np.bincount(pieces[pieces >= 0], minlength=len(kinds))
         bad = np.flatnonzero(per_cell != 1)
         if not bad.size:
@@ -1704,46 +1695,86 @@ def wobble_borders(  # noqa: PLR0913 - the cells, their classes, the seed and wh
     return labels
 
 
-def _wobble_offsets(
-    labels: NDArray[np.int32], kind: NDArray[np.int64], seed: int, scale: NDArray[np.int64] | None
-) -> list[NDArray[np.int64]]:
-    """The row and column displacement of every pixel (``wobble_borders``), in pixels."""
-    shape = (int(labels.shape[0]), int(labels.shape[1]))
-    noises = [
-        warped_noise(
-            derive_seed(seed, stream), shape, step=4, period=WOBBLE_PERIOD, octaves=3, warp_px=0
-        )
-        for stream in ("nw_wobble_rows", "nw_wobble_columns")
-    ]
-    if scale is None:
-        return [noise * WOBBLE_PX // NOISE_SCALE for noise in noises]
-    _scale_wobble(noises, labels, kind, scale)
-    return noises
+def _strips(rows: int) -> Iterator[tuple[int, int]]:
+    """The first row and the row after the last of each window of ``WOBBLE_ROWS`` rows that
+    covers ``rows`` rows, for work whose whole-map temporaries (64-bit indices, class
+    lookups) would cost many times the map itself."""
+    for first in range(0, rows, WOBBLE_ROWS):
+        yield first, min(rows, first + WOBBLE_ROWS)
 
 
-def _scale_wobble(
-    offsets: list[NDArray[np.int64]],
+def _part_labels(parts: NDArray[np.int32], labels: NDArray[np.int32]) -> NDArray[np.int64]:
+    """The label of each component of ``parts`` (a component holds one label), in strips."""
+    owner = np.full(int(parts.max()) + 1, -1, dtype=np.int64)
+    for first, last in _strips(int(parts.shape[0])):
+        owner[parts[first:last].ravel()] = labels[first:last].ravel()
+    return owner
+
+
+def _displaced(  # noqa: PLR0913 - the cells, their classes, the seed and what stays.
     labels: NDArray[np.int32],
     kind: NDArray[np.int64],
-    scale: NDArray[np.int64],
-) -> None:
-    """Turn the wobble noise ``offsets`` into pixels in place, a strip at a time: ``WOBBLE_PX``
-    at the noise's full scale, times the ``scale`` of the block (permille, at most one) for the
-    pixels of land cells."""
+    seed: int,
+    scale: NDArray[np.int64] | None,
+    *,
+    fixed_sea: bool,
+    fixed: NDArray[np.bool_] | None,
+) -> NDArray[np.int32]:
+    """Every pixel's label after the wobble (``wobble_borders``), before the pieces are checked.
+
+    A pixel takes the label found at its displacement when that pixel has its own class; the
+    sea (with ``fixed_sea``) and the pixels in ``fixed`` keep theirs. The displacement is
+    smooth noise of ``WOBBLE_PX`` pixels at its full scale; with ``scale`` it is multiplied
+    by the block's scale (permille, at most one) on the pixels of land cells. The noise of a
+    window of rows equals that of the whole raster, so every ``WOBBLE_ROWS`` rows are made,
+    displaced and compared together and the map never holds the two 64-bit displacement
+    fields, their index arrays and the class lookups whole.
+    """
+    height, width = int(labels.shape[0]), int(labels.shape[1])
+    keys = [derive_seed(seed, stream) for stream in ("nw_wobble_rows", "nw_wobble_columns")]
     land = list(CellClass).index(CellClass.LAND)
-    width = int(labels.shape[1])
+    sea = list(CellClass).index(CellClass.SEA)
+    columns = np.arange(width)
+    moved = np.empty_like(labels)
+    for first, last in _strips(height):
+        noises = [
+            warped_noise(
+                key,
+                (last - first, width),
+                step=4,
+                period=WOBBLE_PERIOD,
+                octaves=3,
+                warp_px=0,
+                row0=first,
+            )
+            for key in keys
+        ]
+        here = labels[first:last]
+        class_here = kind[np.maximum(here, 0)]
+        if scale is None:
+            offsets = [noise * WOBBLE_PX // NOISE_SCALE for noise in noises]
+        else:
+            on_land = (here >= 0) & (class_here == land)
+            factor = np.where(on_land, _block_scale(scale, first, last, width), PERMILLE)
+            offsets = [noise * WOBBLE_PX * factor // (NOISE_SCALE * PERMILLE) for noise in noises]
+        down = np.clip(np.arange(first, last)[:, np.newaxis] + offsets[0], 0, height - 1)
+        across = np.clip(columns[np.newaxis, :] + offsets[1], 0, width - 1)
+        taken = labels[down, across]
+        same = (here >= 0) & (taken >= 0) & (kind[np.maximum(taken, 0)] == class_here)
+        if fixed_sea:
+            same &= class_here != sea
+        if fixed is not None:
+            same &= ~fixed[first:last]
+        moved[first:last] = np.where(same, taken, here)
+    return moved
+
+
+def _block_scale(scale: NDArray[np.int64], first: int, last: int, width: int) -> NDArray[np.int64]:
+    """The scale (permille, at most one) of the density block of every pixel of the rows
+    ``first`` to ``last`` of a ``width``-pixel map."""
+    block_rows = np.minimum(np.arange(first, last) // DENSITY_STEP, int(scale.shape[0]) - 1)
     block_columns = np.minimum(np.arange(width) // DENSITY_STEP, int(scale.shape[1]) - 1)
-    capped = np.minimum(scale, PERMILLE)
-    for start in range(0, int(labels.shape[0]), STRIP_ROWS):
-        window = slice(start, min(int(labels.shape[0]), start + STRIP_ROWS))
-        block_rows = np.minimum(
-            np.arange(window.start, window.stop) // DENSITY_STEP, int(scale.shape[0]) - 1
-        )
-        cell = labels[window]
-        on_land = (cell >= 0) & (kind[np.maximum(cell, 0)] == land)
-        factor = np.where(on_land, capped[block_rows][:, block_columns], PERMILLE)
-        for offset in offsets:
-            offset[window] = offset[window] * WOBBLE_PX * factor // (NOISE_SCALE * PERMILLE)
+    return np.minimum(scale, PERMILLE)[block_rows][:, block_columns]
 
 
 @measured

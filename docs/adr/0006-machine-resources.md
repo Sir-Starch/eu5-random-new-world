@@ -95,3 +95,54 @@ The fantasy shape does not raise it (it is off in the first two). The rise of ab
 C538 is not yet traced to a change; until it is, either the floor comes down again or the figure
 goes to 9 GB (7.74 + 0.7, rounded up) before 1.4.0 is released.
 
+
+## Amendment, 2026-12-06: the 2026-12-04 floor traced and brought down; the figure stays 8 GB
+
+The 7.7 GiB of 2026-12-04 was not growth in 1.4.0 development. The same world at the published
+v1.3.0 (epoch 64) peaks at 7.67 GiB; it is the highest point of three construction steps that hold
+whole-map 64-bit arrays beside the 32-bit map they work on. [V-EXEC: `RNW_THREADS=1
+RNW_MEMORY=1500 --ignore-memory`, continents seed 1204, VmHWM with `VmSwap` about zero, installed
+EU5 1.4.9 / build 26655995, Linux]
+
+| Commit | Peak | Where it was |
+|---|---|---|
+| v1.3.0 (epoch 64) | 7.67 GiB | `generate world`: 6.4 GB after `land cells`, 7.7 GB at the end |
+| 0b9efd7 (12-04) and 237c24e (12-06) | 7.71, 7.69 GiB | the same |
+
+1. **`newworld.wobble_borders`** (the last step of `generate world`) made the two displacement
+   noises of the whole map as 64-bit fields, then a row and a column index array and their clipped
+   copies, then two 64-bit class lookups to compare cells: 3.1 GiB above the map on the
+   8192 x 10093 canvas. It now makes, displaces and compares `WOBBLE_ROWS` (256) rows at a time (a
+   window of rows of the noise equals the whole raster's, as `relief` already relies on) and counts
+   and labels the pieces in strips: 0.8 GiB.
+2. **`rivers.network_problems`** built the numbered river raster from an `np.where` of 64-bit
+   integers (a second 1 GiB) while a dozen whole-map masks were alive. It checks the pixel rules
+   first, frees them, and numbers the networks last: 1.6 to 0.8 GiB.
+3. **`rivers.carve_valleys`** carved in windows of 1024 rows with about a dozen 64-bit fields each;
+   the window is now `VALLEY_ROWS` (256).
+
+The output is unchanged: all 912 files of the world (seed 1204, floor and default settings) and of
+continents seed 42 are byte for byte those of the commit before (`world.json` holds `created` and
+`seconds`), `wobble_borders` returns the same raster as the old code on the real input (sha-256
+`e51035d3677a188a`) and agrees with its whole-raster specification
+(`tests/reference/newworld.py`) for strips of 4, 12 and 1024 rows.
+
+| Run (`RNW_THREADS=1 RNW_MEMORY=1500`) | Before | After |
+|---|---|---|
+| continents, seed 1204 | 7.69 GiB | 6.64 GiB |
+| continents, seed 42 (RSS + swap) | 7.00 GiB | 6.46 GiB |
+| default settings, seed 1204 | 8.93 GiB | 8.86 GiB |
+
+The floor is 6.6 GiB again, so the margin of decision 5 (0.7 GiB) keeps **8 GiB**; no figure in a
+README, guide or Workshop text changes. The default peak hardly moves: its highest point is the
+overlapped terrain stages (above), not these three steps. The next points are `land cells` (6.4 GB)
+and `biomes and rivers` (6.7 GB).
+
+**Measuring.** On a machine that is swapping, `VmHWM` counts only what was resident: runs of the
+same code gave 5.5 to 6.6 GiB on a loaded machine (the kernel had moved up to 2.8 GiB of the
+process to swap) and 7.7 GiB on a quiet one. Read `VmSwap` beside it (peak of `VmRSS + VmSwap`)
+and repeat a run that swapped. The 5.6 to 6.6 GiB first seen at the current commit look like such
+runs, not a fix (their RSS fell to 2.3 GiB in the middle of a stage; `VmSwap` was not recorded
+yet). The 6.81 and 6.88 GiB of 2026-11-11 and 2026-11-15 were not rechecked for swap.
+Transparent huge pages (`enabled=always`) are not the cause: the same run with them off for the
+process peaks at the same 7.68 GiB.

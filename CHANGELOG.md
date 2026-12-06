@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **A lower memory peak.** The least memory a world needs (one thread) falls from 7.7 to 6.6 GiB:
+  three steps of the construction, the bending of the cell borders, the check of the river raster
+  and the carving of the river valleys, no longer hold whole-map 64-bit arrays. The worlds do not
+  change by a byte, and the generator still asks for 8 GB of free RAM.
+
 - **Established state laws, privileges, reforms and starting holdings (epoch 65).** Starting
   generated states now use strict engine-gated laws (`marriage_law`, `heir_religion_law`,
   religion-specific laws such as `sharia_law`, and no template policy names left alongside

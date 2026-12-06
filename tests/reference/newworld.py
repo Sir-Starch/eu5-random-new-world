@@ -18,6 +18,7 @@ from rnw.fields import warped_noise
 from rnw.gulfs import carve_inland_seas
 from rnw.isthmuses import raise_isthmuses
 from rnw.lakes import carve_lakes
+from rnw.model import CellClass
 from rnw.newworld import (
     COAST_WARP_PERMILLE,
     EDGE_RAMP_MARGINS,
@@ -29,6 +30,10 @@ from rnw.newworld import (
     PERMILLE,
     SEA_SCALE_MAX_PX,
     SEA_SCALE_MIN_PX,
+    WOBBLE_PERIOD,
+    WOBBLE_PX,
+    WOBBLE_REPAIRS,
+    _absorb_orphans,  # pyright: ignore[reportPrivateUsage]
     _field,  # pyright: ignore[reportPrivateUsage]
     _ocean,  # pyright: ignore[reportPrivateUsage]
     open_sea,
@@ -37,6 +42,7 @@ from rnw.newworld import (
 from rnw.noise import NOISE_SCALE
 from rnw.rng import derive_seed
 from rnw.topology import distance_from, label_components
+from rnw.watersheds import DENSITY_STEP
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
@@ -217,3 +223,81 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
     keep = values.size * settings.land_permille // PERMILLE
     threshold = np.partition(values, values.size - keep)[values.size - keep]
     return interior & (elevation >= threshold), shore, elevation
+
+
+def wobble_borders(  # noqa: PLR0913, PLR0915 - the whole-raster specification, kept in one piece.
+    labels: NDArray[np.int32],
+    kinds: list[CellClass],
+    seed: int,
+    *,
+    fixed_sea: bool = False,
+    fixed: NDArray[np.bool_] | None = None,
+    scale: NDArray[np.int64] | None = None,
+) -> NDArray[np.int32]:
+    """``rnw.newworld.wobble_borders`` on whole-raster arrays: its specification.
+
+    Moved from ``rnw.newworld`` when the displacement, the class comparison and the piece
+    bookkeeping went strip by strip (docs/adr/0005-native-core.md, ADR 0006).
+    """
+    shape = (int(labels.shape[0]), int(labels.shape[1]))
+    kind = np.array([list(CellClass).index(value) for value in kinds], dtype=np.int64)
+    noises = [
+        warped_noise(
+            derive_seed(seed, stream), shape, step=4, period=WOBBLE_PERIOD, octaves=3, warp_px=0
+        )
+        for stream in ("nw_wobble_rows", "nw_wobble_columns")
+    ]
+    if scale is None:
+        offsets = [noise * WOBBLE_PX // NOISE_SCALE for noise in noises]
+    else:
+        land = list(CellClass).index(CellClass.LAND)
+        block_rows = np.minimum(np.arange(shape[0]) // DENSITY_STEP, int(scale.shape[0]) - 1)
+        block_columns = np.minimum(np.arange(shape[1]) // DENSITY_STEP, int(scale.shape[1]) - 1)
+        on_land = (labels >= 0) & (kind[np.maximum(labels, 0)] == land)
+        factor = np.where(
+            on_land, np.minimum(scale, PERMILLE)[block_rows][:, block_columns], PERMILLE
+        )
+        offsets = [noise * WOBBLE_PX * factor // (NOISE_SCALE * PERMILLE) for noise in noises]
+    rows = np.clip(np.arange(shape[0])[:, np.newaxis] + offsets[0], 0, shape[0] - 1)
+    columns = np.clip(np.arange(shape[1])[np.newaxis, :] + offsets[1], 0, shape[1] - 1)
+    source = labels[rows, columns]
+    valid = (labels >= 0) & (source >= 0)
+    same = valid & (kind[np.maximum(source, 0)] == kind[np.maximum(labels, 0)])
+    if fixed_sea:
+        same &= kind[np.maximum(labels, 0)] != list(CellClass).index(CellClass.SEA)
+    if fixed is not None:
+        same &= ~fixed
+    moved = np.where(same, source, labels).astype(np.int32)
+    counts = np.bincount(moved[moved >= 0], minlength=len(kinds))
+    vanished = np.flatnonzero(counts == 0)
+    if vanished.size:
+        restore = np.isin(labels, vanished)
+        moved[restore] = labels[restore]
+    parts = label_components(moved)
+    owner = np.full(int(parts.max()) + 1, -1, dtype=np.int64)
+    owner[parts.ravel()] = moved.ravel()
+    sizes = np.bincount(parts.ravel())
+    best = np.full(len(kinds), -1, dtype=np.int64)
+    order = np.lexsort((np.arange(sizes.size), -sizes))
+    for part in order.tolist():
+        cell = int(owner[part])
+        if cell >= 0 and best[cell] < 0:
+            best[cell] = part
+    if np.any(best < 0):
+        return labels
+    keep = np.zeros(sizes.size, dtype=bool)
+    keep[best] = True
+    orphan = (moved >= 0) & ~keep[parts]
+    left = _absorb_orphans(moved, orphan, kind)
+    moved[left] = labels[left]
+    for _ in range(WOBBLE_REPAIRS):
+        check = label_components(moved)
+        pieces = np.zeros(int(check.max()) + 1, dtype=np.int64) - 1
+        pieces[check.ravel()] = moved.ravel()
+        per_cell = np.bincount(pieces[pieces >= 0], minlength=len(kinds))
+        bad = np.flatnonzero(per_cell != 1)
+        if not bad.size:
+            return moved
+        revert = np.isin(labels, bad) | np.isin(moved, bad)
+        moved[revert] = labels[revert]
+    return labels

@@ -12,6 +12,7 @@ import pytest
 
 from rnw import newworld
 from rnw.fields import upsample
+from rnw.model import CellClass
 from tests.reference import newworld as reference_newworld
 
 
@@ -157,3 +158,48 @@ def test_bending_the_field_moves_coasts_but_keeps_its_range() -> None:
     bent = field(warp_permille=newworld.COAST_WARP_PERMILLE)
     assert np.count_nonzero((plain > 0) != (bent > 0)) > plain.size // 8
     assert 0.5 < bent.std() / plain.std() < 2
+
+
+def _cells(seed: int, shape: tuple[int, int], count: int) -> tuple[np.ndarray, list[CellClass]]:
+    """Voronoi cells of random sites, a one-pixel cell and a cell of each class."""
+    generator = np.random.default_rng(seed)
+    sites = np.stack([generator.integers(0, size, count) for size in shape], axis=1)
+    rows, columns = np.indices(shape)
+    distance = (rows[..., np.newaxis] - sites[:, 0]) ** 2 + (
+        columns[..., np.newaxis] - sites[:, 1]
+    ) ** 2
+    labels = np.argmin(distance, axis=-1).astype(np.int32)
+    labels[shape[0] // 2, shape[1] // 3] = count
+    labels[:3, :5] = -1
+    classes = (CellClass.LAND, CellClass.SEA, CellClass.LAKE)
+    kinds = [classes[int(value)] for value in generator.integers(0, 3, count + 1)]
+    kinds[:3] = list(classes)
+    return labels, kinds
+
+
+@pytest.mark.parametrize("strip", [4, 12, 1024])
+@pytest.mark.parametrize("variant", ["plain", "scaled", "sea and fixed"])
+@pytest.mark.parametrize("seed", [1, 2, 3])
+def test_the_strip_wobble_equals_the_whole_raster_one(
+    monkeypatch: pytest.MonkeyPatch, strip: int, variant: str, seed: int
+) -> None:
+    """Displacement, class comparison and piece bookkeeping agree for any strip height.
+
+    A strip of rows is a window of the noise lattice, so its noise equals the whole raster's;
+    the shape is no multiple of the strip, the noise step or the density blocks.
+    """
+    shape = (131, 197)
+    labels, kinds = _cells(seed, shape, 22)
+    generator = np.random.default_rng(seed + 50)
+    options: dict[str, object] = {}
+    if variant == "scaled":
+        options["scale"] = generator.integers(300, 1200, (shape[0] // 32 + 1, shape[1] // 32 + 1))
+    if variant == "sea and fixed":
+        options["fixed_sea"] = True
+        options["fixed"] = generator.random(shape) < 0.05
+    monkeypatch.setattr(newworld, "WOBBLE_ROWS", strip)
+    ours = newworld.wobble_borders(labels, kinds, seed, **options)  # pyright: ignore[reportArgumentType]
+    theirs = reference_newworld.wobble_borders(labels, kinds, seed, **options)  # pyright: ignore[reportArgumentType]
+    assert np.array_equal(ours, theirs)
+    assert ours.dtype == np.int32
+    assert not np.array_equal(ours, labels)  # the borders did bend

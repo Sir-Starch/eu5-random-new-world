@@ -39,6 +39,8 @@ if TYPE_CHECKING:
 STEP: Final[int] = 4
 # Rows per strip of the whole-raster passes; a multiple of STEP.
 STRIP_ROWS: Final[int] = 1024
+# Rows a strip of ``carve_valleys`` carves: its window holds many 64-bit fields.
+VALLEY_ROWS: Final[int] = 256
 SUBPIXEL: Final[int] = 16
 NONE: Final[int] = -1
 # Parent of a stream that joins none (it reaches the sea) and of one that enters a lake
@@ -816,9 +818,9 @@ def carve_valleys(
     rows = int(relief.shape[0])
     out = np.empty(relief.shape, dtype=np.int32)
     table = np.array(depths, dtype=np.int64)
-    for first in range(0, rows, STRIP_ROWS):
+    for first in range(0, rows, VALLEY_ROWS):
         checkpoint()
-        last = min(rows, first + STRIP_ROWS)
+        last = min(rows, first + VALLEY_ROWS)
         start, stop = max(0, first - radius_px - 1), min(rows, last + radius_px + 1)
         window_classes = classes[start:stop]
         river = window_classes >= 0
@@ -845,23 +847,19 @@ def network_problems(role: NDArray[np.int8], water: NDArray[np.bool_]) -> dict[s
     end, or three beside exactly one join); no 2x2 blocks; each connected network has
     exactly one source and at least one end at or in water.
     """
+    # The pixel rules come first and their whole-map masks are freed before the networks are
+    # numbered: on the 8192 x 10093 map the numbering (two 32-bit rasters) is the largest part.
     river = role != NONE
     padded = np.pad(river, 1)
     degree = (
         padded[:-2, 1:-1].astype(np.uint8) + padded[2:, 1:-1] + padded[1:-1, :-2] + padded[1:-1, 2:]
     )
+    del padded
     join = np.pad(role == JOIN, 1)
     joins = join[:-2, 1:-1].astype(np.uint8) + join[2:, 1:-1] + join[1:-1, :-2] + join[1:-1, 2:]
-    wet = np.pad(water, 1)
-    near_water = wet[:-2, 1:-1] | wet[2:, 1:-1] | wet[1:-1, :-2] | wet[1:-1, 2:] | water
+    del join
     body = role == BODY
-    ends = body & (degree == 1)
-    components = label_components(np.where(river, 1, 0).astype(np.int32))
-    size = int(components.max()) + 1
-    networks = np.unique(components[river])
-    sources = np.bincount(components[role == SOURCE], minlength=size)[networks]
-    mouths = np.bincount(components[ends & near_water], minlength=size)[networks]
-    return {
+    rules = {
         "bad_sources": int(np.count_nonzero((role == SOURCE) & (degree != 1))),
         "bad_joins": int(np.count_nonzero((role == JOIN) & (degree != 2))),  # noqa: PLR2004
         "bad_body": int(np.count_nonzero(body & ((degree == 0) | (degree > 3)))),  # noqa: PLR2004
@@ -869,6 +867,19 @@ def network_problems(role: NDArray[np.int8], water: NDArray[np.bool_]) -> dict[s
         "blocks": int(
             np.count_nonzero(river[:-1, :-1] & river[1:, :-1] & river[:-1, 1:] & river[1:, 1:])
         ),
+    }
+    ends = body & (degree == 1)
+    del body, degree, joins
+    wet = np.pad(water, 1)
+    mouth = ends & (wet[:-2, 1:-1] | wet[2:, 1:-1] | wet[1:-1, :-2] | wet[1:-1, 2:] | water)
+    del wet, ends
+    components = label_components(river.astype(np.int32))
+    size = int(components.max()) + 1
+    networks = np.unique(components[river])
+    sources = np.bincount(components[role == SOURCE], minlength=size)[networks]
+    mouths = np.bincount(components[mouth], minlength=size)[networks]
+    return {
+        **rules,
         "networks_without_one_source": int(np.count_nonzero(sources != 1)),
         "networks_without_mouth": int(np.count_nonzero(mouths == 0)),
     }
