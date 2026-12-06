@@ -9,6 +9,16 @@ their pinned ocean anchors uses the ocean's hierarchy for that shore. Its land r
 ports keep their identities. A region with shore outside the reservation still grows its own
 coastal areas from those cells.
 
+[V-EXEC, EU5 1.4.9 / build 26655995, C576] On America and Africa seed 20261207, the editor's
+Supercontinent drawing of America left `mesoamerica_region` with two candidate shore cells.
+Both were pinned anchors of surviving ocean areas, so the former rule failed. The complete
+export now passes the Old World contact, navigability and port checks. With wastelands painted
+on the same outline, the former rule lost the three candidate shore cells of each of
+`aridoamerica_region` and `east_coast_region` to pinned anchors. The corrected export passes
+the same checks and keeps 1,618 painted wasteland cells in four locations. An export from
+the editor's Two Continents drawing of America with painted wastelands passes those checks as
+well and matches the 1,354 game files of the prior code byte for byte.
+
 **Closed basins, 1.2.0 / pending epoch 61 (2026-11-08):**
 physical water is classified before sea cells, relief, rivers and ports are built, and again
 after straits are narrowed. A basin below `min_lake_px` becomes land; a larger closed basin

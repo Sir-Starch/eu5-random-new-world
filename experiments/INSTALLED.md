@@ -6,6 +6,23 @@ an old removal command is not an instruction to delete anything now. Current hub
 identity is `sirstarch.randomnewworld` in local folder `rnw_exp_hub` (C438); the
 actual Workshop download and separate local library were checked in C441.
 
+2026-12-06, **Drawn America in shared worlds** (source `3e23334`, pending epoch 65).
+[V-EXEC] Installed `rnw_exp_world_kcmt5gsj6q` for EU5 1.4.9 / build 26655995, America and
+Africa with seed 20261207. America's editor Supercontinent drawing has no painted wastelands.
+Africa has a Supercontinent drawing with painted wastelands. The same inputs had failed with
+`IdentityError` on `mesoamerica_region`. The installed copy matches all 1,383 files of the
+export, including its recovery receipt. The manifest SHA-256 is
+`03d3a5fb66f14e8dda916c58eba059080cfebc15f4a285aa36ddc48760d01055`. The project's export
+checks found zero lost Old World contacts, zero cut-off sea cells and zero land cells without
+port access. The bundle is in the native and Proton libraries. NOT GAME VALIDATED.
+
+[V-EXEC] Built and updated `rnw_exp_hub` from the same commit. Both offscreen Wine self-tests
+and the installed-file check passed. The previous hub is retained in
+`.rnw-hub-backups/1.4.0-1796566957153940560`. Windows wheel SHA-256
+`70e113dd30098f55619a9106197dac55f310bdd2418b3aa3182c4bf57098632d`.
+The locked `make check` passed (4,319 Python tests, 29 skipped and 58 Rust tests).
+The pending epoch-65 and frozen epoch-64 reference worlds reproduce byte for byte.
+
 2026-12-06, **1.4.0 development — the window paints no strip of sea where a world's land meets the land it keeps** (49c7ac4).
 [V-EXEC] Correction to the entry below. The strips of sea an owner's screenshot showed along Sinai in
 `rnw_exp_world_r45u5dbizd` (and in `fwxslh6pwf`) are not in either world: the finished `locations.png` of
