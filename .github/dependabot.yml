@@ -21,3 +21,24 @@ updates:
     groups:
       rust:
         update-types: [minor, patch]
+  - package-ecosystem: cargo
+    directory: /desktop/src-tauri
+    schedule:
+      interval: monthly
+    groups:
+      desktop-rust:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /desktop
+    schedule:
+      interval: monthly
+    groups:
+      desktop-npm:
+        update-types: [minor, patch]
+  - package-ecosystem: npm
+    directory: /website
+    schedule:
+      interval: monthly
+    groups:
+      website-npm:
+        update-types: [minor, patch]

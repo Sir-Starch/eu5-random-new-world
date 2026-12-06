@@ -12,7 +12,8 @@ The runtime libraries remain separate and replaceable files.
 | Qt libraries | LGPL-3.0 and the notices of the shipped Qt modules | https://download.qt.io/official_releases/qt/ |
 | NumPy and its bundled libraries | BSD-3-Clause and bundled notices | https://github.com/numpy/numpy |
 | Pillow and its bundled libraries | MIT-CMU and bundled notices | https://github.com/python-pillow/Pillow |
-| Typer, Rich, Shellingham, markdown-it-py, mdurl, annotated-doc | MIT | Their installed distribution metadata and licence files |
+| Typer, Pydantic, pydantic-core, annotated-types, typing-inspection, Rich, Shellingham, markdown-it-py, mdurl, annotated-doc | MIT | Their installed distribution metadata and licence files |
+| typing-extensions | PSF-2.0 | https://github.com/python/typing_extensions |
 | Pygments | BSD-2-Clause | https://github.com/pygments/pygments |
 | The Rust dependencies of rnw._native | The licences named in native/Cargo.lock and the crates' metadata | https://crates.io/ |
 | PyInstaller (native packages) | GPL-2.0 with the bootloader exception | https://pyinstaller.org/en/stable/license.html |

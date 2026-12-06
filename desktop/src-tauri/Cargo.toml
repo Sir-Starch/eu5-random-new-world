@@ -5,7 +5,7 @@ description = "The Random New World generator's window (ADR 0011)"
 authors = ["Sir Starch <starch@sirstarch.com>"]
 license = "MPL-2.0"
 edition = "2021"
-rust-version = "1.85"
+rust-version = "1.92"
 publish = false
 
 [[bin]]
