@@ -1126,6 +1126,10 @@ text = '''低地'''
 source = "52082793941524be"
 text = '''湖'''
 
+["editor.kind.wasteland"]
+source = "4b415ab1819fb1f6"
+text = '''不毛地帯'''
+
 ["editor.kind.sea.tip"]
 source = "f6697b1266acdfd0"
 text = '''外海：下のレイヤーを覆って湾や海峡を切り開く'''
@@ -1149,6 +1153,10 @@ text = '''低地：平野や谷'''
 ["editor.kind.lake.tip"]
 source = "13a9eba05aad1358"
 text = '''湖：陸地に囲まれた内水'''
+
+["editor.kind.wasteland.tip"]
+source = "50dcf664e1f221c1"
+text = '''不毛地帯：その場所本来のバイオーム（砂漠、ツンドラ、ジャングル、山岳…）になる通行不能の土地。気候が許す限り、塗った各範囲が一つの巨大なロケーションになります。不毛地帯の割合に含まれます'''
 
 ["editor.layers"]
 source = "0bcd66e677f4ee72"
@@ -1446,6 +1454,18 @@ text = '''最小サイズ未満の小さな島{count}個が削除されます。
 source = "e438741393c4d1bd"
 text = '''旧世界の島群{count}個が陸地と重なっているため、近くの外海へ移動されます。'''
 
+["editor.check.wastelands"]
+source = "25143891e316a8c8"
+text = '''不毛地帯が陸地の{share}%を占めています（上限{high}%）。一部を陸地として塗ってください。'''
+
+["editor.check.walled"]
+source = "dba949ab18a72ddd"
+text = '''陸地の{share}%が不毛地帯によって海から切り離され、その一部になります。'''
+
+["editor.check.wasteland_share"]
+source = "183ad7cae5b8e6b9"
+text = '''不毛地帯は陸地の{share}%です。気候が許す限り、塗った各範囲が一つのロケーションになります。'''
+
 ["editor.picture"]
 source = "1aa4cb0bcca76e92"
 text = '''画像'''
@@ -1499,8 +1519,8 @@ source = "d9036729d065059f"
 text = '''キャンバス中央に画像を配置しました（縦横比が異なります）。'''
 
 ["editor.keys"]
-source = "aacd31100adea9f2"
-text = '''B ブラシ · E 消しゴム · G 塗りつぶし · V レイヤー移動 · 1–6 地形 · [ ] サイズ · 右クリック スポイト · Space 視点移動'''
+source = "0ec30ef109d0e52f"
+text = '''B ブラシ · E 消しゴム · G 塗りつぶし · V レイヤー移動 · 1–7 地形 · [ ] サイズ · 右クリック スポイト · Space 視点移動'''
 
 ["rolled_code"]
 source = "feff0f53a1d954e9"
@@ -4217,6 +4237,14 @@ text = '''{name} を読み込めませんでした（{error}）。'''
 ["error.mask.aspect"]
 source = "58aeb0d62a451b92"
 text = '''画像の縦横比が {given}:1 です（想定 {wanted}:1、例：{width} × {height} px）。'''
+
+["error.mask.wastelands"]
+source = "f414eed14878ab73"
+text = '''不毛地帯が描いた陸地の{share}%を占めています（上限{high}%）。一部を陸地として塗ってください。'''
+
+["error.mask.wastelands_epoch"]
+source = "22f41112e07b9e51"
+text = '''この図には不毛地帯が描かれていますが、エポック{epoch}のアルゴリズムでは生成できません。最新のエポックを選ぶか、陸地として塗ってください。'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

@@ -82,6 +82,10 @@ describe("what the generator says", () => {
     highlands: 0,
     lowlands: 0,
     lakes: 0,
+    wastelands: 0,
+    waste_share: 0,
+    waste_high: 500,
+    walled: 0,
     outside: 0,
     kept: 100,
     specks: 0,
@@ -112,5 +116,23 @@ describe("what the generator says", () => {
     expect(refused(lake)).toBe(true);
     expect(sayReport({ ...report, refusal: "share" })[0]!.level).toBe("error");
     expect(sayReport({ ...report, refusal: "outside", kept: 20 })[0]!.key).toBe("editor.check.outside_all");
+  });
+
+  it("tells how much is wasteland, what it walls off, and refuses too much of it", () => {
+    const waste = sayReport({ ...report, wastelands: 900, waste_share: 125, walled: 12 });
+    expect(waste.map((line) => line.key)).toEqual([
+      "editor.check.walled",
+      "editor.check.land",
+      "editor.check.wasteland_share",
+    ]);
+    expect(waste[0]!.values).toEqual({ share: 1.2 });
+    expect(waste[2]!.values).toEqual({ share: "12.5" });
+    const many = { ...report, wastelands: 9000, waste_share: 612, refusal: "wastelands" as const };
+    expect(sayReport(many)[0]).toEqual({
+      level: "error",
+      key: "editor.check.wastelands",
+      values: { share: "61.2", high: 50 },
+    });
+    expect(refused(many)).toBe(true);
   });
 });

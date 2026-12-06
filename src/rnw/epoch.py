@@ -175,6 +175,9 @@ CUSTOM_WORDS: Final[int] = 65  # 1.4.0: the player's name lists and marks on sin
 NATURAL_LINKS: Final[int] = (
     65  # 1.4.0: a land the continent must join lies against it; optional links are short.
 )
+DRAWN_WASTELANDS: Final[int] = (
+    65  # 1.4.0: a drawing may mark wastelands, each one natural location where it can be.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -206,6 +209,7 @@ SWITCHES: Final[dict[str, int]] = {
     "FANTASY_LANDS": FANTASY_LANDS,
     "CUSTOM_WORDS": CUSTOM_WORDS,
     "NATURAL_LINKS": NATURAL_LINKS,
+    "DRAWN_WASTELANDS": DRAWN_WASTELANDS,
 }
 
 

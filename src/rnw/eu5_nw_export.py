@@ -53,6 +53,7 @@ from rnw.artifacts import (
 from rnw.atlas import JSON_FILE as ATLAS_JSON
 from rnw.atlas import LABELS_FILE as ATLAS_LABELS
 from rnw.atlas import to_files as atlas_files
+from rnw.barrens import drawn_cells
 from rnw.bundle import COVER_COPY
 from rnw.circuit import CircuitError, cheapest_opening, has_route
 from rnw.content import OCEANS as OPEN_OCEANS
@@ -407,7 +408,7 @@ from rnw.history_output_checks import verify_combined_text, verify_diplomacy
 from rnw.history_output_checks import verify_text as verify_history_text
 from rnw.history_plan_checks import validate_projection
 from rnw.land_contact import ContactTerrain, contact_box
-from rnw.landmask import DRAWN_FILES, Fitted, LandMask, fit_drawing
+from rnw.landmask import DRAWN_FILES, WASTELAND, Fitted, LandMask, fit_drawing, wasteland_cover
 from rnw.languages import official_languages
 from rnw.layers import PEOPLES, RESOURCES, land_key, layer_seed
 from rnw.loc_keys import KeySpace, key_hash, key_hashes
@@ -755,10 +756,25 @@ def _surface(game_map: Eu5Map, canvas: Canvas, world: NewWorld, seed: int) -> ND
     return surface_heights(codes, water, world.elevation, seed=seed)
 
 
+def _drawn_wastelands(
+    drawing: LandMask | None, world: NewWorld, count: int, algorithm: int
+) -> NDArray[np.bool_] | None:
+    """The land cells of ``world`` that ``drawing`` marks as wasteland (``barrens.drawn_cells``),
+    read off its cells as they are now; None when it marks none. ``world`` is on the canvas the
+    drawing was fitted to (a continent's domain)."""
+    if drawing is None or not drawing.count(WASTELAND):
+        return None
+    cover, piece = wasteland_cover(drawing, world.labels, count, algorithm)
+    pairs = np.array(world.edges, dtype=np.int64).reshape(-1, 2)
+    pairs = pairs[(pairs[:, 0] < count) & (pairs[:, 1] < count)]
+    return drawn_cells(cover, piece, world.pixels[:count], pairs)
+
+
 def _wasteland_settings(
-    game_dir: GameSource, world: NewWorld, settings: Settings
+    game_dir: GameSource, world: NewWorld, settings: Settings, drawing: LandMask | None = None
 ) -> WastelandSettings:
-    """What the wasteland plan needs of the game and of the land cells of ``world``."""
+    """What the wasteland plan needs of the game and of the land cells of ``world``, and the cells
+    ``drawing`` (the land drawn on the canvas) marks as wasteland."""
     count = _land_count(world)
     polar = np.zeros(count, dtype=bool)
     edge = np.unique(world.labels[[0, -1], :])
@@ -771,6 +787,7 @@ def _wasteland_settings(
         budget=count * settings.new_world.wasteland_permille // 1000,
         polar=polar,
         barrier=barrier,
+        drawn=_drawn_wastelands(drawing, world, count, settings.algorithm),
     )
 
 
@@ -787,8 +804,10 @@ def _land_character(  # noqa: PLR0913 - the plan reads the map, the world, the v
     seed: int,
     material_seed: int,
     sizes: SizeModel | None,
+    drawing: LandMask | None = None,
 ) -> tuple[NewWorld, CellBiomes, dict[str, object]]:
-    """The land of ``world`` with its wastelands planned (epoch 64 on), before its coasts.
+    """The land of ``world`` with its wastelands planned (epoch 64 on), before its coasts; the
+    wastelands ``drawing`` marks (epoch 65) are among them.
 
     The ports, the docks and the strait crossings of the coast stage are made for the passable
     land beside the sea, so which cells are wasteland has to be known first. The climate and
@@ -820,7 +839,7 @@ def _land_character(  # noqa: PLR0913 - the plan reads the map, the world, the v
         precious_permille=settings.new_world.precious_permille,
         resources=settings.resources,
         material_seed=material_seed,
-        wastelands=_wasteland_settings(game_dir, world, settings),
+        wastelands=_wasteland_settings(game_dir, world, settings, drawing),
         open_climate=settings.algorithm >= epoch.OPEN_CLIMATE,
         ground=sizes,
         pooled_resources=settings.algorithm >= epoch.POOLED_RESOURCES,
@@ -958,8 +977,10 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
     material_seed: int,
     sizes: SizeModel,
     algorithm: int = 0,
+    drawings: Mapping[str, LandMask] | None = None,
 ) -> tuple[ComposedWorld, CellBiomes, dict[str, object]]:
-    """Vote on all terrain once, with each continent's own wasteland and resource settings."""
+    """Vote on all terrain once, with each continent's own wasteland and resource settings and
+    the wastelands its drawing (``drawings``, by the continent's key) marks."""
     canvas, world = shared.canvas, shared.world
     count = _land_count(world)
     grid = _final_climate(game_map, canvas, world, _final_labels(game_map, canvas, world), vanilla)
@@ -1010,6 +1031,7 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
                     budget=land * parameters.wasteland_permille // 1000,
                     polar=polar[first : first + land],
                     barrier=barrier,
+                    drawn=_drawn_wastelands((drawings or {}).get(name), local, land, algorithm),
                 ),
                 land_connection=frozenset(local.land_link.tolist()),
             ),
@@ -4688,6 +4710,7 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
                 seed=seed,
                 material_seed=resources_seed,
                 sizes=sizes,
+                drawing=land_mask,
             ),
         )
         land_biomes = (land_cells, land_stats)
@@ -5454,6 +5477,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             material_seed=resources_seed,
             sizes=sizes,
             algorithm=settings.algorithm,
+            drawings=drawings,
         ),
     )
     vanilla_ports = read_ports(_read(overlay, PORTS))

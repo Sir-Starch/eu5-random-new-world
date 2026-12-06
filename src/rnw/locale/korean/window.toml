@@ -1126,6 +1126,10 @@ text = '''저지대'''
 source = "52082793941524be"
 text = '''호수'''
 
+["editor.kind.wasteland"]
+source = "4b415ab1819fb1f6"
+text = '''황무지'''
+
 ["editor.kind.sea.tip"]
 source = "f6697b1266acdfd0"
 text = '''바다: 아래 레이어를 덮어 만과 해협을 만듭니다'''
@@ -1149,6 +1153,10 @@ text = '''저지대: 평원과 계곡'''
 ["editor.kind.lake.tip"]
 source = "13a9eba05aad1358"
 text = '''호수: 땅으로 둘러싸인 내수'''
+
+["editor.kind.wasteland.tip"]
+source = "50dcf664e1f221c1"
+text = '''황무지: 그 자리의 자연 생물군계(사막, 툰드라, 정글, 산맥…)를 따르는 통행 불가 지역. 기후가 허락하는 한 칠한 영역마다 하나의 거대한 지역이 됩니다. 황무지 비율에 포함됩니다'''
 
 ["editor.layers"]
 source = "0bcd66e677f4ee72"
@@ -1446,6 +1454,18 @@ text = '''최소 크기보다 작은 섬 {count}개가 제거됩니다.'''
 source = "e438741393c4d1bd"
 text = '''구세계 섬 무리 {count}개가 땅과 겹쳐 가까운 바깥 바다로 옮겨집니다.'''
 
+["editor.check.wastelands"]
+source = "25143891e316a8c8"
+text = '''황무지가 육지의 {share}%를 차지합니다(최대 {high}%). 일부를 육지로 칠하세요.'''
+
+["editor.check.walled"]
+source = "dba949ab18a72ddd"
+text = '''육지의 {share}%가 황무지에 막혀 바다와 단절되며 황무지의 일부가 됩니다.'''
+
+["editor.check.wasteland_share"]
+source = "183ad7cae5b8e6b9"
+text = '''황무지가 육지의 {share}%입니다. 기후가 허락하는 한 칠한 영역마다 하나의 지역이 됩니다.'''
+
 ["editor.picture"]
 source = "1aa4cb0bcca76e92"
 text = '''그림'''
@@ -1499,8 +1519,8 @@ source = "d9036729d065059f"
 text = '''캔버스 가운데에 그림을 맞췄습니다(가로세로 비율 다름).'''
 
 ["editor.keys"]
-source = "aacd31100adea9f2"
-text = '''B 붓 · E 지우개 · G 채우기 · V 레이어 이동 · 1–6 지형 · [ ] 크기 · 우클릭 스포이드 · Space 화면 이동'''
+source = "0ec30ef109d0e52f"
+text = '''B 붓 · E 지우개 · G 채우기 · V 레이어 이동 · 1–7 지형 · [ ] 크기 · 우클릭 스포이드 · Space 화면 이동'''
 
 ["rolled_code"]
 source = "feff0f53a1d954e9"
@@ -4217,6 +4237,14 @@ text = '''{name}을(를) 읽지 못했습니다({error}).'''
 ["error.mask.aspect"]
 source = "58aeb0d62a451b92"
 text = '''그림의 가로세로 비율이 {given}:1입니다(기대값 {wanted}:1, 예: {width} × {height} px).'''
+
+["error.mask.wastelands"]
+source = "f414eed14878ab73"
+text = '''황무지가 그린 육지의 {share}%를 차지합니다(최대 {high}%). 일부를 육지로 칠하세요.'''
+
+["error.mask.wastelands_epoch"]
+source = "22f41112e07b9e51"
+text = '''이 그림에는 에포크 {epoch}의 알고리즘이 만들 수 없는 황무지가 표시되어 있습니다. 최신 에포크를 선택하거나 육지로 칠하세요.'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

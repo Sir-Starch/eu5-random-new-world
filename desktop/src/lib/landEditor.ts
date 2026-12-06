@@ -1,4 +1,4 @@
-// The land editor's kinds (sea, land, mountains, highlands, lowlands, lake), the colours they are
+// The land editor's kinds (sea, land, mountains, highlands, lowlands, lake, wasteland), the colours they are
 // shown and sent in, the view of the sheet and what the generator says about a picture. The
 // layers and the tools that draw on them are in ``layers``. Nothing here touches the page.
 
@@ -8,7 +8,8 @@ export const MOUNTAINS = 2;
 export const HIGHLANDS = 3;
 export const LOWLANDS = 4;
 export const LAKE = 5;
-export const KINDS = 6;
+export const WASTELAND = 6;
+export const KINDS = 7;
 
 export type Tool = "brush" | "eraser" | "fill" | "line" | "rectangle" | "ellipse" | "move" | "pan";
 export const TOOLS: readonly Tool[] = ["brush", "eraser", "fill", "line", "rectangle", "ellipse", "move", "pan"];
@@ -23,16 +24,18 @@ export const SHOWN: readonly (readonly [number, number, number, number])[] = [
   [214, 176, 80, 240],
   [176, 218, 150, 235],
   [64, 128, 214, 245],
+  [150, 112, 156, 245],
 ];
 
 /** The kinds that are ground: terrain is painted on these and a lake or the sea over them. */
 export function isGround(kind: number): boolean {
-  return kind === LAND || kind === MOUNTAINS || kind === HIGHLANDS || kind === LOWLANDS;
+  return kind === LAND || kind === MOUNTAINS || kind === HIGHLANDS || kind === LOWLANDS || kind === WASTELAND;
 }
 
-/** The kinds that mark the kind of ground (they are painted only on ground when asked). */
+/** The kinds that mark the kind of ground (they are painted only on ground when asked). A wasteland
+ * is ground of its own: the generator gives it the biome of its place. */
 export function isTerrain(kind: number): boolean {
-  return kind === MOUNTAINS || kind === HIGHLANDS || kind === LOWLANDS;
+  return kind === MOUNTAINS || kind === HIGHLANDS || kind === LOWLANDS || kind === WASTELAND;
 }
 
 export interface Box {
@@ -193,6 +196,12 @@ export interface Report {
   highlands: number;
   lowlands: number;
   lakes: number;
+  /** Wasteland pixels; their share of the land, the most it may be and the share of the land
+   * they wall off from the sea (all in thousandths). */
+  wastelands: number;
+  waste_share: number;
+  waste_high: number;
+  walled: number;
   outside: number;
   kept: number;
   specks: number;
@@ -201,7 +210,7 @@ export interface Report {
   /** The least and the most land a world may have, in thousandths of the sheet. */
   low: number;
   high: number;
-  refusal: "" | "share" | "outside" | "lake_open";
+  refusal: "" | "share" | "outside" | "lake_open" | "wastelands";
 }
 
 export type Level = "ok" | "warn" | "error";
@@ -224,12 +233,23 @@ export function sayReport(report: Report): Line[] {
   if (report.refusal === "lake_open") {
     lines.push({ level: "error", key: "editor.check.lake_open", values: { count: report.open_lakes.length } });
   }
+  if (report.refusal === "wastelands") {
+    lines.push({
+      level: "error",
+      key: "editor.check.wastelands",
+      values: { share: (report.waste_share / 10).toFixed(1), high: report.waste_high / 10 },
+    });
+  }
   if (!report.refusal && report.kept < 100) {
     lines.push({ level: "warn", key: "editor.check.dropped", values: { dropped: 100 - report.kept } });
   }
   if (report.specks) lines.push({ level: "warn", key: "editor.check.specks", values: { count: report.specks } });
   if (report.islands) lines.push({ level: "warn", key: "editor.check.islands", values: { count: report.islands } });
+  if (report.walled) lines.push({ level: "warn", key: "editor.check.walled", values: { share: report.walled / 10 } });
   if (!report.refusal) lines.push({ level: "ok", key: "editor.check.land", values: { share } });
+  if (!report.refusal && report.wastelands) {
+    lines.push({ level: "ok", key: "editor.check.wasteland_share", values: { share: (report.waste_share / 10).toFixed(1) } });
+  }
   return lines;
 }
 

@@ -6,9 +6,12 @@ cells, relief, climate, rivers, resources and peoples (ADR 0010, C, G4).
 
 Colours say more than land and sea. A picture may mark **mountains**, **highlands**, **lowlands**
 and **lakes** (``KIND_COLORS``): the relief is raised or kept flat there and the lakes stay lakes.
-A picture of greys is read as it always was, white land on black sea, and has the id it always
-had; colours are read only where a pixel is clearly one of the four (``CHROMA_MIN``,
-``COLOR_TOLERANCE``), so a stroke blurred at its edge or a JPEG's noise falls back to land or sea.
+From epoch 65 (``epoch.DRAWN_WASTELANDS``) it may also mark **wastelands**: impassable land of
+the biome its place gives, each one location where it can be (``rnw.barrens``); the relief under
+them is the generator's own. A picture of greys is read as it always was, white land on black
+sea, and has the id it always had; colours are read only where a pixel is clearly one of the
+marked colours (``CHROMA_MIN``, ``COLOR_TOLERANCE``), so a stroke blurred at its edge or a JPEG's
+noise falls back to land or sea.
 
 A code cannot hold an image, so it holds the image's **id**, 48 bits of the hash of what it draws
 (``Settings.mask``); the picture itself lives in the world's folder (``land_mask.png``) and in a
@@ -33,13 +36,16 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 from PIL import Image
 
-from rnw.epoch import CURRENT, SMOOTH_DRAWN_COASTS
+from rnw.epoch import CURRENT, DRAWN_WASTELANDS, SMOOTH_DRAWN_COASTS
 from rnw.fields import box_blur
 from rnw.messages import say
 from rnw.png import COLOR_GRAY, COLOR_RGB, encode_png
 from rnw.relief import FLANK_BLUR, HINT_BLUR, HINT_STEP, ReliefHints
+from rnw.settings import RANGES
+from rnw.topology import label_components
 
 if TYPE_CHECKING:
+    from collections.abc import Iterator
     from pathlib import Path
 
     from numpy.typing import NDArray
@@ -74,7 +80,10 @@ MOUNTAINS: Final[int] = 2
 HIGHLANDS: Final[int] = 3
 LOWLANDS: Final[int] = 4
 LAKE: Final[int] = 5
-KINDS: Final[int] = 6
+WASTELAND: Final[int] = 6
+KINDS: Final[int] = 7
+# A new colour stands more than twice ``COLOR_TOLERANCE`` from every other, so no pixel that one
+# of them, or land or sea, took before is read as it (the wasteland's violet is 186 or more away).
 KIND_COLORS: Final[tuple[tuple[int, int, int], ...]] = (
     (0, 0, 0),
     (255, 255, 255),
@@ -82,9 +91,12 @@ KIND_COLORS: Final[tuple[tuple[int, int, int], ...]] = (
     (218, 165, 32),
     (124, 205, 124),
     (30, 144, 255),
+    (148, 0, 211),
 )
 # Which kinds are land: a lake is water, everything else with a ground is land.
-IS_LAND: Final[tuple[bool, ...]] = (False, True, True, True, True, False)
+IS_LAND: Final[tuple[bool, ...]] = (False, True, True, True, True, False, True)
+# The most of a drawing's land its wastelands may be: the most the Wasteland setting asks for.
+MAX_WASTELAND_PERMILLE: Final[int] = RANGES["wasteland_permille"][1]
 # A pixel is taken for a colour only when it is coloured (the largest channel exceeds the
 # smallest by ``CHROMA_MIN``) and within ``COLOR_TOLERANCE`` of it in RGB; grey is land or sea.
 CHROMA_MIN: Final[int] = 40
@@ -143,6 +155,12 @@ class LandMask:
     def share(self) -> int:
         """Land in permille of the picture."""
         return int(np.count_nonzero(self.land)) * PERMILLE // int(self.land.size)
+
+    @property
+    def wasteland_share(self) -> int:
+        """Marked wastelands in permille of the picture's land (0 without land)."""
+        land = int(np.count_nonzero(self.land))
+        return self.count(WASTELAND) * PERMILLE // land if land else 0
 
     def count(self, kind: int) -> int:
         """Pixels of one kind (``LAND`` and ``SEA`` too)."""
@@ -227,6 +245,13 @@ def from_bytes(data: bytes) -> LandMask:
             share=f"{mask.share / 10:.1f}",
             low=f"{MIN_LAND_PERMILLE / 10:.0f}",
             high=f"{MAX_LAND_PERMILLE / 10:.0f}",
+        )
+        raise LandMaskError(message)
+    if mask.wasteland_share > MAX_WASTELAND_PERMILLE:
+        message = say(
+            "mask.wastelands",
+            share=f"{mask.wasteland_share / 10:.1f}",
+            high=f"{MAX_WASTELAND_PERMILLE / 10:.0f}",
         )
         raise LandMaskError(message)
     return mask
@@ -327,17 +352,30 @@ def _stretch(
     """
     if algorithm < SMOOTH_DRAWN_COASTS:
         return _stretch_by_blocks(indicator, shape)
+    fitted = np.empty(shape, dtype=np.bool_)
+    for strip, part in _stretched_strips(indicator, shape):
+        fitted[strip] = part
+    return fitted
+
+
+def _stretched_strips(
+    indicator: NDArray[np.bool_], shape: tuple[int, int]
+) -> Iterator[tuple[slice, NDArray[np.bool_]]]:
+    """``_stretch`` of the current epochs, one strip of ``STRIP_ROWS`` canvas rows at a time, so
+    that a reader of the stretched picture need not hold the whole canvas."""
     height, width = shape
     rows, columns = indicator.shape
     if height <= rows or width <= columns:
         source_rows = np.arange(height, dtype=np.int64) * rows // height
         source_columns = np.arange(width, dtype=np.int64) * columns // width
-        return indicator[np.ix_(source_rows, source_columns)]
+        for top in range(0, height, STRIP_ROWS):
+            strip = slice(top, min(height, top + STRIP_ROWS))
+            yield strip, indicator[np.ix_(source_rows[strip], source_columns)]
+        return
     across = _Taps(columns, width)
     down = _Taps(rows, height)
     across_index = [across.index(tap, columns) for tap in range(4)]
     values = _blurred(indicator)
-    fitted = np.empty((height, width), dtype=np.bool_)
     for top in range(0, height, STRIP_ROWS):
         strip = slice(top, min(height, top + STRIP_ROWS))
         wanted = [down.index(tap, rows)[strip] for tap in range(4)]
@@ -350,8 +388,7 @@ def _stretch(
         total = np.zeros((strip.stop - top, width), dtype=np.int32)
         for tap in range(4):
             total += flat[wanted[tap] - first] * down.weights[tap, strip, np.newaxis]
-        fitted[strip] = total >= TAP_UNIT**2 * VALUE_UNIT // 2
-    return fitted
+        yield strip, total >= TAP_UNIT**2 * VALUE_UNIT // 2
 
 
 def fit(mask: LandMask, shape: tuple[int, int], algorithm: int = CURRENT) -> NDArray[np.bool_]:
@@ -420,7 +457,13 @@ def _hint_grid(
 def fit_drawing(mask: LandMask, shape: tuple[int, int], algorithm: int = CURRENT) -> Fitted:
     """The drawing on a canvas of ``shape``: ``fit``'s land, less the lakes the drawing marks
     (a lake is cut out of the land, and wins where the smoothed edges meet), and the relief
-    hints of its mountains, highlands and lowlands. Deterministic; ``algorithm`` is the epoch."""
+    hints of its mountains, highlands and lowlands. Deterministic; ``algorithm`` is the epoch.
+
+    Marked wastelands are land here (the relief under them is the generator's own); they are
+    read again when the wastelands are planned (``wasteland_cover``). An epoch before
+    ``epoch.DRAWN_WASTELANDS`` has none and refuses a drawing that marks them."""
+    if algorithm < DRAWN_WASTELANDS and mask.count(WASTELAND):
+        raise LandMaskError(say("mask.wastelands_epoch", epoch=algorithm))
     land = fit(mask, shape, algorithm)
     kinds = mask.kinds
     if kinds is None:
@@ -440,6 +483,54 @@ def fit_drawing(mask: LandMask, shape: tuple[int, int], algorithm: int = CURRENT
         else None
     )
     return Fitted(land, lakes, hints)
+
+
+def wasteland_cover(
+    mask: LandMask, labels: NDArray[np.int32], count: int, algorithm: int = CURRENT
+) -> tuple[NDArray[np.int64], NDArray[np.int64]]:
+    """Where the drawing's wastelands lie on the cells of ``labels``: how many pixels of each of
+    ``count`` cells they cover, and which drawn piece the cell's covered pixels mostly belong to.
+
+    The drawing is fitted to the canvas of ``labels`` (-1 where no cell is) as ``fit_drawing``
+    fits it. A piece is a part of the picture's wasteland pixels that touch (numbered from 0 in
+    the picture's raster order); a covered canvas pixel belongs to the piece of the picture's
+    pixel it stands on, and to none when that pixel is not wasteland (the smoothed edge). The
+    piece of a cell is the one most of its pixels belong to (the first on a tie), -1 for none.
+    Read a strip of rows at a time, so the canvas is never held whole; nothing is covered when
+    the drawing marks no wasteland."""
+    cover = np.zeros(count, dtype=np.int64)
+    piece = np.full(count, -1, dtype=np.int64)
+    if not mask.count(WASTELAND) or mask.kinds is None:
+        return cover, piece
+    if algorithm < DRAWN_WASTELANDS:
+        raise LandMaskError(say("mask.wastelands_epoch", epoch=algorithm))
+    indicator = mask.kinds == WASTELAND
+    components = label_components(indicator.astype(np.int32))
+    numbers, first = np.unique(components[indicator], return_inverse=True)
+    pieces = np.full(indicator.shape, -1, dtype=np.int64)
+    pieces[indicator] = first
+    total = max(1, int(numbers.size))
+    height, width = int(labels.shape[0]), int(labels.shape[1])
+    rows, columns = indicator.shape
+    source_rows = np.arange(height, dtype=np.int64) * rows // height
+    source_columns = np.arange(width, dtype=np.int64) * columns // width
+    votes: dict[int, int] = {}
+    for strip, part in _stretched_strips(indicator, (height, width)):
+        cells = labels[strip]
+        inside = part & (cells >= 0) & (cells < count)
+        found = cells[inside].astype(np.int64)
+        cover += np.bincount(found, minlength=count).astype(np.int64)
+        owner = pieces[np.ix_(source_rows[strip], source_columns)][inside]
+        keys, tally = np.unique(found[owner >= 0] * total + owner[owner >= 0], return_counts=True)
+        for key, number in zip(keys.tolist(), tally.tolist(), strict=True):
+            votes[key] = votes.get(key, 0) + number
+    best = np.zeros(count, dtype=np.int64)
+    for key in sorted(votes):
+        cell, owner = divmod(key, total)
+        if votes[key] > best[cell]:
+            best[cell] = votes[key]
+            piece[cell] = owner
+    return cover, piece
 
 
 def to_png_file(mask: LandMask, path: Path) -> None:

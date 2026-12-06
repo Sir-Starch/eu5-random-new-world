@@ -112,7 +112,15 @@ if TYPE_CHECKING:
     from rnw.landarea import LandArea
     from rnw.settings import NewWorldSettings
 
-KIND_NAMES: Final[tuple[str, ...]] = ("sea", "land", "mountains", "highlands", "lowlands", "lake")
+KIND_NAMES: Final[tuple[str, ...]] = (
+    "sea",
+    "land",
+    "mountains",
+    "highlands",
+    "lowlands",
+    "lake",
+    "wasteland",
+)
 TOOL_KEYS: Final[dict[str, str]] = {
     "b": "brush",
     "e": "eraser",
@@ -1763,7 +1771,7 @@ class LandEditorDialog(QDialog):
         letter = event.text().lower()
         if letter in TOOL_KEYS:
             self._tool_chosen(TOOL_KEYS[letter])
-        elif len(letter) == 1 and letter in "123456":
+        elif len(letter) == 1 and letter in "1234567":
             self._pick_kind(int(letter) - 1)
         elif letter in ZOOMS:
             self.canvas.zoom(ZOOMS[letter])

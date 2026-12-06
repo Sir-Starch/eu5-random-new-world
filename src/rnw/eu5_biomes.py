@@ -2271,6 +2271,11 @@ def assign_biomes(  # noqa: PLR0913 - one pass over the calibrated biome model.
         )
     if plan is not None:
         cells = replace(cells, kinds=plan.kinds)
+        # A drawn wasteland takes one climate and vegetation over its whole area (``rnw.barrens``),
+        # before anything reads them, so that it is one location.
+        for cell, (climate_name, vegetation_name) in plan.attributes.items():
+            climate[cell] = climate_name
+            vegetation[cell] = vegetation_name
     topography = _topographies(
         land_cells,
         cells,
@@ -2382,17 +2387,18 @@ def climate_groups(rules: list[BiomeRule]) -> dict[str, str]:
     return groups
 
 
-def wasteland_settings(
+def wasteland_settings(  # noqa: PLR0913 - the game's rules and the cells the plan fixes.
     rules: list[BiomeRule],
     materials: dict[str, int],
     *,
     budget: int,
     polar: NDArray[np.bool_],
     barrier: NDArray[np.bool_],
+    drawn: NDArray[np.bool_] | None = None,
 ) -> WastelandSettings:
     """What the wasteland plan needs of the game: the climate groups and a test that a
     (climate, vegetation, topography) is drawn by a biome of its own with materials, not by
-    ``default_biome``."""
+    ``default_biome``. ``drawn`` marks the cells a drawing makes wasteland."""
     known: dict[tuple[str, str, str], bool] = {}
 
     def biome_ok(climate: str, vegetation: str, topography: str) -> bool:
@@ -2402,7 +2408,9 @@ def wasteland_settings(
             known[key] = bool(biome) and biome != DEFAULT_BIOME and materials.get(biome, 0) > 0
         return known[key]
 
-    return WastelandSettings(budget, polar, barrier, climate_groups(rules), biome_ok)
+    if drawn is None:
+        return WastelandSettings(budget, polar, barrier, climate_groups(rules), biome_ok)
+    return WastelandSettings(budget, polar, barrier, climate_groups(rules), biome_ok, drawn=drawn)
 
 
 def _plan_wastelands(  # noqa: PLR0913 - the plan reads the map, the world and the vote.
@@ -2482,6 +2490,7 @@ def _regional_barrens(
 ) -> WastelandPlan:
     kinds = list(terrain.kinds)
     topography: dict[int, str] = {}
+    attributes: dict[int, tuple[str, str]] = {}
     stats: dict[str, object] = {}
     covered = np.zeros(len(kinds), dtype=bool)
     for name, region in regions.items():
@@ -2513,11 +2522,12 @@ def _regional_barrens(
         plan = plan_wastelands(local, calibration, settings, seed=region.seed)
         kinds[choose] = plan.kinds
         topography.update({start + cell: ground for cell, ground in plan.topography.items()})
+        attributes.update({start + cell: pair for cell, pair in plan.attributes.items()})
         stats[name] = plan.stats
     if any(kind in LAND_KINDS and not found for kind, found in zip(kinds, covered, strict=True)):
         message = "Generated land cells lack a regional wasteland plan"
         raise SettingsError(message)
-    return WastelandPlan(tuple(kinds), topography, stats)
+    return WastelandPlan(tuple(kinds), topography, stats, attributes)
 
 
 def coastal_locations(game_map: Eu5Map, pairs: NDArray[np.int64]) -> NDArray[np.bool_]:

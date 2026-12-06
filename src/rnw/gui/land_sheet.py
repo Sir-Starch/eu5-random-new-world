@@ -1,5 +1,5 @@
-"""What the land editor draws with: the kinds (sea, land, mountains, highlands, lowlands, lake),
-how each is shown, the rules of terrain and the shape of a dab.
+"""What the land editor draws with: the kinds (sea, land, mountains, highlands, lowlands, lake,
+wasteland), how each is shown, the rules of terrain and the shape of a dab.
 
 This is the classic window's twin of ``desktop/src/lib/landEditor.ts``. The drawing itself, in
 layers, with the tools that change it and the undo of every change, is ``rnw.gui.land_layers``.
@@ -17,7 +17,7 @@ from typing import TYPE_CHECKING, Final
 
 import numpy as np
 
-from rnw.landmask import HIGHLANDS, KINDS, LAKE, LAND, LOWLANDS, MOUNTAINS, SEA
+from rnw.landmask import HIGHLANDS, KINDS, LAKE, LAND, LOWLANDS, MOUNTAINS, SEA, WASTELAND
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
@@ -36,6 +36,7 @@ __all__ = [
     "SEA",
     "SHOWN",
     "TERRAIN",
+    "WASTELAND",
     "Box",
     "Rule",
     "disc",
@@ -53,13 +54,15 @@ SHOWN: Final[NDArray[np.uint8]] = np.array(
         (214, 176, 80, 240),
         (176, 218, 150, 235),
         (64, 128, 214, 245),
+        (150, 112, 156, 245),
     ],
     dtype=np.uint8,
 )
 # The kinds that are ground: terrain is painted on these, a lake or the sea over them.
-GROUND: Final[NDArray[np.bool_]] = np.array([False, True, True, True, True, False])
-# The kinds that mark the kind of ground, painted only on ground when asked.
-TERRAIN: Final[tuple[int, ...]] = (MOUNTAINS, HIGHLANDS, LOWLANDS)
+GROUND: Final[NDArray[np.bool_]] = np.array([False, True, True, True, True, False, True])
+# The kinds that mark the kind of ground, painted only on ground when asked. A wasteland is
+# ground of its own: the generator gives it the biome of its place.
+TERRAIN: Final[tuple[int, ...]] = (MOUNTAINS, HIGHLANDS, LOWLANDS, WASTELAND)
 
 
 @dataclass(frozen=True, slots=True)

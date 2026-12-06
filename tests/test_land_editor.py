@@ -18,7 +18,7 @@ from rnw.gui import studio
 from rnw.gui.controller import Controller, Phase
 from rnw.gui.land_pictures import Drafts, say_report, thumbnail
 from rnw.gui.text import text
-from rnw.landmask import LAKE, LAND, MOUNTAINS, SEA
+from rnw.landmask import LAKE, LAND, MOUNTAINS, SEA, WASTELAND
 from tests.test_studio import _full_area  # pyright: ignore[reportPrivateUsage]
 
 try:  # the window needs PySide6 and the system's graphics libraries
@@ -610,5 +610,31 @@ def test_a_flat_draft_of_an_older_version_is_still_read(
         assert dialog.doc is not None
         assert np.array_equal(dialog.doc.kinds, kinds)
         assert [layer.name for layer in dialog.doc.layers] == ["Layer 1"]
+    finally:
+        dialog.reject()
+
+
+@pytest.mark.usefixtures("application")
+def test_key_7_paints_wastelands_on_land_and_the_check_tells_their_share(
+    tmp_path: Path, fake_export: Exporter, cut: list[int]
+) -> None:
+    _ = cut
+    dialog = _opened(_controller(tmp_path, fake_export))
+    try:
+        QTest.keyClick(dialog, Qt.Key.Key_R)
+        _drag(dialog, (40, 40), (220, 200))
+        QTest.keyClick(dialog, Qt.Key.Key_B)
+        QTest.keyClick(dialog, Qt.Key.Key_7)
+        assert dialog.canvas.kind == WASTELAND
+        assert dialog.kind_buttons[WASTELAND].isChecked()
+        _drag(dialog, (100, 100), (140, 100))
+        assert (_sheet(dialog)[100, 100:141] == WASTELAND).all()
+        # like terrain, a wasteland is painted on ground only, not on the sea
+        _drag(dialog, (250, 220), (280, 220))
+        assert (_sheet(dialog)[220, 250:281] == SEA).all()
+        pump(lambda: dialog.report is not None and dialog.report["wastelands"] != 0)
+        assert dialog.report is not None
+        assert dialog.report["refusal"] == ""
+        assert "editor.check.wasteland_share" in [line.key for line in dialog.lines]
     finally:
         dialog.reject()

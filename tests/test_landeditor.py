@@ -18,6 +18,7 @@ from rnw.landmask import (
     LOWLANDS,
     MOUNTAINS,
     SEA,
+    WASTELAND,
     LandMask,
     from_kinds,
 )
@@ -244,3 +245,20 @@ def test_a_sketch_becomes_kinds() -> None:
     assert kinds[1, 1] == LAND
     assert kinds[2, 2] == LAKE
     assert kinds[0, 0] == SEA
+
+
+def test_the_check_counts_wastelands_and_the_land_they_wall_off() -> None:
+    area = _area()
+    kinds = np.zeros(area.picture_shape, dtype=np.uint8)
+    kinds[60:180, 60:240] = LAND
+    kinds[80:160, 100:200] = WASTELAND
+    kinds[100:140, 130:170] = LAND
+    found = landeditor.check(kinds, area, SETTINGS)
+    assert found.refusal == landeditor.NOTHING
+    assert found.wastelands == int(np.count_nonzero(kinds == WASTELAND))
+    land = int(np.count_nonzero(kinds != SEA))
+    assert found.wasteland_permille == found.wastelands * 1000 // land
+    assert found.walled_permille == -(-40 * 40 * 1000 // land)
+    kinds[60:180, 60:240] = WASTELAND
+    kinds[60:70, 60:240] = LAND
+    assert landeditor.check(kinds, area, SETTINGS).refusal == landeditor.TOO_WASTE

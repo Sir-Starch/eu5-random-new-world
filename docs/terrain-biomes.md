@@ -278,7 +278,59 @@ game.
 asked (bench, same inputs: 200 ‰ 11 of 1,297 cells short; 500 ‰ 106 of 3,243), because every passable
 location must still reach a coast; the stats record `shortfall`. A mountain range painted in a land
 image is high ground, which the plan favours for mountain wastelands, but it is not made impassable
-throughout.
+throughout. To make land impassable, paint it as wasteland (below).
+
+### Drawn wastelands (1.4.0 / epoch 65)
+
+A drawing may mark **wastelands** (`landmask.WASTELAND`, violet 148, 0, 211, more than twice the
+colour tolerance from every other colour, so no picture read before changes; `epoch.DRAWN_WASTELANDS`,
+an older epoch refuses such a drawing with `mask.wastelands_epoch`). They are land for the relief, the
+climate and the rivers, which the generator makes as anywhere else; only the plan of the wastelands
+reads them, and it decides their biome and keeps each one a single location where it can:
+
+1. **Cells.** `landmask.wasteland_cover` fits the marked pixels to the canvas exactly as the land is
+   fitted (the spline stretch), a strip of rows at a time, and counts per land cell the pixels they
+   cover and the drawn *piece* (4-connected marked pixels of the picture) those pixels stand on.
+   `barrens.drawn_cells` gives each piece the cells that make up its area: by the share of each
+   cell it covers, most first, every cell it covers by at least half and the next ones while half
+   a cell still fits into the area left (at least one). A broad area takes the cells it covers by
+   half; a stroke thinner than a cell, which covers few or none by half, takes the cells along it
+   it covers most. The parts are joined, largest first, along the cheapest path through the
+   piece's own cells (the cost of a cell is the pixels it leaves uncovered): a stroke is one
+   wasteland, and two pieces are never joined. A cell of the overland contact with retained land
+   (`land_connection`) stays passable. Read at the stage `land character`, from the cells of that
+   moment, in both the one-continent and the composed export.
+2. **Pockets.** The drawn cells are impassable before anything is planned. Passable land that then
+   reaches no coast joins the drawn region it shares the most borders with (`stats.drawn.absorbed`);
+   a pocket only the poles or the Wall enclose is sealed as before. The editor's check reports the
+   same at the sheet's resolution as a share of the land (`walled`).
+3. **Zones.** A region (drawn cells that touch) is split only by climate *group*
+   (`WastelandSettings.groups`, the climates `biomes.txt` draws alike): touching cells of one group
+   are a zone, and a zone smaller than `barrens.great_size` (the game's largest wasteland location,
+   read from the installed game: 1.14 million pixels on EU5 1.4.7) joins the zone it shares the
+   most borders with, smallest first. Whatever is drawn no larger than that is one location; a
+   larger drawing keeps apart only a climate that alone could be as great (a tundra the size of a
+   Sahara at the end of a desert). The first rule tried, the size at which the game's wastelands
+   hold half their area (about 90,000 pixels), turned the four regions of the test drawing below
+   into eleven locations, one of 17 cells, where the player asked for as few as possible.
+4. **One biome per zone.** Each cell has its voted climate and vegetation and the kind its voted
+   ground allows, choosing between flat wilds and dunes on flat ground by the game's rate for the
+   patch (`_natural_kind`). The zone takes the (climate, vegetation, kind) that agrees with the most
+   area in all three, among the climate and vegetation pairs its cells have, that a biome of its own
+   with materials draws (`biome_ok`), the game's own wastelands of that patch breaking a tie. The plan
+   returns the climate and vegetation of those cells (`WastelandPlan.attributes`), which
+   `assign_biomes` writes before anything reads them, so every cell of the zone has the same
+   attributes and `wastelands.location_units` makes it one location; no zone without a drawable
+   biome is written (`WastelandPlanError`).
+5. **Budget.** The drawn cells, not at a polar edge, count in the world's wasteland budget, like the
+   Wall's barrier; the plan places the rest naturally, and none of its units touches a drawn one of
+   the same attributes. A drawing whose wastelands exceed the highest **Wasteland** share of its land
+   (500 ‰) is refused (`mask.wastelands`, and the editor's `wastelands` refusal).
+
+There is no ceiling on the size of a location made this way. The administrative partition contracts
+every wasteland unit into one node and divides by nodes, not pixels (`hierarchy.py`), and a polar
+edge's wastelands already merge into long units; the passable size limit (`verify_sizes`) concerns
+land the game draws a city on.
 
 ## Drainage before cells (1.3.0 / epoch 64)
 

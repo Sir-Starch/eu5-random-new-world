@@ -1126,6 +1126,10 @@ text = '''Basses terres'''
 source = "52082793941524be"
 text = '''Lac'''
 
+["editor.kind.wasteland"]
+source = "4b415ab1819fb1f6"
+text = '''Terres désolées'''
+
 ["editor.kind.sea.tip"]
 source = "f6697b1266acdfd0"
 text = '''Mer ouverte : recouvre les calques inférieurs pour creuser baies et détroits'''
@@ -1149,6 +1153,10 @@ text = '''Basses terres : plaines et vallées'''
 ["editor.kind.lake.tip"]
 source = "13a9eba05aad1358"
 text = '''Lac : eau intérieure entourée de terre'''
+
+["editor.kind.wasteland.tip"]
+source = "50dcf664e1f221c1"
+text = '''Terres désolées : terres infranchissables qui prennent le biome naturel de leur emplacement (désert, toundra, jungle, montagnes…). Chaque zone peinte devient un seul immense lieu si le climat le permet. Compte dans la part de terres désolées'''
 
 ["editor.layers"]
 source = "0bcd66e677f4ee72"
@@ -1446,6 +1454,18 @@ text = '''{count} îlot(s) sous la taille minimale seront supprimés.'''
 source = "e438741393c4d1bd"
 text = '''{count} groupe(s) d’îles de l’Ancien Monde chevauchent vos terres et seront déplacés.'''
 
+["editor.check.wastelands"]
+source = "25143891e316a8c8"
+text = '''Les terres désolées couvrent {share} % des terres (au plus {high} %). Peignez-en une partie en terre.'''
+
+["editor.check.walled"]
+source = "dba949ab18a72ddd"
+text = '''{share} % des terres sont coupées de la mer par des terres désolées et en feront partie.'''
+
+["editor.check.wasteland_share"]
+source = "183ad7cae5b8e6b9"
+text = '''Les terres désolées couvrent {share} % des terres ; chaque zone peinte devient un seul lieu si le climat le permet.'''
+
 ["editor.picture"]
 source = "1aa4cb0bcca76e92"
 text = '''Image'''
@@ -1499,8 +1519,8 @@ source = "d9036729d065059f"
 text = '''Image centrée sur le canevas (proportions différentes).'''
 
 ["editor.keys"]
-source = "aacd31100adea9f2"
-text = '''B pinceau · E gomme · G remplir · V déplacer · 1–6 terrain · [ ] taille · clic droit pipette · Espace vue'''
+source = "0ec30ef109d0e52f"
+text = '''B pinceau · E gomme · G remplir · V déplacer · 1–7 terrain · [ ] taille · clic droit pipette · Espace vue'''
 
 ["rolled_code"]
 source = "feff0f53a1d954e9"
@@ -4217,6 +4237,14 @@ text = '''Impossible de lire {name} ({error}).'''
 ["error.mask.aspect"]
 source = "58aeb0d62a451b92"
 text = '''Le ratio de l’image est {given}:1 (attendu {wanted}:1, ex. {width} × {height} px).'''
+
+["error.mask.wastelands"]
+source = "f414eed14878ab73"
+text = '''Les terres désolées couvrent {share} % des terres dessinées (au plus {high} %). Peignez-en une partie en terre.'''
+
+["error.mask.wastelands_epoch"]
+source = "22f41112e07b9e51"
+text = '''Ce dessin marque des terres désolées que l’algorithme de l’époque {epoch} ne sait pas créer. Choisissez l’époque la plus récente ou peignez-les en terre.'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

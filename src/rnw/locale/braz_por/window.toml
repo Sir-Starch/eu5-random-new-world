@@ -1126,6 +1126,10 @@ text = '''Planícies'''
 source = "52082793941524be"
 text = '''Lago'''
 
+["editor.kind.wasteland"]
+source = "4b415ab1819fb1f6"
+text = '''Terra erma'''
+
 ["editor.kind.sea.tip"]
 source = "f6697b1266acdfd0"
 text = '''Água aberta: cobre camadas abaixo para abrir baías e estreitos'''
@@ -1149,6 +1153,10 @@ text = '''Planícies: terras planas e vales'''
 ["editor.kind.lake.tip"]
 source = "13a9eba05aad1358"
 text = '''Lago: água interior cercada por terra'''
+
+["editor.kind.wasteland.tip"]
+source = "50dcf664e1f221c1"
+text = '''Terra erma: terra intransponível que assume o bioma natural do seu lugar (deserto, tundra, selva, montanhas…). Cada área pintada vira uma única localização enorme quando o clima permite. Conta na proporção de terra erma'''
 
 ["editor.layers"]
 source = "0bcd66e677f4ee72"
@@ -1446,6 +1454,18 @@ text = '''{count} ilhota(s) abaixo do tamanho mínimo serão removidas.'''
 source = "e438741393c4d1bd"
 text = '''{count} grupo(s) de ilhas do Velho Mundo sobrepõem sua terra e serão movidos para mar aberto próximo.'''
 
+["editor.check.wastelands"]
+source = "25143891e316a8c8"
+text = '''A terra erma cobre {share}% da terra (no máximo {high}%). Pinte parte dela como terra.'''
+
+["editor.check.walled"]
+source = "dba949ab18a72ddd"
+text = '''{share}% da terra fica isolada do mar por terra erma e passará a fazer parte dela.'''
+
+["editor.check.wasteland_share"]
+source = "183ad7cae5b8e6b9"
+text = '''A terra erma cobre {share}% da terra; cada área pintada vira uma única localização quando o clima permite.'''
+
 ["editor.picture"]
 source = "1aa4cb0bcca76e92"
 text = '''Imagem'''
@@ -1499,8 +1519,8 @@ source = "d9036729d065059f"
 text = '''Imagem centralizada na tela (proporção diferente).'''
 
 ["editor.keys"]
-source = "aacd31100adea9f2"
-text = '''B pincel · E borracha · G preencher · V mover camadas · 1–6 terreno · [ ] tamanho · botão direito conta-gotas · Espaço mover visão'''
+source = "0ec30ef109d0e52f"
+text = '''B pincel · E borracha · G preencher · V mover camadas · 1–7 terreno · [ ] tamanho · botão direito conta-gotas · Espaço mover visão'''
 
 ["rolled_code"]
 source = "feff0f53a1d954e9"
@@ -4217,6 +4237,14 @@ text = '''Não foi possível ler {name} ({error}).'''
 ["error.mask.aspect"]
 source = "58aeb0d62a451b92"
 text = '''Proporção da imagem é {given}:1 (esperado {wanted}:1, ex.: {width} × {height} px).'''
+
+["error.mask.wastelands"]
+source = "f414eed14878ab73"
+text = '''A terra erma cobre {share}% da terra desenhada (no máximo {high}%). Pinte parte dela como terra.'''
+
+["error.mask.wastelands_epoch"]
+source = "22f41112e07b9e51"
+text = '''Este desenho marca terra erma, que o algoritmo da época {epoch} não consegue criar. Escolha a época mais recente ou pinte-a como terra.'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

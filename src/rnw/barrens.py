@@ -51,7 +51,7 @@ from rnw.model import CellClass
 from rnw.rng import derive_seed, hash_point
 
 if TYPE_CHECKING:
-    from collections.abc import Callable, Mapping, Sequence
+    from collections.abc import Callable, Iterable, Mapping, Sequence
 
     from numpy.typing import NDArray
 
@@ -231,15 +231,171 @@ class WastelandSettings:
     groups: Mapping[str, str]
     biome_ok: Callable[[str, str, str], bool]
     land_connection: frozenset[int] = frozenset()
+    # The land cells a drawing marks as wasteland (epoch 65, ``epoch.DRAWN_WASTELANDS``), by cell;
+    # empty when it marks none.
+    drawn: NDArray[np.bool_] = field(default_factory=lambda: np.zeros(0, dtype=np.bool_))
 
 
 @dataclass(frozen=True, slots=True)
 class WastelandPlan:
-    """The class of every cell after planning, the topography of every wasteland, statistics."""
+    """The class of every cell after planning, the topography of every wasteland, statistics.
+
+    ``attributes`` is the climate and vegetation of the cells of a drawn wasteland, which take
+    those of their whole area so that it is one location (``_Planner._draw``); the other cells
+    keep the ones they were voted."""
 
     kinds: tuple[CellClass, ...]
     topography: dict[int, str]
     stats: dict[str, object]
+    attributes: dict[int, tuple[str, str]] = field(default_factory=dict[int, tuple[str, str]])
+
+
+def great_size(calibration: Calibration) -> int | None:
+    """The size, in pixels, of the game's largest wasteland location; None when it has none."""
+    return max((size for found in calibration.sizes.values() for size in found), default=None)
+
+
+def drawn_cells(
+    cover: NDArray[np.int64],
+    piece: NDArray[np.int64],
+    pixels: NDArray[np.int64],
+    edges: NDArray[np.int64],
+) -> NDArray[np.bool_]:
+    """The cells a drawing makes wasteland, from what its wastelands cover of each
+    (``landmask.wasteland_cover``: covered pixels, and the drawn piece a cell mostly lies under).
+
+    A drawn piece takes its cells as far as their area makes up the area it covers: by the share
+    of each cell it covers, most first, every cell it covers by at least half, and the next ones
+    while half of the cell still fits into the area left (at least one cell). A broad area takes
+    the cells it covers by half, as it is drawn; a stroke thinner than a cell, which covers few or
+    none by half, takes the cells along it that it covers most. Those can lie apart, as several
+    wastelands where one was drawn, so the parts are joined, the largest first, along the cells of
+    the piece that it covers the most (a cheapest path whose cost is the pixels a cell leaves
+    uncovered). Pieces are never joined to each other: two wastelands drawn apart stay apart."""
+    count = int(cover.size)
+    adjacency: list[list[int]] = [[] for _ in range(count)]
+    pairs: list[tuple[int, int]] = edges.tolist()
+    for first, second in pairs:
+        if first < count and second < count:
+            adjacency[first].append(second)
+            adjacency[second].append(first)
+    chosen = np.zeros(count, dtype=np.bool_)
+    members: dict[int, list[int]] = defaultdict(list)
+    for cell in np.flatnonzero((piece >= 0) & (cover > 0)).tolist():
+        members[int(piece[cell])].append(cell)
+    for number in sorted(members):
+        cells = members[number]
+        inside = set(cells)
+        taken = _by_share(cells, cover, pixels)
+        _join(taken, inside, adjacency, cover, pixels)
+        chosen[sorted(taken)] = True
+    return chosen
+
+
+def _touching(
+    cells: Iterable[int], adjacency: list[list[int]], same: Callable[[int, int], bool]
+) -> list[list[int]]:
+    """``cells`` in pieces whose cells touch and are ``same`` as the piece's first, each piece in
+    cell order, the pieces by their first cell."""
+    left = set(cells)
+    pieces: list[list[int]] = []
+    for start in sorted(left):
+        if start not in left:
+            continue
+        left.discard(start)
+        piece = [start]
+        queue = deque([start])
+        while queue:
+            for other in adjacency[queue.popleft()]:
+                if other in left and same(start, other):
+                    left.discard(other)
+                    piece.append(other)
+                    queue.append(other)
+        pieces.append(sorted(piece))
+    return pieces
+
+
+def _cheapest_path(
+    main: set[int],
+    goals: set[int],
+    inside: set[int],
+    adjacency: list[list[int]],
+    price: Callable[[int], int],
+) -> list[int] | None:
+    """The cells of the cheapest path from ``main`` to a cell of ``goals`` through ``inside``
+    (each cell entered costs ``price``), from the goal back, without the cell of ``main``; None
+    when no goal can be reached."""
+    cost = dict.fromkeys(main, 0)
+    back: dict[int, int] = {}
+    heap = [(0, cell) for cell in sorted(main)]
+    heapq.heapify(heap)
+    while heap:
+        spent, cell = heapq.heappop(heap)
+        if spent > cost.get(cell, spent):
+            continue
+        if cell in goals:
+            path: list[int] = []
+            while cell not in main:
+                path.append(cell)
+                cell = back[cell]
+            return path
+        for other in adjacency[cell]:
+            step = spent + price(other)
+            if other in inside and step < cost.get(other, step + 1):
+                cost[other] = step
+                back[other] = cell
+                heapq.heappush(heap, (step, other))
+    return None
+
+
+def _by_share(cells: list[int], cover: NDArray[np.int64], pixels: NDArray[np.int64]) -> set[int]:
+    """The cells of a piece that make up its area, by the share it covers (``drawn_cells``)."""
+    area = sum(int(cover[cell]) for cell in cells)
+    ranked = sorted(
+        cells,
+        key=lambda cell: (-Fraction(int(cover[cell]), max(1, int(pixels[cell]))), cell),
+    )
+    taken: set[int] = set()
+    held = 0
+    for cell in ranked:
+        size = int(pixels[cell])
+        if taken and 2 * int(cover[cell]) < size and 2 * held + size > 2 * area:
+            break
+        taken.add(cell)
+        held += size
+    return taken
+
+
+def _join(
+    taken: set[int],
+    inside: set[int],
+    adjacency: list[list[int]],
+    cover: NDArray[np.int64],
+    pixels: NDArray[np.int64],
+) -> None:
+    """Join the parts of ``taken`` into one through the cells of ``inside``, in place: from the
+    largest part (by pixels; the first cell on a tie) the cheapest path to the nearest other part
+    is added, until one part is left or the others cannot be reached inside the piece."""
+
+    def price(cell: int) -> int:
+        return max(0, int(pixels[cell]) - int(cover[cell])) + 1
+
+    apart: set[int] = set()
+    while True:
+        found = [
+            set(part)
+            for part in _touching(taken, adjacency, lambda _a, _b: True)
+            if not apart.intersection(part)
+        ]
+        if len(found) < 2:  # noqa: PLR2004 - one part is joined.
+            return
+        main = max(found, key=lambda part: (int(pixels[sorted(part)].sum()), -min(part)))
+        path = _cheapest_path(main, taken - main - apart, inside, adjacency, price)
+        if path is None:
+            # The other parts lie in the piece but apart from this one: each stays as drawn.
+            apart |= main
+        else:
+            taken.update(path)
 
 
 def _allocate(
@@ -366,11 +522,29 @@ class _Planner:
         self.adjacency = adjacency
         self.wasteland = bytearray(count)
         self.triple: dict[int, Triple] = {}
+        self.attributes: dict[int, tuple[str, str]] = {}
+        # Drawn cells are impassable from the start; their kind is chosen in ``_draw``. A cell of
+        # the overland contact with retained land stays passable, as the plan keeps it.
+        drawn = settings.drawn
+        self.drawn = bytearray(
+            int(
+                bool(drawn.size)
+                and bool(drawn[cell])
+                and self.land[cell]
+                and cell not in settings.land_connection
+            )
+            for cell in range(count)
+        )
         for cell in range(count):
-            if self.land[cell] and (bool(terrain.polar[cell]) or bool(terrain.barrier[cell])):
+            if (
+                self.land[cell]
+                and not self.drawn[cell]
+                and (bool(terrain.polar[cell]) or bool(terrain.barrier[cell]))
+            ):
                 self._mark(cell, self._legacy(cell))
         passable = bytearray(
-            int(self.land[cell] and not self.wasteland[cell]) for cell in range(count)
+            int(self.land[cell] and not self.wasteland[cell] and not self.drawn[cell])
+            for cell in range(count)
         )
         sinks = bytearray(
             int(
@@ -382,7 +556,10 @@ class _Planner:
         self.free = [
             cell
             for cell in range(count)
-            if self.land[cell] and not self.wasteland[cell] and cell not in settings.land_connection
+            if self.land[cell]
+            and not self.wasteland[cell]
+            and not self.drawn[cell]
+            and cell not in settings.land_connection
         ]
         self.scores: dict[str, NDArray[np.int64]] = {}
         self.pools: dict[Class, list[int]] = {}
@@ -399,6 +576,8 @@ class _Planner:
         self.dead: set[int] = set()
         self.units: list[tuple[str, int]] = []
         self.mean_cell = 1
+        self.drawn_stats: dict[str, object] = {}
+        self.drawn_budgeted = 0
 
     def _legacy(self, cell: int) -> Triple:
         terrain = self.terrain
@@ -418,12 +597,25 @@ class _Planner:
         terrain = self.terrain
         barrier = sum(1 for cell in self.triple if not terrain.polar[cell])
         free = set(self.free)
-        forced = [cell for cell in self.reach.unreached() if cell in free]
+        regions = self._regions()
+        forced: list[int] = []
+        absorbed = 0
+        for pocket in self._pockets([cell for cell in self.reach.unreached() if cell in free]):
+            joined = self._enclosing(pocket, regions)
+            if joined is None:
+                forced.extend(pocket)
+                continue
+            regions[joined].extend(pocket)
+            absorbed += len(pocket)
+            for cell in pocket:
+                self.drawn[cell] = 1
+                self.reach.block(cell)
         for cell in forced:
             self._mark(cell, self._legacy(cell))
             self.reach.block(cell)
+        drawn = self._draw(regions, absorbed) if regions else 0
         candidates = [cell for cell in self.free if not self.wasteland[cell]]
-        wanted = max(0, budget - barrier)
+        wanted = max(0, budget - barrier - drawn)
         placed = 0
         if candidates and wanted:
             self.mean_cell = max(1, int(terrain.pixels[candidates].mean()))
@@ -434,7 +626,163 @@ class _Planner:
         if unreached:
             message = f"The wasteland plan leaves {len(unreached)} cells without a way to a coast"
             raise WastelandPlanError(message)
-        return self._result(budget, barrier, len(forced), placed)
+        return self._result(budget, barrier + drawn, len(forced), placed)
+
+    # -- drawn wastelands ----------------------------------------------------------------
+
+    def _regions(self) -> list[list[int]]:
+        """The drawn cells in pieces that touch, each in cell order, by its first cell."""
+        drawn = [cell for cell, flag in enumerate(self.drawn) if flag]
+        return _touching(drawn, self.adjacency, lambda _a, _b: True)
+
+    def _pockets(self, cells: list[int]) -> list[list[int]]:
+        """``cells`` (passable cells that reach no coast) in pieces that touch, by first cell."""
+        return _touching(cells, self.adjacency, lambda _a, _b: True)
+
+    def _enclosing(self, pocket: list[int], regions: list[list[int]]) -> int | None:
+        """The drawn region a pocket shares the most borders with (the first on a tie), or None
+        when it touches none: land that a drawing walls off from every coast becomes part of the
+        wasteland round it, not a location of its own."""
+        owner = {cell: number for number, region in enumerate(regions) for cell in region}
+        borders: dict[int, int] = defaultdict(int)
+        for cell in pocket:
+            for other in self.adjacency[cell]:
+                if other in owner:
+                    borders[owner[other]] += 1
+        if not borders:
+            return None
+        return min(borders, key=lambda number: (-borders[number], number))
+
+    def _natural_kind(self, cell: int) -> str:
+        """The kind of wasteland a cell's own ground and patch give: of the kinds the ground
+        allows (dunes on flat ground too), the one the game's wastelands cover most of the patch
+        with (the ground's own on a tie)."""
+        terrain = self.terrain
+        ground = terrain.ground[cell]
+        if not ground:
+            return VANILLA_KINDS[self._legacy(cell)[2]]
+        climate, vegetation = terrain.climate[cell], terrain.vegetation[cell]
+        group = self.settings.groups.get(climate, climate)
+        allowed = [ground, "dune"] if ground == "flat" else [ground]
+        rates = self.calibration.rates
+        return max(
+            allowed,
+            key=lambda kind: (rates.get((group, vegetation, kind), 0), -allowed.index(kind)),
+        )
+
+    def _zones(self, region: list[int]) -> list[list[int]]:
+        """A drawn region in as few parts as its climates allow.
+
+        The cells of one climate group (``WastelandSettings.groups``: the climates the game draws
+        alike) that touch are a zone. A zone smaller than the game's largest wasteland
+        (``great_size``) joins the zone it shares the most borders with, smallest first, until
+        every zone is that large or one is left: whatever is drawn no larger than the game's
+        greatest wasteland is one location, and a larger one keeps apart only a climate that
+        alone could be as great (a tundra the size of a Sahara at the end of a desert)."""
+        terrain = self.terrain
+        groups = self.settings.groups
+        label = {cell: groups.get(terrain.climate[cell], terrain.climate[cell]) for cell in region}
+        zones = {
+            piece[0]: piece
+            for piece in _touching(region, self.adjacency, lambda a, b: label[a] == label[b])
+        }
+        zone_of = {cell: name for name, piece in zones.items() for cell in piece}
+        least = great_size(self.calibration)
+        pixels = terrain.pixels
+
+        def area(zone: int) -> int:
+            return int(pixels[zones[zone]].sum())
+
+        while len(zones) > 1:
+            small = [zone for zone in zones if least is None or area(zone) < least]
+            if not small:
+                break
+            zone = min(small, key=lambda name: (area(name), name))
+            borders: dict[int, int] = defaultdict(int)
+            for cell in zones[zone]:
+                for other in self.adjacency[cell]:
+                    if other in zone_of and zone_of[other] != zone:
+                        borders[zone_of[other]] += 1
+            into = min(borders, key=lambda name: (-borders[name], name))
+            moved = zones.pop(zone)
+            for cell in moved:
+                zone_of[cell] = into
+            zones[into] = sorted([*zones[into], *moved])
+        return [cells for _, cells in sorted(zones.items())]
+
+    def _zone_triple(self, zone: list[int]) -> Triple:
+        """The one climate, vegetation and topography of a drawn zone, as natural as its cells.
+
+        Each cell has its voted climate and vegetation and the kind its ground gives
+        (``_natural_kind``). A candidate is a climate and vegetation that some cell of the zone
+        has together, with any kind; it scores the area that agrees with it in each of the three,
+        and the best one that a biome of ``biomes.txt`` draws with materials is chosen (on a tie
+        the one the game has wastelands of in that patch, then by name)."""
+        terrain = self.terrain
+        settings = self.settings
+        natural = {cell: self._natural_kind(cell) for cell in zone}
+        climates: dict[str, int] = defaultdict(int)
+        plants: dict[str, int] = defaultdict(int)
+        kinds: dict[str, int] = defaultdict(int)
+        pairs: set[tuple[str, str]] = set()
+        for cell in zone:
+            size = int(terrain.pixels[cell])
+            climates[terrain.climate[cell]] += size
+            plants[terrain.vegetation[cell]] += size
+            kinds[natural[cell]] += size
+            pairs.add((terrain.climate[cell], terrain.vegetation[cell]))
+        ranked = sorted(
+            (
+                -(climates[climate] + plants[vegetation] + kinds[kind]),
+                -int(
+                    self.calibration.rates.get(
+                        (settings.groups.get(climate, climate), vegetation, kind), 0
+                    )
+                    > 0
+                ),
+                climate,
+                vegetation,
+                KINDS.index(kind),
+            )
+            for climate, vegetation in pairs
+            for kind in KINDS
+        )
+        for _, _, climate, vegetation, index in ranked:
+            topography = TOPOGRAPHY[KINDS[index]]
+            if settings.biome_ok(climate, vegetation, topography):
+                return climate, vegetation, topography
+        message = (
+            f"No biome of the game draws the drawn wasteland at cell {zone[0]} "
+            f"({len(zone)} cells; climates {sorted(climates)}, vegetation {sorted(plants)})"
+        )
+        raise WastelandPlanError(message)
+
+    def _draw(self, regions: list[list[int]], absorbed: int) -> int:
+        """Make the drawn regions wastelands, each zone one location; the count of their cells
+        that the budget holds (those at a polar edge come on top of it, as before)."""
+        terrain = self.terrain
+        zones = 0
+        sizes: list[int] = []
+        for region in regions:
+            for zone in self._zones(region):
+                triple = self._zone_triple(zone)
+                zones += 1
+                sizes.append(int(terrain.pixels[zone].sum()))
+                for cell in zone:
+                    self._mark(cell, triple)
+                    self.attributes[cell] = (triple[0], triple[1])
+        cells = [cell for region in regions for cell in region]
+        self.drawn_stats = {
+            "cells": len(cells),
+            "regions": len(regions),
+            "zones": zones,
+            "absorbed": absorbed,
+            "largest_px": sorted(sizes, reverse=True)[:8],
+            "great_px": great_size(self.calibration) or 0,
+        }
+        self.drawn_budgeted = sum(1 for cell in cells if not terrain.polar[cell])
+        self.drawn_stats["budgeted"] = self.drawn_budgeted
+        return self.drawn_budgeted
 
     # -- scores --------------------------------------------------------------------------
 
@@ -659,7 +1007,9 @@ class _Planner:
 
     # -- result --------------------------------------------------------------------------
 
-    def _result(self, budget: int, barrier: int, forced: int, placed: int) -> WastelandPlan:
+    def _result(self, budget: int, fixed: int, forced: int, placed: int) -> WastelandPlan:
+        """The plan; ``fixed`` is the cells of the budget taken before it was divided (the Wall's
+        barrier and the drawn wastelands)."""
         terrain = self.terrain
         kinds = tuple(
             (CellClass.WASTELAND if self.wasteland[cell] else CellClass.LAND)
@@ -675,20 +1025,25 @@ class _Planner:
         stats: dict[str, object] = {
             "budget": budget,
             "polar": sum(1 for cell in self.triple if terrain.polar[cell]),
-            "barrier": barrier,
+            "barrier": fixed - self.drawn_budgeted,
             "at_sea": sum(
                 1
                 for cell in self.triple
-                if terrain.coastal[cell] and not terrain.polar[cell] and not terrain.barrier[cell]
+                if terrain.coastal[cell]
+                and not terrain.polar[cell]
+                and not terrain.barrier[cell]
+                and cell not in self.attributes
             ),
             "unreachable_forced": forced,
             "planned": placed,
-            "shortfall": max(0, budget - barrier - placed),
+            "shortfall": max(0, budget - fixed - placed),
             "by_kind": dict(by_kind),
             "units": len(sizes),
             "largest_units": sizes[:8],
         }
-        return WastelandPlan(kinds, topography, stats)
+        if self.drawn_stats:
+            stats["drawn"] = self.drawn_stats
+        return WastelandPlan(kinds, topography, stats, dict(self.attributes))
 
 
 def _by_kind(klass: Class) -> tuple[int, str, str]:

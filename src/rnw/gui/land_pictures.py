@@ -73,6 +73,16 @@ def say_report(report: dict[str, object]) -> list[Line]:
     if refusal == "lake_open":
         count = len(cast("list[object]", report["open_lakes"]))
         lines.append(Line("error", "editor.check.lake_open", {"count": str(count)}))
+    waste = cast("int", report.get("waste_share", 0))
+    if refusal == "wastelands":
+        high = cast("int", report["waste_high"]) / 10
+        lines.append(
+            Line(
+                "error",
+                "editor.check.wastelands",
+                {"share": f"{waste / 10:.1f}", "high": _shown(high)},
+            )
+        )
     if not refusal and kept < 100:  # noqa: PLR2004 - a percentage
         lines.append(Line("warn", "editor.check.dropped", {"dropped": str(100 - kept)}))
     specks = cast("int", report["specks"])
@@ -81,8 +91,13 @@ def say_report(report: dict[str, object]) -> list[Line]:
     islands = cast("int", report["islands"])
     if islands:
         lines.append(Line("warn", "editor.check.islands", {"count": str(islands)}))
+    walled = cast("int", report.get("walled", 0))
+    if walled:
+        lines.append(Line("warn", "editor.check.walled", {"share": _shown(walled / 10)}))
     if not refusal:
         lines.append(Line("ok", "editor.check.land", {"share": share}))
+    if not refusal and cast("int", report.get("wastelands", 0)):
+        lines.append(Line("ok", "editor.check.wasteland_share", {"share": f"{waste / 10:.1f}"}))
     return lines
 
 

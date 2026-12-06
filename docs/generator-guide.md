@@ -245,9 +245,21 @@ proportions; Ctrl+click or a click outside its frame picks the layer under the p
 **Position and size** takes exact numbers with *Original size* and *Fit to the area*. Moving and
 resizing never cut anything: a layer keeps its whole picture even where it lies off the sheet, and
 every change has its undo. The sea you paint covers the layers below it (use it to cut a bay or a
-strait); the eraser clears the layer you are on, so what is below shows again. Besides sea and plain land, four kinds of ground can be painted:
-**mountains**, **highlands**, **lowlands** and **lakes**. **Add terrain** draws mountain chains,
+strait); the eraser clears the layer you are on, so what is below shows again. Besides sea and plain land, five kinds of ground can be painted:
+**mountains**, **highlands**, **lowlands**, **lakes** and **wastelands**. **Add terrain** draws mountain chains,
 highlands, lowlands and lakes onto plain land for you and leaves what you painted alone.
+
+A painted **wasteland** (key 7) is impassable land, and the generator decides what it is from its
+place: dunes or a rocky plateau in a dry belt, tundra or taiga wilds in the cold, a jungle heart in
+the wet tropics, mountain wastes where the relief it makes there is high and broken. Each area you
+paint becomes **one location**, however large, so a great desert costs one location and not dozens:
+its cells take the climate, vegetation and terrain that most of the area has. Only where an area
+spans climates the game draws differently, each part as large as the game's own largest
+wasteland (a tundra the size of a Sahara at the end of a desert), is it two locations, one of each. Land your
+wasteland cuts off from every coast becomes part of it (the check says how much), and two areas
+painted apart stay apart. A stroke thinner than a location is joined into one along its line. The
+painted wastelands count towards the **Wasteland** share: the generator plans only the rest of it
+elsewhere, and with the share at 0 there are only yours. At most half of the land may be wasteland.
 
 The generator checks the drawing as you paint and says what it will do: land in the hatched
 coast margin or outside the area is dropped, pieces smaller than the smallest island are removed,
@@ -276,7 +288,7 @@ finer coastlines than the sheet holds; **Save the drawing…** writes the drawin
 is known, instead of the half minute the first look took): dark grey is the area, black is outside
 it, the lighter grey is the game's Americas and the darker grey the Old World's island groups.
 Paint land white and sea black, or use the ground colours: brown for mountains, gold for highlands,
-light green for lowlands and blue for lakes (a colour is read when it is clearly that colour;
+light green for lowlands, blue for lakes and violet (148, 0, 211) for wastelands (a colour is read when it is clearly that colour;
 anything else is land or sea by its brightness). Painted ground is a hint to the relief: a
 mountain colour raises a range with its foothills, highlands raise hills and plateaus, lowlands
 keep the ground flat. The rest of the world is generated on that outline, which is stretched to the

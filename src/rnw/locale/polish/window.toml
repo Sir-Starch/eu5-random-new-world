@@ -1126,6 +1126,10 @@ text = '''Niziny'''
 source = "52082793941524be"
 text = '''Jezioro'''
 
+["editor.kind.wasteland"]
+source = "4b415ab1819fb1f6"
+text = '''Pustkowie'''
+
 ["editor.kind.sea.tip"]
 source = "f6697b1266acdfd0"
 text = '''Otwarta woda: przykrywa niższe warstwy, wycinając zatoki i cieśniny'''
@@ -1149,6 +1153,10 @@ text = '''Niziny: płaskie równiny i doliny'''
 ["editor.kind.lake.tip"]
 source = "13a9eba05aad1358"
 text = '''Jezioro: woda śródlądowa otoczona lądem'''
+
+["editor.kind.wasteland.tip"]
+source = "50dcf664e1f221c1"
+text = '''Pustkowie: nieprzejezdny ląd o naturalnym biomie swojego miejsca (pustynia, tundra, dżungla, góry…). Każdy namalowany obszar staje się jedną ogromną lokacją, jeśli pozwala na to klimat. Wlicza się do udziału pustkowi'''
 
 ["editor.layers"]
 source = "0bcd66e677f4ee72"
@@ -1446,6 +1454,18 @@ text = '''Liczba wysepek poniżej minimalnego rozmiaru do usunięcia: {count}.''
 source = "e438741393c4d1bd"
 text = '''Liczba grup wysp Starego Świata kolidujących z lądem (przesuną się na pobliskie wody): {count}.'''
 
+["editor.check.wastelands"]
+source = "25143891e316a8c8"
+text = '''Pustkowia zajmują {share}% lądu (najwyżej {high}%). Zamaluj część z nich jako ląd.'''
+
+["editor.check.walled"]
+source = "dba949ab18a72ddd"
+text = '''{share}% lądu jest odciętych od morza przez pustkowia i stanie się ich częścią.'''
+
+["editor.check.wasteland_share"]
+source = "183ad7cae5b8e6b9"
+text = '''Pustkowia zajmują {share}% lądu; każdy namalowany obszar stanie się jedną lokacją, jeśli pozwala na to klimat.'''
+
 ["editor.picture"]
 source = "1aa4cb0bcca76e92"
 text = '''Obraz'''
@@ -1499,8 +1519,8 @@ source = "d9036729d065059f"
 text = '''Wyśrodkowano obraz na płótnie (inne proporcje).'''
 
 ["editor.keys"]
-source = "aacd31100adea9f2"
-text = '''B pędzel · E gumka · G wypełnienie · V przesuń warstwy · 1–6 teren · [ ] rozmiar · PPM pipeta · Spacja widok'''
+source = "0ec30ef109d0e52f"
+text = '''B pędzel · E gumka · G wypełnienie · V przesuń warstwy · 1–7 teren · [ ] rozmiar · PPM pipeta · Spacja widok'''
 
 ["rolled_code"]
 source = "feff0f53a1d954e9"
@@ -4217,6 +4237,14 @@ text = '''Nie udało się odczytać {name} ({error}).'''
 ["error.mask.aspect"]
 source = "58aeb0d62a451b92"
 text = '''Proporcje obrazu to {given}:1 (oczekiwane {wanted}:1, np. {width} × {height} px).'''
+
+["error.mask.wastelands"]
+source = "f414eed14878ab73"
+text = '''Pustkowia zajmują {share}% narysowanego lądu (najwyżej {high}%). Zamaluj część z nich jako ląd.'''
+
+["error.mask.wastelands_epoch"]
+source = "22f41112e07b9e51"
+text = '''Ten rysunek zaznacza pustkowia, których algorytm epoki {epoch} nie potrafi stworzyć. Wybierz najnowszą epokę albo zamaluj je jako ląd.'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

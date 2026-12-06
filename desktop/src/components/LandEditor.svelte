@@ -60,7 +60,7 @@
   const IMAGES = [{ name: "PNG, JPEG, BMP, TIFF", extensions: ["png", "jpg", "jpeg", "bmp", "tif", "tiff"] }];
   // A draft is kept for each continent, so that going from one to another loses nothing.
   const DRAFT = "rnw.landeditor.draft";
-  const KIND_NAMES = ["sea", "land", "mountains", "highlands", "lowlands", "lake"] as const;
+  const KIND_NAMES = ["sea", "land", "mountains", "highlands", "lowlands", "lake", "wasteland"] as const;
   const TOOL_ICONS: Record<Tool, string> = {
     brush: "brush",
     eraser: "eraser",
@@ -714,7 +714,7 @@
       nudge(event.key === "ArrowLeft" ? -step : event.key === "ArrowRight" ? step : 0, event.key === "ArrowUp" ? -step : event.key === "ArrowDown" ? step : 0);
     }
     else if (Object.hasOwn(TOOL_KEYS, letter)) tool = TOOL_KEYS[letter]!;
-    else if (/^[1-6]$/.test(event.key)) {
+    else if (/^[1-7]$/.test(event.key)) {
       kind = Number(event.key) - 1;
       if (tool === "eraser" || tool === "pan" || tool === "move") tool = "brush";
     } else if (event.key === "[") size = Math.max(MIN_SIZE, size > 8 ? Math.round(size * 0.8) : size - 1);

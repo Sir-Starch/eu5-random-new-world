@@ -2,6 +2,19 @@
 
 ## Unreleased
 
+- **Paint wastelands in the land editor (epoch 65).** A new ground kind, **Wasteland** (key 7,
+  violet in a picture painted elsewhere), marks impassable land, and the generator gives it the
+  biome of its place: dunes or rocky plateaus in the dry belts, tundra and taiga wilds in the cold,
+  jungle hearts in the wet tropics, mountain wastes on high broken ground, from the climate,
+  vegetation and ground it makes there. Each painted area is **one location**, however large: its
+  cells take the climate, vegetation and terrain most of the area has, so a great desert costs one
+  location instead of dozens. It splits only where it spans climates the game draws differently and
+  each part is as large as the game's own largest wasteland. A stroke thinner than a location is
+  still one wasteland, two areas painted apart stay apart, land the wasteland walls off from every
+  coast becomes part of it (the editor's check says how much), and the painted wastelands count
+  towards the **Wasteland** share. At most half of the land may be wasteland. Both windows have the
+  brush; drawings without wastelands, and every world of epoch 64 and earlier, are byte for byte
+  unchanged, and an older epoch refuses a drawing that marks them.
 - **A continent that must join Asia or Iberia lies against it (epoch 65).** With **Require a
   land connection to Asia**, **Require a connection at the original land border** or **Require
   the land connection to Iberia**, the land used to lie wherever the noise put it and a bridge

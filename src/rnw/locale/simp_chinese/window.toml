@@ -1126,6 +1126,10 @@ text = '''低地'''
 source = "52082793941524be"
 text = '''湖泊'''
 
+["editor.kind.wasteland"]
+source = "4b415ab1819fb1f6"
+text = '''荒地'''
+
 ["editor.kind.sea.tip"]
 source = "f6697b1266acdfd0"
 text = '''公海：覆盖下层以切出海湾和海峡'''
@@ -1149,6 +1153,10 @@ text = '''低地：平原和山谷'''
 ["editor.kind.lake.tip"]
 source = "13a9eba05aad1358"
 text = '''湖泊：被陆地环绕的内陆水体'''
+
+["editor.kind.wasteland.tip"]
+source = "50dcf664e1f221c1"
+text = '''荒地：不可通行的土地，呈现其所在位置的自然生物群系（沙漠、苔原、丛林、山地……）。在气候允许时，每块绘制区域都会成为一个巨大的地点。计入荒地比例'''
 
 ["editor.layers"]
 source = "0bcd66e677f4ee72"
@@ -1446,6 +1454,18 @@ text = '''将移除 {count} 座小于最小尺寸的微小岛屿。'''
 source = "e438741393c4d1bd"
 text = '''{count} 组旧世界岛屿与你的陆地重叠，将移至附近的开阔海域。'''
 
+["editor.check.wastelands"]
+source = "25143891e316a8c8"
+text = '''荒地占陆地的 {share}%（最多 {high}%）。请将其中一部分绘制为陆地。'''
+
+["editor.check.walled"]
+source = "dba949ab18a72ddd"
+text = '''{share}% 的陆地被荒地与海隔绝，将成为荒地的一部分。'''
+
+["editor.check.wasteland_share"]
+source = "183ad7cae5b8e6b9"
+text = '''荒地占陆地的 {share}%；在气候允许时，每块绘制区域都会成为一个地点。'''
+
 ["editor.picture"]
 source = "1aa4cb0bcca76e92"
 text = '''图片'''
@@ -1499,8 +1519,8 @@ source = "d9036729d065059f"
 text = '''图片已居中置于画布上（宽高比不同）。'''
 
 ["editor.keys"]
-source = "aacd31100adea9f2"
-text = '''B 画笔 · E 橡皮 · G 填充 · V 移动图层 · 1–6 地形 · [ ] 大小 · 右键取色 · 空格平移'''
+source = "0ec30ef109d0e52f"
+text = '''B 画笔 · E 橡皮 · G 填充 · V 移动图层 · 1–7 地形 · [ ] 大小 · 右键取色 · 空格平移'''
 
 ["rolled_code"]
 source = "feff0f53a1d954e9"
@@ -4217,6 +4237,14 @@ text = '''无法读取 {name}（{error}）。'''
 ["error.mask.aspect"]
 source = "58aeb0d62a451b92"
 text = '''图片宽高比为 {given}:1（应为 {wanted}:1，例如 {width} × {height} px）。'''
+
+["error.mask.wastelands"]
+source = "f414eed14878ab73"
+text = '''荒地占所绘陆地的 {share}%（最多 {high}%）。请将其中一部分绘制为陆地。'''
+
+["error.mask.wastelands_epoch"]
+source = "22f41112e07b9e51"
+text = '''此图标记了荒地，而第 {epoch} 纪元的算法无法生成它们。请选择最新纪元，或将其绘制为陆地。'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

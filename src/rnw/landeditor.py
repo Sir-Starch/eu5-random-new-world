@@ -37,10 +37,12 @@ from rnw.landmask import (
     LAND,
     LOWLANDS,
     MAX_LAND_PERMILLE,
+    MAX_WASTELAND_PERMILLE,
     MIN_LAND_PERMILLE,
     MOUNTAINS,
     PERMILLE,
     SEA,
+    WASTELAND,
 )
 from rnw.newworld import MIN_KEPT_PERCENT
 from rnw.noise import NOISE_SCALE
@@ -430,6 +432,11 @@ class Check:
     highlands: int
     lowlands: int
     lakes: int
+    # Marked wastelands in pixels, their share of the land in permille, and the share of the land
+    # they wall off from every coast (which the generator makes part of them, ``rnw.barrens``).
+    wastelands: int
+    wasteland_permille: int
+    walled_permille: int
     outside_permille: int
     kept_percent: int
     specks: int
@@ -442,6 +449,7 @@ class Check:
 NO_LAND: Final[str] = "share"
 OUTSIDE: Final[str] = "outside"
 OPEN_LAKE: Final[str] = "lake_open"
+TOO_WASTE: Final[str] = "wastelands"
 NOTHING: Final[str] = ""
 
 
@@ -484,6 +492,10 @@ def check(kinds: Kinds, area: LandArea, settings: NewWorldSettings) -> Check:
     keepers = kept & (sizes >= smallest)[pieces]
     marked = kinds == LAKE
     opened = _open_lakes(domain, keepers, shore, marked)
+    waste = kinds == WASTELAND
+    wastelands = int(np.count_nonzero(waste))
+    waste_share = wastelands * PERMILLE // total if total else 0
+    walled = _walled(domain, keepers, waste) if wastelands else 0
     refusal = NOTHING
     share = total * PERMILLE // kinds.size
     if not MIN_LAND_PERMILLE <= share <= MAX_LAND_PERMILLE:
@@ -492,12 +504,17 @@ def check(kinds: Kinds, area: LandArea, settings: NewWorldSettings) -> Check:
         refusal = OUTSIDE
     elif opened:
         refusal = OPEN_LAKE
+    elif waste_share > MAX_WASTELAND_PERMILLE:
+        refusal = TOO_WASTE
     return Check(
         land_permille=share,
         mountains=int(np.count_nonzero(kinds == MOUNTAINS)),
         highlands=int(np.count_nonzero(kinds == HIGHLANDS)),
         lowlands=int(np.count_nonzero(kinds == LOWLANDS)),
         lakes=int(np.count_nonzero(marked)),
+        wastelands=wastelands,
+        wasteland_permille=waste_share,
+        walled_permille=-(-walled * PERMILLE // total) if total else 0,
         outside_permille=0 if not total else (total - asked_px) * PERMILLE // total,
         kept_percent=percent,
         specks=specks,
@@ -505,6 +522,27 @@ def check(kinds: Kinds, area: LandArea, settings: NewWorldSettings) -> Check:
         islands_touched=_islands_touched(area.islands & domain, kept),
         refusal=refusal,
     )
+
+
+def _walled(domain: Mask, land: Mask, waste: Mask) -> int:
+    """The pixels of passable land that marked wastelands wall off from the water and from the
+    edge of the area: the generator makes it part of the wasteland round it."""
+    passable = land & ~waste
+    if not passable.any():
+        return 0
+    coded = np.where(passable, 1, np.where(land, 2, 0)).astype(np.int32)
+    parts = label_components(coded)
+    water = ~land | ~domain
+    near = water.copy()
+    near[1:] |= water[:-1]
+    near[:-1] |= water[1:]
+    near[:, 1:] |= water[:, :-1]
+    near[:, :-1] |= water[:, 1:]
+    near[[0, -1], :] = True
+    near[:, [0, -1]] = True
+    reaching = np.zeros(int(parts.max()) + 1, dtype=np.bool_)
+    reaching[np.unique(parts[passable & near])] = True
+    return int(np.count_nonzero(passable & ~reaching[parts]))
 
 
 def _open_lakes(domain: Mask, land: Mask, shore: Mask, marked: Mask) -> list[tuple[int, int]]:

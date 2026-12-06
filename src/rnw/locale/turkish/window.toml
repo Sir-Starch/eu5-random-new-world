@@ -1126,6 +1126,10 @@ text = '''Ovalar'''
 source = "52082793941524be"
 text = '''Göl'''
 
+["editor.kind.wasteland"]
+source = "4b415ab1819fb1f6"
+text = '''Çorak toprak'''
+
 ["editor.kind.sea.tip"]
 source = "f6697b1266acdfd0"
 text = '''Açık su: koy ve boğaz açmak için alt katmanları örter'''
@@ -1149,6 +1153,10 @@ text = '''Ovalar: düz ovalar ve vadiler'''
 ["editor.kind.lake.tip"]
 source = "13a9eba05aad1358"
 text = '''Göl: karayla çevrili iç su'''
+
+["editor.kind.wasteland.tip"]
+source = "50dcf664e1f221c1"
+text = '''Çorak toprak: bulunduğu yerin doğal biyomunu alan geçilmez toprak (çöl, tundra, orman, dağlar…). Boyadığınız her alan, iklim elverdiğince tek bir dev konum olur. Çorak toprak payına sayılır'''
 
 ["editor.layers"]
 source = "0bcd66e677f4ee72"
@@ -1446,6 +1454,18 @@ text = '''En küçük boyutun altındaki {count} adacık kaldırılacak.'''
 source = "e438741393c4d1bd"
 text = '''{count} Eski Dünya ada grubu karanızla çakışıyor ve yakındaki açık denize kaydırılacak.'''
 
+["editor.check.wastelands"]
+source = "25143891e316a8c8"
+text = '''Çorak topraklar karanın %{share} kadarını kaplıyor (en fazla %{high}). Bir kısmını kara olarak boyayın.'''
+
+["editor.check.walled"]
+source = "dba949ab18a72ddd"
+text = '''Karanın %{share} kadarı çorak topraklarla denizden kopuyor ve onların parçası olacak.'''
+
+["editor.check.wasteland_share"]
+source = "183ad7cae5b8e6b9"
+text = '''Çorak topraklar karanın %{share} kadarını kaplıyor; boyanan her alan, iklim elverdiğince tek bir konum olur.'''
+
 ["editor.picture"]
 source = "1aa4cb0bcca76e92"
 text = '''Görsel'''
@@ -1499,8 +1519,8 @@ source = "d9036729d065059f"
 text = '''Görsel tuvalde ortalandı (en-boy oranı farklı).'''
 
 ["editor.keys"]
-source = "aacd31100adea9f2"
-text = '''B fırça · E silgi · G doldur · V katman taşı · 1–6 arazi · [ ] boyut · sağ tık damlalık · Boşluk kaydır'''
+source = "0ec30ef109d0e52f"
+text = '''B fırça · E silgi · G doldur · V katman taşı · 1–7 arazi · [ ] boyut · sağ tık damlalık · Boşluk kaydır'''
 
 ["rolled_code"]
 source = "feff0f53a1d954e9"
@@ -4217,6 +4237,14 @@ text = '''{name} okunamadı ({error}).'''
 ["error.mask.aspect"]
 source = "58aeb0d62a451b92"
 text = '''Görsel en-boy oranı {given}:1 (beklenen {wanted}:1, örn. {width} × {height} px).'''
+
+["error.mask.wastelands"]
+source = "f414eed14878ab73"
+text = '''Çorak topraklar çizilen karanın %{share} kadarını kaplıyor (en fazla %{high}). Bir kısmını kara olarak boyayın.'''
+
+["error.mask.wastelands_epoch"]
+source = "22f41112e07b9e51"
+text = '''Bu çizim, {epoch}. dönem algoritmasının oluşturamadığı çorak topraklar içeriyor. En yeni dönemi seçin ya da onları kara olarak boyayın.'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

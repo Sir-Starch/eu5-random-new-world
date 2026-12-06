@@ -447,12 +447,18 @@ STRINGS: Final[dict[str, str]] = {
     "editor.kind.highlands": "Highlands",
     "editor.kind.lowlands": "Lowlands",
     "editor.kind.lake": "Lake",
+    "editor.kind.wasteland": "Wasteland",
     "editor.kind.sea.tip": ("Open water: covers lower layers to carve bays and straits"),
     "editor.kind.land.tip": "Plain land: generator picks elevation",
     "editor.kind.mountains.tip": "Mountains: mountain ranges and peaks",
     "editor.kind.highlands.tip": "Highlands: hills and plateaus",
     "editor.kind.lowlands.tip": "Lowlands: flat plains and valleys",
     "editor.kind.lake.tip": "Lake: inland water enclosed by land",
+    "editor.kind.wasteland.tip": (
+        "Wasteland: impassable land that takes the natural biome of its place (desert, tundra, "
+        "jungle, mountains…). Each area you paint becomes one huge location where its climate "
+        "allows. Counts towards the Wasteland share"
+    ),
     "editor.layers": "Layers",
     "editor.layers.name": "Layer {number}",
     "editor.layers.add": "New layer (Ctrl+Shift+N)",
@@ -547,6 +553,16 @@ STRINGS: Final[dict[str, str]] = {
     "editor.check.islands": (
         "{count} Old World island group(s) overlap your land and will shift to nearby open sea."
     ),
+    "editor.check.wastelands": (
+        "Wastelands cover {share}% of the land (at most {high}%). Paint some of them as land."
+    ),
+    "editor.check.walled": (
+        "{share}% of the land is cut off from the sea by wastelands and will become part of them."
+    ),
+    "editor.check.wasteland_share": (
+        "Wastelands cover {share}% of the land; each painted area becomes one location where its "
+        "climate allows."
+    ),
     "editor.picture": "Image",
     "editor.fantasy_head": "Fantasy landmass",
     "editor.fantasy_about": (
@@ -564,7 +580,7 @@ STRINGS: Final[dict[str, str]] = {
     "editor.fit.stretched": "Image stretched to fit canvas.",
     "editor.fit.centered": ("Image centered on canvas (different aspect ratio)."),
     "editor.keys": (
-        "B brush · E eraser · G fill · V move layers · 1–6 terrain · [ ] size · "
+        "B brush · E eraser · G fill · V move layers · 1–7 terrain · [ ] size · "
         "right-click eyedropper · Space pan"
     ),
     "rolled_code": "Version of this continent: regenerated {parts}.",

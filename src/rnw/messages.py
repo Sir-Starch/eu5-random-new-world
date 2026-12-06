@@ -109,6 +109,13 @@ MESSAGES: Final[dict[str, str]] = {
         "Marked lake at ({left}%, {top}%) touches the open sea. Surround lakes with land or "
         "paint them as sea."
     ),
+    "mask.wastelands": (
+        "Wastelands cover {share}% of the drawn land (at most {high}%). Paint some of them as land."
+    ),
+    "mask.wastelands_epoch": (
+        "This drawing marks wastelands, which the algorithm of epoch {epoch} cannot make. "
+        "Choose the newest epoch or paint them as land."
+    ),
     "mask.file": "Could not read {name} ({error}).",
     "mask.aspect": (
         "Image aspect ratio is {given}:1 (expected {wanted}:1, e.g. {width} × {height} px)."
