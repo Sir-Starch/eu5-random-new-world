@@ -2721,3 +2721,21 @@ retained in `.rnw-hub-backups/1.4.0-1796507854051921813`. The Windows wheel SHA-
 clean and 4,288 Python tests passed (29 skipped); the Rust kernels are unchanged and were not rerun.
 The pending epoch-65 reference world and the frozen epoch-64 reference both reproduce byte for byte
 on EU5 1.4.9 (the reference worlds hold no kept African holdings, so the golden is unchanged).
+
+2026-12-06, **Painted wastelands** (source `50e06c8`, pending epoch 65, 1.4.0 in development).
+[V-EXEC] A land-editor drawing on the continents preset (seed 20261206) with a broad western area
+from desert to the tropics, a northern patch, a ring and a stroke thinner than a location: 1,144
+wasteland cells in 5 locations, each of the natural biome of its place (C576). The ring's interior
+became part of it; the stroke is one location of 16 cells. The world is not game-validated.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| Continents 20261206, painted wastelands | `rnw_exp_world_ornbn6zcww` | `068719f123994a42cd35c4b6392903d5be3197f2ec569ee8a2ce9424b3e68459` |
+
+[V-EXEC] Updated `rnw_exp_hub` to the same source, with the Linux window binary rebuilt. Both
+offscreen Wine self-tests passed and the updater verified the installed files. The previous hub is
+retained in `.rnw-hub-backups/1.4.0-1796521280745420893`. The Windows wheel SHA-256 is
+`8a5cc7595bc0c7490e8068d3ebdb25b9dcc2232f2e9e707b6f470722be2078bf`. Format, lint and strict types are
+clean, 4,318 Python tests passed (29 skipped), 105 desktop tests and the Rust tests passed. The
+pending epoch-65 reference world and the frozen epoch-64 reference reproduce byte for byte on EU5
+1.4.9.
