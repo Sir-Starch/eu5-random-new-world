@@ -2300,6 +2300,8 @@ class Controller:
             seeds = candidates.roll(count)
         except candidates.CandidateError as error:
             return explain(error)
+        # The seeds are rolled afresh each time: a failed sketch can be made again from these.
+        logs.get().info("sketching seeds %s of %s", ", ".join(map(str, seeds)), encode(code))
         settings = code.settings()
         sketching = Sketching(seeds, composed=bool(settings.continents.regions))
         # The sketches show as they are made; the player may take a finished one at once.

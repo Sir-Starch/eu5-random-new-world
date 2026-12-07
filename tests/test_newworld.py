@@ -665,3 +665,51 @@ def test_protected_island_inside_africa_domain_keeps_margin_and_sea_route() -> N
     water = (domain & ~coasts.land) | med_water
     parts = label_components(water.astype(np.int32))
     assert np.intersect1d(np.unique(parts[adj & ~island]), np.unique(parts[med_water])).size > 0
+
+
+def test_a_bridge_starts_only_where_the_protected_guard_lets_land_lie() -> None:
+    """Most of the border lies in a protected coast's guard: the bridge starts on the rest."""
+    height, width = 420, 720
+    settings = replace(SMALL, location_px=14)
+    domain = np.zeros((height, width), dtype=bool)
+    domain[10:410, 10:560] = True
+    rows, columns = np.mgrid[:height, :width]
+    shore = distance_from(~domain, 8, octagonal=True) < 8
+    outside = np.zeros_like(domain)
+    outside[120:260, 561:700] = True
+    interface = np.zeros_like(domain)
+    interface[140:220, 559] = True
+    strict = np.zeros_like(domain)
+    strict[:200, 540:] = True
+    shore |= strict
+    land = (((rows - 330) ** 2 + (columns - 140) ** 2) < 110**2) & domain & ~shore
+    approach = newworld._land_approach(  # pyright: ignore[reportPrivateUsage]
+        land,
+        domain,
+        shore,
+        interface,
+        outside_land=outside,
+        settings=settings,
+        seed=11,
+        strict_shore=strict,
+    )
+    assert approach is not None
+    assert not strict[approach.point]
+    assert not np.any(land & strict)
+
+
+def test_water_too_small_for_a_lake_is_no_sea_a_bridge_cuts_off() -> None:
+    domain = np.ones((20, 30), dtype=bool)
+    land = np.zeros_like(domain)
+    land[8:13, 8:13] = True
+    land[10, 10] = False
+    shore = np.zeros_like(domain)
+    shore[10, 10] = True
+    open_water = np.zeros_like(domain)
+    open_water[:, 0] = True
+    pocket = newworld._pocket_px(SMALL, shore)  # pyright: ignore[reportPrivateUsage]
+    assert pocket == SMALL.min_lake_px
+    assert newworld._pocket_px(SMALL, None) == 0  # pyright: ignore[reportPrivateUsage]
+    state = newworld._sea_state  # pyright: ignore[reportPrivateUsage]
+    assert state(domain, land, shore, open_water, 1)[0] == 1
+    assert state(domain, land, shore, open_water, 1, pocket=pocket)[0] == 0

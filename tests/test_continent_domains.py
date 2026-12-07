@@ -1053,3 +1053,33 @@ def test_africa_keeps_islands_and_non_target_iberia_protected_and_exposes_medite
     assert strait.mediterranean_water is None
     assert strait.protected_land is not None
     assert _in_world(strait, strait.protected_land, game.labels.shape)[game.labels == 6].all()
+
+
+def test_a_mainland_wasteland_behind_the_border_is_not_a_protected_shore() -> None:
+    """A protected shore keeps water off itself; the impassable inland of the mainland Africa
+    joins must not push that water through the border in front of it."""
+    base = _map()
+    labels = base.labels.copy()
+    labels[52:62, 670:705] = 6  # inland of Asia, behind the original border at row 70
+    game = cast(
+        "Eu5Map",
+        cast(
+            "object",
+            SimpleNamespace(
+                **{
+                    **vars(base),
+                    "keys": (*base.keys, "asian_desert"),
+                    "continents": (*base.continents, "asia"),
+                    "classes": (*base.classes, CellClass.WASTELAND),
+                    "ambiguous": np.array([*base.ambiguous, False]),
+                    "labels": labels,
+                }
+            ),
+        ),
+    )
+    africa = plan_domains(
+        game, _settings(("africa",)), seed=42, require_vanilla_asia_connection=True
+    )[0]
+    assert africa.protected_land is not None
+    protected = _in_world(africa, africa.protected_land, game.labels.shape)
+    assert not protected[game.labels == 6].any()

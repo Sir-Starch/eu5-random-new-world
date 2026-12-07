@@ -41,8 +41,10 @@
       )
       .join(", "),
   );
+  // A failed sketch run says why here too: its message passes, and its unfinished cards go.
+  const sketchFailed = $derived(s?.task === "candidates" && s?.phase === "failed");
   const outcome = $derived(
-    !busy && ours && (s?.phase === "finished" || s?.phase === "failed" || s?.phase === "cancelled") ? s.phase : null,
+    !busy && (ours || sketchFailed) && (s?.phase === "finished" || s?.phase === "failed" || s?.phase === "cancelled") ? s.phase : null,
   );
   const phaseRows = $derived(s?.stages ?? []);
   // The first phase that is not done yet, counted from 1; none when every phase is.

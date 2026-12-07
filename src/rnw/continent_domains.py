@@ -1172,11 +1172,13 @@ def _african_interfaces(  # noqa: PLR0913 - the shoreline and the requested link
     # All retained Asian land is a barrier for drainage. Only the mainland can be a landing.
     retained = asian if domain.contact_land is None else asian | domain.contact_land
     passable = np.fromiter((kind is CellClass.LAND for kind in game_map.classes), dtype=bool)
-    mainland_land = None
+    mainland_body = mainland_land = None
     if vanilla or variable:
         mainland = label_components(asian.astype(np.int32))
         adjoining = mainland[_interface(asian, domain.footprint & solid[local])]
-        mainland_land = asian & np.isin(mainland, np.unique(adjoining)) & passable[local]
+        mainland_body = asian & np.isin(mainland, np.unique(adjoining))
+        # Only passable land is a landing; the whole body, wastelands too, is no island.
+        mainland_land = mainland_body & passable[local]
     coast = None
     if variable and mainland_land is not None:
         coast = _interface(domain.mask & frontier[local], mainland_land)
@@ -1187,7 +1189,7 @@ def _african_interfaces(  # noqa: PLR0913 - the shoreline and the requested link
             solid,
             passable,
             local,
-            mainland_asia=mainland_land,
+            mainland_asia=mainland_body,
             coast=coast,
         )
         if algorithm >= epoch.NATURAL_LINKS

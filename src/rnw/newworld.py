@@ -425,7 +425,7 @@ def land_stage(  # noqa: PLR0913 - the domain, the seed, the settings and what s
     if settings.fantasy_whole:
         # The Fantasy world type: the fantasy land itself, laid whole where it fits, is the land as
         # a drawing would be; it has no relief of its own here (``fantasy_shape.whole_land``).
-        drawn = fantasy_shape.whole_land(domain, seed, settings, sites, hard_blocked=protected_land)
+        drawn = fantasy_shape.whole_land(domain, seed, settings, sites)
         contact = None
         if sites and protected_land is None:
             reach = fantasy_shape.contact_px(settings.coast_margin_px, settings.location_px)
@@ -1207,7 +1207,11 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
     With ``reach`` only sites within that many pixels of the continent are tried.
     """
     step = max(8, settings.location_px // 2)
-    sites = np.argwhere(interface & domain)
+    # A bridge covers the pixel it starts from, so none starts where land may never lie.
+    open_sites = interface & domain
+    if strict_shore is not None:
+        open_sites &= ~strict_shore
+    sites = np.argwhere(open_sites)
     if not sites.size:
         return None
     parts = label_components(land.astype(np.int32))
@@ -1251,7 +1255,8 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
         open_water = _touching_open_sea(
             whole, outside_land, mediterranean_water=mediterranean_water
         )
-        seas = _sea_state(whole, land, shore, open_water, settings.min_sea_cell_px)
+        pocket = _pocket_px(settings, strict_shore)
+        seas = _sea_state(whole, land, shore, open_water, settings.min_sea_cell_px, pocket=pocket)
         ground = replace(ground, whole=whole, open_water=open_water, seas=seas, keep_seas=keep_seas)
     for index in candidates if random_landing else candidates[:BRIDGE_TRIES]:
         checkpoint()
@@ -1455,8 +1460,9 @@ def _bridge(
     ground.land[box] |= ridge
     if ground.whole is not None and ground.open_water is not None:
         floor = ground.settings.min_sea_cell_px
+        pocket = _pocket_px(ground.settings, ground.strict_shore)
         shut, reaching = _sea_state(
-            ground.whole, ground.land, ground.shore, ground.open_water, floor
+            ground.whole, ground.land, ground.shore, ground.open_water, floor, pocket=pocket
         )
         if shut > ground.seas[0] or (ground.keep_seas and reaching > ground.seas[1]):
             ground.land[box] &= ~fresh
@@ -1655,19 +1661,30 @@ def _strays(
     return water, parts, open_parts, np.setdiff1d(np.unique(parts[water & shore]), open_parts)
 
 
-def _sea_state(
+def _pocket_px(settings: NewWorldSettings, strict_shore: NDArray[np.bool_] | None) -> int:
+    """The smallest water a bridge may not cut off. Beside protected shores a bridge is trimmed
+    by their guard and shuts in pixels of water that ``_classify`` fills with land, as it does
+    every enclosed water below the smallest lake."""
+    return 0 if strict_shore is None else settings.min_lake_px
+
+
+def _sea_state(  # noqa: PLR0913 - the water, what bounds it and what size of it counts.
     whole: NDArray[np.bool_],
     land: NDArray[np.bool_],
     shore: NDArray[np.bool_],
     open_water: NDArray[np.bool_],
     floor: int,
+    *,
+    pocket: int = 0,
 ) -> tuple[int, int]:
-    """How many seas land has cut off from open water, and how many pieces of at least ``floor``
-    pixels touch it."""
+    """How many seas of at least ``pocket`` pixels land has cut off from open water, and how many
+    pieces of at least ``floor`` pixels touch it."""
     water, parts, open_parts, stray = _strays(whole, land, shore, open_water)
     del water
     sizes = np.bincount(parts.ravel(), minlength=int(parts.max()) + 1)
-    return len(stray), int(np.count_nonzero(sizes[open_parts] >= floor))
+    return int(np.count_nonzero(sizes[stray] >= pocket)), int(
+        np.count_nonzero(sizes[open_parts] >= floor)
+    )
 
 
 def _touching_open_sea(

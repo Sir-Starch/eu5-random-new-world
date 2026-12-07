@@ -29,6 +29,13 @@
   generation, and at most receive a thin pedestrian strait crossing when strait links are active.
   Closed-basin strait routing and export validation verify that every retained Mediterranean island
   and coastal holding keeps navigable sea connectivity to the Mediterranean sea network.
+  The guard does not stand in the way of the shores Africa joins: an impassable inland wasteland of
+  Asia's mainland is no protected shore, a Fantasy Africa is still laid against its border, a land
+  bridge starts only where land may lie, and water too small for a lake does not veto a bridge.
+  Without this, sketches and generation could stop with no approach to Iberia or Asia.
+
+- **The reason of a failed sketch run stays on the new-world page**, instead of only in a passing
+  message, and the log records the sketched seeds and their world code.
 
 - **Native Linux distribution.** The x86-64 AppImage and the Arch User Repository package
   `eu5-random-new-world-bin` carry the generator, its Tauri window with WebKitGTK, and the

@@ -428,23 +428,18 @@ def test_a_whole_continent_is_the_first_draw_that_stands_clear_of_its_pictures_e
         _ = fantasy_shape.whole_draw(7)
 
 
-def test_hard_blocked_keeps_islands_clear_even_inside_contact_zone() -> None:
-    """``contact_zone`` never lets a placed fantasy mask overlap ``hard_blocked`` islands."""
-    height, width, margin = 500, 900, 12
-    blocked = _room(height, width)
-    island = np.zeros_like(blocked)
-    island[340:370, 320:360] = True
-    blocked |= island
-    site = _shore_site(blocked & ~island, slice(380, 420))
-    placed = fantasy_shape.fit(
-        blocked,
-        _mask(),
-        margin=margin,
-        sites=[site],
-        open_px=300,
-        hard_blocked=island,
-    )
-    laid = _laid_whole(_mask(), (height, width), placed) & ~blocked
-    rows, columns = np.nonzero(laid)
-    clearance = distance_from(island, 4 * margin, octagonal=True)[rows, columns]
-    assert int(clearance.min()) > margin
+def test_a_whole_continent_meets_its_shore_beside_a_protected_one(
+    mask: NDArray[np.bool_],
+) -> None:
+    """A protected coast beside the shore to meet is trimmed off the land afterwards; it does not
+    send the land to the far side of its area."""
+    _ = mask
+    domain = ~_room(HEIGHT, WIDTH)
+    site = _shore_site(~domain, slice(900, 940))
+    protected = np.zeros_like(domain)
+    protected[940:1000] = ~domain[940:1000]
+    settings = PRESETS["fantasy"].new_world
+    land = land_stage(domain.copy(), 7, settings, sites=[site], protected_land=protected)[0]
+    margin = settings.coast_margin_px
+    assert int(distance_from(land, WIDTH, octagonal=True)[site].min()) <= 2 * margin
+    assert int(distance_from(protected, 4 * margin, octagonal=True)[land].min()) >= margin
