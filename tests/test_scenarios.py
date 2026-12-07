@@ -20,7 +20,12 @@ from rnw.content_decisions import SCENARIO_TABLES, Decision, scenario_table
 from rnw.content_inventory import GEOGRAPHY, Footprint
 from rnw.eu5_africa_start import realm_donors
 from rnw.eu5_archetypes import theocracy_institutions
-from rnw.eu5_natives import SETUP, state_population_floor, vanilla_colors
+from rnw.eu5_natives import (
+    SETUP,
+    _scenario_setup_tags,  # pyright: ignore[reportPrivateUsage]
+    state_population_floor,
+    vanilla_colors,
+)
 from rnw.eu5_nw_export import country_definition_outputs, referenced_words, verify_country_tags
 from rnw.eu5_overlay import (
     ModLayer,
@@ -595,3 +600,20 @@ def test_1444_regional_decisions_and_african_holdings() -> None:
         "main_menu/setup/1337/05_characters.txt", "first_name = { name = Dündar }"
     )
     assert "ndar" not in words
+
+
+def test_a_tag_a_scenario_setup_only_mentions_is_not_free_for_a_generated_country(
+    tmp_path: Path,
+) -> None:
+    game = _minimal_game(tmp_path)
+    organizations = (
+        "international_organization_manager = { add_international_organization = "
+        "{ type = hre members = { FRA COH } } }\n"
+    )
+    _ = _make_1444_mod(
+        tmp_path / "workshop" / MOD_ID,
+        {"main_menu/setup/1337/15_international_organizations.txt": organizations},
+    )
+    modded = resolve_overlay(game, scenarios.DAWN_OF_DISCOVERY_CODE, workshop=tmp_path / "workshop")
+    assert {"COH", "FRA", "AZT"} <= _scenario_setup_tags(modded)
+    assert _scenario_setup_tags(resolve_overlay(game)) == frozenset()

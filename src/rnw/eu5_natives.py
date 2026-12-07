@@ -946,7 +946,7 @@ def vanilla_natives(
     country_words = {
         name for key, name in COUNTRY_NAME.findall(country_text) if not key.endswith("_ADJ")
     }
-    reserved = frozenset(words | names | set(countries) | OPERATORS)
+    reserved = frozenset(words | names | set(countries) | OPERATORS) | _scenario_setup_tags(overlay)
     place_names = _location_names(overlay)
     places = tuple(
         (place_names[key], _main_culture(pops[key]))
@@ -1652,6 +1652,22 @@ def match_homelands(
         used[pick] = True
         chosen[zone] = candidates[pick][0]
     return chosen
+
+
+def _scenario_setup_tags(overlay: Overlay) -> frozenset[str]:
+    """Every tag-like word of the start setup of a scenario, none without a scenario mod.
+
+    A mod's setup may name a country that no country file defines (1444 lists ``COH`` among the
+    members of the Holy Roman Empire); a generated country given that tag would join what the
+    mod meant for the other.
+    """
+    if not overlay.layers:
+        return frozenset()
+    return frozenset(
+        word
+        for name, path in overlay.files_in(SETUP, "*.txt").items()
+        for word in TAG_WORD.findall(overlay.read_layer_aware(path, f"{SETUP}/{name}"))
+    )
 
 
 def new_tags(count: int, reserved: frozenset[str], seed: int, keys: KeySpace) -> list[str]:

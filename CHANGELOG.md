@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **1444 worlds with a taken country tag.** A world of the 1444 start could stop with
+  "Extraordinary societies: The organizations repeat or lack a planned confederation" when a
+  generated country drew a tag that the mod only mentions in its setup (`COH`, listed in the Holy
+  Roman Empire). Such tags are no longer given out; 1444 worlds may therefore name their
+  generated countries with other tags than before. 1337 worlds are unchanged.
+
 - **First-launch update summary and versionless Workshop title.** Launching an updated generator
   version for the first time now opens a brief “What’s new” dialog in both the Tauri and classic Qt
   windows with a short summary of the release, a link to the detailed GitHub patch notes, and a
