@@ -308,11 +308,55 @@ def test_the_realms_are_offered_only_by_the_epochs_that_have_them(tmp_path: Path
     assert controller.african_realm_options() == ["ETH", "ZAN", "MAL"]
 
 
+def test_morocco_is_offered_by_the_1444_start_and_leaves_with_it(tmp_path: Path) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_continent("africa", enabled=True)
+    controller.set_african_realms(["MOR"])  # 1337 keeps Morocco by its own option
+    assert controller.region_settings("africa").keep == ()
+    controller.set_value("new_world.scenario", 1)
+    assert controller.african_realm_options() == ["MOR", "ETH", "ZAN", "MAL"]
+    controller.set_african_realms(["MOR", "ETH"])
+    assert controller.region_settings("africa").keep == ("ETH", "MOR")
+    restored = Controller(data=tmp_path)
+    assert restored.use_code(controller.code) is None
+    assert restored.region_settings("africa").keep == ("ETH", "MOR")
+    controller.set_value("new_world.scenario", 0)
+    assert controller.region_settings("africa").keep == ("ETH",)
+    assert controller.world_code().settings().continents.regions[0].keep == ("ETH",)
+    controller.set_value("new_world.scenario", 1)
+    controller.set_african_realms(["MOR"])
+    controller.reset_value("new_world.scenario")
+    assert controller.region_settings("africa").keep == ()
+
+
+def test_morocco_leaves_a_continent_put_aside_when_the_start_changes(tmp_path: Path) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_continent("africa", enabled=True)
+    controller.set_value("new_world.scenario", 1)
+    controller.set_african_realms(["MOR", "MAL"])
+    controller.set_continent("africa", enabled=False)
+    controller.set_value("new_world.scenario", 0)
+    controller.set_continent("africa", enabled=True)
+    assert controller.region_settings("africa").keep == ("MAL",)
+    # Also when the start changed by another way than its own control (a loaded world).
+    controller.set_value("new_world.scenario", 1)
+    controller.set_african_realms(["MOR"])
+    controller.set_continent("africa", enabled=False)
+    _ = controller.changes.pop("new_world.scenario")
+    controller.set_continent("africa", enabled=True)
+    assert controller.region_settings("africa").keep == ()
+
+
 def test_the_realms_are_named_as_the_game_names_them_in_the_windows_language(
     tmp_path: Path,
 ) -> None:
     controller = Controller(data=tmp_path)
-    assert controller.african_realm_names() == {"ETH": "Ethiopia", "ZAN": "Kilwa", "MAL": "Mali"}
+    assert controller.african_realm_names() == {
+        "MOR": "Morocco",
+        "ETH": "Ethiopia",
+        "ZAN": "Kilwa",
+        "MAL": "Mali",
+    }
     folder = tmp_path / "game" / "game" / "main_menu" / "localization" / "german"
     folder.mkdir(parents=True)
     lines = ("l_german:", ' ETH: "Äthiopien"', ' MAL: "Mali"', ' MOR: "Marokko"')
@@ -322,12 +366,14 @@ def test_the_realms_are_named_as_the_game_names_them_in_the_windows_language(
         window.set_language("german")
         # Kilwa has no plain text in this installation: the realm's own name stands in.
         assert controller.african_realm_names() == {
+            "MOR": "Marokko",
             "ETH": "Äthiopien",
             "ZAN": "Kilwa",
             "MAL": "Mali",
         }
         window.set_language("english")
         assert controller.african_realm_names() == {
+            "MOR": "Morocco",
             "ETH": "Ethiopia",
             "ZAN": "Kilwa",
             "MAL": "Mali",
@@ -386,3 +432,19 @@ def test_world_resources_pool_switch_and_missing_overrides_across_continents(
     assert controller.region_settings("oceania").resources == ()
     controller.set_region_value("oceania", "resources.coffee", 1500)
     assert controller.region_settings("oceania").resources == ()
+
+
+def test_an_older_epoch_leaves_the_1444_start_without_a_moment_that_cannot_be_shown(
+    tmp_path: Path,
+) -> None:
+    controller = Controller(data=tmp_path)
+    controller.set_experimental(on=True)
+    controller.set_continent("africa", enabled=True)
+    controller.set_value("new_world.scenario", 1)
+    controller.set_african_realms(["MOR"])
+    # A window reads the continent at every notice of a change, also halfway through one.
+    seen: list[tuple[str, ...]] = []
+    controller.subscribe(lambda: seen.append(controller.region_settings("africa").keep))
+    assert controller.set_algorithm(64) is None
+    assert seen[-1] == ()
+    assert controller.scenario() == 0

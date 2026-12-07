@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Keep Morocco in the 1444 start (epoch 65).** Morocco holds nothing in Iberia in **1444 — The
+  Dawn of Discovery**, so a generated Africa removed it with no way to say otherwise. **African
+  realms** now offers Morocco in that start, off by default like Ethiopia, Kilwa and Mali: its
+  record, people, towns and markets move onto 47 generated locations across the water from
+  Iberia, and Castile knows its new capital. In a settings file and a world code it is `MOR` in
+  Africa's `keep` list.
+
 - **1444 worlds with a taken country tag.** A world of the 1444 start could stop with
   "Extraordinary societies: The organizations repeat or lack a planned confederation" when a
   generated country drew a tag that the mod only mentions in its setup (`COH`, listed in the Holy

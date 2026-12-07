@@ -17,7 +17,7 @@ import numpy as np
 import pytest
 
 from rnw import atlas, colonial_names, content_report, epoch, splnet
-from rnw.african_realms import REALMS
+from rnw.african_realms import BY_TAG, offered
 from rnw.app.discovery import find_games
 from rnw.app.gamenames import name_patterns, shown_names
 from rnw.app.worldcode import decode, encode, rolled
@@ -53,6 +53,7 @@ from rnw.eu5_map import DEFINITIONS, RIVER_LAND, RIVER_WATER, load_map, read_cla
 from rnw.eu5_natives import DEFAULT_CITY, DEFAULT_TOWN, DEFINITION_FILE, vanilla_natives
 from rnw.eu5_newworld import vanilla_geometry
 from rnw.eu5_nw_export import binding_problems, calibrate_development, export_new_world
+from rnw.eu5_overlay import find_scenario_mod, resolve_overlay
 from rnw.eu5_places import SPECS
 from rnw.eu5_remap import GeographicRemap, remap_scripts
 from rnw.eu5_rewrite import owned_locations
@@ -157,7 +158,7 @@ def test_local_the_kept_african_realms_are_named_as_the_game_names_them() -> Non
     setup = (root / "game/main_menu/setup/1337/10_countries.txt").read_text("utf-8-sig")
     holder = parse(setup).block("countries", "countries")
     assert holder is not None
-    kept = {row.tag for row in REALMS}
+    kept = {row.tag for row in offered("vanilla")}
     keys = {
         key
         for entry in holder.entries
@@ -520,7 +521,7 @@ def test_local_african_realms_have_their_decisions(kept: tuple[str, ...]) -> Non
         pytest.skip("EU5_GAME_DIR is not set")
     root = Path(root_value)
     setup = (root / "game/main_menu/setup/1337/10_countries.txt").read_text("utf-8-sig")
-    for row in REALMS:
+    for row in offered("vanilla"):
         assert len(realm_donors(setup, row).keys) == row.holdings
     footprint = read_footprint(
         root, continents={"africa"}, replacement_capitals={"MOR": "ronda", "MAM": "damascus"}
@@ -550,6 +551,21 @@ def test_local_african_realms_have_their_decisions(kept: tuple[str, ...]) -> Non
     assert own <= checked.consumers.keys()  # no row of a kept realm is out of date
     retired = {event for found in rewrite.retired.values() for event in found}
     assert not retired & {key.removeprefix("events:") for key in own}
+
+
+def test_local_morocco_of_1444_matches_its_row() -> None:
+    """The 1444 mod's Morocco is what its realm row says: wholly African, its seat Fez."""
+    root_value = os.environ.get("EU5_GAME_DIR")
+    if root_value is None:
+        pytest.skip("EU5_GAME_DIR is not set")
+    root = Path(root_value)
+    if find_scenario_mod(root, "1444") is None:
+        pytest.skip("The 1444 mod is not installed")
+    setup = resolve_overlay(root, "1444").read_text("game/main_menu/setup/1337/10_countries.txt")
+    row = BY_TAG["MOR"]
+    donors = realm_donors(setup, row)
+    assert len(donors.keys) == row.holdings
+    assert not set(donors.keys) & set(row.faces)
 
 
 def test_local_languages_are_the_installations_own() -> None:

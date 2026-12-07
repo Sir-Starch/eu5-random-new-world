@@ -34,7 +34,7 @@ from rnw import (
 from rnw import (
     customs as customs_module,
 )
-from rnw.african_realms import REALM_TAGS, REALMS
+from rnw.african_realms import REALMS, offered
 from rnw.app import (
     candidates,
     controls,
@@ -575,6 +575,9 @@ class Controller:
             self.other_changes["continents"] = raw
         else:
             _ = self.other_changes.pop("continents", None)
+        if enabled:
+            # What was put aside may be older than the campaign start chosen now.
+            self._drop_unoffered_realms()
         self._changed()
 
     def region_settings(self, key: str, *, defaults: bool = False) -> RegionalSettings:
@@ -595,9 +598,18 @@ class Controller:
                 raw["new_world"] = kept_world
         return build_settings(
             self.preset,
-            {"continents": {key: raw if raw is not False else True}},
+            self._region_document(key, raw if raw is not False else True),
             algorithm=self.algorithm,
         ).continents.regions[0]
+
+    def _region_document(self, key: str, region: object) -> dict[str, object]:
+        """The settings that resolve one continent: itself, and the campaign start that decides
+        which African realms it may keep."""
+        document: dict[str, object] = {"continents": {key: region}}
+        # An epoch before the scenarios is chosen a moment before the start goes back to 1337.
+        if (scenario := self.scenario()) and self.algorithm >= epoch.DAWN_OF_DISCOVERY:
+            document["new_world"] = {"scenario": scenario}
+        return document
 
     def _edit_region(self, key: str, changes: dict[str, object]) -> None:
         raw = self._continent_document()
@@ -610,7 +622,7 @@ class Controller:
                 _ = region.pop(name, None)
             else:
                 region[name] = value
-        _ = build_settings(self.preset, {"continents": {key: region}})
+        _ = build_settings(self.preset, self._region_document(key, region))
         # A continent with nothing of its own left is the plain switch, as when it was turned on.
         raw[key] = region or True
         self.other_changes["continents"] = raw
@@ -691,11 +703,27 @@ class Controller:
         return isinstance(africa, dict) and bool(cast("dict[str, object]", africa).get("keep"))
 
     def african_realm_options(self) -> list[str]:
-        """The realm tags the new world can keep: none when the chosen algorithm epoch has no
-        African realms."""
+        """The realm tags the new world can keep at its campaign start: none when the chosen
+        algorithm epoch has no African realms."""
         if self.algorithm < epoch.HABITABLE_AFRICAN_HOLDINGS:
             return []
-        return [row.tag for row in REALMS]
+        return [row.tag for row in offered(scenarios.spec_of(self.scenario()).key)]
+
+    def _drop_unoffered_realms(self) -> None:
+        """Take out of Africa, switched on or put aside, the realms the start does not offer."""
+        options = set(self.african_realm_options())
+        raw = self._continent_document()
+        for holder in (raw, self._regional_drafts):
+            africa = holder.get("africa")
+            if not isinstance(africa, dict):
+                continue
+            region = dict(cast("dict[str, object]", africa))
+            kept = cast("list[str]", region.pop("keep", []))
+            if chosen := [tag for tag in kept if tag in options]:
+                region["keep"] = chosen
+            holder["africa"] = region or True
+        if raw:
+            self.other_changes["continents"] = raw
 
     def african_realm_names(self) -> dict[str, str]:
         """The game's own name of each realm in the window's language (the installed game's
@@ -709,13 +737,10 @@ class Controller:
     def set_african_realms(self, tags: Collection[str]) -> None:
         """The African realms kept on generated land (``rnw.african_realms``); none is the default.
 
-        An unknown tag, or a choice the chosen algorithm epoch cannot make, changes nothing."""
+        An unknown tag, or a choice the chosen algorithm epoch or campaign start cannot make,
+        changes nothing."""
         chosen = sorted(set(tags))
-        if (
-            not set(chosen) <= set(REALM_TAGS)
-            or len(chosen) != len(tags)
-            or (chosen and self.algorithm < epoch.HABITABLE_AFRICAN_HOLDINGS)
-        ):
+        if not set(chosen) <= set(self.african_realm_options()) or len(chosen) != len(tags):
             return
         self._edit_region("africa", {"keep": chosen or None})
 
@@ -1044,6 +1069,7 @@ class Controller:
             _ = self.changes.pop("new_world.scenario", None)
         else:
             self.changes["new_world.scenario"] = number
+        self._drop_unoffered_realms()
         self._changed()
 
     def set_value(self, key: str, number: int) -> None:
@@ -1091,6 +1117,8 @@ class Controller:
         """Give one setting back the world type's value."""
         if self.changes.pop(key, None) is not None:
             self._custom_origin()
+            if key == "new_world.scenario":
+                self._drop_unoffered_realms()
             self._changed()
 
     def reset_values(self) -> None:

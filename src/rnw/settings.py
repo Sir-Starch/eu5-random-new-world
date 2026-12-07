@@ -14,7 +14,7 @@ from enum import StrEnum
 from typing import TYPE_CHECKING, Final, cast
 
 from rnw import scenarios
-from rnw.african_realms import REALM_TAGS
+from rnw.african_realms import BY_TAG, REALM_TAGS, offered
 from rnw.epoch import (
     CURRENT as ALGORITHM,
 )
@@ -1119,6 +1119,18 @@ def _realms(value: object, algorithm: int) -> tuple[str, ...]:
     return tuple(sorted(tags))
 
 
+def _check_realms(continents: ContinentSettings, scenario: int) -> None:
+    """The kept African realms are ones the campaign start offers."""
+    available = {row.tag for row in offered(scenarios.spec_of(scenario).key)}
+    for region in continents.regions:
+        for tag in region.keep:
+            if tag not in available:
+                row = BY_TAG[tag]
+                starts = ", ".join(scenarios.spec_of(key).title for key in sorted(row.scenarios))
+                message = f"{row.name} is an African realm to keep only in the {starts} start"
+                raise SettingsError(message)
+
+
 def _morocco_policy(value: object) -> MoroccoPolicy:
     if isinstance(value, str):
         try:
@@ -1236,6 +1248,7 @@ def build_settings(
         )
         raise SettingsError(message)
     _check_fantasy(new_world, algorithm)
+    _check_realms(continents, new_world.scenario)
     custom = _merge(base.custom, "custom", data.get("custom", {}))
     if (custom.names or custom.edits) and algorithm < CUSTOM_WORDS:
         message = (

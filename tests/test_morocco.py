@@ -7,11 +7,11 @@ from dataclasses import replace
 import numpy as np
 import pytest
 
+from rnw.african_realms import IBERIAN_HOLDINGS
 from rnw.eu5_africa_start import (
     AFRICAN_HOLDINGS,
     COUNTRIES_BLOCK,
     COUNTRIES_FILE,
-    IBERIAN_HOLDINGS,
     SEA_REACH,
     AfricanLand,
     AfricanStartError,

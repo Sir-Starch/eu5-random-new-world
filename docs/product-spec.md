@@ -31,7 +31,7 @@ See the [guide](generator-guide.md) for operations and
 
 - Classic landmass archetypes (*Supercontinent*, *Continents*, *Small Continents*, *Archipelago*, *Scattered Islands*, *The Wall*), **Fantasy continent** / per-continent **Fantasy shape** (`1.4.0` dev, [ADR 0014](adr/0014-fantasy-lands.md)), Random/Total Chaos choices, adjustable geography,
   continent sketches, layered land editor (with **Invent a fantasy continent** and painted wastelands on `1.4.0` dev), and optional larger ocean canvas. From 1.3.0 America,
-  Africa and Oceania each have a switch, their own presets and settings (plus optional kept African realms `ETH`/`MAL`/`ZAN` on `1.4.0` dev), and make one world
+  Africa and Oceania each have a switch, their own presets and settings (plus optional kept African realms `ETH`/`MAL`/`ZAN`, and `MOR` in the 1444 start, on `1.4.0` dev), and make one world
   and one mod together ([plan](continent-generation-plan.md)).
 - Coherent relief, climate, biomes, rivers and sea geography from shared models.
 - New location hierarchy, native countries and tribes, cultures, religions,

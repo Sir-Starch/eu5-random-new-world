@@ -1219,9 +1219,15 @@ def _realm_kilwa(table: _Table) -> None:
     table.add("events", KEEP, "positional", "flavor_zan.10 flavor_zan.6 flavor_zan.7")
 
 
+def _realm_morocco(_table: _Table) -> None:
+    """Morocco in 1444 needs no row of its own: a 1337 world keeps it by default, so the regional
+    table already decides the scripts it names."""
+
+
 _REALM_ROWS: Final[Mapping[str, Callable[[_Table], None]]] = {
     "ETH": _realm_ethiopia,
     "MAL": _realm_mali,
+    "MOR": _realm_morocco,
     "ZAN": _realm_kilwa,
 }
 

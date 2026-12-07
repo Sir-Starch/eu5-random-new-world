@@ -39,7 +39,7 @@ from rnw import (
     worldname,
 )
 from rnw import calibration as input_calibration
-from rnw.african_realms import REALMS
+from rnw.african_realms import IBERIAN_HOLDINGS, REALMS, RealmRow
 from rnw.app.gamenames import game_names
 from rnw.app.worldcode import WorldCodeError, decode
 from rnw.artifacts import (
@@ -79,7 +79,6 @@ from rnw.continent_world import (
 from rnw.customs import EDITS_FILE, NAMES_FILE, CustomError, Customs
 from rnw.eu5_africa_start import (
     CAIRO,
-    IBERIAN_HOLDINGS,
     MAMLUKS,
     MOROCCO,
     AfricanGround,
@@ -2707,6 +2706,16 @@ class ComposedStart:
         return holdings
 
 
+def _holding_knowledge(start: ComposedStart, provinces: Mapping[str, str]) -> dict[str, set[str]]:
+    """The generated provinces each country must know at the start: a kept country those of its
+    African holdings, and the rivals of a realm the province of its new capital."""
+    known = {tag: {provinces[key] for key in keys} for tag, keys in start.african_holdings.items()}
+    for realm in start.realms:
+        for tag in realm.known_by:
+            known.setdefault(tag, set()).add(provinces[realm.capital])
+    return known
+
+
 def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its bound identities.
     start: ComposedStart | None,
     texts: dict[str, str],
@@ -2747,9 +2756,7 @@ def _rewrite_setup(  # noqa: PLR0913 - the start uses the final map and its boun
     known_provinces: dict[str, set[str]] = {}
     if algorithm >= epoch.AFRICAN_HOLDING_DISCOVERY and holdings_by_tag:
         provinces = {cell.key: cell.province for cell in cells if cell.key in holdings}
-        known_provinces = {
-            tag: {provinces[key] for key in keys} for tag, keys in holdings_by_tag.items()
-        }
+        known_provinces = _holding_knowledge(start, provinces)
         texts[COUNTRIES_FILE] = discover_provinces(texts[COUNTRIES_FILE], known_provinces)
     mamluks = start.mamluks
     damascus = start.damascus
@@ -6081,7 +6088,8 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     ground: AfricanGround | None = None,
 ) -> tuple[MoroccoStart | None, MamlukStart | None, tuple[RealmStart, ...], GeographicRemap]:
     """Reserve the starting territory of the kept countries before regional history: Morocco and
-    the Mamluks, then the African realms the player chose, each against what was taken before."""
+    the Mamluks, then the African realms the player chose, each against what was taken before. A
+    chosen realm that faces places beyond its land (Morocco in 1444) takes Morocco's turn."""
     if settings is None or settings.morocco is None or settings.mamluks is None:
         return None, None, (), remap
     country_text = _setup_texts(game_dir, _setup_paths(game_dir, regional=True))[COUNTRIES_FILE]
@@ -6102,25 +6110,13 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
         )
     else:
         morocco = None
-    mamluks = reserve_mamluks(
-        land,
-        original,
-        country_text,
-        original_africa,
-        reserved=() if morocco is None else morocco.africa,
-        policy=settings.mamluks,
-        capacity=capacity,
-        potential=potential,
-    )
     capitals = {"fez": morocco.capital} if morocco is not None and morocco.capital else {}
-    if mamluks.policy is MamlukPolicy.RESTORE:
-        capitals[CAIRO] = mamluks.capital
     realms: list[RealmStart] = []
-    taken = (() if morocco is None else morocco.africa) + mamluks.africa
+    taken = () if morocco is None else morocco.africa
     check_holdings = from_game(game_dir).scenario == scenarios.VANILLA_KEY
-    for row in REALMS:
-        if row.tag not in settings.keep:
-            continue
+
+    def reserve(row: RealmRow) -> None:
+        nonlocal taken
         if ground is None:
             message = f"{row.name} is kept on ground that the generated Africa did not measure"
             raise NewWorldExportError(message)
@@ -6135,6 +6131,33 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
         realms.append(realm)
         taken += realm.africa
         capitals[row.capital] = realm.capital
+
+    kept = [row for row in REALMS if row.tag in settings.keep]
+    for row in kept:
+        if row.faces:
+            if morocco is not None and row.tag == MOROCCO:
+                message = (
+                    f"{row.name} owns land outside Africa at this start, so its own option "
+                    "keeps it, not the list of African realms"
+                )
+                raise NewWorldExportError(message)
+            reserve(row)
+    mamluks = reserve_mamluks(
+        land,
+        original,
+        country_text,
+        original_africa,
+        reserved=taken,
+        policy=settings.mamluks,
+        capacity=capacity,
+        potential=potential,
+    )
+    if mamluks.policy is MamlukPolicy.RESTORE:
+        capitals[CAIRO] = mamluks.capital
+    taken += mamluks.africa
+    for row in kept:
+        if not row.faces:
+            reserve(row)
     return morocco, mamluks, tuple(realms), remap.with_locations(capitals)
 
 

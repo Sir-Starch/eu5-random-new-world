@@ -567,7 +567,8 @@ def test_the_african_realms_are_chosen_in_the_window_and_fit_in_every_language(
         window.show()
         QApplication.processEvents()
         boxes = window.realm_boxes
-        assert list(boxes) == ["ETH", "ZAN", "MAL"]
+        assert list(boxes) == ["MOR", "ETH", "ZAN", "MAL"]
+        offered = [box for tag, box in boxes.items() if tag != "MOR"]  # by the 1337 start
         # Africa is off: nothing of the group shows.
         assert not window.realms_title.isVisibleTo(window)
         assert not any(box.isVisibleTo(window) for box in boxes.values())
@@ -575,7 +576,8 @@ def test_the_african_realms_are_chosen_in_the_window_and_fit_in_every_language(
         QApplication.processEvents()
         assert window.realms_title.isVisibleTo(window)
         assert window.realms_about.isVisibleTo(window)
-        assert all(box.isVisibleTo(window) for box in boxes.values())
+        assert all(box.isVisibleTo(window) for box in offered)
+        assert not boxes["MOR"].isVisibleTo(window)
         assert not any(box.isChecked() for box in boxes.values())  # none by default
         plain = window.controller.code
         boxes["MAL"].setChecked(True)
@@ -589,7 +591,7 @@ def test_the_african_realms_are_chosen_in_the_window_and_fit_in_every_language(
         # A pasted code ticks the boxes it names, and one without realms clears them.
         assert window.controller.use_code(chosen) is None
         QApplication.processEvents()
-        assert [box.isChecked() for box in boxes.values()] == [True, False, True]
+        assert [box.isChecked() for box in boxes.values()] == [False, True, False, True]
         assert window.controller.use_code(plain) is None
         QApplication.processEvents()
         assert not any(box.isChecked() for box in boxes.values())
@@ -603,6 +605,28 @@ def test_the_african_realms_are_chosen_in_the_window_and_fit_in_every_language(
         _ = window.close()
     finally:
         set_language("english")
+
+
+@pytest.mark.usefixtures("application")
+def test_the_window_offers_morocco_only_in_the_1444_start(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    window = _window(tmp_path, fake_export)
+    window.show()
+    window.controller.set_continent("africa", enabled=True)
+    window.controller.set_value("new_world.scenario", 1)
+    QApplication.processEvents()
+    morocco = window.realm_boxes["MOR"]
+    assert morocco.isVisibleTo(window)
+    morocco.setChecked(True)
+    QApplication.processEvents()
+    assert window.controller.region_settings("africa").keep == ("MOR",)
+    window.controller.set_value("new_world.scenario", 0)
+    QApplication.processEvents()
+    assert not morocco.isVisibleTo(window)
+    assert not morocco.isChecked()
+    assert window.controller.region_settings("africa").keep == ()
+    _ = window.close()
 
 
 @pytest.mark.usefixtures("application")

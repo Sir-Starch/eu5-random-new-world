@@ -119,8 +119,9 @@ Asian link is also present, it becomes an inland sea. **Keep a sea route around 
 are built that ships can still sail around the globe, opening a narrow channel through
 generated land only if needed.
 
-When generating Africa, **Morocco's Iberian holdings** offers four outcomes for
-Ronda, Algeciras, Gibraltar and Marbella.
+When generating Africa in the 1337 start, **Morocco's Iberian holdings** offers four outcomes
+for Ronda, Algeciras, Gibraltar and Marbella. In the 1444 start Morocco holds nothing in Iberia,
+so this choice is not shown; keep it under **African realms** instead.
 
 - **Keep Morocco** keeps the Iberian holdings and grows a territory of
   86 passable locations in the new Africa. A border with its Iberian holdings
@@ -141,7 +142,10 @@ Ronda, Algeciras, Gibraltar and Marbella.
 **African realms** (off by default) lets a generated Africa keep Ethiopia, Kilwa or Mali, the
 three African countries with the most content of their own after Morocco and the Mamluks. The
 group sits under the Morocco and Mamluk choices of Africa, with a check box for each realm under
-the name the game gives it in your language; it shows only while Africa is on. A kept
+the name the game gives it in your language; it shows only while Africa is on. In the 1444 start
+the group also offers **Morocco**: it takes as many generated locations as it owns there (47),
+across the water from Iberia as in 1337, with its capital closest to Fez; its vassals and its
+African allies and rivals go with the old Africa, and its rivalry with Castile stays. A kept
 realm keeps its real name, ruler, dynasty, characters and events. Its real people, towns, markets
 and buildings move onto connected generated holdings (45 for Ethiopia, 21 for Kilwa and 21 for
 Mali, the land each owned in 1337), which the generator picks where the ground suits the realm:
@@ -815,8 +819,8 @@ file and pass it to `rnw world-code --settings FILE` or `rnw newworld --settings
 Use `true` for a continent's defaults and `false` to keep its original map and
 societies. For Africa, the other Morocco values are `emirate`, `castile` and
 `granada`. The `mamluks` choice defaults to `restore`. `keep` lists the African realms to
-keep on generated land (`ETH` Ethiopia, `MAL` Mali, `ZAN` Kilwa; empty by default, and needing
-algorithm epoch 65 or later). Regional `new_world`,
+keep on generated land (`ETH` Ethiopia, `MAL` Mali, `ZAN` Kilwa, and `MOR` Morocco in the 1444
+start only; empty by default, and needing algorithm epoch 65 or later). Regional `new_world`,
 `natives` and `resources` blocks override the continent's preset independently.
 A generated world code includes those choices.
 

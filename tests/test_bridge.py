@@ -1000,7 +1000,8 @@ def test_the_tauri_bridge_keeps_african_realms_and_shows_them_in_the_state(
 
     assert region("africa")["keep"] == []
     assert region("africa")["realm_options"] == ["ETH", "ZAN", "MAL"]
-    assert region("africa")["realm_names"] == {"ETH": "Ethiopia", "ZAN": "Kilwa", "MAL": "Mali"}
+    names = {"MOR": "Morocco", "ETH": "Ethiopia", "ZAN": "Kilwa", "MAL": "Mali"}
+    assert region("africa")["realm_names"] == names
     assert region("oceania")["realm_options"] == []
     assert region("oceania")["realm_names"] == {}
     assert bridge.call("set_african_realms", {"tags": ["MAL", "ETH"]}) is None

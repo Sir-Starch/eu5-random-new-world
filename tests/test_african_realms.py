@@ -21,9 +21,15 @@ from rnw.eu5_africa_start import (
     reserve_realm,
     verify_realm_start,
 )
+from rnw.eu5_nw_export import (
+    ComposedStart,
+    _holding_knowledge,  # pyright: ignore[reportPrivateUsage]
+)
+from rnw.eu5_remap import GeographicRemap
 from rnw.eu5_rewrite import owned_locations, prune_regional_setup
 from rnw.history_model import Route
 from rnw.pdx import parse
+from rnw.settings import SettingsError, build_settings
 
 if TYPE_CHECKING:
     from collections.abc import Mapping
@@ -256,10 +262,13 @@ def test_water_is_crossed_only_when_the_land_alone_cannot_hold_the_realm() -> No
     assert len(start.africa) == 6
 
 
-def test_the_table_rows_are_the_three_realms_in_the_order_of_the_reservation() -> None:
-    assert [row.tag for row in african_realms.REALMS] == ["ETH", "ZAN", "MAL"]
-    assert african_realms.REALM_TAGS == ("ETH", "MAL", "ZAN")
+def test_the_table_rows_are_the_realms_in_the_order_of_the_reservation() -> None:
+    assert [row.tag for row in african_realms.REALMS] == ["MOR", "ETH", "ZAN", "MAL"]
+    assert african_realms.REALM_TAGS == ("ETH", "MAL", "MOR", "ZAN")
+    assert [row.tag for row in african_realms.offered("vanilla")] == ["ETH", "ZAN", "MAL"]
+    assert [row.tag for row in african_realms.offered("1444")] == ["MOR", "ETH", "ZAN", "MAL"]
     assert {row.tag: row.holdings for row in african_realms.REALMS} == {
+        "MOR": 47,
         "ETH": 45,
         "ZAN": 21,
         "MAL": 21,
@@ -410,7 +419,8 @@ def test_each_realm_adds_only_its_own_decisions() -> None:
     for tag in african_realms.REALM_TAGS:
         table = realm_table([tag])
         own = realm_keys(tag)
-        assert own, tag
+        # The regional table already decides Morocco's scripts: 1337 keeps it by default.
+        assert bool(own) is (tag != "MOR"), tag
         assert table.keys() == REGIONAL_TABLE.keys() | own
         assert not own & REGIONAL_TABLE.keys()
         for key in own:
@@ -432,3 +442,43 @@ def test_the_realms_do_not_share_a_decision() -> None:
 def test_an_unknown_realm_has_no_decisions() -> None:
     with pytest.raises(ValueError, match="No decisions for the African realm XXX"):
         _ = realm_table(["XXX"])
+
+
+def test_a_realm_that_faces_a_shore_grows_from_it_not_from_where_it_lay() -> None:
+    land, ground = _grid(12, 12, {})
+    row = RealmRow(
+        "MOR",
+        "Morocco",
+        "fez",
+        6,
+        50_000,
+        SiteProfile(),
+        faces=("gibraltar",),
+        known_by=("CAS",),
+    )
+    donors = _donors(row, ("own_control_core", 6))
+    # It lay in the south-east; the shore it faces is beyond the north-west corner.
+    original = _origin(row, donors, (1100, 1100)) | {"gibraltar": (0, 0)}
+    start = reserve_realm(land, row, original, donors, reserved=(), ground=ground)
+    assert len(start.africa) == 6
+    assert all(max(land.points[key]) < 600 for key in start.africa)
+    assert start.known_by == ("CAS",)
+    composed = ComposedStart((), GeographicRemap({}, {}, {}), realms=(start,))
+    provinces = {key: f"province_of_{key}" for key in start.africa}
+    known = _holding_knowledge(composed, provinces)
+    assert known == {
+        "MOR": set(provinces.values()),
+        "CAS": {provinces[start.capital]},
+    }
+    with pytest.raises(AfricanStartError, match="Missing original locations of Morocco"):
+        _ = reserve_realm(
+            land, row, _origin(row, donors, (0, 0)), donors, reserved=(), ground=ground
+        )
+
+
+def test_morocco_is_a_realm_to_keep_only_where_the_start_offers_it() -> None:
+    africa: dict[str, object] = {"africa": {"keep": ["MOR"]}}
+    with pytest.raises(SettingsError, match="Morocco is an African realm to keep only in"):
+        _ = build_settings("continents", {"continents": africa})
+    made = build_settings("continents", {"new_world": {"scenario": 1}, "continents": africa})
+    assert made.continents.regions[0].keep == ("MOR",)

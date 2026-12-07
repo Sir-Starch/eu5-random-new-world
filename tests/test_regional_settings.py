@@ -210,7 +210,10 @@ def test_realms_are_chosen_beside_the_other_african_choices() -> None:
 @pytest.mark.parametrize(
     ("options", "message"),
     [
-        ({"africa": {"keep": ["KBO"]}}, "Unknown African realm: KBO; choose from ETH, MAL, ZAN"),
+        (
+            {"africa": {"keep": ["KBO"]}},
+            "Unknown African realm: KBO; choose from ETH, MAL, MOR, ZAN",
+        ),
         ({"africa": {"keep": ["eth"]}}, "Unknown African realm: eth"),
         ({"africa": {"keep": ["ETH", "ETH"]}}, "listed twice"),
         ({"africa": {"keep": "ETH"}}, "must be a list of tags"),

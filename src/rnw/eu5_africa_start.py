@@ -10,7 +10,13 @@ import math
 from dataclasses import dataclass, replace
 from typing import TYPE_CHECKING, Final
 
-from rnw.african_realms import RealmRow, Shore, SiteProfile
+from rnw.african_realms import (
+    IBERIAN_HOLDINGS,
+    MOROCCO_TARGET_CAPACITY,
+    RealmRow,
+    Shore,
+    SiteProfile,
+)
 from rnw.eu5_natives import country_records, map_colors, new_tags
 from rnw.eu5_rewrite import (
     OWNED_LOCATIONS,
@@ -43,9 +49,7 @@ CAIRO: Final[str] = "cairo"
 DAMASCUS: Final[str] = "damascus"
 CASTILE: Final[str] = "CAS"
 GRANADA: Final[str] = "GRA"
-IBERIAN_HOLDINGS: Final[tuple[str, ...]] = ("ronda", "algeciras", "gibraltar", "marbella")
 AFRICAN_HOLDINGS: Final[int] = 86
-MOROCCO_TARGET_CAPACITY: Final[int] = 50_000
 MAMLUK_TARGET_CAPACITY: Final[int] = 100_000
 _DESERT_CAPACITY_K: Final[int] = 25
 _ANCHOR_WINDOW_PX: Final[int] = 200
@@ -880,7 +884,8 @@ class RealmStart:
     ``fields`` lists the holdings each field of the realm's 1337 record is to name, the capital
     first. The realm's donors are the locations it owned, ``donor_capital`` its seat there.
     ``ground_permille`` and ``shore_permille`` are how much of the site stands on the ground the
-    realm's profile asks for and on a sea shore."""
+    realm's profile asks for and on a sea shore. ``known_by`` are the countries that must know
+    the province of the capital."""
 
     tag: str
     name: str
@@ -890,6 +895,7 @@ class RealmStart:
     donor_capital: str
     ground_permille: int
     shore_permille: int
+    known_by: tuple[str, ...] = ()
 
     @property
     def africa(self) -> tuple[str, ...]:
@@ -1120,11 +1126,11 @@ def reserve_realm(  # noqa: PLR0913 - the table row, finished geography and what
     """Reserve connected generated holdings for ``row``'s realm, as many as it owned.
 
     The site is grown on habitable ground of the realm's profile near where it lay
-    (``_realm_site``), the capital is the holding nearest the vanilla seat (on a shore where the
-    realm needs one), and the holdings are named in the realm's ownership fields in the vanilla
-    proportion, the nearest to the seat first. Raises ``AfricanStartError`` when the world has no
-    such site."""
-    missing = {row.capital, *donors.keys} - original.keys()
+    (``_realm_site``), or for a realm with ``faces`` from those places, as Morocco's is. The
+    capital is the holding nearest the vanilla seat (on a shore where the realm needs one), and
+    the holdings are named in the realm's ownership fields in the vanilla proportion, the nearest
+    to the seat first. Raises ``AfricanStartError`` when the world has no such site."""
+    missing = {row.capital, *donors.keys, *row.faces} - original.keys()
     if missing:
         message = f"Missing original locations of {row.name}: {', '.join(sorted(missing))}"
         raise AfricanStartError(message)
@@ -1132,14 +1138,25 @@ def reserve_realm(  # noqa: PLR0913 - the table row, finished geography and what
     if africa.width <= 0:
         message = f"{row.name} requires generated Africa"
         raise AfricanStartError(message)
-    owned, on_ground, on_shore = _realm_site(
-        africa,
-        row,
-        {key: original[key] for key in donors.keys},
-        reserved=reserved,
-        ground=ground,
-        count=count,
-    )
+    if row.faces:
+        owned = africa.holdings(
+            {key: original[key] for key in row.faces},
+            count,
+            reserved=reserved,
+            capacity=ground.capacity,
+            potential=ground.potential,
+            target_capacity=row.target_capacity,
+        )
+        on_ground, on_shore = realm_site(row.profile, ground, owned)
+    else:
+        owned, on_ground, on_shore = _realm_site(
+            africa,
+            row,
+            {key: original[key] for key in donors.keys},
+            reserved=reserved,
+            ground=ground,
+            count=count,
+        )
     seats = [key for key in owned if row.profile.shore is not Shore.REQUIRED or key in ground.shore]
     capital = _pick_capital(
         africa,
@@ -1167,6 +1184,7 @@ def reserve_realm(  # noqa: PLR0913 - the table row, finished geography and what
         row.capital,
         on_ground,
         on_shore,
+        row.known_by,
     )
 
 
