@@ -73,6 +73,10 @@
       <Check checked={!!s?.preferences.experimental} label={t("settings.experimental")} hint={t("settings.experimental.about")}
         onchange={(value) => app.call("set_experimental", { value })} />
     </div>
+    <div class="span">
+      <Check checked={s?.preferences.update_notice ?? true} label={t("settings.update_notice")} hint={t("settings.update_notice.about")}
+        onchange={(value) => app.call("set_update_notice", { value })} />
+    </div>
     <p class="full hint about">{t("about_generator")}</p>
   </div>
   {#snippet footer()}

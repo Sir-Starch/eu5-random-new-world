@@ -3106,6 +3106,30 @@ text = '''Utiliser la fenêtre classique'''
 source = "bfcaf89efc49f384"
 text = '''Au prochain démarrage. Utilisée aussi automatiquement si la fenêtre moderne ne s’ouvre pas.'''
 
+["settings.update_notice"]
+source = "702b56f635399662"
+text = '''Afficher le résumé de mise à jour au lancement'''
+
+["settings.update_notice.about"]
+source = "613164e0f891be9b"
+text = '''Affiche un bref résumé lors du premier lancement d’une nouvelle version du générateur.'''
+
+["update.title"]
+source = "624526f27ea57b15"
+text = '''Nouveautés de la version {version}'''
+
+["update.heading"]
+source = "4227e4dddcc65fce"
+text = '''Random New World a été mis à jour vers la version {version}.'''
+
+["update.patch_notes"]
+source = "66cd1f3962a2333c"
+text = '''Notes de version détaillées'''
+
+["update.summary"]
+source = "62b713eea44a1d7c"
+text = "• Continent et forme de fantasy : nouveau type de monde Continent de fantasy, curseur Forme de fantasy et outil d’invention de continents dans l’éditeur.\n• Calques et terres désolées : déplacez, redimensionnez, réordonnez et fusionnez les calques, et peignez des terres désolées infranchissables.\n• Noms et ressources personnalisés : fournissez vos propres listes de noms, peignez des matières premières ou renommez des lieux sur les mondes terminés, regroupez les ressources par famille et activez toutes les ressources du monde.\n• Afrique, mers et Linux : royaumes africains préservés en option (Éthiopie, Kilwa, Mali), jonctions côtières resserrées vers l’Asie et l’Ibérie, cellules maritimes lissées, esquisses progressives, prise en charge native AppImage/AUR sous Linux et pic mémoire réduit."
+
 ["panes.library"]
 source = "c5ac46db4284d33f"
 text = '''Afficher/masquer la bibliothèque'''
@@ -4230,14 +4254,6 @@ text = '''L’image contient {share} % de terres (requis : {low} %–{high} %). 
 source = "034a01ad0399d9d1"
 text = '''Un lac marqué en ({left} %, {top} %) touche la mer ouverte. Entourez-le de terre ou peignez-le en mer.'''
 
-["error.mask.file"]
-source = "0dc3d44682314e57"
-text = '''Impossible de lire {name} ({error}).'''
-
-["error.mask.aspect"]
-source = "58aeb0d62a451b92"
-text = '''Le ratio de l’image est {given}:1 (attendu {wanted}:1, ex. {width} × {height} px).'''
-
 ["error.mask.wastelands"]
 source = "f414eed14878ab73"
 text = '''Les terres désolées couvrent {share} % des terres dessinées (au plus {high} %). Peignez-en une partie en terre.'''
@@ -4245,6 +4261,14 @@ text = '''Les terres désolées couvrent {share} % des terres dessinées (au plu
 ["error.mask.wastelands_epoch"]
 source = "22f41112e07b9e51"
 text = '''Ce dessin marque des terres désolées que l’algorithme de l’époque {epoch} ne sait pas créer. Choisissez l’époque la plus récente ou peignez-les en terre.'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''Impossible de lire {name} ({error}).'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''Le ratio de l’image est {given}:1 (attendu {wanted}:1, ex. {width} × {height} px).'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

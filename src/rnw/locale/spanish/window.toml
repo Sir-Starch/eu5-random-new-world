@@ -3106,6 +3106,30 @@ text = '''Usar ventana clásica'''
 source = "bfcaf89efc49f384"
 text = '''Desde el próximo inicio. También se usa automáticamente si la ventana moderna no abre.'''
 
+["settings.update_notice"]
+source = "702b56f635399662"
+text = '''Mostrar resumen de actualización al iniciar'''
+
+["settings.update_notice.about"]
+source = "613164e0f891be9b"
+text = '''Muestra un breve resumen al iniciar una nueva versión del generador por primera vez.'''
+
+["update.title"]
+source = "624526f27ea57b15"
+text = '''Novedades en {version}'''
+
+["update.heading"]
+source = "4227e4dddcc65fce"
+text = '''Random New World se ha actualizado a la versión {version}.'''
+
+["update.patch_notes"]
+source = "66cd1f3962a2333c"
+text = '''Notas de la versión completas'''
+
+["update.summary"]
+source = "62b713eea44a1d7c"
+text = "• Continente y forma de fantasía: nuevo tipo de mundo Continente de fantasía, control Forma de fantasía y herramienta en el editor para crear continentes.\n• Capas y tierra yerma en el editor: mueve, redimensiona, reordena y combina capas, y pinta tierras yermas infranqueables.\n• Nombres y recursos personalizados: usa tus propias listas de nombres, marca materias primas o renombra lugares en mundos terminados, agrupa recursos por familia y activa Todos los recursos del mundo.\n• África, mares y Linux: reinos africanos opcionales conservados (Etiopía, Kilwa, Malí), uniones costeras más ajustadas con Asia e Iberia, celdas marinas más suaves, bocetos progresivos, soporte nativo AppImage/AUR en Linux y menor pico de memoria."
+
 ["panes.library"]
 source = "c5ac46db4284d33f"
 text = '''Mostrar/ocultar biblioteca'''
@@ -4230,14 +4254,6 @@ text = '''La imagen tiene {share} % de tierra (debe estar entre {low} % y {high}
 source = "034a01ad0399d9d1"
 text = '''El lago marcado en ({left} %, {top} %) toca el mar abierto. Rodéalo de tierra o píntalo como mar.'''
 
-["error.mask.file"]
-source = "0dc3d44682314e57"
-text = '''No se pudo leer {name} ({error}).'''
-
-["error.mask.aspect"]
-source = "58aeb0d62a451b92"
-text = '''La relación de aspecto es {given}:1 (se esperaba {wanted}:1, p. ej. {width} × {height} px).'''
-
 ["error.mask.wastelands"]
 source = "f414eed14878ab73"
 text = '''La tierra yerma cubre el {share} % de la tierra dibujada (como máximo el {high} %). Pinta parte de ella como tierra.'''
@@ -4245,6 +4261,14 @@ text = '''La tierra yerma cubre el {share} % de la tierra dibujada (como máximo
 ["error.mask.wastelands_epoch"]
 source = "22f41112e07b9e51"
 text = '''Este dibujo marca tierra yerma, que el algoritmo de la época {epoch} no puede crear. Elige la época más reciente o píntala como tierra.'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''No se pudo leer {name} ({error}).'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''La relación de aspecto es {given}:1 (se esperaba {wanted}:1, p. ej. {width} × {height} px).'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

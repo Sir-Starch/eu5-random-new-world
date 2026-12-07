@@ -102,6 +102,50 @@ def test_the_window_choice_is_kept_for_the_next_start(
     assert preferences.load(bridge.controller.data).window == ""
 
 
+def test_update_notice_shows_once_per_upgraded_version_and_can_be_disabled(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    """Fresh installs skip the popup; upgrades show it once; disabling turns it off."""
+    from rnw import __version__  # noqa: PLC0415
+
+    def reopen(data: Path) -> Bridge:
+        return Bridge(Controller(data=data, environment=Environment(system="linux", home=tmp_path)))
+
+    # Fresh install: no popup, acknowledging records the version quietly.
+    fresh = _bridge(tmp_path / "fresh", fake_export)
+    hello = cast("dict[str, dict[str, object]]", fresh.call("hello", {}))
+    assert hello["static"]["release_notes_url"] == text.RELEASE_NOTES_URL
+    assert hello["state"]["update_notice"] is False
+    assert fresh.call("acknowledge_update", {}) is None
+    assert preferences.load(fresh.controller.data).seen_version == __version__
+    assert reopen(fresh.controller.data).state()["update_notice"] is False
+
+    # Existing installation without seen_version (upgraded from <=1.3.0): popup shows once.
+    legacy_data = tmp_path / "legacy" / "data"
+    legacy_data.mkdir(parents=True)
+    _ = (legacy_data / "generator.log").write_text("start generator 1.3.0\n", encoding="utf-8")
+    legacy = _bridge(tmp_path / "legacy", fake_export)
+    assert legacy.state()["update_notice"] is True
+    assert legacy.call("acknowledge_update", {}) is None
+    assert legacy.state()["update_notice"] is False
+    assert preferences.load(legacy_data).seen_version == __version__
+    assert reopen(legacy_data).state()["update_notice"] is False
+
+    # Upgrading from a recorded older version shows it unless disabled in Settings.
+    older_data = tmp_path / "older" / "data"
+    preferences.save(older_data, preferences.Preferences(update_notice=True, seen_version="1.3.0"))
+    older = _bridge(tmp_path / "older", fake_export)
+    assert older.state()["update_notice"] is True
+    assert older.call("set_update_notice", {"value": False}) is None
+    assert older.state()["update_notice"] is False
+    assert preferences.load(older_data).update_notice is False
+
+    # Re-opening with update_notice disabled stays silent even for a newer version.
+    preferences.save(older_data, preferences.Preferences(update_notice=False, seen_version="1.3.0"))
+    suppressed = reopen(older_data)
+    assert suppressed.state()["update_notice"] is False
+
+
 def test_the_experimental_box_opens_the_epoch_choice_and_closing_it_takes_the_epoch_back(
     tmp_path: Path, fake_export: Exporter
 ) -> None:

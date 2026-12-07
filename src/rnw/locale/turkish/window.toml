@@ -3106,6 +3106,30 @@ text = '''Klasik pencereyi kullan'''
 source = "bfcaf89efc49f384"
 text = '''Sonraki açılışta geçerli olur. Modern pencere açılamazsa kendiliğinden de kullanılır.'''
 
+["settings.update_notice"]
+source = "702b56f635399662"
+text = '''Açılışta güncelleme özetini göster'''
+
+["settings.update_notice.about"]
+source = "613164e0f891be9b"
+text = '''Üreticinin yeni bir sürümü ilk kez başlatıldığında kısa bir özet gösterir.'''
+
+["update.title"]
+source = "624526f27ea57b15"
+text = '''{version} yenilikleri'''
+
+["update.heading"]
+source = "4227e4dddcc65fce"
+text = '''Random New World, {version} sürümüne güncellendi.'''
+
+["update.patch_notes"]
+source = "66cd1f3962a2333c"
+text = '''Ayrıntılı yama notları'''
+
+["update.summary"]
+source = "62b713eea44a1d7c"
+text = "• Fantastik kıta ve biçim: yeni Fantastik kıta dünya türü, Fantastik biçim kaydırıcısı ve düzenleyicide özel kıtalar oluşturan araç.\n• Katmanlar ve boyanan çorak topraklar: katmanları taşıyın, yeniden boyutlandırın, sıralayın, birleştirin ve geçilmez çorak topraklar boyayın.\n• Özel adlar ve kaynaklar: kendi yer adı listelerinizi ekleyin, hazır dünyalarda ham madde boyayın veya yerleri yeniden adlandırın, kaynakları aileye göre gruplayın ve tüm dünya kaynaklarını açıp kapatın.\n• Afrika, denizler ve Linux: isteğe bağlı korunan Afrika devletleri (Etiyopya, Kilva, Mali), Asya ve İberya ile daha sıkı kıyı bağlantıları, daha akıcı deniz hücreleri, aşamalı taslaklar, yerel Linux AppImage/AUR desteği ve daha düşük tepe bellek kullanımı."
+
 ["panes.library"]
 source = "c5ac46db4284d33f"
 text = '''Kitaplık panelini aç/kapat'''
@@ -4230,14 +4254,6 @@ text = '''Görselin %{share} kadarı kara (%{low}–%{high} arasında olmalı). 
 source = "034a01ad0399d9d1"
 text = '''({left}%, {top}%) konumunda işaretli göl açık denize değiyor. Gölleri karayla çevreleyin veya deniz olarak boyayın.'''
 
-["error.mask.file"]
-source = "0dc3d44682314e57"
-text = '''{name} okunamadı ({error}).'''
-
-["error.mask.aspect"]
-source = "58aeb0d62a451b92"
-text = '''Görsel en-boy oranı {given}:1 (beklenen {wanted}:1, örn. {width} × {height} px).'''
-
 ["error.mask.wastelands"]
 source = "f414eed14878ab73"
 text = '''Çorak topraklar çizilen karanın %{share} kadarını kaplıyor (en fazla %{high}). Bir kısmını kara olarak boyayın.'''
@@ -4245,6 +4261,14 @@ text = '''Çorak topraklar çizilen karanın %{share} kadarını kaplıyor (en f
 ["error.mask.wastelands_epoch"]
 source = "22f41112e07b9e51"
 text = '''Bu çizim, {epoch}. dönem algoritmasının oluşturamadığı çorak topraklar içeriyor. En yeni dönemi seçin ya da onları kara olarak boyayın.'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''{name} okunamadı ({error}).'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''Görsel en-boy oranı {given}:1 (beklenen {wanted}:1, örn. {width} × {height} px).'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

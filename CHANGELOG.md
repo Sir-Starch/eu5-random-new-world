@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **First-launch update summary and versionless Workshop title.** Launching an updated generator
+  version for the first time now opens a brief “What’s new” dialog in both the Tauri and classic Qt
+  windows with a short summary of the release, a link to the detailed GitHub patch notes, and a
+  toggle (also available in Settings) to disable future update popups. Starting with the next
+  release, the Steam Workshop title drops the generator version number (`[RNW] …`) so it is never
+  mistaken for a supported EU5 version.
+
 - **Africa protects retained islands, non-joinable coasts and Mediterranean sea links (epoch 65).**
   Retained European and Asian islands (such as Malta, Pantelleria, Sicily, the Balearics, Cyprus,
   Socotra and Farasan) and non-link mainland shores (such as Valencia, Murcia, Portugal and the Gulf

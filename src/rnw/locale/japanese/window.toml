@@ -3106,6 +3106,30 @@ text = '''クラシックウィンドウを使う'''
 source = "bfcaf89efc49f384"
 text = '''次回の起動時から反映されます。モダンウィンドウが開けない場合にも自動で使われます。'''
 
+["settings.update_notice"]
+source = "702b56f635399662"
+text = '''起動時に更新の概要を表示'''
+
+["settings.update_notice.about"]
+source = "613164e0f891be9b"
+text = '''新しいバージョンのジェネレーターを初めて起動したときに簡単な概要を表示します。'''
+
+["update.title"]
+source = "624526f27ea57b15"
+text = '''{version} の新機能'''
+
+["update.heading"]
+source = "4227e4dddcc65fce"
+text = '''Random New World が {version} に更新されました。'''
+
+["update.patch_notes"]
+source = "66cd1f3962a2333c"
+text = '''詳細なパッチノート'''
+
+["update.summary"]
+source = "62b713eea44a1d7c"
+text = "• ファンタジー大陸と形状：新しい世界タイプ「ファンタジー大陸」、スライダー「ファンタジーの形」、およびエディター内の大陸生成ツールを追加しました。\n• レイヤー対応と不毛地帯の描画：レイヤーの移動・拡大縮小・並べ替え・結合と、通行不能な不毛地帯の描画に対応しました。\n• 独自の地名と資源：独自の地名リストの指定、完成した世界での産品ペイントや地名変更、資源の系統別グループ化、世界の全資源の切り替えができます。\n• アフリカ・海域・Linux：エチオピア・キルワ・マリの保持オプション、アジア・イベリアとの自然な陸地接続、滑らかな海域セル、段階表示スケッチ、Linux版 AppImage/AUR 対応、最大メモリ使用量の削減を行いました。"
+
 ["panes.library"]
 source = "c5ac46db4284d33f"
 text = '''ライブラリパネルを切り替え'''
@@ -4230,14 +4254,6 @@ text = '''画像の陸地割合は {share}% です（{low}%〜{high}% が必要�
 source = "034a01ad0399d9d1"
 text = '''（{left}%, {top}%）の湖の印が外海に接しています。湖を陸地で囲むか海として塗ってください。'''
 
-["error.mask.file"]
-source = "0dc3d44682314e57"
-text = '''{name} を読み込めませんでした（{error}）。'''
-
-["error.mask.aspect"]
-source = "58aeb0d62a451b92"
-text = '''画像の縦横比が {given}:1 です（想定 {wanted}:1、例：{width} × {height} px）。'''
-
 ["error.mask.wastelands"]
 source = "f414eed14878ab73"
 text = '''不毛地帯が描いた陸地の{share}%を占めています（上限{high}%）。一部を陸地として塗ってください。'''
@@ -4245,6 +4261,14 @@ text = '''不毛地帯が描いた陸地の{share}%を占めています（上�
 ["error.mask.wastelands_epoch"]
 source = "22f41112e07b9e51"
 text = '''この図には不毛地帯が描かれていますが、エポック{epoch}のアルゴリズムでは生成できません。最新のエポックを選ぶか、陸地として塗ってください。'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''{name} を読み込めませんでした（{error}）。'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''画像の縦横比が {given}:1 です（想定 {wanted}:1、例：{width} × {height} px）。'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

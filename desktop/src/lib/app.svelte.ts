@@ -15,6 +15,7 @@ export interface Toast {
 export type Modal =
   | { kind: "settings" }
   | { kind: "about" }
+  | { kind: "whats_new" }
   | { kind: "compare"; layer: string }
   | { kind: "shortcuts" }
   | {
@@ -119,6 +120,12 @@ class App {
       this.info = hello.static;
       this.now = hello.state;
       document.documentElement.lang = LOCALES[hello.static.language] ?? "en";
+      if (hello.state.update_notice) {
+        this.modal = { kind: "whats_new" };
+        void this.call("acknowledge_update");
+      } else if (hello.state.preferences.seen_version !== hello.static.version) {
+        void this.call("acknowledge_update");
+      }
     } catch (error) {
       this.failed = String(error);
     }

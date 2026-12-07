@@ -80,7 +80,7 @@ from rnw.gui.maps import CompareDialog, MapsPanel
 from rnw.gui.name_lists import NameListsBox
 from rnw.gui.preview import PreviewView
 from rnw.gui.queue_list import QueueList
-from rnw.gui.text import LANGUAGE_NAMES, TITLE, grouped, text
+from rnw.gui.text import LANGUAGE_NAMES, RELEASE_NOTES_URL, TITLE, grouped, text
 from rnw.gui.theme import install as install_theme
 from rnw.gui.view import control_name
 from rnw.languages import SOURCE
@@ -243,6 +243,7 @@ class SettingsDialog(QDialog):
         layout.addWidget(self.problem)
         layout.addLayout(self._window_choice())
         layout.addLayout(self._experimental_choice())
+        layout.addLayout(self._update_notice_choice())
         for choice in (self.game_choice, self.profile_choice):
             choice.setSizeAdjustPolicy(
                 QComboBox.SizeAdjustPolicy.AdjustToMinimumContentsLengthWithIcon
@@ -302,6 +303,20 @@ class SettingsDialog(QDialog):
         rows = QVBoxLayout()
         rows.setSpacing(2)
         rows.addWidget(self.experimental_box)
+        rows.addWidget(hint)
+        return rows
+
+    def _update_notice_choice(self) -> QVBoxLayout:
+        """Whether to show a brief summary when launching a new generator version."""
+        controller = self.window_.controller
+        self.update_notice_box: QCheckBox = QCheckBox(text("settings.update_notice"))
+        self.update_notice_box.setChecked(controller.preferences.update_notice)
+        _ = self.update_notice_box.toggled.connect(controller.set_update_notice)
+        hint = QLabel(text("settings.update_notice.about"))
+        hint.setWordWrap(True)
+        rows = QVBoxLayout()
+        rows.setSpacing(2)
+        rows.addWidget(self.update_notice_box)
         rows.addWidget(hint)
         return rows
 
@@ -464,6 +479,47 @@ class AboutDialog(QDialog):
         layout.addWidget(close, alignment=Qt.AlignmentFlag.AlignRight)
 
         self.resize(580, self.sizeHint().height())
+
+
+class UpdateDialog(QDialog):
+    """Brief summary shown once when launching an updated generator version."""
+
+    def __init__(self, parent: QWidget, controller: Controller) -> None:
+        super().__init__(parent)
+        self.setWindowTitle(text("update.title", version=__version__))
+        layout = QVBoxLayout(self)
+        layout.setContentsMargins(20, 20, 20, 20)
+        layout.setSpacing(14)
+
+        heading = QLabel(text("update.heading", version=__version__))
+        heading_font = QFont(heading.font())
+        heading_font.setPointSizeF(heading_font.pointSizeF() * 1.15)
+        heading_font.setBold(True)
+        heading.setFont(heading_font)
+        heading.setWordWrap(True)
+        layout.addWidget(heading)
+
+        summary = QLabel(text("update.summary"))
+        summary.setWordWrap(True)
+        layout.addWidget(summary)
+
+        self.update_notice_box: QCheckBox = QCheckBox(text("settings.update_notice"))
+        self.update_notice_box.setChecked(controller.preferences.update_notice)
+        _ = self.update_notice_box.toggled.connect(controller.set_update_notice)
+        layout.addWidget(self.update_notice_box)
+
+        buttons = QHBoxLayout()
+        notes = QPushButton(text("update.patch_notes"))
+        _ = notes.clicked.connect(lambda: QDesktopServices.openUrl(QUrl(RELEASE_NOTES_URL)))
+        buttons.addWidget(notes)
+        buttons.addStretch(1)
+        close = QPushButton(text("close"))
+        close.setDefault(True)
+        _ = close.clicked.connect(self.accept)
+        buttons.addWidget(close)
+        layout.addLayout(buttons)
+
+        self.resize(540, self.sizeHint().height())
 
 
 class _ControlRow:
@@ -734,6 +790,13 @@ class MainWindow(QMainWindow):
     def _poll_library(self) -> None:
         if self.isVisible():
             self.controller.poll_library()
+
+    def show_startup_notices(self) -> None:
+        """Show the first-launch update summary if this version has not been seen yet."""
+        show = self.controller.update_notice_pending
+        self.controller.acknowledge_update()
+        if show:
+            _ = UpdateDialog(self, self.controller).exec()
 
     # -- construction ---------------------------------------------------------------------------
 

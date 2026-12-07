@@ -30,6 +30,10 @@ class Preferences:
     window: str = ""
     # The experimental features (ADR 0013): off until the player ticks them in the settings.
     experimental: bool = False
+    # Show a brief "What's new" popup when launching a new generator version for the first time.
+    update_notice: bool = True
+    # The last generator version seen at launch, so the update popup appears once per new version.
+    seen_version: str = ""
 
 
 def load(data: Path) -> Preferences:
@@ -43,6 +47,8 @@ def load(data: Path) -> Preferences:
             language=str(row.get("language", "")),
             window=str(row.get("window", "")),
             experimental=row.get("experimental") is True,
+            update_notice=row.get("update_notice") is not False,
+            seen_version=str(row.get("seen_version", "")),
         )
     return Preferences()
 

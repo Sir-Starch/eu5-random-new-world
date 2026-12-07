@@ -3106,6 +3106,30 @@ text = '''使用经典窗口'''
 source = "bfcaf89efc49f384"
 text = '''下次启动时生效。现代窗口无法打开时也会自动改用它。'''
 
+["settings.update_notice"]
+source = "702b56f635399662"
+text = '''启动时显示更新摘要'''
+
+["settings.update_notice.about"]
+source = "613164e0f891be9b"
+text = '''首次启动新版本生成器时显示简要的更新说明。'''
+
+["update.title"]
+source = "624526f27ea57b15"
+text = '''{version} 更新内容'''
+
+["update.heading"]
+source = "4227e4dddcc65fce"
+text = '''Random New World 已更新至 {version}。'''
+
+["update.patch_notes"]
+source = "66cd1f3962a2333c"
+text = '''查看完整更新日志'''
+
+["update.summary"]
+source = "62b713eea44a1d7c"
+text = "• 奇幻大陆与轮廓：新增奇幻大陆世界类型、奇幻轮廓滑块，以及在地形编辑器中生成自定义大陆的工具。\n• 编辑器图层与绘制荒地：支持移动、缩放、排序和合并图层，并可绘制不可通行的荒地。\n• 自定义名称与资源：支持导入自定义地名列表，在已生成世界上涂绘原料或重命名地点，按类别分组资源，以及启用全部世界资源。\n• 非洲、海域与 Linux：可选保留埃塞俄比亚、基尔瓦与马里，更贴合的亚欧及伊比利亚陆桥连接，更平滑的海域格网，渐进式草图，原生 Linux AppImage/AUR 支持，并降低了峰值内存占用。"
+
 ["panes.library"]
 source = "c5ac46db4284d33f"
 text = '''切换资料库面板'''
@@ -4230,14 +4254,6 @@ text = '''图片陆地占比为 {share}%（必须在 {low}%–{high}% 之间）�
 source = "034a01ad0399d9d1"
 text = '''位于（{left}%, {top}%）的标记湖泊触及公海。请用陆地围住湖泊或将其涂为海洋。'''
 
-["error.mask.file"]
-source = "0dc3d44682314e57"
-text = '''无法读取 {name}（{error}）。'''
-
-["error.mask.aspect"]
-source = "58aeb0d62a451b92"
-text = '''图片宽高比为 {given}:1（应为 {wanted}:1，例如 {width} × {height} px）。'''
-
 ["error.mask.wastelands"]
 source = "f414eed14878ab73"
 text = '''荒地占所绘陆地的 {share}%（最多 {high}%）。请将其中一部分绘制为陆地。'''
@@ -4245,6 +4261,14 @@ text = '''荒地占所绘陆地的 {share}%（最多 {high}%）。请将其中�
 ["error.mask.wastelands_epoch"]
 source = "22f41112e07b9e51"
 text = '''此图标记了荒地，而第 {epoch} 纪元的算法无法生成它们。请选择最新纪元，或将其绘制为陆地。'''
+
+["error.mask.file"]
+source = "0dc3d44682314e57"
+text = '''无法读取 {name}（{error}）。'''
+
+["error.mask.aspect"]
+source = "58aeb0d62a451b92"
+text = '''图片宽高比为 {given}:1（应为 {wanted}:1，例如 {width} × {height} px）。'''
 
 ["error.candidates.count"]
 source = "81923dac5a6dc04a"

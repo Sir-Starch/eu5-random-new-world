@@ -29,6 +29,7 @@ export interface Material {
 export interface Static {
   title: string;
   version: string;
+  release_notes_url: string;
   language: string;
   languages: { key: string; name: string }[];
   grouping: string;
@@ -271,7 +272,8 @@ export interface State {
   game: GameState;
   games: string[];
   profiles: string[];
-  preferences: { show_new_world: boolean; language: string; window: string; experimental: boolean };
+  preferences: { show_new_world: boolean; language: string; window: string; experimental: boolean; update_notice: boolean; seen_version: string };
+  update_notice: boolean;
   resources: string;
   selection: string;
   library: LibraryEntry[];

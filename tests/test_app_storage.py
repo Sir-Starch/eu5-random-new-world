@@ -61,6 +61,21 @@ def test_the_experimental_features_stay_off_until_ticked_and_only_a_true_turns_t
         assert not preferences.load(tmp_path).experimental
 
 
+def test_update_notice_defaults_on_and_tracks_seen_version(tmp_path: Path) -> None:
+    """Update summaries start enabled; only JSON ``false`` turns them off."""
+    assert preferences.load(tmp_path).update_notice is True
+    assert preferences.load(tmp_path).seen_version == ""
+    preferences.save(tmp_path, preferences.Preferences(update_notice=False, seen_version="1.4.0"))
+    loaded = preferences.load(tmp_path)
+    assert loaded.update_notice is False
+    assert loaded.seen_version == "1.4.0"
+    for odd in ('"no"', "0", "null"):
+        _ = (tmp_path / preferences.FILE).write_text(
+            f'{{"update_notice": {odd}}}', encoding="utf-8"
+        )
+        assert preferences.load(tmp_path).update_notice is True
+
+
 def test_the_data_folder_can_be_chosen_by_a_variable_or_kept_beside_the_program(
     tmp_path: Path,
 ) -> None:

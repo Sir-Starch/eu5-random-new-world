@@ -13,7 +13,7 @@ import locale
 from functools import cache
 from typing import Final
 
-from rnw import history_presenter, translations
+from rnw import __version__, history_presenter, translations
 from rnw.gui.phases import PHASES
 from rnw.languages import SOURCE
 from rnw.messages import MESSAGES, Said
@@ -23,6 +23,9 @@ from rnw.worldfile import WorldFileError
 
 TITLE: Final[str] = "Random New World"
 GAME: Final[str] = "Europa Universalis V"
+RELEASE_NOTES_URL: Final[str] = (
+    f"https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v{__version__}"
+)
 STRINGS: Final[dict[str, str]] = {
     "continent.title": "Continents",
     "whole_world": "The whole world",
@@ -1196,6 +1199,25 @@ STRINGS: Final[dict[str, str]] = {
     "settings.classic_window": "Use classic window",
     "settings.classic_window.about": (
         "Takes effect on next launch. Also used automatically if the modern window fails to open."
+    ),
+    "settings.update_notice": "Show update summary on launch",
+    "settings.update_notice.about": (
+        "Displays a brief summary when launching a new generator version for the first time."
+    ),
+    "update.title": "What’s new in {version}",
+    "update.heading": "Random New World has been updated to {version}.",
+    "update.patch_notes": "Detailed patch notes",
+    "update.summary": (
+        "• Fantasy continent & fantasy shape: new Fantasy continent world type, Fantasy shape "
+        "slider, and an in-editor tool to invent custom continents.\n"
+        "• Layered land editor & painted wastelands: move, resize, reorder, and merge layers, "
+        "and paint custom impassable wastelands.\n"
+        "• Custom names & resources: supply your own place name lists, paint raw materials or "
+        "rename places on finished worlds, group resources by family, and toggle all world "
+        "resources.\n"
+        "• Africa, seas & Linux: optional preserved African realms (Ethiopia, Kilwa, Mali), "
+        "tighter shore links to Asia and Iberia, smoother sea cells, progressive sketches, "
+        "native Linux AppImage/AUR support, and lower peak memory."
     ),
     "panes.library": "Toggle library panel",
     "panes.inspector": "Toggle inspector panel",

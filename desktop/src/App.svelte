@@ -11,6 +11,7 @@
   import Sidebar from "./components/Sidebar.svelte";
   import StrayView from "./components/StrayView.svelte";
   import Toasts from "./components/Toasts.svelte";
+  import WhatsNew from "./components/WhatsNew.svelte";
   import WorldPanel from "./components/WorldPanel.svelte";
   import WorldView from "./components/WorldView.svelte";
   import { app, LIMITS, t } from "./lib/app.svelte";
@@ -238,6 +239,8 @@
   <Settings />
 {:else if app.modal?.kind === "about"}
   <About />
+{:else if app.modal?.kind === "whats_new"}
+  <WhatsNew />
 {:else if app.modal?.kind === "compare"}
   <Compare layer={app.modal.layer} />
 {:else}

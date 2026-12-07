@@ -13,6 +13,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 from typing import TYPE_CHECKING
 
+from PySide6.QtCore import QTimer
 from PySide6.QtWidgets import QApplication
 
 from rnw import __version__, _native
@@ -85,4 +86,5 @@ def main(argv: Sequence[str] | None = None, *, instead: str = "") -> int:
     window.resize(WIDTH, HEIGHT)
     controller.discover()
     window.show()
+    QTimer.singleShot(0, window.show_startup_notices)
     return application.exec()

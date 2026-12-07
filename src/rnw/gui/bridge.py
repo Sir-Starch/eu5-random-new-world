@@ -254,6 +254,8 @@ class Bridge:
             "pick_profile": self.pick_profile,
             "set_language": self.set_language,
             "set_window": lambda p: c.set_window(_bool(p, "classic")),
+            "set_update_notice": lambda p: c.set_update_notice(_bool(p, "value")),
+            "acknowledge_update": lambda _p: c.acknowledge_update(),
             "save_diagnostics": lambda p: c.save_diagnostics(Path(_str(p, "path"))),
             "diagnostics_name": self.diagnostics_name,
         }

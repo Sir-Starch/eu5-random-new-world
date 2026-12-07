@@ -160,6 +160,15 @@ REPRODUCTION: Final[dict[Verdict, str]] = {
 REGION_KEPT: Final[frozenset[str]] = frozenset({"reveal_at_start", "world_resources"})
 
 
+def _has_prior_data(data: Path) -> bool:
+    """Whether ``data`` already holds files from a previous generator run."""
+    return (
+        (data / preferences.FILE).is_file()
+        or (data / logs.FILE).is_file()
+        or (data / paths.WORKSPACE).is_dir()
+    )
+
+
 @dataclass(frozen=True, slots=True)
 class PhaseRow:
     """A phase of the world being made as both windows list it: its name and state
@@ -345,7 +354,12 @@ class Controller:
         self._library_signature: recovery.Signature = ()
         self.strays: list[Path] = []
         self.selection: str = NEW
+        prior = _has_prior_data(self.data)
         self.preferences: preferences.Preferences = preferences.load(self.data)
+        upgraded = self.preferences.seen_version != __version__ and (
+            bool(self.preferences.seen_version) or prior
+        )
+        self.update_notice_pending: bool = upgraded and self.preferences.update_notice
         _ = library.migrate_visibility(self.data, default=self.preferences.show_new_world)
         logs.start(self.data)
         self._observers: list[Callable[[], None]] = []
@@ -479,6 +493,24 @@ class Controller:
         """Remember which window opens at the next start: the classic one, or the Tauri one."""
         self._remember(window="classic" if classic else "")
         self._changed()
+
+    def set_update_notice(self, on: bool) -> None:  # noqa: FBT001 - the settings' box
+        """Enable or disable the update summary popup shown when launching a new version."""
+        self.preferences = replace(self.preferences, update_notice=on)
+        if not on:
+            self.update_notice_pending = False
+        preferences.save(self.data, self.preferences)
+        self._changed()
+
+    def acknowledge_update(self) -> None:
+        """Record the current generator version so its update popup is shown at most once."""
+        changed = self.update_notice_pending or self.preferences.seen_version != __version__
+        self.update_notice_pending = False
+        if self.preferences.seen_version != __version__:
+            self.preferences = replace(self.preferences, seen_version=__version__)
+            preferences.save(self.data, self.preferences)
+        if changed:
+            self._changed()
 
     def _remember(self, **chosen: str) -> None:
         """Keep a folder the player chose by hand, so that the generator is not asked again."""

@@ -73,9 +73,9 @@ published version. Frozen tags and downloads are immutable.
 - Run relevant local checks and `make check` for code/package changes. Recheck the
   installed-game contract when game inputs or serializers change. Do not request
   manual game sessions solely because a historical detail is unobserved.
-- Update changelog, player guidance and affected official-language catalogues.
-  The README describes the product; release notes describe that release. Point
-  `RELEASE` in `website/sitegen.py` at the new tag and rebuild the
+- Update changelog, `update.summary` in `src/rnw/gui/text.py`, player guidance and affected
+  official-language catalogues. The README describes the product; release notes describe that
+  release. Point `RELEASE` in `website/sitegen.py` at the new tag and rebuild the
   [player's guide](../website/README.md) once that tag exists.
 - Audit the actual package contents, licence notices and sources. Revisit terms
   only for a specific change affecting the accepted distribution boundary
@@ -180,13 +180,14 @@ metadata gives the launch instruction, and the page carries the full guide.
 
 For each localized title or description update, set `SetItemUpdateLanguage` and
 submit **both** `SetItemTitle` and `SetItemDescription` on the same update handle.
-Keep the localized Workshop title format matching the published release:
-**[RNW MAJOR.MINOR.PATCH] Random New World + Oceania + Africa** for `english`, `braz_por`, `french`,
+Keep the localized Workshop title without a generator version number so it is never mistaken for
+a game version:
+**[RNW] Random New World + Oceania + Africa** for `english`, `braz_por`, `french`,
 `german`, `polish`, `spanish` and `turkish`, where players search by the English
-mod name; **[RNW MAJOR.MINOR.PATCH] Случайный Новый Свет + Океания + Африка** for `russian`;
-**[RNW MAJOR.MINOR.PATCH] 随机新大陆 + 大洋洲 + 非洲** for `simp_chinese`;
-**[RNW MAJOR.MINOR.PATCH] ランダム新大陸 + オセアニア + アフリカ** for `japanese`; and
-**[RNW MAJOR.MINOR.PATCH] 무작위 신대륙 + 오세아니아 + 아프리카** for `korean`. Snapshot the live texts
+mod name; **[RNW] Случайный Новый Свет + Океания + Африка** for `russian`;
+**[RNW] 随机新大陆 + 大洋洲 + 非洲** for `simp_chinese`;
+**[RNW] ランダム新大陸 + オセアニア + アフリカ** for `japanese`; and
+**[RNW] 무작위 신대륙 + 오세아니아 + 아프리카** for `korean`. Snapshot the live texts
 first; a title-only update resubmits that language's existing description exactly. Omitting one field can
 clear it: the 2026-11-12 repair reproduced this for a description, then restored
 it from the snapshot. After submission, query every official language without

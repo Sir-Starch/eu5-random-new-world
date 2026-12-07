@@ -53,11 +53,13 @@ try:  # the window needs PySide6 and the system's graphics libraries
         QWidget,
     )
 
+    from rnw import __version__
+    from rnw.app import preferences
     from rnw.gui.candidates import CandidatesDialog
     from rnw.gui.maps import CompareDialog
     from rnw.gui.preview import PreviewView
-    from rnw.gui.text import TITLE
-    from rnw.gui.window import AboutDialog, MainWindow, SettingsDialog
+    from rnw.gui.text import RELEASE_NOTES_URL, TITLE
+    from rnw.gui.window import AboutDialog, MainWindow, SettingsDialog, UpdateDialog
 except ImportError:
     pytest.skip("PySide6 is not available", allow_module_level=True)
 
@@ -1494,6 +1496,57 @@ def test_about_dialog_and_header_button(tmp_path: Path, fake_export: Exporter) -
     assert "docs" in texts
     _ = dialog.close()
     _ = window.close()
+
+
+@pytest.mark.usefixtures("application")
+def test_update_dialog_and_settings_toggle(
+    tmp_path: Path, fake_export: Exporter, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    window = _window(tmp_path, fake_export)
+    settings = SettingsDialog(window)
+    assert settings.update_notice_box.isChecked() is True
+    settings.update_notice_box.setChecked(False)
+    assert window.controller.preferences.update_notice is False
+    settings.update_notice_box.setChecked(True)
+    assert window.controller.preferences.update_notice is True
+    _ = settings.close()
+
+    dialog = UpdateDialog(window, window.controller)
+    dialog.show()
+    QApplication.processEvents()
+    assert __version__ in dialog.windowTitle()
+    labels = " ".join(lbl.text() for lbl in dialog.findChildren(QLabel))
+    assert __version__ in labels
+    assert text("update.summary") in labels
+    assert any(btn.text() == text("update.patch_notes") for btn in dialog.findChildren(QPushButton))
+    assert RELEASE_NOTES_URL.endswith(f"/v{__version__}")
+    dialog.update_notice_box.setChecked(False)
+    assert window.controller.preferences.update_notice is False
+    _ = dialog.close()
+
+    opened: list[str] = []
+
+    def fake_exec(self: UpdateDialog) -> int:
+        opened.append(self.windowTitle())
+        return 0
+
+    monkeypatch.setattr(UpdateDialog, "exec", fake_exec)
+    window.show_startup_notices()
+    assert opened == []
+    assert preferences.load(window.controller.data).seen_version == __version__
+    _ = window.close()
+
+    upgraded_root = tmp_path / "upgraded"
+    preferences.save(
+        upgraded_root / "data",
+        preferences.Preferences(update_notice=True, seen_version="1.3.0"),
+    )
+    upgraded = _window(upgraded_root, fake_export)
+    upgraded.show_startup_notices()
+    assert len(opened) == 1
+    assert upgraded.controller.update_notice_pending is False
+    assert preferences.load(upgraded.controller.data).seen_version == __version__
+    _ = upgraded.close()
 
 
 @pytest.mark.usefixtures("application")
