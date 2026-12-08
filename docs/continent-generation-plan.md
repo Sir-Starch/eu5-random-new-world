@@ -405,6 +405,10 @@ African locations of vanilla's Mamluks have it. The reservation and the pairs ar
 therefore made before anything reads the biomes (`eu5_nw_export.lay_kept_countries`),
 so the terrain draws the same fields that the location templates, the development and
 the atlas name. Epoch 64 and earlier add no farmland.
+The history reads the same ground, so the generated peoples around the holdings differ too.
+[V-EXEC] One seed with three African realms kept, before and after: the kept countries'
+holdings and pops are the same, culture and pops elsewhere on generated land differ, and no
+pops or country territory on the game's own locations changed (2026-12-08).
 
 The generator's atlas (the preview map, hover panel, search, legend and country counts of both
 windows) shows both countries: the export reads them from the `10_countries.txt` it has written
