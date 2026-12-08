@@ -396,6 +396,16 @@ setups that copy another (`cairo_city`, `fez_city`) are resolved with their base
 and a megalopolis develops with the cities. The other cells of the region keep
 the generated history.
 
+**Fields (epoch 65).** The climate vote gives generated land no farmland, because it
+starts empty ([open climate](terrain-biomes.md)). A kept country's holdings are not
+empty: a holding whose donor is farmland becomes farmland (`eu5_held_society.cultivated`)
+unless it is desert or the game farms no location of its climate and topography.
+Farmland gives a quarter more food and twice the room of grassland, and 37 of the 68
+African locations of vanilla's Mamluks have it. The reservation and the pairs are
+therefore made before anything reads the biomes (`eu5_nw_export.lay_kept_countries`),
+so the terrain draws the same fields that the location templates, the development and
+the atlas name. Epoch 64 and earlier add no farmland.
+
 The generator's atlas (the preview map, hover panel, search, legend and country counts of both
 windows) shows both countries: the export reads them from the `10_countries.txt` it has written
 (every country that owns generated locations and is not a generated one), takes the colour,
@@ -421,6 +431,22 @@ terrain-over-capacity holdings from 6–40/86 (28.6k–264.5k excess pops) to 0/
 (0.0k excess, matching vanilla's 0/86), and the Mamluks from 33–47/68
 (1,333.9k–2,249.2k excess) to 9/68 (202.1k static-capacity floor without
 farmland, below vanilla's 22/68 and 689.4k excess).
+
+[V-EXEC] Room alone did not feed Egypt. A food proxy by province (supply over need:
+subsistence at 0.8 of the peasants and slaves, three or eight RGO levels on a food
+material, the terrain's and a river's food modifiers, consumption by pop type; not the
+engine's formula) was compared on six seeds before the fields travelled (2026-12-08,
+EU5 1.4.9 build 26655995 data). Vanilla's Mamluks have 1.13 over the realm and 1.10 in
+the capital's province at three levels, with 7 % of their people in provinces short of
+food. Epoch 64 gave 0.85–0.91 over the realm on the two seeds measured by province.
+Epoch 65 without fields gave 1.00–1.03, 0.86–0.95 in the capital's province and 48–74 %
+of the people in short provinces; choosing holdings by food material, or pairing the
+donors by food, barely moved this. With fields the realm has 1.13–1.17, the capital's province
+1.00–1.09 and 0–18 % short, one holding of 68 over its static capacity, and all 37
+farmland donors farmed. The Mamluks' static capacity rises to 2.1–2.6 times
+vanilla's, because the generated shore is Mediterranean where vanilla's Egypt is arid.
+Morocco (7 farmland donors) moves little: no province figure got worse. Engine
+behaviour, food and growth in play are [UNKNOWN].
 
 ### African realms (optional)
 

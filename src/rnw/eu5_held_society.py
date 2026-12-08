@@ -6,6 +6,11 @@ tribesmen has no tax base, no levies and no market. Each reserved holding takes 
 donor, a location the country owned in the installed 1337 start: its pops, its town and
 buildings, its institutions and its market travel together. The capital takes the capital's;
 the others pair by size and by how much the generated ground can carry.
+
+From epoch 65 the donor's fields travel too (``cultivated``). The climate vote gives generated
+land no farmland, because it starts empty; a kept country's holdings are not empty, and the
+game feeds the donors' population from farmland (a quarter more food, twice the room of
+grassland).
 """
 
 from __future__ import annotations
@@ -18,7 +23,7 @@ from rnw.eu5_start import PopCohort
 from rnw.pdx import Block, parse
 
 if TYPE_CHECKING:
-    from collections.abc import Collection, Mapping, Sequence
+    from collections.abc import Collection, Iterable, Mapping, Sequence
 
 PERMILLE: Final[int] = 1000
 # Pop types that farm or trade; a location of tribesmen alone is not settled.
@@ -36,6 +41,9 @@ TOPOGRAPHY_FILE: Final[str] = "game/in_game/common/topography/00_default.txt"
 CLIMATE_FILE: Final[str] = "game/in_game/common/climates/00_default.txt"
 RANKS_FILE: Final[str] = "game/in_game/common/location_ranks/00_default.txt"
 DEFAULT_RANK: Final[str] = "rural_settlement"
+FARMLAND: Final[str] = "farmland"
+# Fields are not carried onto bare sand.
+UNFARMED: Final[str] = "desert"
 
 
 class HeldSocietyError(ValueError):
@@ -445,6 +453,40 @@ def carry_society(donors: Mapping[str, Donor], pairs: Mapping[str, str], owner: 
             institutions[holding] = donor.institutions
         buildings.extend((kind, owner, level, holding) for kind, level in donor.buildings)
     return HeldSociety(pops, ranks, tuple(markets), complexity, institutions, tuple(buildings))
+
+
+def farmable_ground(locations: Iterable[Mapping[str, str]]) -> frozenset[tuple[str, str]]:
+    """The (climate, topography) pairs the game's own farmland lies on, from the attributes of
+    its locations."""
+    return frozenset(
+        (row.get("climate", ""), row.get("topography", ""))
+        for row in locations
+        if row.get("vegetation") == FARMLAND
+    )
+
+
+def cultivated(
+    pairs: Mapping[str, str],
+    donor_vegetation: Mapping[str, str],
+    terrain: Mapping[str, tuple[str, str, str]],
+    farmable: Collection[tuple[str, str]],
+) -> frozenset[str]:
+    """The holdings that take their donor's fields: the donor is farmland, and the holding is no
+    desert and has a climate and topography the game farms.
+
+    ``terrain`` maps each holding key to ``(vegetation, climate, topography)``.
+    """
+    found: set[str] = set()
+    for holding, donor in pairs.items():
+        if donor_vegetation.get(donor) != FARMLAND:
+            continue
+        if holding not in terrain:
+            message = f"Missing terrain attributes for holding {holding}"
+            raise HeldSocietyError(message)
+        vegetation, climate, topography = terrain[holding]
+        if vegetation != UNFARMED and (climate, topography) in farmable:
+            found.add(holding)
+    return frozenset(found)
 
 
 def institution_lines(society: HeldSociety) -> str:

@@ -10,6 +10,8 @@ from rnw.eu5_held_society import (
     building_lines,
     capacity_report,
     carry_society,
+    cultivated,
+    farmable_ground,
     institution_lines,
     pair_holdings,
     parse_capacity_rules,
@@ -248,3 +250,27 @@ def test_pairing_can_rank_population_capacity_ahead_of_farming_potential() -> No
     assert by_potential == {"a": "cairo", "c": "alexandria", "b": "siwa"}
     by_capacity = pair_holdings(donors, "cairo", holdings, "a", potential, capacity=capacity)
     assert by_capacity == {"a": "cairo", "b": "alexandria", "c": "siwa"}
+
+
+def test_a_donors_fields_travel_to_ground_the_game_farms() -> None:
+    farmable = farmable_ground(
+        [
+            {"vegetation": "farmland", "climate": "mediterranean", "topography": "flatland"},
+            {"vegetation": "farmland", "climate": "arid", "topography": "wetlands"},
+            {"vegetation": "grasslands", "climate": "arctic", "topography": "flatland"},
+        ]
+    )
+    assert farmable == {("mediterranean", "flatland"), ("arid", "wetlands")}
+    donor_vegetation = {"cairo": "farmland", "alexandria": "farmland", "siwa": "sparse"}
+    terrain = {
+        "meadow": ("grasslands", "mediterranean", "flatland"),
+        "dunes": ("desert", "arid", "wetlands"),
+        "ridge": ("woods", "mediterranean", "mountains"),
+        "oasis_less": ("grasslands", "mediterranean", "flatland"),
+    }
+    pairs = {"meadow": "cairo", "dunes": "alexandria", "oasis_less": "siwa"}
+    assert cultivated(pairs, donor_vegetation, terrain, farmable) == {"meadow"}
+    # A climate and ground the game never farms stay as the world made them.
+    assert not cultivated({"ridge": "cairo"}, donor_vegetation, terrain, farmable)
+    with pytest.raises(HeldSocietyError, match="Missing terrain"):
+        _ = cultivated({"elsewhere": "cairo"}, donor_vegetation, terrain, farmable)

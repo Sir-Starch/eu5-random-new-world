@@ -646,7 +646,9 @@ From epoch 64 each is changed at its cause, each behind its own switch of `rnw.e
   fixture whose retained locations (200 px) have a fifth of the plan's spacing still leaves one
   wide cell on its interface; 600 px locations do not.
 * **Open climate** (`OPEN_CLIMATE`, `eu5_biomes.py`). The vote learns from the vanilla Americas as
-  well, leaves farmland out instead of reading it as grassland, and is smoothed over the location
+  well, leaves farmland out instead of reading it as grassland (from epoch 65 a kept African
+  country's holdings take their donors' farmland afterwards, see the
+  [continent plan](continent-generation-plan.md#what-a-restored-country-brings)), and is smoothed over the location
   graph once, its weights matched through that smoothing (below). A plurality of 32 neighbours
   seldom names a class that is rare among them: each vanilla location read without itself, the
   vote gave 72 ‰ of them a semi-arid or cold arid climate where 91 ‰ have one, and too many a

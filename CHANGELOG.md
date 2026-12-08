@@ -231,6 +231,11 @@
 
 - **Historical formables and regional decisions (epoch 65):** respect required religions alongside cultural gates when rebinding formables (explicitly disabling tags whose culture-and-religion combination does not appear), stop disabling large-territory formables on generated continents when their people hold at least a six-location zone core, and scale area location-count thresholds in reused decisions such as `maghreb_masters_of_the_sahara` to the generated area's size.
 
+- **A kept country brings its fields (epoch 65).** The Mamluks, Morocco and the African realms now
+  get farmland where their 1337 holdings had it, wherever the generated ground can be farmed (no
+  desert, and a climate and terrain the game itself farms). Generated land otherwise starts without
+  farmland, which left Egypt's population short of food on grassland.
+
 - **Morocco and Mamluk habitability (epoch 65):** anchor Africa's Iberian-strait and Sinai–Delta shores toward habitable Mediterranean grassland and select, pair and place capital holdings for Morocco and the Mamluks by terrain population capacity and farming potential, keeping starting populations within local capacity instead of stranding them on desert. A kept country's holdings are no longer forced to be one stretch of land: a habitable island or far shore within two wet cells of the holding now competes with far or poor land (each wet cell costs as much as a middling stretch of ground, and an island of fewer than three locations pays more), so Morocco no longer winds a thin corridor into the interior past good islands that lie nearer Iberia.
 
 - **The preview map now shows Morocco and the Mamluks** when they keep their holdings in a generated Africa: their land is coloured by country on the Countries layer, and they appear in the hover panel, the legend, the search and the country counts of both windows, under the names the game gives them in each language.

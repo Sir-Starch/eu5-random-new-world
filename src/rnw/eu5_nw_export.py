@@ -16,7 +16,7 @@ import re
 import zlib
 from collections import Counter, deque
 from contextlib import suppress
-from dataclasses import asdict, dataclass, replace
+from dataclasses import asdict, dataclass, field, replace
 from functools import partial
 from itertools import pairwise
 from operator import attrgetter
@@ -203,8 +203,12 @@ from rnw.eu5_held_society import (
     EMPTY as NO_HELD_SOCIETY,
 )
 from rnw.eu5_held_society import (
+    FARMLAND,
+    Donor,
     HeldSociety,
     carry_society,
+    cultivated,
+    farmable_ground,
     pair_holdings,
     read_capacity_rules,
     read_donors,
@@ -6015,6 +6019,25 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     )
 
 
+@dataclass(frozen=True, slots=True)
+class KeptCountries:
+    """The African countries kept on generated land: their holdings, the new seats of their old
+    capitals and, from epoch 65, the donor of each holding by country tag."""
+
+    morocco: MoroccoStart | None = None
+    mamluks: MamlukStart | None = None
+    realms: tuple[RealmStart, ...] = ()
+    capitals: Mapping[str, str] = field(default_factory=dict[str, str])
+    pairs: Mapping[str, Mapping[str, str]] = field(default_factory=dict[str, dict[str, str]])
+
+
+def _river_pixels(world: NewWorld, river_codes: NDArray[np.uint8]) -> NDArray[np.int64]:
+    """The river pixels of every generated cell."""
+    return np.bincount(
+        world.labels[river_codes < RIVER_CLASSES].ravel(), minlength=len(world.classes) + 1
+    )[: len(world.classes)].astype(np.int64)
+
+
 def _african_habitability(  # noqa: PLR0913 - game capacity rules, completed world and African profile.
     game_dir: GameSource,
     world: NewWorld,
@@ -6083,15 +6106,14 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     original: Mapping[str, tuple[int, int]],
     hierarchy: Mapping[str, Location],
     settings: RegionalSettings | None,
-    remap: GeographicRemap,
     *,
     ground: AfricanGround | None = None,
-) -> tuple[MoroccoStart | None, MamlukStart | None, tuple[RealmStart, ...], GeographicRemap]:
+) -> KeptCountries:
     """Reserve the starting territory of the kept countries before regional history: Morocco and
     the Mamluks, then the African realms the player chose, each against what was taken before. A
     chosen realm that faces places beyond its land (Morocco in 1444) takes Morocco's turn."""
     if settings is None or settings.morocco is None or settings.mamluks is None:
-        return None, None, (), remap
+        return KeptCountries()
     country_text = _setup_texts(game_dir, _setup_paths(game_dir, regional=True))[COUNTRIES_FILE]
     land = african_land(plan, water, game_map.keys)
     capacity = None if ground is None else ground.capacity
@@ -6158,32 +6180,28 @@ def reserve_african_countries(  # noqa: PLR0913, PLR0917 - installed and generat
     for row in kept:
         if not row.faces:
             reserve(row)
-    return morocco, mamluks, tuple(realms), remap.with_locations(capitals)
+    return KeptCountries(morocco, mamluks, tuple(realms), capitals)
 
 
-def _held_society(  # noqa: PLR0913 - installed data, finished land and optional capacities.
-    game_dir: GameSource,
-    plan: Plan,
-    boot: RegionalSocieties,
-    morocco: MoroccoStart | None,
-    mamluks: MamlukStart | None,
-    *,
-    realms: Sequence[RealmStart] = (),
-    capacity: Mapping[str, int] | None = None,
-) -> HeldSociety | None:
-    """The 1337 society of the African holdings the kept countries (Morocco, the Mamluks and the
-    chosen realms) hold, on generated land."""
-    sides: list[tuple[str, str, tuple[str, ...], str, tuple[str, ...]]] = []
+type _Side = tuple[str, str, tuple[str, ...], str, tuple[str, ...]]
+
+
+def _held_sides(kept: KeptCountries) -> list[_Side]:
+    """Tag, donor capital, holdings, capital and donors of each kept country with African land."""
+    morocco, mamluks = kept.morocco, kept.mamluks
+    sides: list[_Side] = []
     if morocco is not None and morocco.africa:
         sides.append((MOROCCO, "fez", morocco.africa, morocco.capital, morocco.donors))
     if mamluks is not None and mamluks.africa:
         sides.append((MAMLUKS, CAIRO, mamluks.africa, mamluks.capital, mamluks.donors))
     sides.extend(
         (realm.tag, realm.donor_capital, realm.africa, realm.capital, realm.donors)
-        for realm in realms
+        for realm in kept.realms
     )
-    if not sides:
-        return None
+    return sides
+
+
+def _held_donors(game_dir: GameSource, sides: Sequence[_Side]) -> dict[str, dict[str, Donor]]:
     all_texts = _setup_texts(game_dir, _setup_paths(game_dir, regional=True))
     texts = {
         name: all_texts[name]
@@ -6194,28 +6212,118 @@ def _held_society(  # noqa: PLR0913 - installed data, finished land and optional
             "08_institutions.txt",
         )
     }
-    potential = {
-        plan.cells[cell].key: int(boot.graph.potential[node])
-        for node, cell in enumerate(boot.cells.cells)
-    }
-    shore = {
-        plan.cells[cell].key
-        for cell, seas in zip(boot.cells.cells, boot.cells.seas, strict=True)
-        if seas
-    }
-    society = NO_HELD_SOCIETY
-    for tag, donor_capital, holdings, capital, keys in sides:
-        donors = read_donors(texts, keys, tag)
-        pairs = pair_holdings(
-            donors,
-            donor_capital,
-            holdings,
-            capital,
-            potential,
-            shore,
-            capacity=capacity,
+    return {tag: read_donors(texts, keys, tag) for tag, _, _, _, keys in sides}
+
+
+def _held_pairs(
+    sides: Sequence[_Side],
+    donors: Mapping[str, Mapping[str, Donor]],
+    potential: Mapping[str, int],
+    shore: Collection[str],
+    capacity: Mapping[str, int] | None,
+) -> dict[str, dict[str, str]]:
+    """Holding -> donor for each kept country, by tag."""
+    return {
+        tag: pair_holdings(
+            donors[tag], donor_capital, holdings, capital, potential, shore, capacity=capacity
         )
-        society = society.merge(carry_society(donors, pairs, tag))
+        for tag, donor_capital, holdings, capital, _ in sides
+    }
+
+
+def lay_kept_countries(
+    game_dir: GameSource,
+    prepared: _ExportGeography,
+    hierarchy: Mapping[str, Location],
+    settings: Settings,
+) -> KeptCountries:
+    """Reserve the land of the kept African countries before anything reads the biomes.
+
+    From epoch 65 each holding is paired with its donor here, and a holding whose donor is
+    farmland becomes farmland in the biomes: the terrain draws the fields the game is told of.
+    """
+    africa = next((r for r in settings.continents.regions if r.key == "africa"), None)
+    if africa is None:
+        return KeptCountries()
+    overlay = from_game(game_dir)
+    map_, plan, biomes = prepared.game_map, prepared.plan, prepared.biomes
+    world = prepared.shape.coast.world
+    ground = None
+    if settings.algorithm >= epoch.HABITABLE_AFRICAN_HOLDINGS:
+        if prepared.vanilla_locations is None:
+            message = "Regional start needs installed population geography"
+            raise NewWorldExportError(message)
+        profiles = regional_populations(
+            overlay, map_, prepared.vanilla_locations, prepared.attributes, {"africa"}
+        )
+        ground = _african_habitability(
+            overlay,
+            world,
+            plan,
+            biomes,
+            _river_pixels(world, prepared.rivers[0]),
+            profile=profiles.get("africa"),
+            africa=africa,
+            algorithm=settings.algorithm,
+        )
+    original = {
+        key: (int(row), int(column))
+        for key, row, column in zip(
+            map_.keys, prepared.geometry.rows, prepared.geometry.columns, strict=True
+        )
+    }
+    kept = reserve_african_countries(
+        overlay, plan, prepared.shape, map_, original, hierarchy, africa, ground=ground
+    )
+    sides = _held_sides(kept)
+    if ground is None or not sides:
+        return kept
+    pairs = _held_pairs(
+        sides, _held_donors(overlay, sides), ground.potential, ground.shore, ground.capacity
+    )
+    farmable = farmable_ground(prepared.attributes.values())
+    farmed: set[str] = set()
+    for chosen in pairs.values():
+        vegetation = {key: prepared.attributes[key]["vegetation"] for key in chosen.values()}
+        farmed |= cultivated(chosen, vegetation, ground.terrain, farmable)
+    prepared.biomes = replace(
+        biomes,
+        vegetation=tuple(
+            FARMLAND if i < len(plan.cells) and plan.cells[i].key in farmed else cover
+            for i, cover in enumerate(biomes.vegetation)
+        ),
+    )
+    return replace(kept, pairs=pairs)
+
+
+def _held_society(
+    game_dir: GameSource,
+    plan: Plan,
+    boot: RegionalSocieties,
+    kept: KeptCountries,
+) -> HeldSociety | None:
+    """The 1337 society of the African holdings the kept countries (Morocco, the Mamluks and the
+    chosen realms) hold, on generated land."""
+    sides = _held_sides(kept)
+    if not sides:
+        return None
+    donors = _held_donors(game_dir, sides)
+    pairs = kept.pairs
+    if not pairs:
+        # Before epoch 65 the holdings pair by the bootstrap's farming potential alone.
+        potential = {
+            plan.cells[cell].key: int(boot.graph.potential[node])
+            for node, cell in enumerate(boot.cells.cells)
+        }
+        shore = {
+            plan.cells[cell].key
+            for cell, seas in zip(boot.cells.cells, boot.cells.seas, strict=True)
+            if seas
+        }
+        pairs = _held_pairs(sides, donors, potential, shore, None)
+    society = NO_HELD_SOCIETY
+    for tag, *_ in sides:
+        society = society.merge(carry_society(donors[tag], pairs[tag], tag))
     return society
 
 
@@ -6228,6 +6336,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
     *,
     settings: Settings,
     seed: int,
+    kept: KeptCountries,
     real_america: VanillaWorld | None = None,
 ) -> ComposedStart:
     overlay = from_game(game_dir)
@@ -6244,34 +6353,8 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
     profiles = regional_populations(
         overlay, map_, prepared.vanilla_locations, prepared.attributes, {r.key for r in regions}
     )
-    original = {
-        key: (int(row), int(column))
-        for key, row, column in zip(
-            map_.keys, prepared.geometry.rows, prepared.geometry.columns, strict=True
-        )
-    }
-    africa = next((region for region in regions if region.key == "africa"), None)
-    ground = _african_habitability(
-        overlay,
-        world,
-        plan,
-        biomes,
-        river_pixels,
-        profile=profiles.get("africa"),
-        africa=africa,
-        algorithm=settings.algorithm,
-    )
-    morocco, mamluks, realms, remap = reserve_african_countries(
-        overlay,
-        plan,
-        prepared.shape,
-        map_,
-        original,
-        hierarchy,
-        africa,
-        remap,
-        ground=ground,
-    )
+    morocco, mamluks, realms = kept.morocco, kept.mamluks, kept.realms
+    remap = remap.with_locations(dict(kept.capitals))
     held = (
         (() if morocco is None else morocco.africa)
         + (() if mamluks is None else mamluks.africa)
@@ -6353,19 +6436,7 @@ def _build_composed_start(  # noqa: PLR0913 - regional settings and the complete
             reserved=reserved,
             sacred=sacred.values(),
         )
-        society = (
-            _held_society(
-                overlay,
-                plan,
-                boot,
-                morocco,
-                mamluks,
-                realms=realms,
-                capacity=None if ground is None else ground.capacity,
-            )
-            if name == "africa"
-            else None
-        )
+        society = _held_society(overlay, plan, boot, kept) if name == "africa" else None
         if society is not None:
             held_society = held_society.merge(society)
         add(
@@ -6624,6 +6695,11 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
             )
         )
         lay_customs(prepared, customs, peoples_seed=peoples_seed)
+        kept = (
+            lay_kept_countries(overlay, prepared, hierarchy, settings)
+            if composed
+            else KeptCountries()
+        )
         game_map, canvas, clean = prepared.game_map, prepared.canvas, prepared.cover_canvas
         shapes, final_labels, moved_groups = prepared.shape, prepared.final, prepared.moved
         coast = shapes.coast
@@ -6778,9 +6854,7 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
             return ports, remap
 
         geographic = stages.prepare("ports and geographic remap", prepare_geography)
-        river_pixels = np.bincount(
-            world.labels[river_codes < RIVER_CLASSES].ravel(), minlength=len(world.classes) + 1
-        )[: len(world.classes)].astype(np.int64)
+        river_pixels = _river_pixels(world, river_codes)
         real_america = (
             run_stage(
                 "vanilla Americas",
@@ -6818,6 +6892,7 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
                     geographic.result()[1],
                     settings=settings,
                     seed=peoples_seed,
+                    kept=kept,
                     real_america=real_america,
                 )
                 return combine_starts(start.histories), start

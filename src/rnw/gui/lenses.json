@@ -47,8 +47,8 @@
     "goods_gold": "#f2c230", "silver": "#dfe3ea", "gems": "#3cc8b4", "pearls": "#f6eef6", "amber": "#e09a28"
   },
   "vegetation": {
-    "desert": "#e2ce98", "sparse": "#c6bc82", "grasslands": "#a6c06a", "woods": "#74a056",
-    "forest": "#4a8048", "jungle": "#307244"
+    "desert": "#e2ce98", "sparse": "#c6bc82", "grasslands": "#a6c06a", "farmland": "#c2c466",
+    "woods": "#74a056", "forest": "#4a8048", "jungle": "#307244"
   },
   "climate_tints": {
     "arctic": ["#f0f4f8", 0.78], "subpolar": ["#d6e0da", 0.36], "cold_arid": ["#c4b8a0", 0.3],
