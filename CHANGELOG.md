@@ -2,6 +2,17 @@
 
 ## Unreleased
 
+- **Earlier epochs with America and another continent.** Generating America alongside Africa or
+  Oceania at epoch 64 or earlier no longer fails with `Unknown ordinary resources in america` after
+  the non-native resource pool additions: the epoch-65 non-native resource fields are omitted from
+  America's regional weight map when running an older epoch.
+
+- **Habitable Maghreb coast for sparse or peninsular shores (epoch 65).** When Africa's generated
+  shore across from Iberia lies inside the desert belt with sparser or peninsular locations (such
+  as seed 1), the Mediterranean shore vote now extends its reach to cover about 140 pre-wasteland
+  African cells near the crossing (capped at 1040 px) instead of stopping at a fixed 440 px, so
+  Morocco's 86 holdings are not forced into desert.
+
 - **Keep Morocco in the 1444 start (epoch 65).** Morocco holds nothing in Iberia in **1444 — The
   Dawn of Discovery**, so a generated Africa removed it with no way to say otherwise. **African
   realms** now offers Morocco in that start, off by default like Ethiopia, Kilwa and Mali: its

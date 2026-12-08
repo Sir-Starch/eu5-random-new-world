@@ -321,3 +321,34 @@ def test_african_shore_votes_anchor_maghreb_and_replace_dry_sinai_border_votes()
     assert votes[2][1] > 0
     assert votes[3] == (keys.index("jeddah"), 1000)
     assert 4 not in votes
+
+
+def test_african_shore_votes_scale_maghreb_reach_when_cells_are_sparse() -> None:
+    keys = ["marbella", "algeciras", "gibraltar", "ronda"]
+    donor_points = np.array(
+        [[2764, 7459], [2780, 7440], [2781, 7447], [2753, 7451]],
+        dtype=np.int64,
+    )
+    attributes = {"marbella": {"climate": "mediterranean", "vegetation": "grasslands"}}
+    # 140 African land cells stepped 5 px south each from [3200, 7450], plus one deep Sahara cell
+    # far beyond the scaled outer limit: 140th cell sits at 695 px (> 440 px).
+    centroids = np.array(
+        [[3200 + 5 * i, 7450] for i in range(140)] + [[4600, 7450]],
+        dtype=np.int64,
+    )
+    votes: dict[int, tuple[int, int]] = {}
+    _apply_african_shore_votes(
+        keys,
+        width=16_384,
+        col_offset=0,
+        classes=(CellClass.LAND,) * len(centroids),
+        centroids=centroids,
+        africa_cells=list(range(len(centroids))),
+        donor_points=donor_points,
+        attributes=attributes,
+        votes=votes,
+    )
+    assert votes[0] == (0, 900)
+    assert votes[139][0] == 0
+    assert votes[139][1] > 0
+    assert 140 not in votes

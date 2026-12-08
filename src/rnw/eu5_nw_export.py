@@ -468,8 +468,8 @@ from rnw.rivers import STEP as RIVER_STEP
 from rnw.rng import derive_seed
 from rnw.sea_corridors import corridor_paths, draw_corridors
 from rnw.seas import Shape, Topography, inland_seas
-from rnw.settings import RESOURCES as RESOURCE_DEFAULTS
 from rnw.settings import (
+    EXTRA_AMERICAN_RESOURCES,
     MamlukPolicy,
     MoroccoPolicy,
     ResourceSettings,
@@ -477,6 +477,7 @@ from rnw.settings import (
     run_spec,
     spec_digest,
 )
+from rnw.settings import RESOURCES as RESOURCE_DEFAULTS
 from rnw.societies import STATE
 from rnw.splnet import SplineError
 from rnw.timing import measured
@@ -857,7 +858,12 @@ def _land_character(  # noqa: PLR0913 - the plan reads the map, the world, the v
 
 _AFRICA_SHORE_INNER: Final[int] = 200
 _AFRICA_SHORE_OUTER: Final[int] = 440
+_AFRICA_SHORE_TAPER: Final[int] = _AFRICA_SHORE_OUTER - _AFRICA_SHORE_INNER
 _AFRICA_SHORE_WEIGHT: Final[int] = 900
+# Morocco owns 86 African locations in 1337; cover ~140 pre-wasteland cells near the Iberian
+# crossing so sparser or peninsular shores in the Sahara belt do not run out of habitable ground.
+_MAGHREB_CELL_TARGET: Final[int] = 140
+_MAGHREB_MAX_OUTER: Final[int] = 1040
 _IBERIA_SHORE_SOURCES: Final[tuple[str, ...]] = ("marbella", "algeciras", "gibraltar")
 _EGYPT_SHORE_SOURCES: Final[tuple[str, ...]] = ("alexandria", "rashid", "cairo")
 _SINAI_GATE_KEYS: Final[tuple[str, ...]] = ("el_arish", "qatya", "nekhel", "suez", "gaza", "cairo")
@@ -872,13 +878,18 @@ def _wrap_distance_sq(first: tuple[int, int], second: tuple[int, int], width: in
     return (first[0] - second[0]) ** 2 + min(across, width - across) ** 2
 
 
-def _shore_vote_weight(distance_px: int) -> int:
-    if distance_px >= _AFRICA_SHORE_OUTER:
+def _shore_vote_weight(
+    distance_px: int,
+    *,
+    inner: int = _AFRICA_SHORE_INNER,
+    outer: int = _AFRICA_SHORE_OUTER,
+) -> int:
+    if distance_px >= outer:
         return 0
-    if distance_px <= _AFRICA_SHORE_INNER:
+    if distance_px <= inner:
         return _AFRICA_SHORE_WEIGHT
-    span = _AFRICA_SHORE_OUTER - _AFRICA_SHORE_INNER
-    return _AFRICA_SHORE_WEIGHT * (_AFRICA_SHORE_OUTER - distance_px) // span
+    span = outer - inner
+    return _AFRICA_SHORE_WEIGHT * (outer - distance_px) // span
 
 
 def _apply_african_shore_votes(  # noqa: PLR0913 - keys, geometry arrays, attributes and vote table.
@@ -915,8 +926,16 @@ def _apply_african_shore_votes(  # noqa: PLR0913 - keys, geometry arrays, attrib
             key=lambda c: (min(_wrap_distance_sq(points[c], p, width) for p in iberian_pts), c),
         )
         origin = points[mor_gate]
-        for cell in land_cells:
-            weight = _shore_vote_weight(math.isqrt(_wrap_distance_sq(points[cell], origin, width)))
+        distances = {
+            cell: math.isqrt(_wrap_distance_sq(points[cell], origin, width)) for cell in land_cells
+        }
+        outer = _AFRICA_SHORE_OUTER
+        if len(distances) >= _MAGHREB_CELL_TARGET:
+            target_r = sorted(distances.values())[_MAGHREB_CELL_TARGET - 1]
+            outer = max(outer, min(_MAGHREB_MAX_OUTER, target_r + _AFRICA_SHORE_TAPER))
+        inner = outer * _AFRICA_SHORE_INNER // _AFRICA_SHORE_OUTER
+        for cell, distance in distances.items():
+            weight = _shore_vote_weight(distance, inner=inner, outer=outer)
             if weight > votes.get(cell, (0, 0))[1]:
                 votes[cell] = (mor_donor, weight)
 
@@ -5771,6 +5790,15 @@ def _replaced_development(hierarchy: Mapping[str, Location], removed: set[str]) 
     return gone - retained
 
 
+def _american_region_resources(settings: Settings) -> dict[str, int]:
+    """American ordinary weights for ``_regional_materials``, without epoch-65 fields earlier."""
+    weights = cast("dict[str, int]", asdict(settings.resources))
+    if settings.algorithm < epoch.EXTRA_RESOURCES:
+        for name in EXTRA_AMERICAN_RESOURCES:
+            _ = weights.pop(name, None)
+    return weights
+
+
 def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geography and calibration.
     stages: Stages,
     spool: Spool,
@@ -5790,7 +5818,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
     geography = composition.geography
     resources = {region.key: dict(region.resources) for region in settings.continents.regions}
     if settings.continents.america and not settings.new_world.keep_geography:
-        resources[NEW_WORLD] = cast("dict[str, int]", asdict(settings.resources))
+        resources[NEW_WORLD] = _american_region_resources(settings)
     sizes = input_calibration.get_sizes(
         cache_dir, game_dir, game_map, lambda: _vanilla_sizes(overlay, game_map)
     )

@@ -416,3 +416,94 @@ def test_added_non_native_resource_draws_from_matching_global_habitat() -> None:
     assert counts["maize"] > 500
     assert counts["wheat"] > 500
     assert counts["camels"] == 0
+
+
+def test_composed_america_at_earlier_epochs_drops_epoch_65_resource_fields() -> None:
+    from rnw import epoch  # noqa: PLC0415
+    from rnw.eu5_biomes import MaterialRegion, _regional_materials  # noqa: PLC0415
+    from rnw.eu5_nw_export import _american_region_resources  # noqa: PLC0415
+    from rnw.settings import EXTRA_AMERICAN_RESOURCES  # noqa: PLC0415
+
+    older = build_settings(
+        "continents",
+        {"continents": {"america": True, "africa": True}, "resources": {"maize": 1500}},
+        algorithm=epoch.EXTRA_RESOURCES - 1,
+    )
+    american = _american_region_resources(older)
+    assert american["maize"] == 1500
+    assert not (american.keys() & EXTRA_AMERICAN_RESOURCES)
+
+    # Synthetic check: _regional_materials at allow_world=False accepts the filtered weights
+    # when America has only its native ordinary materials (no wheat/camels).
+    size = 4
+    game = Eu5Map(
+        keys=("sea", "am", "af", "old"),
+        colors=np.zeros((size, 3), dtype=np.int64),
+        classes=(CellClass.SEA, CellClass.LAND, CellClass.LAND, CellClass.LAND),
+        ambiguous=np.zeros(size, dtype=bool),
+        continents=("", "america", "africa", "asia"),
+        rgb=np.zeros((1, size, 3), dtype=np.uint8),
+        labels=np.arange(size, dtype=np.int32)[None, :],
+        rivers=np.zeros((1, size), dtype=np.uint8),
+        locations_chunks=(),
+        rivers_chunks=(),
+        points=(),
+        inputs=(),
+    )
+    attributes = [
+        {},
+        {
+            "raw_material": "maize",
+            "climate": "temperate",
+            "vegetation": "grasslands",
+            "topography": "flatland",
+        },
+        {
+            "raw_material": "ivory",
+            "climate": "tropical",
+            "vegetation": "jungle",
+            "topography": "flatland",
+        },
+        {
+            "raw_material": "wheat",
+            "climate": "temperate",
+            "vegetation": "grasslands",
+            "topography": "flatland",
+        },
+    ]
+    # Keep only the native ordinary resources present in this synthetic America ("maize").
+    narrow = {k: v for k, v in american.items() if k == "maize"}
+    assert "maize" in narrow
+    cells = Generated(
+        kinds=(CellClass.LAND, CellClass.LAND),
+        points=np.zeros((2, 2), dtype=np.int64),
+        mean_height=np.zeros(2, dtype=np.int64),
+        spread=np.zeros(2, dtype=np.int64),
+        edges=(),
+        coastal=np.zeros(2, dtype=bool),
+    )
+    vanilla = VanillaLocations(
+        points=np.zeros((size, 2), dtype=np.int64),
+        mean_height=np.zeros(size, dtype=np.int64),
+        pairs=np.zeros((0, 2), dtype=np.int64),
+    )
+    assert _regional_materials(
+        game,
+        attributes=attributes,
+        vanilla=vanilla,
+        cells=cells,
+        fields=(["temperate", "tropical"], ["grasslands", "jungle"], ["flatland", "flatland"]),
+        regions={
+            "america": MaterialRegion(range(1), 17, narrow),
+            "africa": MaterialRegion(range(1, 2), 19, {}),
+        },
+        pooled=True,
+        allow_world=False,
+    ) == ("maize", "ivory")
+    # Current epoch keeps EXTRA_AMERICAN_RESOURCES keys so explicit 0 weights stay honored.
+    current = build_settings(
+        "continents",
+        {"continents": {"america": True, "africa": True}},
+        algorithm=epoch.EXTRA_RESOURCES,
+    )
+    assert _american_region_resources(current).keys() >= EXTRA_AMERICAN_RESOURCES
