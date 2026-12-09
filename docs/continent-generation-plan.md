@@ -163,6 +163,14 @@ Mediterranean is gone with the strait, and `rnw.circuit` opens the cheapest loca
 into sea when its land leaves no other: in the worlds measured it turned one or two wastelands (at
 most 46,000 of 8.9 million pixels of land) far from the strait.
 
+**Require strait crossing to Iberia** (`iberia_connection = "strait"`) keeps the route between
+the Atlantic and Mediterranean open to ships. The continent takes its usual shape, then a
+seeded African coastal approach reaches the landing off southern Iberia. Treating the landing
+like a dry border had pulled land against the northwestern edge of the African canvas, making the
+Atlantic headland recur across seeds. On EU5 1.4.10 the six reported combined-world sketches drew
+different Atlantic shores. The 1444 world of seed `10946974660774510826` exported one crossing off
+Marbella and passed the original Asian border and Mediterranean navigation checks [V-EXEC].
+
 With all three continents enabled, Eurasia and Greenland form a fourth
 canvas with their installed coastal and inland seas. It also keeps the open
 water that its shores enclose: a block of sea belongs to it when Eurasian

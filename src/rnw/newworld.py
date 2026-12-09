@@ -2289,11 +2289,13 @@ def _required_sites(
     land_interface: NDArray[np.bool_] | None,
     arabian: ArabianApproach | None,
     iberia_interface: NDArray[np.bool_] | None,
-    strait_interface: NDArray[np.bool_] | None = None,
 ) -> list[NDArray[np.bool_]]:
-    """The retained shores the continent must reach, the one to lay it against first: Asia at the
-    original border, Iberia, the Arabian shore when it is required."""
-    sites = [land_interface, iberia_interface, strait_interface]
+    """Dry borders that shape the continent's main landmass.
+
+    The Iberian strait gets its own seeded approach. Pulling the whole relief to its
+    landing makes the Atlantic coast trace the edge of the canvas across seeds.
+    """
+    sites = [land_interface, iberia_interface]
     if arabian is not None and arabian.required:
         sites.append(arabian.interface)
     return [site for site in sites if site is not None and site.any()]
@@ -2343,7 +2345,6 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
         raise ValueError(message)
     # Build the African coast with a water margin. The planned approaches cross it.
     # The first land is most of the work of a land that is made (a sketch shows how far it is).
-    strait_sites = (strait == STRAIT_LANDING) if (require_strait and strait is not None) else None
     with landprogress.span(0.0, landprogress.FIRST_LAND):
         land, ocean, lakes = _first_land(
             land_domain,
@@ -2355,7 +2356,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
             lakes_drawn,
             outside_land=outside_land if arabian is None else None,
             sites=(
-                _required_sites(land_interface, arabian, iberia_interface, strait_sites)
+                _required_sites(land_interface, arabian, iberia_interface)
                 if algorithm >= epoch.NATURAL_LINKS
                 else ()
             ),

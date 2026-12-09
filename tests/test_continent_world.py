@@ -498,7 +498,7 @@ def test_check_africa_coasts_and_seas_catches_island_touch_and_med_disconnect() 
         )
 
 
-def test_forced_iberian_strait_reaches_landing_and_keeps_water_gap() -> None:
+def test_forced_iberian_strait_changes_only_the_approach_to_the_shore() -> None:
     shape = (240, 240)
     domain = np.ones(shape, dtype=bool)
     domain[:60, 100:140] = False
@@ -520,6 +520,9 @@ def test_forced_iberian_strait_reaches_landing_and_keeps_water_gap() -> None:
         min_cell_px=40,
         min_sea_cell_px=120,
     )
+    ordinary = finished_land(
+        domain, seed=42, settings=settings, outside_land=protected, protected_land=protected
+    )
     land = finished_land(
         domain,
         seed=42,
@@ -532,6 +535,8 @@ def test_forced_iberian_strait_reaches_landing_and_keeps_water_gap() -> None:
     assert land.landing is not None
     assert not np.any(land.land & (strait == 1))
     assert np.any(land.land & (strait == STRAIT_LANDING))
+    # The unrelated Atlantic shore keeps the outline drawn by the seed.
+    assert np.array_equal(land.land[:, :80], ordinary.land[:, :80])
     with pytest.raises(ValueError, match="no strait landing"):
         _ = finished_land(
             domain,
