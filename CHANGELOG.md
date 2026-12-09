@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Fantasy shape in Africa and Oceania (epoch 65).** A strong Fantasy shape now guides the
+  outline farther from Africa's required shore connections and more clearly groups Oceania's
+  archipelagos along the fantasy outline while keeping distinct islands.
+
 - **Earlier epochs with America and another continent.** Generating America alongside Africa or
   Oceania at epoch 64 or earlier no longer fails with `Unknown ordinary resources in america` after
   the non-native resource pool additions: the epoch-65 non-native resource fields are omitted from

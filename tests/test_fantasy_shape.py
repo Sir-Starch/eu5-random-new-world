@@ -188,32 +188,46 @@ def test_the_land_takes_the_fantasy_shape_at_the_world_types_land_share(
     assert abs(int(shaped.sum()) - int(plain.sum())) * 20 < int(plain.sum())
 
 
-def test_a_scattered_world_fills_the_shape_no_denser_than_it_stays_scattered() -> None:
-    side, share = 600, 153
+@pytest.mark.parametrize("seed", [0, 10])
+def test_fantasy_shape_concentrates_islands_without_joining_them(seed: int) -> None:
+    side, share = 500, PRESETS["archipelago"].new_world.land_permille
     domain = np.ones((side, side), dtype=bool)
     # Fine relief: at its own share its land is a scatter of islands.
     relief = newworld._field(  # pyright: ignore[reportPrivateUsage]
-        7, "test", shape=(side, side), period=12, octaves=3, persistence_permille=500
+        seed, "test", shape=(side, side), period=32, octaves=3, persistence_permille=500
     )
     signed = fantasy_shape._signed_distance(_mask(), 8)  # pyright: ignore[reportPrivateUsage]
     placement = fantasy_shape.place(signed, domain, share)
-    fill = fantasy_shape._scattered_fill(relief.astype(np.int64), domain, share)  # pyright: ignore[reportPrivateUsage]
-    assert fill is not None
-    assert share < fill < 600
     plateau = fantasy_shape._plateau(relief, domain, signed, placement, share)  # pyright: ignore[reportPrivateUsage]
     assert 0 < plateau < fantasy_shape.GAIN
     laid = fantasy_shape._laid(signed, (side, side), placement, 1)[:side, :side]  # pyright: ignore[reportPrivateUsage]
     unit = fantasy_shape._unit(laid)  # pyright: ignore[reportPrivateUsage]
-    density = (relief + unit * plateau // 1000).ravel()
-    land = density >= fantasy_shape._top(density, share)  # pyright: ignore[reportPrivateUsage]
-    inside = (unit > 0).ravel()
-    within = int(np.count_nonzero(land & inside)) * 1000 // int(np.count_nonzero(inside))
-    beyond = int(np.count_nonzero(land & ~inside)) * 1000 // int(np.count_nonzero(~inside))
-    assert within <= fill + fantasy_shape.FILL_TOLERANCE
-    assert within > 3 * beyond
-    # Relief whose land joins up at its own share fills the whole shape.
-    flat = np.zeros_like(relief)
-    assert fantasy_shape._plateau(flat, domain, signed, placement, share) == fantasy_shape.GAIN  # pyright: ignore[reportPrivateUsage]
+    density = relief + unit * plateau // 1000
+    land = density >= fantasy_shape._top(density.ravel(), share)  # pyright: ignore[reportPrivateUsage]
+    largest = fantasy_shape._largest(land)  # pyright: ignore[reportPrivateUsage]
+    total = int(np.count_nonzero(land))
+    assert largest * 100 < total * 42
+    assert int(np.count_nonzero(land & (unit > 0))) * 100 > total * 80
+
+
+def test_a_required_shore_does_not_override_a_strong_fantasy_shape(
+    mask: NDArray[np.bool_],
+) -> None:
+    domain = np.zeros((HEIGHT, WIDTH), dtype=bool)
+    domain[40:-40, 40:-100] = True
+    shore = np.zeros_like(domain)
+    shore[550:650, -101] = True
+    retained = np.zeros_like(domain)
+    retained[550:650, -100:] = True
+    settings = replace(PRESETS["supercontinent"].new_world, feature_px=500, location_px=14)
+    plain = land_stage(domain, 2, settings, sites=(shore,), retained=retained)[0]
+    shaped = land_stage(
+        domain, 2, replace(settings, fantasy_permille=980), sites=(shore,), retained=retained
+    )[0]
+    laid = _laid_mask(mask, domain, settings.land_permille) & domain
+    assert int(np.count_nonzero(shaped & laid)) * 100 > 45 * int(np.count_nonzero(shaped | laid))
+    assert np.any(shaped & shore)
+    assert abs(int(shaped.sum()) - int(plain.sum())) * 20 < int(plain.sum())
 
 
 def _laid_whole(

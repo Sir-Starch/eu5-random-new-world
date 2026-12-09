@@ -966,7 +966,8 @@ def _centre_lift(guard: NDArray[np.bool_], permille: int) -> NDArray[np.int32] |
 @dataclass(frozen=True, slots=True, eq=False)
 class _Pull:
     """The shores the land is pulled towards: the distance of every pixel from the nearest of them
-    (``near``, no more than ``reach``), and how close to them the coast ramp holds no land off."""
+    (``near``), the reach of the elevation lift, and how close to them the coast ramp holds no
+    land off."""
 
     near: NDArray[np.int32]
     reach: int
@@ -983,11 +984,11 @@ def _pull(
     if not wanted.any():
         return None
     reach = SITE_REACH_FEATURES * settings.feature_px
-    return _Pull(
-        distance_from(wanted, reach, octagonal=True),
-        reach,
-        settings.coast_margin_px + SITE_FREE_LOCATIONS * settings.location_px,
-    )
+    free = settings.coast_margin_px + SITE_FREE_LOCATIONS * settings.location_px
+    # Keep the full lift at the required shore and taper it over a shorter distance as the
+    # fantasy field takes over farther inland.
+    reduction = max(0, reach - free) * settings.fantasy_permille // PERMILLE
+    return _Pull(distance_from(wanted, reach, octagonal=True), reach - reduction, free)
 
 
 def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and the ramp.

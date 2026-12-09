@@ -15,11 +15,10 @@ by its square. The threshold still takes the world's land share, so with less la
 the noise cuts the land inside it.
 
 A world whose own land makes no great landmass (islands, an archipelago) keeps that: gathered
-inside the fantasy coast its land would fill the shape far denser than its own share and join up.
-Its plateau is lowered until the shape is filled no denser than the fill at which the world's own
-relief is still scattered, no piece holding ``GREAT_PERMILLE`` of its land (``_plateau``); its
-islands lie thicker inside the fantasy coast and thinner outside it. A world whose own land
-already joins up fills the whole shape.
+inside the fantasy coast its islands can join up. The plateau is limited by measuring the
+largest piece in the blended relief at the requested land share (``_plateau``). Bays and
+channels in the shape can keep the islands apart even when they gather more densely inside it.
+A world whose own land already joins up uses the full plateau.
 
 The mask is the same bit for bit on every machine (``rnw.fantasy_land``); from it everything here is
 integer arithmetic, so equal inputs give equal land everywhere.
@@ -75,12 +74,12 @@ FRACTION_BITS: Final[int] = 8
 GROWTH_PERCENT: Final[int] = 3
 MAX_GROWTH: Final[int] = 3
 SEARCH_STEP: Final[int] = 32
-# Land joins up when one piece holds GREAT_PERMILLE of it. A world whose own land does not keeps
-# it so (``_plateau``); the fills are measured on about COARSE_SAMPLES samples across the domain's
-# bounds, to FILL_TOLERANCE of the domain, and the plateau to PLATEAU_TOLERANCE.
+# Treat relief with no piece holding GREAT_PERMILLE of the land as scattered. Its size cap after
+# blending rises from GREAT_PERMILLE for tiny islands to ARCHIPELAGO_PERMILLE for larger islands,
+# the upper end of the measured archipelago preset (C116).
 GREAT_PERMILLE: Final[int] = 150
+ARCHIPELAGO_PERMILLE: Final[int] = 420
 COARSE_SAMPLES: Final[int] = 512
-FILL_TOLERANCE: Final[int] = 5
 PLATEAU_TOLERANCE: Final[int] = NOISE_SCALE // 1024
 # The Fantasy world type's fit (``fit``): blocks of FIT_BLOCK mask pixels stand for its land, and
 # FIT_POSITIONS by FIT_POSITIONS centres are tried, FIT_CHUNK of them at a time.
@@ -640,29 +639,6 @@ def _largest(land: NDArray[np.bool_]) -> int:
     return int(np.bincount(label_components(land.astype(np.int32))[land]).max())
 
 
-def _scattered_fill(relief: NDArray[np.int64], domain: NDArray[np.bool_], share: int) -> int | None:
-    """The largest fill of ``domain`` (permille) at which the world's own ``relief`` is still
-    scattered, its land in pieces none of which holds ``GREAT_PERMILLE`` of that land, or None when
-    the world's own ``share`` already joins up. Inside the fantasy coast the land is the relief at
-    that fill, so it stays a scatter of islands as the world's own land is."""
-    values = relief[domain]
-
-    def joined(fill: int) -> bool:
-        land = (relief >= _top(values, fill)) & domain
-        return _largest(land) * PERMILLE >= GREAT_PERMILLE * int(np.count_nonzero(land))
-
-    if joined(share):
-        return None
-    low, high = share, PERMILLE
-    while high - low > FILL_TOLERANCE:
-        middle = (low + high) // 2
-        if joined(middle):
-            high = middle
-        else:
-            low = middle
-    return low
-
-
 def _plateau(
     relief: NDArray[np.int32],
     domain: NDArray[np.bool_],
@@ -670,40 +646,35 @@ def _plateau(
     placement: Placement,
     share: int,
 ) -> int:
-    """The plateau of the field at full strength: ``GAIN``, or less for a world whose own land
-    makes no great landmass, so that the land inside the fantasy coast fills it no denser than
-    the world's own relief stays in pieces (``_scattered_fill``)."""
+    """Reduce the plateau only when the blend would join scattered land into a large mass."""
     top, bottom, left, right = _bounds(domain)
     step = max(1, min(bottom - top, right - left) // COARSE_SAMPLES)
-    coarse = np.ascontiguousarray(relief[::step, ::step], dtype=np.int64)
-    sampled = np.ascontiguousarray(domain[::step, ::step])
-    fill = _scattered_fill(coarse, sampled, share)
-    if fill is None:
+    sampled = domain[::step, ::step]
+    values = relief[::step, ::step][sampled].astype(np.int64)
+    land = np.zeros_like(sampled)
+
+    def largest_share(density: NDArray[np.int64]) -> int:
+        land[sampled] = density >= _top(density, share)
+        return _largest(land) * PERMILLE // int(np.count_nonzero(land))
+
+    largest = largest_share(values)
+    if largest >= GREAT_PERMILLE:
         return GAIN
+    cap = GREAT_PERMILLE + (ARCHIPELAGO_PERMILLE - GREAT_PERMILLE) * largest // GREAT_PERMILLE
+
     rows, columns = sampled.shape
     unit = _unit(_laid(signed, (int(domain.shape[0]), int(domain.shape[1])), placement, step))
     unit = unit[:rows, :columns][sampled]
-    values = coarse[sampled]
-    inside = unit > 0
-    count = int(np.count_nonzero(inside))
-    if not count:
-        return GAIN
-
-    def filled(plateau: int) -> int:
-        density = values + unit * plateau // PERMILLE
-        land = density >= _top(density, share)
-        return int(np.count_nonzero(land & inside)) * PERMILLE // count
-
-    if filled(GAIN) <= fill:
+    if largest_share(values + unit * GAIN // PERMILLE) <= cap:
         return GAIN
     low, high = 0, GAIN
     while high - low > PLATEAU_TOLERANCE:
         checkpoint()
         middle = (low + high) // 2
-        if filled(middle) <= fill:
-            low = middle
-        else:
+        if largest_share(values + unit * middle // PERMILLE) > cap:
             high = middle
+        else:
+            low = middle
     return low
 
 

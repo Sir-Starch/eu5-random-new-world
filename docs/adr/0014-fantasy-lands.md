@@ -63,21 +63,20 @@ ships no machine-learning runtime, and players have no GPU to count on.
     inside the shape, the centre, the coast margin, the smallest island, lakes, inland seas and
     every later stage. Where the world asks for less land than the mask, the shape bounds where
     land lies and the world type decides what fills it.
-  - **A scattered world stays scattered.** Gathered inside the fantasy coast, the land of islands
-    or an archipelago would fill the shape at about twice its share (0.46 and 0.51 of the shape on
-    America's canvas), where its noise joins up: at full strength islands became a few large
-    masses. Growing the mask to cover two, three or four times the share did not help (0.81, 0.75
-    and 0.85 of the land in large masses). So when the world's own land, at its share, has no
-    piece holding 15 % of it, the plateau is lowered (`fantasy_shape._plateau`) until the land
-    inside the shape is no denser than the fill at which the world's own relief is still such a
-    scatter, measured on about 512 samples across the area; the strength then weighs that
-    plateau. Its islands lie three to five times thicker inside the fantasy coast than outside
-    it. A world whose own land joins up (small continents and larger) keeps the full plateau.
-    Over 20 seeds of each type on America's canvas [V-EXEC], small continents, continents and
-    supercontinent always kept it; islands got 5 to 17 % of it (two seeds, whose relief stays
-    scattered up to the shape's fill, the whole), archipelagos 2.4 to 15 % (one seed the whole,
-    five under 3.5 %: their islands are on the verge of joining, and the shape is a hint there).
-    The fantasy coast becomes the outline of where the islands gather, not a coast of its own.
+  - **A scattered world stays scattered.** The fantasy outline guides where islands gather.
+    If the world's own relief has no piece holding 15 % of its land at the requested share,
+    `fantasy_shape._plateau` measures the largest piece after blending the fantasy shape into
+    the relief. The size cap runs from 15 % for tiny islands to 42 % for larger ones, the upper
+    end of the measured archipelago preset (C116). The algorithm samples about 512 points across
+    the area and reduces the plateau if the blend creates a larger mass. A world whose own
+    relief already joins up uses the full plateau. The earlier guard capped the density inside
+    the mask using unblended relief. It could suppress the bias even where the mask's own
+    channels kept the islands apart, particularly on Oceania's default Archipelago.
+  - **Required shore connections.** A stronger Fantasy shape shortens the reach of the pull
+    towards a required shore. The full lift still applies at the contact, and the
+    [regional approach](../continent-generation-plan.md#geography-and-the-starting-map) connects
+    the shore. In Africa the unscaled pull could reach across most of the canvas and obscure
+    the fantasy outline, even with the setting near full strength.
 - **The Fantasy continent world type** (`fantasy`, epoch 65, code id 8): the land is the mask
   itself, with no world type's noise or share in its way (2026-12-04 design choice: the model's continent
   at "100 %", and in a generated world nothing of it may be cut). `new_world.fantasy_whole`
@@ -167,7 +166,14 @@ ships no machine-learning runtime, and players have no GPU to count on.
 
 ## Consequences
 
-- **Obeying the world type** [V-EXEC, seed 7 on America's canvas of EU5 1.4.9, strength 1000
+- **Regional blends at 98 %** [V-EXEC, seed 1203, EU5 1.4.9 build 26655995, all three regions,
+  default regional presets, full masks]. With the revised blend, Oceania's finished land
+  inside the fantasy contour grew from about 58 % to 74 % of its land, with 15.9–16.0 % of the
+  canvas dry. In Africa, overlap with the fantasy mask (intersection over union) rose from
+  0.474 to 0.489, with 43.4–43.5 % of the canvas dry. In the draft of seed 11, the mask's
+  waterways cut the share of Africa's largest mass from 95 % to 53 % while preserving the
+  required approach through the original Asian border.
+- **Original calibration on America's canvas** [V-EXEC, seed 7 on EU5 1.4.9, strength 1000
   against 0, `local_data/fantasy-shape/smoke.py`]:
 
   | World type | Land asked | Land, off / on | Pieces, off / on | Land in masses of 3 % or more, off / on | Overlap with the mask |
