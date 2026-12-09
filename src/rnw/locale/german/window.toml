@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Ausführliche Patchnotes'''
 
 ["update.summary"]
-source = "62b713eea44a1d7c"
-text = "• Fantasy-Kontinent & Fantasy-Form: neuer Welttyp Fantasy-Kontinent, Regler Fantasy-Form sowie ein Werkzeug im Land-Editor zum Entwerfen eigener Kontinente.\n• Ebenen & gemaltes Ödland: Ebenen verschieben, skalieren, neu anordnen und zusammenführen sowie unpassierbares Ödland malen.\n• Eigene Namen & Ressourcen: eigene Ortsnamenlisten verwenden, Rohstoffe auf fertigen Welten einzeichnen oder Orte umbenennen, Ressourcen nach Familien ordnen und alle Weltressourcen freischalten.\n• Afrika, Meere & Linux: optional bewahrte afrikanische Reiche (Äthiopien, Kilwa, Mali), engere Küstenanschlüsse an Asien und Iberien, glattere Seezellen, fortschreitende Skizzen, native Linux-Unterstützung (AppImage/AUR) und geringerer Spitzenspeicher."
+source = "13326fb3519806e6"
+text = "• Fantasy-Kontinent & Fantasy-Form: neuer Welttyp Fantasy-Kontinent, Regler Fantasy-Form sowie ein Werkzeug im Land-Editor zum Entwerfen eigener Kontinente.\n• Ebenen & gemaltes Ödland: Ebenen verschieben, skalieren, neu anordnen und zusammenführen sowie unpassierbares Ödland malen.\n• Eigene Namen & Ressourcen: eigene Ortsnamenlisten verwenden, Rohstoffe auf fertigen Welten einzeichnen oder Orte umbenennen, Ressourcen nach Familien ordnen und alle Weltressourcen freischalten.\n• Afrika, Meere & Linux: optional bewahrte afrikanische Reiche (Äthiopien, Kilwa, Mali), engere Küstenanschlüsse an Asien und Iberien, glattere Seezellen, fortschreitende Skizzen, native Linux-Unterstützung (AppImage/AUR) und geringerer Spitzenspeicher.\n• Neue Starts und Geografie: Erzeuge eine Welt für das 1444-Szenario, erzwinge einen Heeresübergang über die iberische Meerenge und entdecke längere unpassierbare Gebirgskämme. Geprüft mit EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

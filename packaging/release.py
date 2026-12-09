@@ -168,7 +168,7 @@ def windows(
                 "Use rnw.cmd --help for the command line.",
                 "Add portable.txt beside the launcher to keep data in a data/ folder there.",
                 "EU5 is required to generate; world files and their maps open without it.",
-                "Supports EU5 1.4.*. Start a new 1337 campaign.",
+                "Supports EU5 1.4.*. Start a new campaign for the generated scenario.",
                 "Keep each campaign on the patch used to generate its world.",
                 "Windows binaries are unsigned. Smart App Control may block the generator.",
                 f"Source (MPL-2.0): https://github.com/Sir-Starch/eu5-random-new-world/tree/v{__version__}",

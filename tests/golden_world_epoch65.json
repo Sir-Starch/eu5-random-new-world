@@ -1,0 +1,11 @@
+{
+  "comment": "Epoch 65 of RNW 1.4.0 on EU5 1.4.10.",
+  "epoch": 65,
+  "code": "RNW1-081G0-00000-0KAA7-E0420-00860-2AG63-YG1W8-8G3GH-149XR-08TM0-3146N-W",
+  "game_fingerprint_sha256": "b3fc6ef059f230ca648958a5fa6a52d5eef2a33c346dd06574fdedcb60424f80",
+  "game_label": "EU5 1.4.10 / Steam build 27086590",
+  "output": {
+    "sha256": "86532835df1cb9eefcfa8080a9356c757feaa9c563f40cbb940a9c4288aa5ea9",
+    "count": 884
+  }
+}

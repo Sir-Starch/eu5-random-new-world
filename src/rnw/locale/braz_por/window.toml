@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Notas de atualização completas'''
 
 ["update.summary"]
-source = "62b713eea44a1d7c"
-text = "• Continente de fantasia e forma: novo tipo de mundo Continente de fantasia, controle deslizante Forma de fantasia e ferramenta no editor para criar continentes.\n• Camadas e terras ermas no editor: mova, redimensione, reordene e mescle camadas, além de pintar terras ermas intransponíveis.\n• Nomes e recursos personalizados: use suas próprias listas de nomes, marque matérias-primas ou renomeie lugares em mundos prontos, agrupe recursos por família e ative todos os recursos mundiais.\n• África, mares e Linux: reinos africanos opcionais preservados (Etiópia, Quíloa, Mali), ligações costeiras mais firmes com Ásia e Ibéria, células marítimas mais suaves, rascunhos progressivos, AppImage/AUR nativo no Linux e menor pico de memória."
+source = "13326fb3519806e6"
+text = "• Continente de fantasia e forma: novo tipo de mundo Continente de fantasia, controle deslizante Forma de fantasia e ferramenta no editor para criar continentes.\n• Camadas e terras ermas no editor: mova, redimensione, reordene e mescle camadas, além de pintar terras ermas intransponíveis.\n• Nomes e recursos personalizados: use suas próprias listas de nomes, marque matérias-primas ou renomeie lugares em mundos prontos, agrupe recursos por família e ative todos os recursos mundiais.\n• África, mares e Linux: reinos africanos opcionais preservados (Etiópia, Quíloa, Mali), ligações costeiras mais firmes com Ásia e Ibéria, células marítimas mais suaves, rascunhos progressivos, AppImage/AUR nativo no Linux e menor pico de memória.\n• Novos inícios e geografia: gere um mundo para o cenário de 1444, exija uma travessia militar pelo estreito ibérico e explore cadeias montanhosas intransponíveis mais longas. Verificado no EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

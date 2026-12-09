@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Notes de version détaillées'''
 
 ["update.summary"]
-source = "62b713eea44a1d7c"
-text = "• Continent et forme de fantasy : nouveau type de monde Continent de fantasy, curseur Forme de fantasy et outil d’invention de continents dans l’éditeur.\n• Calques et terres désolées : déplacez, redimensionnez, réordonnez et fusionnez les calques, et peignez des terres désolées infranchissables.\n• Noms et ressources personnalisés : fournissez vos propres listes de noms, peignez des matières premières ou renommez des lieux sur les mondes terminés, regroupez les ressources par famille et activez toutes les ressources du monde.\n• Afrique, mers et Linux : royaumes africains préservés en option (Éthiopie, Kilwa, Mali), jonctions côtières resserrées vers l’Asie et l’Ibérie, cellules maritimes lissées, esquisses progressives, prise en charge native AppImage/AUR sous Linux et pic mémoire réduit."
+source = "13326fb3519806e6"
+text = "• Continent et forme de fantasy : nouveau type de monde Continent de fantasy, curseur Forme de fantasy et outil d’invention de continents dans l’éditeur.\n• Calques et terres désolées : déplacez, redimensionnez, réordonnez et fusionnez les calques, et peignez des terres désolées infranchissables.\n• Noms et ressources personnalisés : fournissez vos propres listes de noms, peignez des matières premières ou renommez des lieux sur les mondes terminés, regroupez les ressources par famille et activez toutes les ressources du monde.\n• Afrique, mers et Linux : royaumes africains préservés en option (Éthiopie, Kilwa, Mali), jonctions côtières resserrées vers l’Asie et l’Ibérie, cellules maritimes lissées, esquisses progressives, prise en charge native AppImage/AUR sous Linux et pic mémoire réduit.\n• Nouveaux départs et nouvelle géographie : générez un monde pour le scénario de 1444, imposez un passage pour les armées à travers le détroit ibérique et explorez des crêtes infranchissables plus longues. Vérifié sur EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

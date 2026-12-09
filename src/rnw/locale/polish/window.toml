@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Szczegółowa lista zmian'''
 
 ["update.summary"]
-source = "62b713eea44a1d7c"
-text = "• Kontynent fantasy i kształt fantasy: nowy typ świata Kontynent fantasy, suwak Kształt fantasy oraz narzędzie w edytorze do tworzenia własnych kontynentów.\n• Warstwy i pustkowia w edytorze: przesuwanie, skalowanie, zmiana kolejności i łączenie warstw oraz malowanie nieprzejezdnych pustkowi.\n• Własne nazwy i surowce: własne listy nazw miejsc, malowanie surowców i zmiana nazw w gotowych światach, grupowanie surowców według rodzin oraz przełącznik Wszystkich surowców świata.\n• Afryka, morza i Linux: opcjonalne zachowanie Etiopii, Kilwy i Mali, ściślejsze połączenia lądowe z Azją i Iberią, gładsze komórki morskie, stopniowe szkice, natywny pakiet AppImage/AUR dla Linuksa oraz mniejsze zużycie pamięci."
+source = "13326fb3519806e6"
+text = "• Kontynent fantasy i kształt fantasy: nowy typ świata Kontynent fantasy, suwak Kształt fantasy oraz narzędzie w edytorze do tworzenia własnych kontynentów.\n• Warstwy i pustkowia w edytorze: przesuwanie, skalowanie, zmiana kolejności i łączenie warstw oraz malowanie nieprzejezdnych pustkowi.\n• Własne nazwy i surowce: własne listy nazw miejsc, malowanie surowców i zmiana nazw w gotowych światach, grupowanie surowców według rodzin oraz przełącznik Wszystkich surowców świata.\n• Afryka, morza i Linux: opcjonalne zachowanie Etiopii, Kilwy i Mali, ściślejsze połączenia lądowe z Azją i Iberią, gładsze komórki morskie, stopniowe szkice, natywny pakiet AppImage/AUR dla Linuksa oraz mniejsze zużycie pamięci.\n• Nowe początki i geografia: wygeneruj świat dla scenariusza z 1444 roku, wymuś przeprawę wojskową przez cieśninę przy Iberii i odkrywaj dłuższe nieprzekraczalne grzbiety górskie. Sprawdzono w EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

@@ -1,6 +1,6 @@
 # Documentation
 
-RNW **1.3.0** (epoch 64) is the latest release, and **`main` (`1.4.0` dev, pending epoch 65)** is active development targeting official **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Most patches in the 1.4 branch work without a generator update.
+RNW **1.3.0** (epoch 64) is the latest release, and **`main` (1.4.0 release candidate, epoch 65)** targets official **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Most patches in the 1.4 branch work without a generator update.
 Earlier releases: RNW 1.2.2 (epoch 63, shipped 2026-11-11 for EU5 1.4.7).
 Continue each generated map's campaign on the exact EU5 version used to create it.
 Start with [AGENTS.md](../AGENTS.md) for engineering invariants and
@@ -17,7 +17,7 @@ guidance from the historical record; an old unchecked box is not a current task.
 | [Product specification](product-spec.md) | Shipping player journey and engineering requirements |
 | [Architecture](architecture.md) | Current pipeline, module map and invariants |
 | [Capability overview](feasibility.md) | Implemented T3 route and boundaries of the product |
-| [Roadmap](roadmap.md) | Released scope, active 1.4.0 work and future directions |
+| [Roadmap](roadmap.md) | Released scope, 1.4.0 candidate scope and future directions |
 | [1.2.0 plan](history-plan.md) | Accepted design record, decisions, phases and criteria for history and geopolitics (shipped in 1.2.0) |
 | [Continent generation plan](continent-generation-plan.md) | Optional America, Africa and Oceania worlds in 1.3.0: player choices, architecture, measurements and acceptance order |
 | [Fantasy land plan](fantasy-land-plan.md) | Generative flow-matching cascade trained on curated fantasy masks for the land editor and per-continent **Fantasy shape** |
@@ -25,7 +25,7 @@ guidance from the historical record; an old unchecked box is not a current task.
 | [Testing](testing.md) | Offline checks, CI, installed-game tests and bounded manual in-game observation |
 | [Release process](release-process.md) | Version/tag/package/publication workflow and permanent hub identity |
 | [Distribution and licences](legal.md) | Accepted distribution boundary, licences and contributor/packaging review criteria |
-| [Changelog](../CHANGELOG.md), [1.3.0 notes](releases/1.3.0.md), [1.2.2 notes](releases/1.2.2.md), [1.2.1 notes](releases/1.2.1.md), [1.2.0 notes](releases/1.2.0.md), [1.1.0 notes](releases/1.1.0.md), [1.0.0 notes](releases/1.0.0.md) | Release history and player-facing release notes |
+| [Changelog](../CHANGELOG.md), [1.4.0 notes](releases/1.4.0.md), [1.3.0 notes](releases/1.3.0.md), [1.2.2 notes](releases/1.2.2.md), [1.2.1 notes](releases/1.2.1.md), [1.2.0 notes](releases/1.2.0.md), [1.1.0 notes](releases/1.1.0.md), [1.0.0 notes](releases/1.0.0.md) | Release history and player-facing release notes |
 
 ## Subsystem references
 

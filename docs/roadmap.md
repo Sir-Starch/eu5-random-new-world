@@ -29,10 +29,9 @@ Steam build 26211608**, including optional Across the Pillars adaptation.
 and the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331)
 were verified and published with checked downloads and hub parity.
 
-## In 1.4.0 development (pending epoch 65)
+## In the 1.4.0 release candidate (epoch 65)
 
-Work currently on `main` targets the next release under pending output epoch **65**
-([ADR 0003](adr/0003-versioning.md); frozen 1.0.0–1.3.0 outputs remain byte-identical):
+The [1.4.0 candidate](releases/1.4.0.md) uses output epoch **65**.
 
 - **1444 — The Dawn of Discovery scenario compatibility:** optional scenario profile reading the
   installed 1444 overhaul mod read-only (`--mod-dir` / World tab **Scenario** selector), anchoring
@@ -250,7 +249,7 @@ Each needs concrete scoping when picked up.
   `location_names`; the installed Spanish file names American locations too. Names
   adapted for the main colonizing languages would be generated at construction and
   translated into every official language. This is the first candidate after 1.2.0.
-- **Custom placement of resources and your own name lists (done in 1.4.0 development):** a
+- **Custom placement of resources and your own name lists (in 1.4.0):** a
   finished world's **Edit** tab marks locations with a raw material and renames places, and the
   World tab takes lists of names for locations, provinces, areas and regions
   ([guide](generator-guide.md#your-own-names), [economy](economy.md#marks-on-single-locations-140-epoch-65)).
@@ -259,12 +258,12 @@ Each needs concrete scoping when picked up.
   tenure partition ([history plan §21.4](history-plan.md#214-unchanged-commitments)).
 - **Renaming generated countries** in the generator, written at construction.
 - **Terrain classes in a drawn land image:** **Paint wastelands** (key 7) and **Invent a fantasy
-  continent** landed in `1.4.0` dev (`epoch 65`); explicit mountain-range painting and similar
+  continent** landed in 1.4.0 (epoch 65); explicit mountain-range painting and similar
   terrain hints remain open if expanded further.
 - **Institutions at the start:** research whether a world mod can seed them.
 - **Curated ready-made worlds:** standalone pre-built worlds on Steam Workshop (such as
   *The Sundered Coil*) are separate Workshop uploads rather than generator code releases.
-- **1444 — The Dawn of Discovery (`done in 1.4.0 dev, epoch 65`):** reads the installed
+- **1444 — The Dawn of Discovery (in 1.4.0, epoch 65):** reads the installed
   [Workshop mod](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699) read-only
   (`--mod-dir` / **Scenario** selector), overlays 1444 countries, pops, markets, and institutions
   outside generated continents across America, Africa, and Oceania, anchors the 300-year prehistory

@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Notas de la versión completas'''
 
 ["update.summary"]
-source = "62b713eea44a1d7c"
-text = "• Continente y forma de fantasía: nuevo tipo de mundo Continente de fantasía, control Forma de fantasía y herramienta en el editor para crear continentes.\n• Capas y tierra yerma en el editor: mueve, redimensiona, reordena y combina capas, y pinta tierras yermas infranqueables.\n• Nombres y recursos personalizados: usa tus propias listas de nombres, marca materias primas o renombra lugares en mundos terminados, agrupa recursos por familia y activa Todos los recursos del mundo.\n• África, mares y Linux: reinos africanos opcionales conservados (Etiopía, Kilwa, Malí), uniones costeras más ajustadas con Asia e Iberia, celdas marinas más suaves, bocetos progresivos, soporte nativo AppImage/AUR en Linux y menor pico de memoria."
+source = "13326fb3519806e6"
+text = "• Continente y forma de fantasía: nuevo tipo de mundo Continente de fantasía, control Forma de fantasía y herramienta en el editor para crear continentes.\n• Capas y tierra yerma en el editor: mueve, redimensiona, reordena y combina capas, y pinta tierras yermas infranqueables.\n• Nombres y recursos personalizados: usa tus propias listas de nombres, marca materias primas o renombra lugares en mundos terminados, agrupa recursos por familia y activa Todos los recursos del mundo.\n• África, mares y Linux: reinos africanos opcionales conservados (Etiopía, Kilwa, Malí), uniones costeras más ajustadas con Asia e Iberia, celdas marinas más suaves, bocetos progresivos, soporte nativo AppImage/AUR en Linux y menor pico de memoria.\n• Nuevos comienzos y geografía: genera un mundo para el escenario de 1444, exige un paso militar por el estrecho ibérico y explora crestas montañosas infranqueables más largas. Verificado en EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

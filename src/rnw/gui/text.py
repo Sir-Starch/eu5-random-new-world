@@ -1226,7 +1226,9 @@ STRINGS: Final[dict[str, str]] = {
         "resources.\n"
         "• Africa, seas & Linux: optional preserved African realms (Ethiopia, Kilwa, Mali), "
         "tighter shore links to Asia and Iberia, smoother sea cells, progressive sketches, "
-        "native Linux AppImage/AUR support, and lower peak memory."
+        "native Linux AppImage/AUR support, and lower peak memory.\n"
+        "• New starts and geography: generate for the 1444 scenario, require an army crossing "
+        "of the Iberian strait, and explore longer impassable ridges. Verified on EU5 1.4.10."
     ),
     "panes.library": "Toggle library panel",
     "panes.inspector": "Toggle inspector panel",

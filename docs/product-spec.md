@@ -3,14 +3,14 @@
 Random New World generates procedural geography and societies for Europa Universalis V —
 centered on the New World first, with optional generation of Africa and Oceania (1.3.0+) and
 Eurasia in progress — while preserving ungenerated continents as vanilla. The shipped baseline was
-established at 1.0.0–1.3.0; the [roadmap](roadmap.md) separates released scope from active `1.4.0`
-development (pending epoch 65) and future candidates.
+established at 1.0.0–1.3.0; the [roadmap](roadmap.md) separates released scope from the 1.4.0 release
+candidate (epoch 65) and future candidates.
 
 ## Player journey
 
 1. Get the standalone application or subscribe to the Workshop hub. In EU5 use
    **Open in folder** on Random New World and launch **Random New World Generator**.
-2. Choose a start scenario (**Vanilla (1337)**, or **1444 — The Dawn of Discovery** in `1.4.0` dev),
+2. Choose a start scenario (**Vanilla (1337)**, or **1444 — The Dawn of Discovery** in 1.4.0),
    select the continents to generate (America by default; optional Africa and Oceania), pick a
    landmass type and settings for each (or paste a World Code), optionally provide custom place
    names or edit a drawn/generated continent mask in the layered land editor, and watch progress
@@ -21,7 +21,7 @@ development (pending epoch 65) and future candidates.
    using that scenario) and start a new campaign matching the scenario.
    The generator hub itself is not enabled. Keep the world's mod with its saves.
 4. Reuse the code, export a compact world file, paint resource marks / rename places on the **Edit**
-   tab (`1.4.0` dev), or reroll peoples/resources while retaining the land. A different algorithm
+   tab (1.4.0), or reroll peoples/resources while retaining the land. A different algorithm
    epoch or changed game inputs can change regeneration; the application reports the distinction.
 
 See the [guide](generator-guide.md) for operations and
@@ -29,9 +29,9 @@ See the [guide](generator-guide.md) for operations and
 
 ## Shipping scope
 
-- Classic landmass archetypes (*Supercontinent*, *Continents*, *Small Continents*, *Archipelago*, *Scattered Islands*, *The Wall*), **Fantasy continent** / per-continent **Fantasy shape** (`1.4.0` dev, [ADR 0014](adr/0014-fantasy-lands.md)), Random/Total Chaos choices, adjustable geography,
-  continent sketches, layered land editor (with **Invent a fantasy continent** and painted wastelands on `1.4.0` dev), and optional larger ocean canvas. From 1.3.0 America,
-  Africa and Oceania each have a switch, their own presets and settings (plus optional kept African realms `ETH`/`MAL`/`ZAN`, and `MOR` in the 1444 start, on `1.4.0` dev), and make one world
+- Classic landmass archetypes (*Supercontinent*, *Continents*, *Small Continents*, *Archipelago*, *Scattered Islands*, *The Wall*), **Fantasy continent** / per-continent **Fantasy shape** (1.4.0, [ADR 0014](adr/0014-fantasy-lands.md)), Random/Total Chaos choices, adjustable geography,
+  continent sketches, layered land editor (with **Invent a fantasy continent** and painted wastelands on 1.4.0), and optional larger ocean canvas. From 1.3.0 America,
+  Africa and Oceania each have a switch, their own presets and settings (plus optional kept African realms `ETH`/`MAL`/`ZAN`, and `MOR` in the 1444 start, on 1.4.0), and make one world
   and one mod together ([plan](continent-generation-plan.md)).
 - Coherent relief, climate, biomes, rivers and sea geography from shared models.
 - New location hierarchy, native countries and tribes, cultures, religions,

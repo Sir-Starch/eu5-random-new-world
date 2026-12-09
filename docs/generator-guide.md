@@ -8,7 +8,7 @@ unselected continents intact. Each world becomes its own mod that you enable in 
 If you came here from Steam, start with the steps below. The default settings are enough
 for your first world; you can explore the other options whenever you want.
 
-**Current compatibility:** RNW **1.3.0** (epoch 64) and **`1.4.0` dev** (epoch 65 on `main`) target **EU5 1.4.\*** (latest verified: **1.4.10**, Steam build 27086590). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
+**Current compatibility:** RNW **1.3.0** (epoch 64) and the **1.4.0 candidate** (epoch 65) target **EU5 1.4.\*** (latest verified: **1.4.10**, Steam build 27086590). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
 See [known limitations](known-limitations.md) for game updates, saves and mod compatibility.
 
 ## Quick start: from Steam to your first campaign
@@ -75,7 +75,7 @@ generation and library features are available. See
 
 ### Choose a scenario (1337 or 1444)
 
-At the top of **World** (under **Scenario**, in `1.4.0` dev / epoch 65), choose the campaign start the world targets:
+At the top of **World** (under **Scenario**, in 1.4.0 / epoch 65), choose the campaign start the world targets:
 
 - **Vanilla (1337)** generates standard EU5 worlds (1037–1337 prehistory) with any combination of America, Africa, and Oceania.
 - **1444 — The Dawn of Discovery** generates a compatibility layer (1144–1444 prehistory) designed for the [1444 — The Dawn of Discovery](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699) total conversion mod across any combination of America, Africa, and Oceania. Subscribe to and download **1444 — The Dawn of Discovery** before generating (or pass `--mod-dir PATH` on the command line), and keep **1444 — The Dawn of Discovery** enabled **above** your generated RNW world mod in your playset. Selecting this scenario requires algorithm epoch **65** or later.
@@ -96,7 +96,7 @@ Africa includes the game's Egyptian and Sinai locations and the African Atlantic
 islands. The land around the Asian border determines whether a dry crossing exists.
 Oceania includes Australia, New Zealand, New Guinea and Hawaii. The islands the
 game places in Indonesia remain in Asia. All selected continents join one map and
-one 1337 start. A continent's coast can shift when another continent is enabled.
+one start in the chosen scenario. A continent's coast can shift when another continent is enabled.
 
 The continents share open-ocean space, including the waters south of Africa and
 Oceania. The presets still control the land share and arrangement of each
@@ -109,10 +109,12 @@ connection every time. With it off, the continents can be separated by sea.
 and lets the seed add a second one along the Arabian shore. **Keep Mamluks**
 enables both options by default. You can turn either off. African shores can also
 approach Europe closely enough for an army crossing over one navigable strait.
+Choose **Require strait crossing to Iberia** to guarantee an army crossing while
+keeping the strait open to ships.
 
-**Allow a land connection to Iberia (no strait)** (off by default) lets a seed join
+**Allow land bridge to Iberia (no strait)** (off by default) lets a seed join
 Africa to southern Iberia by land where the Strait of Gibraltar is (35 in 100 chance),
-or every world with **Require the land connection to Iberia**. When the bridge is built
+or every world with **Require land bridge to Iberia**. When the bridge is built
 the strait disappears and the Mediterranean has no sea outlet to the Atlantic; if the
 Asian link is also present, it becomes an inland sea. **Keep a sea route around the world**
 (under **The whole world**, on by default for regional worlds) checks after the continents
@@ -672,7 +674,7 @@ Tick **Experimental features** in **Settings** to show options that are not mean
 player. Unticking it hides them and returns them to their defaults.
 
 The first one is the **Algorithm epoch** on the new-world page, beside the seed and the world
-code. It lists the current epoch (the default: **64** in released 1.3.0; pending **65** on `main` / `1.4.0` dev) and the older ones this generator still makes
+code. It lists the current epoch (the default: **64** in released 1.3.0; **65** in the 1.4.0 candidate) and the older ones this generator still makes
 (epoch 63 of release 1.2.2, epoch 62 of release 1.2.1 and epoch 61 of release 1.2.0). Choose an older one to make a
 world as that release made it, for a campaign that continues an old world or to compare two
 algorithms. The world code of such a world names that release, so it also opens in the older
@@ -700,7 +702,9 @@ If you cannot use the window, start the packaged launcher with **`--classic`** i
 From source, use `uv run rnw gui --classic`. The environment variable
 `RNW_WINDOW=classic` also selects it.
 
-The main window uses **WebView2** on Windows and **WebKitGTK 4.1** on Linux. WebView2 is
+The 1.4.0 Linux x86-64 AppImage and the Arch package `eu5-random-new-world-bin` include
+**WebKitGTK 4.1**. The Linux tarball uses the system WebKitGTK 4.1. The main window on
+Windows uses **WebView2**. WebView2 is
 normally available on Windows 11 and current Windows 10 installations. When the required
 web view is missing, the generator opens the classic window automatically. This is
 expected when running the Workshop version through a Proton prefix without WebView2.
@@ -837,7 +841,7 @@ commands. Commands use the normal application data directory unless you set
 stores the recipe; making exactly the same world again also needs the original
 generation algorithm, resolved settings and rolls, and game inputs.
 
-RNW **1.3.0** uses **algorithm epoch 64** (with pending **epoch 65** in `1.4.0` development on `main`); 1.2.2 used **epoch 63**, 1.2.1 **epoch 62**, 1.2.0 **epoch 61**, 1.1.0 **epoch 60** and 1.0.0 **epoch 59**. An epoch identifies a
+RNW **1.4.0** uses **algorithm epoch 65**, and 1.3.0 uses **epoch 64**. RNW 1.2.2 used **epoch 63**, 1.2.1 **epoch 62**, 1.2.0 **epoch 61**, 1.1.0 **epoch 60** and 1.0.0 **epoch 59**. An epoch identifies a
 generation algorithm, so the same code can produce different worlds after an epoch
 change. For development builds, a version number alone is not enough to identify the
 algorithm. Older output is not silently migrated. The [version policy](adr/0003-versioning.md)

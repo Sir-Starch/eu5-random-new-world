@@ -1,6 +1,6 @@
 # Known limitations
 
-These limits apply to **RNW 1.3.0 (epoch 64, released)** and ongoing **`1.4.0` development (epoch 65 on `main`)**. For installation and everyday use, see the
+These limits apply to **RNW 1.3.0 (epoch 64, released)** and the **1.4.0 release candidate (epoch 65)**. For installation and everyday use, see the
 [generator guide](generator-guide.md).
 
 ## Game compatibility and saves
@@ -10,7 +10,7 @@ These limits apply to **RNW 1.3.0 (epoch 64, released)** and ongoing **`1.4.0` d
   compatibility guidance does not migrate an existing map to a different game version.
 - **New campaigns matching the chosen start date only.** A generated map cannot be added to an
   existing campaign. Start a new **1337** campaign by default (or a new **1444** campaign when
-  generated with the **1444 — The Dawn of Discovery** scenario profile on `1.4.0` dev). Keep the
+  generated with the **1444 — The Dawn of Discovery** scenario profile in 1.4.0). Keep the
   exact generated world mod used by each save and continue that campaign on the exact EU5 version
   used to generate its map. Updating the generator does not migrate saves or update their maps. A
   world code or compact `.rnworld` file stores the recipe, not a complete backup: a different
@@ -24,7 +24,7 @@ These limits apply to **RNW 1.3.0 (epoch 64, released)** and ongoing **`1.4.0` d
   arbitrary mod combinations is not guaranteed. Supported mod integrations:
   - **Refined Colonization:** load order **Refined Colonization → generated RNW world mod**.
   - **[Just Goods](https://steamcommunity.com/sharedfiles/filedetails/?id=3785316314):** supported.
-  - **[1444 — The Dawn of Discovery](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699)** (`1.4.0` dev / epoch 65): select the **1444** scenario in the generator (requires 1444 downloaded beforehand or `--mod-dir` on CLI) and keep **1444 — The Dawn of Discovery → generated RNW world mod** in your playset. Generated worlds target the inspected mod setup; major overhaul updates can require refreshing input compatibility checks.
+  - **[1444 — The Dawn of Discovery](https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699)** (1.4.0 / epoch 65): select the **1444** scenario in the generator (requires 1444 downloaded beforehand or `--mod-dir` on CLI) and keep **1444 — The Dawn of Discovery → generated RNW world mod** in your playset. Generated worlds target the inspected mod setup; major overhaul updates can require refreshing input compatibility checks.
   If the New World
   shows Clay everywhere and its climate, vegetation and topography map modes are empty,
   the game has not read the world's location data; see

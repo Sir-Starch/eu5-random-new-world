@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Ayrıntılı yama notları'''
 
 ["update.summary"]
-source = "62b713eea44a1d7c"
-text = "• Fantastik kıta ve biçim: yeni Fantastik kıta dünya türü, Fantastik biçim kaydırıcısı ve düzenleyicide özel kıtalar oluşturan araç.\n• Katmanlar ve boyanan çorak topraklar: katmanları taşıyın, yeniden boyutlandırın, sıralayın, birleştirin ve geçilmez çorak topraklar boyayın.\n• Özel adlar ve kaynaklar: kendi yer adı listelerinizi ekleyin, hazır dünyalarda ham madde boyayın veya yerleri yeniden adlandırın, kaynakları aileye göre gruplayın ve tüm dünya kaynaklarını açıp kapatın.\n• Afrika, denizler ve Linux: isteğe bağlı korunan Afrika devletleri (Etiyopya, Kilva, Mali), Asya ve İberya ile daha sıkı kıyı bağlantıları, daha akıcı deniz hücreleri, aşamalı taslaklar, yerel Linux AppImage/AUR desteği ve daha düşük tepe bellek kullanımı."
+source = "13326fb3519806e6"
+text = "• Fantastik kıta ve biçim: yeni Fantastik kıta dünya türü, Fantastik biçim kaydırıcısı ve düzenleyicide özel kıtalar oluşturan araç.\n• Katmanlar ve boyanan çorak topraklar: katmanları taşıyın, yeniden boyutlandırın, sıralayın, birleştirin ve geçilmez çorak topraklar boyayın.\n• Özel adlar ve kaynaklar: kendi yer adı listelerinizi ekleyin, hazır dünyalarda ham madde boyayın veya yerleri yeniden adlandırın, kaynakları aileye göre gruplayın ve tüm dünya kaynaklarını açıp kapatın.\n• Afrika, denizler ve Linux: isteğe bağlı korunan Afrika devletleri (Etiyopya, Kilva, Mali), Asya ve İberya ile daha sıkı kıyı bağlantıları, daha akıcı deniz hücreleri, aşamalı taslaklar, yerel Linux AppImage/AUR desteği ve daha düşük tepe bellek kullanımı.\n• Yeni başlangıçlar ve coğrafya: 1444 senaryosu için dünya oluşturun, İberya Boğazı’nda ordular için bir geçidi zorunlu kılın ve daha uzun, geçilemeyen dağ sırtlarını keşfedin. EU5 1.4.10 ile doğrulandı."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

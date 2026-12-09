@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.4.0 — 2026-12-09
+
 - **Terrain-driven wastelands and longer impassable ridges (epoch 65).** Each generated
   continent gets its own natural wasteland budget from its relief, climate and vegetation.
   Mountain wastelands cover more high ground and can grow into one impassable location across
@@ -35,6 +37,11 @@
   as seed 1), the Mediterranean shore vote now extends its reach to cover about 140 pre-wasteland
   African cells near the crossing (capped at 1040 px) instead of stopping at a fixed 440 px, so
   Morocco's 86 holdings are not forced into desert.
+
+- **1444 — The Dawn of Discovery scenario (epoch 65).** Generate America, Africa and Oceania
+  for the 1444 start, with simulated prehistory from 1144 to 1444. Select the scenario on the
+  World tab or pass the installed scenario with `--mod-dir`. Load the scenario mod above the
+  generated RNW world in your playset.
 
 - **Keep Morocco in the 1444 start (epoch 65).** Morocco holds nothing in Iberia in **1444 — The
   Dawn of Discovery**, so a generated Africa removed it with no way to say otherwise. **African
