@@ -190,6 +190,79 @@ def test_the_budget_is_met_and_the_polar_cells_come_on_top() -> None:
     assert waste == 70 + int(terrain.polar.sum())
 
 
+def test_adaptive_wasteland_budget_follows_the_ground_climate_and_multiplier() -> None:
+    terrain, settings = _grid()
+    calibration = replace(
+        CALIBRATION,
+        rates={},
+        ground_rates={
+            ("arid", "desert", "dune"): 800_000,
+            ("tropical", "jungle", "mountain"): 500_000,
+        },
+    )
+
+    def budget(climate: str, vegetation: str, ground: str, scale: int) -> object:
+        count = len(terrain.kinds)
+        patch = replace(
+            terrain,
+            climate=(climate,) * count,
+            vegetation=(vegetation,) * count,
+            ground=(ground,) * count,
+        )
+        return plan_wastelands(patch, calibration, replace(settings, scale=scale), seed=42).stats[
+            "budget"
+        ]
+
+    assert budget("tropical", "jungle", "flat", 1000) == 0
+    assert budget("arid", "desert", "flat", 0) == 0
+    assert budget("arid", "desert", "flat", 1000) == 86
+    assert budget("arid", "desert", "flat", 2000) == 173
+    assert budget("tropical", "jungle", "mountain", 1000) == 169
+    assert budget("tropical", "jungle", "mountain", 2000) == 240
+
+
+def test_adaptive_mountain_units_cross_biomes_and_leave_passable_routes() -> None:
+    terrain, settings = _grid()
+    calibration = replace(CALIBRATION, sizes={"mountain": (100_000,)})
+    settings = replace(settings, scale=1000)
+    plan = plan_wastelands(terrain, calibration, settings, seed=42)
+    assert all(plan.topography[cell] == TOPOGRAPHY["mountain"] for cell in plan.attributes)
+    edges: list[tuple[int, int]] = terrain.edges.tolist()
+    assert any(
+        first in plan.attributes
+        and second in plan.attributes
+        and plan.attributes[first] == plan.attributes[second]
+        and terrain.climate[first] != terrain.climate[second]
+        for first, second in edges
+    )
+    assert len(plan.attributes) >= 8
+    assert _reaches_coast(terrain, plan.kinds)
+    again = plan_wastelands(terrain, calibration, settings, seed=42)
+    assert (again.kinds, again.attributes, again.stats) == (plan.kinds, plan.attributes, plan.stats)
+
+
+def test_adaptive_mountain_units_keep_painted_mountains_separate() -> None:
+    terrain, settings = _grid()
+    painted = 6 * WIDTH + 9
+    flags = np.zeros(len(terrain.kinds), dtype=bool)
+    flags[painted] = True
+    plan = plan_wastelands(
+        terrain,
+        replace(CALIBRATION, sizes={"mountain": (100_000,)}),
+        replace(settings, scale=1000, drawn=flags),
+        seed=42,
+    )
+    assert plan.topography[painted] == TOPOGRAPHY["mountain"]
+    neighbors = {
+        second if first == painted else first
+        for first, second in terrain.edges.tolist()
+        if painted in (first, second)
+    }
+    for cell in neighbors:
+        if plan.topography.get(cell) == TOPOGRAPHY["mountain"]:
+            assert plan.attributes[cell] != plan.attributes[painted]
+
+
 def test_the_barrier_counts_in_the_budget_and_stays_wasteland() -> None:
     barrier = {WIDTH * row + 9 for row in range(2, HEIGHT - 2)}
     terrain, plan = _plan(70, barrier=barrier)
@@ -421,6 +494,8 @@ def test_calibration_reads_rates_by_area_and_sizes_by_kind() -> None:
     # oceanic and arctic are one group, so the patch is 300,000 px and each kind covers a sixth
     assert found.rates[("arctic", "forest", "flat")] == 166_666
     assert found.rates[("arctic", "forest", "mountain")] == 166_666
+    assert found.ground_rates[("arctic", "forest", "mountain")] == 333_333
+    assert found.group_ground_rates[("arctic", "mountain")] == 333_333
     assert ("arctic", "forest", "hills") not in found.rates  # not included
     assert ("arid", "desert", "dune") not in found.rates  # a patch too small for a rate
     assert found.sizes["dune"] == (10_000,)
@@ -504,15 +579,22 @@ def _world() -> NewWorld:
     return derive_world(labels, kinds, np.full(labels.shape, 9000, dtype=np.int32))
 
 
-def test_the_plan_reads_the_land_cells_the_world_numbers_first(tmp_path: Path) -> None:
+@pytest.mark.parametrize("algorithm", [epoch.ADAPTIVE_WASTELANDS - 1, epoch.ADAPTIVE_WASTELANDS])
+def test_the_plan_reads_the_land_cells_the_world_numbers_first(
+    tmp_path: Path, algorithm: int
+) -> None:
     game, world = _game(tmp_path), _world()
-    settings = build_settings("continents")
+    settings = build_settings("continents", algorithm=algorithm)
     settings = replace(settings, new_world=replace(settings.new_world, wasteland_permille=500))
     assert settings.algorithm >= epoch.NATURAL_WASTELANDS
     assert _land_count(world) == 11
     got = _wasteland_settings(game, world, settings)
-    # the budget counts every land cell (here 11) by the share of the settings
-    assert got.budget == 5
+    if algorithm < epoch.ADAPTIVE_WASTELANDS:
+        assert got.budget == 5
+        assert got.scale is None
+    else:
+        assert got.budget == 0
+        assert got.scale == 500
     assert got.polar.tolist() == [True] * 4 + [False] * 4 + [True] * 3
     assert not got.barrier.any()
     # the Wall's barrier is read from the world

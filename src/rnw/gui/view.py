@@ -37,6 +37,7 @@ from rnw.gui.text import (
     LANGUAGE_NAMES,
     RELEASE_NOTES_URL,
     TITLE,
+    control_about,
     grouped,
     language,
     table,
@@ -378,7 +379,8 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
     changed = c.changed_values()
     america = continents["america"]
     keeps = america and bool(c.value("new_world.keep_geography"))
-    for control in controls.CONTROLS:
+    for base in controls.CONTROLS:
+        control = base.for_algorithm(c.algorithm)
         if not america or not controls.visible(
             control, c.preset, keeps=keeps, algorithm=c.algorithm
         ):
@@ -387,13 +389,13 @@ def _new(c: Controller, choices: Choices) -> dict[str, object]:
             continue
         value = c.value(control.key)
         default = c.default_value(control.key)
-        values[control.key] = {
-            "shown": control.shown(value),
-            "position": control.position(value),
-            "default": control.shown(default),
-            "default_position": control.position(default),
+        state = {
+            **_value_state(control, value, default),
             "changed": control.key in c.changes,
         }
+        if control.field == "wasteland_permille":
+            state["help"] = control_about(control.key, c.algorithm)
+        values[control.key] = state
     try:
         estimate: int | None = c.estimated_locations()
     except ValueError:
@@ -527,7 +529,7 @@ def _regions(
         settings = c.region_settings(name)
         defaults = c.region_settings(name, defaults=True)
         members = tuple(
-            control
+            control.for_algorithm(c.algorithm)
             for control in controls.regional_controls(name, algorithm=c.algorithm)
             if (control.group != "fantasy" or c.fantasy_offered(name))
             and controls.type_shows(control, settings.preset)
@@ -564,7 +566,7 @@ def _regions(
                         extra=controls.is_extra_resource(control, region=name),
                     ),
                     "label": control_name(c, control),
-                    "help": text(f"control.{control.key}.about")
+                    "help": control_about(control.key, c.algorithm)
                     if control.key in controls.BY_KEY
                     else "",
                 }

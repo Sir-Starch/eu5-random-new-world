@@ -41,7 +41,6 @@ from rnw.fields import box_blur
 from rnw.messages import say
 from rnw.png import COLOR_GRAY, COLOR_RGB, encode_png
 from rnw.relief import FLANK_BLUR, HINT_BLUR, HINT_STEP, ReliefHints
-from rnw.settings import RANGES
 from rnw.topology import label_components
 
 if TYPE_CHECKING:
@@ -95,8 +94,8 @@ KIND_COLORS: Final[tuple[tuple[int, int, int], ...]] = (
 )
 # Which kinds are land: a lake is water, everything else with a ground is land.
 IS_LAND: Final[tuple[bool, ...]] = (False, True, True, True, True, False, True)
-# The most of a drawing's land its wastelands may be: the most the Wasteland setting asks for.
-MAX_WASTELAND_PERMILLE: Final[int] = RANGES["wasteland_permille"][1]
+# The most of a drawing's land its wastelands may be: half of the drawn land.
+MAX_WASTELAND_PERMILLE: Final[int] = 500
 # A pixel is taken for a colour only when it is coloured (the largest channel exceeds the
 # smallest by ``CHROMA_MIN``) and within ``COLOR_TOLERANCE`` of it in RGB; grey is land or sea.
 CHROMA_MIN: Final[int] = 40

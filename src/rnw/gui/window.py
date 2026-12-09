@@ -80,7 +80,7 @@ from rnw.gui.maps import CompareDialog, MapsPanel
 from rnw.gui.name_lists import NameListsBox
 from rnw.gui.preview import PreviewView
 from rnw.gui.queue_list import QueueList
-from rnw.gui.text import LANGUAGE_NAMES, RELEASE_NOTES_URL, TITLE, grouped, text
+from rnw.gui.text import LANGUAGE_NAMES, RELEASE_NOTES_URL, TITLE, control_about, grouped, text
 from rnw.gui.theme import install as install_theme
 from rnw.gui.view import control_name
 from rnw.languages import SOURCE
@@ -579,6 +579,13 @@ class _ControlRow:
         """Show ``value``; mark a value changed from the world type."""
         _ = self.slider.blockSignals(True)  # noqa: FBT003 - Qt's own call
         _ = self.number.blockSignals(True)  # noqa: FBT003 - Qt's own call
+        if self.control.field == "wasteland_permille":
+            algorithm = self.window.controller.algorithm
+            self.control = controls.BY_KEY[self.control.key].for_algorithm(algorithm)
+            self.number.setMaximum(self.control.shown(self.control.high))
+            about = control_about(self.control.key, algorithm)
+            for widget in (self.label, self.slider, self.number):
+                widget.setToolTip(about)
         if self.check is not None:
             _ = self.check.blockSignals(True)  # noqa: FBT003 - Qt synchronization
             self.check.setChecked(bool(value))

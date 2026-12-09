@@ -1747,6 +1747,10 @@ source = "4b415ab1819fb1f6"
 text = '''Ödland'''
 
 ["control.new_world.wasteland_permille.about"]
+source = "d854bf267328e495"
+text = '''Umfang natürlicher Ödlande (100 % ist der Richtwert für dieses Gelände und Klima).'''
+
+["control.new_world.wasteland_permille.legacy_about"]
 source = "ab2f03accd4a9311"
 text = '''Anteil unpassierbarer Ödlande.'''
 

@@ -1747,6 +1747,10 @@ source = "4b415ab1819fb1f6"
 text = '''Tierra yerma'''
 
 ["control.new_world.wasteland_permille.about"]
+source = "d854bf267328e495"
+text = '''Cantidad de tierras yermas naturales (el 100 % es el valor de referencia para este relieve y clima).'''
+
+["control.new_world.wasteland_permille.legacy_about"]
 source = "ab2f03accd4a9311"
 text = '''Proporción de páramo infranqueable.'''
 

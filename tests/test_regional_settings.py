@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+from dataclasses import replace
 from itertools import combinations
 
 import pytest
@@ -159,12 +160,15 @@ def test_a_world_without_realms_is_what_the_previous_release_made(name: str) -> 
         == document
     )
     assert spec_digest(run_spec(17, settings))[:16] == digest
-    # In the current epoch no realm key was added to any region. A world with an Africa section
-    # also gets that epoch's planned state share (issue 15), so only the others stay equal.
+    # No realm key was added to any region. Epoch 65 also changes the wasteland default and,
+    # for worlds with an Africa section, the planned state share (issue 15).
     current = build_settings("continents", changes or {})
     assert all("keep" not in region.document() for region in current.continents.regions)
     if "africa" not in name:
-        assert current.to_json_data() == settings.to_json_data()
+        legacy_wastelands = replace(current.new_world, wasteland_permille=90)
+        assert (
+            replace(current, new_world=legacy_wastelands).to_json_data() == settings.to_json_data()
+        )
 
 
 def test_realms_are_off_by_default_and_an_empty_choice_writes_nothing() -> None:

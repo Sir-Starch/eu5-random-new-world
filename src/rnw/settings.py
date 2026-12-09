@@ -16,9 +16,7 @@ from typing import TYPE_CHECKING, Final, cast
 from rnw import scenarios
 from rnw.african_realms import BY_TAG, REALM_TAGS, offered
 from rnw.epoch import (
-    CURRENT as ALGORITHM,
-)
-from rnw.epoch import (
+    ADAPTIVE_WASTELANDS,
     CUSTOM_WORDS,
     DAWN_OF_DISCOVERY,
     DISPERSED_STATES,
@@ -27,6 +25,9 @@ from rnw.epoch import (
     HABITABLE_AFRICAN_HOLDINGS,
     NATURAL_LINKS,
     REGIONAL_LOCATION_DEFAULTS,
+)
+from rnw.epoch import (
+    CURRENT as ALGORITHM,
 )
 from rnw.rng import RNG_VERSION, check_seed
 
@@ -626,7 +627,7 @@ RANGES: Final[dict[str, tuple[int, int]]] = {
     "window": (0, 1 << 20),
     "min_sea_cell_px": (1, 100_000),
     "max_lake_px": (1, 1_000_000),
-    "wasteland_permille": (0, 500),
+    "wasteland_permille": (0, 2000),
     "province_size": (1, 32),
     "ocean_band_px": (0, 8192),
     "expand_oceans": (0, 1),
@@ -869,6 +870,8 @@ _REGIONAL_LOCATION_PX: Final[dict[str, int]] = {
 for _name, _spacing in _AMERICAN_LOCATION_PX.items():
     _preset = PRESETS[_name]
     PRESETS[_name] = replace(_preset, new_world=replace(_preset.new_world, location_px=_spacing))
+for _name, _preset in PRESETS.items():
+    PRESETS[_name] = replace(_preset, new_world=replace(_preset.new_world, wasteland_permille=1000))
 
 
 # The epoch from which a world type is made; the others are as old as the epochs.
@@ -889,6 +892,8 @@ def preset_settings(preset: str, *, algorithm: int = ALGORITHM, composed: bool =
         # America has less land when the continents share the oceans.
         spacing = _regional_location_px("america", preset, "continents")
         settings = replace(settings, new_world=replace(settings.new_world, location_px=spacing))
+    if algorithm < ADAPTIVE_WASTELANDS:
+        settings = replace(settings, new_world=replace(settings.new_world, wasteland_permille=90))
     return settings if settings.algorithm == algorithm else replace(settings, algorithm=algorithm)
 
 
@@ -945,6 +950,19 @@ def _checked_window(value: object) -> tuple[int, int, int, int]:
         message = "Setting window must be [x0, y0, x1, y1] with x0 < x1 and y0 < y1"
         raise SettingsError(message)
     return (items[0], items[1], items[2], items[3])
+
+
+LEGACY_WASTELAND_MAX: Final[int] = 500
+
+
+def _check_wasteland(settings: NewWorldSettings, algorithm: int) -> None:
+    # Older epochs store a share of land, with a historical ceiling of 50%.
+    if algorithm < ADAPTIVE_WASTELANDS and settings.wasteland_permille > LEGACY_WASTELAND_MAX:
+        message = (
+            f"Setting wasteland_permille must be in [0, {LEGACY_WASTELAND_MAX}]: "
+            f"{settings.wasteland_permille}"
+        )
+        raise SettingsError(message)
 
 
 def _merge[
@@ -1006,6 +1024,7 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
         f"{key} geography",
         fields_.get("new_world", {}),
     )
+    _check_wasteland(land, algorithm)
     if (
         land.expand_oceans
         or land.landform
@@ -1249,6 +1268,7 @@ def build_settings(
         message = "Setting old_world_columns must leave at least half of the canvas"
         raise SettingsError(message)
     new_world = _merge(base.new_world, "new_world", data.get("new_world", {}))
+    _check_wasteland(new_world, algorithm)
     if new_world.world_resources and algorithm < EXTRA_RESOURCES:
         message = (
             f"Adding missing world resources needs algorithm epoch {EXTRA_RESOURCES} or later, "

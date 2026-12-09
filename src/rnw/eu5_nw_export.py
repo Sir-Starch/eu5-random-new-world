@@ -789,10 +789,19 @@ def _wasteland_settings(
     return wasteland_settings(
         biome_rules(_read(game_dir, BIOME_DEFINITIONS)),
         material_counts(_read(game_dir, TERRAIN_MATERIALS)),
-        budget=count * settings.new_world.wasteland_permille // 1000,
+        budget=(
+            count * settings.new_world.wasteland_permille // 1000
+            if settings.algorithm < epoch.ADAPTIVE_WASTELANDS
+            else 0
+        ),
         polar=polar,
         barrier=barrier,
         drawn=_drawn_wastelands(drawing, world, count, settings.algorithm),
+        scale=(
+            settings.new_world.wasteland_permille
+            if settings.algorithm >= epoch.ADAPTIVE_WASTELANDS
+            else None
+        ),
     )
 
 
@@ -1051,10 +1060,19 @@ def composed_land_character(  # noqa: PLR0913 - common map, calibration and inde
                 wasteland_settings(
                     rules,
                     materials,
-                    budget=land * parameters.wasteland_permille // 1000,
+                    budget=(
+                        land * parameters.wasteland_permille // 1000
+                        if algorithm < epoch.ADAPTIVE_WASTELANDS
+                        else 0
+                    ),
                     polar=polar[first : first + land],
                     barrier=barrier,
                     drawn=_drawn_wastelands((drawings or {}).get(name), local, land, algorithm),
+                    scale=(
+                        parameters.wasteland_permille
+                        if algorithm >= epoch.ADAPTIVE_WASTELANDS
+                        else None
+                    ),
                 ),
                 land_connection=frozenset(local.land_link.tolist()),
             ),

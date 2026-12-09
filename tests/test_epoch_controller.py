@@ -8,6 +8,7 @@ from typing import TYPE_CHECKING, cast
 from rnw import __version__, epoch, fantasy_shape
 from rnw.app import library, preferences
 from rnw.app.worldcode import decode, encode, new_code
+from rnw.gui.bridge import Bridge
 from rnw.gui.controller import Controller, Phase
 from rnw.gui.text import text
 from tests.test_controller import (
@@ -50,7 +51,8 @@ def _noting(fake_export: Exporter, asked: list[int]) -> Exporter:
         cache_dir: Path | None = None,
         customs: Customs | None = None,
     ) -> dict[str, object]:
-        algorithm = cast("Settings", settings).algorithm
+        resolved = cast("Settings", settings)
+        algorithm = resolved.algorithm
         asked.append(algorithm)
         report = fake_export(
             game_dir,
@@ -71,6 +73,7 @@ def _noting(fake_export: Exporter, asked: list[int]) -> Exporter:
         )
         record = dict(cast("dict[str, object]", report["record"]))
         record["algorithm"] = algorithm
+        record["settings"] = resolved.to_json_data()
         return {**report, "record": record}
 
     return export
@@ -103,6 +106,32 @@ def test_the_features_are_off_until_ticked_and_the_choice_is_remembered(
     assert controller.algorithms() == epoch.selectable()
     controller.set_experimental(False)
     assert not preferences.load(controller.data).experimental
+
+
+def test_wasteland_slider_changes_units_for_america_and_regions(
+    tmp_path: Path, fake_export: Exporter
+) -> None:
+    controller = _controller(tmp_path, fake_export)
+    bridge = Bridge(controller)
+    key = "new_world.wasteland_permille"
+    controller.set_continent("africa", enabled=True)
+    bridge.set_position({"key": key, "position": 1000})
+    bridge.set_region_position({"region": "africa", "key": key, "position": 1000})
+    assert controller.value(key) == 2000
+    assert controller.region_settings("africa").new_world.wasteland_permille == 2000
+
+    controller.set_experimental(True)
+    assert controller.set_algorithm(epoch.ADAPTIVE_WASTELANDS - 1) is None
+    assert controller.value(key) == 90
+    assert controller.region_settings("africa").new_world.wasteland_permille == 90
+    bridge.set_position({"key": key, "position": 1000})
+    bridge.set_region_position({"region": "africa", "key": key, "position": 1000})
+    assert controller.value(key) == 200
+    assert controller.region_settings("africa").new_world.wasteland_permille == 200
+
+    controller.set_experimental(False)
+    assert controller.value(key) == 1000
+    assert controller.region_settings("africa").new_world.wasteland_permille == 1000
 
 
 def test_the_choices_list_every_selectable_epoch_newest_first_with_its_release(

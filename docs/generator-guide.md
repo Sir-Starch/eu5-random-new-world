@@ -269,8 +269,9 @@ spans climates the game draws differently, each part as large as the game's own 
 wasteland (a tundra the size of a Sahara at the end of a desert), is it two locations, one of each. Land your
 wasteland cuts off from every coast becomes part of it (the check says how much), and two areas
 painted apart stay apart. A stroke thinner than a location is joined into one along its line. The
-painted wastelands count towards the **Wasteland** share: the generator plans only the rest of it
-elsewhere, and with the share at 0 there are only yours. At most half of the land may be wasteland.
+generator plans natural wastelands from the climate and terrain of the remaining land. Set
+**Wasteland** to 0% to turn off natural wasteland placement or leave it at 100% for that land's
+default. At most half of the land in the drawing may be painted as wasteland.
 
 The generator checks the drawing as you paint and says what it will do: land in the hatched
 coast margin or outside the area is dropped, pieces smaller than the smallest island are removed,

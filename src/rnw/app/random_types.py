@@ -95,7 +95,7 @@ def _advanced_changes(
     pool = controls.ADVANCED if world_resources else controls.NATIVE_ADVANCED
     for _ in range(ATTEMPTS):
         values = {
-            control.key: control.value_at(rng.randint(0, controls.STEPS))
+            control.key: control.for_algorithm(algorithm).value_at(rng.randint(0, controls.STEPS))
             for control in pool
             # a fantasy land is the player's choice, never a random draw's (it takes half a minute)
             if (control.group not in {"wall", "omerika"} or control.group == _own_group(preset))

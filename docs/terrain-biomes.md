@@ -203,7 +203,7 @@ the construction is [INFERRED] from those measurements, not a copy of Paradox's 
    1.07, mountains 0.99, dunes 0.94, hills 0.33): 21 % of the game's wastelands (23.5 % of the
    Old World's locations, 27.7 % of its wasteland area) touch the sea, as a fifth of its land does,
    but the kinds differ.
-2. **Quotas.** The world's budget (land cells × the wasteland share, as before) is divided between
+2. **Quotas.** In epoch 64, the world's budget (land cells × the wasteland share) is divided between
    the (climate, vegetation, kind) classes in proportion to rate × the patch's area in the world, by
    exact capped water-filling (`fractions.Fraction`, a class never takes more than 80 % of what it
    can hold in the first round) and rounded by systematic sampling, so the sum is exact. A class
@@ -274,11 +274,39 @@ at 200 ‰ 12 % and at 500 ‰ 14 %. The composition follows the vanilla rates p
 shaped by the generated relief, which has few smooth high cells, so plateaus are rarer than in the
 game.
 
-**Limits.** At the highest **Wasteland** the world holds a few per cent fewer wastelands than
+**Epoch 64 limits.** At the highest **Wasteland** the world holds a few per cent fewer wastelands than
 asked (bench, same inputs: 200 ‰ 11 of 1,297 cells short; 500 ‰ 106 of 3,243), because every passable
 location must still reach a coast; the stats record `shortfall`. A mountain range painted in a land
 image is high ground, which the plan favours for mountain wastelands, but it is not made impassable
 throughout. To make land impassable, paint it as wasteland (below).
+
+### Adaptive wastelands and mountain ranges (1.4.0 / epoch 65)
+
+Each generated continent sets its own natural wasteland budget (`epoch.ADAPTIVE_WASTELANDS`).
+The planner estimates a share for each eligible cell from the area of its ground type within
+its climate and vegetation patch. A mountain wasteland draws from the mountain area of that
+patch. Dunes and flat wastelands share the flat-ground area. Sparse mountain samples can use
+the rate from the same climate group across vegetation types. Rates for other kinds are scaled
+down to account for the difference between vanilla's large impassable areas and the number of
+locations they occupy. Mountain rates with vanilla precedent are raised toward the upper bound.
+
+**Wasteland** scales these estimates from 0 to 200%, with 100% as the default. Each cell
+contributes at most one to the budget. A class that runs out of eligible cells reports a shortfall.
+Painted wastelands, the Wall's barrier, polar edges and land already cut off by fixed wastelands
+are handled before natural planning. At 0% only these fixed or enclosed wastelands remain.
+
+Mountain seeds favor the highest, roughest eligible ground. One range can grow through several
+climates and vegetations and receive one biome based on the area of its cells. This lets connected
+cells become one impassable location at export. Ranges still draw their sizes from vanilla and
+can include single-cell locations. Each addition must leave all remaining passable land connected
+to a coast or to retained land. A natural range also keeps a distinct biome from any adjacent
+painted wasteland of the same topography, so the two remain separate locations.
+
+[V-EXEC, EU5 1.4.10 / build 27086590] Two complete **Continents** exports with seed 42 and
+the same 598 mountain cells yielded 94 mountain wasteland cells before the change and 405
+with the adaptive default. The largest connected mountain wasteland of one biome grew from
+7 to 58 cells. Single-cell mountain units fell from 23 to 8. The natural wasteland plan used
+455 of 5,061 land cells before the change and 744 with the adaptive default.
 
 ### Drawn wastelands (1.4.0 / epoch 65)
 
@@ -323,11 +351,10 @@ reads them, and it decides their biome and keeps each one a single location wher
    biome is written (`WastelandPlanError`). One location has one biome, so the minority climates
    and grounds of a merged zone take the majority's (a flat desert edge of a desert plateau is
    plateau).
-5. **Budget.** The drawn cells, not at a polar edge, count in the world's wasteland budget, like the
-   Wall's barrier; the plan places the rest naturally, and none of its units touches a drawn one of
-   the same attributes. A drawing whose wastelands fill the budget leaves no natural wastelands
-   elsewhere on that land. A drawing whose wastelands exceed the highest **Wasteland** share of its land
-   (500 ‰) is refused (`mask.wastelands`, and the editor's `wastelands` refusal).
+5. **Budget.** The plan sets the drawn cells aside before estimating the natural budget from the
+   remaining terrain. Natural units keep separate attributes wherever they touch a drawn unit
+   of the same topography. The editor accepts up to half of a drawing's land as painted
+   wasteland (`mask.wastelands`, and the editor's `wastelands` refusal).
 
 There is no ceiling on the size of a location made this way. The administrative partition contracts
 every wasteland unit into one node and divides by nodes, not pixels (`hierarchy.py`), and a polar

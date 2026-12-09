@@ -1747,6 +1747,10 @@ source = "4b415ab1819fb1f6"
 text = '''不毛地帯'''
 
 ["control.new_world.wasteland_permille.about"]
+source = "d854bf267328e495"
+text = '''自然の不毛地帯の量（100%はこの地形と気候での基準値）。'''
+
+["control.new_world.wasteland_permille.legacy_about"]
 source = "ab2f03accd4a9311"
 text = '''通行不可の荒地の割合。'''
 

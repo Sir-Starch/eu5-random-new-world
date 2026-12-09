@@ -83,7 +83,8 @@ class FakeExport:
                 if held:
                     output.mkdir(parents=True, exist_ok=True)
                     _ = (output / name).write_bytes(held.dump())
-        algorithm = cast("Settings", settings).algorithm
+        resolved = cast("Settings", settings)
+        algorithm = resolved.algorithm
         self.algorithms.append(algorithm)
         self.calls.append((seed, world_code))
         self.labels.append(world_label)
@@ -109,6 +110,7 @@ class FakeExport:
         )
         made = dict(cast("dict[str, object]", record["record"]))
         made["algorithm"] = algorithm
+        made["settings"] = resolved.to_json_data()
         return {
             "status": "NOT GAME VALIDATED",
             "canvas": {},

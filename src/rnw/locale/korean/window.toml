@@ -1747,6 +1747,10 @@ source = "4b415ab1819fb1f6"
 text = '''황무지'''
 
 ["control.new_world.wasteland_permille.about"]
+source = "d854bf267328e495"
+text = '''자연 황무지의 양 (100%는 이 지형과 기후의 기준값).'''
+
+["control.new_world.wasteland_permille.legacy_about"]
 source = "ab2f03accd4a9311"
 text = '''지나갈 수 없는 황무지 비율.'''
 

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import pytest
 
+from rnw import epoch
 from rnw.app import controls
 from rnw.gui.text import STRINGS
 from rnw.settings import PRESETS, RANGES, WORLD_TYPES, build_settings
@@ -29,6 +30,17 @@ def test_state_land_control_offers_a_sixty_percent_target() -> None:
     assert control.high == 600
     assert control.shown(control.high) == 60
     assert control.stored(60) == control.high
+
+
+def test_wasteland_slider_uses_the_range_and_default_of_its_epoch() -> None:
+    control = controls.BY_KEY["new_world.wasteland_permille"]
+    for algorithm, end, default in (
+        (epoch.ADAPTIVE_WASTELANDS - 1, 20, 9),
+        (epoch.CURRENT, 200, 100),
+    ):
+        knob = control.for_algorithm(algorithm)
+        assert knob.shown(knob.value_at(controls.STEPS)) == end
+        assert knob.shown(knob.default("continents", algorithm=algorithm)) == default
 
 
 def test_peasant_mix_control_is_bounded_and_defaults_to_the_existing_output() -> None:

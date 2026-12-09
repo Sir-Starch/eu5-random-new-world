@@ -1747,6 +1747,10 @@ source = "4b415ab1819fb1f6"
 text = '''Çorak topraklar'''
 
 ["control.new_world.wasteland_permille.about"]
+source = "d854bf267328e495"
+text = '''Doğal çorak toprak miktarı (%100, bu arazi ve iklim için temel değerdir).'''
+
+["control.new_world.wasteland_permille.legacy_about"]
 source = "ab2f03accd4a9311"
 text = '''Geçit vermez çorak toprak oranı.'''
 

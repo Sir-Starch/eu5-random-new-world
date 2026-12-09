@@ -1747,6 +1747,10 @@ source = "4b415ab1819fb1f6"
 text = '''Terres désolées'''
 
 ["control.new_world.wasteland_permille.about"]
+source = "d854bf267328e495"
+text = '''Quantité de terres désolées naturelles (100 % correspond à la valeur de référence pour ce relief et ce climat).'''
+
+["control.new_world.wasteland_permille.legacy_about"]
 source = "ab2f03accd4a9311"
 text = '''Part de terres impraticables.'''
 

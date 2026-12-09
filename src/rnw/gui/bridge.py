@@ -306,7 +306,9 @@ class Bridge:
         if control is None:
             message = f"Unknown setting {key!r}"
             raise BridgeError(message)
-        self.controller.set_value(key, control.value_at(_int(params, "position")))
+        self.controller.set_value(
+            key, control.for_algorithm(self.controller.algorithm).value_at(_int(params, "position"))
+        )
 
     def set_region_value(self, params: Params) -> None:
         from rnw.app import controls  # noqa: PLC0415 - deferred along with the other controls
@@ -323,7 +325,9 @@ class Bridge:
         key = _str(params, "key")
         control = controls.REGION_BY_KEY.get(key)
         if control is not None:
-            value = control.value_at(_int(params, "position"))
+            value = control.for_algorithm(self.controller.algorithm).value_at(
+                _int(params, "position")
+            )
             self.controller.set_region_value(_str(params, "region"), key, value)
 
     def set_install(self, params: Params) -> None:

@@ -777,6 +777,7 @@ class Controller:
             or control not in controls.regional_controls(region, algorithm=self.algorithm)
         ):
             return
+        control = control.for_algorithm(self.algorithm)
         raw = self._continent_document().get(region)
         previous = (
             cast("dict[str, object]", raw).get(control.section) if isinstance(raw, dict) else None
@@ -969,7 +970,14 @@ class Controller:
         except WorldCodeError as error:
             return explain(error)
         shown, other = controls.flat(code.resolved_changes())
-        outside = [key for key, number in shown.items() if not controls.BY_KEY[key].allows(number)]
+        algorithm = (
+            epoch.epoch_of(code.generator) if reproduces(code, self.algorithms()) else epoch.CURRENT
+        )
+        outside = [
+            key
+            for key, number in shown.items()
+            if not controls.BY_KEY[key].for_algorithm(algorithm).allows(number)
+        ]
         if code.preset not in WORLD_TYPES or outside:
             names = ", ".join(text(f"control.{key}") for key in outside) or code.preset
             return text("outside_range", names=names)
@@ -1084,7 +1092,7 @@ class Controller:
 
     def set_value(self, key: str, number: int) -> None:
         """Change one setting, kept inside its playable range."""
-        control = controls.BY_KEY[key]
+        control = controls.BY_KEY[key].for_algorithm(self.algorithm)
         number = min(control.high, max(control.low, number))
         if key == "new_world.world_resources":
             self._set_world_resources(number)
@@ -1236,8 +1244,9 @@ class Controller:
         epoch again."""
         self.preferences = replace(self.preferences, experimental=on)
         preferences.save(self.data, self.preferences)
-        if not on:
-            self.algorithm = epoch.CURRENT
+        if not on and self.algorithm != epoch.CURRENT:
+            _ = self.set_algorithm(epoch.CURRENT)
+            return
         self._changed()
 
     def set_algorithm(self, number: int) -> str | None:
@@ -1246,6 +1255,10 @@ class Controller:
             first, last = epoch.OLDEST_SELECTABLE, epoch.CURRENT
             return text("epoch.unavailable", epoch=number, first=first, last=last)
         if number != self.algorithm:
+            if (self.algorithm >= epoch.ADAPTIVE_WASTELANDS) != (
+                number >= epoch.ADAPTIVE_WASTELANDS
+            ):
+                self._drop_wasteland_changes()
             if number < epoch.FANTASY_LANDS:
                 # while the fantasy lands' epoch still reads them
                 self._drop_fantasy()
@@ -1264,6 +1277,27 @@ class Controller:
                 _ = self.changes.pop("new_world.scenario", None)
             self._changed()
         return None
+
+    def _drop_wasteland_changes(self) -> None:
+        """The wasteland setting uses different units across the adaptive planner boundary."""
+        _ = self.changes.pop("new_world.wasteland_permille", None)
+        raw = self._continent_document()
+        for holder in (raw, self._regional_drafts):
+            for key, configured in holder.items():
+                if not isinstance(configured, dict):
+                    continue
+                region = dict(cast("dict[str, object]", configured))
+                world = region.get("new_world")
+                if isinstance(world, dict) and "wasteland_permille" in world:
+                    values = dict(cast("dict[str, object]", world))
+                    _ = values.pop("wasteland_permille")
+                    if values:
+                        region["new_world"] = values
+                    else:
+                        _ = region.pop("new_world")
+                    holder[key] = region or True
+        if raw:
+            self.other_changes["continents"] = raw
 
     def _drop_fantasy(self) -> None:
         """An epoch before the fantasy lands: the Fantasy world type becomes Continents and the
@@ -1445,10 +1479,17 @@ class Controller:
         shown, other = controls.flat(code.resolved_changes())
         self.mode, self.preset = None, code.preset
         self._use_origin(code)
-        self.changes = {k: v for k, v in shown.items() if controls.BY_KEY[k].allows(v)}
+        self.changes = {
+            k: v
+            for k, v in shown.items()
+            if controls.BY_KEY[k].for_algorithm(self.algorithm).allows(v)
+        }
         # A new seed is another land: the name lists come along, the marks and renames do not.
         self._take_customs(code, other, keep_edits=False, world=world)
         self.other_changes = other
+        source = self.world_epoch(world) or epoch.epoch_of(code.generator)
+        if (source >= epoch.ADAPTIVE_WASTELANDS) != (self.algorithm >= epoch.ADAPTIVE_WASTELANDS):
+            self._drop_wasteland_changes()
         _ = self.other_changes.pop("rolls", None)
         self.land_mask = library.land_mask(self.data, world)
         self.regional_masks = library.regional_masks(self.data, world)
@@ -1508,7 +1549,11 @@ class Controller:
         # A version is made by the epoch that made the world, which ``version_problem`` allowed.
         self.algorithm = self.world_epoch(world) or epoch.CURRENT
         self._use_origin(code)
-        self.changes = {k: v for k, v in shown.items() if controls.BY_KEY[k].allows(v)}
+        self.changes = {
+            k: v
+            for k, v in shown.items()
+            if controls.BY_KEY[k].for_algorithm(self.algorithm).allows(v)
+        }
         notices: list[str] = []
         self._take_customs(code, other, keep_edits=True, world=world, notices=notices)
         self.other_changes = other

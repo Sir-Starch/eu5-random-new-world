@@ -17,7 +17,13 @@ from dataclasses import dataclass, replace
 from typing import Final, cast
 
 from rnw import fantasy_shape
-from rnw.epoch import CURRENT, DAWN_OF_DISCOVERY, EXTRA_RESOURCES, FANTASY_LANDS
+from rnw.epoch import (
+    ADAPTIVE_WASTELANDS,
+    CURRENT,
+    DAWN_OF_DISCOVERY,
+    EXTRA_RESOURCES,
+    FANTASY_LANDS,
+)
 from rnw.scenarios import BY_CODE
 from rnw.settings import (
     ALL_RESOURCE_FIELDS,
@@ -101,6 +107,12 @@ class Control:
         """Whether ``value`` lies in the playable range."""
         return self.low <= value <= self.high
 
+    def for_algorithm(self, algorithm: int) -> Control:
+        """A wasteland share and a wasteland multiplier have different limits."""
+        if self.field == "wasteland_permille" and algorithm < ADAPTIVE_WASTELANDS:
+            return replace(self, high=200)
+        return self
+
     def position(self, value: int) -> int:
         """Where ``value`` sits on a slider of ``STEPS``."""
         value = min(self.high, max(self.low, value))
@@ -160,7 +172,7 @@ CONTROLS: Final[tuple[Control, ...]] = (
     Control("new_world.persistence_permille", "land", 400, 650, factor=1000, decimals=2),
     Control("new_world.octaves", "land", 5, 8),
     Control("new_world.max_lake_px", "land", 1000, 60_000, logarithmic=True, unit="px"),
-    Control("new_world.wasteland_permille", "land", 0, 200, factor=10, decimals=1, unit="percent"),
+    Control("new_world.wasteland_permille", "land", 0, 2000, factor=10, decimals=1, unit="percent"),
     Control("new_world.location_px", "map", 40, 90, unit="px"),
     Control("new_world.sea_zone_px", "map", 80, 240, unit="px"),
     Control("new_world.province_size", "map", 3, 10),

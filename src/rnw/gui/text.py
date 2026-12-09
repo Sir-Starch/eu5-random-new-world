@@ -13,7 +13,7 @@ import locale
 from functools import cache
 from typing import Final
 
-from rnw import __version__, history_presenter, translations
+from rnw import __version__, epoch, history_presenter, translations
 from rnw.gui.phases import PHASES
 from rnw.languages import SOURCE
 from rnw.messages import MESSAGES, Said
@@ -693,7 +693,10 @@ STRINGS: Final[dict[str, str]] = {
         "Maximum lake size. Large enclosed basins can form inland seas."
     ),
     "control.new_world.wasteland_permille": "Wasteland",
-    "control.new_world.wasteland_permille.about": "Share of impassable wasteland.",
+    "control.new_world.wasteland_permille.about": (
+        "Amount of natural wasteland (100% is the baseline for this terrain and climate)."
+    ),
+    "control.new_world.wasteland_permille.legacy_about": "Share of impassable wasteland.",
     "control.new_world.precious_permille": "Gold, silver and gems",
     "control.new_world.precious_permille.about": (
         "Frequency of gold, silver, gems, and pearls (100% matches vanilla)."
@@ -1429,6 +1432,12 @@ def _table(language: str) -> dict[str, str]:
 def table() -> dict[str, str]:
     """Every string of the window in its language, by key (for a window drawn elsewhere)."""
     return dict(_table(_language[0]))
+
+
+def control_about(key: str, algorithm: int) -> str:
+    if key == "new_world.wasteland_permille" and algorithm < epoch.ADAPTIVE_WASTELANDS:
+        return text(f"control.{key}.legacy_about")
+    return text(f"control.{key}.about")
 
 
 def text(key: str, **values: object) -> str:

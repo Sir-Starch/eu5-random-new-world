@@ -11,11 +11,13 @@ things the installed game provides (the construction is described in ``docs/terr
   plateau, flat, dune) cover in each patch of one climate group and one vegetation, as a share
   of that patch's land (``calibrate``). The world's own patches are weighed with those rates and
   the world's wasteland budget is divided between the (climate, vegetation, kind) classes in
-  that proportion, bounded by what each class can hold (``_allocate``).
+  that proportion in epoch 64. From epoch 65 the rates use the area of each ground type and
+  their sum over the continent's eligible cells sets its budget.
 * **How big a unit is.** Vanilla wastelands are mostly single locations with a heavy tail of
   huge ones. A class draws its units' sizes from the vanilla sizes, in generated cells, and
-  grows each unit from a seed over cells of one climate and vegetation, so that touching cells
-  of one unit carry identical attributes and merge into one location (``wastelands``).
+  grows each unit from a seed. From epoch 65 a mountain unit may grow across climates and
+  vegetation and takes one biome for the whole range. Touching cells of one unit carry
+  identical attributes and merge into one location (``wastelands``).
 * **Where it fits.** A cell can only be a kind that its own ground allows, as the game's
   locations like it vote that ground (``eu5_biomes.vote_grounds``: a mountain wasteland stands
   on mountains, a flat one or dunes on flatland or wetlands), and inside that the seeds and the
@@ -93,11 +95,21 @@ PPM: Final[int] = 1_000_000
 PERMILLE: Final[int] = 1000
 # Smaller patches of the game's map give no rate (a few dozen locations: noise, not a share).
 MIN_PATCH_PX: Final[int] = 150_000
+MIN_GROUND_PX: Final[int] = 20_000
 # A class never takes more than this share of the cells that could carry it.
 CAPACITY_PERMILLE: Final[int] = 800
 ROUNDS: Final[int] = 4
 SMOOTHING: Final[int] = 4
 NOISE_WEIGHT: Final[int] = 3
+MOUNTAIN_NOISE_WEIGHT: Final[int] = 1
+# Epoch 65 (``epoch.ADAPTIVE_WASTELANDS``): non-mountain pixel-area rates are scaled to generated
+# cell shares; mountain rates are lifted toward continuous impassable ranges.
+NON_MOUNTAIN_PERMILLE: Final[int] = 450
+MOUNTAIN_RATE_FLOOR: Final[int] = 350_000
+MOUNTAIN_RATE_LIFT: Final[int] = 450
+MOUNTAIN_RATE_CAP: Final[int] = 950_000
+MOUNTAIN_CLASS: Final[Class] = ("", "", "mountain")
+NO_FORBIDDEN_BIOMES: Final[frozenset[Triple]] = frozenset()
 
 Patch = tuple[str, str]
 Triple = tuple[str, str, str]
@@ -124,11 +136,17 @@ class Calibration:
     size in pixels of every vanilla wasteland location of a kind. ``shore`` is how much likelier
     the area of a kind's wastelands is to touch the sea than the land of its own patches is, in
     permille (1000: as likely; see ``calibrate``); a kind with no coast to compare has none.
+    ``ground_rates`` uses the area of the corresponding ground type as its denominator.
+    ``group_ground_rates`` pools the same ground across vegetation within a climate group.
     """
 
     rates: Mapping[Class, int]
     sizes: Mapping[str, tuple[int, ...]]
     shore: Mapping[str, int] = field(default_factory=dict[str, int])
+    ground_rates: Mapping[Class, int] = field(default_factory=dict[Class, int])
+    group_ground_rates: Mapping[tuple[str, str], int] = field(
+        default_factory=dict[tuple[str, str], int]
+    )
 
 
 def calibrate(  # noqa: PLR0913 - the calibration reads every attribute of a vanilla location.
@@ -151,6 +169,9 @@ def calibrate(  # noqa: PLR0913 - the calibration reads every attribute of a van
     """
     area: dict[Patch, int] = defaultdict(int)
     covered: dict[Class, int] = defaultdict(int)
+    ground_area: dict[tuple[str, str, str], int] = defaultdict(int)
+    group_ground_area: dict[tuple[str, str], int] = defaultdict(int)
+    group_covered: dict[tuple[str, str], int] = defaultdict(int)
     sizes: dict[str, list[int]] = defaultdict(list)
     shore: dict[Patch, int] = defaultdict(int)
     wastelands: dict[str, list[tuple[Patch, int]]] = defaultdict(list)
@@ -166,19 +187,39 @@ def calibrate(  # noqa: PLR0913 - the calibration reads every attribute of a van
             or topography[index] == "atoll"
         ):
             continue
-        patch = (groups.get(climate[index], climate[index]), vegetation[index])
+        group = groups.get(climate[index], climate[index])
+        patch = (group, vegetation[index])
         area[patch] += size
         shore[patch] += size * int(coastal[index])
         name = VANILLA_KINDS.get(topography[index])
         if kind is CellClass.WASTELAND and name is not None:
+            ground = "flat" if name == "dune" else name
+            ground_area[(*patch, ground)] += size
+            group_ground_area[(group, ground)] += size
             covered[(*patch, name)] += size
+            group_covered[(group, name)] += size
             sizes[name].append(size)
             wastelands[name].append((patch, size))
             seen[name] += size * int(coastal[index])
+        elif kind is CellClass.LAND:
+            ground = GROUND_KINDS.get(topography[index], "")
+            if ground:
+                ground_area[(*patch, ground)] += size
+                group_ground_area[(group, ground)] += size
     rates = {
         key: share * PPM // area[(key[0], key[1])]
         for key, share in covered.items()
         if area[(key[0], key[1])] >= MIN_PATCH_PX
+    }
+    ground_rates = {
+        key: share * PPM // ground_area[(key[0], key[1], "flat" if key[2] == "dune" else key[2])]
+        for key, share in covered.items()
+        if ground_area[(key[0], key[1], "flat" if key[2] == "dune" else key[2])] >= MIN_GROUND_PX
+    }
+    group_ground_rates = {
+        key: share * PPM // group_ground_area[(key[0], "flat" if key[1] == "dune" else key[1])]
+        for key, share in group_covered.items()
+        if group_ground_area[(key[0], "flat" if key[1] == "dune" else key[1])] >= MIN_GROUND_PX
     }
     lift: dict[str, int] = {}
     for name, found in wastelands.items():
@@ -187,7 +228,13 @@ def calibrate(  # noqa: PLR0913 - the calibration reads every attribute of a van
         )
         if expected:
             lift[name] = int(PERMILLE * Fraction(seen[name]) / expected)
-    return Calibration(rates, {name: tuple(sorted(found)) for name, found in sizes.items()}, lift)
+    return Calibration(
+        rates,
+        {name: tuple(sorted(found)) for name, found in sizes.items()},
+        lift,
+        ground_rates,
+        group_ground_rates,
+    )
 
 
 @dataclass(frozen=True, slots=True, eq=False)
@@ -234,6 +281,9 @@ class WastelandSettings:
     # The land cells a drawing marks as wasteland (epoch 65, ``epoch.DRAWN_WASTELANDS``), by cell;
     # empty when it marks none.
     drawn: NDArray[np.bool_] = field(default_factory=lambda: np.zeros(0, dtype=np.bool_))
+    # Adaptive wasteland multiplier in permille (epoch 65, ``epoch.ADAPTIVE_WASTELANDS``;
+    # 1000 = natural terrain/climate share); None uses fixed ``budget``.
+    scale: int | None = None
 
 
 @dataclass(frozen=True, slots=True)
@@ -593,7 +643,9 @@ class _Planner:
 
     def run(self, budget: int) -> WastelandPlan:
         """Plan the wastelands for ``budget`` cells beside the Wall's barrier, which counts in it
-        (the polar ones come on top)."""
+        (the polar ones come on top). When ``settings.scale`` is set (epoch
+        ``ADAPTIVE_WASTELANDS``), the natural budget comes from the world's own terrain and
+        climates scaled by ``settings.scale`` permille."""
         terrain = self.terrain
         barrier = sum(1 for cell in self.triple if not terrain.polar[cell])
         free = set(self.free)
@@ -615,18 +667,26 @@ class _Planner:
             self.reach.block(cell)
         drawn = self._draw(regions, absorbed) if regions else 0
         candidates = [cell for cell in self.free if not self.wasteland[cell]]
-        wanted = max(0, budget - barrier - drawn)
+        scale = self.settings.scale
+        fixed = barrier + drawn
+        if scale is not None:
+            budget = fixed
         placed = 0
-        if candidates and wanted:
+        if candidates and (budget > fixed if scale is None else scale > 0):
             self.mean_cell = max(1, int(terrain.pixels[candidates].mean()))
             self._score(candidates)
             self._pool(candidates)
-            placed = self._divide(wanted)
+            if scale is None:
+                placed = self._divide(budget - fixed)
+            else:
+                wanted = (sum(self.weights.values()) + PPM // 2) // PPM
+                budget = fixed + wanted
+                placed = self._place_adaptive(wanted)
         unreached = self.reach.unreached()
         if unreached:
             message = f"The wasteland plan leaves {len(unreached)} cells without a way to a coast"
             raise WastelandPlanError(message)
-        return self._result(budget, barrier + drawn, len(forced), placed)
+        return self._result(budget, fixed, len(forced), placed)
 
     # -- drawn wastelands ----------------------------------------------------------------
 
@@ -710,30 +770,37 @@ class _Planner:
             zones[into] = sorted([*zones[into], *moved])
         return [cells for _, cells in sorted(zones.items())]
 
-    def _zone_triple(self, zone: list[int]) -> Triple:
-        """The one climate, vegetation and topography of a drawn zone, as natural as its cells.
+    def _zone_triple(
+        self,
+        zone: list[int],
+        *,
+        kinds: tuple[str, ...] = KINDS,
+        forbidden: frozenset[Triple] | set[Triple] = NO_FORBIDDEN_BIOMES,
+    ) -> Triple:
+        """The one climate, vegetation and topography of a zone, as natural as its cells.
 
         Each cell has its voted climate and vegetation and the kind its ground gives
         (``_natural_kind``). A candidate is a climate and vegetation that some cell of the zone
-        has together, with any kind; it scores the area that agrees with it in each of the three,
-        and the best one that a biome of ``biomes.txt`` draws with materials is chosen (on a tie
-        the one the game has wastelands of in that patch, then by name)."""
+        has together, with any kind in ``kinds``; it scores the area that agrees with it in each
+        of the three, and the best one outside ``forbidden`` that a biome of ``biomes.txt`` draws
+        with materials is chosen (on a tie the one the game has wastelands of in that patch, then
+        by name)."""
         terrain = self.terrain
         settings = self.settings
         natural = {cell: self._natural_kind(cell) for cell in zone}
         climates: dict[str, int] = defaultdict(int)
         plants: dict[str, int] = defaultdict(int)
-        kinds: dict[str, int] = defaultdict(int)
+        kind_area: dict[str, int] = defaultdict(int)
         pairs: set[tuple[str, str]] = set()
         for cell in zone:
             size = int(terrain.pixels[cell])
             climates[terrain.climate[cell]] += size
             plants[terrain.vegetation[cell]] += size
-            kinds[natural[cell]] += size
+            kind_area[natural[cell]] += size
             pairs.add((terrain.climate[cell], terrain.vegetation[cell]))
         ranked = sorted(
             (
-                -(climates[climate] + plants[vegetation] + kinds[kind]),
+                -(climates[climate] + plants[vegetation] + kind_area[kind]),
                 -int(
                     self.calibration.rates.get(
                         (settings.groups.get(climate, climate), vegetation, kind), 0
@@ -742,15 +809,16 @@ class _Planner:
                 ),
                 climate,
                 vegetation,
-                KINDS.index(kind),
+                kinds.index(kind),
             )
             for climate, vegetation in pairs
-            for kind in KINDS
+            for kind in kinds
         )
         for _, _, climate, vegetation, index in ranked:
-            topography = TOPOGRAPHY[KINDS[index]]
-            if settings.biome_ok(climate, vegetation, topography):
-                return climate, vegetation, topography
+            topography = TOPOGRAPHY[kinds[index]]
+            triple = (climate, vegetation, topography)
+            if triple not in forbidden and settings.biome_ok(climate, vegetation, topography):
+                return triple
         message = (
             f"No biome of the game draws the drawn wasteland at cell {zone[0]} "
             f"({len(zone)} cells; climates {sorted(climates)}, vegetation {sorted(plants)})"
@@ -815,12 +883,12 @@ class _Planner:
             "mountain": _permille_ranks(height + 2 * rugged),
         }
         count = len(terrain.kinds)
+        adaptive = self.settings.scale is not None
         for kind, values in physical.items():
             noise = self._regional(kind, cells, count)
+            weight = MOUNTAIN_NOISE_WEIGHT if adaptive and kind == "mountain" else NOISE_WEIGHT
             full = np.zeros(count, dtype=np.int64)
-            full[cells] = (
-                (PERMILLE - NOISE_WEIGHT * 100) * values + NOISE_WEIGHT * 100 * noise
-            ) // PERMILLE
+            full[cells] = ((PERMILLE - weight * 100) * values + weight * 100 * noise) // PERMILLE
             self.scores[kind] = full
 
     def _regional(self, kind: str, cells: NDArray[np.int64], count: int) -> NDArray[np.int64]:
@@ -842,27 +910,84 @@ class _Planner:
 
     # -- classes -------------------------------------------------------------------------
 
+    def _effective_rate(self, climate: str, vegetation: str, kind: str) -> int:
+        """Expected wasteland share (in PPM of cells of ``kind``'s ground) for ``(climate,
+        vegetation, kind)`` under the active adaptive rules."""
+        group = self.settings.groups.get(climate, climate)
+        base = self.calibration.ground_rates.get((group, vegetation, kind), 0)
+        if kind != "mountain":
+            if not base:
+                base = self.calibration.rates.get((group, vegetation, kind), 0)
+            return base * NON_MOUNTAIN_PERMILLE // PERMILLE
+        if not base:
+            base = self.calibration.group_ground_rates.get((group, "mountain"), 0)
+        if not base:
+            base = self.calibration.rates.get((group, vegetation, "mountain"), 0)
+        if not base:
+            return 0
+        floored = max(base, MOUNTAIN_RATE_FLOOR)
+        return min(
+            MOUNTAIN_RATE_CAP,
+            floored + (MOUNTAIN_RATE_CAP - floored) * MOUNTAIN_RATE_LIFT // PERMILLE,
+        )
+
+    def _cell_kind_rates(self, cell: int, scale: int) -> list[tuple[str, int]]:
+        """Scaled adaptive wasteland shares (in PPM) allowed for ``cell`` by its ground and
+        biomes, capped at 100% per cell."""
+        terrain = self.terrain
+        ground = terrain.ground[cell]
+        if not ground:
+            return []
+        climate, vegetation = terrain.climate[cell], terrain.vegetation[cell]
+        allowed = ("flat", "dune") if ground == "flat" else (ground,)
+        rates: list[tuple[str, int]] = []
+        total = 0
+        for kind in allowed:
+            if not self.settings.biome_ok(climate, vegetation, TOPOGRAPHY[kind]):
+                continue
+            rate = self._effective_rate(climate, vegetation, kind) * scale // PERMILLE
+            if rate > 0:
+                rates.append((kind, rate))
+                total += rate
+        if total > PPM:
+            rates = [(kind, rate * PPM // total) for kind, rate in rates]
+        return [(kind, rate) for kind, rate in rates if rate > 0]
+
     def _pool(self, candidates: list[int]) -> None:
-        """The cells that each (climate, vegetation, kind) class may take, best first."""
+        """The cells that each class may take, best first."""
         terrain = self.terrain
         groups = self.settings.groups
-        area: dict[Patch, int] = defaultdict(int)
-        for cell in range(len(terrain.kinds)):
-            if self.land[cell]:
-                area[(terrain.climate[cell], terrain.vegetation[cell])] += int(terrain.pixels[cell])
+        scale = self.settings.scale
         found: dict[Class, list[int]] = defaultdict(list)
-        for cell in candidates:
-            climate, vegetation = terrain.climate[cell], terrain.vegetation[cell]
-            ground = terrain.ground[cell]
-            for kind in KINDS:
-                if kind != ground and not (kind == "dune" and ground == "flat"):
-                    continue
-                rate = self.calibration.rates.get(
-                    (groups.get(climate, climate), vegetation, kind), 0
-                )
-                if rate > 0 and self.settings.biome_ok(climate, vegetation, TOPOGRAPHY[kind]):
-                    found[(climate, vegetation, kind)].append(cell)
-                    self.weights[(climate, vegetation, kind)] = rate * area[(climate, vegetation)]
+        weights: dict[Class, int] = defaultdict(int)
+        if scale is None:
+            area: dict[Patch, int] = defaultdict(int)
+            for cell in range(len(terrain.kinds)):
+                if self.land[cell]:
+                    area[(terrain.climate[cell], terrain.vegetation[cell])] += int(
+                        terrain.pixels[cell]
+                    )
+            for cell in candidates:
+                climate, vegetation = terrain.climate[cell], terrain.vegetation[cell]
+                ground = terrain.ground[cell]
+                for kind in KINDS:
+                    if kind != ground and not (kind == "dune" and ground == "flat"):
+                        continue
+                    rate = self.calibration.rates.get(
+                        (groups.get(climate, climate), vegetation, kind), 0
+                    )
+                    if rate > 0 and self.settings.biome_ok(climate, vegetation, TOPOGRAPHY[kind]):
+                        klass = (climate, vegetation, kind)
+                        found[klass].append(cell)
+                        weights[klass] = rate * area[(climate, vegetation)]
+        else:
+            for cell in candidates:
+                climate, vegetation = terrain.climate[cell], terrain.vegetation[cell]
+                for kind, rate in self._cell_kind_rates(cell, scale):
+                    klass = MOUNTAIN_CLASS if kind == "mountain" else (climate, vegetation, kind)
+                    found[klass].append(cell)
+                    weights[klass] += rate
+        self.weights = weights
         for klass, cells in found.items():
             score = self.scores[klass[2]]
             cells.sort(key=lambda cell, score=score: (-int(score[cell]), cell))
@@ -899,6 +1024,13 @@ class _Planner:
             placed += now
         return placed
 
+    def _place_adaptive(self, wanted: int) -> int:
+        """Keep any shortfall local to its terrain instead of spending it in another biome."""
+        capacity = {klass: len(cells) for klass, cells in self.pools.items()}
+        offset = Fraction(hash_point(self.key, 0, 1) % PPM, PPM)
+        quotas = _allocate(self.weights, capacity, wanted, offset)
+        return sum(self._place(klass, quotas[klass]) for klass in self._order(quotas))
+
     def _order(self, quotas: Mapping[Class, int]) -> list[Class]:
         return sorted((klass for klass, quota in quotas.items() if quota > 0), key=_by_kind)
 
@@ -932,7 +1064,11 @@ class _Planner:
             if seed is None:
                 break
             size = min(quota - placed, self._draw_size(klass[2]))
-            unit = self._grow(klass, seed, size)
+            unit = (
+                self._grow_mountain(seed, size)
+                if klass == MOUNTAIN_CLASS
+                else self._grow(klass, seed, size)
+            )
             self.units.append((klass[2], len(unit)))
             self.placed[klass] += len(unit)
             self.at_sea[klass] += sum(1 for cell in unit if self.terrain.coastal[cell])
@@ -955,10 +1091,16 @@ class _Planner:
 
     def _pop(self, klass: Class, *, coastal: bool) -> int | None:
         pool = self.strata[(klass, coastal)]
-        triple = (klass[0], klass[1], TOPOGRAPHY[klass[2]])
+        topography = TOPOGRAPHY[klass[2]]
+        terrain = self.terrain
         while self.cursor[(klass, coastal)] < len(pool):
             cell = pool[self.cursor[(klass, coastal)]]
             self.cursor[(klass, coastal)] += 1
+            triple = (
+                (terrain.climate[cell], terrain.vegetation[cell], topography)
+                if klass == MOUNTAIN_CLASS
+                else (klass[0], klass[1], topography)
+            )
             if self._admissible(cell, triple, frozenset()):
                 return cell
         return None
@@ -976,6 +1118,53 @@ class _Planner:
             self.dead.add(cell)
             return False
         return True
+
+    def _grow_mountain(self, seed: int, size: int) -> set[int]:
+        """A mountain unit from ``seed`` across climate and vegetation borders, up to ``size``
+        cells, unified onto one biome triple that touches no wasteland of the same triple."""
+        terrain = self.terrain
+        topography = TOPOGRAPHY["mountain"]
+        score = self.scores["mountain"]
+        members = self.members[MOUNTAIN_CLASS]
+        unit: set[int] = {seed}
+        pairs: set[Patch] = {(terrain.climate[seed], terrain.vegetation[seed])}
+        forbidden = {self.triple[other] for other in self.adjacency[seed] if other in self.triple}
+        self.wasteland[seed] = 1
+        self.reach.block(seed)
+        frontier: list[tuple[int, int]] = []
+
+        def push(cell: int) -> None:
+            for other in self.adjacency[cell]:
+                if other in members and other not in unit:
+                    heapq.heappush(frontier, (-int(score[other]), other))
+
+        push(seed)
+        while len(unit) < size and frontier:
+            _, cell = heapq.heappop(frontier)
+            if cell in unit or self.wasteland[cell] or cell in self.dead:
+                continue
+            cand_pairs = pairs | {(terrain.climate[cell], terrain.vegetation[cell])}
+            cand_forbidden = forbidden | {
+                self.triple[other]
+                for other in self.adjacency[cell]
+                if other not in unit and other in self.triple
+            }
+            if not any((cl, vg, topography) not in cand_forbidden for cl, vg in cand_pairs):
+                continue
+            if not self.reach.can_block(cell):
+                self.dead.add(cell)
+                continue
+            self.wasteland[cell] = 1
+            self.reach.block(cell)
+            unit.add(cell)
+            pairs = cand_pairs
+            forbidden = cand_forbidden
+            push(cell)
+        triple = self._zone_triple(sorted(unit), kinds=("mountain",), forbidden=forbidden)
+        for cell in unit:
+            self._mark(cell, triple)
+            self.attributes[cell] = (triple[0], triple[1])
+        return unit
 
     def _grow(self, klass: Class, seed: int, size: int) -> set[int]:
         """A unit from ``seed``: the best neighbours of its cells, up to ``size`` cells."""
@@ -1032,7 +1221,7 @@ class _Planner:
                 if terrain.coastal[cell]
                 and not terrain.polar[cell]
                 and not terrain.barrier[cell]
-                and cell not in self.attributes
+                and not self.drawn[cell]
             ),
             "unreachable_forced": forced,
             "planned": placed,
@@ -1055,7 +1244,7 @@ def plan_wastelands(
 ) -> WastelandPlan:
     """Decide which land cells are wasteland, and of what kind, for a world of ``terrain``.
 
-    Only the cells at a polar edge and the Wall's barrier are fixed beforehand; every other land
-    cell, at the coast or inland, is planned afresh: ``settings.budget`` less the barrier.
+    Polar cells, the Wall's barrier and painted wastelands are fixed first. The legacy budget
+    counts the barrier. With ``settings.scale``, the remaining cells set the natural budget.
     """
     return _Planner(terrain, calibration, settings, seed).run(settings.budget)

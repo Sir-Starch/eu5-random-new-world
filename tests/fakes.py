@@ -200,13 +200,21 @@ def made_by_older_generator(
     that release, whose algorithm epoch is not this generator's, and the library has it on disk."""
     made_in = epoch.epoch_of(release)
     assert made_in != epoch.CURRENT
+    code = replace(decode(world.code), generator=release)
+    encoded = encode(code)
     older = replace(
         world,
-        code=encode(replace(decode(world.code), generator=release)),
+        code=encoded,
         generator=release,
         record=None
         if world.record is None
-        else replace(world.record, release=release, algorithm=made_in),
+        else replace(
+            world.record,
+            code=encoded,
+            release=release,
+            algorithm=made_in,
+            settings=code.settings().to_json_data(),
+        ),
     )
     library.save(data, older)
     return older

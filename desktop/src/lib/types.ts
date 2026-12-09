@@ -57,6 +57,7 @@ export interface Static {
 }
 
 export interface ValueState {
+  help?: string;
   shown: number;
   position: number;
   default: number;

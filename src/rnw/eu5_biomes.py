@@ -2271,8 +2271,8 @@ def assign_biomes(  # noqa: PLR0913 - one pass over the calibrated biome model.
         )
     if plan is not None:
         cells = replace(cells, kinds=plan.kinds)
-        # A drawn wasteland takes one climate and vegetation over its whole area (``rnw.barrens``),
-        # before anything reads them, so that it is one location.
+        # Painted wastelands and adaptive mountain units take one climate and vegetation over
+        # each zone before export, so its cells merge into one location.
         for cell, (climate_name, vegetation_name) in plan.attributes.items():
             climate[cell] = climate_name
             vegetation[cell] = vegetation_name
@@ -2395,10 +2395,12 @@ def wasteland_settings(  # noqa: PLR0913 - the game's rules and the cells the pl
     polar: NDArray[np.bool_],
     barrier: NDArray[np.bool_],
     drawn: NDArray[np.bool_] | None = None,
+    scale: int | None = None,
 ) -> WastelandSettings:
     """What the wasteland plan needs of the game: the climate groups and a test that a
     (climate, vegetation, topography) is drawn by a biome of its own with materials, not by
-    ``default_biome``. ``drawn`` marks the cells a drawing makes wasteland."""
+    ``default_biome``. ``drawn`` marks the cells a drawing makes wasteland; ``scale`` switches
+    the planner to epoch ``ADAPTIVE_WASTELANDS`` with a multiplier on the terrain-based budget."""
     known: dict[tuple[str, str, str], bool] = {}
 
     def biome_ok(climate: str, vegetation: str, topography: str) -> bool:
@@ -2409,8 +2411,12 @@ def wasteland_settings(  # noqa: PLR0913 - the game's rules and the cells the pl
         return known[key]
 
     if drawn is None:
-        return WastelandSettings(budget, polar, barrier, climate_groups(rules), biome_ok)
-    return WastelandSettings(budget, polar, barrier, climate_groups(rules), biome_ok, drawn=drawn)
+        return WastelandSettings(
+            budget, polar, barrier, climate_groups(rules), biome_ok, scale=scale
+        )
+    return WastelandSettings(
+        budget, polar, barrier, climate_groups(rules), biome_ok, drawn=drawn, scale=scale
+    )
 
 
 def _plan_wastelands(  # noqa: PLR0913 - the plan reads the map, the world and the vote.

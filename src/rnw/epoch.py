@@ -189,6 +189,9 @@ DRAWN_WASTELANDS: Final[int] = (
 ESTABLISHED_STATES: Final[int] = (
     65  # 1.4.0: states start with their required laws, peers' privileges, reforms and buildings.
 )
+ADAPTIVE_WASTELANDS: Final[int] = (
+    65  # 1.4.0: wastelands adapt to terrain/climate and mountain ranges merge across patches.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -223,6 +226,7 @@ SWITCHES: Final[dict[str, int]] = {
     "NATURAL_LINKS": NATURAL_LINKS,
     "DRAWN_WASTELANDS": DRAWN_WASTELANDS,
     "ESTABLISHED_STATES": ESTABLISHED_STATES,
+    "ADAPTIVE_WASTELANDS": ADAPTIVE_WASTELANDS,
 }
 
 

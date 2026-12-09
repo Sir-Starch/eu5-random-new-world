@@ -2430,6 +2430,31 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
     return FinishedLand(whole, domain, land, ocean, lakes, moves, approaches, landing)
 
 
+def _initial_wastelands(  # noqa: PLR0913 - the constructed land and its legacy share.
+    labels: NDArray[np.int32],
+    relief: NDArray[np.int32],
+    kinds: list[CellClass],
+    linked: NDArray[np.int64],
+    *,
+    permille: int,
+    algorithm: int,
+) -> None:
+    # The adaptive multiplier only applies once the biome vote gives each cell its ground.
+    if algorithm >= epoch.ADAPTIVE_WASTELANDS:
+        return
+    pixels, _, _, total, _ = _cell_sums(labels, relief, len(kinds))
+    mean_relief = total // np.maximum(1, pixels)
+    land_ids = [index for index, kind in enumerate(kinds) if kind is CellClass.LAND]
+    wasteland = len(land_ids) * permille // PERMILLE
+    protected = set(linked.tolist())
+    ranked = sorted(
+        (index for index in land_ids if index not in protected),
+        key=lambda index: (-int(mean_relief[index]), index),
+    )
+    for index in ranked[:wasteland]:
+        kinds[index] = CellClass.WASTELAND
+
+
 @measured
 def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
     domain: NDArray[np.bool_],
@@ -2651,18 +2676,10 @@ def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
     )
     del fixed
     count = len(kinds)
-    pixels, _, _, total, _ = _cell_sums(labels, relief, count)
-    mean_relief = total // np.maximum(1, pixels)
-    land_ids = [index for index, kind in enumerate(kinds) if kind is CellClass.LAND]
     linked = _link_cells(labels, approaches)
-    wasteland = len(land_ids) * settings.wasteland_permille // PERMILLE
-    protected = set(linked.tolist())
-    ranked = sorted(
-        (index for index in land_ids if index not in protected),
-        key=lambda index: (-int(mean_relief[index]), index),
+    _initial_wastelands(
+        labels, relief, kinds, linked, permille=settings.wasteland_permille, algorithm=algorithm
     )
-    for index in ranked[:wasteland]:
-        kinds[index] = CellClass.WASTELAND
     # Every land location touching a polar map edge is impassable, including
     # drawn worlds and the Wall. The shelves remain playable.
     polar_edges = [

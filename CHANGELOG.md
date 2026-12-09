@@ -2,6 +2,12 @@
 
 ## Unreleased
 
+- **Terrain-driven wastelands and longer impassable ridges (epoch 65).** Each generated
+  continent gets its own natural wasteland budget from its relief, climate and vegetation.
+  Mountain wastelands cover more high ground and can grow into one impassable location across
+  climate and vegetation boundaries. **Wasteland** scales the continent's natural budget from
+  0 to 200%, with 100% as the default. Painted wastelands are applied separately.
+
 - **Forced Iberian strait crossing for Africa (epoch 65).** Added a new mutually exclusive
   option for Africa (`"iberia_connection": "strait"`, **Require strait crossing to Iberia**),
   alternative to the land bridge to Iberia: keeps the Strait of Gibraltar open to ships between the
@@ -94,10 +100,8 @@
   location instead of dozens. It splits only where it spans climates the game draws differently and
   each part is as large as the game's own largest wasteland. A stroke thinner than a location is
   still one wasteland, two areas painted apart stay apart, land the wasteland walls off from every
-  coast becomes part of it (the editor's check says how much), and the painted wastelands count
-  towards the **Wasteland** share. At most half of the land may be wasteland. Both windows have the
-  brush; drawings without wastelands, and every world of epoch 64 and earlier, are byte for byte
-  unchanged, and an older epoch refuses a drawing that marks them.
+  coast becomes part of it (the editor's check says how much). At most half of a drawing's land
+  may be painted as wasteland. Both windows have the brush. The feature requires epoch 65.
 - **A continent that must join Asia or Iberia lies against it (epoch 65).** With **Require a
   land connection to Asia**, **Require a connection at the original land border** or **Require
   the land connection to Iberia**, the land used to lie wherever the noise put it and a bridge

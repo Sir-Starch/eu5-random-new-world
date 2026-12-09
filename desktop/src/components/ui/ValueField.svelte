@@ -25,7 +25,7 @@
   const share = $derived((position / control.steps) * 100);
   const defaultShare = $derived((value.default_position / control.steps) * 100);
   const name = $derived(control.label ?? t(`control.${control.key}`));
-  const about = $derived(control.help ?? t(`control.${control.key}.about`));
+  const about = $derived(value.help ?? control.help ?? t(`control.${control.key}.about`));
   const unit = $derived(control.unit ? ` ${control.unit}` : "");
   const shown = $derived(`${value.shown.toFixed(control.decimals)}${unit}`);
   const fallback = $derived(`${value.default.toFixed(control.decimals)}${unit}`);
