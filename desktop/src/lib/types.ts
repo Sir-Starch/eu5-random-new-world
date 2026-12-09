@@ -74,7 +74,7 @@ export interface NewState {
   sea_circumnavigation?: boolean | null;
   choices?: string[];
   regional_types: string[];
-  regions: Record<string, { preset: string; morocco: string; mamluks: string; require_asia_connection: boolean; require_vanilla_asia_connection: boolean; iberia_connection: string; keep: string[]; realm_options: string[]; realm_names: Record<string, string>; controls: ControlInfo[]; values: Record<string, ValueState>; quick: Record<string, string | null>; changed: number; reveal: boolean; world_resources?: boolean; has_world_resources?: boolean }>;
+  regions: Record<string, { preset: string; morocco: string; mamluks: string; require_asia_connection: boolean; require_vanilla_asia_connection: boolean; iberia_connection: string; has_iberia_strait?: boolean; keep: string[]; realm_options: string[]; realm_names: Record<string, string>; controls: ControlInfo[]; values: Record<string, ValueState>; quick: Record<string, string | null>; changed: number; reveal: boolean; world_resources?: boolean; has_world_resources?: boolean }>;
   choice: string;
   preset: string;
   mode: string | null;

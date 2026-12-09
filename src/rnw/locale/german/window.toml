@@ -98,6 +98,18 @@ text = '''Erlaubt eine Landverbindung zwischen Afrika und Iberien bei Gibraltar,
 source = "135db0f5b91c3b0f"
 text = '''Landbrücke nach Iberien erzwingen'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''Überquerbare Meerenge nach Iberien erzwingen'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''Armeen können zwischen Iberien und Afrika übersetzen'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''Garantiert eine schmale Meerenge zwischen Südiberien und Afrika mit Armeeübergang und hält die Seeverbindung zwischen Mittelmeer und Atlantik offen.'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''Eine Seeroute um die Welt erhalten'''

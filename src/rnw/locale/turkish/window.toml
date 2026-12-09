@@ -98,6 +98,18 @@ text = '''Afrika’nın Cebelitarık’ta İberya ile karadan birleşmesine izin
 source = "135db0f5b91c3b0f"
 text = '''İberya ile kara köprüsünü zorunlu tut'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''İberya’ya geçişli boğazı zorunlu kıl'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''Ordular İberya ile Afrika arasında geçebilir'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''Güney İberya ile Afrika arasında orduların geçebileceği dar bir boğaz oluşturur ve Akdeniz ile Atlas Okyanusu arasındaki deniz yolunu açık tutar.'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''Dünya çevresinde bir deniz rotası bırak'''

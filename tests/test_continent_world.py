@@ -32,8 +32,9 @@ from rnw.eu5_nw_export import (
 )
 from rnw.eu5_seas import Coast, mediterranean_crossing
 from rnw.model import CellClass
-from rnw.newworld import NewWorld, derive_world
+from rnw.newworld import STRAIT_LANDING, NewWorld, derive_world, finished_land
 from rnw.ports import ForeignCoast, pair_lengths, relabel
+from rnw.settings import preset_settings
 from rnw.topology import adjacency_pairs, unpack_pairs
 
 if TYPE_CHECKING:
@@ -494,4 +495,50 @@ def test_check_africa_coasts_and_seas_catches_island_touch_and_med_disconnect() 
             iberian_link=False,
             mediterranean=("west_med", "central_med"),
             checks={},
+        )
+
+
+def test_forced_iberian_strait_reaches_landing_and_keeps_water_gap() -> None:
+    shape = (240, 240)
+    domain = np.ones(shape, dtype=bool)
+    domain[:60, 100:140] = False
+    protected = np.zeros(shape, dtype=bool)
+    protected[:60, 100:140] = True
+    strait = np.zeros(shape, dtype=np.uint8)
+    strait[60:67, 100:140] = 1
+    strait[67, 100:140] = STRAIT_LANDING
+    settings = replace(
+        preset_settings("continents", algorithm=65).new_world,
+        land_permille=360,
+        feature_px=64,
+        coast_margin_px=12,
+        min_island_px=60,
+        min_lake_px=40,
+        max_lake_px=4000,
+        location_px=16,
+        sea_zone_px=32,
+        min_cell_px=40,
+        min_sea_cell_px=120,
+    )
+    land = finished_land(
+        domain,
+        seed=42,
+        settings=settings,
+        outside_land=protected,
+        strait=strait,
+        require_strait=True,
+        protected_land=protected,
+    )
+    assert land.landing is not None
+    assert not np.any(land.land & (strait == 1))
+    assert np.any(land.land & (strait == STRAIT_LANDING))
+    with pytest.raises(ValueError, match="no strait landing"):
+        _ = finished_land(
+            domain,
+            seed=42,
+            settings=settings,
+            outside_land=protected,
+            strait=None,
+            require_strait=True,
+            protected_land=protected,
         )

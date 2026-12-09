@@ -138,6 +138,7 @@ def cache_key(  # noqa: C901, PLR0912, PLR0913, PLR0917 - hash each independent 
     arabian: ArabianApproach | None = None,
     iberia_interface: NDArray[np.bool_] | None = None,
     strait: NDArray[np.uint8] | None = None,
+    require_strait: bool = False,
     contact_terrain: ContactTerrain | None = None,
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
@@ -190,6 +191,8 @@ def cache_key(  # noqa: C901, PLR0912, PLR0913, PLR0917 - hash each independent 
         digest.update(f"map_rows={map_rows}".encode("ascii"))
     if arabian is not None:
         digest.update(b"arabian_required" if arabian.required else b"arabian")
+    if require_strait:
+        digest.update(b"require_strait")
     for name, neighbor in (
         (b"outside_land", outside_land),
         (b"land_interface", land_interface),
@@ -570,6 +573,7 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
     arabian: ArabianApproach | None = None,
     iberia_interface: NDArray[np.bool_] | None = None,
     strait: NDArray[np.uint8] | None = None,
+    require_strait: bool = False,
     contact_terrain: ContactTerrain | None = None,
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
@@ -607,6 +611,7 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
             arabian=arabian,
             iberia_interface=iberia_interface,
             strait=strait,
+            require_strait=require_strait,
             contact_terrain=contact_terrain,
             island_sites=island_sites,
             reserve_north=reserve_north,
@@ -656,6 +661,7 @@ def get_world(  # noqa: PLR0913 - the cache key includes each independent geogra
         arabian=arabian,
         iberia_interface=iberia_interface,
         strait=strait,
+        require_strait=require_strait,
         contact_terrain=contact_terrain,
         island_sites=island_sites,
         reserve_north=reserve_north,

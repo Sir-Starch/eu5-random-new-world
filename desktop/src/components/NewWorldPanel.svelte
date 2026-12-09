@@ -310,17 +310,24 @@
                       onchange={(required) => app.call("set_vanilla_asia_connection", { required })} />
                   </div>
                 {/if}
-                <Check checked={region.iberia_connection !== "off"} disabled={locked}
+                <Check checked={region.iberia_connection === "allowed" || region.iberia_connection === "required"} disabled={locked}
                   label={t("continent.africa.iberia_connection")}
                   hint={t("continent.africa.iberia_connection.about")}
                   info={t("continent.africa.iberia_connection.info")}
                   onchange={(allowed) => app.call("set_iberia_connection", { mode: allowed ? "allowed" : "off" })} />
-                {#if region.iberia_connection !== "off"}
+                {#if region.iberia_connection === "allowed" || region.iberia_connection === "required"}
                   <div class="sub">
                     <Check checked={region.iberia_connection === "required"} disabled={locked}
                       label={t("continent.africa.iberia_connection.required")}
                       onchange={(required) => app.call("set_iberia_connection", { mode: required ? "required" : "allowed" })} />
                   </div>
+                {/if}
+                {#if region.has_iberia_strait}
+                  <Check checked={region.iberia_connection === "strait"} disabled={locked}
+                    label={t("continent.africa.iberia_connection.strait")}
+                    hint={t("continent.africa.iberia_connection.strait.about")}
+                    info={t("continent.africa.iberia_connection.strait.info")}
+                    onchange={(strait) => app.call("set_iberia_connection", { mode: strait ? "strait" : "off" })} />
                 {/if}
               {/if}
               {#if region.has_world_resources}

@@ -1105,6 +1105,14 @@ class MainWindow(QMainWindow):
         _ = self.iberia_required.toggled.connect(iberia_required_toggled)
         layout.addRow(self.iberia_connection)
         layout.addRow(self.iberia_required)
+        self.iberia_strait: QCheckBox = QCheckBox(text("continent.africa.iberia_connection.strait"))
+        self.iberia_strait.setToolTip(text("continent.africa.iberia_connection.strait.info"))
+
+        def iberia_strait_toggled(checked: bool) -> None:  # noqa: FBT001 - Qt emits a bool.
+            self.controller.set_iberia_connection("strait" if checked else "off")
+
+        _ = self.iberia_strait.toggled.connect(iberia_strait_toggled)
+        layout.addRow(self.iberia_strait)
         self.circumnavigation: QCheckBox = QCheckBox(text("continent.sea_circumnavigation"))
 
         def circumnavigation_toggled(checked: bool) -> None:  # noqa: FBT001 - Qt emits a bool.
@@ -2312,11 +2320,14 @@ class MainWindow(QMainWindow):
             combo.setVisible(shown)
             label.setVisible(shown)
             combo.setEnabled(not busy)
+        has_strait = self.controller.algorithm >= epoch.NATURAL_LINKS
+        land_bridge = settings.iberia_connection in {"allowed", "required"}
         for box, checked in (
             (self.asia_connection, settings.require_asia_connection),
             (self.vanilla_asia_connection, settings.require_vanilla_asia_connection),
-            (self.iberia_connection, settings.iberia_connection != "off"),
+            (self.iberia_connection, land_bridge),
             (self.iberia_required, settings.iberia_connection == "required"),
+            (self.iberia_strait, settings.iberia_connection == "strait"),
         ):
             _ = box.blockSignals(True)  # noqa: FBT003 - Qt synchronization
             box.setChecked(checked)
@@ -2324,7 +2335,8 @@ class MainWindow(QMainWindow):
             box.setVisible(enabled)
             box.setEnabled(not busy)
         self.vanilla_asia_connection.setVisible(enabled and settings.require_asia_connection)
-        self.iberia_required.setVisible(enabled and settings.iberia_connection != "off")
+        self.iberia_required.setVisible(enabled and land_bridge)
+        self.iberia_strait.setVisible(enabled and has_strait)
         self._refresh_african_realms(settings, enabled=enabled, busy=busy)
 
     def _refresh_african_realms(

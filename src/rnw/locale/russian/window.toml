@@ -98,6 +98,18 @@ text = '''Позволяет Африке соединиться с Иберие
 source = "135db0f5b91c3b0f"
 text = '''Требовать перешеек в Иберию'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''Требовать пролив с переправой в Иберию'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''Армии могут переправляться между Иберией и Африкой'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''Гарантирует узкий пролив между южной Иберией и Африкой с сухопутным переходом для армий, оставляя открытым морской путь между Средиземным морем и Атлантикой.'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''Сохранять морской путь вокруг света'''

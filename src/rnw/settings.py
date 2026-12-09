@@ -25,6 +25,7 @@ from rnw.epoch import (
     EXTRA_RESOURCES,
     FANTASY_LANDS,
     HABITABLE_AFRICAN_HOLDINGS,
+    NATURAL_LINKS,
     REGIONAL_LOCATION_DEFAULTS,
 )
 from rnw.rng import RNG_VERSION, check_seed
@@ -421,12 +422,19 @@ def regional_state_share(key: str, algorithm: int) -> int:
     return (DISPERSED_STATE_SHARE if algorithm >= DISPERSED_STATES else REGIONAL_STATE_SHARE)[key]
 
 
-# Africa's land connection to Iberia, in place of the strait (Gibraltar): off keeps the strait, a
-# seed of "allowed" may join them by land, "required" always does (as the Asian link is required).
+# Africa's connection to Iberia: "off" leaves the strait by chance; "allowed" may join them
+# by land; "required" always joins them by land; "strait" requires a strait crossing between
+# Iberia and Africa.
 IBERIA_OFF: Final[str] = "off"
 IBERIA_ALLOWED: Final[str] = "allowed"
 IBERIA_REQUIRED: Final[str] = "required"
-IBERIA_CONNECTIONS: Final[tuple[str, ...]] = (IBERIA_OFF, IBERIA_ALLOWED, IBERIA_REQUIRED)
+IBERIA_STRAIT: Final[str] = "strait"
+IBERIA_CONNECTIONS: Final[tuple[str, ...]] = (
+    IBERIA_OFF,
+    IBERIA_ALLOWED,
+    IBERIA_REQUIRED,
+    IBERIA_STRAIT,
+)
 
 
 @dataclass(frozen=True, slots=True)
@@ -1040,6 +1048,12 @@ def _regional_settings(key: str, fields_: dict[str, object], algorithm: int) -> 
     iberia = fields_.get("iberia_connection", IBERIA_OFF)
     if not isinstance(iberia, str) or iberia not in IBERIA_CONNECTIONS:
         message = f"Iberia's land connection must be one of {', '.join(IBERIA_CONNECTIONS)}"
+        raise SettingsError(message)
+    if iberia == IBERIA_STRAIT and algorithm < NATURAL_LINKS:
+        message = (
+            f"Requiring an Iberian strait needs algorithm epoch {NATURAL_LINKS} or later, "
+            f"not {algorithm}"
+        )
         raise SettingsError(message)
     return RegionalSettings(
         key,

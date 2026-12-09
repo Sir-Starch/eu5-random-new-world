@@ -98,6 +98,18 @@ text = '''ジブラルタルでアフリカとイベリアが陸続きになる�
 source = "135db0f5b91c3b0f"
 text = '''イベリアとの陸橋を必須にする'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''イベリアへの渡海可能な海峡を必須にする'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''イベリアとアフリカの間を陸軍が渡れる'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''イベリア南部とアフリカの間に陸軍が渡れる狭い海峡を必ず設け、地中海と大西洋の海路も開いたままにします。'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''世界を一周できる航路を確保'''

@@ -536,20 +536,29 @@ def test_the_iberian_options_fit_the_smallest_supported_window_in_every_language
         QApplication.processEvents()
         assert not window.iberia_required.isVisibleTo(window)
         assert window.iberia_connection.isVisibleTo(window)
+        assert window.iberia_strait.isVisibleTo(window)
+        assert not window.iberia_strait.isChecked()
+        window.iberia_strait.setChecked(True)
+        QApplication.processEvents()
+        assert window.controller.region_settings("africa").iberia_connection == "strait"
+        assert not window.iberia_connection.isChecked()
+        assert not window.iberia_required.isVisibleTo(window)
         window.iberia_connection.setChecked(True)
         QApplication.processEvents()
         assert window.controller.region_settings("africa").iberia_connection == "allowed"
+        assert not window.iberia_strait.isChecked()
         assert window.iberia_required.isVisibleTo(window)
         window.iberia_required.setChecked(True)
         QApplication.processEvents()
         assert window.controller.region_settings("africa").iberia_connection == "required"
         assert (window.width(), window.height()) == (1080, 760)
-        for box in (window.iberia_connection, window.iberia_required):
+        for box in (window.iberia_connection, window.iberia_required, window.iberia_strait):
             assert box.width() >= box.minimumSizeHint().width(), box.text()
         window.iberia_connection.setChecked(False)
         QApplication.processEvents()
         assert window.controller.region_settings("africa").iberia_connection == "off"
         assert not window.iberia_required.isVisibleTo(window)
+        assert not window.iberia_strait.isChecked()
         _ = window.close()
     finally:
         set_language("english")

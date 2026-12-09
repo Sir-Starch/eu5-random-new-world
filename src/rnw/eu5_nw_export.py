@@ -5599,6 +5599,7 @@ def regional_coasts(domain: Domain, inputs: ContinentLand) -> FinishedLand:
         arabian=inputs.arabian,
         iberia_interface=inputs.iberia_interface,
         strait=domain.strait,
+        require_strait=domain.require_strait,
         island_sites=domain.island_sites,
         reserve_north=domain.north_water_rows,
         algorithm=inputs.algorithm,
@@ -5728,6 +5729,7 @@ def _regional_worlds(  # noqa: PLR0913 - settings and the inputs shared by each 
             arabian=land_inputs.arabian,
             iberia_interface=land_inputs.iberia_interface,
             strait=domain.strait,
+            require_strait=domain.require_strait,
             contact_terrain=terrain,
             island_sites=domain.island_sites,
             reserve_north=domain.north_water_rows,
@@ -5797,6 +5799,30 @@ def _american_region_resources(settings: Settings) -> dict[str, int]:
         for name in EXTRA_AMERICAN_RESOURCES:
             _ = weights.pop(name, None)
     return weights
+
+
+def _with_mediterranean_crossings(
+    game_map: Eu5Map, shapes: Water, plan: Plan, regions: Sequence[WorldRegion]
+) -> Water:
+    """Attach external strait crossings between retained Europe and generated Africa."""
+    for region in regions:
+        if (landing := region.world.strait_landing) is None:
+            if region.domain.require_strait:
+                message = "The forced strait between Iberia and Africa has no landing"
+                raise NewWorldExportError(message)
+            continue
+        r, c = landing
+        point = (
+            r + region.domain.first_row,
+            (c + region.domain.first_column) % region.domain.map_width,
+        )
+        crossing = mediterranean_crossing(game_map, shapes, plan, point)
+        if crossing is not None:
+            shapes = replace(shapes, external_crossings=(crossing,))
+        elif region.domain.require_strait:
+            message = "The forced strait between Iberia and Africa has no crossing"
+            raise NewWorldExportError(message)
+    return shapes
 
 
 def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geography and calibration.
@@ -5960,16 +5986,7 @@ def _prepare_composed_geography(  # noqa: PLR0913, PLR0915 - stages share geogra
             algorithm=settings.algorithm,
         ),
     )
-    for region in regions:
-        if (landing := region.world.strait_landing) is None:
-            continue
-        r, c = landing
-        point = (
-            r + region.domain.first_row,
-            (c + region.domain.first_column) % region.domain.map_width,
-        )
-        if (crossing := mediterranean_crossing(game_map, shapes, plan, point)) is not None:
-            shapes = replace(shapes, external_crossings=(crossing,))
+    shapes = _with_mediterranean_crossings(game_map, shapes, plan, regions)
     removed = vanilla.removed
     if plan.oceans is not None:
         removed = removed - plan.oceans.retained

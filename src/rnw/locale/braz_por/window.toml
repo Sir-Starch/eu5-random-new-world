@@ -98,6 +98,18 @@ text = '''Permite ligar a África à Ibéria por terra em Gibraltar, fechando o 
 source = "135db0f5b91c3b0f"
 text = '''Exigir ponte terrestre com a Ibéria'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''Exigir estreito de travessia para a Ibéria'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''Exércitos podem cruzar entre a Ibéria e a África'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''Garante um estreito com travessia terrestre para exércitos entre o sul da Ibéria e a África, mantendo o mar aberto entre o Mediterrâneo e o Atlântico.'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''Manter uma rota marítima ao redor do mundo'''

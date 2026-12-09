@@ -2,6 +2,13 @@
 
 ## Unreleased
 
+- **Forced Iberian strait crossing for Africa (epoch 65).** Added a new mutually exclusive
+  option for Africa (`"iberia_connection": "strait"`, **Require strait crossing to Iberia**),
+  alternative to the land bridge to Iberia: keeps the Strait of Gibraltar open to ships between the
+  Mediterranean and the Atlantic while guaranteeing a narrow strait and army crossing in
+  `adjacencies.csv` between southern Iberia (`andalusia_area` / `granada_area`) and generated
+  Africa.
+
 - **Support EU5 1.4.10 (Steam build 27086590).** Recognize the updated map-contract fingerprint
   after the `location_templates.txt` update, keep the new `trans_saharan_trade_geography`
   scripted geography (`Across the Pillars`) in generated African worlds via the positional region

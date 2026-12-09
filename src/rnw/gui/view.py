@@ -552,6 +552,7 @@ def _regions(
             "require_asia_connection": settings.require_asia_connection,
             "require_vanilla_asia_connection": settings.require_vanilla_asia_connection,
             "iberia_connection": settings.iberia_connection,
+            "has_iberia_strait": c.algorithm >= epoch.NATURAL_LINKS,
             "keep": list(settings.keep),
             "realm_options": c.african_realm_options() if name == "africa" else [],
             "realm_names": c.african_realm_names() if name == "africa" else {},

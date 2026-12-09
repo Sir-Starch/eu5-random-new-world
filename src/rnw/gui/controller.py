@@ -99,6 +99,7 @@ from rnw.settings import (
     AMERICA,
     EXTRA_AMERICAN_RESOURCES,
     IBERIA_CONNECTIONS,
+    IBERIA_STRAIT,
     NATIVE_REGION_RESOURCES,
     PRESETS,
     REGIONAL_PRESETS,
@@ -755,9 +756,18 @@ class Controller:
             self._edit_region("africa", {"require_vanilla_asia_connection": required})
 
     def set_iberia_connection(self, mode: str) -> None:
-        """Africa's land connection to Iberia: off (the strait), allowed or required."""
+        """Africa's connection to Iberia: off, allowed or required land bridge, or strait."""
+        if mode == IBERIA_STRAIT and self.algorithm < epoch.NATURAL_LINKS:
+            return
         if mode in IBERIA_CONNECTIONS:
             self._edit_region("africa", {"iberia_connection": None if mode == "off" else mode})
+
+    def _iberia_strait_chosen(self) -> bool:
+        africa = self._continent_document().get("africa")
+        return (
+            isinstance(africa, dict)
+            and cast("dict[str, object]", africa).get("iberia_connection") == IBERIA_STRAIT
+        )
 
     def set_region_value(self, region: str, key: str, number: int | None) -> None:
         control = controls.REGION_BY_KEY.get(key)
@@ -1242,6 +1252,8 @@ class Controller:
             self.algorithm = number
             if number < epoch.HABITABLE_AFRICAN_HOLDINGS and self._african_realms_chosen():
                 self._edit_region("africa", {"keep": None})  # the epoch has no African realms
+            if number < epoch.NATURAL_LINKS and self._iberia_strait_chosen():
+                self._edit_region("africa", {"iberia_connection": None})
             if number < epoch.EXTRA_RESOURCES:
                 _ = self.changes.pop("new_world.world_resources", None)
                 for name in EXTRA_AMERICAN_RESOURCES:

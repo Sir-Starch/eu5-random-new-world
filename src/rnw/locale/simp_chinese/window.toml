@@ -98,6 +98,18 @@ text = '''允许非洲在直布罗陀与伊比利亚陆地相连，将地中海�
 source = "135db0f5b91c3b0f"
 text = '''要求与伊比利亚陆路相连'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''强制生成通往伊比利亚的可渡海峡'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''陆军可在伊比利亚与非洲之间徒步渡过'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''保证在伊比利亚南部与非洲之间生成一条可供陆军渡过的狭窄海峡，同时保持地中海与大西洋之间的航道畅通。'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''保留环球航行路线'''

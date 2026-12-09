@@ -98,6 +98,18 @@ text = '''지브롤터에서 아프리카와 이베리아가 육지로 연결되
 source = "135db0f5b91c3b0f"
 text = '''이베리아와의 육교 필수'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''이베리아로의 도하 가능한 해협 필수'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''이베리아와 아프리카 사이를 육군이 건널 수 있음'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''이베리아 남부와 아프리카 사이에 육군이 건널 수 있는 좁은 해협을 보장하며, 지중해와 대서양 사이의 바닷길도 열어 둡니다.'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''세계 일주 항로 유지'''

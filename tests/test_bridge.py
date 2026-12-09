@@ -981,6 +981,9 @@ def test_the_tauri_bridge_sets_the_iberian_land_connection_and_shows_it_in_the_s
     assert bridge.call("set_iberia_connection", {"mode": "required"}) is None
     assert mode() == "required"
     assert bridge.controller.region_settings("africa").iberia_connection == "required"
+    assert bridge.call("set_iberia_connection", {"mode": "strait"}) is None
+    assert mode() == "strait"
+    assert bridge.controller.region_settings("africa").iberia_connection == "strait"
     assert bridge.call("set_iberia_connection", {"mode": "off"}) is None
     assert mode() == "off"
     with pytest.raises(BridgeError):

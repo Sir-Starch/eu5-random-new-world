@@ -65,6 +65,12 @@ STRINGS: Final[dict[str, str]] = {
         "a narrow channel is cut elsewhere."
     ),
     "continent.africa.iberia_connection.required": "Require land bridge to Iberia",
+    "continent.africa.iberia_connection.strait": "Require strait crossing to Iberia",
+    "continent.africa.iberia_connection.strait.about": "Armies can cross between Iberia and Africa",
+    "continent.africa.iberia_connection.strait.info": (
+        "Guarantees a narrow strait between southern Iberia and Africa with an army crossing, "
+        "keeping the sea open between the Mediterranean and the Atlantic."
+    ),
     "continent.sea_circumnavigation": "Keep a sea route around the world",
     "control.natives.turbulence_permille": "Historical turbulence",
     "control.natives.turbulence_permille.about": (

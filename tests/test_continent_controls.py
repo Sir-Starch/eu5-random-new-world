@@ -229,9 +229,15 @@ def test_the_iberian_land_connection_is_a_choice_of_the_african_land(tmp_path: P
     restored = Controller(data=tmp_path)
     assert restored.use_code(controller.code) is None
     assert restored.region_settings("africa").iberia_connection == "required"
+    controller.set_iberia_connection("strait")
+    assert controller.region_settings("africa").iberia_connection == "strait"
+    assert land_key(controller.world_code().settings(), 17) != original
+    restored_strait = Controller(data=tmp_path)
+    assert restored_strait.use_code(controller.code) is None
+    assert restored_strait.region_settings("africa").iberia_connection == "strait"
     # Not a mode: nothing changes. Off leaves a code that never heard of the option.
     controller.set_iberia_connection("always")
-    assert controller.region_settings("africa").iberia_connection == "required"
+    assert controller.region_settings("africa").iberia_connection == "strait"
     controller.set_iberia_connection("off")
     assert controller.region_settings("africa").iberia_connection == "off"
     assert controller.code == plain
@@ -247,6 +253,15 @@ def test_a_settings_document_rejects_an_unknown_iberian_mode() -> None:
     )
     assert kept.continents.regions[0].iberia_connection == "allowed"
     assert kept.continents.regions[0].document()["iberia_connection"] == "allowed"
+    strait = build_settings(
+        "continents", {"continents": {"africa": {"iberia_connection": "strait"}}}
+    )
+    assert strait.continents.regions[0].iberia_connection == "strait"
+    assert strait.continents.regions[0].document()["iberia_connection"] == "strait"
+    with pytest.raises(SettingsError, match="epoch"):
+        _ = build_settings(
+            "continents", {"continents": {"africa": {"iberia_connection": "strait"}}}, algorithm=64
+        )
     plain = build_settings("continents", {"continents": {"africa": True}})
     assert "iberia_connection" not in plain.continents.regions[0].document()
 

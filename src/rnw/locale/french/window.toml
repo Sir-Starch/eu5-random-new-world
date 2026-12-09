@@ -98,6 +98,18 @@ text = '''Permet à l’Afrique de rejoindre l’Ibérie par la terre à Gibralt
 source = "135db0f5b91c3b0f"
 text = '''Exiger un pont terrestre vers l’Ibérie'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''Exiger un détroit traversable vers l’Ibérie'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''Les armées peuvent traverser entre l’Ibérie et l’Afrique'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''Garantit un étroit détroit entre le sud de l’Ibérie et l’Afrique permettant le passage des armées à pied, tout en gardant la mer ouverte entre la Méditerranée et l’Atlantique.'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''Préserver une route maritime autour du monde'''

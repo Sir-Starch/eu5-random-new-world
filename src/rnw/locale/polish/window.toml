@@ -98,6 +98,18 @@ text = '''Pozwala Afryce połączyć się lądem z Iberią na Gibraltarze, zamyk
 source = "135db0f5b91c3b0f"
 text = '''Wymagaj pomostu lądowego z Iberią'''
 
+["continent.africa.iberia_connection.strait"]
+source = "a2a513597a2b482b"
+text = '''Wymagaj cieśniny z przeprawą do Iberii'''
+
+["continent.africa.iberia_connection.strait.about"]
+source = "1c965c5d42317d7b"
+text = '''Armie mogą przeprawiać się między Iberią a Afryką'''
+
+["continent.africa.iberia_connection.strait.info"]
+source = "c2cd190d1fb84a2f"
+text = '''Gwarantuje wąską cieśninę z przeprawą dla armii między południową Iberią a Afryką, pozostawiając otwarte przejście morskie między Morzem Śródziemnym a Atlantykiem.'''
+
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
 text = '''Zachowaj szlak morski wokół świata'''

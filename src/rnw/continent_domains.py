@@ -198,6 +198,7 @@ class Domain:
     join_iberia: bool = False
     # 1 keeps water at the European shore, 2 admits an African landing.
     strait: NDArray[np.uint8] | None = None
+    require_strait: bool = False
     # Retained non-joinable dry land and islands that coasts and bridges must keep clear of.
     protected_land: NDArray[np.bool_] | None = None
     # Retained Mediterranean sea basin outside the domain when Gibraltar is joined by land.
@@ -1301,6 +1302,7 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
     solid: NDArray[np.bool_],
     europe_strait: bool,
     join_iberia: bool = False,
+    require_strait: bool = False,
     shared: SharedWater | None = None,
     released: NDArray[np.bool_] | None = None,
 ) -> Domain:
@@ -1416,14 +1418,19 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
         )
         neighbor = iberian
     if europe_strait and near_africa is not None:
-        europe = (_membership(game_map, "europe") & passable)[local] & near_africa
-        near_europe = distance_from(europe, guard + 1, octagonal=True)
-        gap = min(guard, EUROPE_STRAIT_GAP)
-        close |= near_europe <= guard
-        claim |= candidate & (near_europe <= guard)
-        landing = claim & (near_europe == gap)
-        if landing.any():
-            strait = np.where(landing, 2, near_europe < gap).astype(np.uint8)
+        claim, close, strait = _european_strait(
+            game_map,
+            local,
+            solid,
+            passable,
+            protected,
+            near_africa,
+            candidate,
+            claim,
+            close,
+            guard,
+            require_strait=require_strait,
+        )
     claim &= close
     if shared is not None:
         return _whole_domain(
@@ -1438,6 +1445,7 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
             neighbor=neighbor,
             strait=strait,
             iberia=iberia,
+            require_strait=require_strait,
             shared=shared,
         )
     sites = (
@@ -1463,6 +1471,7 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
         iberia_interface=iberia,
         join_iberia=iberia is not None,
         strait=strait,
+        require_strait=require_strait,
         island_sites=sites,
     )
 
@@ -1493,6 +1502,41 @@ def _iberian_approach(  # noqa: PLR0913, PLR0917 - the claim and its limits roun
     return claim, close, _interface(inland | (claim & close), iberian & passable)
 
 
+def _european_strait(  # noqa: PLR0913, PLR0917 - shore masks, limits and strait mode.
+    game_map: Eu5Map,
+    local: NDArray[np.int32],
+    solid: NDArray[np.bool_],
+    passable: NDArray[np.bool_],
+    protected: NDArray[np.bool_],
+    near_africa: NDArray[np.bool_],
+    candidate: NDArray[np.bool_],
+    claim: NDArray[np.bool_],
+    close: NDArray[np.bool_],
+    guard: int,
+    *,
+    require_strait: bool,
+) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.uint8] | None]:
+    """The claim, clearance and landing strip for a European strait (Iberia only when forced)."""
+    if require_strait:
+        link_land = iberian_link_land(game_map) & solid
+        europe = (link_land & passable)[local] & near_africa
+        others = (protected & ~link_land)[local]
+    else:
+        europe = (_membership(game_map, "europe") & passable)[local] & near_africa
+        others = None
+    near_europe = distance_from(europe, guard + 1, octagonal=True)
+    gap = min(guard, EUROPE_STRAIT_GAP)
+    approach = near_europe <= guard
+    if others is not None:
+        apart = max(1, guard // 2)
+        approach &= distance_from(others, apart + 1, octagonal=True) > apart
+    close = close | approach
+    claim = claim | (candidate & approach)
+    landing = claim & (near_europe == gap) & approach
+    strait = np.where(landing, 2, near_europe < gap).astype(np.uint8) if landing.any() else None
+    return claim, close, strait
+
+
 def _whole_domain(  # noqa: PLR0913, PLR0917 - complete ownership plus retained coastal identities.
     continent: Continent,
     first: int,
@@ -1507,6 +1551,7 @@ def _whole_domain(  # noqa: PLR0913, PLR0917 - complete ownership plus retained 
     strait: NDArray[np.uint8] | None,
     shared: SharedWater,
     iberia: NDArray[np.bool_] | None = None,
+    require_strait: bool = False,
 ) -> Domain:
     mask = local_owners == number
     if iberia is not None:
@@ -1531,6 +1576,7 @@ def _whole_domain(  # noqa: PLR0913, PLR0917 - complete ownership plus retained 
         iberia_interface=iberia,
         join_iberia=iberia is not None,
         strait=strait,
+        require_strait=require_strait,
         shared_ocean=True,
         north_water_rows=north_water_rows,
         groups=groups,
@@ -1839,6 +1885,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
         < AFRICA_LAND_CHANCE
     )
     # Africa joins Iberia by land where the seed is allowed to, or must (no strait then).
+    # With "strait", Africa keeps the Strait of Gibraltar open and requires a crossing there.
     iberia = seed is not None and (
         iberia_connection == "required"
         or (
@@ -1847,7 +1894,8 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
             < IBERIA_LAND_CHANCE
         )
     )
-    strait = (
+    require_strait = seed is not None and iberia_connection == "strait"
+    strait = require_strait or (
         seed is not None
         and not iberia
         and (
@@ -1867,6 +1915,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
                 solid=solid,
                 europe_strait=strait and key == "africa",
                 join_iberia=iberia and key == "africa",
+                require_strait=require_strait and key == "africa",
                 shared=shared,
                 released=None if released is None else released == number,
             )

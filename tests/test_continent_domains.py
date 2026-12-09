@@ -962,6 +962,34 @@ def test_an_allowed_iberian_link_is_drawn_per_seed_and_rules_out_the_strait() ->
     assert np.array_equal(kept.mask, _africa(game, seed=seed, mode="off").mask)
 
 
+def test_a_forced_iberian_strait_targets_only_iberian_link_land() -> None:
+    game = _iberian_map()
+    for seed in (1, 7, 42):
+        domain = _africa(game, seed=seed, mode="strait")
+        assert domain.require_strait
+        assert not domain.join_iberia
+        assert domain.iberia_interface is None
+        assert domain.mediterranean_water is None
+        assert domain.strait is not None
+        assert np.any(domain.strait == 2)
+        assert np.any(domain.strait == 1)
+        landing = _in_world(domain, domain.strait == 2, game.labels.shape)
+        # Landing stays at strait distance from Andalusia and clear of France, Balearics, Portugal.
+        rows, cols = np.nonzero(landing)
+        assert np.all((rows >= 123) & (rows <= 207))
+        assert np.all((cols >= 583) & (cols <= 610))
+        for non_link in (7, 8, 9):
+            other = game.labels == non_link
+            near = np.zeros_like(other)
+            near[1:] |= other[:-1]
+            near[:-1] |= other[1:]
+            near[:, 1:] |= other[:, :-1]
+            near[:, :-1] |= other[:, 1:]
+            assert not np.any(landing & near)
+        assert domain.protected_land is not None
+        assert _in_world(domain, domain.protected_land, game.labels.shape)[game.labels == 6].all()
+
+
 def test_the_retained_land_beside_a_domain_carries_the_size_of_its_location() -> None:
     """The pixels of the whole retained passable location on each pixel of the retained land that
     the domain meets; nothing for water, for impassable land or for a domain with none."""

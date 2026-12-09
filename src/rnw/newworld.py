@@ -1530,6 +1530,7 @@ def _regional_approaches(  # noqa: PLR0913 - coastal construction inputs.
     arabian: ArabianApproach | None,
     iberia: NDArray[np.bool_] | None = None,
     strait: NDArray[np.uint8] | None,
+    require_strait: bool = False,
     outside_land: NDArray[np.bool_] | None,
     settings: NewWorldSettings,
     seed: int,
@@ -1602,29 +1603,65 @@ def _regional_approaches(  # noqa: PLR0913 - coastal construction inputs.
             raise ValueError(message)
         links.append(approach)
     landing = None
-    if strait is not None:
-        reserved_sea = strait == 1
-        shore |= reserved_sea
-        approach = _land_approach(
-            land,
-            domain & ~reserved_sea,
-            shore,
-            strait == STRAIT_LANDING,
-            outside_land=outside_land,
-            settings=settings,
-            seed=derive_seed(seed, "mediterranean_approach"),
-            scale=BRIDGE_LANDING_SCALE,
-            whole=domain,
-            keep_seas=True,
-            reach=optional,
-            mediterranean_water=mediterranean_water,
-        )
-        if approach is not None:
-            links.append(approach)
-            landing = approach.point
+    approach = _strait_approach(
+        land,
+        domain,
+        shore,
+        strait,
+        require_strait=require_strait,
+        outside_land=outside_land,
+        settings=settings,
+        seed=seed,
+        optional=optional,
+        mediterranean_water=mediterranean_water,
+    )
+    if approach is not None:
+        links.append(approach)
+        landing = approach.point
     if links:
         ocean &= ~land
     return tuple(links), landing
+
+
+def _strait_approach(  # noqa: PLR0913 - coastal construction inputs for the European strait.
+    land: NDArray[np.bool_],
+    domain: NDArray[np.bool_],
+    shore: NDArray[np.bool_],
+    strait: NDArray[np.uint8] | None,
+    *,
+    require_strait: bool,
+    outside_land: NDArray[np.bool_] | None,
+    settings: NewWorldSettings,
+    seed: int,
+    optional: int | None,
+    mediterranean_water: NDArray[np.bool_] | None,
+) -> Approach | None:
+    """Build the land approach to a European strait landing, raising if forced and missing."""
+    if require_strait and (strait is None or not np.any(strait == STRAIT_LANDING)):
+        message = "The African canvas has no strait landing off Iberia"
+        raise ValueError(message)
+    if strait is None:
+        return None
+    reserved_sea = strait == 1
+    shore |= reserved_sea
+    approach = _land_approach(
+        land,
+        domain & ~reserved_sea,
+        shore,
+        strait == STRAIT_LANDING,
+        outside_land=outside_land,
+        settings=settings,
+        seed=derive_seed(seed, "mediterranean_approach"),
+        scale=BRIDGE_LANDING_SCALE,
+        whole=domain,
+        keep_seas=not require_strait,
+        reach=None if require_strait else optional,
+        mediterranean_water=mediterranean_water,
+    )
+    if approach is None and require_strait:
+        message = "The African canvas has no continuous approach to a strait landing off Iberia"
+        raise ValueError(message)
+    return approach
 
 
 def stray_strait(
@@ -2252,10 +2289,11 @@ def _required_sites(
     land_interface: NDArray[np.bool_] | None,
     arabian: ArabianApproach | None,
     iberia_interface: NDArray[np.bool_] | None,
+    strait_interface: NDArray[np.bool_] | None = None,
 ) -> list[NDArray[np.bool_]]:
     """The retained shores the continent must reach, the one to lay it against first: Asia at the
     original border, Iberia, the Arabian shore when it is required."""
-    sites = [land_interface, iberia_interface]
+    sites = [land_interface, iberia_interface, strait_interface]
     if arabian is not None and arabian.required:
         sites.append(arabian.interface)
     return [site for site in sites if site is not None and site.any()]
@@ -2276,6 +2314,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
     arabian: ArabianApproach | None = None,
     iberia_interface: NDArray[np.bool_] | None = None,
     strait: NDArray[np.uint8] | None = None,
+    require_strait: bool = False,
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
     on_placed: Callable[[tuple[tuple[int, int], ...]], None] | None = None,
@@ -2304,6 +2343,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
         raise ValueError(message)
     # Build the African coast with a water margin. The planned approaches cross it.
     # The first land is most of the work of a land that is made (a sketch shows how far it is).
+    strait_sites = (strait == STRAIT_LANDING) if (require_strait and strait is not None) else None
     with landprogress.span(0.0, landprogress.FIRST_LAND):
         land, ocean, lakes = _first_land(
             land_domain,
@@ -2315,7 +2355,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
             lakes_drawn,
             outside_land=outside_land if arabian is None else None,
             sites=(
-                _required_sites(land_interface, arabian, iberia_interface)
+                _required_sites(land_interface, arabian, iberia_interface, strait_sites)
                 if algorithm >= epoch.NATURAL_LINKS
                 else ()
             ),
@@ -2354,6 +2394,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
         arabian=arabian,
         iberia=iberia_interface,
         strait=strait,
+        require_strait=require_strait,
         outside_land=outside_land,
         settings=settings,
         seed=seed,
@@ -2410,6 +2451,7 @@ def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
     arabian: ArabianApproach | None = None,
     iberia_interface: NDArray[np.bool_] | None = None,
     strait: NDArray[np.uint8] | None = None,
+    require_strait: bool = False,
     contact_terrain: ContactTerrain | None = None,
     island_sites: tuple[tuple[int, int, int], ...] = (),
     reserve_north: int = 0,
@@ -2478,6 +2520,7 @@ def generate_new_world(  # noqa: PLR0913, PLR0915 - staged world construction.
         arabian=arabian,
         iberia_interface=iberia_interface,
         strait=strait,
+        require_strait=require_strait,
         island_sites=island_sites,
         reserve_north=reserve_north,
         on_placed=on_placed,
