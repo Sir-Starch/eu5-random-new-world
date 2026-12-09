@@ -5,7 +5,7 @@ These limits apply to **RNW 1.3.0 (epoch 64, released)** and ongoing **`1.4.0` d
 
 ## Game compatibility and saves
 
-- **RNW targets official EU5 1.4.\* (latest verified: 1.4.9, Steam build 26655995).**
+- **RNW targets official EU5 1.4.\* (latest verified: 1.4.10, Steam build 27086590).**
   Most updates within the 1.4 branch do not prevent the generator from running, though
   compatibility guidance does not migrate an existing map to a different game version.
 - **New campaigns matching the chosen start date only.** A generated map cannot be added to an

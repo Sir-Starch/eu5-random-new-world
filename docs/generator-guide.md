@@ -8,7 +8,7 @@ unselected continents intact. Each world becomes its own mod that you enable in 
 If you came here from Steam, start with the steps below. The default settings are enough
 for your first world; you can explore the other options whenever you want.
 
-**Current compatibility:** RNW **1.3.0** (epoch 64) and **`1.4.0` dev** (epoch 65 on `main`) target **EU5 1.4.\*** (latest verified: **1.4.9**, Steam build 26655995). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
+**Current compatibility:** RNW **1.3.0** (epoch 64) and **`1.4.0` dev** (epoch 65 on `main`) target **EU5 1.4.\*** (latest verified: **1.4.10**, Steam build 27086590). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
 See [known limitations](known-limitations.md) for game updates, saves and mod compatibility.
 
 ## Quick start: from Steam to your first campaign

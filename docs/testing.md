@@ -55,7 +55,7 @@ proof that its gate still makes the old bytes ([ADR 0013](adr/0013-experimental-
 epochs, the switches, the stamps and what the controller makes of the choice.
 
 The reference export compares the active development target (**epoch 65** on `main` / `1.4.0` dev) with `tests/golden_world.json` on
-EU5 1.4.9. `tests/golden_world_1.4.7.json` records an earlier epoch-64 reference on EU5
+EU5 1.4.10. `tests/golden_world_1.4.7.json` records an earlier epoch-64 reference on EU5
 1.4.7. The frozen
 epoch-64, epoch-63, epoch-62, epoch-61, epoch-60 and epoch-59 references are preserved in `tests/golden_world_epoch64.json`, `tests/golden_world_epoch63.json`,
 `tests/golden_world_epoch62.json`, `tests/golden_world_epoch61.json`, `tests/golden_world_epoch60.json` and `tests/golden_world_epoch59.json`. The layer check compares land/resources/peoples

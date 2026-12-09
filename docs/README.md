@@ -1,6 +1,6 @@
 # Documentation
 
-RNW **1.3.0** (epoch 64) is the latest release, and **`main` (`1.4.0` dev, pending epoch 65)** is active development targeting official **EU5 1.4.\*** (latest verified: **1.4.9 / Steam build 26655995**). Most patches in the 1.4 branch work without a generator update.
+RNW **1.3.0** (epoch 64) is the latest release, and **`main` (`1.4.0` dev, pending epoch 65)** is active development targeting official **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Most patches in the 1.4 branch work without a generator update.
 Earlier releases: RNW 1.2.2 (epoch 63, shipped 2026-11-11 for EU5 1.4.7).
 Continue each generated map's campaign on the exact EU5 version used to create it.
 Start with [AGENTS.md](../AGENTS.md) for engineering invariants and
@@ -79,6 +79,7 @@ current instructions or turn uncertainty into a blocker.
 | Record | Scope |
 |---|---|
 | [Interoperability register](research/interoperability.md) | Closed formats and written binaries, with source/compatibility rationale |
+| [1.4.10 compatibility check](research/compatibility-1-4-10.md) | Installed build, changed inputs and reference exports |
 | [1.4.9 compatibility check](research/compatibility-1-4-9.md) | Installed build, changed inputs and reference exports |
 | [Preserved African tags study](research/africa-preserved-tags-design.md) | Issue 17: census of tag-specific content of the African tags, mechanisms for keeping Mali, Ethiopia and Kilwa, player options, verification plan and design decisions; offline design study, no engine observation |
 | [1.4.7 compatibility check](research/compatibility-1-4-7.md) | Installed build, full input delta, map contract and offline checks |

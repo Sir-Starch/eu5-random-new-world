@@ -818,7 +818,7 @@ def _regional_table() -> dict[str, Verdict]:
         gafsa_sphere_of_influence_geography ibadi_heartland_of_the_maghreb ifriqiya_geography
         justinian_borders_geography mare_nostrum_geography mediterranean_sea_geography
         roman_borders_geography sahara_desert_geography sahel_gold_geography
-        umayyad_caliphate_geography umayyad_reconquest_geography
+        trans_saharan_trade_geography umayyad_caliphate_geography umayyad_reconquest_geography
         """,
     )
     add(

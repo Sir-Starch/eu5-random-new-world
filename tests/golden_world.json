@@ -1,11 +1,11 @@
 {
-  "comment": "Epoch 65 of RNW 1.4.0 (pending) on EU5 1.4.9.",
+  "comment": "Epoch 65 of RNW 1.4.0 (pending) on EU5 1.4.10.",
   "epoch": 65,
   "code": "RNW1-081G0-00000-0KAA7-E0420-00860-2AG63-YG1W8-8G3GH-149XR-08TM0-3146N-W",
-  "game_fingerprint_sha256": "8c02119a78a80506c900f582b3673cee025afa52e22ee40f2456d7f0578058ce",
-  "game_label": "EU5 1.4.9 / Steam build 26655995",
+  "game_fingerprint_sha256": "b3fc6ef059f230ca648958a5fa6a52d5eef2a33c346dd06574fdedcb60424f80",
+  "game_label": "EU5 1.4.10 / Steam build 27086590",
   "output": {
-    "sha256": "aeef8a2c8b305a9df3a0f502873fc886f9c0c4ece81189b76a74007ff848f671",
+    "sha256": "76da1bd4808bb09633344ae179b97d36ca23c12d5cc17e01adcf280cb0982139",
     "count": 884
   }
 }

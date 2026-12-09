@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+- **Support EU5 1.4.10 (Steam build 27086590).** Recognize the updated map-contract fingerprint
+  after the `location_templates.txt` update, keep the new `trans_saharan_trade_geography`
+  scripted geography (`Across the Pillars`) in generated African worlds via the positional region
+  remap, and refresh the pending epoch-65 reference world digest.
+
 - **Fantasy shape in Africa and Oceania (epoch 65).** A strong Fantasy shape now guides the
   outline farther from Africa's required shore connections and more clearly groups Oceania's
   archipelagos along the fantasy outline while keeping distinct islands.

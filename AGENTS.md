@@ -11,8 +11,8 @@ select overflow fix; 1.2.2, 1.2.1, 1.2.0, 1.1.0, and 1.0.0 are earlier releases)
 Development on `main` targets **`1.4.0`** under active pending output epoch **65** (`src/rnw/epoch.py`:
 `CURRENT = 65`); frozen release epochs are **60** (1.1.0), **61** (1.2.0), **62** (1.2.1),
 **63** (1.2.2), and **64** (1.3.0) per [ADR 0003](docs/adr/0003-versioning.md). The generator targets
-**EU5 1.4.\***, latest verified **1.4.9 / Steam build 26655995**, including Across the Pillars
-([audit](docs/research/compatibility-1-4-9.md)), plus optional **1444 — The Dawn of Discovery**
+**EU5 1.4.\***, latest verified **1.4.10 / Steam build 27086590**, including Across the Pillars
+([audit](docs/research/compatibility-1-4-10.md); prior [1.4.9 audit](docs/research/compatibility-1-4-9.md)), plus optional **1444 — The Dawn of Discovery**
 scenario compatibility (`--mod-dir`). Check the installed game build before work that depends on
 game files, and audit changed inputs after a game patch.
 
