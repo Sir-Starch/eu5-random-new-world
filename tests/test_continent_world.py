@@ -498,19 +498,21 @@ def test_check_africa_coasts_and_seas_catches_island_touch_and_med_disconnect() 
         )
 
 
-def test_forced_iberian_strait_changes_only_the_approach_to_the_shore() -> None:
-    shape = (240, 240)
+@pytest.mark.parametrize("coast", ["procedural", "drawn", "asia"])
+def test_forced_iberian_strait_shapes_a_broad_coast(coast: str) -> None:
+    shape = (450, 700)
     domain = np.ones(shape, dtype=bool)
-    domain[:60, 100:140] = False
+    domain[:52] = False
+    domain[:90, 390:450] = False
     protected = np.zeros(shape, dtype=bool)
-    protected[:60, 100:140] = True
+    protected[:90, 390:450] = True
     strait = np.zeros(shape, dtype=np.uint8)
-    strait[60:67, 100:140] = 1
-    strait[67, 100:140] = STRAIT_LANDING
+    strait[90:97, 390:450] = 1
+    strait[97, 390:450] = STRAIT_LANDING
     settings = replace(
         preset_settings("continents", algorithm=65).new_world,
-        land_permille=360,
-        feature_px=64,
+        land_permille=320,
+        feature_px=160,
         coast_margin_px=12,
         min_island_px=60,
         min_lake_px=40,
@@ -520,14 +522,26 @@ def test_forced_iberian_strait_changes_only_the_approach_to_the_shore() -> None:
         min_cell_px=40,
         min_sea_cell_px=120,
     )
-    ordinary = finished_land(
-        domain, seed=42, settings=settings, outside_land=protected, protected_land=protected
-    )
+    drawn = asian_interface = None
+    outside = protected
+    if coast == "drawn":
+        drawn = np.zeros(shape, dtype=bool)
+        drawn[278:430, 245:602] = True
+    if coast == "asia":
+        asia = np.zeros(shape, dtype=bool)
+        asia[90:420, -80:] = True
+        domain &= ~asia
+        outside = protected | asia
+        asian_interface = np.zeros(shape, dtype=bool)
+        asian_interface[120:230, -81] = True
+        settings = replace(settings, feature_px=220)
     land = finished_land(
         domain,
-        seed=42,
+        seed=2,
         settings=settings,
-        outside_land=protected,
+        drawn=drawn,
+        outside_land=outside,
+        land_interface=asian_interface,
         strait=strait,
         require_strait=True,
         protected_land=protected,
@@ -535,12 +549,20 @@ def test_forced_iberian_strait_changes_only_the_approach_to_the_shore() -> None:
     assert land.landing is not None
     assert not np.any(land.land & (strait == 1))
     assert np.any(land.land & (strait == STRAIT_LANDING))
-    # The unrelated Atlantic shore keeps the outline drawn by the seed.
-    assert np.array_equal(land.land[:, :80], ordinary.land[:, :80])
+    if coast == "drawn":
+        # A long approach to a fixed drawing broadens before it reaches the main landmass.
+        assert np.count_nonzero(land.land[190]) >= 8 * settings.location_px
+    elif coast == "asia":
+        # A water margin separates the dry land from the artificial northern edge.
+        assert not np.any(land.land[52:72])
+    else:
+        # The generated mainland itself reaches the crossing.
+        approach = next(approach for approach in land.approaches if approach.point == land.landing)
+        assert np.count_nonzero(approach.path) <= 4 * settings.location_px
     with pytest.raises(ValueError, match="no strait landing"):
         _ = finished_land(
             domain,
-            seed=42,
+            seed=2,
             settings=settings,
             outside_land=protected,
             strait=None,

@@ -133,6 +133,13 @@ CENTRE_STEP: Final[int] = 4
 SITE_LIFT: Final[int] = 4 * NOISE_SCALE
 SITE_REACH_FEATURES: Final[int] = 3
 SITE_FREE_LOCATIONS: Final[int] = 12
+# Bring the coast toward a required strait without easing the sea-facing coast ramp.
+STRAIT_LIFT: Final[int] = 5 * NOISE_SCALE // 2
+STRAIT_REACH_LOCATIONS: Final[int] = 26
+STRAIT_DRY_CONTACT_LOCATIONS: Final[int] = 4
+# Long coastal approaches broaden inland in proportion to their length.
+STRAIT_CAPE_WIDTH: Final[int] = 650  # half-width in permille of the approach length
+STRAIT_ROUTE_CLEARANCE: Final[int] = 8
 WOBBLE_PX: Final[int] = 16
 WOBBLE_PERIOD: Final[int] = 48
 WOBBLE_PASSES: Final[int] = 64
@@ -408,6 +415,7 @@ def land_stage(  # noqa: PLR0913 - the domain, the seed, the settings and what s
     *,
     outside_land: NDArray[np.bool_] | None = None,
     sites: Sequence[NDArray[np.bool_]] = (),
+    strait_sites: NDArray[np.bool_] | None = None,
     retained: NDArray[np.bool_] | None = None,
     protected_land: NDArray[np.bool_] | None = None,
     mediterranean_water: NDArray[np.bool_] | None = None,
@@ -456,6 +464,8 @@ def land_stage(  # noqa: PLR0913 - the domain, the seed, the settings and what s
         omerika.add_to(relief, shape)
     if settings.fantasy_permille:
         omerika.add_to(relief, fantasy_shape.prepare(domain, seed, settings, relief))
+    if strait_sites is not None:
+        _raise_strait_coast(relief, strait_sites & domain, settings.location_px)
     with landprogress.span(RELIEF_DONE, 1.0):
         land, ocean, lakes, elevation = _natural_land(
             domain,
@@ -464,6 +474,7 @@ def land_stage(  # noqa: PLR0913 - the domain, the seed, the settings and what s
             relief,
             outside_land=outside_land,
             sites=sites,
+            protect_sea_coast=strait_sites is not None,
             retained=retained,
             protected_land=protected_land,
             mediterranean_water=mediterranean_water,
@@ -497,6 +508,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
     outside: NDArray[np.bool_] | None = None,
     outside_land: NDArray[np.bool_] | None = None,
     sites: Sequence[NDArray[np.bool_]] = (),
+    protect_sea_coast: bool = False,
     retained: NDArray[np.bool_] | None = None,
     protected_land: NDArray[np.bool_] | None = None,
     mediterranean_water: NDArray[np.bool_] | None = None,
@@ -563,6 +575,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
             budget_px=budget_px,
             contact=contact,
             pull=pull,
+            protect_sea_coast=protect_sea_coast,
             strict_shore=strict_shore,
         )
     welded_to = retained if pull is not None and protected_land is None else None
@@ -586,6 +599,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
                 budget_px=budget_px,
                 contact=contact,
                 pull=pull,
+                protect_sea_coast=protect_sea_coast,
                 strict_shore=strict_shore,
             )
         if welded_to is not None:
@@ -991,6 +1005,29 @@ def _pull(
     return _Pull(distance_from(wanted, reach, octagonal=True), reach - reduction, free)
 
 
+def _raise_strait_coast(
+    relief: NDArray[np.int32], sites: NDArray[np.bool_], location_px: int
+) -> None:
+    """Gently favor an African shore near Iberia while keeping the ordinary coast ramp."""
+    rows = np.flatnonzero(sites.any(axis=1))
+    if not len(rows):
+        return
+    columns = np.flatnonzero(sites.any(axis=0))
+    reach = STRAIT_REACH_LOCATIONS * location_px
+    box = (
+        slice(max(0, int(rows[0]) - reach), int(rows[-1]) + reach + 1),
+        slice(max(0, int(columns[0]) - reach), int(columns[-1]) + reach + 1),
+    )
+    near = euclidean_distance(sites[box], reach)
+    local = relief[box]
+    for first in range(0, len(near), STRIP_ROWS):
+        strip = slice(first, first + STRIP_ROWS)
+        distance = near[strip]
+        unit = (8 * reach - distance) * PERMILLE // (8 * reach)
+        smooth = unit * unit * (3 * PERMILLE - 2 * unit) // (PERMILLE * PERMILLE)
+        local[strip] += (smooth * STRAIT_LIFT // PERMILLE).astype(np.int32)
+
+
 def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and the ramp.
     domain: NDArray[np.bool_],
     guard: NDArray[np.bool_],
@@ -1002,6 +1039,7 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
     budget_px: int | None = None,
     contact: NDArray[np.int32] | None = None,
     pull: _Pull | None = None,
+    protect_sea_coast: bool = False,
     strict_shore: NDArray[np.bool_] | None = None,
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.int32]]:
     """Lower the relief over a ramp from the guard and keep the land budget.
@@ -1036,16 +1074,28 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
             fade = np.minimum(contact[rows] - 1, ramp).clip(0)
             penalty = penalty * (ramp + fade) // (2 * ramp)
         near = None if pull is None else pull.near[rows].astype(np.int64)
+        coast_scale = None
         if pull is not None and near is not None:
             # The coast ramp rises to its full strength by the zone's edge (wobbling with the
             # ramp's own), so the land has ended before the margin's hard edge and is not cut
             # along it. The edge itself stays smooth: a wobbled one breaks into specks of water.
             held = np.clip(near + offset[rows] - (pull.free - ramp), 0, ramp)
+            if protect_sea_coast:
+                # The dry contact only opens the shore right beside the border. Farther away,
+                # the seeded coast ramp shields the Mediterranean coast from both anchors.
+                opening = STRAIT_DRY_CONTACT_LOCATIONS * settings.location_px
+                coastward = np.clip(near - opening, 0, ramp)
+                coast_scale = coastward * PERMILLE // ramp
+                held = np.maximum(held, coastward)
             penalty = penalty * (held * PERMILLE // ramp) // PERMILLE
         elevation[rows] = (relief[rows] - np.maximum(0, penalty)).astype(np.int32)
         if pull is not None and near is not None:
             unit = (pull.reach - np.minimum(near, pull.reach)) * PERMILLE // pull.reach
             smooth = unit * unit * (3 * PERMILLE - 2 * unit) // (PERMILLE * PERMILLE)
+            if coast_scale is not None:
+                inland = np.clip(reach * PERMILLE // ramp, 0, PERMILLE)
+                smooth = smooth * (PERMILLE - coast_scale + inland * coast_scale // PERMILLE)
+                smooth //= PERMILLE
             elevation[rows] += (smooth * SITE_LIFT // PERMILLE).astype(np.int32)
         if lift is not None:
             blocks = lift[first // CENTRE_STEP : -(-rows.stop // CENTRE_STEP)]
@@ -1189,6 +1239,7 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
     whole: NDArray[np.bool_] | None = None,
     keep_seas: bool = False,
     random_landing: bool = False,
+    coastal: bool = False,
     reach: int | None = None,
     strict_shore: NDArray[np.bool_] | None = None,
     mediterranean_water: NDArray[np.bool_] | None = None,
@@ -1206,6 +1257,7 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
     along the full frontier and varies the width. The first feasible bridge is made.
 
     With ``reach`` only sites within that many pixels of the continent are tried.
+    A ``coastal`` approach favors room to widen toward the continent.
     """
     step = max(8, settings.location_px // 2)
     # A bridge covers the pixel it starts from, so none starts where land may never lie.
@@ -1250,6 +1302,7 @@ def _land_approach(  # noqa: PLR0913 - the terrain, its boundaries and the seed 
         outside_land,
         settings,
         scale,
+        coastal=coastal,
         strict_shore=strict_shore,
     )
     if whole is not None:
@@ -1284,6 +1337,7 @@ class _BridgeGround:
     outside_land: NDArray[np.bool_] | None
     settings: NewWorldSettings
     scale: int
+    coastal: bool = False
     # The whole domain and the pixels open to the sea outside it, when a bridge must not cut a
     # sea off from them (``seas`` is how many seas land has cut off and, with ``keep_seas``,
     # how many large ones reach open water before the bridge, which it may not change).
@@ -1329,6 +1383,9 @@ def _bridge_axis(
 
     clearance = euclidean_distance(~pooled(allowed, "all"), 64 * block) // 8
     comfort = max(1, (body + ground.settings.coast_margin_px) // block)
+    if ground.coastal:
+        # A long peninsula needs room to broaden as it reaches the continent.
+        comfort = max(comfort, 5 * location // block)
     needed = max(2, BRIDGE_CORE * location // PERMILLE // block + 1)
     in_start_zone = pooled(distance_from(start_mask, 2 * body, octagonal=True) <= 2 * body, "any")
     passable = (clearance >= needed) | (in_start_zone & pooled(allowed, "any"))
@@ -1343,7 +1400,10 @@ def _bridge_axis(
     cost = (
         PERMILLE
         + BRIDGE_MEANDER * (noise + NOISE_SCALE // 2) // NOISE_SCALE
-        + 2 * PERMILLE * np.clip(comfort - clearance, 0, comfort) // comfort
+        + (STRAIT_ROUTE_CLEARANCE if ground.coastal else 2)
+        * PERMILLE
+        * np.clip(comfort - clearance, 0, comfort)
+        // comfort
     ).astype(np.int32)
     start = (here[0] // block, here[1] // block)
     goal = pooled(ground.continent[rows, columns], "any")
@@ -1351,15 +1411,18 @@ def _bridge_axis(
         blocks = route(cost, passable, start, goal)
     except NoRouteError:
         return None
-    low, high = (max(1, value * location // PERMILLE // block) for value in BRIDGE_WIND_AMPLITUDE)
-    spacing = max(2, BRIDGE_WIND_SPACING * location // PERMILLE // block)
-    blocks = wind(
-        blocks,
-        cost,
-        passable,
-        goal,
-        Winding(spacing, low, high, derive_seed(seed, "land_bridge_wind")),
-    )
+    if not ground.coastal:
+        low, high = (
+            max(1, value * location // PERMILLE // block) for value in BRIDGE_WIND_AMPLITUDE
+        )
+        spacing = max(2, BRIDGE_WIND_SPACING * location // PERMILLE // block)
+        blocks = wind(
+            blocks,
+            cost,
+            passable,
+            goal,
+            Winding(spacing, low, high, derive_seed(seed, "land_bridge_wind")),
+        )
     centres = [(r * block + block // 2, c * block + block // 2) for r, c in blocks]
     centres[0] = here
     return trace(smooth(centres)), allowed
@@ -1378,7 +1441,9 @@ def _bridge_ridge(
     location = ground.settings.location_px
     rows, columns = window
     length = int(axis[-1, 2])
-    pad = 3 * ground.width(BRIDGE_BODY[1]) + ground.settings.coast_margin_px
+    breadth = length * STRAIT_CAPE_WIDTH // PERMILLE if ground.coastal else 0
+    body = ground.width(BRIDGE_BODY[1])
+    pad = breadth + 3 * body + ground.settings.coast_margin_px
     low = np.min(axis[:, :2], axis=0) - pad
     high = np.max(axis[:, :2], axis=0) + pad + 1
     top, left = max(0, int(low[0])), max(0, int(low[1]))
@@ -1399,13 +1464,19 @@ def _bridge_ridge(
     low_body, high_body = (ground.width(value) for value in BRIDGE_BODY)
     wide = low_body + (high_body - low_body) * swelling // NOISE_SCALE
     reach = wide * (PERMILLE + BRIDGE_FLARE * flare // NOISE_SCALE) // PERMILLE
+    if breadth:
+        # Keep the tip narrow and give the peninsula a wide root in the existing coast.
+        along = np.arange(length + 1, dtype=np.int64)
+        unit = np.minimum(PERMILLE, along * PERMILLE // max(1, length * 2 // 3))
+        smooth = unit * unit * (3 * PERMILLE - 2 * unit) // (PERMILLE * PERMILLE)
+        reach = np.maximum(reach, breadth * smooth // PERMILLE)
     spine = np.full(length + 1, BRIDGE_CORE * location // PERMILLE, dtype=np.int64)
     # Beside the edges of its room (the coast margin of the domain, not retained land, whose
     # shore is a real one) the body narrows to the room instead of being cut straight by it.
     margin_edge = ground.shore[window]
     if ground.outside_land is not None:
         margin_edge = margin_edge & ~ground.outside_land[window]
-    room = euclidean_distance(margin_edge, 8 * (ground.width(BRIDGE_BODY[1]) + location))
+    room = euclidean_distance(margin_edge, 8 * (max(breadth, body) + location))
     room_at = np.zeros(length + 1, dtype=np.int64)
     room_at[axis[:, 2]] = room[axis[:, 0], axis[:, 1]] // 8
     reach = np.maximum(spine, np.minimum(reach, room_at * 3 // 4))
@@ -1655,6 +1726,7 @@ def _strait_approach(  # noqa: PLR0913 - coastal construction inputs for the Eur
         scale=BRIDGE_LANDING_SCALE,
         whole=domain,
         keep_seas=not require_strait,
+        coastal=require_strait,
         reach=None if require_strait else optional,
         mediterranean_water=mediterranean_water,
     )
@@ -2220,6 +2292,7 @@ def _first_land(  # noqa: PLR0913, PLR0917 - the domain, seed, settings and the 
     *,
     outside_land: NDArray[np.bool_] | None = None,
     sites: Sequence[NDArray[np.bool_]] = (),
+    strait_sites: NDArray[np.bool_] | None = None,
     retained: NDArray[np.bool_] | None = None,
     protected_land: NDArray[np.bool_] | None = None,
     mediterranean_water: NDArray[np.bool_] | None = None,
@@ -2258,6 +2331,7 @@ def _first_land(  # noqa: PLR0913, PLR0917 - the domain, seed, settings and the 
         template,
         outside_land=outside_land,
         sites=sites,
+        strait_sites=strait_sites,
         retained=retained,
         protected_land=protected_land,
         mediterranean_water=mediterranean_water,
@@ -2290,11 +2364,7 @@ def _required_sites(
     arabian: ArabianApproach | None,
     iberia_interface: NDArray[np.bool_] | None,
 ) -> list[NDArray[np.bool_]]:
-    """Dry borders that shape the continent's main landmass.
-
-    The Iberian strait gets its own seeded approach. Pulling the whole relief to its
-    landing makes the Atlantic coast trace the edge of the canvas across seeds.
-    """
+    """Dry borders the continent must join, ordered by which shore it stands against first."""
     sites = [land_interface, iberia_interface]
     if arabian is not None and arabian.required:
         sites.append(arabian.interface)
@@ -2345,6 +2415,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
         raise ValueError(message)
     # Build the African coast with a water margin. The planned approaches cross it.
     # The first land is most of the work of a land that is made (a sketch shows how far it is).
+    strait_sites = (strait == STRAIT_LANDING) if require_strait and strait is not None else None
     with landprogress.span(0.0, landprogress.FIRST_LAND):
         land, ocean, lakes = _first_land(
             land_domain,
@@ -2360,11 +2431,12 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
                 if algorithm >= epoch.NATURAL_LINKS
                 else ()
             ),
+            strait_sites=strait_sites,
             retained=outside_land if algorithm >= epoch.NATURAL_LINKS else None,
             protected_land=protected_land,
             mediterranean_water=mediterranean_water,
         )
-    del land_domain
+    del land_domain, strait_sites
     whole = domain
     # Retained ocean islands stay in the open ocean, never in a new inland sea.
     placement_ocean = (

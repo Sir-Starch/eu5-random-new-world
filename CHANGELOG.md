@@ -13,8 +13,8 @@
   alternative to the land bridge to Iberia: keeps the Strait of Gibraltar open to ships between the
   Mediterranean and the Atlantic while guaranteeing a narrow strait and army crossing in
   `adjacencies.csv` between southern Iberia (`andalusia_area` / `granada_area`) and generated
-  Africa. A seeded coastal approach reaches the crossing while letting the Atlantic shore vary
-  between seeds.
+  Africa. The coast forms closer to the crossing while keeping its seeded outline. Where the
+  shoreline is farther away, the approach widens into a peninsula.
 
 - **Support EU5 1.4.10 (Steam build 27086590).** Recognize the updated map-contract fingerprint
   after the `location_templates.txt` update, keep the new `trans_saharan_trade_geography`

@@ -164,12 +164,15 @@ into sea when its land leaves no other: in the worlds measured it turned one or 
 most 46,000 of 8.9 million pixels of land) far from the strait.
 
 **Require strait crossing to Iberia** (`iberia_connection = "strait"`) keeps the route between
-the Atlantic and Mediterranean open to ships. The continent takes its usual shape, then a
-seeded African coastal approach reaches the landing off southern Iberia. Treating the landing
-like a dry border had pulled land against the northwestern edge of the African canvas, making the
-Atlantic headland recur across seeds. On EU5 1.4.10 the six reported combined-world sketches drew
-different Atlantic shores. The 1444 world of seed `10946974660774510826` exported one crossing off
-Marbella and passed the original Asian border and Mediterranean navigation checks [V-EXEC].
+the Atlantic and Mediterranean open to ships. On procedural maps a local elevation lift favors
+land near the landing off southern Iberia. The seeded coast ramp shapes the sea-facing outline, including
+the Mediterranean shore west of a required dry border. The final approach favors room to
+widen inland into a peninsula when the mainland is distant. It keeps clear of the protected
+water gap at the landing. On EU5 1.4.10 the approach axis shortened in all six reported
+combined-world sketches. On seed `14498178309672030743` it shortened from 1,049 to 600 raster
+pixels and gained a broader base. The 1444 world of seed `10946974660774510826` exported one
+crossing off Marbella and passed the original Asian border and Mediterranean navigation
+checks [V-EXEC].
 
 With all three continents enabled, Eurasia and Greenland form a fourth
 canvas with their installed coastal and inland seas. It also keeps the open
