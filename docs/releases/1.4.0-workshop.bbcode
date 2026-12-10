@@ -1,16 +1,35 @@
 [h1]Random New World 1.4.0[/h1]
 
-Invent continents, paint your own geography and play on a generated map in 1337 or 1444. For EU5 1.4.* (verified on 1.4.10, Steam build 27086590).
+Changes since RNW 1.3.0. Generate fantasy continents, edit your own map and start in 1337 or 1444. For EU5 1.4.* (verified on 1.4.10, Steam build 27086590).
 
+[h2]Fantasy land and the map editor[/h2]
 [list]
-[*][b]Fantasy continent.[/b] Choose a new world type, blend a fantasy shape into a familiar one or invent a continent in the land editor.
-[*][b]Layered land editor.[/b] Move, resize and merge layers, and paint where impassable wastelands should go.
-[*][b]Your own names and resources.[/b] Supply place-name lists before generation, or rename places and paint raw materials on a finished map. Apply changes as a new version of the world.
-[*][b]1444 scenario.[/b] Generate for the installed 1444 — The Dawn of Discovery mod. Load the scenario mod above your generated RNW world.
-[*][b]Africa and geography.[/b] Optionally keep Ethiopia, Kilwa and Mali, require a navigable Iberian strait with an army crossing, and explore longer mountain barriers. New states can start with fortified capitals, rural villages, laws, privileges and reforms.
-[*][b]Linux and performance.[/b] The standalone x86-64 AppImage bundles WebKitGTK and is the basis for the Arch package. The Workshop hub still runs with Proton Experimental and GE-Proton. Continent sketches show progress throughout generation, and generation uses less memory.
+[*][b]Three ways to use fantasy land.[/b] Choose [b]Fantasy continent[/b] for a complete seeded outline with bays, inland seas and island chains. Use [b]Fantasy shape[/b] to guide an existing preset while keeping its land share and islands separate in island presets. Or choose [b]Invent a fantasy continent[/b] in the editor and paint over the result. America, Africa and Oceania can each have their own shape. The model runs locally on the CPU.
+[*][b]Layers in both windows.[/b] Import a sketch, template or image onto its own layer. Move, resize, hide, reorder or merge layers with undo. Paint sea to cut bays and straits, and keep the full layer stack in your draft. Westeros and Ansalon now touch the intended canvas edge.
+[*][b]Paint wastelands or let the terrain place them.[/b] Use the Wasteland brush (7) for impassable terrain that takes its biome from its surroundings. Natural wastelands follow each continent's relief and climate, with longer mountain barriers. Set their amount from 0 to 200% of the natural default.
 [/list]
 
-[quote][b]Updating:[/b] Generate a new world for epoch 65. Keep the world mod and exact EU5 version for each existing campaign. Settings → Experimental features offers epochs 61–64. Use one generated world at a time, allow about 8 GB of free RAM, and restart EU5 before switching maps.[/quote]
+[h2]Your names and resources[/h2]
+[list]
+[*][b]Name places before or after generation.[/b] Type or import lists of location, province, area and region names. Open [b]Edit[/b] on a finished world to rename places or paint raw materials, then apply the edits as a new version on the same land. Resource-only changes can apply in seconds. World files and transfers carry your names and edits.
+[*][b]A larger resource pool.[/b] Find sliders by name and reset them by family. Turn on [b]All world resources[/b] for any generated continent to use all 49 ordinary base-game materials, or enable individual goods such as horses in America or alum in Oceania.
+[/list]
 
-[url=https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.4.0]Full release notes and downloads[/url]
+[h2]1444 and starting countries[/h2]
+[list]
+[*][b]Start in 1444.[/b] Install [url=https://steamcommunity.com/sharedfiles/filedetails/?id=3620871699]1444 — The Dawn of Discovery[/url], then select it under [b]World → Scenario[/b]. Generate any combination of America, Africa and Oceania with simulated history from 1144 to 1444. Place the scenario mod above the generated RNW world in your playset.
+[*][b]Keep more African realms.[/b] Optionally keep Ethiopia, Kilwa and Mali with their rulers, events and starting society. The 1444 start also offers Morocco, with 47 generated locations across the water from Iberia. Kept countries start with their new provinces discovered and bring farmland to suitable ground. Morocco and the Mamluks get more habitable starts and appear on the generator's country map.
+[*][b]More established states.[/b] Generated countries can start with fortified capitals, rural resource villages, laws, estate privileges and reforms. African states are spread across more centers. Historical formables respect both culture and religion, and regional decisions scale to the new map.
+[/list]
+
+[h2]Coasts, seas and the generator[/h2]
+[list]
+[*][b]A navigable crossing to Iberia.[/b] Require an army crossing that still lets ships sail between the Mediterranean and Atlantic, or choose the separate dry land bridge. Africa forms closer to the Iberian and Asian shores it must meet and leaves water around retained islands and ports.
+[*][b]Cleaner oceans.[/b] Sea locations have softer corners and fewer stretched cells. Narrow gaps of closed ocean between neighboring cells become navigable. Generated Africa preserves the new trans-Saharan trade geography from Across the Pillars on EU5 1.4.10.
+[*][b]Larger sketches with live progress.[/b] Pick or queue finished sketches while the others run. Cancel keeps completed sketches, and errors stay visible on the new-world page. Both windows can show a What's new summary on the first launch after an update.
+[*][b]Lower memory peak and native Linux.[/b] The measured single-thread export went from 7.7 GiB in 1.3.0 to 6.6 GiB in 1.4.0. The x86-64 AppImage bundles WebKitGTK and works without FUSE. Arch can use the AUR package built from that AppImage. The Workshop hub continues to support Proton Experimental and GE-Proton.
+[/list]
+
+[quote][b]Updating[/b] — Generate a new world for epoch 65. Keep the world mod and exact EU5 version for each existing campaign. Settings → Experimental features offers epochs 61–64 for older algorithms. Leave the generator hub disabled in the playset, enable one generated RNW world at a time, and restart EU5 before switching maps. Allow about 8 GB of free RAM.[/quote]
+
+[url=https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.4.0]Full release notes and downloads[/url] · [url=https://rnw.sirstarch.com/]Player's guide[/url]
