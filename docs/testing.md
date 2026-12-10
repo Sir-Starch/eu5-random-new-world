@@ -54,7 +54,7 @@ proof that its gate still makes the old bytes ([ADR 0013](adr/0013-experimental-
 `tests/test_epoch_selection.py` and `tests/test_epoch_controller.py` need no game: the window of
 epochs, the switches, the stamps and what the controller makes of the choice.
 
-The reference export compares the **1.4.0 candidate (epoch 65)** with `tests/golden_world.json` on
+The reference export compares **1.4.0 (epoch 65)** with `tests/golden_world.json` on
 EU5 1.4.10. `tests/golden_world_1.4.7.json` records an earlier epoch-64 reference on EU5
 1.4.7. The frozen
 epoch-65, epoch-64, epoch-63, epoch-62, epoch-61, epoch-60 and epoch-59 references are preserved in `tests/golden_world_epoch65.json`, `tests/golden_world_epoch64.json`, `tests/golden_world_epoch63.json`,

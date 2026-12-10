@@ -3,8 +3,7 @@
 Random New World generates procedural geography and societies for Europa Universalis V —
 centered on the New World first, with optional generation of Africa and Oceania (1.3.0+) and
 Eurasia in progress — while preserving ungenerated continents as vanilla. The shipped baseline was
-established at 1.0.0–1.3.0; the [roadmap](roadmap.md) separates released scope from the 1.4.0 release
-candidate (epoch 65) and future candidates.
+established at 1.0.0–1.4.0 (epoch 65); the [roadmap](roadmap.md) separates released scope from future candidates.
 
 ## Player journey
 

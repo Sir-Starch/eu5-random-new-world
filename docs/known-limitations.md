@@ -1,6 +1,6 @@
 # Known limitations
 
-These limits apply to **RNW 1.3.0 (epoch 64, released)** and the **1.4.0 release candidate (epoch 65)**. For installation and everyday use, see the
+These limits apply to **RNW 1.4.0 (epoch 65)** (and earlier releases where noted). For installation and everyday use, see the
 [generator guide](generator-guide.md).
 
 ## Game compatibility and saves

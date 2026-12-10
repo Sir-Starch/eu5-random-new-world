@@ -12,7 +12,7 @@
 ![Rust core](https://img.shields.io/badge/core-Rust-B7410E.svg)
 ![EU5 1.4.*](https://img.shields.io/badge/EU5-1.4.*-8B6F47.svg)
 ![Ironman & Achievements](https://img.shields.io/badge/Ironman%20%26%20Achievements-supported-success.svg)
-![Version: 1.3.0](https://img.shields.io/badge/version-1.3.0-blue.svg)
+![Version: 1.4.0](https://img.shields.io/badge/version-1.4.0-blue.svg)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/dnfZGzK4FQ)
 
 </div>
@@ -28,7 +28,7 @@ Installed RNW mods with a valid world code are detected automatically in the gen
 ![Random New World procedural generation showcase](docs/images/showcase/rnw_showcase_full.gif)
 
 > [!IMPORTANT]
-> **Compatibility & Versions:** Targets **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Latest stable release is **RNW 1.3.0** (epoch **64**); `main` contains the **1.4.0 release candidate** (epoch **65**). Most updates within the 1.4 branch work without needing a generator update. Keep each generated map and its campaign on the exact EU5 version used to generate it, and keep its world mod.
+> **Compatibility & Versions:** Targets **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Latest stable release is **RNW 1.4.0** (epoch **65**). Most updates within the 1.4 branch work without needing a generator update. Keep each generated map and its campaign on the exact EU5 version used to generate it, and keep its world mod.
 
 Read [Known limitations](docs/known-limitations.md) before playing: supported game
 build, save and mod compatibility, generation requirements and known visual issues.
@@ -46,7 +46,7 @@ build, save and mod compatibility, generation requirements and known visual issu
 | **Dynamic Content & L10n** | [Procedural regional stories, formable nations ladder with missions & cores, restorations of fallen realms, narrative Our History storytelling, rare resource deposits, and colonial naming](docs/content-catalog.md) (*New X*). Settle the Frontier enabled across New World land countries. Full localization across all **11 official EU5 languages** (including script-native transliteration and grammar for RU, ZH, JA, KO, PL, DE). |
 | **True Terra Incognita & Look** | Spoiler-free by default: generated continents remain masked in the generator preview, mod thumbnail, and EU5 country-selection map until you explicitly choose to reveal them. Optional per-continent multiplayer reveal at game start. Includes the aged-chart **Terra Incognita** window appearance alongside Dark and Light, classic Qt parity and Valve Proton Experimental support. **Ironman and Achievements are fully supported.** |
 
-Release **1.3.0** introduced optional Africa and Oceania generation, natural wastelands, river-first geography, compact sea cells, pooled raw materials, the Terra Incognita window theme, and EU5 1.4.9 verification. The **1.4.0 release candidate** adds the **1444 — The Dawn of Discovery** scenario profile, the **Fantasy continent** generator ([ADR 0014](docs/adr/0014-fantasy-lands.md)), layered land editing with painted wastelands, **Your names and marks** / **Edit** tab, optional kept African realms, established starting states, and a native Linux AppImage. See [1.4.0 release notes](docs/releases/1.4.0.md), [Changelog](CHANGELOG.md), and the [roadmap](docs/roadmap.md).
+Release **1.3.0** introduced optional Africa and Oceania generation, natural wastelands, river-first geography, compact sea cells, pooled raw materials, the Terra Incognita window theme, and EU5 1.4.9 verification. Release **1.4.0** adds the **1444 — The Dawn of Discovery** scenario profile, the **Fantasy continent** generator ([ADR 0014](docs/adr/0014-fantasy-lands.md)), layered land editing with painted wastelands, **Your names and marks** / **Edit** tab, optional kept African realms, established starting states, and a native Linux AppImage. See [1.4.0 release notes](docs/releases/1.4.0.md), [Changelog](CHANGELOG.md), and the [roadmap](docs/roadmap.md).
 
 ## Screenshots
 

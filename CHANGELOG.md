@@ -2,13 +2,13 @@
 
 ## Unreleased
 
+## 1.4.0 — 2026-12-10
+
 - **African coasts and required connections (epoch 65).** Dry bridges and strait crossings
   can reach different shores of the Iberian mainland. Local approaches preserve the seeded
   northern coast and the sea room around retained islands. A strong Fantasy shape fits
   around required links to Iberia and Asia before land is formed, with room for its bays
   and headlands instead of straight cuts along the canvas.
-
-## 1.4.0 — 2026-12-09
 
 - **Terrain-driven wastelands and longer impassable ridges (epoch 65).** Each generated
   continent gets its own natural wasteland budget from its relief, climate and vegetation.

@@ -1,7 +1,7 @@
 # Documentation
 
-RNW **1.3.0** (epoch 64) is the latest release, and **`main` (1.4.0 release candidate, epoch 65)** targets official **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Most patches in the 1.4 branch work without a generator update.
-Earlier releases: RNW 1.2.2 (epoch 63, shipped 2026-11-11 for EU5 1.4.7).
+RNW **1.4.0** (epoch 65) targets official **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Most patches in the 1.4 branch work without a generator update.
+Earlier releases: RNW 1.3.0 (epoch 64, shipped 2026-11-26 for EU5 1.4.9) and RNW 1.2.2 (epoch 63, shipped 2026-11-11 for EU5 1.4.7).
 Continue each generated map's campaign on the exact EU5 version used to create it.
 Start with [AGENTS.md](../AGENTS.md) for engineering invariants and
 [architecture](architecture.md) for current code. This index distinguishes current
@@ -17,7 +17,7 @@ guidance from the historical record; an old unchecked box is not a current task.
 | [Product specification](product-spec.md) | Shipping player journey and engineering requirements |
 | [Architecture](architecture.md) | Current pipeline, module map and invariants |
 | [Capability overview](feasibility.md) | Implemented T3 route and boundaries of the product |
-| [Roadmap](roadmap.md) | Released scope, 1.4.0 candidate scope and future directions |
+| [Roadmap](roadmap.md) | Released scope and future directions |
 | [1.2.0 plan](history-plan.md) | Accepted design record, decisions, phases and criteria for history and geopolitics (shipped in 1.2.0) |
 | [Continent generation plan](continent-generation-plan.md) | Optional America, Africa and Oceania worlds in 1.3.0: player choices, architecture, measurements and acceptance order |
 | [Fantasy land plan](fantasy-land-plan.md) | Generative flow-matching cascade trained on curated fantasy masks for the land editor and per-continent **Fantasy shape** |

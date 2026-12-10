@@ -2,16 +2,14 @@
 
 ## Start here
 
-RNW **1.3.0** is released on [GitHub](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.3.0)
-and published on [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331)
-(optional generation of Africa and Oceania beside or instead of America, reworked Tauri window,
-natural wastelands, upgraded rivers/climates/location spacing, Proton ICU forwarder, and Settings
-select overflow fix; 1.2.2, 1.2.1, 1.2.0, 1.1.0, and 1.0.0 are earlier releases).
+RNW **1.4.0** targets output epoch **65** (`src/rnw/epoch.py`; see the
+[1.4.0 release notes](docs/releases/1.4.0.md) and [release process](docs/release-process.md)),
+following **1.3.0** (on [GitHub](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.3.0)
+and [Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331)), **1.2.2**,
+**1.2.1**, **1.2.0**, **1.1.0**, and **1.0.0**.
 
-The **1.4.0 release candidate** uses output epoch **65** (`src/rnw/epoch.py`).
-See the [candidate notes](docs/releases/1.4.0.md) and [release process](docs/release-process.md).
 Published release epochs are **60** (1.1.0), **61** (1.2.0), **62** (1.2.1),
-**63** (1.2.2), and **64** (1.3.0) per [ADR 0003](docs/adr/0003-versioning.md). The generator targets
+**63** (1.2.2), **64** (1.3.0), and **65** (1.4.0) per [ADR 0003](docs/adr/0003-versioning.md). The generator targets
 **EU5 1.4.\***, latest verified **1.4.10 / Steam build 27086590**, including Across the Pillars
 ([audit](docs/research/compatibility-1-4-10.md); prior [1.4.9 audit](docs/research/compatibility-1-4-9.md)), plus optional **1444 — The Dawn of Discovery**
 scenario compatibility (`--mod-dir`). Check the installed game build before work that depends on

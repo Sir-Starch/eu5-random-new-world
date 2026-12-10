@@ -2,21 +2,39 @@
 
 ## Released baseline
 
-**RNW 1.3.0 / epoch 64** targets **EU5 1.4.\*** (latest verified: **1.4.9 / Steam build 26655995**),
-listed in full in the [changelog](../CHANGELOG.md) and
-[1.3.0 release notes](releases/1.3.0.md). Its output changes are the New World's natural
-wastelands, a land that follows its rivers and climate, graded location sizes, compact sea cells
-and pooled resources (epoch 64, [terrain](terrain-biomes.md), [sea geography](sea-geography.md));
-its new capabilities are **optional generation of Africa and Oceania** beside or instead of
-America, in one world, each with its own presets and drawable land
-([plan](continent-generation-plan.md), delivered), Mamluk and Damascus starts, optional Asian
-and Iberian land bridges, and a window rework for several continents (phases of progress,
-sketches and a land editor for each continent, the classic window level with the new one, the
-physical map as a lit sheet, the Terra Incognita appearance); the exact-output speed-ups follow
-the [performance plan](performance-plan.md). The hub also opens the classic window under Valve's
-Proton Experimental.
+**RNW 1.4.0 / epoch 65** targets **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**),
+listed in full in the [changelog](../CHANGELOG.md) and [1.4.0 release notes](releases/1.4.0.md):
 
-Earlier baselines: **RNW 1.2.2 / epoch 63** (GitHub, 2026-11-11, EU5 1.4.7 / Steam build
+- **1444 — The Dawn of Discovery scenario compatibility:** optional scenario profile reading the
+  installed 1444 overhaul mod read-only (`--mod-dir` / World tab **Scenario** selector), anchoring
+  the 300-year prehistory window to `1144–1444` across America, Africa, and Oceania while preserving
+  non-generated regions and validating playset order.
+- **Fantasy continents and shapes ([ADR 0014](adr/0014-fantasy-lands.md)):** the **Fantasy continent**
+  world type, per-continent **Fantasy shape** blend, and **Invent a fantasy continent** in the land
+  editor powered by a local five-stage CPU flow-matching cascade (`fantasy_land.py`, `experiments/072`–`075`).
+- **Layered Land editor & Paint wastelands:** multi-layer editor with move/scale/merge/reorder,
+  **Paint wastelands** (key 7 with climate-natural biomes and region splitting), terrain-driven
+  natural wastelands, and flush edge alignment for cut-off famous lands (`Westeros`, `Ansalon`).
+- **Your names and marks + Edit tab:** custom lists for location/province/area/region names used
+  first during generation, plus a post-generation **Edit** tab to paint raw materials (**Patch finished world**
+  in seconds or full **Rebuild world**) and rename places (`rnw.customs`, `--names`, `--edits`).
+- **Resource families & non-native pools:** grouped collapsible **Advanced → Resources** sliders,
+  **All world resources** switch, and **Non-native resources** selection per continent.
+- **African realms, habitability & border continuity:** optional `africa.keep` (`ETH` Ethiopia,
+  `MAL` Mali, `ZAN` Kilwa, and `MOR` Morocco in 1444), Morocco/Mamluk habitability & preview visibility,
+  starting African discovery, spatially spread African hearths (`250 ‰` default state share), graded
+  Africa–Asia border location sizes, shore-pulled African bridges and required Iberian strait crossings,
+  and sea-slit weld.
+- **Established starting states (`eu5_establishment.py`, `eu5_holdings.py`):** fortified capitals
+  (`stockade`), rural resource villages (`forest_village`, `farming_village`, `fishing_village`,
+  `market_village`), strict engine-gated laws (`marriage_law`, `heir_religion_law`, religion laws),
+  estate privileges, and precedent reforms.
+- **Cleaner sea cells, portable Linux & UI refinements:** relaxed open-water cells with obtuse corners,
+  drawn America in shared-ocean worlds, larger progress-tracked continent sketches, lower peak memory,
+  and native Linux AppImage/AUR distribution.
+
+Earlier baselines: **RNW 1.3.0 / epoch 64** (GitHub and Steam Workshop, 2026-11-26, EU5 1.4.9 /
+Steam build 26655995; [notes](releases/1.3.0.md)), **RNW 1.2.2 / epoch 63** (GitHub, 2026-11-11, EU5 1.4.7 / Steam build
 26377361; [notes](releases/1.2.2.md)), **1.2.1 / epoch 62** ([notes](releases/1.2.1.md),
 2026-11-10, a hotfix for markets), **1.2.0 / epoch 61** ([notes](releases/1.2.0.md),
 2026-11-09, history and geopolitics), **1.1.0 / epoch 60** (EU5 1.4.6, build 26300913;
@@ -28,36 +46,6 @@ Steam build 26211608**, including optional Across the Pillars adaptation.
 [GitHub Release](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.0.0)
 and the [Workshop item](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331)
 were verified and published with checked downloads and hub parity.
-
-## In the 1.4.0 release candidate (epoch 65)
-
-The [1.4.0 candidate](releases/1.4.0.md) uses output epoch **65**.
-
-- **1444 — The Dawn of Discovery scenario compatibility:** optional scenario profile reading the
-  installed 1444 overhaul mod read-only (`--mod-dir` / World tab **Scenario** selector), anchoring
-  the 300-year prehistory window to `1144–1444` across America, Africa, and Oceania while preserving
-  non-generated regions and validating playset order.
-- **Fantasy continents and shapes ([ADR 0014](adr/0014-fantasy-lands.md)):** the **Fantasy continent**
-  world type, per-continent **Fantasy shape** blend, and **Invent a fantasy continent** in the land
-  editor powered by a local five-stage CPU flow-matching cascade (`fantasy_land.py`, `experiments/072`–`075`).
-- **Layered Land editor & Paint wastelands:** multi-layer editor with move/scale/merge/reorder,
-  **Paint wastelands** (key 7 with climate-natural biomes and region splitting), and
-  flush edge alignment for cut-off famous lands (`Westeros`, `Ansalon`).
-- **Your names and marks + Edit tab:** custom lists for location/province/area/region names used
-  first during generation, plus a post-generation **Edit** tab to paint raw materials (**Patch finished world**
-  in seconds or full **Rebuild world**) and rename places (`rnw.customs`, `--names`, `--edits`).
-- **Resource families & non-native pools:** grouped collapsible **Advanced → Resources** sliders,
-  **All world resources** switch, and **Non-native resources** selection per continent.
-- **African realms, habitability & border continuity:** optional `africa.keep` (`ETH` Ethiopia,
-  `MAL` Mali, `ZAN` Kilwa), Morocco/Mamluk habitability & preview visibility, starting African
-  discovery, spatially spread African hearths (`250 ‰` default state share), graded Africa–Asia
-  border location sizes, shore-pulled African bridges, and sea-slit weld.
-- **Established starting states (`eu5_establishment.py`, `eu5_holdings.py`):** fortified capitals
-  (`stockade`), rural resource villages (`forest_village`, `farming_village`, `fishing_village`,
-  `market_village`), strict engine-gated laws (`marriage_law`, `heir_religion_law`, religion laws),
-  estate privileges, and precedent reforms.
-- **Cleaner sea cells & UI refinements:** relaxed open-water cells with obtuse corners, drawn America
-  in shared-ocean worlds, and larger progress-tracked continent sketches.
 
 | Area | Shipping capability | Current reference |
 |---|---|---|

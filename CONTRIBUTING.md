@@ -45,8 +45,8 @@ Additional checks depending on what you changed:
 
 World generation uses a monotonic output **epoch** (`src/rnw/epoch.py`) so a world code reproduces the same map and history for its release. See [ADR 0003](docs/adr/0003-versioning.md):
 
-- Published release epochs are **immutable** (`60`–`64`, covering `1.1.0`–`1.3.0`). Never change output inside a frozen epoch.
-- The 1.4.0 release candidate records the epoch **`65`** reference. If your PR intentionally changes generated world bytes or schema inside an active development cycle, update golden digests (`tests/golden/` or the installed-game verification flow documented in [testing](docs/testing.md)) and note it in the PR description.
+- Published release epochs are **immutable** (`60`–`65`, covering `1.1.0`–`1.4.0`). Never change output inside a frozen epoch.
+- When work intentionally changes generated world bytes or schema inside an active development cycle, update golden digests (`tests/golden/` or the installed-game verification flow documented in [testing](docs/testing.md)) and note it in the PR description.
 - Ordinary PRs must not bump `pyproject.toml`, `desktop/package.json`, or the Tauri version numbers; version bumps happen only when preparing a release.
 
 ## Performance guidelines
