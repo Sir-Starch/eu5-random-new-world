@@ -91,8 +91,8 @@ source = "1c96822b6f9df2c2"
 text = '''ジブラルタル海峡を閉じる場合があります'''
 
 ["continent.africa.iberia_connection.info"]
-source = "d2841c587efd8d1a"
-text = '''ジブラルタルでアフリカとイベリアが陸続きになるのを許可し、地中海を外洋から閉じます。オフなら海峡は開いたままです。「世界を一周できる航路を確保」がオンで他に航路がない場合、別の場所に細い水路が切られます。'''
+source = "9ad609cba82ddf21"
+text = '''イベリア半島への陸橋を許可します。位置はシードによって変わり、ジブラルタル海峡が閉じることがあります。別の航路が必要な場合は、別の場所に水路が開かれます。'''
 
 ["continent.africa.iberia_connection.required"]
 source = "135db0f5b91c3b0f"
@@ -107,8 +107,8 @@ source = "1c965c5d42317d7b"
 text = '''イベリアとアフリカの間を陸軍が渡れる'''
 
 ["continent.africa.iberia_connection.strait.info"]
-source = "c2cd190d1fb84a2f"
-text = '''イベリア南部とアフリカの間に陸軍が渡れる狭い海峡を必ず設け、地中海と大西洋の海路も開いたままにします。'''
+source = "3a6d75d4b8edac94"
+text = '''イベリア半島への狭い海峡に、軍が渡れる地点を必ず設けます。位置はシードによって変わります。船舶は引き続き地中海と大西洋の間を航行できます。'''
 
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"

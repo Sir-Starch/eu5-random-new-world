@@ -91,8 +91,8 @@ source = "1c96822b6f9df2c2"
 text = '''Pode fechar o Estreito de Gibraltar'''
 
 ["continent.africa.iberia_connection.info"]
-source = "d2841c587efd8d1a"
-text = '''Permite ligar a África à Ibéria por terra em Gibraltar, fechando o Mediterrâneo sem saída para o oceano. Se desativado, o estreito fica aberto. Com ‘Manter uma rota marítima ao redor do mundo’ ativo e sem outra passagem, um canal estreito é aberto em outro ponto.'''
+source = "9ad609cba82ddf21"
+text = '''Permite uma ponte terrestre até o continente ibérico. Sua posição varia conforme a semente e pode fechar o estreito de Gibraltar. Se o mundo precisar de outra rota marítima, um canal será aberto em outro lugar.'''
 
 ["continent.africa.iberia_connection.required"]
 source = "135db0f5b91c3b0f"
@@ -107,8 +107,8 @@ source = "1c965c5d42317d7b"
 text = '''Exércitos podem cruzar entre a Ibéria e a África'''
 
 ["continent.africa.iberia_connection.strait.info"]
-source = "c2cd190d1fb84a2f"
-text = '''Garante um estreito com travessia terrestre para exércitos entre o sul da Ibéria e a África, mantendo o mar aberto entre o Mediterrâneo e o Atlântico.'''
+source = "3a6d75d4b8edac94"
+text = '''Garante a passagem de exércitos por um estreito até o continente ibérico. Sua posição varia conforme a semente. Os navios ainda podem viajar entre o Mediterrâneo e o Atlântico.'''
 
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"

@@ -91,8 +91,8 @@ source = "1c96822b6f9df2c2"
 text = '''Kann die Straße von Gibraltar schließen'''
 
 ["continent.africa.iberia_connection.info"]
-source = "d2841c587efd8d1a"
-text = '''Erlaubt eine Landverbindung zwischen Afrika und Iberien bei Gibraltar, wodurch das Mittelmeer zum Binnenmeer wird. Ausgeschaltet bleibt die Meerenge offen. Ist „Eine Seeroute um die Welt erhalten“ aktiv und gibt es keinen anderen Weg, entsteht anderswo ein schmaler Kanal.'''
+source = "9ad609cba82ddf21"
+text = '''Erlaubt eine Landbrücke zur Iberischen Halbinsel. Ihre Lage hängt vom Startwert ab und kann die Straße von Gibraltar schließen. Braucht die Welt eine weitere Seeroute, wird anderswo eine Fahrrinne geöffnet.'''
 
 ["continent.africa.iberia_connection.required"]
 source = "135db0f5b91c3b0f"
@@ -107,8 +107,8 @@ source = "1c965c5d42317d7b"
 text = '''Armeen können zwischen Iberien und Afrika übersetzen'''
 
 ["continent.africa.iberia_connection.strait.info"]
-source = "c2cd190d1fb84a2f"
-text = '''Garantiert eine schmale Meerenge zwischen Südiberien und Afrika mit Armeeübergang und hält die Seeverbindung zwischen Mittelmeer und Atlantik offen.'''
+source = "3a6d75d4b8edac94"
+text = '''Garantiert Armeen einen Übergang über eine schmale Meerenge zur Iberischen Halbinsel. Seine Lage hängt vom Startwert ab. Schiffe können weiterhin zwischen Mittelmeer und Atlantik verkehren.'''
 
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"

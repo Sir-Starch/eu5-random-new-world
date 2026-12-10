@@ -17,6 +17,8 @@ from rnw.continent_domains import (
     Domain,
     _coastal_claim,  # pyright: ignore[reportPrivateUsage]
     _coastal_waters,  # pyright: ignore[reportPrivateUsage]
+    _cuts_retained_seas,  # pyright: ignore[reportPrivateUsage]
+    _iberian_access,  # pyright: ignore[reportPrivateUsage]
     _pacific_islands,  # pyright: ignore[reportPrivateUsage]
     _protected_sea,  # pyright: ignore[reportPrivateUsage]
     _rejoin_fragments,  # pyright: ignore[reportPrivateUsage]
@@ -32,7 +34,7 @@ from rnw.eu5_canvas import CanvasError, select_canvas
 from rnw.eu5_map import Eu5Map
 from rnw.model import CellClass
 from rnw.settings import PRESETS
-from rnw.topology import adjacency_pairs, unpack_pairs
+from rnw.topology import adjacency_lengths, adjacency_pairs, distance_from, unpack_pairs
 
 if TYPE_CHECKING:
     from numpy.typing import NDArray
@@ -882,7 +884,7 @@ def _iberian_map() -> Eu5Map:
                 labels=labels,
                 continents=(*base.continents, "europe", "europe", "europe", "europe"),
                 classes=(*base.classes, *(CellClass.LAND,) * 4),
-                ambiguous=np.array([*base.ambiguous, False, False, False, False]),
+                ambiguous=np.zeros(len(base.keys) + 4, dtype=bool),
                 regions=("",) * len(base.keys)
                 + ("iberia_region", "france_region", "iberia_region", "iberia_region"),
                 areas=("",) * len(base.keys)
@@ -908,44 +910,68 @@ def test_the_iberian_link_is_off_by_default_and_changes_nothing() -> None:
         assert np.array_equal(default.contact_land, off.contact_land)
 
 
-def test_a_required_iberian_link_meets_only_iberian_land_and_leaves_no_strait() -> None:
+def _adjacent(mask: NDArray[np.bool_]) -> NDArray[np.bool_]:
+    adjacent = np.zeros_like(mask)
+    adjacent[1:] |= mask[:-1]
+    adjacent[:-1] |= mask[1:]
+    adjacent[:, 1:] |= mask[:, :-1]
+    adjacent[:, :-1] |= mask[:, 1:]
+    return adjacent
+
+
+def test_new_iberian_water_keeps_the_whole_approach_clear_of_other_shores() -> None:
+    base = np.zeros((80, 80), dtype=bool)
+    base[40:] = True
+    iberia = np.zeros_like(base)
+    iberia[:25, 30:50] = True
+    island = np.zeros_like(base)
+    island[30:34, 55:60] = True
+    water = ~(iberia | island)
+    access, landing = _iberian_access(
+        base,
+        water,
+        iberia,
+        island,
+        np.ones_like(base),
+        retained_sea=np.where(water & ~base, 0, -1).astype(np.int32),
+        seed=3,
+        guard=16,
+        gap=1,
+    )
+    added = access & ~base
+    assert np.any(landing & added)
+    assert not np.any(added & (distance_from(island, 9, octagonal=True) <= 8))
+
+
+def test_an_iberian_approach_can_shorten_but_cannot_erase_a_retained_sea_border() -> None:
+    waters = np.array([[0, 0, 1, 1], [0, 0, 1, 1]], dtype=np.int32)
+    pairs, lengths = adjacency_lengths(waters)
+    existing = dict(zip(pairs.tolist(), lengths.tolist(), strict=True))
+    sizes = np.bincount(waters.ravel())
+    claimed = np.zeros_like(waters, dtype=bool)
+    claimed[0, 2] = True
+    assert not _cuts_retained_seas(waters[:1], claimed[:1], existing, sizes)
+    claimed[1, 2] = True
+    assert _cuts_retained_seas(waters, claimed, existing, sizes)
+    claimed[:, 3] = True
+    assert not _cuts_retained_seas(waters, claimed, existing, sizes)
+
+
+def test_a_required_iberian_link_picks_different_mainland_shores() -> None:
     game = _iberian_map()
-    domain = _africa(game, mode="required")
-    assert domain.join_iberia
-    assert domain.strait is None
-    assert domain.iberia_interface is not None
-    assert domain.iberia_interface.any()
-    interface = _in_world(domain, domain.iberia_interface, game.labels.shape)
-    touched = np.zeros(game.labels.shape, dtype=bool)
-    touched[1:] |= game.labels[:-1] == 6
-    touched[:-1] |= game.labels[1:] == 6
-    touched[:, 1:] |= game.labels[:, :-1] == 6
-    touched[:, :-1] |= game.labels[:, 1:] == 6
-    assert np.all(touched[interface])
-    # Neither the other European location (the Seine side) nor the island of the region, which
-    # lies nearer to Africa and would leave the Mediterranean open, is a contact of the link; the
-    # land of the strait's coast is the only land it may meet, though Portugal stays retained land.
-    assert domain.contact_land is not None
-    contact = _in_world(domain, domain.contact_land, game.labels.shape)
-    assert contact[game.labels == 6].all()
-    assert contact[game.labels == 9].all()
-    assert not contact[game.labels == 7].any()
-    assert not contact[game.labels == 8].any()
-    portugal = game.labels == 9
-    beside = np.zeros_like(portugal)
-    beside[1:] |= portugal[:-1]
-    beside[:-1] |= portugal[1:]
-    beside[:, 1:] |= portugal[:, :-1]
-    beside[:, :-1] |= portugal[:, 1:]
-    assert not np.any(interface & beside)
-    islet = np.zeros(game.labels.shape, dtype=bool)
-    islet[game.labels == 8] = True
-    near = np.zeros_like(islet)
-    near[1:] |= islet[:-1]
-    near[:-1] |= islet[1:]
-    near[:, 1:] |= islet[:, :-1]
-    near[:, :-1] |= islet[:, 1:]
-    assert not np.any(interface & near)
+    mainland = np.isin(game.labels, (6, 9))
+    touched: set[int] = set()
+    for seed in range(12):
+        domain = _africa(game, mode="required", seed=seed)
+        assert domain.join_iberia
+        assert domain.strait is None
+        assert domain.iberia_interface is not None
+        interface = _in_world(domain, domain.iberia_interface, game.labels.shape)
+        assert interface.any()
+        assert np.all(_adjacent(mainland)[interface])
+        assert not np.any(_adjacent(np.isin(game.labels, (7, 8))) & interface)
+        touched.update(key for key in (6, 9) if np.any(interface & _adjacent(game.labels == key)))
+    assert touched == {6, 9}
 
 
 def test_an_allowed_iberian_link_is_drawn_per_seed_and_rules_out_the_strait() -> None:
@@ -962,32 +988,31 @@ def test_an_allowed_iberian_link_is_drawn_per_seed_and_rules_out_the_strait() ->
     assert np.array_equal(kept.mask, _africa(game, seed=seed, mode="off").mask)
 
 
-def test_a_forced_iberian_strait_targets_only_iberian_link_land() -> None:
+def test_a_forced_iberian_strait_picks_different_mainland_shores() -> None:
     game = _iberian_map()
-    for seed in (1, 7, 42):
+    mainland = np.isin(game.labels, (6, 9))
+    gap = max(1, game.labels.shape[1] * 160 // 16384)
+    shore = distance_from(mainland, gap + 1, octagonal=True)
+    reached: set[int] = set()
+    for seed in range(12):
         domain = _africa(game, seed=seed, mode="strait")
         assert domain.require_strait
         assert not domain.join_iberia
         assert domain.iberia_interface is None
         assert domain.mediterranean_water is None
         assert domain.strait is not None
-        assert np.any(domain.strait == 2)
         assert np.any(domain.strait == 1)
         landing = _in_world(domain, domain.strait == 2, game.labels.shape)
-        # Landing stays at strait distance from Andalusia and clear of France, Balearics, Portugal.
-        rows, cols = np.nonzero(landing)
-        assert np.all((rows >= 123) & (rows <= 207))
-        assert np.all((cols >= 583) & (cols <= 610))
-        for non_link in (7, 8, 9):
-            other = game.labels == non_link
-            near = np.zeros_like(other)
-            near[1:] |= other[:-1]
-            near[:-1] |= other[1:]
-            near[:, 1:] |= other[:, :-1]
-            near[:, :-1] |= other[:, 1:]
-            assert not np.any(landing & near)
+        assert landing.any()
+        assert np.all(shore[landing] == gap)
+        assert not np.any(landing & _adjacent(np.isin(game.labels, (7, 8))))
+        for key in (6, 9):
+            near = distance_from(game.labels == key, gap + 1, octagonal=True)
+            if np.any(landing & (near == gap)):
+                reached.add(key)
         assert domain.protected_land is not None
-        assert _in_world(domain, domain.protected_land, game.labels.shape)[game.labels == 6].all()
+        assert _in_world(domain, domain.protected_land, game.labels.shape)[mainland].all()
+    assert reached == {6, 9}
 
 
 def test_the_retained_land_beside_a_domain_carries_the_size_of_its_location() -> None:
@@ -1066,8 +1091,11 @@ def test_africa_keeps_islands_and_non_target_iberia_protected_and_exposes_medite
     assert joined.protected_land is not None
     protected = _in_world(joined, joined.protected_land, game.labels.shape)
     assert protected[game.labels == 8].all()  # Balearics island stays protected
-    assert protected[game.labels == 9].all()  # Portugal mainland stays protected
-    assert not protected[game.labels == 6].any()  # Andalusia link area is joinable
+    assert joined.iberia_interface is not None
+    joined_shore = _in_world(joined, joined.iberia_interface, game.labels.shape)
+    mainland = np.isin(game.labels, (6, 9))
+    assert np.any(mainland & ~protected & _adjacent(joined_shore))
+    assert protected[mainland & ~_adjacent(joined_shore)].any()
     assert joined.mediterranean_water is not None
     assert np.any(_in_world(joined, joined.mediterranean_water, game.labels.shape))
 

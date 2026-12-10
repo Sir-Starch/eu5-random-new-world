@@ -35,6 +35,7 @@ from typing import TYPE_CHECKING, Final
 import numpy as np
 
 from rnw.coast_trim import Trim, trim_cell
+from rnw.continent_domains import iberian_mainland
 from rnw.crossings import pixels as crossing_pixels
 from rnw.crossings import sections as crossing_sections
 from rnw.currents import HUNDREDTHS, Vector, check_courses, flow
@@ -839,7 +840,12 @@ class ExternalCrossing:
 
 
 def mediterranean_crossing(
-    game_map: Eu5Map, water: Water, plan: Plan, landing: tuple[int, int]
+    game_map: Eu5Map,
+    water: Water,
+    plan: Plan,
+    landing: tuple[int, int],
+    *,
+    iberian_only: bool = False,
 ) -> ExternalCrossing | None:
     """Use the normal crossing detector on both sides of a cropped African approach."""
     row, column = landing
@@ -861,6 +867,7 @@ def mediterranean_crossing(
     local = derive_world(
         compact.reshape(composite.shape).astype(np.int32), types, np.zeros_like(composite)
     )
+    iberian = iberian_mainland(game_map) if iberian_only else None
     for section in sorted(crossing_sections(local), key=lambda s: (s.squared, s.start, s.stop)):
         europe, africa, sea = (
             int(identities[cell]) for cell in (section.first, section.second, section.through)
@@ -868,6 +875,7 @@ def mediterranean_crossing(
         if (
             europe >= offset
             or game_map.continents[europe] != "europe"
+            or (iberian is not None and not iberian[europe])
             or africa < offset
             or plan.cells[africa - offset].continent != "africa"
             or (game_map.ambiguous[sea] if sea < offset else sea - offset in water.zones)

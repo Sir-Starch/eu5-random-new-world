@@ -59,17 +59,17 @@ STRINGS: Final[dict[str, str]] = {
     "continent.africa.iberia_connection": "Allow land bridge to Iberia (no strait)",
     "continent.africa.iberia_connection.about": "Can close the Strait of Gibraltar",
     "continent.africa.iberia_connection.info": (
-        "Allows Africa to connect to Iberia by land at Gibraltar, enclosing the Mediterranean "
-        "so its ports cannot reach the ocean. When off, the strait stays open. If "
-        "\u201cKeep a sea route around the world\u201d is on and no other route exists, "
-        "a narrow channel is cut elsewhere."
+        "Allows a land bridge to the Iberian mainland. "
+        "Its position varies with the seed and can close the Strait of Gibraltar. "
+        "If the world needs another sea route, a channel is cut elsewhere."
     ),
     "continent.africa.iberia_connection.required": "Require land bridge to Iberia",
     "continent.africa.iberia_connection.strait": "Require strait crossing to Iberia",
     "continent.africa.iberia_connection.strait.about": "Armies can cross between Iberia and Africa",
     "continent.africa.iberia_connection.strait.info": (
-        "Guarantees a narrow strait between southern Iberia and Africa with an army crossing, "
-        "keeping the sea open between the Mediterranean and the Atlantic."
+        "Guarantees an army crossing over a narrow strait to the Iberian mainland. "
+        "Its position varies with the seed. "
+        "Ships can still travel between the Mediterranean and the Atlantic."
     ),
     "continent.sea_circumnavigation": "Keep a sea route around the world",
     "control.natives.turbulence_permille": "Historical turbulence",

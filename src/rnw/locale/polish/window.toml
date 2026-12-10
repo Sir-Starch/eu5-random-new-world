@@ -91,8 +91,8 @@ source = "1c96822b6f9df2c2"
 text = '''Może zamknąć Cieśninę Gibraltarską'''
 
 ["continent.africa.iberia_connection.info"]
-source = "d2841c587efd8d1a"
-text = '''Pozwala Afryce połączyć się lądem z Iberią na Gibraltarze, zamykając Morze Śródziemne bez wyjścia na ocean. Gdy opcja jest wyłączona, cieśnina pozostaje otwarta. Jeśli włączono „Zachowaj szlak morski wokół świata” i nie ma innej drogi, w innym miejscu powstanie wąski kanał.'''
+source = "9ad609cba82ddf21"
+text = '''Pozwala utworzyć połączenie lądowe z Półwyspem Iberyjskim. Jego położenie zależy od ziarna i może zamknąć Cieśninę Gibraltarską. Jeśli świat wymaga innego szlaku morskiego, kanał otworzy się w innym miejscu.'''
 
 ["continent.africa.iberia_connection.required"]
 source = "135db0f5b91c3b0f"
@@ -107,8 +107,8 @@ source = "1c965c5d42317d7b"
 text = '''Armie mogą przeprawiać się między Iberią a Afryką'''
 
 ["continent.africa.iberia_connection.strait.info"]
-source = "c2cd190d1fb84a2f"
-text = '''Gwarantuje wąską cieśninę z przeprawą dla armii między południową Iberią a Afryką, pozostawiając otwarte przejście morskie między Morzem Śródziemnym a Atlantykiem.'''
+source = "3a6d75d4b8edac94"
+text = '''Gwarantuje wojskom przeprawę przez wąską cieśninę na Półwysep Iberyjski. Jej położenie zależy od ziarna. Statki nadal mogą pływać między Morzem Śródziemnym a Atlantykiem.'''
 
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"

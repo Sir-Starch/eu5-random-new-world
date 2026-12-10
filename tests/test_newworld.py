@@ -27,6 +27,7 @@ from rnw.newworld import (
     unported_cells,
     wobble_borders,
 )
+from rnw.noise import NOISE_SCALE
 from rnw.progress import Progress, active
 from rnw.sea_corridors import corridor_paths, draw_corridors
 from rnw.settings import NewWorldSettings
@@ -34,6 +35,7 @@ from rnw.topology import distance_from, label_components
 from tests.fakes import SIZES
 
 if TYPE_CHECKING:
+    import pytest
     from numpy.typing import NDArray
 
 SMALL = NewWorldSettings(
@@ -525,6 +527,40 @@ def test_a_guarded_bridge_leaves_the_seas_as_it_found_them() -> None:
             )
             == before
         )
+
+
+def test_a_coastal_bridge_roughens_the_edge_of_its_core(monkeypatch: pytest.MonkeyPatch) -> None:
+    """A straight axis close to the coast margin still has headlands and inlets."""
+    domain = np.ones((280, 1000), dtype=bool)
+    shore = np.zeros_like(domain)
+    shore[:120] = True
+    land = np.zeros_like(domain)
+    land[:, -100:] = True
+    window = (slice(0, 280), slice(0, 1000))
+    settings = replace(SMALL, location_px=62)
+    ground = newworld._BridgeGround(  # pyright: ignore[reportPrivateUsage]
+        land, domain, shore, shore, land, None, settings, 1000, coastal=True
+    )
+    columns = np.arange(100, 901, dtype=np.int64)
+    axis = np.column_stack((np.full_like(columns, 140), columns, columns - 100))
+
+    def edge(*_args: object, shape: tuple[int, int], **_kwargs: object) -> NDArray[np.int32]:
+        # A long stretch under the negative half of the coast noise field.
+        cols = np.arange(shape[1])
+        waves = (np.cos(cols / 15) - 2) * NOISE_SCALE / 6
+        return np.tile(waves.astype(np.int32), (shape[0], 1))
+
+    monkeypatch.setattr(newworld, "_field", edge)
+    box, coast = newworld._bridge_ridge(  # pyright: ignore[reportPrivateUsage]
+        ground, window, domain, axis, seed=29
+    )
+    visible = np.zeros_like(domain)
+    visible[box] = coast
+
+    assert visible[140, columns].all()
+    south_shore = len(visible) - 1 - np.argmax(visible[::-1, 200:800], axis=0)
+    breaks = np.flatnonzero(np.diff(south_shore)) + 1
+    assert np.diff(np.r_[0, breaks, south_shore.size]).max() < 100
 
 
 def _block(rows: slice, columns: slice, shape: tuple[int, int]) -> Footprint:

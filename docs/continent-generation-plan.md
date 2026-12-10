@@ -55,12 +55,10 @@ Sultanate of Damascus defaults to the optional mode.
 border) is no longer made by a bridge across the sea from land that lies wherever the noise put it:
 that was a worm of up to 57 locations, or a straight ridge, in every world type measured (noise
 presets and the Fantasy continent, seeds 1000, 1007, 1014, 1021). Instead the
-shore *pulls* the land at construction. `finished_land` hands the required shores (`_required_sites`:
-the original border first, then Iberia, then the Arabian one) to the first land. A noise land
-(`newworld._Pull`) is lifted by up to `SITE_LIFT` elevation units that fall smoothly to nothing
-`SITE_REACH_FEATURES` land scales from the shore, and the coast ramp does not hold it off the
-domain's edge within `SITE_FREE_LOCATIONS` locations of it; the land share does not change, only where
-the land lies, so the continent's mass forms beside Asia or Iberia. The Fantasy continent's mask
+shore *pulls* the land at construction. For a noise continent with only an Asian connection,
+`newworld._Pull` lifts density over `SITE_REACH_FEATURES` land scales and relaxes the coast
+ramp near the required land border. Iberian approaches and worlds with a Fantasy shape use the
+coast construction described below. The Fantasy continent's mask
 (`fantasy_shape.fit` with `sites`) cannot be pulled, so it is moved: its largest part's pixels
 are tried at up to `TOUCH_POINTS` places of the first shore (the centres are those that stand a
 pixel of the land, `ANCHOR_DEPTH` inside its coast, on the shore), the land may reach the retained
@@ -138,41 +136,46 @@ to the junction, ordinary ground variations replace the former beach and the
 line of biome-border materials. The location raster and retained location
 definitions keep their existing values.
 
-**Allow a land connection to Iberia (no strait)** (C557; Africa's block, off by default) lets a
-world join Africa to southern Iberia by land where the Strait of Gibraltar is. The setting
-`iberia_connection` is `off` (the strait, as before), `allowed` (a seed draws the link with a
-chance of `IBERIA_LAND_CHANCE`, 35 in 100, on its own key `africa/iberia_connection`) or
-`required` (**Require the land connection to Iberia**, as the Asian link is required). A world that
-has the link has no strait (`europe_strait` is off for it), and the Mediterranean is left with
-no way out to the Atlantic. It is built as the Asian link is, but only at the strait:
-`continent_domains.iberian_link_land` is the land of the game's `andalusia_area` and
-`granada_area` (Gibraltar, Algeciras, Tarifa, Marbella, Málaga, Almería), and `_claim` claims the
-water within the retained shore's reach of it, no nearer than half that reach to any other
-retained land (Portugal, the Levante, the Balearic Islands), and gives the domain an
-`iberia_interface`, the pixels that touch that land. `newworld._regional_approaches` raises a
-second land bridge (`_land_approach`) from it, with the guard against sealing off pockets of
-generated sea. The first form took the whole `iberia_region` as the target, and the bridge walled
-in Portugal's and Galicia's Atlantic coast while the water south of Spain stayed open to the
-Atlantic. The finished map must hold a border between passable land of the strait's coast and
-generated African land (`africa_iberia_land_contacts`), or the export stops. The link's cells join
-`land_link`, so no wasteland and no sea route opening takes them. With the link and the Asian one
-both, the Mediterranean is shut at both ends: the identity plan gives water that no open ocean
-reaches no path to one (`eu5_newworld._protect_ocean_boundary`; it still stops where there is no
-ocean area at all). Where the world keeps a sea route round it, a route that ran through the
-Mediterranean is gone with the strait, and `rnw.circuit` opens the cheapest locations of Africa
-into sea when its land leaves no other: in the worlds measured it turned one or two wastelands (at
-most 46,000 of 8.9 million pixels of land) far from the strait.
+**Allow a land connection to Iberia (no strait)** lets Africa join the Iberian mainland. In
+epoch 64 the bridge lands at the Strait of Gibraltar. In epoch 65 the seed selects a stretch of
+mainland coast within reach of the African canvas. The planner claims a local stretch of
+navigable water if the canvas stops short of the chosen shore. A claim must keep water
+contacts between sea zones that both remain on the map. The bridge can land on the Atlantic
+or Mediterranean side, with a retained water margin around other coasts and offshore islands.
+The Mediterranean can lose its outlet when the geography closes it. Sea routing still protects
+its retained ports, and the world can open a sea lane elsewhere if the player requires a route
+around the world. The mode is `off`, `allowed` (35% of seeds), or `required`.
+The export checks for a passable land contact with Iberia (`africa_iberia_land_contacts`).
 
-**Require strait crossing to Iberia** (`iberia_connection = "strait"`) keeps the route between
-the Atlantic and Mediterranean open to ships. On procedural maps a local elevation lift favors
-land near the landing off southern Iberia. The seeded coast ramp shapes the sea-facing outline, including
-the Mediterranean shore west of a required dry border. The final approach favors room to
-widen inland into a peninsula when the mainland is distant. It keeps clear of the protected
-water gap at the landing. On EU5 1.4.10 the approach axis shortened in all six reported
-combined-world sketches. On seed `14498178309672030743` it shortened from 1,049 to 600 raster
-pixels and gained a broader base. The 1444 world of seed `10946974660774510826` exported one
-crossing off Marbella and passed the original Asian border and Mediterranean navigation
-checks [V-EXEC].
+**Require strait crossing to Iberia** (`iberia_connection = "strait"`) uses the same candidate
+coast and keeps a strip of water between the two landings. The exporter writes an army
+crossing to a passable Iberian location and verifies navigation between the Mediterranean
+and the Atlantic.
+
+**Coast construction at required contacts.** An Iberian approach raises a local, rounded
+density field near the selected landing. The original Asian border uses the same local
+lift when it is required in the same world. The seeded coast ramp stays active around them.
+Approaches widen toward the mainland and use the coast margin farther from the landing.
+The roughened ridge keeps its width near the centre, with one continuous coast profile along
+the entire approach.
+For a continent with required approaches and **Fantasy shape**, use a model mask with room
+inside its own frame and fit it inside the domain's coast margin, with space to meet the
+required shores. A free fit can hold a larger outline when docking at the shore would
+shrink it substantially. If the nominal land share is too large for the fitted outline,
+strong Fantasy shape lowers the budget toward the area that supports the outline. Extra
+land grows along the shape's coast over a broader density gradient. Sea padding keeps that
+gradient continuous across the original frame of the mask. The first and last stages of
+generation use the same geography and landing plan, with the sketch using the model draft.
+Fitting a strong shape can reduce the land budget as well as redistribute it. The reduction
+is at most half the nominal budget, weighted by the square of the shape strength.
+
+[V-EXEC] On EU5 1.4.10 (27086590), the six reported combined-world sketches with 91.6% Fantasy
+shape and both dry links landed at different locations on the Atlantic and Mediterranean sides,
+including Cádiz, Alicante and Cartagena. The fitted land outlines yielded about 36–41% dry
+land in the African canvases at a nominal setting of 60%. Across the generated African
+shorelines, the longest unbroken horizontal or vertical shore in each sketch fell from
+246–261 to 49–99 map pixels. In a separate pair of sketches with 80.1% Fantasy shape and a
+required strait, the crossings reached the coast near Adra and the coast near Lagos.
 
 With all three continents enabled, Eurasia and Greenland form a fourth
 canvas with their installed coastal and inland seas. It also keeps the open
@@ -184,7 +187,7 @@ that join the retained map keep their water, so the Bay of Bengal, the South
 China Sea and the passage between Greenland and Britain stay vanilla. The
 open Indian and Atlantic oceans remain available to the three generated
 canvases. Africa retains its share of the Mediterranean and may approach
-southern Iberia and western Asia. The
+Iberia and western Asia. The
 African mainland's northern latitude sets a limit for both its generated
 land and its claim on open water, so no African canvas lies beside northern
 Europe. Water that Africa would have claimed beyond that limit stays

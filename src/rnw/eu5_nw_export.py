@@ -65,6 +65,7 @@ from rnw.continent_domains import (
     SHARED_OCEAN_DIVISOR,
     contact_sizes,
     iberian_link_land,
+    iberian_mainland,
     plan_domains,
     retired_atlantic_islands,
 )
@@ -2049,6 +2050,7 @@ def _check_africa_coasts_and_seas(  # noqa: PLR0913 - islands, coasts & Med chec
     iberian_link: bool,
     mediterranean: Collection[str],
     checks: Mapping[str, int],
+    algorithm: int = epoch.CURRENT,
 ) -> None:
     """Verify Africa keeps retained islands, non-joinable shores and Mediterranean sea routes."""
     vanilla_count = len(game_map.keys)
@@ -2080,7 +2082,11 @@ def _check_africa_coasts_and_seas(  # noqa: PLR0913 - islands, coasts & Med chec
         if high < vanilla_count and low_sea:
             after_seas.setdefault(high, []).append(low)
 
-    strait_coast = iberian_link_land(game_map) if iberian_link else None
+    strait_coast = (
+        (iberian_mainland if algorithm >= epoch.NATURAL_LINKS else iberian_link_land)(game_map)
+        if iberian_link
+        else None
+    )
     _check_africa_contacts_and_ports(
         game_map,
         canvas,
@@ -2245,7 +2251,11 @@ def _check_world(  # noqa: C901, PLR0912, PLR0913, PLR0915, PLR0917 - check the 
         stats["selected_coastal_water_links_replaced"] = len(linked)
         stats["impassable_ocean_borders_changed"] = len(impassable_ocean_edges)
         if "africa" in generated_continents:
-            stats.update(_african_contacts(game_map, plan, world, after, iberian_link=iberian_link))
+            stats.update(
+                _african_contacts(
+                    game_map, plan, world, after, iberian_link=iberian_link, algorithm=algorithm
+                )
+            )
             if algorithm >= epoch.NATURAL_LINKS:
                 _check_africa_coasts_and_seas(
                     game_map,
@@ -2259,6 +2269,7 @@ def _check_world(  # noqa: C901, PLR0912, PLR0913, PLR0915, PLR0917 - check the 
                     iberian_link=iberian_link,
                     mediterranean=mediterranean,
                     checks=stats,
+                    algorithm=algorithm,
                 )
     return stats, frozenset(low for low, high in after if low < vanilla_count <= high)
 
@@ -2286,13 +2297,14 @@ def _check_land_links(regions: Sequence[WorldRegion], checks: Mapping[str, int])
         raise NewWorldExportError(message)
 
 
-def _african_contacts(
+def _african_contacts(  # noqa: PLR0913 - validate borders for the selected epoch and link mode.
     game_map: Eu5Map,
     plan: Plan,
     world: NewWorld,
     after: set[tuple[int, int]],
     *,
     iberian_link: bool,
+    algorithm: int = epoch.CURRENT,
 ) -> dict[str, int]:
     """The borders of the finished map between generated African land and the passable land of
     Asia, and (where Africa joins Iberia by land) of Iberia."""
@@ -2312,7 +2324,9 @@ def _african_contacts(
         "africa_asia_land_contacts": contacts(lambda cell: game_map.continents[cell] == "asia")
     }
     if iberian_link:
-        strait_coast = iberian_link_land(game_map)
+        strait_coast = (
+            iberian_mainland if algorithm >= epoch.NATURAL_LINKS else iberian_link_land
+        )(game_map)
         found["africa_iberia_land_contacts"] = contacts(lambda cell: bool(strait_coast[cell]))
     return found
 
@@ -5834,7 +5848,9 @@ def _with_mediterranean_crossings(
             r + region.domain.first_row,
             (c + region.domain.first_column) % region.domain.map_width,
         )
-        crossing = mediterranean_crossing(game_map, shapes, plan, point)
+        crossing = mediterranean_crossing(
+            game_map, shapes, plan, point, iberian_only=region.domain.require_strait
+        )
         if crossing is not None:
             shapes = replace(shapes, external_crossings=(crossing,))
         elif region.domain.require_strait:

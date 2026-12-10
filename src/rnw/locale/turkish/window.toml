@@ -91,8 +91,8 @@ source = "1c96822b6f9df2c2"
 text = '''Cebelitarık Boğazı’nı kapatabilir'''
 
 ["continent.africa.iberia_connection.info"]
-source = "d2841c587efd8d1a"
-text = '''Afrika’nın Cebelitarık’ta İberya ile karadan birleşmesine izin vererek Akdeniz’i okyanusa kapatır. Kapalıysa boğaz açık kalır. ‘Dünya çevresinde bir deniz rotası bırak’ açıkken başka geçit yoksa başka bir noktada dar bir kanal açılır.'''
+source = "9ad609cba82ddf21"
+text = '''İber Yarımadası’na bir kara köprüsü kurulmasına izin verir. Konumu tohuma bağlıdır ve Cebelitarık Boğazı’nı kapatabilir. Dünya başka bir deniz rotasına ihtiyaç duyarsa başka bir yerde kanal açılır.'''
 
 ["continent.africa.iberia_connection.required"]
 source = "135db0f5b91c3b0f"
@@ -107,8 +107,8 @@ source = "1c965c5d42317d7b"
 text = '''Ordular İberya ile Afrika arasında geçebilir'''
 
 ["continent.africa.iberia_connection.strait.info"]
-source = "c2cd190d1fb84a2f"
-text = '''Güney İberya ile Afrika arasında orduların geçebileceği dar bir boğaz oluşturur ve Akdeniz ile Atlas Okyanusu arasındaki deniz yolunu açık tutar.'''
+source = "3a6d75d4b8edac94"
+text = '''Orduların dar bir boğazı geçerek İber Yarımadası’na ulaşmasını sağlar. Geçidin konumu tohuma bağlıdır. Gemiler Akdeniz ile Atlas Okyanusu arasında seyretmeye devam edebilir.'''
 
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"

@@ -61,16 +61,17 @@ AFRICA_LAND_CHANCE: Final[int] = 40
 ARABIAN_FRONTIER_WATERS: Final[frozenset[str]] = frozenset({"red_sea_area", "arabian_area"})
 EUROPE_STRAIT_CHANCE: Final[int] = 35
 EUROPE_STRAIT_GAP: Final[int] = 7
+_STRAIT_LANDING: Final[int] = 2
 # Where the owner allows Africa to join Iberia by land (no strait), the chance in a hundred that
 # a seed does; it rules out the strait of that seed.
 IBERIA_LAND_CHANCE: Final[int] = 35
 IBERIA_REGION: Final[str] = "iberia_region"
 # The Balearic Islands lie in the region, but joining Africa to them leaves the Mediterranean open.
 IBERIA_ISLANDS: Final[frozenset[str]] = frozenset({"balearics_area"})
-# The land a bridge to Iberia may meet: the coast of the Strait of Gibraltar, where the strait it
-# replaces lies (the game's Andalusia and Granada, whose Gibraltar, Algeciras and Marbella the
-# Moroccan start holds). A bridge to the peninsula elsewhere, along Portugal's or Galicia's Atlantic
-# shore, would leave the strait open and shut the peninsula's own ports away.
+# A seeded stretch of shore is wide enough to try several landings a location apart.
+IBERIAN_SHORE_PX: Final[int] = 180
+IBERIAN_REACH_PX: Final[int] = 1120
+# Earlier epochs join at the existing Strait of Gibraltar.
 IBERIA_LINK_AREAS: Final[frozenset[str]] = frozenset({"andalusia_area", "granada_area"})
 OCEAN_SPECK_PX: Final[int] = 1024
 AFRICAN_NORTH_REACH_PX: Final[int] = 512
@@ -1151,8 +1152,10 @@ def _protected_outside_land(  # noqa: PLR0913 - dry land, join rules and local w
         if coast is not None:
             sea_edge &= ~_interface(mainland_asia & ~domain.mask, coast)
         protected &= ~((mainland_asia & ~domain.mask) & ~sea_edge)
-    if domain.join_iberia:
-        protected &= ~((iberian_link_land(game_map) & passable & solid)[local] & ~domain.mask)
+    if domain.join_iberia and domain.iberia_interface is not None:
+        reach = max(1, IBERIAN_SHORE_PX * domain.map_width // REFERENCE_WIDTH)
+        near = distance_from(domain.iberia_interface, reach, octagonal=True)
+        protected &= ~((iberian_mainland(game_map) & passable)[local] & (near < reach))
     return protected
 
 
@@ -1292,7 +1295,7 @@ def _with_released(
     return mask | zones
 
 
-def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast contacts.
+def _claim(  # noqa: C901, PLR0912, PLR0913, PLR0915 - domain assembly and its coast contacts.
     game_map: Eu5Map,
     continent: Continent,
     number: int,
@@ -1305,6 +1308,8 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
     require_strait: bool = False,
     shared: SharedWater | None = None,
     released: NDArray[np.bool_] | None = None,
+    iberia_seed: int | None = None,
+    spared: Collection[str] = (),
 ) -> Domain:
     labels = game_map.labels
     map_height, map_width = labels.shape
@@ -1397,12 +1402,19 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
     del near
     strait = None
     inland = footprint & solid[local]
-    near_africa = _near_african_shores(inland, map_width) if europe_strait or join_iberia else None
+    forced_iberia = join_iberia or require_strait
+    near_africa = (
+        _near_african_shores(
+            inland,
+            map_width,
+            IBERIAN_REACH_PX if forced_iberia and iberia_seed is not None else 720,
+        )
+        if europe_strait or join_iberia
+        else None
+    )
     passable = np.fromiter((kind is CellClass.LAND for kind in game_map.classes), dtype=bool)
     iberia = None
-    if join_iberia and near_africa is not None:
-        # The retained peninsula is land outside the window all the same; only the coast of the
-        # strait is where the bridge may end.
+    if join_iberia and near_africa is not None and iberia_seed is None:
         iberian = (iberian_mainland(game_map) & solid)[local]
         link_land = iberian_link_land(game_map) & solid
         claim, close, iberia = _iberian_approach(
@@ -1417,7 +1429,11 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
             guard,
         )
         neighbor = iberian
-    if europe_strait and near_africa is not None:
+    if (
+        europe_strait
+        and near_africa is not None
+        and not (require_strait and iberia_seed is not None)
+    ):
         claim, close, strait = _european_strait(
             game_map,
             local,
@@ -1432,6 +1448,46 @@ def _claim(  # noqa: PLR0913, PLR0915 - assemble a cropped domain and its coast 
             require_strait=require_strait,
         )
     claim &= close
+    if iberia_seed is not None and near_africa is not None and forced_iberia:
+        base = (local_owners == number) if shared is not None else (footprint | claim)
+        mainland = iberian_mainland(game_map) & solid
+        eligible = np.fromiter(
+            (key not in spared for key in game_map.keys), dtype=bool, count=len(game_map.keys)
+        )
+        navigable = marine & ~game_map.ambiguous[local]
+        water = navigable & eligible[local]
+        water[: max(0, claims.north_africa - top)] = False
+        water &= (local_owners < 0) | (local_owners == number)
+        # Locations in Iberia's regions can contain offshore islets. The crossing uses
+        # only the connected peninsula, and the regular shore guard stays on the islets.
+        peninsula = _iberian_peninsula(mainland[local])
+        gap = min(guard, EUROPE_STRAIT_GAP) if require_strait else 1
+        access, landing = _iberian_access(
+            base,
+            water,
+            peninsula & passable[local],
+            protected[local] & ~peninsula,
+            near_africa,
+            retained_sea=np.where(navigable & ~base, local, -1),
+            seed=iberia_seed,
+            guard=guard,
+            gap=gap,
+        )
+        if join_iberia:
+            iberia = landing
+            neighbor = peninsula
+        else:
+            seaband = distance_from(peninsula, gap, octagonal=True)
+            strait = np.where(landing, _STRAIT_LANDING, seaband < gap).astype(np.uint8)
+        if shared is None:
+            claim |= access & ~base
+        else:
+            added = access & ~base
+            if added.any():
+                local_owners[added] = number
+                left = min(width, map_width - first)
+                shared.owners[top:end, first : first + left][added[:, :left]] = number
+                shared.owners[top:end, : width - left][added[:, left:]] = number
     if shared is not None:
         return _whole_domain(
             continent,
@@ -1492,7 +1548,7 @@ def _iberian_approach(  # noqa: PLR0913, PLR0917 - the claim and its limits roun
     The land bridge to Iberia replaces the strait: the water along the strait's shore is claimed
     as along western Asia's, so a bridge can reach it, and it meets only passable land there. The
     room it takes stays half the retained shore away from the rest of the retained land
-    (``others``: Portugal, the Levante, the islands): a bridge is no wall along their coasts.
+    (``others``), including the offshore islands.
     """
     approach = distance_from(iberian & near_africa, guard + 1, octagonal=True) <= guard
     apart = max(1, guard // 2)
@@ -1533,8 +1589,110 @@ def _european_strait(  # noqa: PLR0913, PLR0917 - shore masks, limits and strait
     close = close | approach
     claim = claim | (candidate & approach)
     landing = claim & (near_europe == gap) & approach
-    strait = np.where(landing, 2, near_europe < gap).astype(np.uint8) if landing.any() else None
+    strait = (
+        np.where(landing, _STRAIT_LANDING, near_europe < gap).astype(np.uint8)
+        if landing.any()
+        else None
+    )
     return claim, close, strait
+
+
+def _iberian_peninsula(solid: NDArray[np.bool_]) -> NDArray[np.bool_]:
+    parts = label_components(solid.astype(np.int32))
+    sizes = np.bincount(parts[solid], minlength=1)
+    return solid & (parts == sizes.argmax())
+
+
+def _iberian_access(  # noqa: PLR0913 - land, available sea and the desired interface.
+    base: NDArray[np.bool_],
+    water: NDArray[np.bool_],
+    iberia: NDArray[np.bool_],
+    others: NDArray[np.bool_],
+    near_africa: NDArray[np.bool_],
+    *,
+    retained_sea: NDArray[np.int32],
+    seed: int,
+    guard: int,
+    gap: int,
+) -> tuple[NDArray[np.bool_], NDArray[np.bool_]]:
+    """Claim the water around one seeded landing with a route to the African canvas."""
+
+    # The African canvas can stop short of Iberia even when there is navigable water all
+    # the way to the coast. Consider the retained water as well as the existing African claim.
+    # The entire approach keeps clear of non-Iberian coasts. A clearance check on
+    # the landing alone would still allow its water claim to enclose a retained port.
+    clearance = max(1, guard // 2)
+    water &= distance_from(others, clearance + 1, octagonal=True) > clearance
+    near = distance_from(iberia & near_africa, gap + 1, octagonal=True)
+    sites = water & (near == gap)
+    sites &= distance_from(base, 2 * guard, octagonal=True) < 2 * guard
+    points = np.argwhere(sites)
+    if not points.size:
+        return base, sites
+    _, patches = np.unique(points // max(2, guard // 2), axis=0, return_index=True)
+    rng = SplitMix64(derive_seed(seed, AFRICA, "iberian_shore"))
+    pairs, lengths = adjacency_lengths(retained_sea)
+    sea_links = dict(zip(pairs.tolist(), lengths.tolist(), strict=True))
+    sea_sizes = np.bincount(retained_sea[retained_sea >= 0])
+    for index in sorted(patches.tolist(), key=lambda _: rng.next_u64()):
+        row, col = (int(value) for value in points[index])
+        radius = 3 * guard
+        box = (
+            slice(max(0, row - radius), row + radius + 1),
+            slice(max(0, col - radius), col + radius + 1),
+        )
+        yy, xx = np.ogrid[
+            box[0].start : min(box[0].stop, sites.shape[0]),
+            box[1].start : min(box[1].stop, sites.shape[1]),
+        ]
+        distance = (yy - row) ** 2 + (xx - col) ** 2
+        patch = water[box] & (distance < radius**2)
+        attached = _attached_ocean(base[box], patch)
+        landing = sites[box] & attached & (distance <= guard**2)
+        if not landing.any() or _cuts_retained_seas(
+            retained_sea[box], attached & ~base[box], sea_links, sea_sizes
+        ):
+            continue
+        mask = base.copy()
+        mask[box] = attached
+        sites[:] = False
+        sites[box] = landing
+        return mask, sites
+    return base, np.zeros_like(sites)
+
+
+def _cuts_retained_seas(
+    waters: NDArray[np.int32],
+    claimed: NDArray[np.bool_],
+    lengths: Mapping[int, int],
+    sizes: NDArray[np.int64],
+) -> bool:
+    """Would this claim erase the entire common border of two retained sea zones?"""
+    if not claimed.any():
+        return False
+    pairs, local = adjacency_lengths(waters)
+    # A border is at risk only if it lies entirely in this patch. A zone that is
+    # completely replaced already gets its connections from the new water cells.
+    exposed = np.array(
+        [
+            pair
+            for pair, length in zip(pairs.tolist(), local.tolist(), strict=True)
+            if pair >= 0 and lengths[pair] == length
+        ],
+        dtype=np.int64,
+    )
+    if not exposed.size:
+        return False
+    removed = waters[claimed & (waters >= 0)]
+    wholly_replaced = set(
+        np.flatnonzero(np.bincount(removed, minlength=len(sizes)) == sizes).tolist()
+    )
+    missing = np.setdiff1d(
+        exposed, adjacency_pairs(np.where(claimed, -1, waters)), assume_unique=True
+    )
+    return any(
+        a not in wholly_replaced and b not in wholly_replaced for a, b in unpack_pairs(missing)
+    )
 
 
 def _whole_domain(  # noqa: PLR0913, PLR0917 - complete ownership plus retained coastal identities.
@@ -1593,8 +1751,10 @@ def _attached_ocean(footprint: NDArray[np.bool_], claim: NDArray[np.bool_]) -> N
     return mask & anchored[parts]
 
 
-def _near_african_shores(footprint: NDArray[np.bool_], width: int) -> NDArray[np.bool_]:
-    reach = max(1, width * 720 // REFERENCE_WIDTH)
+def _near_african_shores(
+    footprint: NDArray[np.bool_], width: int, reach_px: int
+) -> NDArray[np.bool_]:
+    reach = max(1, width * reach_px // REFERENCE_WIDTH)
     return distance_from(footprint, reach + 1, octagonal=True) <= reach
 
 
@@ -1885,7 +2045,7 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
         < AFRICA_LAND_CHANCE
     )
     # Africa joins Iberia by land where the seed is allowed to, or must (no strait then).
-    # With "strait", Africa keeps the Strait of Gibraltar open and requires a crossing there.
+    # With "strait", Africa requires a water crossing to the Iberian mainland.
     iberia = seed is not None and (
         iberia_connection == "required"
         or (
@@ -1917,6 +2077,8 @@ def plan_domains(  # noqa: PLR0913 - the map, the selection and the retained fac
                 join_iberia=iberia and key == "africa",
                 require_strait=require_strait and key == "africa",
                 shared=shared,
+                iberia_seed=seed if key == AFRICA and algorithm >= epoch.NATURAL_LINKS else None,
+                spared=spared,
                 released=None if released is None else released == number,
             )
             for columns, original in domain.spans():

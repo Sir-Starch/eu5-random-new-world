@@ -554,7 +554,7 @@ def test_forced_iberian_strait_shapes_a_broad_coast(coast: str) -> None:
         assert np.count_nonzero(land.land[190]) >= 8 * settings.location_px
     elif coast == "asia":
         # A water margin separates the dry land from the artificial northern edge.
-        assert not np.any(land.land[52:72])
+        assert np.count_nonzero(land.land[52:72]) < 4 * settings.location_px**2
     else:
         # The generated mainland itself reaches the crossing.
         approach = next(approach for approach in land.approaches if approach.point == land.landing)

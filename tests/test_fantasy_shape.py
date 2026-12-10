@@ -457,3 +457,88 @@ def test_a_whole_continent_meets_its_shore_beside_a_protected_one(
     margin = settings.coast_margin_px
     assert int(distance_from(land, WIDTH, octagonal=True)[site].min()) <= 2 * margin
     assert int(distance_from(protected, 4 * margin, octagonal=True)[land].min()) >= margin
+
+
+@pytest.mark.usefixtures("mask")
+def test_required_links_keep_fantasy_outline_and_avoid_straight_coast_cuts() -> None:
+    domain = np.zeros_like(FLAT, dtype=bool)
+    domain[170:1130, 130:1380] = True
+    # A scalloped generation boundary above the land that is too narrow for a natural coast.
+    domain[90:170, 410:720] = True
+    domain[120:170, 790:990] = True
+    retained = np.zeros_like(domain)
+    retained[230:350, 50:130] = True
+    retained[230:350, 1380:1450] = True
+    west = np.zeros_like(domain)
+    west[260:320, 130] = True
+    east = np.zeros_like(domain)
+    east[260:320, 1379] = True
+    settings = replace(
+        PRESETS["supercontinent"].new_world,
+        land_permille=600,
+        location_px=32,
+        coast_margin_px=20,
+        feature_px=460,
+        min_island_px=60,
+        min_lake_px=40,
+        min_cell_px=40,
+        min_sea_cell_px=120,
+        fantasy_permille=916,
+    )
+    world = newworld.finished_land(
+        domain,
+        seed=3,
+        settings=settings,
+        outside_land=retained,
+        land_interface=east,
+        iberia_interface=west,
+    )
+    assert np.any(world.land & west)
+    assert np.any(world.land & east)
+    assert len(world.approaches) == 2
+
+    # A straight terrain cut across the scalloped ceiling would run for hundreds of pixels.
+    # Measure only generated sea-facing edges so the deliberate dry contacts do not count.
+    for land, existing in ((world.land, retained), (world.land.T, retained.T)):
+        coast = (land[:-1] != land[1:]) & ~(existing[:-1] | existing[1:])
+        changes = np.diff(np.pad(coast.astype(np.int8), ((0, 0), (1, 1))), axis=1)
+        runs = np.where(changes == -1)[1] - np.where(changes == 1)[1]
+        assert int(runs.max()) < 4 * settings.location_px
+    field, _ = fantasy_shape.prepare_coast(domain, 3, settings, FLAT, [east, west])
+    stride = fantasy_shape.STEP
+    actual = world.land[::stride, ::stride]
+    outline = field.field[: actual.shape[0], : actual.shape[1]] > 0
+    noise = newworld.finished_land(
+        domain,
+        seed=3,
+        settings=replace(settings, fantasy_permille=0),
+        outside_land=retained,
+        land_interface=east,
+        iberia_interface=west,
+    ).land[::stride, ::stride]
+    overlap = np.count_nonzero(actual & outline)
+    assert overlap > np.count_nonzero(outline) * 0.85
+    assert overlap / np.count_nonzero(actual | outline) > (
+        np.count_nonzero(noise & outline) / np.count_nonzero(noise | outline) + 0.1
+    )
+
+
+@pytest.mark.usefixtures("mask")
+def test_the_fantasy_coastal_gradient_extends_across_the_masks_original_frame(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    domain = np.ones_like(FLAT, dtype=bool)
+    settings = replace(
+        PRESETS["supercontinent"].new_world,
+        location_px=32,
+        fantasy_permille=916,
+    )
+    placement = fantasy_shape.Placement(600, 750, 800)
+
+    def fixed(_domain: object, _land: object, **_kwargs: object) -> fantasy_shape.Placement:
+        return placement
+
+    monkeypatch.setattr(fantasy_shape, "fit", fixed)
+    field, _ = fantasy_shape.prepare_coast(domain, 3, settings, FLAT, [])
+    frame = (placement.column + placement.side // 2) // fantasy_shape.STEP
+    assert np.abs(np.diff(field.field[:, frame - 2 : frame + 3], axis=1)).max() < 4000

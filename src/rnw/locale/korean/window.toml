@@ -91,8 +91,8 @@ source = "1c96822b6f9df2c2"
 text = '''지브롤터 해협이 닫힐 수 있음'''
 
 ["continent.africa.iberia_connection.info"]
-source = "d2841c587efd8d1a"
-text = '''지브롤터에서 아프리카와 이베리아가 육지로 연결되는 것을 허용해 지중해를 대양으로부터 닫습니다. 끄면 해협이 열려 있습니다. '세계 일주 항로 유지'가 켜져 있고 다른 항로가 없으면 다른 곳에 좁은 수로가 열립니다.'''
+source = "9ad609cba82ddf21"
+text = '''이베리아반도로 이어지는 육로를 허용합니다. 위치는 시드에 따라 달라지며 지브롤터 해협이 닫힐 수 있습니다. 다른 항로가 필요한 경우 다른 곳에 수로가 열립니다.'''
 
 ["continent.africa.iberia_connection.required"]
 source = "135db0f5b91c3b0f"
@@ -107,8 +107,8 @@ source = "1c965c5d42317d7b"
 text = '''이베리아와 아프리카 사이를 육군이 건널 수 있음'''
 
 ["continent.africa.iberia_connection.strait.info"]
-source = "c2cd190d1fb84a2f"
-text = '''이베리아 남부와 아프리카 사이에 육군이 건널 수 있는 좁은 해협을 보장하며, 지중해와 대서양 사이의 바닷길도 열어 둡니다.'''
+source = "3a6d75d4b8edac94"
+text = '''이베리아반도까지 좁은 해협을 건너는 군대의 통로가 반드시 생깁니다. 위치는 시드에 따라 달라집니다. 선박은 계속 지중해와 대서양 사이를 항해할 수 있습니다.'''
 
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"

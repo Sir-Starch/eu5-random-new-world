@@ -619,10 +619,10 @@ def place(signed: NDArray[np.int64], domain: NDArray[np.bool_], land_permille: i
     return found
 
 
-def _unit(laid: NDArray[np.int64]) -> NDArray[np.int64]:
+def _unit(laid: NDArray[np.int64], slope: int = SLOPE_PX) -> NDArray[np.int64]:
     """The profile across the fantasy coast in permille: -1000 at the sea's floor, 1000 on the
     plateau."""
-    return np.clip(laid, -SLOPE_PX, SLOPE_PX) * PERMILLE // SLOPE_PX
+    return np.clip(laid, -slope, slope) * PERMILLE // slope
 
 
 def _top(values: NDArray[np.int64], permille: int) -> int:
@@ -639,12 +639,14 @@ def _largest(land: NDArray[np.bool_]) -> int:
     return int(np.bincount(label_components(land.astype(np.int32))[land]).max())
 
 
-def _plateau(
+def _plateau(  # noqa: PLR0913 - the relief and a placed outline's density profile.
     relief: NDArray[np.int32],
     domain: NDArray[np.bool_],
     signed: NDArray[np.int64],
     placement: Placement,
     share: int,
+    *,
+    slope: int = SLOPE_PX,
 ) -> int:
     """Reduce the plateau only when the blend would join scattered land into a large mass."""
     top, bottom, left, right = _bounds(domain)
@@ -663,7 +665,9 @@ def _plateau(
     cap = GREAT_PERMILLE + (ARCHIPELAGO_PERMILLE - GREAT_PERMILLE) * largest // GREAT_PERMILLE
 
     rows, columns = sampled.shape
-    unit = _unit(_laid(signed, (int(domain.shape[0]), int(domain.shape[1])), placement, step))
+    unit = _unit(
+        _laid(signed, (int(domain.shape[0]), int(domain.shape[1])), placement, step), slope
+    )
     unit = unit[:rows, :columns][sampled]
     if largest_share(values + unit * GAIN // PERMILLE) <= cap:
         return GAIN
@@ -678,22 +682,90 @@ def _plateau(
     return low
 
 
+def prepare_coast(
+    domain: NDArray[np.bool_],
+    seed: int,
+    settings: NewWorldSettings,
+    relief: NDArray[np.int32],
+    sites: Sequence[NDArray[np.bool_]],
+) -> tuple[omerika.Template, int]:
+    """Fit the fantasy outline near its required approaches and return its field and land budget.
+
+    At high strength, when the full land budget cannot fit inside the outline, let the outline
+    determine how much land the canvas can hold. The normal land budget fades in at lower
+    strengths, with the same weight as the outline's contribution to the density.
+    """
+    land = mask_land(seed, draft=_drafting.get(), draw=whole_draw(seed))
+    if not clear_of_frame(land, 1):
+        raise FantasyShapeError(say("fantasy.cut"))
+    nominal = int(np.count_nonzero(domain)) * settings.land_permille // PERMILLE
+    margin = 4 * settings.coast_margin_px + domain.shape[1] * 30 // PERMILLE
+    placement = fit(
+        ~domain,
+        land,
+        margin=margin,
+        most_px=nominal,
+        sites=[site & domain for site in sites if np.any(site & domain)],
+        open_px=contact_px(settings.coast_margin_px, settings.location_px),
+    )
+    land_pixels = int(np.count_nonzero(land))
+    outline_area = land_pixels * placement.side**2 // land.shape[0] ** 2
+    if 2 * outline_area < nominal:
+        # Docking the mask at a narrow corner can leave most of the nominal land outside
+        # the model outline. Compare a free fit before accepting that much shrinkage.
+        free = fit(~domain, land, margin=margin, most_px=nominal)
+        if free.side * 4 > placement.side * 5:
+            placement = free
+            outline_area = land_pixels * placement.side**2 // land.shape[0] ** 2
+    influence = settings.fantasy_permille**2 // PERMILLE
+    budget = nominal - min(nominal // 2, max(0, nominal - outline_area)) * influence // PERMILLE
+    # The halo gives any extra land the shape of the fitted contour, instead of filling
+    # disconnected pieces near the canvas edge after the field has reached its plateau.
+    slope = max(SLOPE_PX, 8 * settings.location_px)
+    return _outline_field(domain, settings, relief, land, placement, slope=slope), budget
+
+
 def prepare(
-    domain: NDArray[np.bool_], seed: int, settings: NewWorldSettings, relief: NDArray[np.int32]
+    domain: NDArray[np.bool_],
+    seed: int,
+    settings: NewWorldSettings,
+    relief: NDArray[np.int32],
 ) -> omerika.Template:
     """The fantasy land of the continent's ``seed`` as a field on the grid of ``STEP`` pixels of
     the ``domain``'s canvas, for ``omerika.add_to`` to the world's own ``relief``. Its plateau is
     the one the world's land allows (``_plateau``), and the strength (``fantasy_permille``) weighs
     it by its square, as Omerika's likeness: the noise loses its say quickly."""
+    return _outline_field(domain, settings, relief, mask_land(seed, draft=_drafting.get()))
+
+
+def _outline_field(  # noqa: PLR0913 - outline placement and its slope on the relief field.
+    domain: NDArray[np.bool_],
+    settings: NewWorldSettings,
+    relief: NDArray[np.int32],
+    land: NDArray[np.bool_],
+    placement: Placement | None = None,
+    *,
+    slope: int = SLOPE_PX,
+) -> omerika.Template:
     height, width = (int(size) for size in domain.shape)
-    land = mask_land(seed, draft=_drafting.get())
     top, bottom, left, right = _bounds(domain)
     # Deep enough that the profile's sea floor lies within the mask at its smallest.
-    limit = SLOPE_PX * int(land.shape[0]) // min(bottom - top, right - left) + 2
+    side = min(bottom - top, right - left) if placement is None else placement.side
+    size = int(land.shape[0])
+    limit = slope * size // side + 2
+    if placement is not None:
+        # Keep the entire density slope inside the sampled image. A mask can be clear
+        # of its frame while its slope still reaches it. Ending that slope at the edge
+        # of the image would draw a perfectly straight coast at the edge of the square.
+        land = np.pad(land, limit)
+        placement = Placement(
+            placement.row, placement.column, side + (2 * limit * side + size - 1) // size
+        )
     signed = _signed_distance(land, limit)
-    placement = place(signed, domain, settings.land_permille)
-    plateau = _plateau(relief, domain, signed, placement, settings.land_permille)
-    unit = _unit(_laid(signed, (height, width), placement, STEP))
+    if placement is None:
+        placement = place(signed, domain, settings.land_permille)
+    plateau = _plateau(relief, domain, signed, placement, settings.land_permille, slope=slope)
+    unit = _unit(_laid(signed, (height, width), placement, STEP), slope)
     strength = settings.fantasy_permille
     field = unit * (plateau * strength * strength // PERMILLE // PERMILLE) // PERMILLE
     empty = np.zeros(0, dtype=np.int64)

@@ -91,8 +91,8 @@ source = "1c96822b6f9df2c2"
 text = '''可能封闭直布罗陀海峡'''
 
 ["continent.africa.iberia_connection.info"]
-source = "d2841c587efd8d1a"
-text = '''允许非洲在直布罗陀与伊比利亚陆地相连，将地中海封闭并与大洋隔绝。关闭时海峡保持畅通。若已开启“保留环球航行路线”且无其他通道，会在别处切出一条狭窄水道。'''
+source = "9ad609cba82ddf21"
+text = '''允许生成通往伊比利亚半岛的陆桥。陆桥的位置取决于种子，可能会封闭直布罗陀海峡。如果世界需要另一条航线，就会在别处开辟水道。'''
 
 ["continent.africa.iberia_connection.required"]
 source = "135db0f5b91c3b0f"
@@ -107,8 +107,8 @@ source = "1c965c5d42317d7b"
 text = '''陆军可在伊比利亚与非洲之间徒步渡过'''
 
 ["continent.africa.iberia_connection.strait.info"]
-source = "c2cd190d1fb84a2f"
-text = '''保证在伊比利亚南部与非洲之间生成一条可供陆军渡过的狭窄海峡，同时保持地中海与大西洋之间的航道畅通。'''
+source = "3a6d75d4b8edac94"
+text = '''保证有一条横跨狭窄海峡通往伊比利亚半岛的军队通道。通道的位置取决于种子。船只仍可在地中海与大西洋之间航行。'''
 
 ["continent.sea_circumnavigation"]
 source = "53af14619d0e417c"
