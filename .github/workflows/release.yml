@@ -111,12 +111,19 @@ jobs:
       - run: packaging/linux/build-dependencies.sh
       - run: uv sync --locked --group gui --group packaging
       - run: uv run --locked --group packaging python packaging/build.py
+      - name: Build the static AppImage runtime
+        run: |
+          packaging/linux/build-tools.sh build/appimage-tools
+          docker run --rm -v "$PWD:/rnw" alpine@sha256:2d8a11041a92082ba21e364dec73559ce44f1de69b60fa68315f6d3774e59117 sh -ec '
+            apk add --no-cache ca-certificates curl wget bash alpine-sdk util-linux strace file autoconf automake libtool xz eudev-dev gettext-dev linux-headers meson zstd-dev zstd-static zlib-dev zlib-static clang musl-dev mimalloc-dev
+            bash /rnw/packaging/linux/build-appimage-runtime.sh /rnw/build/appimage-tools
+          '
       - name: Fingerprint the WebKit build environment
         id: webkit-inputs
         run: |
           packages=$(dpkg-query -W -f='${Package} ${Version}\n' | sort | sha256sum | cut -d ' ' -f 1)
           echo "packages=$packages" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache@v5
+      - uses: actions/cache/restore@v5
         id: webkit-cache
         with:
           path: build/portable-webkit/install
@@ -126,13 +133,11 @@ jobs:
         run: packaging/linux/build-webkit.sh build/portable-webkit
         env:
           RNW_WEBKIT_JOBS: '3'
-      - name: Build the static AppImage runtime
-        run: |
-          packaging/linux/build-tools.sh build/appimage-tools
-          docker run --rm -v "$PWD:/rnw" alpine@sha256:2d8a11041a92082ba21e364dec73559ce44f1de69b60fa68315f6d3774e59117 sh -ec '
-            apk add --no-cache ca-certificates curl wget bash alpine-sdk util-linux strace file autoconf automake libtool xz eudev-dev gettext-dev linux-headers meson zstd-dev zstd-static zlib-dev zlib-static clang musl-dev mimalloc-dev
-            bash /rnw/packaging/linux/build-appimage-runtime.sh /rnw/build/appimage-tools
-          '
+      - uses: actions/cache/save@v5
+        if: steps.webkit-cache.outputs.cache-hit != 'true'
+        with:
+          path: build/portable-webkit/install
+          key: webkit-ubuntu-22.04-${{ steps.webkit-inputs.outputs.packages }}-${{ hashFiles('packaging/linux/build-webkit.sh', 'packaging/linux/webkit-relocation.patch') }}
       - name: Package the AppImage and prepare the matching AUR recipe
         run: |
           uv run python packaging/release.py appimage dist/RandomNewWorld dist/linux --tag "$RELEASE_TAG" \
