@@ -45,6 +45,13 @@ VirusTotal reports no detections for the launcher and native module, and Trapmin
 false positive against the tagged CI build on 2026-11-26. Both the Steam Workshop 1.3.0 hub and the
 rebuilt `v1.3.0` player's guide site (`rnw.sirstarch.com`) are published.
 
+[RNW 1.4.0](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.4.0)
+(epoch 65, EU5 1.4.\* / latest verified 1.4.10, Steam build 27086590) was published on 2026-12-10 from tag `v1.4.0` at
+`f7028f8a5e7eb7fb82a89c38fce5c2fd7cc91343`, using the verified nine-job workflow run `48497652628` on that same commit.
+All archives passed `packaging/release.py audit`, AppImage allowlist checks, and consolidated `SHA256SUMS` checks.
+Exact archive and Windows-binary hashes are in the [release notes](releases/1.4.0.md). The Steam Workshop item `3829217331`
+was updated with the new avatar, versionless titles, and 11 localized descriptions including `1444 — The Dawn of Discovery` support.
+
 | Field | Stable value |
 |---|---|
 | Public name | Random New World (RNW) |

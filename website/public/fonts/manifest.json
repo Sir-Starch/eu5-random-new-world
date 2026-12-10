@@ -95,8 +95,8 @@
   "version": "Version 2.003;hotconv 1.1.1;makeotfexe 2.6.0",
   "weight": "700"
  },
- "rnw-sans-400.de.da783183c1.woff2": {
-  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·ÄÖ×ÜßäçêñöüРийксу–—‘’“”…←→↓◆",
+ "rnw-sans-400.de.54f5c90299.woff2": {
+  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·ÄÖ×ÜßäçêñöüРийксу–—‘’“”„…←→↓◆",
   "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)",
   "family": "RNW Sans",
   "source": "NotoSans-Regular.ttf",
@@ -183,8 +183,8 @@
   "version": "Version 2.015; ttfautohint (v1.8.4.7-5d5b)",
   "weight": "400"
  },
- "rnw-sans-600.de.287e5d43c3.woff2": {
-  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·ÄÖ×ÜßäçêñöüРийксу–—‘’“”…←→↓◆",
+ "rnw-sans-600.de.fbdad253d5.woff2": {
+  "chars": " !\"#$%&'()*+,-./0123456789:;<=>?@ABCDEFGHIJKLMNOPQRSTUVWXYZ[\\]^_`abcdefghijklmnopqrstuvwxyz{|}~·ÄÖ×ÜßäçêñöüРийксу–—‘’“”„…←→↓◆",
   "copyright": "Copyright 2022 The Noto Project Authors (https://github.com/notofonts/latin-greek-cyrillic)",
   "family": "RNW Sans",
   "source": "NotoSans-SemiBold.ttf",
