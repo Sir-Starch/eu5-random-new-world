@@ -139,22 +139,74 @@ For deep dives into the engineering, see [Architecture](docs/architecture.md), [
 
 ## Getting Started
 
-### For Players (Standalone Binary / Steam Workshop)
+### Installation
 
-No Python or Rust installation is required for the [released packages](https://github.com/Sir-Starch/eu5-random-new-world/releases/latest):
+No Python or Rust installation is required for packaged builds on [GitHub Releases](https://github.com/Sir-Starch/eu5-random-new-world/releases/latest) (all release files have matching entries in `SHA256SUMS`), the Steam Workshop, or the Arch User Repository. **macOS** builds in releases are CI snapshots only and are not a supported EU5 play platform.
 
-1. Subscribe to [**Random New World** on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331) (or download the standalone archive from [GitHub Releases](https://github.com/Sir-Starch/eu5-random-new-world/releases) — release archives include SHA-256 checksums).
-2. In the EU5 **Mods** menu, locate *Random New World*, click **Open in folder**, and launch **Random New World Generator** (works on Windows and on Linux/Steam Deck via Proton).
-3. Pick an archetype (or paste a friend's **World Code**) and click **Generate** (usually a few minutes; allow about 8 GB of free RAM).
-4. Enable the newly created world mod (e.g., *RNW: Small continents 7K3Q*) in your playset — **only one RNW world mod at a time** — and start a new 1337 campaign. *(Do not enable the generator hub item itself in your playset).*
+#### Steam Workshop (Windows & Linux / Steam Deck via Proton)
+
+1. Subscribe to [**Random New World** on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3829217331) (also mirrored as `RandomNewWorld-<version>-Workshop-Windows-Proton.zip` on GitHub Releases).
+2. In the EU5 **Mods** menu, find *Random New World*, choose **Open in folder**, and run **`Random New World Generator.exe`**.
+3. On Linux or Steam Deck, run the Workshop build under **Proton Experimental** (RNW 1.3.0+) or **GE-Proton** (do not use Valve Proton 10.0, whose Wine build lacks a math symbol required by NumPy). When WebView2 is absent under Proton, the classic Qt window opens automatically.
+
+> [!NOTE]
+> Keep the *Random New World* generator Workshop item **disabled** in your EU5 playset — enable only the generated world mod it produces.
+
+#### Windows (Standalone Archive)
+
+1. Download **`RandomNewWorld-<version>-Windows.zip`** from [GitHub Releases](https://github.com/Sir-Starch/eu5-random-new-world/releases/latest) and extract it to any folder.
+2. Launch **`Random New World Generator.exe`** for the GUI, or use **`rnw.cmd`** from a terminal for the CLI (`rnw.cmd --help`). The main window uses WebView2 (included on Windows 10/11) and automatically falls back to the classic Qt window if WebView2 is unavailable.
+3. *(Optional portable mode)* Create an empty **`portable.txt`** file beside `Random New World Generator.exe` to store generator data in a local `data/` folder next to the launcher.
+
+> [!NOTE]
+> The Windows binaries are unsigned, so Windows Smart App Control may block them. No administrator access is required. See [known limitations](docs/known-limitations.md) for checksums and platform trust details.
+
+#### Linux (AppImage, AUR & Native Tarball)
+
+All native Linux builds support **x86-64 glibc** desktops and require about **8 GB of free RAM** during generation:
+
+* **Portable AppImage (recommended for most distributions):**
+  Download **`RandomNewWorld-<version>-x86_64.AppImage`** from [GitHub Releases](https://github.com/Sir-Starch/eu5-random-new-world/releases/latest):
+  ```sh
+  chmod +x RandomNewWorld-*.AppImage
+  ./RandomNewWorld-*.AppImage            # launches GUI (--classic: force classic Qt; --cli --help: CLI)
+  ```
+  The AppImage bundles Python, the native Rust core, Qt, patched WebKitGTK 4.1, and software rendering — no system Python, Rust, Qt, or WebKitGTK installation is required (tested on Ubuntu 22.04+, Debian 12+, and Arch). If FUSE is unavailable, it extracts to a private temporary directory automatically. Note that WebKitGTK's subprocess sandbox requires host user namespaces to be permitted.
+
+* **Arch Linux (AUR):**
+  Install [`eu5-random-new-world-bin`](https://aur.archlinux.org/packages/eu5-random-new-world-bin) with an AUR helper or `makepkg`:
+  ```sh
+  paru -S eu5-random-new-world-bin        # or: yay -S eu5-random-new-world-bin
+  ```
+  Or manually:
+  ```sh
+  git clone https://aur.archlinux.org/eu5-random-new-world-bin.git
+  cd eu5-random-new-world-bin
+  makepkg -si
+  ```
+  Launch from your desktop menu (**Random New World**) or run `random-new-world` (`--classic` or `--cli --help`). Uses the same verified AppImage runtime payload.
+
+* **Native Linux Tarball (`RandomNewWorld-<version>-linux.tar.gz`):**
+  Download **`RandomNewWorld-<version>-linux.tar.gz`** from [GitHub Releases](https://github.com/Sir-Starch/eu5-random-new-world/releases/latest), extract it, and run:
+  ```sh
+  tar -xzf RandomNewWorld-*-linux.tar.gz
+  ./RandomNewWorld/RandomNewWorld        # --classic: classic Qt; --cli --help: CLI
+  ```
+  Uses your system's WebKitGTK 4.1 when present and automatically falls back to the bundled classic Qt window otherwise.
+
+---
+
+### Generate & Play Your First World
+
+1. Launch the generator using any installation method above. It detects your EU5 installation and user profile automatically (custom folders can be chosen under **Settings**).
+2. Pick a **Scenario** (**Vanilla 1337** or **1444 — The Dawn of Discovery**), choose continents and a preset (or paste a friend's **World Code**), and click **Generate** (usually takes a few minutes; allow ~8 GB of free RAM).
+3. Enable the newly created world mod (e.g., *RNW: Small continents 7K3Q*) in your EU5 playset — **only one RNW world mod at a time** — and start a new campaign matching your chosen start date. For **1444**, enable *1444 — The Dawn of Discovery* **before** your generated RNW mod in the load order.
 
 > [!TIP]
 > **Ready-to-play worlds:** If you prefer to jump straight into a game without generating a world, a pre-compiled standalone world like [The Sundered Coil](https://steamcommunity.com/sharedfiles/filedetails/?id=3848273740) is available directly on the Steam Workshop. Subscribe, enable the world mod in your playset, and start playing immediately.
 
 > [!NOTE]
-> **Windows:** the generator is unsigned. Smart App Control may block it. No administrator access is required. See [known limitations](docs/known-limitations.md) for platform testing and trust limits.
->
-> **Switching between RNW maps:** If you have already loaded into a campaign during your current game session, restart EU5 before starting a campaign on a different RNW map. Reloading map overhauls within the same process has caused mixed map data and a crash.
+> **Switching between RNW maps:** If you have already loaded into a campaign during your current game session, restart EU5 before starting a campaign on a different RNW map. Reloading map overhauls within the same process can mix map data and cause crashes.
 
 ---
 
