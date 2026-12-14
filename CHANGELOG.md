@@ -9,8 +9,7 @@
   covered part of the Red Sea, so Yemen's explorers were sent to sail from Iberia. A vanilla
   sea area that keeps water of its own now names only generated water next to that water. Any
   other piece becomes a new area with the same parents. Ocean areas that cross the map's seam
-  (the Pacific's) are now placed in the Pacific in composed worlds instead of the middle of the
-  map. Remainders of closed ocean keep the area the hierarchy gave them, and the export rejects
+  (the Pacific's) are now centred in the Pacific instead of the middle of the map. Remainders of closed ocean keep the area the hierarchy gave them, and the export rejects
   any written sea area whose generated water lies apart from its own.
 
 ## 1.4.0 — 2026-12-10
