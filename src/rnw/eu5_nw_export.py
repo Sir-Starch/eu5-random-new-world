@@ -1732,6 +1732,94 @@ def _check_written_contacts(
         raise NewWorldExportError(message)
 
 
+def _held_water(
+    plan: Plan, game_map: Eu5Map, named: Sequence[tuple[str, int]]
+) -> dict[str, set[str]]:
+    """The game's locations whose water each written key holds under a new key or colour."""
+    held: dict[str, set[str]] = {}
+    if plan.oceans is None:
+        return held
+    for key, original in plan.oceans.sources.items():
+        held.setdefault(key, set()).add(original)
+    by_color = {color: key for key, color in named}
+    for part, color in plan.oceans.patches:
+        key = by_color.get(color)
+        if key is not None:
+            held.setdefault(key, set()).add(game_map.keys[part.source])
+    return held
+
+
+def _check_written_sea_areas(
+    map_dir: Path,
+    written: NDArray[np.int32],
+    hierarchy: Mapping[str, Location],
+    held: Mapping[str, Collection[str]],
+    *,
+    exempt: Collection[str] = (),
+) -> None:
+    """Reject generated water of a game's sea area that lies apart from the area's own water.
+
+    EU5 explores a sea by area and sends the explorer from the port nearest the area: an area
+    in two distant seas sends it to the wrong one (epoch 66, ``OWN_SEA_WATER``). An area's own
+    water is a location of the game in that area, or a written location that holds water of
+    one (``held``: under a new key or a new colour). Every connected piece of an area that has
+    own water must hold some, in the files as the game reads them. The ``exempt`` areas (the
+    Mediterranean's, placed by their original water) are not judged.
+    """
+    named = read_named_colors(map_dir / "named_locations/00_default.txt")
+    keys = [key for key, _ in named]
+    area_of = {
+        location.key: location.area for location in read_locations(map_dir / "definitions.txt")
+    }
+    sea = set(read_class_lists(map_dir / "default.map")["sea_zones"])
+
+    def own(key: str, area: str) -> bool:
+        return any(
+            original in hierarchy and hierarchy[original].area == area
+            for original in (key, *held.get(key, ()))
+        )
+
+    judged = [key in sea and key in area_of and area_of[key] not in exempt for key in keys]
+    parent = list(range(len(keys)))
+
+    def root(node: int) -> int:
+        while parent[node] != node:
+            parent[node] = parent[parent[node]]
+            node = parent[node]
+        return node
+
+    for first, second in unpack_pairs(adjacency_pairs(written, wrap_x=True)):
+        if (
+            0 <= first < len(keys)
+            and 0 <= second < len(keys)
+            and judged[first]
+            and judged[second]
+            and area_of[keys[first]] == area_of[keys[second]]
+        ):
+            low, high = sorted((root(first), root(second)))
+            parent[high] = low
+    pieces: dict[int, list[str]] = {}
+    for number, key in enumerate(keys):
+        if judged[number]:
+            pieces.setdefault(root(number), []).append(key)
+    holding = {
+        area_of[members[0]]
+        for members in pieces.values()
+        if any(own(key, area_of[key]) for key in members)
+    }
+    apart = sorted(
+        min(members)
+        for members in pieces.values()
+        if area_of[members[0]] in holding and not any(own(key, area_of[key]) for key in members)
+    )
+    if apart:
+        message = (
+            f"{len(apart)} pieces of sea areas lie apart from their area's own water, "
+            f"e.g. {apart[0]} in {area_of[apart[0]]}"
+        )
+        raise NewWorldExportError(message)
+
+
 def _inland_sea_cells(
     world: NewWorld,
     settings: NewWorldSettings,
@@ -5189,7 +5277,14 @@ def _prepare_american_geography(  # noqa: PLR0913, PLR0915 - preserve the legacy
         )
         if settings.new_world.expand_oceans or settings.new_world.landform:
             plan.oceans = plan_oceans(
-                game_map, canvas, world, plan, hierarchy, shapes.zones, loc_keys
+                game_map,
+                canvas,
+                world,
+                plan,
+                hierarchy,
+                shapes.zones,
+                loc_keys,
+                algorithm=settings.algorithm,
             )
         return loc_keys, plan
 
@@ -5347,7 +5442,9 @@ def _composed_identities(  # noqa: PLR0913 - country-independent location geogra
         mediterranean_areas=mediterranean,
         algorithm=algorithm,
     )
-    plan.oceans = plan_oceans(game_map, canvas, world, plan, hierarchy, water.zones, keys)
+    plan.oceans = plan_oceans(
+        game_map, canvas, world, plan, hierarchy, water.zones, keys, algorithm=algorithm
+    )
     plan.oceans.patches.extend(canvas.enclosed_ocean)
     plan.oceans.stats["ocean_identity_recolours"] += sum(
         part.pixels for part, _ in canvas.enclosed_ocean
@@ -7262,6 +7359,14 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
             )
             _check_written_contacts(
                 stage / name / "in_game/map_data", written, game_map, canvas, oceans=oceans
+            )
+        if settings.algorithm >= epoch.OWN_SEA_WATER:
+            _check_written_sea_areas(
+                stage / name / "in_game/map_data",
+                written,
+                hierarchy,
+                _held_water(plan, game_map, named_colors),
+                exempt=mediterranean_areas(overlay),
             )
         del written
         vanilla = open_png(game_dir / LOCATIONS, "RGB")

@@ -15,12 +15,15 @@ from typing import TYPE_CHECKING
 
 import numpy as np
 
+from rnw.epoch import CURRENT, OWN_SEA_WATER
 from rnw.eu5_canvas import OCEANS
 from rnw.eu5_newworld import OceanPlan, PlannedCell
 from rnw.model import CellClass
 from rnw.wording import reference
 
 if TYPE_CHECKING:
+    from collections.abc import Callable
+
     from numpy.typing import NDArray
 
     from rnw.eu5_canvas import Canvas, OceanRemainder
@@ -66,6 +69,7 @@ def _adjacent_navigable_color(  # noqa: C901, PLR0913, PLR0917 - original and ge
     closed: frozenset[int],
     *,
     enclosed_land: bool = False,
+    own_area: tuple[str, dict[str, Location]] | None = None,
 ) -> int | None:
     """Choose the longest shared edge with actual navigable water, if one exists.
 
@@ -73,8 +77,11 @@ def _adjacent_navigable_color(  # noqa: C901, PLR0913, PLR0917 - original and ge
     neighbours are read in their respective coordinate systems. A corner contact
     is not enough to make the resulting location connected. A tiny old ocean
     speck wholly surrounded by a single retained land location belongs to it.
+    With ``own_area`` (the remainder's sea area and the game's hierarchy, epoch 66) water
+    of that area comes first, so the area keeps the water its other zones were grown from.
     """
     contacts: Counter[int] = Counter()
+    own: Counter[int] = Counter()
     enclosing: set[int] = set()
     height, width = canvas.shape
     crop_width = world.labels.shape[1]
@@ -91,6 +98,8 @@ def _adjacent_navigable_color(  # noqa: C901, PLR0913, PLR0917 - original and ge
                 enclosing.add(-1)
                 if world.classes[cell] is CellClass.SEA and cell not in closed:
                     contacts[plan.cells[cell].color] += 1
+                    if own_area is not None and plan.cells[cell].area == own_area[0]:
+                        own[plan.cells[cell].color] += 1
                 return
         old = int(game_map.labels[row, (column - canvas.roll) % width])
         if world.wrap_x and old == part.source:
@@ -101,6 +110,10 @@ def _adjacent_navigable_color(  # noqa: C901, PLR0913, PLR0917 - original and ge
         stable = not world.wrap_x or not canvas.trimmed[old]
         if stable and game_map.classes[old] is CellClass.SEA and not game_map.ambiguous[old]:
             contacts[int(game_map.colors[old])] += 1
+            if own_area is not None:
+                location = own_area[1].get(game_map.keys[old])
+                if location is not None and location.area == own_area[0]:
+                    own[int(game_map.colors[old])] += 1
         if stable and game_map.classes[old] in {CellClass.LAND, CellClass.WASTELAND}:
             enclosing.add(old)
         else:
@@ -112,6 +125,8 @@ def _adjacent_navigable_color(  # noqa: C901, PLR0913, PLR0917 - original and ge
         for column in range(left, right):
             contact(row - 1, column)
             contact(row + 1, column)
+    if own:
+        return min(own, key=lambda color: (-own[color], color))
     if contacts:
         return min(contacts, key=lambda color: (-contacts[color], color))
     if enclosed_land and len(enclosing) == 1 and -1 not in enclosing:
@@ -168,17 +183,38 @@ class _Components:
         self.parents[max(first, second)] = min(first, second)
 
 
-def _groups(
+def _same_area(
+    game_map: Eu5Map, plan: Plan, hierarchy: dict[str, Location]
+) -> Callable[[int, int], bool]:
+    """Whether a generated zone and a location of the game lie in one planned sea area."""
+
+    def same(cell: int, source: int) -> bool:
+        return hierarchy[game_map.keys[source]].area == plan.cells[cell].area
+
+    return same
+
+
+def _groups(  # noqa: PLR0913 - the final water, its owners and which joins are allowed.
     canvas: Canvas,
     world: NewWorld,
     owners: dict[int, int],
     candidates: set[int],
     *,
     blocked: NDArray[np.bool_],
+    same_area: Callable[[int, int], bool] | None = None,
 ) -> dict[int, dict[int, list[int]]]:
-    """Connected final components, treating retained water as graph nodes."""
+    """Connected final components, treating retained water as graph nodes.
+
+    With ``same_area`` a retained remainder joins only the generated zones of its own area.
+    """
     touching = [
-        _neighbours(part, canvas, world) & candidates if blocked[part.source] else set[int]()
+        {
+            cell
+            for cell in _neighbours(part, canvas, world) & candidates
+            if same_area is None or same_area(cell, part.source)
+        }
+        if blocked[part.source]
+        else set[int]()
         for part in canvas.ocean_parts
     ]
     # A source reached at the boundary takes precedence over positional naming.
@@ -250,8 +286,14 @@ def plan_oceans(  # noqa: PLR0913, PLR0917 - planning reads the map and generate
     hierarchy: dict[str, Location],
     closed: frozenset[int],
     keys: KeySpace,
+    algorithm: int = CURRENT,
 ) -> OceanPlan:
-    """Join connected closed water by source name; preserve every other final component."""
+    """Join connected closed water by source name; preserve every other final component.
+
+    From epoch 66 (``OWN_SEA_WATER``) a generated zone takes only the name of a location of the
+    sea area the hierarchy gave it: a name of another area would move the zone into that area
+    and leave its own in two pieces.
+    """
     result = OceanPlan()
     candidates = {
         cell
@@ -263,7 +305,12 @@ def plan_oceans(  # noqa: PLR0913, PLR0917 - planning reads the map and generate
         )
     }
     owners = _overlap(game_map, canvas, world, candidates)
-    groups = _groups(canvas, world, owners, candidates, blocked=game_map.ambiguous)
+    same_area = _same_area(game_map, plan, hierarchy) if algorithm >= OWN_SEA_WATER else None
+    if same_area is not None:
+        owners = {cell: source for cell, source in owners.items() if same_area(cell, source)}
+    groups = _groups(
+        canvas, world, owners, candidates, blocked=game_map.ambiguous, same_area=same_area
+    )
     count = len(world.classes)
     used = {int(value) for value in game_map.colors.tolist()} | {cell.color for cell in plan.cells}
     color_cursor = 1
@@ -301,6 +348,7 @@ def plan_oceans(  # noqa: PLR0913, PLR0917 - planning reads the map and generate
                         enclosed_land=world.wrap_x
                         and bool(game_map.ambiguous[source])
                         and part.pixels < typical_area // 32,
+                        own_area=(location.area, hierarchy) if same_area is not None else None,
                     )
                     if color is not None:
                         result.patches.append((part, color))

@@ -2,6 +2,31 @@
 
 Sea geography, optional ocean expansion and the route/current refinements below are part of the shipped baseline (1.0.0+). Dated observations describe their particular revisions; an UNKNOWN engine detail does not automatically require a new manual game session. See [known limitations](known-limitations.md) for current player scope.
 
+**Sea areas keep their own water, 1.4.1 / pending epoch 66 (`OWN_SEA_WATER`, C580).** EU5
+explores a sea by **area**. `start_exploration` selects an area and sorts launch ports by
+`distance_to_target_area` (`in_game/common/generic_actions/explorers.txt`, EU5 1.4.10) [V-LOCAL].
+An area in two distant seas therefore sends the explorer to the wrong one. A Workshop player
+with Yemen reported having to explore the water off their own coast from western Iberia.
+The construction now follows four rules:
+
+- A vanilla coastal area that keeps water of its own beyond the canvas names a region's
+  water only when that water touches its remainder. Otherwise the part gets a new
+  `rnw_sea_area_*` key (`_lending`, `_own_water_names`). The vanilla region keys of a generated
+  continent are matched by profile and position, so `macaronesia_region` can lie at the Red Sea.
+- A piece of a cut ocean area that touches none of its remainder becomes a new area under the
+  same parents (`_ocean_areas`).
+- An area's centre is the mean of its zones' columns taken across their widest gap
+  (`_mean_around`). Before, the Pacific's areas, which lie on both sides of the seam, were
+  centred in the middle of the map. They started in the South Atlantic and the Indian Ocean of
+  composed worlds.
+- `plan_oceans` gives a closed generated zone only a vanilla identity of its own planned area. A
+  tiny remainder joins navigable water of its own area first.
+
+`_check_own_water` judges the plan. `_check_written_sea_areas` judges the written
+`locations.png`, `definitions.txt` and `default.map`, counting a key that holds a remainder's
+pixels (a new key or a recolour) as that area's water. The Mediterranean's areas are not judged:
+`mediterranean_cells` places them by overlap with their original water.
+
 **Coasts along shared ocean passages, 1.4.0 / epoch 65.** The sea hierarchy reserves connected
 paths between retained seas and the shared ocean boundaries before it grows regional coastal
 areas. A generated land region whose entire open coast lies on those reserved paths or on

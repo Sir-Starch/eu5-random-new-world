@@ -4,12 +4,14 @@
 # pyright: reportAny=false
 from __future__ import annotations
 
+from dataclasses import replace
 from types import SimpleNamespace
 from typing import TYPE_CHECKING, cast
 
 import numpy as np
 import pytest
 
+from rnw.epoch import OWN_SEA_WATER
 from rnw.eu5_canvas import Canvas, OceanRemainder, remainder_runs
 from rnw.eu5_newworld import Plan, PlannedCell
 from rnw.eu5_oceans import emitted_cells, plan_oceans
@@ -280,3 +282,56 @@ def test_tiny_ocean_enclave_joins_the_one_retained_land_location_around_it() -> 
     plan = _plan(world.classes)
     oceans = plan_oceans(game, canvas, world, plan, _hierarchy(), frozenset({0}), KeySpace(set()))
     assert [(part.pixels, color) for part, color in oceans.patches] == [(1, 0x654321)]
+
+
+def test_closed_water_takes_no_identity_of_another_sea_area() -> None:
+    """From epoch 66 a zone keeps the area the hierarchy gave it: an old name of another area
+    would leave its own area in two pieces."""
+    labels = np.zeros((10, 10), dtype=np.int32)
+    world = derive_world(labels, (CellClass.SEA,), labels.copy())
+    for algorithm, key in ((OWN_SEA_WATER - 1, "old_ocean"), (OWN_SEA_WATER, "new_0")):
+        plan = _plan(world.classes)
+        plan.cells[0] = replace(plan.cells[0], area="other_area")
+        _ = plan_oceans(
+            _map(),
+            _canvas(),
+            world,
+            plan,
+            _hierarchy(),
+            frozenset({0}),
+            KeySpace(set()),
+            algorithm=algorithm,
+        )
+        assert plan.cells[0].key == key
+
+
+def test_a_tiny_remainder_joins_the_water_of_its_own_area_first() -> None:
+    labels = np.zeros((10, 10), dtype=np.int32)
+    labels[4:6, 0] = 1
+    labels[6, 0] = 2
+    world = derive_world(labels, (CellClass.SEA,) * 3, labels.copy())
+    original = _canvas()
+    tiny = OceanRemainder(0, np.array([[4, 4, 5], [5, 4, 5], [6, 4, 5]], dtype=np.int64), 1)
+    canvas = Canvas(
+        original.roll,
+        original.col0,
+        original.mask,
+        original.shape,
+        original.removed,
+        original.trimmed,
+        (original.ocean_parts[1], tiny),
+    )
+    for algorithm, joined in ((OWN_SEA_WATER - 1, 1), (OWN_SEA_WATER, 2)):
+        plan = _plan(world.classes)
+        plan.cells[1] = replace(plan.cells[1], area="other_area")
+        oceans = plan_oceans(
+            _map(),
+            canvas,
+            world,
+            plan,
+            _hierarchy(),
+            frozenset({0}),
+            KeySpace(set()),
+            algorithm=algorithm,
+        )
+        assert [color for _, color in oceans.patches] == [plan.cells[joined].color]

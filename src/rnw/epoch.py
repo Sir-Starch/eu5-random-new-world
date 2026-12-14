@@ -193,6 +193,9 @@ ESTABLISHED_STATES: Final[int] = (
 ADAPTIVE_WASTELANDS: Final[int] = (
     65  # 1.4.0: wastelands adapt to terrain/climate and mountain ranges merge across patches.
 )
+OWN_SEA_WATER: Final[int] = (
+    66  # 1.4.1: a game's sea area names only generated water that touches what is left of it.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -228,6 +231,7 @@ SWITCHES: Final[dict[str, int]] = {
     "DRAWN_WASTELANDS": DRAWN_WASTELANDS,
     "ESTABLISHED_STATES": ESTABLISHED_STATES,
     "ADAPTIVE_WASTELANDS": ADAPTIVE_WASTELANDS,
+    "OWN_SEA_WATER": OWN_SEA_WATER,
 }
 
 

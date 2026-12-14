@@ -29,7 +29,13 @@ import numpy as np
 
 from rnw import wording
 from rnw.customs import Customs
-from rnw.epoch import CURRENT, NATURAL_WASTELANDS, OCEAN_BOUNDARY_COASTS, SUBCONTINENT_WAISTS
+from rnw.epoch import (
+    CURRENT,
+    NATURAL_WASTELANDS,
+    OCEAN_BOUNDARY_COASTS,
+    OWN_SEA_WATER,
+    SUBCONTINENT_WAISTS,
+)
 from rnw.eu5_canvas import NEW_WORLD, OCEANS
 from rnw.eu5_regionkeys import (
     AREA_PLACE_WEIGHT,
@@ -549,8 +555,10 @@ def _vanilla_seas(  # noqa: PLR0913 - base geometry, region scope and retained s
     *,
     selected: Collection[str] = (NEW_WORLD,),
     adjacent: Collection[int] = (),
+    algorithm: int = CURRENT,
 ) -> list[_SeaArea]:
     index = {key: number for number, key in enumerate(game_map.keys)}
+    width = canvas.shape[1]
     sea = np.array([kind is CellClass.SEA for kind in game_map.classes], dtype=bool)
     touched = canvas.removed | canvas.trimmed
     members: dict[str, list[int]] = {}
@@ -573,7 +581,12 @@ def _vanilla_seas(  # noqa: PLR0913 - base geometry, region scope and retained s
             or [label for label in labels if label in adjacent]
         )
         row = sum(int(geometry.rows[label]) for label in placed) // len(placed)
-        column = sum(int(geometry.columns[label]) for label in placed) // len(placed)
+        columns = [int(geometry.columns[label]) for label in placed]
+        column = (
+            _mean_around(columns, width)
+            if algorithm >= OWN_SEA_WATER
+            else sum(columns) // len(columns)
+        )
         seas.append(
             _SeaArea(
                 name,
@@ -585,6 +598,26 @@ def _vanilla_seas(  # noqa: PLR0913 - base geometry, region scope and retained s
             )
         )
     return seas
+
+
+def _mean_around(columns: Sequence[int], width: int) -> int:
+    """The mean of columns on a map that wraps, taken across the widest gap between them.
+
+    The Pacific's areas lie on both sides of the map's seam: a plain mean puts them in the
+    middle of the map. Columns with their widest gap across the seam keep the plain mean.
+    """
+    ordered = sorted(column % width for column in columns)
+    gaps = [
+        (ordered[0] + width - ordered[-1], 0),
+        *((ordered[number] - ordered[number - 1], number) for number in range(1, len(ordered))),
+    ]
+    _, start = max(gaps, key=lambda gap: (gap[0], -gap[1]))
+    if start == 0:
+        return sum(ordered) // len(ordered)
+    shifted = [
+        column + width if number < start else column for number, column in enumerate(ordered)
+    ]
+    return (sum(shifted) // len(shifted)) % width
 
 
 def _coasts(
@@ -764,6 +797,13 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
     the areas and the names of the cut ocean areas, which may have one piece per
     stretch of remainder. When every shore zone of a region belongs to the protected
     ocean hierarchy, the region has no independent coastal sea.
+
+    From epoch 66 (``OWN_SEA_WATER``) a game's area that keeps water of its own names
+    only generated water that touches that water: a region whose key the game set far
+    away does not take that area's name for its own coast, and a piece of a cut ocean
+    area that touches none of its remainder becomes a new area under the same parents.
+    The game explores by area and launches from the port nearest the area, so an area
+    in two distant seas sends an explorer to the wrong one.
     """
     ocean_names = {
         sea.name for sea in seas if not sea.coastal and parents[sea.name][2] in oceans_continents
@@ -775,6 +815,8 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
         for label in sea.remaining
     }
     water = set(cells)
+    own_water = algorithm >= OWN_SEA_WATER
+    beside_kept = _beside_kept(seas, contacts, water)
     touching: dict[int, set[str]] = {}
     for label, cell in contacts:
         if label in owner and cell in water:
@@ -837,8 +879,17 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
         raise IdentityError(message)
     coasts = independent
     regions = sorted(coasts)
+
     own = {
-        region: sum(1 for sea in seas if sea.coastal and sea.region == region) for region in regions
+        region: len(
+            _lending(
+                [sea for sea in seas if sea.coastal and sea.region == region],
+                beside_kept,
+                set(coasts[region]),
+                own_water=own_water,
+            )
+        )
+        for region in regions
     }
     shore = {zone for zones in coasts.values() for zone in zones}
     length = max(1, len(shore))
@@ -869,7 +920,12 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
     parts = absorb_small_pieces(graph, parts, first=len(regions), minimum=MIN_SHORE_PIECE)
     areas: list[_Area] = []
     for region, part in zip(regions, parts, strict=False):
-        coastal_seas = [sea for sea in seas if sea.coastal and sea.region == region]
+        coastal_seas = _lending(
+            [sea for sea in seas if sea.coastal and sea.region == region],
+            beside_kept,
+            set(part),
+            own_water=own_water,
+        )
         found = pieces(graph, part)
         split_parts = [
             area
@@ -878,8 +934,13 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
             )
             for area in split(graph, piece, count)
         ]
-        pairing = match(
-            [centre_of(graph, area) for area in split_parts], [sea.centre for sea in coastal_seas]
+        pairing = (
+            _own_water_names(split_parts, coastal_seas, beside_kept, graph)
+            if own_water
+            else match(
+                [centre_of(graph, area) for area in split_parts],
+                [sea.centre for sea in coastal_seas],
+            )
         )
         for area, key in zip(split_parts, pairing, strict=True):
             name = coastal_seas[key].name if key >= 0 else keys.next("rnw_sea_area_", 4)
@@ -890,13 +951,126 @@ def _sea_areas(  # noqa: PLR0913, PLR0915 - sea areas read the vanilla seas, coa
         # remainder still defines the area; it needs no generated area with zero provinces.
         if not part and sea.remaining:
             continue
-        provinces = [
-            province
-            for piece in (pieces(graph, part) if sea.remaining else [part])
-            for province in split(graph, piece, max(1, _rounded(len(piece), SEA_PROVINCE_ZONES)))
-        ]
-        areas.append(_Area(sea.name, parents[sea.name], provinces, new=False))
+        areas.extend(
+            _ocean_areas(
+                graph,
+                sea,
+                part,
+                parents[sea.name],
+                keys,
+                beside_kept.get(sea.name, set()) if own_water else None,
+            )
+        )
     return areas, {sea.name for sea in oceans if sea.remaining}
+
+
+def _lending(
+    seas: Sequence[_SeaArea],
+    beside_kept: Mapping[str, set[int]],
+    water: set[int],
+    *,
+    own_water: bool,
+) -> list[_SeaArea]:
+    """The game's areas that may name ``water``: from epoch 66, one with water of its own left
+    elsewhere only where ``water`` lies beside it."""
+    return [
+        sea
+        for sea in seas
+        if not own_water
+        or not sea.remaining
+        or not beside_kept.get(sea.name, set()).isdisjoint(water)
+    ]
+
+
+def _beside_kept(
+    seas: Sequence[_SeaArea], contacts: Collection[tuple[int, int]], water: Collection[int]
+) -> dict[str, set[int]]:
+    """The generated zones of ``water`` beside each game's area's remaining water."""
+    kept = {label: sea.name for sea in seas for label in sea.remaining}
+    beside: dict[str, set[int]] = {}
+    for label, cell in contacts:
+        if label in kept and cell in water:
+            beside.setdefault(kept[label], set()).add(cell)
+    return beside
+
+
+def _ocean_areas(  # noqa: PLR0913, PLR0917 - one ocean's part, its parents and its own water.
+    graph: ContactGraph,
+    sea: _SeaArea,
+    part: Sequence[int],
+    parents: tuple[str, str, str],
+    keys: KeySpace,
+    beside: set[int] | None,
+) -> list[_Area]:
+    """The ocean's own area over ``part`` and, with ``beside``, new areas for detached pieces.
+
+    A cut ocean keeps one piece per stretch of its remainder. From epoch 66 (``beside`` is the
+    water beside that remainder) a piece that touches none of it is a new area of the same
+    ocean, so the game's area stays where its water is.
+    """
+    found = pieces(graph, part) if sea.remaining else [list(part)]
+    detached: list[list[int]] = []
+    if beside is not None and sea.remaining:
+        detached = [piece for piece in found if beside.isdisjoint(piece)]
+        found = [piece for piece in found if not beside.isdisjoint(piece)]
+    areas: list[_Area] = []
+    provinces = [
+        province
+        for piece in found
+        for province in split(graph, piece, max(1, _rounded(len(piece), SEA_PROVINCE_ZONES)))
+    ]
+    if provinces:
+        areas.append(_Area(sea.name, parents, provinces, new=False))
+    areas.extend(
+        _Area(
+            keys.next("rnw_sea_area_", 4),
+            parents,
+            split(graph, piece, max(1, _rounded(len(piece), SEA_PROVINCE_ZONES))),
+            new=True,
+        )
+        for piece in detached
+    )
+    return areas
+
+
+def _own_water_names(
+    split_parts: Sequence[Sequence[int]],
+    coastal_seas: Sequence[_SeaArea],
+    beside_kept: Mapping[str, set[int]],
+    graph: ContactGraph,
+) -> list[int]:
+    """The game's area (an index of ``coastal_seas``) each part takes, -1 for a new one.
+
+    An area with water of its own left goes to the part most beside that water (the first
+    on ties), in the order of the areas' names; the areas the canvas took whole are then
+    paired with the remaining parts, closest first.
+    """
+    pairing = [-1] * len(split_parts)
+    for key, sea in sorted(enumerate(coastal_seas), key=lambda item: item[1].name):
+        if not sea.remaining:
+            continue
+        beside = beside_kept.get(sea.name, set())
+        counts = [
+            (len(beside.intersection(area)), -number)
+            for number, area in enumerate(split_parts)
+            if pairing[number] < 0
+        ]
+        best = max(counts, default=(0, 0))
+        if best[0] > 0:
+            pairing[-best[1]] = key
+    free = [number for number, key in enumerate(pairing) if key < 0]
+    whole = [key for key, sea in enumerate(coastal_seas) if not sea.remaining]
+    for number, choice in zip(
+        free,
+        match(
+            [centre_of(graph, split_parts[number]) for number in free],
+            [coastal_seas[key].centre for key in whole],
+        ),
+        strict=True,
+    ):
+        if choice >= 0:
+            pairing[number] = whole[choice]
+    return pairing
 
 
 def _check_shores(
@@ -918,6 +1092,36 @@ def _check_shores(
         if any(not shore.intersection(piece) for piece in pieces(graph, cells)):
             message = f"Water of {region} has a piece away from the region's shore"
             raise IdentityError(message)
+
+
+def _check_own_water(
+    graph: ContactGraph,
+    areas: Sequence[_Area],
+    seas: Sequence[_SeaArea],
+    contacts: Collection[tuple[int, int]],
+) -> None:
+    """Every generated piece of a game's area that keeps water of its own touches that water.
+
+    The game explores a sea by area: an area in two distant seas sends an explorer to the
+    one nearest its port, far from the water the player sees (epoch 66, ``OWN_SEA_WATER``).
+    """
+    kept = {label: sea.name for sea in seas for label in sea.remaining}
+    beside: dict[str, set[int]] = {}
+    for label, cell in contacts:
+        if label in kept:
+            beside.setdefault(kept[label], set()).add(cell)
+    remaining = {sea.name for sea in seas if sea.remaining}
+    for area in areas:
+        if area.new or area.name not in remaining:
+            continue
+        cells = [cell for province in area.provinces for cell in province]
+        for piece in pieces(graph, cells):
+            if beside.get(area.name, set()).isdisjoint(piece):
+                message = (
+                    f"Generated water of {area.name} at cell {min(piece)} touches none of the"
+                    " area's own water"
+                )
+                raise IdentityError(message)
 
 
 def _check_pieces(graph: ContactGraph, areas: list[_Area], *, depth: int, exempt: set[str]) -> None:
@@ -1250,7 +1454,13 @@ def _water_areas(  # noqa: PLR0913 - shared waters read the final coast and its 
         boundary | intercontinental,
     )
     seas = _vanilla_seas(
-        game_map, canvas, hierarchy, geometry, selected=selected, adjacent=adjacent
+        game_map,
+        canvas,
+        hierarchy,
+        geometry,
+        selected=selected,
+        adjacent=adjacent,
+        algorithm=algorithm,
     )
     seas = [place for place in seas if place.name not in mediterranean_areas]
     open_cells = [cell for cell, flag in enumerate(is_sea) if flag and cell not in inland]
@@ -1287,6 +1497,8 @@ def _water_areas(  # noqa: PLR0913 - shared waters read the final coast and its 
     sea_areas.extend(_inland_areas(sea, basins, all_coasts, parents, keys))
     _check_pieces(sea, sea_areas, depth=2, exempt=anchored)
     _check_shores(sea, sea_areas, all_coasts, roots)
+    if algorithm >= OWN_SEA_WATER:
+        _check_own_water(sea, sea_areas, seas, contacts)
     return sea_areas + inherited, anchored | {area.name for area in inherited}
 
 

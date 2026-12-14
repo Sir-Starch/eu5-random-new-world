@@ -8,15 +8,19 @@ from __future__ import annotations
 import numpy as np
 import pytest
 
+from rnw.epoch import OWN_SEA_WATER
 from rnw.eu5_newworld import (
     IdentityError,
     _Area,  # pyright: ignore[reportPrivateUsage]
     _bands,  # pyright: ignore[reportPrivateUsage]
+    _check_own_water,  # pyright: ignore[reportPrivateUsage]
     _check_pieces,  # pyright: ignore[reportPrivateUsage]
     _check_shores,  # pyright: ignore[reportPrivateUsage]
     _independent_coasts,  # pyright: ignore[reportPrivateUsage]
     _inland_areas,  # pyright: ignore[reportPrivateUsage]
     _land_areas,  # pyright: ignore[reportPrivateUsage]
+    _mean_around,  # pyright: ignore[reportPrivateUsage]
+    _ocean_areas,  # pyright: ignore[reportPrivateUsage]
     _protect_ocean_boundary,  # pyright: ignore[reportPrivateUsage]
     _reserve,  # pyright: ignore[reportPrivateUsage]
     _retained_pockets,  # pyright: ignore[reportPrivateUsage]
@@ -767,3 +771,75 @@ def test_empty_generated_area_or_province_fails_with_identity_error(
             depth=2,
             exempt=set(),
         )
+
+
+def _kept_and_taken(remaining_contact: set[tuple[int, int]], algorithm: int) -> dict[str, set[int]]:
+    """A region's coast with two areas of the game: one the canvas took whole, one that keeps
+    water of its own beyond the canvas (label 99)."""
+    graph = _grid(12, 1)
+    seas = [
+        _SeaArea(
+            "kept_coast", "r", coastal=True, replaced=30, centre=(0, 0), remaining=frozenset({99})
+        ),
+        _SeaArea(
+            "taken_coast", "r", coastal=True, replaced=30, centre=(0, 110), remaining=frozenset()
+        ),
+    ]
+    areas, _ = _sea_areas(
+        graph,
+        list(range(12)),
+        seas,
+        remaining_contact,
+        coasts={"r": list(range(12))},
+        parents={"r": ("r", "s", "africa")},
+        keys=KeySpace(set()),
+        algorithm=algorithm,
+    )
+    return {area.name: {cell for part in area.provinces for cell in part} for area in areas}
+
+
+def test_a_coastal_area_with_water_elsewhere_does_not_name_a_far_coast() -> None:
+    """Issue of Yemen's waters: a region whose key the game set off Iberia took the Azores' and
+    Madeira's areas for the Red Sea, and the game sent explorers to Iberia."""
+    before = _kept_and_taken(set(), OWN_SEA_WATER - 1)
+    assert "kept_coast" in before
+    after = _kept_and_taken(set(), OWN_SEA_WATER)
+    assert "kept_coast" not in after
+    assert set().union(*after.values()) == set(range(12))
+    assert all(name == "taken_coast" or name.startswith("rnw_sea_area_") for name in after)
+
+
+def test_a_coastal_area_names_the_water_beside_its_own() -> None:
+    after = _kept_and_taken({(99, 11)}, OWN_SEA_WATER)
+    assert 11 in after["kept_coast"]
+    assert "taken_coast" in after
+
+
+def test_a_piece_of_a_cut_ocean_apart_from_its_remainder_is_a_new_area() -> None:
+    graph = _grid(5, 1, gap_column=2)
+    sea = _SeaArea(
+        "ocean", "o", coastal=False, replaced=4, centre=(0, 0), remaining=frozenset({99})
+    )
+    parents = ("o", "os", "atlantic_ocean_continent")
+    old = _ocean_areas(graph, sea, [0, 1, 3, 4], parents, KeySpace(set()), None)
+    assert [area.name for area in old] == ["ocean"]
+    new = _ocean_areas(graph, sea, [0, 1, 3, 4], parents, KeySpace(set()), {0})
+    assert new[0].name == "ocean"
+    assert new[1].new
+    assert new[1].name.startswith("rnw_sea_area_")
+    assert new[1].parents == parents
+    cells = [{cell for part in area.provinces for cell in part} for area in new]
+    assert cells == [{0, 1}, {3, 4}]
+    seas = [sea]
+    _check_own_water(graph, new, seas, {(99, 0)})
+    with pytest.raises(IdentityError, match="touches none"):
+        _check_own_water(graph, old, seas, {(99, 0)})
+
+
+@pytest.mark.parametrize(
+    ("columns", "mean"),
+    [([10, 20, 30], 20), ([95, 5], 0), ([90, 99, 1, 3], 98), ([0, 50], 25), ([40, 60], 50)],
+)
+def test_the_centre_of_an_area_is_taken_across_the_seam(columns: list[int], mean: int) -> None:
+    """The Pacific's areas lie on both sides of the seam; their centre stays in the Pacific."""
+    assert _mean_around(columns, 100) == mean
