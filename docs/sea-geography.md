@@ -27,6 +27,21 @@ The construction now follows four rules:
 pixels (a new key or a recolour) as that area's water. The Mediterranean's areas are not judged:
 `mediterranean_cells` places them by overlap with their original water.
 
+Start knowledge follows the water (`KNOWN_SEAS`, same epoch). Before, each wholly replaced area
+was rebound to the one generated area most of its zones were nearest to, and a list that already
+named that area dropped it. Yemen lost `red_sea_area` and `arabian_area` to `indian_horn_area`
+this way. A country that knew a wholly replaced sea at start now knows every generated sea area
+lying on that sea's own pixels, most pixels first (`_sea_successors`). This holds in its
+`discovered_areas` and in the templates it includes (`remap_discoveries`, `_known_edits`). The
+nearest-cell binding stays for scripts, which need a single target. It can lie in another sea,
+so knowledge never uses it. A sea that keeps some of its water stays known by its name alone:
+its edge was taken by neighbouring areas, such as a whole North Atlantic area for a few zones
+off Gibraltar, that its knowers did not know. A sea whose water all became land has no
+successors and keeps the single binding. `_check_known` rejects a written list that lost a
+known sea and all of its successors. America-only worlds are not composed and keep the old
+binding: only the American countries they replace name American seas in their discovery
+lists [V-LOCAL, EU5 1.4.10].
+
 **Coasts along shared ocean passages, 1.4.0 / epoch 65.** The sea hierarchy reserves connected
 paths between retained seas and the shared ocean boundaries before it grows regional coastal
 areas. A generated land region whose entire open coast lies on those reserved paths or on

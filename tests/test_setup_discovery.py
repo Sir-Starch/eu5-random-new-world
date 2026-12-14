@@ -15,7 +15,7 @@ from rnw.eu5_nw_export import (
     _discovery_outputs,  # pyright: ignore[reportPrivateUsage]
     _setup_paths,  # pyright: ignore[reportPrivateUsage]
 )
-from rnw.eu5_remap import GeographicRemap, remap_discoveries, remap_text
+from rnw.eu5_remap import GeographicRemap, RemapError, remap_discoveries, remap_text
 from rnw.eu5_rewrite import prune_regional_setup, prune_setup, retain_country_territory
 from rnw.pdx import parse
 
@@ -351,3 +351,96 @@ def test_remove_an_organization_that_loses_its_last_member_in_a_later_pass() -> 
     assert "members = { CCC }" in organizations
     assert "AAA" not in organizations
     assert "BBB" not in organizations
+
+
+def test_a_country_that_knew_a_replaced_sea_knows_all_its_successors() -> None:
+    template = "discovered_areas = { red_sea_area kept_sea indian_horn_area }\n"
+    areas = {"red_sea_area": "indian_horn_area"}
+    known = {
+        "red_sea_area": ("indian_horn_area", "rnw_sea_area_1", "rnw_sea_area_2"),
+        "kept_sea": ("kept_sea", "rnw_sea_area_3"),
+    }
+    collapsed = remap_discoveries(template, GeographicRemap({}, {}, areas))
+    block = parse(collapsed).block("discovered_areas")
+    assert block is not None
+    assert [word.value for word in block.words()] == ["kept_sea", "indian_horn_area"]
+    rewritten = remap_discoveries(template, GeographicRemap({}, {}, areas, known))
+    block = parse(rewritten).block("discovered_areas")
+    assert block is not None
+    assert [word.value for word in block.words()] == [
+        "rnw_sea_area_1",
+        "rnw_sea_area_2",
+        "kept_sea",
+        "rnw_sea_area_3",
+        "indian_horn_area",
+    ]
+    record = f"countries = {{ countries = {{ YEM = {{ {template} }} }} }}"
+    assert remap_discoveries(record, GeographicRemap({}, {}, areas, known)) == (
+        f"countries = {{ countries = {{ YEM = {{ {rewritten} }} }} }}"
+    )
+
+
+def test_a_known_sea_must_keep_a_successor_in_the_written_list() -> None:
+    from rnw.eu5_remap import _check_known  # noqa: PLC0415  # pyright: ignore[reportPrivateUsage]
+
+    remap = GeographicRemap({}, {}, {"red_sea_area": "x"}, {"red_sea_area": ("x", "y")})
+    _check_known("discovered_areas = { red_sea_area }", "discovered_areas = { y }", remap)
+    with pytest.raises(RemapError, match="red_sea_area"):
+        _check_known("discovered_areas = { red_sea_area }", "discovered_areas = { z }", remap)
+
+
+def test_a_replaced_sea_is_succeeded_by_the_water_over_its_own_pixels() -> None:
+    from types import SimpleNamespace  # noqa: PLC0415
+
+    import numpy as np  # noqa: PLC0415
+
+    from rnw.eu5_newworld import Plan, PlannedCell  # noqa: PLC0415
+    from rnw.eu5_nw_export import _sea_successors  # noqa: PLC0415  # pyright: ignore[reportPrivateUsage]
+    from rnw.geography import Location  # noqa: PLC0415
+    from rnw.model import CellClass  # noqa: PLC0415
+
+    # Old map: red (0) and kept (1) seas, a coast (2). The new water over red's pixels is
+    # areas A and B; C lies beside it, where the nearest-cell binding could have put it.
+    old = np.array([[0, 0, 0, 1, 2], [0, 0, 0, 1, 2]], dtype=np.int32)
+    new = np.array([[0, 0, 1, -1, 2], [0, 1, 1, -1, 3]], dtype=np.int32)
+    game_map = SimpleNamespace(
+        keys=("red_a", "kept_a", "shore"),
+        classes=(CellClass.SEA, CellClass.SEA, CellClass.LAND),
+        labels=old,
+    )
+
+    def rolled(labels: np.ndarray, rows: slice) -> np.ndarray:
+        return labels[rows]
+
+    canvas = SimpleNamespace(rolled=rolled, col0=0, mask=np.ones((2, 5), dtype=bool))
+    cells = [
+        PlannedCell(f"c{i}", f"c{i}", i + 1, kind, "p", area, "r", "s", "c")
+        for i, (kind, area) in enumerate(
+            (
+                (CellClass.SEA, "area_b"),
+                (CellClass.SEA, "area_a"),
+                (CellClass.SEA, "area_c"),
+                (CellClass.LAND, "land_area"),
+            )
+        )
+    ]
+    world = SimpleNamespace(labels=new, classes=tuple(cell.kind for cell in cells))
+    hierarchy = {
+        key: Location(key, "c", "s", "r", area, "p")
+        for key, area in (
+            ("red_a", "red_sea_area"),
+            ("kept_a", "kept_sea"),
+            ("kept_b", "kept_sea"),
+            ("shore", "land"),
+        )
+    }
+    known = _sea_successors(
+        game_map,  # pyright: ignore[reportArgumentType]
+        canvas,  # pyright: ignore[reportArgumentType]
+        world,  # pyright: ignore[reportArgumentType]
+        Plan(cells),
+        hierarchy,
+        {"red_a", "kept_a", "shore"},
+    )
+    # kept_sea keeps kept_b: its knowers know it by name, not the water at its edge.
+    assert known == {"red_sea_area": ("area_a", "area_b")}

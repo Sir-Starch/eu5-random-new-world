@@ -196,6 +196,9 @@ ADAPTIVE_WASTELANDS: Final[int] = (
 OWN_SEA_WATER: Final[int] = (
     66  # 1.4.1: a game's sea area names only generated water that touches what is left of it.
 )
+KNOWN_SEAS: Final[int] = (
+    66  # 1.4.1: who knew a game's sea at start knows every generated area that took its water.
+)
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -232,6 +235,7 @@ SWITCHES: Final[dict[str, int]] = {
     "ESTABLISHED_STATES": ESTABLISHED_STATES,
     "ADAPTIVE_WASTELANDS": ADAPTIVE_WASTELANDS,
     "OWN_SEA_WATER": OWN_SEA_WATER,
+    "KNOWN_SEAS": KNOWN_SEAS,
 }
 
 

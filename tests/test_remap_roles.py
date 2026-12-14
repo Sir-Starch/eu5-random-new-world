@@ -193,3 +193,17 @@ def test_batched_role_mapping_equals_reference_with_ties_and_shared_scopes() -> 
         assert actual.areas == expected.areas
         assert actual.provinces == expected.provinces
         assert list(actual) == list(expected)
+
+
+def test_a_remap_carries_the_known_successors_of_replaced_seas() -> None:
+    known = {"old_sea_area": ("rnw_sea_area_1", "rnw_sea_area_2")}
+    remap = build_remap(
+        [("strait", CellClass.SEA, 0, 0)],
+        _plan(),
+        np.array([[0, 20], [0, 30], [0, 0], [0, 10]], dtype=np.int64),
+        {},
+        access=RemapAccess(navigable_keys=frozenset({"strait"})),
+        known=known,
+    )
+    assert remap.known == known
+    assert remap.with_locations({}).known == known

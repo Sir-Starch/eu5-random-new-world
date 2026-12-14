@@ -2463,6 +2463,7 @@ def composed_bindings(  # noqa: PLR0913 - finished coast and original geographic
     geometry: VanillaGeometry,
     removed: set[str],
     vanilla_ports: Mapping[str, VanillaPort],
+    algorithm: int = epoch.CURRENT,
 ) -> tuple[tuple[list[str], dict[int, tuple[int, int]]], GeographicRemap]:
     """Find the final port rows and replacements for all removed geographic identities."""
     world = water.coast.world
@@ -2514,8 +2515,64 @@ def composed_bindings(  # noqa: PLR0913 - finished coast and original geographic
             closed_seas=water.zones,
         ),
         regions=RemapRegions(continents, canvas.shape[1]),
+        known=_sea_successors(game_map, canvas, world, plan, hierarchy, removed)
+        if algorithm >= epoch.KNOWN_SEAS
+        else None,
     )
     return ports, remap
+
+
+def _sea_successors(  # noqa: PLR0913, PLR0917 - the old and the new map and the old hierarchy.
+    game_map: Eu5Map,
+    canvas: Canvas,
+    world: NewWorld,
+    plan: Plan,
+    hierarchy: Mapping[str, Location],
+    removed: set[str],
+) -> dict[str, tuple[str, ...]]:
+    """The generated sea areas that now lie on each wholly replaced sea's water, most pixels first.
+
+    A replaced sea location's successor is the area of the generated water over its own
+    pixels, never the nearest cell of the script bindings: that can lie in another sea. A sea
+    that keeps some of its water stays known by its name alone: the generated water at its
+    edge belongs to neighbours that its knowers did not know.
+    """
+    kept = {location.area for key, location in hierarchy.items() if key not in removed}
+    sea_of = np.full(len(game_map.keys) + 1, -1, dtype=np.int64)
+    seas: list[str] = []
+    index_of: dict[str, int] = {}
+    for index, key in enumerate(game_map.keys):
+        if (
+            key in removed
+            and game_map.classes[index] is CellClass.SEA
+            and key in hierarchy
+            and hierarchy[key].area not in kept
+        ):
+            area = hierarchy[key].area
+            if area not in index_of:
+                index_of[area] = len(seas)
+                seas.append(area)
+            sea_of[index] = index_of[area]
+    names = sorted({cell.area for cell in plan.cells if cell.kind is CellClass.SEA})
+    name_of = {name: i for i, name in enumerate(names)}
+    area_of = np.full(len(world.classes) + 1, -1, dtype=np.int64)
+    for index, cell in enumerate(plan.cells):
+        if cell.kind is CellClass.SEA:
+            area_of[index] = name_of[cell.area]
+    tallies = np.zeros((len(seas), len(names)), dtype=np.int64)
+    for first in range(0, world.labels.shape[0], 256):
+        rows = slice(first, first + 256)
+        rolled = canvas.rolled(game_map.labels, rows)
+        old = sea_of[rolled[:, canvas.col0 : canvas.col0 + canvas.mask.shape[1]]]
+        new = area_of[world.labels[rows]]
+        keep = (old >= 0) & (new >= 0)
+        np.add.at(tallies, (old[keep], new[keep]), 1)
+    known: dict[str, tuple[str, ...]] = {}
+    for sea, found in zip(seas, tallies.tolist(), strict=True):
+        order = sorted((i for i, size in enumerate(found) if size), key=lambda i: (-found[i], i))
+        if order:
+            known[sea] = tuple(names[i] for i in order)
+    return known
 
 
 def check_composed_map(  # noqa: PLR0913 - map, canvas, plan, waters, regions and Med.
@@ -3121,8 +3178,15 @@ def _text_outputs(  # noqa: PLR0913, PLR0915 - every rewritten file needs the sh
         outputs.update(history_text.files)
     setup_paths = _setup_paths(game_dir, regional=composed is not None)
     installed_setup = _setup_texts(game_dir, setup_paths)
+    # A sea that lost water is known by all its successors (KNOWN_SEAS); the countries'
+    # own lists take them before the single area replacements would collapse them.
+    known = None if composed is None or not composed.remap.known else composed.remap
     setup_texts = {
-        name: remap_text(text, area_replacements)[0] for name, text in installed_setup.items()
+        name: remap_text(
+            text if known is None or name != COUNTRIES_FILE else remap_discoveries(text, known),
+            area_replacements,
+        )[0]
+        for name, text in installed_setup.items()
     }
     outputs.update(_discovery_outputs(game_dir, None if composed is None else composed.remap))
     setup = _rewrite_setup(
@@ -6999,6 +7063,7 @@ def _export_new_world(  # noqa: C901, PLR0912, PLR0913, PLR0915 - one pass over 
                     geometry=geometry,
                     removed=removed,
                     vanilla_ports=vanilla_ports,
+                    algorithm=settings.algorithm,
                 )
             ports = _ports(plan, world, canvas, coast.foreign, vanilla_ports)
             remap = build_remap(

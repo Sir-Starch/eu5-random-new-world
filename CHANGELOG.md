@@ -11,6 +11,10 @@
   other piece becomes a new area with the same parents. Ocean areas that cross the map's seam
   (the Pacific's) are now centred in the Pacific instead of the middle of the map. Remainders of closed ocean keep the area the hierarchy gave them, and the export rejects
   any written sea area whose generated water lies apart from its own.
+- **Countries keep knowing the seas they knew (epoch 66).** When a whole sea was replaced, its
+  start knowledge used to go to one generated area, or vanish if the country already knew that
+  area. Yemen lost the Red Sea and the Arabian Sea this way. Every generated sea area that now
+  lies on the old sea's water is known instead, so Yemen knows the water off Aden again.
 
 ## 1.4.0 — 2026-12-10
 

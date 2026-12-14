@@ -114,18 +114,27 @@ class RemapRegions:
 
 
 class GeographicRemap(dict[str, str]):
-    """Bindings by geographic scope; vanilla can reuse a name across scopes."""
+    """Bindings by geographic scope; vanilla can reuse a name across scopes.
+
+    ``known`` lists, for a sea area of the game that lost water, every generated area
+    that took some of it: a country that knew the sea at start knows them all.
+    """
 
     def __init__(
-        self, locations: dict[str, str], provinces: dict[str, str], areas: dict[str, str]
+        self,
+        locations: dict[str, str],
+        provinces: dict[str, str],
+        areas: dict[str, str],
+        known: dict[str, tuple[str, ...]] | None = None,
     ) -> None:
         super().__init__({**provinces, **areas, **locations})
         self.locations: dict[str, str] = locations
         self.provinces: dict[str, str] = provinces
         self.areas: dict[str, str] = areas
+        self.known: dict[str, tuple[str, ...]] = known or {}
 
     def with_locations(self, changes: dict[str, str]) -> GeographicRemap:
-        return GeographicRemap(self.locations | changes, self.provinces, self.areas)
+        return GeographicRemap(self.locations | changes, self.provinces, self.areas, self.known)
 
 
 def _scope_map(remap: dict[str, str], scope: str) -> dict[str, str]:
@@ -175,6 +184,7 @@ def build_remap(  # noqa: PLR0913 - geographic levels share their location bindi
     access: RemapAccess,
     areas: dict[str, list[str]] | None = None,
     regions: RemapRegions | None = None,
+    known: dict[str, tuple[str, ...]] | None = None,
 ) -> GeographicRemap:
     """Map removed location (and province) keys to generated keys.
 
@@ -183,6 +193,8 @@ def build_remap(  # noqa: PLR0913 - geographic levels share their location bindi
     locations in definition order. Removed ports require a generated port, and
     passable water requires passable water. These are geographic roles shared by
     every script reference, including expedition waypoints and their callbacks.
+    ``known`` lists the generated areas that now lie on each replaced sea's water
+    (``GeographicRemap.known``); it is carried unchanged.
     """
     remap: dict[str, str] = {}
     by_family: dict[frozenset[CellClass], NDArray[np.int64]] = {}
@@ -236,7 +248,7 @@ def build_remap(  # noqa: PLR0913 - geographic levels share their location bindi
             message = f"No generated replacement for removed area {area}"
             raise RemapError(message)
         area_remap[area] = min(destinations, key=lambda name: (-destinations[name], name))
-    return GeographicRemap(remap, province_remap, area_remap)
+    return GeographicRemap(remap, province_remap, area_remap, known)
 
 
 def _list_edits(block: Block, remap: dict[str, str], edits: Edits, text: str, *, drop: bool) -> int:
@@ -299,24 +311,78 @@ def remap_text(text: str, remap: dict[str, str]) -> tuple[str, int]:
     return (edits.apply(text) if count else text), count
 
 
+def _known_edits(block: Block, remap: GeographicRemap, edits: Edits, text: str) -> None:
+    """Replace a removed sea area by all its successors and add them after a kept one."""
+    seen = {word.value for word in block.words() if isinstance(word.value, str)}
+    seen -= remap.areas.keys()
+    for entry in block.entries:
+        if entry.key is not None or not isinstance(entry.value, str):
+            continue
+        name = entry.value
+        if name in remap.known:
+            targets = [area for area in remap.known[name] if area not in seen]
+            seen.update(targets)
+            if name in remap.areas:
+                edits.deletions.append(
+                    (entry.start, entry.end) if targets else line_span(text, entry.start, entry.end)
+                )
+                if targets:
+                    edits.insert(entry.start, " ".join(targets))
+            elif targets:
+                edits.insert(entry.end, " " + " ".join(targets))
+        elif name in remap.areas:
+            target = remap.areas[name]
+            if target in seen:
+                edits.deletions.append(line_span(text, entry.start, entry.end))
+            else:
+                edits.deletions.append((entry.start, entry.end))
+                edits.insert(entry.start, target)
+                seen.add(target)
+
+
 def remap_discoveries(text: str, remap: GeographicRemap) -> str:
     """Bind the typed lists in a 1337 country file or one of its included templates."""
     maps = {"discovered_areas": remap.areas, "discovered_provinces": remap.provinces}
-    if (remap.areas.keys() | remap.provinces.keys()).isdisjoint(WORD.findall(text)):
+    names = remap.areas.keys() | remap.provinces.keys() | remap.known.keys()
+    if names.isdisjoint(WORD.findall(text)):
         return text
-    root = parse(text)
-    countries = root.block("countries", "countries")
-    records = (
-        (root,)
-        if countries is None
-        else tuple(entry.value for entry in countries.entries if isinstance(entry.value, Block))
-    )
     edits = Edits()
-    for record in records:
+    for record in _records(parse(text)):
         for entry in record.entries:
-            if entry.key in maps and isinstance(entry.value, Block):
+            if entry.key == "discovered_areas" and remap.known and isinstance(entry.value, Block):
+                _known_edits(entry.value, remap, edits, text)
+            elif entry.key in maps and isinstance(entry.value, Block):
                 _ = _list_edits(entry.value, maps[entry.key], edits, text, drop=False)
-    return edits.apply(text)
+    result = edits.apply(text)
+    if remap.known:
+        _check_known(text, result, remap)
+    return result
+
+
+def _records(root: Block) -> tuple[Block, ...]:
+    countries = root.block("countries", "countries")
+    if countries is None:
+        return (root,)
+    return tuple(entry.value for entry in countries.entries if isinstance(entry.value, Block))
+
+
+def _known_lists(text: str) -> list[set[str]]:
+    return [
+        {word.value for word in entry.value.words() if isinstance(word.value, str)}
+        for record in _records(parse(text))
+        for entry in record.entries
+        if entry.key == "discovered_areas" and isinstance(entry.value, Block)
+    ]
+
+
+def _check_known(original: str, written: str, remap: GeographicRemap) -> None:
+    """Every sea a country knew stays known: itself if kept, else one of its successors."""
+    for before, after in zip(_known_lists(original), _known_lists(written), strict=True):
+        for sea in sorted(before & remap.known.keys()):
+            keeps = sea not in remap.areas and sea in after
+            if not keeps and after.isdisjoint(remap.known[sea]):
+                message = f"A start discovery of {sea} reaches none of its generated successors"
+                raise RemapError(message)
 
 
 def _with_labels(text: str, start: int) -> int:
