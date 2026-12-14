@@ -115,6 +115,7 @@ ALGORITHM_SINCE: Final[tuple[Release, ...]] = (
         0,
     ),  # Africa: habitable holdings, formables, kept countries in the preview, realms,
     # established states.
+    (1, 4, 1),  # Sea areas keep their own water: pending 1.4.1 cycle.
 )
 
 

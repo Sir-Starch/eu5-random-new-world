@@ -295,6 +295,12 @@ GOLDEN_MANIFESTS = {
         "continents": "c59f82e13fad75cdb173c998195c12da381491007655a6553ae836ae9093ebf4",
         "archipelago": "86180c91357a58fbf2f7b88d6b7cfbcc5aabe256536cb5a110a11e0a41039d9d",
     },
+    # 1.4.1 opens pending epoch 66 with no output change yet; the synthetic bundle differs
+    # only by the epoch number its run spec records.
+    66: {
+        "continents": "5cad044ea5aa102b65b0752abfb1cdd8dc5e57a94ee2343a34284f4dc9068269",
+        "archipelago": "130c7bac085be7cfdb98b67816c5731d8e8f90e5285dd6673fc94e5a280b30d6",
+    },
 }
 
 
