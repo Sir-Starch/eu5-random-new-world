@@ -2795,3 +2795,20 @@ hub is retained in `.rnw-hub-backups/1.4.0-1797287051238053190`. The Windows whe
 `4424de50c68d2ab749d82fae79ff20a6e8ba66917ca11a6c38f3587cd0b8110f`. `make check`: 4,424 Python
 tests passed (31 skipped) and 58 Rust tests passed. The pending epoch-66 reference world and the
 frozen epoch-65 reference reproduce byte for byte on EU5 1.4.10.
+
+2026-12-15, **Seas known as before** (source `7a686ab`, pending epoch 66, 1.4.1 in development,
+C580). [V-EXEC] The same Africa-only settings (continents seed 101, Morocco restored) with
+resources rerolled once, so the world id is new. YEM's templates know `indian_horn_area` and the
+two new areas that lie on the Red Sea's and Arabian Sea's water off Aden (`rnw_sea_area_0001`,
+`rnw_sea_area_0002`). The world is not game-validated. `rnw_exp_world_7rgjvoqtkt` stays installed.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| Africa seed 101 (resources 1), known seas | `rnw_exp_world_cfu6d2dkun` | `88315fab590de55156c93cabfdeb25dcff9832a6871cf909a19f729c1a2034a6` |
+
+[V-EXEC] Updated `rnw_exp_hub` to the same source. Both offscreen Wine self-tests passed and the
+updater verified the installed files. The previous hub is retained in
+`.rnw-hub-backups/1.4.1-1797291860565477482`. The Windows wheel SHA-256 is
+`05508201fe891ee9eabdf356b2e57df990e18469000f67732dbc2bfbb432638e`. `make check`: 4,428 Python
+tests passed (31 skipped) and 58 Rust tests passed. The pending epoch-66 reference world and the
+frozen epoch-65 reference reproduce byte for byte on EU5 1.4.10.
