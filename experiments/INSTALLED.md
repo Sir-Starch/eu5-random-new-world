@@ -2777,3 +2777,21 @@ retained in `.rnw-hub-backups/1.4.0-1796521280745420893`. The Windows wheel SHA-
 clean, 4,318 Python tests passed (29 skipped), 105 desktop tests and the Rust tests passed. The
 pending epoch-65 reference world and the frozen epoch-64 reference reproduce byte for byte on EU5
 1.4.9.
+
+2026-12-14, **Sea areas keep their own water** (source `bf823e7`, pending epoch 66, 1.4.1 in
+development, C580). [V-EXEC] The Africa-only world of `local_data/african-start-discovery`
+(continents seed 101, Africa supercontinent, Morocco restored) made under epoch 66. The Azores' and
+Madeira's sea areas no longer hold Red Sea water. Off Aden, the nearest zones are in
+`indian_horn_area` (YEM knows it at start) and a new East African coastal area. The export's
+written-map sea-area check passes. The world is not game-validated.
+
+| World | Folder | Manifest SHA-256 |
+|---|---|---|
+| Africa seed 101, own sea water | `rnw_exp_world_7rgjvoqtkt` | `a3686af31bec4a571c0e3f22b03bfd1dce27ef80391890d2df0976bba8442446` |
+
+[V-EXEC] Updated `rnw_exp_hub` to the same source (1.4.1; the Linux window binary is unchanged).
+Both offscreen Wine self-tests passed and the updater verified the installed files. The previous
+hub is retained in `.rnw-hub-backups/1.4.0-1797287051238053190`. The Windows wheel SHA-256 is
+`4424de50c68d2ab749d82fae79ff20a6e8ba66917ca11a6c38f3587cd0b8110f`. `make check`: 4,424 Python
+tests passed (31 skipped) and 58 Rust tests passed. The pending epoch-66 reference world and the
+frozen epoch-65 reference reproduce byte for byte on EU5 1.4.10.
