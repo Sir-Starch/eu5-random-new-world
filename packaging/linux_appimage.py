@@ -21,6 +21,7 @@ from rnw import __version__
 
 FILES: Final = Path(__file__).resolve().parent / "linux"
 SYSTEM_LIB: Final = Path("/usr/lib/x86_64-linux-gnu")
+WEBKIT_SOURCE_MARKER: Final = "RNW-WEBKIT-SOURCE-VERSION"
 DESKTOP_ID: Final = "com.sirstarch.randomnewworld"
 APP: Final = Path("usr/lib/random-new-world")
 RUNTIME: Final = APP / "runtime"
@@ -275,6 +276,28 @@ def check_linux_abi(stage: Path) -> None:
                 raise BundleError(message)
 
 
+def check_webkit_source(webkit: Path) -> None:
+    """Refuse a WebKitGTK build made from another source than the packages being attributed.
+
+    The licence notices name the installed ``libwebkit2gtk-4.1-0`` and the source archive is
+    fetched for exactly that version, so a build restored from a cache must match it.
+    """
+    marker = webkit / WEBKIT_SOURCE_MARKER
+    if not marker.is_file():
+        message = f"{marker} is missing; rebuild WebKitGTK with packaging/linux/build-webkit.sh"
+        raise BundleError(message)
+    built = marker.read_text(encoding="utf-8").strip()
+    installed = run_command(
+        "dpkg-query", "-W", "-f=${source:Version}", "libwebkit2gtk-4.1-0"
+    ).strip()
+    if built != installed:
+        message = (
+            f"WebKitGTK was built from source {built}, but {installed} is installed; "
+            "rebuild it instead of reusing a stale cache"
+        )
+        raise BundleError(message)
+
+
 def build_image(folder: Path, webkit: Path, tools: Path, stage: Path, output: Path) -> Path:
     if (
         sys.platform != "linux"
@@ -288,6 +311,7 @@ def build_image(folder: Path, webkit: Path, tools: Path, stage: Path, output: Pa
         if elf.find(b"RNW_WEBKIT_RUNTIME\x00") < 0:
             message = "Use the relocatable WebKitGTK build from packaging/linux/build-webkit.sh"
             raise BundleError(message)
+    check_webkit_source(webkit)
     stage_image(folder.resolve(), webkit.resolve(), stage.resolve(), tools.resolve())
     output.mkdir(parents=True, exist_ok=True)
     image = output.resolve() / f"RandomNewWorld-{__version__}-x86_64.AppImage"

@@ -1,0 +1,24 @@
+name: webkit-cache
+# GitHub removes a cache nobody has used for 7 days, and a tag can only read caches saved on
+# main. This run uses the WebKitGTK cache every third day, so a release finds it, and builds
+# it as soon as Ubuntu ships a new WebKitGTK source instead of in the middle of a release.
+on:
+  schedule:
+    - cron: '17 3 */3 * *'
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: webkit-cache
+jobs:
+  webkit:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 360
+    steps:
+      - uses: actions/checkout@v7
+      - name: Update the disposable build host to the signed Ubuntu package indexes
+        run: |
+          sudo apt-get update
+          sudo DEBIAN_FRONTEND=noninteractive NEEDRESTART_MODE=a apt-get upgrade -y -o Dpkg::Options::=--force-confold
+      - run: packaging/linux/build-dependencies.sh
+      - uses: ./.github/actions/webkit

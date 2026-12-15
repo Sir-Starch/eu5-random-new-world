@@ -157,6 +157,21 @@ rendered Tauri content and its WebKit subprocess on clean Ubuntu and Debian test
 without system WebKitGTK, Qt or FUSE. The Arch job builds and installs the AUR package and runs
 the same check in headless Weston over Wayland.
 
+The patched WebKitGTK takes about 3.7 hours to build, so the workflow caches it
+(`.github/actions/webkit`). The cache key is the Ubuntu **source version** of `libwebkit2gtk-4.1-0`
+plus the hashes of `build-webkit.sh` and `webkit-relocation.patch`; a release rebuilds WebKitGTK
+only when Ubuntu ships a new WebKitGTK source or the recipe changes. `build-webkit.sh` records the
+source version in the install, and `release.py appimage` refuses an install that does not match the
+host's package, so a stale restore cannot be attributed to the wrong source archive. [V-EXEC
+2026-12-15] The earlier key hashed every installed package after `apt-get upgrade`. The
+1.4.0 candidate, the 1.4.0 tagged run and the 1.4.1 candidate built the same WebKitGTK source
+(2.50.4-0ubuntu0.22.04.1) and each got a different key, so every one rebuilt it (3.7–3.9 hours).
+Two GitHub rules shape the rest: a tag can read only caches saved on `main` or on that tag, and a
+cache that nobody has used for 7 days is removed. `.github/workflows/webkit-cache.yml` therefore
+restores the cache on `main` every third day and builds it when a new WebKitGTK source appears, so
+a release finds it. Before tagging, check with `gh cache list` that a `webkit-ubuntu-22.04-<source
+version>-…` cache exists for the current Ubuntu version (`apt-cache policy libwebkit2gtk-4.1-0`).
+
 [V-EXEC 2026-12-06] The 1.4.0 development AppImage built with WebKitGTK 2.50.4
 passed the CLI, the classic Qt self-test and the rendered Tauri check on clean Ubuntu 22.04
 and Debian 12 (X11). The AUR recipe built and installed that same payload on Arch Linux

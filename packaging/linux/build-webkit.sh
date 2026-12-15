@@ -24,3 +24,5 @@ cmake -S "$source_dir" -B "$work/build" -G Ninja \
     -DUSE_SYSTEM_SYSPROF_CAPTURE=OFF
 cmake --build "$work/build" --parallel "${RNW_WEBKIT_JOBS:-2}"
 DESTDIR="$work/install" cmake --install "$work/build" --strip
+# The packager refuses an install whose source is not the host's libwebkit2gtk-4.1-0.
+printf '%s\n' "$version" > "$work/install/RNW-WEBKIT-SOURCE-VERSION"

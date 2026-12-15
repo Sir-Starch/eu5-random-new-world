@@ -6,6 +6,7 @@ import zipfile
 from typing import TYPE_CHECKING
 
 import layout
+import linux_appimage
 import pytest
 import release
 
@@ -104,3 +105,21 @@ def test_aur_recipe_uses_the_canonical_appimage_and_its_digest(tmp_path: Path) -
 def test_frozen_layout_keeps_pillow_private_libraries() -> None:
     assert layout.wanted("pillow.libs/libharfbuzz-example.so.0")
     assert not layout.wanted("libharfbuzz.so.0")
+
+
+def test_webkit_build_must_come_from_the_installed_source(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    def installed(*_arguments: str, env: dict[str, str] | None = None) -> str:
+        assert env is None
+        return "2.50.4-0ubuntu0.22.04.1\n"
+
+    monkeypatch.setattr(linux_appimage, "run_command", installed)
+    with pytest.raises(linux_appimage.BundleError, match="is missing"):
+        linux_appimage.check_webkit_source(tmp_path)
+    marker = tmp_path / linux_appimage.WEBKIT_SOURCE_MARKER
+    _ = marker.write_text("2.50.3-0ubuntu0.22.04.1\n", encoding="utf-8")
+    with pytest.raises(linux_appimage.BundleError, match="stale cache"):
+        linux_appimage.check_webkit_source(tmp_path)
+    _ = marker.write_text("2.50.4-0ubuntu0.22.04.1\n", encoding="utf-8")
+    linux_appimage.check_webkit_source(tmp_path)

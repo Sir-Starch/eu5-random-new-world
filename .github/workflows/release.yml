@@ -118,26 +118,7 @@ jobs:
             apk add --no-cache ca-certificates curl wget bash alpine-sdk util-linux strace file autoconf automake libtool xz eudev-dev gettext-dev linux-headers meson zstd-dev zstd-static zlib-dev zlib-static clang musl-dev mimalloc-dev
             bash /rnw/packaging/linux/build-appimage-runtime.sh /rnw/build/appimage-tools
           '
-      - name: Fingerprint the WebKit build environment
-        id: webkit-inputs
-        run: |
-          packages=$(dpkg-query -W -f='${Package} ${Version}\n' | sort | sha256sum | cut -d ' ' -f 1)
-          echo "packages=$packages" >> "$GITHUB_OUTPUT"
-      - uses: actions/cache/restore@v5
-        id: webkit-cache
-        with:
-          path: build/portable-webkit/install
-          key: webkit-ubuntu-22.04-${{ steps.webkit-inputs.outputs.packages }}-${{ hashFiles('packaging/linux/build-webkit.sh', 'packaging/linux/webkit-relocation.patch') }}
-      - name: Build relocatable WebKitGTK with its subprocess sandbox
-        if: steps.webkit-cache.outputs.cache-hit != 'true'
-        run: packaging/linux/build-webkit.sh build/portable-webkit
-        env:
-          RNW_WEBKIT_JOBS: '3'
-      - uses: actions/cache/save@v5
-        if: steps.webkit-cache.outputs.cache-hit != 'true'
-        with:
-          path: build/portable-webkit/install
-          key: webkit-ubuntu-22.04-${{ steps.webkit-inputs.outputs.packages }}-${{ hashFiles('packaging/linux/build-webkit.sh', 'packaging/linux/webkit-relocation.patch') }}
+      - uses: ./.github/actions/webkit
       - name: Package the AppImage and prepare the matching AUR recipe
         run: |
           uv run python packaging/release.py appimage dist/RandomNewWorld dist/linux --tag "$RELEASE_TAG" \
