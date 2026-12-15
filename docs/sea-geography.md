@@ -2,7 +2,7 @@
 
 Sea geography, optional ocean expansion and the route/current refinements below are part of the shipped baseline (1.0.0+). Dated observations describe their particular revisions; an UNKNOWN engine detail does not automatically require a new manual game session. See [known limitations](known-limitations.md) for current player scope.
 
-**Sea areas keep their own water, 1.4.1 / pending epoch 66 (`OWN_SEA_WATER`, C580).** EU5
+**Sea areas keep their own water, 1.4.1 / epoch 66 (`OWN_SEA_WATER`, C580).** EU5
 explores a sea by **area**. `start_exploration` selects an area and sorts launch ports by
 `distance_to_target_area` (`in_game/common/generic_actions/explorers.txt`, EU5 1.4.10) [V-LOCAL].
 An area in two distant seas therefore sends the explorer to the wrong one. A Workshop player

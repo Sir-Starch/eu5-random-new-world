@@ -1217,18 +1217,12 @@ STRINGS: Final[dict[str, str]] = {
     "update.heading": "Random New World has been updated to {version}.",
     "update.patch_notes": "Detailed patch notes",
     "update.summary": (
-        "• Fantasy continent & fantasy shape: new Fantasy continent world type, Fantasy shape "
-        "slider, and an in-editor tool to invent custom continents.\n"
-        "• Layered land editor & painted wastelands: move, resize, reorder, and merge layers, "
-        "and paint custom impassable wastelands.\n"
-        "• Custom names & resources: supply your own place name lists, paint raw materials or "
-        "rename places on finished worlds, group resources by family, and toggle all world "
-        "resources.\n"
-        "• Africa, seas & Linux: optional preserved African realms (Ethiopia, Kilwa, Mali), "
-        "tighter shore links to Asia and Iberia, smoother sea cells, progressive sketches, "
-        "native Linux AppImage/AUR support, and lower peak memory.\n"
-        "• New starts and geography: generate for the 1444 scenario, require an army crossing "
-        "of the Iberian strait, and explore longer impassable ridges. Verified on EU5 1.4.10."
+        "• Exploration: sea areas now stay with their own water, so explorers are no "
+        "longer sent from the far side of the map.\n"
+        "• Start knowledge: with generated Africa or Oceania, countries keep knowing the "
+        "waters of the seas they knew. Yemen sees the sea off Aden again.\n"
+        "• Generate a new world to get these fixes. Existing worlds and campaigns stay as "
+        "they are. Verified on EU5 1.4.10."
     ),
     "panes.library": "Toggle library panel",
     "panes.inspector": "Toggle inspector panel",

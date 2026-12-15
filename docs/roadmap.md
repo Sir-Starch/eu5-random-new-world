@@ -2,8 +2,10 @@
 
 ## Released baseline
 
-**RNW 1.4.0 / epoch 65** targets **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**),
-listed in full in the [changelog](../CHANGELOG.md) and [1.4.0 release notes](releases/1.4.0.md):
+**RNW 1.4.1 / epoch 66** targets **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**).
+1.4.1 keeps sea areas with their own water and countries' start knowledge of their seas
+([1.4.1 release notes](releases/1.4.1.md)). The 1.4.0 scope is listed in full in the
+[changelog](../CHANGELOG.md) and [1.4.0 release notes](releases/1.4.0.md):
 
 - **1444 — The Dawn of Discovery scenario compatibility:** optional scenario profile reading the
   installed 1444 overhaul mod read-only (`--mod-dir` / World tab **Scenario** selector), anchoring

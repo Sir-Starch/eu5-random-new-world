@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.1 — 2026-12-15
 
 - **Sea areas stay where their water is (epoch 66).** Exploration in EU5 targets a sea area and
   starts from the port nearest to it. With Africa replaced, a generated region could take a

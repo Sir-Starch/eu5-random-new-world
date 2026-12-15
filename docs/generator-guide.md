@@ -8,7 +8,7 @@ unselected continents intact. Each world becomes its own mod that you enable in 
 If you came here from Steam, start with the steps below. The default settings are enough
 for your first world; you can explore the other options whenever you want.
 
-**Current compatibility:** RNW **1.4.0** (epoch 65) targets **EU5 1.4.\*** (latest verified: **1.4.10**, Steam build 27086590). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
+**Current compatibility:** RNW **1.4.1** (epoch 66) targets **EU5 1.4.\*** (latest verified: **1.4.10**, Steam build 27086590). Most patches within the 1.4 branch work without needing a generator update. Continue each generated map's campaign on the exact EU5 version used to create it.
 See [known limitations](known-limitations.md) for game updates, saves and mod compatibility.
 
 ## Quick start: from Steam to your first campaign
@@ -674,8 +674,8 @@ Tick **Experimental features** in **Settings** to show options that are not mean
 player. Unticking it hides them and returns them to their defaults.
 
 The first one is the **Algorithm epoch** on the new-world page, beside the seed and the world
-code. It lists the current epoch (the default: **65** in 1.4.0) and the older ones this generator still makes
-(epoch 64 of release 1.3.0, epoch 63 of release 1.2.2, epoch 62 of release 1.2.1 and epoch 61 of release 1.2.0). Choose an older one to make a
+code. It lists the current epoch (the default: **66** in 1.4.1) and the older ones this generator still makes
+(epoch 65 of release 1.4.0, epoch 64 of release 1.3.0, epoch 63 of release 1.2.2, epoch 62 of release 1.2.1 and epoch 61 of release 1.2.0). Choose an older one to make a
 world as that release made it, for a campaign that continues an old world or to compare two
 algorithms. The world code of such a world names that release, so it also opens in the older
 generator; pasting a code of a listed older epoch while the box is ticked selects its epoch on
@@ -841,7 +841,7 @@ commands. Commands use the normal application data directory unless you set
 stores the recipe; making exactly the same world again also needs the original
 generation algorithm, resolved settings and rolls, and game inputs.
 
-RNW **1.4.0** uses **algorithm epoch 65**, and 1.3.0 uses **epoch 64**. RNW 1.2.2 used **epoch 63**, 1.2.1 **epoch 62**, 1.2.0 **epoch 61**, 1.1.0 **epoch 60** and 1.0.0 **epoch 59**. An epoch identifies a
+RNW **1.4.1** uses **algorithm epoch 66**, 1.4.0 **epoch 65** and 1.3.0 **epoch 64**. RNW 1.2.2 used **epoch 63**, 1.2.1 **epoch 62**, 1.2.0 **epoch 61**, 1.1.0 **epoch 60** and 1.0.0 **epoch 59**. An epoch identifies a
 generation algorithm, so the same code can produce different worlds after an epoch
 change. For development builds, a version number alone is not enough to identify the
 algorithm. Older output is not silently migrated. The [version policy](adr/0003-versioning.md)

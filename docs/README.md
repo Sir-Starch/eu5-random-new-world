@@ -1,6 +1,6 @@
 # Documentation
 
-RNW **1.4.0** (epoch 65) targets official **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Most patches in the 1.4 branch work without a generator update.
+RNW **1.4.1** (epoch 66) targets official **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Most patches in the 1.4 branch work without a generator update.
 Earlier releases: RNW 1.3.0 (epoch 64, shipped 2026-11-26 for EU5 1.4.9) and RNW 1.2.2 (epoch 63, shipped 2026-11-11 for EU5 1.4.7).
 Continue each generated map's campaign on the exact EU5 version used to create it.
 Start with [AGENTS.md](../AGENTS.md) for engineering invariants and
@@ -25,7 +25,7 @@ guidance from the historical record; an old unchecked box is not a current task.
 | [Testing](testing.md) | Offline checks, CI, installed-game tests and bounded manual in-game observation |
 | [Release process](release-process.md) | Version/tag/package/publication workflow and permanent hub identity |
 | [Distribution and licences](legal.md) | Accepted distribution boundary, licences and contributor/packaging review criteria |
-| [Changelog](../CHANGELOG.md), [1.4.0 notes](releases/1.4.0.md), [1.3.0 notes](releases/1.3.0.md), [1.2.2 notes](releases/1.2.2.md), [1.2.1 notes](releases/1.2.1.md), [1.2.0 notes](releases/1.2.0.md), [1.1.0 notes](releases/1.1.0.md), [1.0.0 notes](releases/1.0.0.md) | Release history and player-facing release notes |
+| [Changelog](../CHANGELOG.md), [1.4.1 notes](releases/1.4.1.md), [1.4.0 notes](releases/1.4.0.md), [1.3.0 notes](releases/1.3.0.md), [1.2.2 notes](releases/1.2.2.md), [1.2.1 notes](releases/1.2.1.md), [1.2.0 notes](releases/1.2.0.md), [1.1.0 notes](releases/1.1.0.md), [1.0.0 notes](releases/1.0.0.md) | Release history and player-facing release notes |
 
 ## Subsystem references
 
