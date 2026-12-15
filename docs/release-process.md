@@ -62,7 +62,14 @@ first locally and again after download from the draft release. Exact archive and
 [release notes](releases/1.4.1.md). VirusTotal reports no detections for the launcher and native module, and
 Trapmine reports `suspicious.low.ml.score` on `generator/window/random-new-world.exe`, reviewed and accepted as a
 false positive by the release maintainer on 2026-12-15. The Discord announcement run `49475939740` succeeded.
-The Workshop hub and texts, the AUR upload and the player's guide deployment are maintainer steps.
+The release maintainer uploaded the Workshop hub. On 2026-12-15 the eleven localized descriptions of item
+`3829217331` were then updated through the Steamworks API (the requirements line names RNW 1.4.1): every
+submission returned `EResult=1`, and uncached queries matched the outgoing text, with titles, preview URLs and
+visibility unchanged. The AUR package `eu5-random-new-world-bin` 1.4.1-1 was pushed from the *candidate* run's
+`RandomNewWorld-AUR` artifact, because that run's AppImage is the published one: its `sha256sums` equal the
+public AppImage's digest `6bcf6e64…`, which the tagged run's recipe would not. The `v1.4.1` player's guide was
+deployed to `rnw.sirstarch.com` with Wrangler from the committed `website/public/`; the English, Russian and
+Japanese pages show 1.4.1, an unknown path returns the 404 page and the security headers are present. [V-EXEC]
 
 | Field | Stable value |
 |---|---|
@@ -197,8 +204,10 @@ build recipe, and the Alpine build packages' versions. Audit the AppImage by ext
 scratch directory with `--appimage-extract` and checking `squashfs-root/` with
 `packaging/allowlist.py`.
 
-After verifying the public AppImage's SHA-256, use the tagged run's `RandomNewWorld-AUR`
-artifact. It contains `PKGBUILD` and `.SRCINFO` for `eu5-random-new-world-bin`. The recipe
+After verifying the public AppImage's SHA-256, use the `RandomNewWorld-AUR` artifact of the
+run whose AppImage was published (the tagged run, or the candidate run when its assets were
+published, as for 1.4.0 and 1.4.1); its `sha256sums` must equal the public AppImage's digest.
+It contains `PKGBUILD` and `.SRCINFO` for `eu5-random-new-world-bin`. The recipe
 checks the GitHub asset's digest and extracts it at package build time, then installs the
 extracted runtime and desktop entry. The AUR upload requires separate authorization.
 
