@@ -50,8 +50,8 @@ KOFI: Final = "https://ko-fi.com/rnw"
 
 # The release the guide describes. Bump with a release; the terms follow the tag.
 RELEASE: Final[dict[str, str]] = {
-    "tag": "v1.4.0",
-    "version": "1.4.0",
+    "tag": "v1.4.1",
+    "version": "1.4.1",
     "game": "1.4.*",
     "verified": "1.4.10",
 }

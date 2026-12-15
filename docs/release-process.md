@@ -52,6 +52,18 @@ All archives passed `packaging/release.py audit`, AppImage allowlist checks, and
 Exact archive and Windows-binary hashes are in the [release notes](releases/1.4.0.md). The Steam Workshop item `3829217331`
 was updated with the new avatar, versionless titles, and 11 localized descriptions including `1444 — The Dawn of Discovery` support.
 
+[RNW 1.4.1](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.4.1)
+(epoch 66, EU5 1.4.\* / latest verified 1.4.10, Steam build 27086590) was published on 2026-12-15 from tag `v1.4.1` at
+`80002d27aed8c935e73016bb9948161244176b39`, using the verified nine-job workflow run `49432355024` on that same
+commit, as for 1.4.0. The tagged run `49470600057` missed the WebKitGTK cache and rebuilt it for about
+3.7 hours; its assets were not used, and the cache fix is described under *Native Linux distribution*.
+All archives passed `packaging/release.py audit`, the AppImage allowlist check and the combined `SHA256SUMS`,
+first locally and again after download from the draft release. Exact archive and Windows-binary hashes are in the
+[release notes](releases/1.4.1.md). VirusTotal reports no detections for the launcher and native module, and
+Trapmine reports `suspicious.low.ml.score` on `generator/window/random-new-world.exe`, reviewed and accepted as a
+false positive by the release maintainer on 2026-12-15. The Discord announcement run `49475939740` succeeded.
+The Workshop hub and texts, the AUR upload and the player's guide deployment are maintainer steps.
+
 | Field | Stable value |
 |---|---|
 | Public name | Random New World (RNW) |
