@@ -301,6 +301,11 @@ GOLDEN_MANIFESTS = {
         "continents": "5cad044ea5aa102b65b0752abfb1cdd8dc5e57a94ee2343a34284f4dc9068269",
         "archipelago": "130c7bac085be7cfdb98b67816c5731d8e8f90e5285dd6673fc94e5a280b30d6",
     },
+    # The African coast change only affects the epoch recorded by the synthetic run spec.
+    67: {
+        "continents": "5a2df6390233d736c66da9109c7d0cb058f355b9feed453830bcfa9a9b2ae4ad",
+        "archipelago": "f2a0c897182cc85e4960ff81ed9a1da078130f6c4fbcfd5e3a5238fcc585e9b8",
+    },
 }
 
 

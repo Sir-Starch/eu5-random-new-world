@@ -62,6 +62,39 @@ def _land_mask(world: NewWorld) -> NDArray[np.bool_]:
     return land[world.labels]
 
 
+def test_a_coast_opening_does_not_raise_a_narrow_arm_of_the_canvas() -> None:
+    domain = np.zeros((170, 210), dtype=bool)
+    domain[65:155, 15:195] = True
+    domain[14:65, 98:113] = True
+    relief = np.full(domain.shape, 3 * NOISE_SCALE, dtype=np.int32)
+    relief[14:65, 98:113] = 7 * NOISE_SCALE
+    ramp = 24
+    offset = np.full_like(relief, -ramp)
+    settings = replace(SMALL, land_permille=250)
+
+    legacy, _, legacy_height = newworld._coasts(  # pyright: ignore[reportPrivateUsage]
+        domain, ~domain, relief, offset, ramp=ramp, settings=settings, linked_coast=True
+    )
+    land, shore, height = newworld._coasts(  # pyright: ignore[reportPrivateUsage]
+        domain,
+        ~domain,
+        relief,
+        offset,
+        ramp=ramp,
+        settings=settings,
+        linked_coast=True,
+        smooth_opening=True,
+    )
+
+    assert legacy[63, 105]
+    assert not legacy[64, 105]
+    assert legacy_height[63, 105] > legacy_height[64, 105]
+    assert height[63, 105] == height[64, 105]
+    assert not land[:65].any()
+    assert land[110, 105]
+    assert not np.any(land & shore)
+
+
 def test_regional_northern_limit_can_remain_in_the_generated_sea_grid() -> None:
     domain = np.ones((260, 460), dtype=bool)
     result = generate_new_world(domain, seed=3, settings=SMALL, sizes=SIZES, reserve_north=70)

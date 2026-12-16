@@ -1,5 +1,10 @@
 # Changelog
 
+## Unreleased
+
+- Smooth African coasts near required connections so a narrow part of the generation area
+  cannot produce a straight-edged peninsula, as in the reported “Drywall Knife” south of Sardinia.
+
 ## 1.4.1 — 2026-12-15
 
 - **Sea areas stay where their water is (epoch 66).** Exploration in EU5 targets a sea area and

@@ -158,6 +158,14 @@ lift when it is required in the same world. The seeded coast ramp stays active a
 Approaches widen toward the mainland and use the coast margin farther from the landing.
 The roughened ridge keeps its width near the centre, with one continuous coast profile along
 the entire approach.
+Pending epoch 67 fades in a minimum coast penalty in narrow parts of the generation area.
+The previous hard switch could lower the penalty outside the opening and let the raised land
+beside a required connection trace the opening's straight edge. [V-EXEC] On EU5 1.4.10
+(Steam build 27086590), the reported seed 10497468550358817786 (Continents Africa with a
+required Iberian strait, alongside generated America and Oceania) produced a 247-pixel
+straight shore south of Sardinia in 1.4.1. In the exported epoch-67 location raster that
+stretch is water. The crossing at Marbella keeps both endpoint coordinates.
+
 For a continent with required approaches and **Fantasy shape**, use a model mask with room
 inside its own frame and fit it inside the domain's coast margin, with space to meet the
 required shores. A free fit can hold a larger outline when docking at the shore would

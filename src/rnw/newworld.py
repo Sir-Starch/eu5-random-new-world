@@ -419,6 +419,7 @@ def land_stage(  # noqa: PLR0913 - the domain, the seed, the settings and what s
     retained: NDArray[np.bool_] | None = None,
     protected_land: NDArray[np.bool_] | None = None,
     mediterranean_water: NDArray[np.bool_] | None = None,
+    algorithm: int = epoch.CURRENT,
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_], NDArray[np.int32]]:
     """Return land, ocean, lake masks and the shaped elevation.
 
@@ -480,6 +481,7 @@ def land_stage(  # noqa: PLR0913 - the domain, the seed, the settings and what s
             outside_land=outside_land,
             sites=sites,
             linked_coast=bool(coastal_sites),
+            smooth_opening=bool(coastal_sites) and algorithm >= epoch.SOFT_COAST_OPENINGS,
             retained=retained,
             protected_land=protected_land,
             mediterranean_water=mediterranean_water,
@@ -514,6 +516,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
     outside_land: NDArray[np.bool_] | None = None,
     sites: Sequence[NDArray[np.bool_]] = (),
     linked_coast: bool = False,
+    smooth_opening: bool = False,
     retained: NDArray[np.bool_] | None = None,
     protected_land: NDArray[np.bool_] | None = None,
     mediterranean_water: NDArray[np.bool_] | None = None,
@@ -586,6 +589,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
             contact=contact,
             pull=pull,
             linked_coast=linked_coast,
+            smooth_opening=smooth_opening,
             strict_shore=strict_shore,
         )
     welded_to = retained if pull is not None and protected_land is None else None
@@ -610,6 +614,7 @@ def _natural_land(  # noqa: PLR0913 - the density field, the land budget and the
                 contact=contact,
                 pull=pull,
                 linked_coast=linked_coast,
+                smooth_opening=smooth_opening,
                 strict_shore=strict_shore,
             )
         if welded_to is not None:
@@ -1051,6 +1056,7 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
     contact: NDArray[np.int32] | None = None,
     pull: _Pull | None = None,
     linked_coast: bool = False,
+    smooth_opening: bool = False,
     strict_shore: NDArray[np.bool_] | None = None,
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.int32]]:
     """Lower the relief over a ramp from the guard and keep the land budget.
@@ -1062,8 +1068,10 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
     """
     # The cap must exceed every reach, or the wobble would dent the interior too.
     edge = distance_from(guard, ramp - int(offset.min()) + 2, octagonal=True)
-    # No land in slivers of the domain too thin to hold a full ramp.
-    opened = distance_from(edge >= ramp, ramp + 1, octagonal=True) <= ramp
+    # Measure how far a narrow arm extends from the room for a full ramp.
+    core_distance = distance_from(edge >= ramp, ramp + 1, octagonal=True)
+    opening = core_distance if smooth_opening else core_distance <= ramp
+    del core_distance
     shore = edge < settings.coast_margin_px
     if contact is not None:
         shore &= contact > settings.coast_margin_px
@@ -1079,7 +1087,15 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
         rows = slice(first, min(height, first + STRIP_ROWS))
         reach = edge[rows].astype(np.int64) + offset[rows]
         penalty = (ramp - reach) * depth // ramp
-        penalty = np.where(opened[rows], penalty, depth)
+        if smooth_opening:
+            # Fade in a minimum penalty over the outer half of the opening. The hard
+            # switch could reduce the existing penalty in a narrow arm, so a landing's
+            # elevated terrain appeared outside the opening and traced its straight edge.
+            fade = np.clip((2 * opening[rows] - ramp) * PERMILLE // ramp, 0, PERMILLE)
+            smooth = fade * fade * (3 * PERMILLE - 2 * fade) // (PERMILLE * PERMILLE)
+            penalty += np.maximum(0, depth - penalty) * smooth // PERMILLE
+        else:
+            penalty = np.where(opening[rows], penalty, depth)
         if contact is not None:
             # The coast ramp is half strength where dry ground continues into the
             # retained terrain. The same density field still decides if it reaches.
@@ -1102,7 +1118,7 @@ def _coasts(  # noqa: PLR0913 - the coast model needs the guard, both fields and
             spread = np.repeat(np.repeat(blocks, CENTRE_STEP, axis=0), CENTRE_STEP, axis=1)
             elevation[rows] += spread[: rows.stop - first, :width]
         landprogress.report(rows.stop / height)
-    del edge, opened
+    del edge, opening
     interior = domain & ~shore
     share = settings.land_permille
     if budget_px is not None:
@@ -2331,6 +2347,7 @@ def _first_land(  # noqa: PLR0913, PLR0917 - the domain, seed, settings and the 
     retained: NDArray[np.bool_] | None = None,
     protected_land: NDArray[np.bool_] | None = None,
     mediterranean_water: NDArray[np.bool_] | None = None,
+    algorithm: int = epoch.CURRENT,
 ) -> tuple[NDArray[np.bool_], NDArray[np.bool_], NDArray[np.bool_]]:
     """Land, ocean and lake masks of the domain: drawn, kept from a sketch or made now."""
     if drawn is None and lakes is not None:
@@ -2368,6 +2385,7 @@ def _first_land(  # noqa: PLR0913, PLR0917 - the domain, seed, settings and the 
         sites=sites,
         coastal_sites=coastal_sites,
         retained=retained,
+        algorithm=algorithm,
         protected_land=protected_land,
         mediterranean_water=mediterranean_water,
     )
@@ -2476,6 +2494,7 @@ def finished_land(  # noqa: PLR0913 - the coastal inputs of ``generate_new_world
             sites=sites if not settings.fantasy_whole else sites + coastal_sites,
             coastal_sites=coastal_sites,
             retained=outside_land if algorithm >= epoch.NATURAL_LINKS else None,
+            algorithm=algorithm,
             protected_land=protected_land,
             mediterranean_water=mediterranean_water,
         )

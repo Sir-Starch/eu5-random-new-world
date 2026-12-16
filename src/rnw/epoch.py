@@ -116,6 +116,7 @@ ALGORITHM_SINCE: Final[tuple[Release, ...]] = (
     ),  # Africa: habitable holdings, formables, kept countries in the preview, realms,
     # established states.
     (1, 4, 1),  # Sea areas keep their own water, and countries keep knowing their seas.
+    (1, 4, 2),  # A smooth coast penalty around required approaches.
 )
 
 
@@ -199,6 +200,7 @@ OWN_SEA_WATER: Final[int] = (
 KNOWN_SEAS: Final[int] = (
     66  # 1.4.1: who knew a game's sea at start knows every generated area that took its water.
 )
+SOFT_COAST_OPENINGS: Final[int] = 67  # 1.4.2: fade the coast penalty in narrow canvas arms.
 SWITCHES: Final[dict[str, int]] = {
     "NO_EXCHANGE_MARKETS": NO_EXCHANGE_MARKETS,
     "SUBCONTINENT_WAISTS": SUBCONTINENT_WAISTS,
@@ -236,6 +238,7 @@ SWITCHES: Final[dict[str, int]] = {
     "ADAPTIVE_WASTELANDS": ADAPTIVE_WASTELANDS,
     "OWN_SEA_WATER": OWN_SEA_WATER,
     "KNOWN_SEAS": KNOWN_SEAS,
+    "SOFT_COAST_OPENINGS": SOFT_COAST_OPENINGS,
 }
 
 
