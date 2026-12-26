@@ -50,44 +50,6 @@ Release **1.3.0** introduced optional Africa and Oceania generation, natural was
 
 ## Screenshots
 
-### In game
-
-<details>
-<summary>Twelve in-game screenshots — geography, native societies, oceans, dynamic content and history simulation</summary>
-
-Click a screenshot to view it at full size.
-
-<table>
-<tr>
-<td colspan="2"><a href="docs/images/showcase/01-procedural-continents.png"><img src="docs/images/showcase/01-procedural-continents.png" alt="Full-Scale Procedural Continents — Simulated Relief, Climate &amp; Biomes"></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/images/showcase/02-lobby-terra-incognita.png"><img src="docs/images/showcase/02-lobby-terra-incognita.png" alt="True Terra Incognita in the lobby (optional)"></a></td>
-<td width="50%"><a href="docs/images/showcase/03-ocean-navigation.png"><img src="docs/images/showcase/03-ocean-navigation.png" alt="65% Expanded Canvas: Dynamic Sea Lanes, Currents &amp; Reshaped Ocean Wastelands"></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/images/showcase/04-playable-native-societies.png"><img src="docs/images/showcase/04-playable-native-societies.png" alt="Playable Native Societies — With Full Ironman &amp; Achievement Support!"></a></td>
-<td width="50%"><a href="docs/images/showcase/05-native-realms.png"><img src="docs/images/showcase/05-native-realms.png" alt="Procedural Native Realms, Tribes, Cultures &amp; Religions (1337 Start)"></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/images/showcase/06-script-compatible-regions.png"><img src="docs/images/showcase/06-script-compatible-regions.png" alt="Vanilla region &amp; subcontinent keys dynamically remapped for full script compatibility"></a></td>
-<td width="50%"><a href="docs/images/showcase/07-ai-colonization.png"><img src="docs/images/showcase/07-ai-colonization.png" alt="Full AI Colonization Support: New oceans won&#x27;t stop Europe from creating horrific borders by 1837+"></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/images/showcase/08-east-colonization.png"><img src="docs/images/showcase/08-east-colonization.png" alt="East Meets West: Turn off the European-only colonization rule and watch Asian powers settle the New World from across the Pacific"></a></td>
-<td width="50%"><a href="docs/images/showcase/09-dynamic-content.png"><img src="docs/images/showcase/09-dynamic-content.png" alt="Dynamic Content: Procedural colonial names, custom formable nations, and adapted historical &amp; regional events"></a></td>
-</tr>
-<tr>
-<td width="50%"><a href="docs/images/showcase/10-the-wall-returns.png"><img src="docs/images/showcase/10-the-wall-returns.png" alt="The Wall Returns: a continent-wide barrier across the New World"></a></td>
-<td width="50%"><a href="docs/images/showcase/11-improved-gen.png"><img src="docs/images/showcase/11-improved-gen.png" alt="RNW 1.1.0: More realistic mountains, water bodies, and coastlines"></a></td>
-</tr>
-<tr>
-<td colspan="2"><a href="docs/images/showcase/history-simulation.png"><img src="docs/images/showcase/history-simulation.png" alt="RNW 1.2.0: Overhauled societies &amp; geopolitics with 300-year history simulation"></a></td>
-</tr>
-</table>
-
-</details>
-
 ### Generator
 
 The Tauri generator window, with its world library, map canvas, generation queue and inspector. The examples include **Supercontinent 33XV**; the last image shows the classic Qt fallback.
