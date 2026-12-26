@@ -11,7 +11,7 @@ apt-get install -y --no-install-recommends sudo software-properties-common curl 
     xz-utils git build-essential binutils file patchelf dpkg-dev gcc-12 g++-12
 packaging/linux/build-dependencies.sh
 curl -fsSL https://astral.sh/uv/install.sh | sh
-curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal
+curl -fsSL https://sh.rustup.rs | sh -s -- -y --profile minimal --default-toolchain 1.100.1
 node=$(curl -fsSL https://nodejs.org/dist/latest-v22.x/SHASUMS256.txt | awk '/linux-x64.tar.xz/ {print $2}')
 curl -fsSL "https://nodejs.org/dist/latest-v22.x/$node" | tar -xJ -C /usr/local --strip-components=1
 export PATH="$HOME/.local/bin:$HOME/.cargo/bin:$PATH" UV_PYTHON=3.12 UV_PROJECT_ENVIRONMENT=/root/venv
