@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · Poradnik gracza"
@@ -13,6 +13,7 @@ start = "Pierwszy świat"
 rules = "Przed grą"
 types = "Rodzaje świata"
 settings = "Ustawienia"
+editor = "Edytor"
 hidden = "Ukryta mapa"
 library = "Twoje światy"
 compat = "Zgodność"
@@ -82,6 +83,24 @@ past_title = "Czytaj przeszłość"
 past_text = "Kliknij {ui:reveal_world}, otwórz mapę i kliknij miejsce. Jego karta ma zakładki {ui:history.tab_place}, {ui:history.tab_society}, {ui:history.chronicle} i {ui:history.tab_relations}: rząd i wartości społeczne kraju w 1337 roku, wydarzenia, które go ukształtowały, oraz jego opinię o innych krajach pierwszego dnia."
 resources_title = "Zasoby"
 resources_text = "Na karcie {ui:new_tab.advanced} każdy zasób ma własną częstość: 1× to gra podstawowa, 0 go usuwa. Więcej jednego zostawia mniej lokacji dla pozostałych. O tym, gdzie który może się pojawić, nadal decydują klimat i teren."
+
+[editor]
+title = "Edytor"
+lead = "Narysuj Nowy Świat samodzielnie, a potem dopracuj gotowy. Otwiera się przyciskiem {ui:editor.open}; programy graficzne nie są potrzebne."
+paint_title = "Ląd i rzeźba terenu"
+paint_text = "Morze, ląd, góry, wyżyny, niziny, jeziora i nieprzejezdne pustkowia: pędzel, gumka, wypełnianie, linie i kształty."
+layers_title = "Warstwy"
+layers_text = "Przesuwaj, skaluj, ukrywaj, scalaj i przestawiaj masy lądowe. Każdą zmianę można cofnąć."
+start_title = "Punkt wyjścia"
+start_text = "Gotowe lądy, Ameryki z gry, Westeros, Tamriel, Kalimdor, Ansalon, naszkicowane kontynenty, własny obraz albo wymyślony ląd fantasy."
+terrain_title = "Teren jednym kliknięciem"
+terrain_text = "{ui:editor.decorate} rysuje łańcuchy górskie, wyżyny, niziny i jeziora na zwykłym lądzie, nie ruszając tego, co namalowano."
+finished_title = "Edycja gotowego świata"
+finished_text = "Na karcie {ui:tab.edit} przypisuj surowce lokacjom i zmieniaj nazwy lokacji, prowincji, obszarów i regionów na tym samym lądzie."
+names_title = "Własne nazwy"
+names_text = "Z {ui:customs.title} ludy sięgają najpierw do twoich list."
+land = "Edytor lądu"
+edit = "Karta edycji"
 
 [hidden]
 title = "Zachowaj niespodziankę"

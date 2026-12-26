@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · Spielerhandbuch"
@@ -13,6 +13,7 @@ start = "Erste Welt"
 rules = "Vor dem Spiel"
 types = "Weltarten"
 settings = "Einstellungen"
+editor = "Editor"
 hidden = "Verdeckte Karte"
 library = "Deine Welten"
 compat = "Kompatibilität"
@@ -82,6 +83,24 @@ past_title = "Die Vergangenheit lesen"
 past_text = "Klicke auf {ui:reveal_world}, öffne eine Karte und klicke auf einen Ort. Seine Karte hat die Reiter {ui:history.tab_place}, {ui:history.tab_society}, {ui:history.chronicle} und {ui:history.tab_relations}: Regierung und Gesellschaftswerte des Landes im Jahr 1337, die Ereignisse, die dazu geführt haben, und seine Meinung über andere Länder am ersten Tag."
 resources_title = "Rohstoffe"
 resources_text = "Unter {ui:new_tab.advanced} hat jeder Rohstoff seine eigene Häufigkeit: 1× entspricht dem Grundspiel, 0 entfernt ihn. Mehr von einem lässt weniger Orte für die anderen. Wo was vorkommen kann, bestimmen weiterhin Klima und Gelände."
+
+[editor]
+title = "Der Editor"
+lead = "Zeichne die Neue Welt selbst und verfeinere danach die fertige. Er öffnet sich mit {ui:editor.open}; Bildprogramme sind nicht nötig."
+paint_title = "Land und Gelände"
+paint_text = "Meer, Land, Gebirge, Hochland, Tiefland, Seen und unpassierbares Ödland, mit Pinsel, Radierer, Füllen, Linien und Formen."
+layers_title = "Ebenen"
+layers_text = "Landmassen verschieben, skalieren, ausblenden, zusammenführen und umsortieren. Jede Änderung lässt sich rückgängig machen."
+start_title = "Ein Anfang"
+start_text = "Fertige Landmassen, das Amerika des Spiels, Westeros, Tamriel, Kalimdor, Ansalon, skizzierte Kontinente, ein eigenes Bild oder eine erfundene Fantasy-Landmasse."
+terrain_title = "Gelände mit einem Klick"
+terrain_text = "{ui:editor.decorate} zeichnet Gebirgsketten, Hochland, Tiefland und Seen auf freies Land und lässt Gemaltes unberührt."
+finished_title = "Fertige Welt bearbeiten"
+finished_text = "Im Reiter {ui:tab.edit} verteilst du Rohstoffe auf Orte und benennst Orte, Provinzen, Gebiete und Regionen auf demselben Land um."
+names_title = "Eigene Namen"
+names_text = "Mit {ui:customs.title} greifen die Völker zuerst auf deine Listen zurück."
+land = "Landeditor"
+edit = "Reiter „Bearbeiten“"
 
 [hidden]
 title = "Die Überraschung bewahren"

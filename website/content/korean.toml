@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · 플레이어 가이드"
@@ -13,6 +13,7 @@ start = "첫 월드"
 rules = "플레이 전에"
 types = "월드 종류"
 settings = "설정"
+editor = "편집기"
 hidden = "숨겨진 지도"
 library = "내 월드"
 compat = "호환성"
@@ -82,6 +83,24 @@ past_title = "과거 읽기"
 past_text = "{ui:reveal_world}를 눌러 지도를 열고 장소를 클릭하세요. 그 카드에는 {ui:history.tab_place}, {ui:history.tab_society}, {ui:history.chronicle}, {ui:history.tab_relations} 탭이 있어, 1337년 그 나라의 정부와 사회 가치관, 그렇게 되기까지의 사건, 첫날 다른 나라에 대한 호감도를 볼 수 있습니다."
 resources_title = "자원"
 resources_text = "{ui:new_tab.advanced}에서 자원마다 빈도를 정할 수 있습니다. 1×는 기본 게임과 같고, 0은 그 자원을 없앱니다. 한 자원을 늘리면 다른 자원이 들어갈 지역이 줄어듭니다. 어디에 무엇이 나올지는 여전히 기후와 지형이 정합니다."
+
+[editor]
+title = "편집기"
+lead = "신대륙을 직접 그리고, 완성한 세계를 다듬을 수 있습니다. {ui:editor.open} 버튼으로 열며, 그림 프로그램은 필요 없습니다."
+paint_title = "지형 그리기"
+paint_text = "바다, 육지, 산, 고지대, 저지대, 호수, 통행할 수 없는 황무지를 붓, 지우개, 채우기, 선, 도형으로 그립니다."
+layers_title = "레이어"
+layers_text = "땅덩어리를 옮기고, 크기를 바꾸고, 숨기고, 합치고, 순서를 바꿀 수 있습니다. 모든 작업은 되돌릴 수 있습니다."
+start_title = "출발점"
+start_text = "준비된 지형, 게임의 아메리카, 웨스테로스, 탐리엘, 칼림도어, 안살론, 대륙 밑그림, 직접 만든 그림, 새로 만든 판타지 대륙에서 시작합니다."
+terrain_title = "클릭 한 번으로 지형"
+terrain_text = "{ui:editor.decorate}: 평지에 산맥, 고지대, 저지대, 호수를 그리며 직접 칠한 곳은 건드리지 않습니다."
+finished_title = "완성한 세계 편집"
+finished_text = "{ui:tab.edit} 탭에서 지역에 원자재를 칠하고, 같은 땅 위에서 지역과 속주, 권역의 이름을 바꿉니다."
+names_title = "나만의 이름"
+names_text = "{ui:customs.title}: 민족들이 먼저 당신의 목록에서 이름을 고릅니다."
+land = "지형 편집기"
+edit = "편집 탭"
 
 [hidden]
 title = "놀라움을 남겨 두기"

@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · Guía del jugador"
@@ -13,6 +13,7 @@ start = "Primer mundo"
 rules = "Antes de jugar"
 types = "Tipos de mundo"
 settings = "Ajustes"
+editor = "Editor"
 hidden = "Mapa oculto"
 library = "Tus mundos"
 compat = "Compatibilidad"
@@ -82,6 +83,24 @@ past_title = "Lee el pasado"
 past_text = "Pulsa {ui:reveal_world}, abre un mapa y haz clic en un lugar. Su ficha tiene las pestañas {ui:history.tab_place}, {ui:history.tab_society}, {ui:history.chronicle} y {ui:history.tab_relations}: el gobierno y los valores sociales del país en 1337, los sucesos que lo formaron y su opinión de otros países el primer día."
 resources_title = "Recursos"
 resources_text = "En {ui:new_tab.advanced}, cada recurso tiene su propia frecuencia: 1× es el juego base y 0 lo elimina. Más de uno deja menos localizaciones para los demás. El clima y el terreno siguen decidiendo dónde puede aparecer cada uno."
+
+[editor]
+title = "El editor"
+lead = "Dibuja tú mismo el Nuevo Mundo y luego retoca el mundo terminado. Se abre con {ui:editor.open}; no hacen falta programas de imagen."
+paint_title = "Tierra y relieve"
+paint_text = "Mar, tierra, montañas, tierras altas, tierras bajas, lagos y yermos infranqueables, con pincel, borrador, relleno, líneas y formas."
+layers_title = "Capas"
+layers_text = "Mueve, redimensiona, oculta, combina y reordena las masas de tierra. Todo cambio se puede deshacer."
+start_title = "Un punto de partida"
+start_text = "Tierras ya hechas, las Américas del juego, Westeros, Tamriel, Kalimdor, Ansalon, continentes esbozados, tu propia imagen o una masa de fantasía inventada."
+terrain_title = "Relieve con un clic"
+terrain_text = "{ui:editor.decorate} dibuja cordilleras, tierras altas, tierras bajas y lagos sobre tierra llana sin tocar lo que has pintado."
+finished_title = "Editar un mundo terminado"
+finished_text = "En la pestaña {ui:tab.edit}, pinta materias primas en las localizaciones y renombra localizaciones, provincias, áreas y regiones sobre la misma tierra."
+names_title = "Tus propios nombres"
+names_text = "Con {ui:customs.title}, los pueblos usan primero tus listas."
+land = "Editor de tierras"
+edit = "Pestaña de edición"
 
 [hidden]
 title = "Conserva la sorpresa"

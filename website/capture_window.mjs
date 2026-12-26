@@ -83,7 +83,7 @@ async function mark(page, selectors) {
 
 async function capture(browser, game, slug) {
   const data = mkdtempSync(join(tmpdir(), "rnw-capture-"));
-  writeFileSync(join(data, "preferences.json"), JSON.stringify({ language: game }));
+  writeFileSync(join(data, "preferences.json"), JSON.stringify({ language: game, update_notice: false }));
   const vite = await serve(data);
   try {
     const page = await browser.newPage({
@@ -92,14 +92,14 @@ async function capture(browser, game, slug) {
       colorScheme: "dark",
     });
     await page.goto(`http://127.0.0.1:${PORT}/`, { waitUntil: "networkidle" });
-    await page.waitForSelector("#world-type");
+    await page.waitForSelector(".continent-head:has(input) select.type");
     await page.evaluate(() => document.fonts.ready);
     await sleep(600);
 
     // Step 2: the World tab and its world type.
     const tabs = "aside.inspector [role=tab]";
-    await mark(page, ["#world-type"]);
-    const world = await around(page, [`${tabs}:nth-child(1)`, "#world-type + .hint"], 10, 5);
+    await mark(page, [".continent-head:has(input) select.type"]);
+    const world = await around(page, [`${tabs}:nth-child(1)`, ".continent-body .hint"], 10, 5);
     await page.screenshot({ path: join(out, `window-${slug}-world.png`), clip: world });
 
     // Step 3: Save and play, the library destination, "add to the game", and Generate.

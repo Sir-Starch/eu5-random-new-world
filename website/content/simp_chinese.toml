@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · 玩家指南"
@@ -13,6 +13,7 @@ start = "第一个世界"
 rules = "开始之前"
 types = "世界类型"
 settings = "设置"
+editor = "编辑器"
 hidden = "隐藏地图"
 library = "你的世界"
 compat = "兼容性"
@@ -82,6 +83,24 @@ past_title = "读懂过去"
 past_text = "点击{ui:reveal_world}，打开一张地图，再点击某个地点。它的卡片有{ui:history.tab_place}、{ui:history.tab_society}、{ui:history.chronicle}和{ui:history.tab_relations}几个标签页：该国1337年的政府与社会价值观、造就它的事件，以及它在第一天对其他国家的看法。"
 resources_title = "资源"
 resources_text = "在{ui:new_tab.advanced}中，每种资源都有自己的出现频率：1×与原版相同，0则完全移除。一种资源越多，留给其他资源的地点就越少。每种资源能出现在哪里，仍由气候和地形决定。"
+
+[editor]
+title = "编辑器"
+lead = "亲手绘制新大陆，再对生成好的世界做细调。点击{ui:editor.open}打开，无需任何图像软件。"
+paint_title = "陆地与地形"
+paint_text = "用画笔、橡皮、填充、直线和图形绘制海洋、陆地、山脉、高地、低地、湖泊和无法通行的荒地。"
+layers_title = "图层"
+layers_text = "移动、缩放、隐藏、合并和排序陆块，每一步都可以撤销。"
+start_title = "起点"
+start_text = "可从现成的陆地、游戏中的美洲、维斯特洛、泰姆瑞尔、卡利姆多、安塞隆、大陆草图、你自己的图片或自动生成的奇幻大陆开始。"
+terrain_title = "一键生成地形"
+terrain_text = "{ui:editor.decorate}会在平地上绘制山脉、高地、低地和湖泊，不改动你画过的部分。"
+finished_title = "编辑生成好的世界"
+finished_text = "在{ui:tab.edit}选项卡中给地点涂上原材料，并在同一片陆地上重命名地点、省份、区域和大区。"
+names_title = "自定义名称"
+names_text = "使用{ui:customs.title}，各民族会优先从你的名单中取名。"
+land = "陆地编辑器"
+edit = "编辑选项卡"
 
 [hidden]
 title = "保留惊喜"

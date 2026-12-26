@@ -50,8 +50,8 @@ KOFI: Final = "https://ko-fi.com/rnw"
 
 # The release the guide describes. Bump with a release; the terms follow the tag.
 RELEASE: Final[dict[str, str]] = {
-    "tag": "v1.4.1",
-    "version": "1.4.1",
+    "tag": "v1.4.2",
+    "version": "1.4.2",
     "game": "1.4.*",
     "verified": "1.4.10",
 }
@@ -148,12 +148,13 @@ SECTIONS: Final[tuple[str, ...]] = (
     "rules",
     "types",
     "settings",
+    "editor",
     "hidden",
     "library",
     "compat",
     "help",
 )
-ROMAN: Final[tuple[str, ...]] = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII")
+ROMAN: Final[tuple[str, ...]] = ("I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX")
 WORLD_TYPES: Final[tuple[str, ...]] = (
     "supercontinent",
     "continents",
@@ -559,6 +560,8 @@ PICTURES: Final[dict[str, Picture]] = {
     ),
     "covered": Picture("covered", "02-lobby-terra-incognita.png", (0, 0, 2520, 1260), (640, 1100)),
     "shown": Picture("shown", "05-native-realms.png", (520, 60, 2560, 1080), (640, 1100)),
+    "editor-land": Picture("editor-land", "../09-land-editor.png", (0, 0, 1600, 1000), (640, 1600)),
+    "editor-edit": Picture("editor-edit", "../10-edit-tab.png", (0, 0, 1600, 1000), (640, 1600)),
 }
 # One screenshot of a world per type, the one that shows its name best. Every frame is cut to the
 # same square of the New World's canvas, so the types compare at a glance.
@@ -840,6 +843,21 @@ def section_settings(page: Page) -> str:
     )
 
 
+def section_editor(page: Page) -> str:
+    figures = "".join(
+        f'<figure class="shot">{picture_html(f"editor-{kind}", page.plain(f"editor.{kind}"), "(min-width: 900px) 460px, 100vw")}'
+        f"<figcaption>{page.t(f'editor.{kind}')}</figcaption></figure>"
+        for kind in ("land", "edit")
+    )
+    return (
+        '<section id="editor" class="sec">'
+        f"{section_head(page, 'editor', 'editor.title', 'editor.lead')}"
+        f'<div class="pair">{figures}</div>'
+        f"{legend(page, 'editor', ('paint', 'layers', 'start', 'terrain', 'finished', 'names'))}"
+        "</section>"
+    )
+
+
 def section_hidden(page: Page) -> str:
     covered = picture_html(
         "covered", page.plain("hidden.covered"), "(min-width: 900px) 460px, 100vw"
@@ -992,6 +1010,7 @@ def render_page(page: Page, css: str, js: str) -> str:
             section_rules(page),
             section_types(page),
             section_settings(page),
+            section_editor(page),
             section_hidden(page),
             section_library(page),
             section_compat(page),

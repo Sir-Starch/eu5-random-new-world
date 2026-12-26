@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · プレイヤーガイド"
@@ -13,6 +13,7 @@ start = "最初のワールド"
 rules = "遊ぶ前に"
 types = "ワールドの種類"
 settings = "設定"
+editor = "エディター"
 hidden = "隠された地図"
 library = "あなたのワールド"
 compat = "互換性"
@@ -82,6 +83,24 @@ past_title = "過去を読む"
 past_text = "{ui:reveal_world}を押して地図を開き、場所をクリックします。そのカードには{ui:history.tab_place}、{ui:history.tab_society}、{ui:history.chronicle}、{ui:history.tab_relations}のタブがあり、1337年におけるその国の政府と社会的価値、そこに至った出来事、初日の他国への好感度が分かります。"
 resources_title = "資源"
 resources_text = "{ui:new_tab.advanced}では資源ごとに出現頻度を設定できます。1×は基本ゲームと同じ、0はその資源をなくします。ある資源を増やすと、ほかの資源に回る場所は減ります。どこに何が出るかは、引き続き気候と地形が決めます。"
+
+[editor]
+title = "エディター"
+lead = "新大陸を自分で描き、完成した世界を手直しできます。{ui:editor.open}で開きます。画像ソフトは要りません。"
+paint_title = "陸地と地形"
+paint_text = "海、陸、山、高地、低地、湖、通行できない荒地を、ブラシ、消しゴム、塗りつぶし、線、図形で描けます。"
+layers_title = "レイヤー"
+layers_text = "陸塊の移動、拡大縮小、非表示、統合、並べ替えができます。どの操作も元に戻せます。"
+start_title = "出発点"
+start_text = "用意された陸地、ゲームのアメリカ大陸、ウェスタロス、タムリエル、カリムドア、アンサロン、下書きの大陸、手持ちの画像、自動生成のファンタジー大陸から始められます。"
+terrain_title = "地形をワンクリック"
+terrain_text = "{ui:editor.decorate}は平地に山脈、高地、低地、湖を描き、自分で塗った部分は変えません。"
+finished_title = "完成した世界の編集"
+finished_text = "{ui:tab.edit}タブで、ロケーションに原材料を塗り、同じ陸地のままロケーション、プロヴィンス、エリア、地域の名前を変えられます。"
+names_title = "自分の名前"
+names_text = "{ui:customs.title}を使うと、民族はまずあなたのリストから名前を選びます。"
+land = "陸地エディター"
+edit = "編集タブ"
 
 [hidden]
 title = "驚きを取っておく"

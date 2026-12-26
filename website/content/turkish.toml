@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · Oyuncu rehberi"
@@ -13,6 +13,7 @@ start = "İlk dünya"
 rules = "Oynamadan önce"
 types = "Dünya türleri"
 settings = "Ayarlar"
+editor = "Düzenleyici"
 hidden = "Gizli harita"
 library = "Dünyalarınız"
 compat = "Uyumluluk"
@@ -82,6 +83,24 @@ past_title = "Geçmişi okuyun"
 past_text = "{ui:reveal_world} düğmesine basın, bir harita açın ve bir yere tıklayın. Kartında {ui:history.tab_place}, {ui:history.tab_society}, {ui:history.chronicle} ve {ui:history.tab_relations} sekmeleri bulunur: ülkenin 1337’deki hükûmeti ve toplumsal değerleri, onu biçimlendiren olaylar ve ilk gün diğer ülkelere karşı görüşü."
 resources_title = "Kaynaklar"
 resources_text = "{ui:new_tab.advanced} bölümünde her kaynağın kendi sıklığı vardır: 1× temel oyunla aynıdır, 0 kaynağı kaldırır. Birinden fazlası, diğerlerine daha az konum bırakır. Her birinin nerede çıkabileceğine yine iklim ve arazi karar verir."
+
+[editor]
+title = "Düzenleyici"
+lead = "Yeni Dünya’yı kendin çiz, sonra biten dünyaya ince ayar yap. {ui:editor.open} ile açılır; resim programı gerekmez."
+paint_title = "Kara ve arazi"
+paint_text = "Deniz, kara, dağlar, yaylalar, ovalar, göller ve geçilmez ıssız topraklar; fırça, silgi, dolgu, çizgi ve şekillerle."
+layers_title = "Katmanlar"
+layers_text = "Kara kütlelerini taşı, boyutlandır, gizle, birleştir ve sırala. Her değişiklik geri alınabilir."
+start_title = "Bir başlangıç"
+start_text = "Hazır karalar, oyunun Amerikaları, Westeros, Tamriel, Kalimdor, Ansalon, taslak kıtalar, kendi resmin ya da uydurulmuş bir fantastik kara kütlesi."
+terrain_title = "Tek tıkla arazi"
+terrain_text = "{ui:editor.decorate}, düz karaya sıradağlar, yaylalar, ovalar ve göller çizer ve boyadıklarına dokunmaz."
+finished_title = "Biten dünyayı düzenle"
+finished_text = "{ui:tab.edit} sekmesinde konumlara ham madde boya ve aynı kara üzerinde konum, eyalet, alan ve bölge adlarını değiştir."
+names_title = "Kendi adların"
+names_text = "{ui:customs.title} ile halklar önce senin listelerinden ad alır."
+land = "Kara düzenleyicisi"
+edit = "Düzenleme sekmesi"
 
 [hidden]
 title = "Sürprizi koruyun"

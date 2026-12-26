@@ -1,4 +1,4 @@
-source = "72e48cc4ed5e6463"
+source = "b4f42c67c5d87fac"
 
 [meta]
 title = "Random New World · Guide du joueur"
@@ -13,6 +13,7 @@ start = "Premier monde"
 rules = "Avant de jouer"
 types = "Types de monde"
 settings = "Réglages"
+editor = "Éditeur"
 hidden = "Carte cachée"
 library = "Vos mondes"
 compat = "Compatibilité"
@@ -82,6 +83,24 @@ past_title = "Lire le passé"
 past_text = "Cliquez sur {ui:reveal_world}, ouvrez une carte et cliquez sur un lieu. Sa fiche a les onglets {ui:history.tab_place}, {ui:history.tab_society}, {ui:history.chronicle} et {ui:history.tab_relations} : le gouvernement et les valeurs sociétales du pays en 1337, les événements qui l’ont façonné et son opinion des autres pays au premier jour."
 resources_title = "Ressources"
 resources_text = "Dans {ui:new_tab.advanced}, chaque ressource a sa propre fréquence : 1× correspond au jeu de base, 0 la supprime. Plus il y en a d’une, moins il reste de lieux pour les autres. Le climat et le terrain décident toujours où chacune peut apparaître."
+
+[editor]
+title = "L’éditeur"
+lead = "Dessinez vous-même le Nouveau Monde, puis peaufinez le monde terminé. Il s’ouvre avec {ui:editor.open} ; aucun logiciel d’image n’est nécessaire."
+paint_title = "Terres et relief"
+paint_text = "Mer, terre, montagnes, hautes terres, basses terres, lacs et terres désolées infranchissables, au pinceau, à la gomme, au remplissage, en lignes et en formes."
+layers_title = "Des calques"
+layers_text = "Déplacez, redimensionnez, masquez, fusionnez et réordonnez les masses de terre. Chaque changement peut être annulé."
+start_title = "Un point de départ"
+start_text = "Terres prêtes à l’emploi, les Amériques du jeu, Westeros, Tamriel, Kalimdor, Ansalon, continents esquissés, votre image ou une masse fantasy inventée."
+terrain_title = "Le relief en un clic"
+terrain_text = "{ui:editor.decorate} dessine chaînes de montagnes, hautes terres, basses terres et lacs sur la terre nue sans toucher à votre peinture."
+finished_title = "Retoucher un monde terminé"
+finished_text = "Dans l’onglet {ui:tab.edit}, peignez des matières premières sur les lieux et renommez lieux, provinces, zones et régions sur la même terre."
+names_title = "Vos propres noms"
+names_text = "Avec {ui:customs.title}, les peuples puisent d’abord dans vos listes."
+land = "Éditeur de terres"
+edit = "Onglet de modification"
 
 [hidden]
 title = "Gardez la surprise"
