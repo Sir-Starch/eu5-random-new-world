@@ -845,8 +845,17 @@ def section_settings(page: Page) -> str:
 
 def section_editor(page: Page) -> str:
     figures = "".join(
-        f'<figure class="shot">{picture_html(f"editor-{kind}", page.plain(f"editor.{kind}"), "(min-width: 900px) 460px, 100vw")}'
-        f"<figcaption>{page.t(f'editor.{kind}')}</figcaption></figure>"
+        "".join(
+            (
+                '<figure class="shot">',
+                picture_html(
+                    f"editor-{kind}",
+                    page.plain(f"editor.{kind}"),
+                    "(min-width: 900px) 460px, 100vw",
+                ),
+                f"<figcaption>{page.t(f'editor.{kind}')}</figcaption></figure>",
+            )
+        )
         for kind in ("land", "edit")
     )
     return (
