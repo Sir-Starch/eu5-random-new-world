@@ -71,6 +71,13 @@ public AppImage's digest `6bcf6e64…`, which the tagged run's recipe would not.
 deployed to `rnw.sirstarch.com` with Wrangler from the committed `website/public/`; the English, Russian and
 Japanese pages show 1.4.1, an unknown path returns the 404 page and the security headers are present. [V-EXEC]
 
+[RNW 1.4.2](https://github.com/Sir-Starch/eu5-random-new-world/releases/tag/v1.4.2)
+(epoch 67, EU5 1.4.\* / latest verified 1.4.10, Steam build 27086590) was published on 2026-12-26 from tag `v1.4.2` at
+`8cbfab4de3f6892a407fcbc8ae262579ed331dfa`. Assets come from the candidate run `51887350856`; the AppImage was
+built from the same commit on the maintainer's machine. The release builds are pinned to Rust 1.100.1: the
+Windows `_native.pyd` built by 1.101.0 faulted on import in `windows-test` and under Wine. Hashes, scan reports
+and the Trapmine review are in the [release notes](releases/1.4.2.md). [V-EXEC]
+
 | Field | Stable value |
 |---|---|
 | Public name | Random New World (RNW) |
