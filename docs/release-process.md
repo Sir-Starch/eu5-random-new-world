@@ -126,7 +126,7 @@ Agents must not launch or control EU5 to publish or test.
 2. Inspect the archives and self-test results. Record exact source/run identities
    and SHA-256. Never infer which build an arbitrary same-version file came from.
 3. After acceptance, tag the reviewed clean commit. Push the stable tag once and
-   verify the tagged workflow. It builds native archives, the AppImage and AUR recipe,
+   verify the tagged workflow. It builds native archives,
    the Windows standalone and Workshop/Proton layouts, and a Python source distribution.
    Publication is a separate step. A failed frozen release is fixed under another version.
 4. Audit the downloaded archives against one `SHA256SUMS` file. The assets are the
@@ -157,59 +157,37 @@ released binaries, moving the tag, changing the version or rescanning them.
 
 ## Native Linux distribution
 
-The 1.4.0 workflow builds `RandomNewWorld-<version>-x86_64.AppImage` on Ubuntu 22.04
-(glibc 2.35). The AppImage includes Python, the generator's native extension, Qt,
-GTK/WebKitGTK 4.1 and its subprocesses, and software rendering. A static type-2 runtime
-mounts the image with FUSE when available and extracts into a private temporary directory
-otherwise. The host supplies the Linux kernel, glibc and the graphical session. The Tauri
-subprocess sandbox needs a host policy that permits user namespaces. Support is scoped to
-x86-64 glibc desktops. The existing Linux tarball remains the system-WebKitGTK build.
+`RandomNewWorld-<version>-x86_64.AppImage` is built on the maintainer's machine, not on GitHub
+(since 1.4.2), in an Ubuntu 22.04 container to keep the glibc 2.35 baseline. It includes Python,
+the generator's native extension, Qt, GTK/WebKitGTK 4.1 and its subprocesses, and software
+rendering. A static type-2 runtime mounts the image with FUSE when available and extracts into a
+private temporary directory otherwise. The host supplies the Linux kernel, glibc and the
+graphical session. The Tauri subprocess sandbox needs a host policy that permits user
+namespaces. Support is scoped to x86-64 glibc desktops. The existing Linux tarball remains the
+system-WebKitGTK build and still comes from the release workflow.
 
-For a local candidate on Ubuntu 22.04, install the build dependencies with
-[`build-dependencies.sh`](../packaging/linux/build-dependencies.sh) and build the usual
-`dist/RandomNewWorld` folder. Build the patched WebKitGTK under `build/portable-webkit` with
-[`build-webkit.sh`](../packaging/linux/build-webkit.sh). Fetch appimagetool and build the
-static runtime in the Alpine build container, using the exact invocation and inputs in
-[the release workflow](../.github/workflows/release.yml). Then run the AppImage and AUR
-packaging steps from that workflow. It verifies both application windows and the CLI, including
-rendered Tauri content and its WebKit subprocess on clean Ubuntu and Debian test environments
-without system WebKitGTK, Qt or FUSE. The Arch job builds and installs the AUR package and runs
-the same check in headless Weston over Wayland.
+From a clean checkout of the release commit, with `podman`:
 
-The patched WebKitGTK takes about 3.7 hours to build, so the workflow caches it
-(`.github/actions/webkit`). The cache key is the Ubuntu **source version** of `libwebkit2gtk-4.1-0`
-plus the hashes of `build-webkit.sh` and `webkit-relocation.patch`; a release rebuilds WebKitGTK
-only when Ubuntu ships a new WebKitGTK source or the recipe changes. `build-webkit.sh` records the
-source version in the install, and `release.py appimage` refuses an install that does not match the
-host's package, so a stale restore cannot be attributed to the wrong source archive. [V-EXEC
-2026-12-15] The earlier key hashed every installed package after `apt-get upgrade`. The
-1.4.0 candidate, the 1.4.0 tagged run and the 1.4.1 candidate built the same WebKitGTK source
-(2.50.4-0ubuntu0.22.04.1) and each got a different key, so every one rebuilt it (3.7–3.9 hours).
-Two GitHub rules shape the rest: a tag can read only caches saved on `main` or on that tag, and a
-cache that nobody has used for 7 days is removed. `.github/workflows/webkit-cache.yml` therefore
-restores the cache on `main` every third day and builds it when a new WebKitGTK source appears, so
-a release finds it. Before tagging, check with `gh cache list` that a `webkit-ubuntu-22.04-<source
-version>-…` cache exists for the current Ubuntu version (`apt-cache policy libwebkit2gtk-4.1-0`).
+```sh
+packaging/linux/build-appimage-local.sh vX.Y.Z path/to/previous-release.AppImage
+```
 
-[V-EXEC 2026-12-06] The 1.4.0 development AppImage built with WebKitGTK 2.50.4
-passed the CLI, the classic Qt self-test and the rendered Tauri check on clean Ubuntu 22.04
-and Debian 12 (X11). The AUR recipe built and installed that same payload on Arch Linux
-and passed those checks on Wayland, including the bundled fonts in the window decoration.
+It builds the AppImage, the AUR recipe and both runtime source archives into `dist/`, and runs
+the self-tests on clean Ubuntu 22.04, Debian 12 and Arch Linux containers. The patched WebKitGTK
+files are taken unchanged from the previous release's AppImage, so nothing is compiled. The
+script stops if Ubuntu has shipped another WebKitGTK source since; pass an empty string instead
+of the AppImage once to compile it with `build-webkit.sh`.
 
-For publication, attach the AppImage and both matching runtime source archives from the
-**tagged** run and include their hashes in the consolidated `SHA256SUMS`. The Ubuntu archive
-contains the corresponding sources named in the payload's `licenses/linux/ubuntu-packages.tsv`.
-The type-2 runtime archive includes the runtime source, static FUSE and SquashFS dependencies,
-build recipe, and the Alpine build packages' versions. Audit the AppImage by extracting it to a
-scratch directory with `--appimage-extract` and checking `squashfs-root/` with
-`packaging/allowlist.py`.
+Attach the AppImage and both runtime source archives and include their hashes in the
+consolidated `SHA256SUMS`. The Ubuntu archive contains the corresponding sources named in the
+payload's `licenses/linux/ubuntu-packages.tsv`; the type-2 runtime archive includes the runtime
+source, static FUSE and SquashFS dependencies, build recipe, and the Alpine build packages'
+versions. Audit the AppImage by extracting it to a scratch directory with `--appimage-extract`
+and checking `squashfs-root/` with `packaging/allowlist.py`.
 
-After verifying the public AppImage's SHA-256, use the `RandomNewWorld-AUR` artifact of the
-run whose AppImage was published (the tagged run, or the candidate run when its assets were
-published, as for 1.4.0 and 1.4.1); its `sha256sums` must equal the public AppImage's digest.
-It contains `PKGBUILD` and `.SRCINFO` for `eu5-random-new-world-bin`. The recipe
-checks the GitHub asset's digest and extracts it at package build time, then installs the
-extracted runtime and desktop entry. The AUR upload requires separate authorization.
+After verifying the public AppImage's SHA-256, `dist/RandomNewWorld-AUR.tar.gz` from the same
+build holds `PKGBUILD` and `.SRCINFO` for `eu5-random-new-world-bin`; its `sha256sums` must equal
+the public AppImage's digest. The AUR upload requires separate authorization.
 
 ## Workshop page and updates
 
