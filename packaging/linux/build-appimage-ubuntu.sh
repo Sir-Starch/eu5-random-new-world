@@ -4,6 +4,9 @@ set -euo pipefail
 cd /rnw
 apt-get update
 apt-get upgrade -y
+# sudo drops the environment, and tzdata would then stop to ask for a time zone.
+mkdir -p /etc/sudoers.d
+echo 'Defaults env_keep += "DEBIAN_FRONTEND"' > /etc/sudoers.d/noninteractive
 apt-get install -y --no-install-recommends sudo software-properties-common curl ca-certificates \
     xz-utils git build-essential binutils file patchelf dpkg-dev gcc-12 g++-12
 packaging/linux/build-dependencies.sh
