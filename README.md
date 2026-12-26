@@ -33,6 +33,30 @@ Installed RNW mods with a valid world code are detected automatically in the gen
 Read [Known limitations](docs/known-limitations.md) before playing: supported game
 build, save and mod compatibility, generation requirements and known visual issues.
 
+## Land & World Editor
+
+Draw the New World yourself, then fine-tune the finished one. The editor is built into the
+generator; no image tools are needed.
+
+<a href="docs/images/09-land-editor.png"><img src="docs/images/09-land-editor.png" alt="Land editor with a fantasy landmass, mountain ranges, lakes, a painted wasteland and layers" width="100%"></a>
+
+- **Paint land and terrain:** sea, land, mountains, highlands, lowlands, lakes and impassable
+  wastelands, with brush, eraser, fill, line and shapes.
+- **Work in layers:** move, resize, hide, merge and reorder landmasses, with undo.
+- **Start from something:** ready-made lands, the vanilla Americas, Westeros, Tamriel, Kalimdor,
+  Ansalon, sketched continents, a picture of your own or an invented fantasy landmass.
+- **Add terrain in one click:** mountain chains, highlands, lowlands and lakes on your coasts.
+- **Three continents:** America, Africa and Oceania each have their own drawing, checked as you paint.
+
+<a href="docs/images/10-edit-tab.png"><img src="docs/images/10-edit-tab.png" alt="Edit tab painting raw materials onto a finished world, with the list of pending changes" width="100%"></a>
+
+- **Edit a finished world:** paint raw materials onto locations and rename locations, provinces,
+  areas and regions. Resource changes patch the world in seconds, on the same land.
+- **Bring your own names:** the peoples draw from your lists first.
+
+How to use it: [drawing land](docs/generator-guide.md#choose-the-land-sketches-drawing-your-own-picture) ·
+[marks and renames](docs/generator-guide.md#mark-resources-and-rename-places-on-a-finished-world).
+
 ## Features
 
 | Layer | Capabilities |
@@ -52,9 +76,9 @@ Release **1.3.0** introduced optional Africa and Oceania generation, natural was
 
 ### Generator
 
-The Tauri generator window, with its world library, map canvas, generation queue and inspector. The examples include **Supercontinent 33XV**; the last image shows the classic Qt fallback.
+The Tauri generator window, with its world library, map canvas, generation queue and inspector. The last image shows the classic Qt fallback.
 
-<p align="center"><img src="docs/images/new-ui.png" alt="Generator window with the world library, the making queue and a comparison of two worlds" width="100%"></p>
+<p align="center"><img src="docs/images/new-ui.png" alt="Land editor, Edit tab, political map and advanced settings of the generator" width="100%"></p>
 
 <table>
 <tr>
