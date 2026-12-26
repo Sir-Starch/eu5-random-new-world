@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Notes de version détaillées'''
 
 ["update.summary"]
-source = "3c6531fa10ac567f"
-text = "• Exploration : les contrées maritimes restent désormais près de leurs propres eaux, et les explorateurs ne partent plus de l’autre bout de la carte.\n• Connaissances de départ : avec une Afrique ou une Océanie générée, les pays connaissent toujours les eaux des mers qu’ils connaissaient. Le Yémen voit de nouveau la mer au large d’Aden.\n• Générez un nouveau monde pour profiter de ces corrections. Les mondes et campagnes existants ne changent pas. Vérifié sur EU5 1.4.10."
+source = "08ad1aa301ddc882"
+text = "• Afrique : les côtes près des connexions obligatoires sont de nouveau naturelles. Une partie étroite de la zone de génération ne laisse plus de péninsule aux bords rectilignes.\n• Générez un nouveau monde pour obtenir ce correctif. Les mondes et campagnes existants ne changent pas. Vérifié sur EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

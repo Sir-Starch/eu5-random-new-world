@@ -55,9 +55,9 @@ proof that its gate still makes the old bytes ([ADR 0013](adr/0013-experimental-
 epochs, the switches, the stamps and what the controller makes of the choice.
 
 The reference export compares the current epoch with `tests/golden_world.json` on
-EU5 1.4.10. The pending RNW 1.4.2 target uses epoch 67. `tests/golden_world_1.4.7.json` records an earlier epoch-64 reference on EU5
+EU5 1.4.10. RNW 1.4.2 uses epoch 67. `tests/golden_world_1.4.7.json` records an earlier epoch-64 reference on EU5
 1.4.7. The frozen
-epoch-66, epoch-65, epoch-64, epoch-63, epoch-62, epoch-61, epoch-60 and epoch-59 references are preserved in `tests/golden_world_epoch66.json`, `tests/golden_world_epoch65.json`, `tests/golden_world_epoch64.json`, `tests/golden_world_epoch63.json`,
+epoch-67, epoch-66, epoch-65, epoch-64, epoch-63, epoch-62, epoch-61, epoch-60 and epoch-59 references are preserved in `tests/golden_world_epoch67.json`, `tests/golden_world_epoch66.json`, `tests/golden_world_epoch65.json`, `tests/golden_world_epoch64.json`, `tests/golden_world_epoch63.json`,
 `tests/golden_world_epoch62.json`, `tests/golden_world_epoch61.json`, `tests/golden_world_epoch60.json` and `tests/golden_world_epoch59.json`. The layer check compares land/resources/peoples
 rerolls. They take substantially longer than synthetic tests and need the local
 game inputs; use them when those outputs are affected. Do not rewrite a frozen

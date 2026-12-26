@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## 1.4.2 — 2026-12-26
 
 - Smooth African coasts near required connections so a narrow part of the generation area
   cannot produce a straight-edged peninsula, as in the reported “Drywall Knife” south of Sardinia.

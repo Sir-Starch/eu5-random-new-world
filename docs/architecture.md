@@ -1,14 +1,14 @@
 # Current architecture
 
 RNW is an external Python/Rust generator with a desktop application: a Tauri window (Svelte/TypeScript and a Rust shell) and the classic Qt window as its fallback.
-RNW **1.4.1** targets epoch **66** (after 1.4.0 at epoch **65** and 1.3.0 at epoch **64**).
+RNW **1.4.2** targets epoch **67** (after 1.4.1 at epoch **66** and 1.4.0 at epoch **65**).
 It reads the player's EU5 installation and emits one self-contained local world
 mod. America, Africa and Oceania can be replaced independently. The rest of the
 world uses the installed map and setup, with its connections to the new regions
 resolved during export. Free-topology continent generation, native
 societies and campaign content are implemented; the early T0–T5 research matrix
 is [historical](archive/feasibility-1.4.1.md), not the current capability verdict.
-Verified release baselines and archives are indexed in the [claims ledger](research/claims-ledger.md) and [releases](releases/1.4.1.md).
+Verified release baselines and archives are indexed in the [claims ledger](research/claims-ledger.md) and [releases](releases/1.4.2.md).
 
 ## Pipeline and boundaries
 

@@ -1217,12 +1217,10 @@ STRINGS: Final[dict[str, str]] = {
     "update.heading": "Random New World has been updated to {version}.",
     "update.patch_notes": "Detailed patch notes",
     "update.summary": (
-        "• Exploration: sea areas now stay with their own water, so explorers are no "
-        "longer sent from the far side of the map.\n"
-        "• Start knowledge: with generated Africa or Oceania, countries keep knowing the "
-        "waters of the seas they knew. Yemen sees the sea off Aden again.\n"
-        "• Generate a new world to get these fixes. Existing worlds and campaigns stay as "
-        "they are. Verified on EU5 1.4.10."
+        "• Africa: coasts near required connections are smooth again. A narrow part of the "
+        "generation area no longer leaves a straight-edged peninsula.\n"
+        "• Generate a new world to get this fix. Existing worlds and campaigns stay as they "
+        "are. Verified on EU5 1.4.10."
     ),
     "panes.library": "Toggle library panel",
     "panes.inspector": "Toggle inspector panel",

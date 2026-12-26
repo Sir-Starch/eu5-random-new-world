@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Ayrıntılı yama notları'''
 
 ["update.summary"]
-source = "3c6531fa10ac567f"
-text = "• Keşif: deniz alanları artık kendi sularında kalıyor, böylece kâşifler haritanın öbür ucundan gönderilmiyor.\n• Başlangıç bilgisi: üretilmiş Afrika veya Okyanusya içeren dünyalarda ülkeler, bildikleri denizlerin sularını bilmeye devam ediyor. Yemen, Aden açıklarındaki denizi yeniden görüyor.\n• Bu düzeltmeler için yeni bir dünya üretin. Mevcut dünyalar ve seferler değişmez. EU5 1.4.10 üzerinde doğrulandı."
+source = "08ad1aa301ddc882"
+text = "• Afrika: zorunlu bağlantıların yakınındaki kıyılar yeniden doğal görünüyor. Üretim alanının dar bir bölümünde artık düz kenarlı bir yarımada kalmıyor.\n• Düzeltmeyi almak için yeni bir dünya üretin. Mevcut dünyalar ve seferler olduğu gibi kalır. EU5 1.4.10 üzerinde doğrulandı."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

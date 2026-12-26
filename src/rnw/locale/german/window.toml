@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Ausführliche Patchnotes'''
 
 ["update.summary"]
-source = "3c6531fa10ac567f"
-text = "• Entdeckungen: Seegebiete bleiben jetzt bei ihrem eigenen Wasser, sodass Entdecker nicht mehr vom anderen Ende der Karte aus losgeschickt werden.\n• Startwissen: In Welten mit generiertem Afrika oder Ozeanien kennen Länder weiterhin die Gewässer der Meere, die sie kannten. Der Jemen sieht das Meer vor Aden wieder.\n• Erzeugen Sie eine neue Welt, um die Korrekturen zu erhalten. Bestehende Welten und Kampagnen bleiben unverändert. Geprüft auf EU5 1.4.10."
+source = "08ad1aa301ddc882"
+text = "• Afrika: Küsten an erforderlichen Verbindungen verlaufen wieder natürlich. Eine schmale Stelle im Erzeugungsgebiet hinterlässt keine Halbinsel mit geraden Kanten mehr.\n• Erzeuge eine neue Welt, um die Korrektur zu erhalten. Bestehende Welten und Kampagnen bleiben unverändert. Geprüft mit EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

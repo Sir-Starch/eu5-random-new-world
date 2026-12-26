@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Notas de atualização completas'''
 
 ["update.summary"]
-source = "3c6531fa10ac567f"
-text = "• Exploração: as áreas marítimas agora ficam junto às próprias águas, então os exploradores não partem mais do outro lado do mapa.\n• Conhecimento inicial: com a África ou a Oceania geradas, os países continuam conhecendo as águas dos mares que conheciam. O Iêmen volta a ver o mar diante de Áden.\n• Gere um mundo novo para receber as correções. Mundos e campanhas existentes não mudam. Verificado no EU5 1.4.10."
+source = "08ad1aa301ddc882"
+text = "• África: as costas perto das conexões obrigatórias voltaram a ser suaves. Uma parte estreita da área de geração não deixa mais uma península de bordas retas.\n• Gere um novo mundo para receber a correção. Mundos e campanhas existentes permanecem como estão. Verificado no EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

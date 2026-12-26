@@ -3143,8 +3143,8 @@ source = "66cd1f3962a2333c"
 text = '''Szczegółowa lista zmian'''
 
 ["update.summary"]
-source = "3c6531fa10ac567f"
-text = "• Eksploracja: obszary morskie pozostają teraz przy własnych wodach, więc odkrywcy nie wyruszają już z drugiego końca mapy.\n• Wiedza startowa: w światach z wygenerowaną Afryką lub Oceanią państwa nadal znają wody mórz, które znały. Jemen znów widzi morze pod Adenem.\n• Wygeneruj nowy świat, aby otrzymać te poprawki. Istniejące światy i kampanie pozostają bez zmian. Sprawdzone na EU5 1.4.10."
+source = "08ad1aa301ddc882"
+text = "• Afryka: wybrzeża przy wymaganych połączeniach znów są naturalne. Wąski fragment obszaru generowania nie zostawia już półwyspu o prostych krawędziach.\n• Wygeneruj nowy świat, aby otrzymać poprawkę. Istniejące światy i kampanie pozostają bez zmian. Sprawdzono na EU5 1.4.10."
 
 ["panes.library"]
 source = "c5ac46db4284d33f"

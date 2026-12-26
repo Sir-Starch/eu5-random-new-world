@@ -12,7 +12,7 @@
 ![Rust core](https://img.shields.io/badge/core-Rust-B7410E.svg)
 ![EU5 1.4.*](https://img.shields.io/badge/EU5-1.4.*-8B6F47.svg)
 ![Ironman & Achievements](https://img.shields.io/badge/Ironman%20%26%20Achievements-supported-success.svg)
-![Version: 1.4.1](https://img.shields.io/badge/version-1.4.1-blue.svg)
+![Version: 1.4.2](https://img.shields.io/badge/version-1.4.2-blue.svg)
 [![Discord](https://img.shields.io/badge/Discord-join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/dnfZGzK4FQ)
 
 </div>
@@ -28,7 +28,7 @@ Installed RNW mods with a valid world code are detected automatically in the gen
 ![Random New World procedural generation showcase](docs/images/showcase/rnw_showcase_full.gif)
 
 > [!IMPORTANT]
-> **Compatibility & Versions:** Targets **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Latest stable release is **RNW 1.4.1** (epoch **66**). Most updates within the 1.4 branch work without needing a generator update. Keep each generated map and its campaign on the exact EU5 version used to generate it, and keep its world mod.
+> **Compatibility & Versions:** Targets **EU5 1.4.\*** (latest verified: **1.4.10 / Steam build 27086590**). Latest stable release is **RNW 1.4.2** (epoch **67**). Most updates within the 1.4 branch work without needing a generator update. Keep each generated map and its campaign on the exact EU5 version used to generate it, and keep its world mod.
 
 Read [Known limitations](docs/known-limitations.md) before playing: supported game
 build, save and mod compatibility, generation requirements and known visual issues.
