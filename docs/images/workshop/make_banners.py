@@ -5,13 +5,14 @@ compass node. Writes one PNG per picture into ``w/`` at the repository root, ren
 ``rsvg-convert``. The Workshop text pays for every byte of an image URL, so the path is as short
 as it can be: ``https://raw.githubusercontent.com/Sir-Starch/eu5-random-new-world/main/w/en1.png``,
 a flat folder, two-letter language code plus a one-character picture id. Steam shows pictures
-at their own size and only shrinks those wider than its 630 px column, so section banners and the
-plaque are drawn at 2x and the buttons at the size they are shown, ``BUTTON_PX``. Steam also caches every picture by its URL, so a redrawn picture needs a new id or it
+at their own size and only shrinks those wider than its 630 px column, so section banners
+are drawn at 2x and the buttons at the size they are shown, ``BUTTON_PX``. Steam also caches every picture by its URL, so a redrawn picture needs a new id or it
 keeps showing the old one (the button ids were a-f, g-j, m-p, now q-t; take the next unused character).
 
-    ids  0 divider | 1 new world | 2 peoples | 3 make it yours | 4 getting started
+    ids  8 world editor | 0 divider | 1 new world | 2 peoples | 3 make it yours | 4 getting started
          5 before you play | 6 compatibility | 7 guides and downloads
-         q guide | r get | s Discord | t GitHub | k Ko-fi plaque   (m-p, with Bugs, are retired)
+         q guide | r get | s Discord | t GitHub   (m-p, with Bugs, and k, the Ko-fi plaque, are retired;
+         make_cards.py draws the Ko-fi card)
     code en ru pt fr de es pl tr ja ko zh
 
     python docs/images/workshop/make_banners.py            # PNG into w/
@@ -59,22 +60,15 @@ def _spec(css: str, pattern: str, track: int, **extra) -> dict:
     }
 
 
-NOTE_ITALIC = {
-    **_spec("'Noto Serif', serif", "Noto Serif:italic", 0),
-    "style": "italic",
-    "weight": 400,
-}
 LATIN = {
     **_spec("Cinzel, 'Noto Serif', serif", "Cinzel:bold", 7),
     "axes": [700],
-    "note": NOTE_ITALIC,
 }
-CYRILLIC = {**_spec("'Noto Serif', serif", "Noto Serif:bold", 5), "note": NOTE_ITALIC}
+CYRILLIC = _spec("'Noto Serif', serif", "Noto Serif:bold", 5)
 
 
 def _cjk(family: str) -> dict:
-    note = {**_spec(f"'{family}', serif", f"{family}:medium", 0), "style": "normal", "weight": 500}
-    return {**_spec(f"'{family}', serif", f"{family}:bold", 4), "note": note}
+    return _spec(f"'{family}', serif", f"{family}:bold", 4)
 
 
 FONTS = {
@@ -223,10 +217,6 @@ def icon_github(c):
     return brand(GITHUB_PATH, c, 36)
 
 
-def icon_kofi(c):
-    return brand(KOFI_PATH, c, 38)
-
-
 def icon_discord(c):
     return brand(DISCORD_PATH, c, 38)
 
@@ -244,6 +234,13 @@ def icon_sliders(c):
         f'<g fill="none" stroke="{c}" stroke-width="2.4" stroke-linecap="round">'
         '<path d="M -16 -9 H 16 M -16 0 H 16 M -16 9 H 16"/></g>'
         f'<g fill="{c}" stroke="none"><circle cx="-7" cy="-9" r="4"/><circle cx="8" cy="0" r="4"/><circle cx="-3" cy="9" r="4"/></g>'
+    )
+
+
+def icon_quill(c):
+    return (
+        f'<g fill="none" stroke="{c}" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">'
+        '<path d="M 15 -16 C -2 -14 -9 -4 -11 11 M 15 -16 C 15 -3 6 4 -9 5 M -14 16 H 6"/></g>'
     )
 
 
@@ -266,11 +263,11 @@ ICONS = {
     "code": icon_code,
     "heart": icon_heart,
     "github": icon_github,
-    "kofi": icon_kofi,
     "discord": icon_discord,
     "sun": icon_sun,
     "sliders": icon_sliders,
     "link": icon_link,
+    "quill": icon_quill,
 }
 
 
@@ -357,75 +354,6 @@ def button(label: str, icon: str, font_spec: dict, size: int) -> str:
 """
 
 
-def plaque(eyebrow: str, big: str, note: str, font_spec: dict, w: int = 1260, h: int = 250) -> str:
-    """Large Ko-fi call to action: parchment like the buttons, rhumb lines fanning from the mark.
-
-    Three tiers in one voice: a question, the ask, a thank-you in italic. An arrow points at the mark.
-    """
-    ch, m = 14, 9
-    outer = f"M {ch},0 H {w - ch} L {w},{ch} V {h - ch} L {w - ch},{h} H {ch} L 0,{h - ch} V {ch} Z"
-    inner = (
-        f"M {ch + m},{m} H {w - ch - m} L {w - m},{ch + m} V {h - ch - m} "
-        f"L {w - ch - m},{h - m} H {ch + m} L {m},{h - ch - m} V {ch + m} Z"
-    )
-    mx, my = w - 150, h / 2
-    room = mx - 292  # left margin, medallion, arrow and a clear gap before it
-    s0, t0 = fit(eyebrow, 26, font_spec["track"] - 1, room, font_spec, floor=18)
-    s1, t1 = fit(big, 56, font_spec["track"] - 1, room, font_spec)
-    nf = font_spec["note"]
-    s2, _ = fit(note, 32, 0, room, nf, floor=18)
-    lines = [note]
-    if s2 < MIN_NOTE_SIZE and " " in note:  # too long for one readable line: balance it over two
-        words = note.split(" ")
-        _, cut = min(
-            (
-                max(
-                    text_width(" ".join(words[:i]), 30, 0, nf),
-                    text_width(" ".join(words[i:]), 30, 0, nf),
-                ),
-                i,
-            )
-            for i in range(1, len(words))
-        )
-        lines = [" ".join(words[:cut]), " ".join(words[cut:])]
-        s2 = fit(max(lines, key=lambda t: text_width(t, 30, 0, nf)), 30, 0, room, nf, floor=18)[0]
-    lift = (len(lines) - 1) * 19  # two lines push the whole block up to stay centred
-    note_svg = "".join(
-        f'<text x="86" y="{my + 68 - lift + k * 38:.0f}" font-family="{nf["css"]}" font-style="{nf["style"]}" '
-        f'font-weight="{nf["weight"]}" font-size="{s2}" fill="{INK}" opacity="0.88">{t}</text>'
-        for k, t in enumerate(lines)
-    )
-    rays = "".join(
-        f'<line x1="{mx}" y1="{my}" x2="{mx + math.cos(a) * 3000:.1f}" y2="{my + math.sin(a) * 3000:.1f}"/>'
-        for a in (2 * math.pi * i / 32 for i in range(32))
-    )
-    ax = mx - 76 - 78
-    return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
-<title>{big}</title>
-<defs>
- <linearGradient id="p" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e3d2ad"/><stop offset="1" stop-color="{PAPER_DEEP}"/></linearGradient>
- <clipPath id="cut"><path d="{outer}"/></clipPath>
-</defs>
-<path d="{outer}" fill="url(#p)"/>
-<g clip-path="url(#cut)"><g stroke="{INK}" stroke-width="1.4" opacity="0.1">{rays}</g></g>
-<path d="{outer}" fill="none" stroke="{FOG_DEEP}" stroke-width="4"/>
-<path d="{inner}" fill="none" stroke="{INK}" stroke-width="1.8" opacity="0.55"/>
-<circle cx="{mx}" cy="{my}" r="76" fill="{FOG_DEEP}"/>
-<circle cx="{mx}" cy="{my}" r="76" fill="none" stroke="{GOLD}" stroke-width="2" opacity="0.7"/>
-<circle cx="{mx}" cy="{my}" r="66" fill="none" stroke="{GOLD}" stroke-width="1.2" opacity="0.35"/>
-<g transform="translate({mx} {my})">{brand(KOFI_PATH, KOFI_RED, 92)}</g>
-<g font-family="{font_spec["css"]}" font-weight="700" fill="{INK}">
- <text x="84" y="{my - 58 - lift:.0f}" font-size="{s0}" letter-spacing="{t0:.1f}" opacity="0.7">{eyebrow}</text>
- <text x="84" y="{my + 8 - lift:.0f}" font-size="{s1}" letter-spacing="{t1:.1f}">{big}</text>
-</g>
-{note_svg}
-<g fill="none" stroke="{KOFI_RED}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
- <path d="M {ax - 26:.0f},{my:.0f} H {ax + 26:.0f} M {ax + 12:.0f},{my - 14:.0f} L {ax + 26:.0f},{my:.0f} L {ax + 12:.0f},{my + 14:.0f}"/>
-</g>
-</svg>
-"""
-
-
 def divider(w: int = 1260, h: int = 36) -> str:
     cx, cy = w / 2, h / 2
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}">
@@ -441,196 +369,156 @@ def divider(w: int = 1260, h: int = 36) -> str:
 """
 
 
-SECTION_ICONS = ["globe", "sun", "sliders", "compass", "anchor", "link", "chart"]
-SECTION_NAMES = ["world", "peoples", "custom", "start", "before", "compat", "links"]
+SECTION_ICONS = ["globe", "sun", "sliders", "compass", "anchor", "link", "chart", "quill"]
+SECTION_NAMES = ["world", "peoples", "custom", "start", "before", "compat", "links", "editor"]
 BUTTON_ICONS = ["chart", "download", "discord", "github"]
 BUTTON_NAMES = ["guide", "issues", "downloads", "bugs", "github"]
-# Per language: seven section titles, four button labels, Ko-fi (question, ask, thank-you).
+# Per language: eight section titles and four button labels.
 # Section 1, 4, 5 and 7 follow the headings of docs/workshop/<language>.bbcode. Latin and Cyrillic
 # titles are set in capitals by ``caps``; CJK has no case.
 TEXT = {
     "english": {
         "sections": [
-            "A new world to explore",
+            "World types",
             "Peoples of the new world",
             "Make it yours",
             "Getting started",
             "Before you play",
             "Compatibility",
             "Guides & downloads",
+            "World editor",
         ],
         "buttons": ["Guide", "Get", "DISCORD", "GITHUB"],
-        "kofi": (
-            "Enjoying RNW?",
-            "Buy the author a coffee",
-            "RNW stays free. Your support helps it keep growing. Thank you!",
-        ),
     },
     "russian": {
         "sections": [
-            "Новый мир для исследования",
+            "Какие бывают миры",
             "Народы Нового Света",
             "Настройте под себя",
             "Как начать",
             "Перед игрой",
             "Совместимость",
             "Руководства и загрузки",
+            "Редактор мира",
         ],
         "buttons": ["Гайд", "Скачать", "DISCORD", "GITHUB"],
-        "kofi": (
-            "Нравится RNW?",
-            "Угостите автора кофе",
-            "RNW бесплатен. Ваша поддержка помогает ему расти. Спасибо!",
-        ),
     },
     "braz_por": {
         "sections": [
-            "Um novo mundo para explorar",
+            "Tipos de mundo",
             "Povos do Novo Mundo",
             "Do seu jeito",
             "Como começar",
             "Antes de jogar",
             "Compatibilidade",
             "Guias e downloads",
+            "Editor de mundos",
         ],
         "buttons": ["Guia", "Baixar", "DISCORD", "GITHUB"],
-        "kofi": (
-            "Gostando do RNW?",
-            "Um café para o autor",
-            "O RNW segue gratuito. Seu apoio ajuda a crescer. Agradeço!",
-        ),
     },
     "french": {
         "sections": [
-            "Un nouveau monde à explorer",
+            "Types de monde",
             "Peuples du Nouveau Monde",
             "Un monde à votre goût",
             "Bien démarrer",
             "Avant de jouer",
             "Compatibilité",
             "Guides et téléchargements",
+            "Éditeur de monde",
         ],
         "buttons": ["Guide", "Obtenir", "DISCORD", "GITHUB"],
-        "kofi": (
-            "Vous aimez RNW ?",
-            "Un café pour l’auteur",
-            "RNW reste gratuit. Votre soutien l’aide à grandir. Merci !",
-        ),
     },
     "german": {
         "sections": [
-            "Eine neue Welt entdecken",
+            "Weltarten",
             "Völker der Neuen Welt",
-            "Eure Welt",
-            "So startet ihr",
+            "Deine Welt",
+            "So startest du",
             "Vor dem Spielen",
             "Kompatibilität",
             "Anleitungen und Downloads",
+            "Welteditor",
         ],
         "buttons": ["Guide", "Laden", "DISCORD", "GITHUB"],
-        "kofi": (
-            "Gefällt euch RNW?",
-            "Ein Kaffee für den Autor",
-            "RNW bleibt kostenlos. Eure Hilfe lässt es wachsen. Danke!",
-        ),
     },
     "spanish": {
         "sections": [
-            "Un nuevo mundo por descubrir",
+            "Tipos de mundo",
             "Pueblos del Nuevo Mundo",
             "A tu gusto",
             "Cómo empezar",
             "Antes de jugar",
             "Compatibilidad",
             "Guías y descargas",
+            "Editor de mundos",
         ],
         "buttons": ["Guía", "Obtener", "DISCORD", "GITHUB"],
-        "kofi": (
-            "¿Te gusta RNW?",
-            "Un café para el autor",
-            "RNW sigue siendo gratis. Tu apoyo ayuda a que siga creciendo. ¡Gracias!",
-        ),
     },
     "polish": {
         "sections": [
-            "Nowy świat do odkrycia",
+            "Rodzaje światów",
             "Ludy Nowego Świata",
             "Świat po twojemu",
             "Jak zacząć",
             "Przed grą",
             "Zgodność",
             "Poradniki i pliki",
+            "Edytor świata",
         ],
         "buttons": ["Pomoc", "Pobierz", "DISCORD", "GITHUB"],
-        "kofi": (
-            "Podoba ci się RNW?",
-            "Postaw autorowi kawę",
-            "RNW pozostaje darmowy. Twoje wsparcie pomaga mu się rozwijać. Dziękuję!",
-        ),
     },
     "turkish": {
         "sections": [
-            "Keşfedilecek yeni bir dünya",
+            "Dünya türleri",
             "Yeni Dünya’nın halkları",
             "Size özel dünya",
             "Nasıl başlanır",
             "Oynamadan önce",
             "Uyumluluk",
             "Rehberler ve indirmeler",
+            "Dünya düzenleyicisi",
         ],
         "buttons": ["Rehber", "İndir", "DISCORD", "GITHUB"],
-        "kofi": (
-            "RNW’yi beğendiniz mi?",
-            "Yazara bir kahve ısmarlayın",
-            "RNW ücretsiz kalacak. Desteğiniz büyümesine yardım eder. Teşekkürler!",
-        ),
     },
     "japanese": {
         "sections": [
-            "新たな世界を探検",
-            "新世界の人々",
+            "ワールドの種類",
+            "新大陸の人々",
             "自分好みの世界",
             "始め方",
             "プレイ前に",
             "互換性",
             "ガイドとダウンロード",
+            "ワールドエディター",
         ],
         "buttons": ["ガイド", "ダウンロード", "DISCORD", "GITHUB"],
-        "kofi": (
-            "RNWを楽しんでいますか？",
-            "作者にコーヒーを一杯",
-            "RNWは無料です。応援が成長の力になります。ありがとう！",
-        ),
     },
     "korean": {
         "sections": [
-            "탐험할 새로운 세계",
-            "신세계의 민족",
+            "월드 종류",
+            "신대륙의 민족",
             "나만의 세계",
             "시작 방법",
             "플레이 전 안내",
             "호환성",
             "가이드 및 다운로드",
+            "월드 편집기",
         ],
         "buttons": ["가이드", "다운로드", "DISCORD", "GITHUB"],
-        "kofi": (
-            "RNW가 마음에 드시나요?",
-            "제작자에게 커피 한 잔을",
-            "RNW는 계속 무료입니다. 응원이 큰 힘이 됩니다. 감사합니다!",
-        ),
     },
     "simp_chinese": {
         "sections": [
-            "探索全新世界",
-            "新世界的族群",
+            "世界类型",
+            "新大陆的民族",
             "定制你的世界",
             "如何开始",
             "游玩前须知",
             "兼容性",
             "指南与下载",
+            "世界编辑器",
         ],
         "buttons": ["指南", "下载", "DISCORD", "GITHUB"],
-        "kofi": ("喜欢 RNW 吗？", "请作者喝杯咖啡", "RNW 将继续免费。你的支持让它不断成长，谢谢！"),
     },
 }
 CJK = {"japanese", "korean", "simp_chinese"}
@@ -645,17 +533,19 @@ def caps(lang: str, text: str) -> str:
     return text.upper()
 
 
-MIN_NOTE_SIZE = 26  # below this the thank-you wraps onto two lines
-KOFI_RED = "#ff5e5b"
-
-
 CODES = {
     "english": "en", "russian": "ru", "braz_por": "pt", "french": "fr", "german": "de",
     "spanish": "es", "polish": "pl", "turkish": "tr", "japanese": "ja", "korean": "ko",
     "simp_chinese": "zh",
 }  # fmt: skip
-SECTION_IDS = "1234567"
+SECTION_IDS = "12345678"
 BUTTON_IDS = "qrst"
+# Pictures redrawn after they were published, under a new name (Steam caches by URL).
+REVISED = {
+    stem: f"{stem}b"
+    for stem in [f"{code}{pid}" for code in CODES.values() for pid in "1"]
+    + ["de3", "de4", "ja2", "ko2", "zh2"]
+}
 BUTTON_PX = 148  # shown at their own size: four in a row fit Steam's column
 
 
@@ -664,23 +554,27 @@ def main(out: Path, svg_dir: Path | None) -> None:
 
     out.mkdir(parents=True, exist_ok=True)
     for stale in out.glob("??[0-9a-z].png"):
-        stale.unlink()
+        # Pages published before the revision still show the old one, and the old Ko-fi banner
+        # ("k", now a card of make_cards.py).
+        if stale.stem not in REVISED and stale.stem[2] != "k":
+            stale.unlink()
     if svg_dir:
         svg_dir.mkdir(parents=True, exist_ok=True)
 
     def save(code: str, pid: str, svg: str, width: int | None = None) -> None:
+        stem = REVISED.get(f"{code}{pid}", f"{code}{pid}")
         subprocess.run(
             [
                 "rsvg-convert",
                 *(["-w", str(width)] if width else []),
                 "-o",
-                str(out / f"{code}{pid}.png"),
+                str(out / f"{stem}.png"),
             ],
             input=svg.encode(),
             check=True,
         )
         if svg_dir:
-            (svg_dir / f"{code}{pid}.svg").write_text(svg, encoding="utf-8")
+            (svg_dir / f"{stem}.svg").write_text(svg, encoding="utf-8")
 
     for lang, deck in TEXT.items():
         code, spec = CODES[lang], FONTS[lang]
@@ -693,12 +587,6 @@ def main(out: Path, svg_dir: Path | None) -> None:
         size = min(button_size(t, face) for t, face in zip(labels, faces, strict=True))
         for pid, label, face, icon in zip(BUTTON_IDS, labels, faces, BUTTON_ICONS, strict=True):
             save(code, pid, button(label, icon, face, size), BUTTON_PX)
-        eyebrow, big, note = deck["kofi"]
-        save(
-            code,
-            "k",
-            plaque(escape(caps(lang, eyebrow)), escape(caps(lang, big)), escape(note), spec),
-        )
         save(code, "0", divider())
 
 

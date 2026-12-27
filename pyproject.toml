@@ -102,6 +102,10 @@ max-complexity = 12
 "docs/images/workshop/make_banners.py" = [
   "E501", "ANN", "RUF001", "PLR0913", "PLR0917", "S603", "S607", "PLC0415", "INP001",
 ]
+# The Workshop cards, run by path beside make_banners.py: HTML templates and copy in every script.
+"docs/images/workshop/make_cards.py" = [
+  "E501", "RUF001", "PLR2004", "S310", "S603", "S607", "INP001",
+]
 # The website generator, run by path: procedural chart drawing with literal geometry and seeded
 # (not secret) randomness, copy in every script of the game's languages, and git/fc-match calls.
 "website/sitegen.py" = [

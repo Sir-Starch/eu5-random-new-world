@@ -24,6 +24,9 @@ TAGS = (
 TAG = re.compile(rf"\[{TAGS}(?:=[^\]]*)?\]")
 # Our notes for whoever uploads, in brackets like a tag; they stay English and are removed.
 NOTE = re.compile(rf"\[(?!{TAGS}[\]=])[^\]]+\]")
+PICTURE = re.compile(
+    r"\[img\]https://raw\.githubusercontent\.com/[^/]+/[^/]+/main/([^\[]+)\[/img\]"
+)
 # Steam's limit for a Workshop description: 8000 bytes of UTF-8 with the closing NUL, so
 # Cyrillic, Greek or CJK text holds far fewer characters than English.
 LIMIT = 8000
@@ -43,6 +46,15 @@ def _translation(language: str) -> tuple[str, str]:
 
 def _published(text: str) -> str:
     return NOTE.sub("", text)
+
+
+def test_every_picture_of_a_text_is_in_the_repository() -> None:
+    root = TEXTS.parent.parent
+    for path in TEXTS.glob("*.bbcode"):
+        pictures = [str(m.group(1)) for m in PICTURE.finditer(path.read_text(encoding="utf-8"))]
+        assert pictures
+        missing = [name for name in pictures if not (root / name).is_file()]
+        assert not missing, f"{path.name} shows pictures that do not exist: {missing}"
 
 
 def test_every_official_language_has_a_text() -> None:

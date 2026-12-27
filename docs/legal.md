@@ -99,6 +99,16 @@ The fetched libraries are used under Microsoft's own licence terms, which this r
 examined in their text. Because no Microsoft SDK or CRT file is redistributed in packages, this
 build toolchain arrangement was accepted on 2026-11-02 without blocking publication.
 
+## Workshop page cards
+
+The Workshop cards (`w/*.jpg`, [`make_cards.py`](images/workshop/make_cards.py)) use the generator's own
+window, published showcase screenshots, the theme's own textures and the guide's step pictures. The
+three compatibility cards also show, at thumbnail size, the public Workshop pictures of *1444 — The Dawn
+of Discovery*, *Refined Colonization* and *Just Goods*. They belong to those mods' authors, only label
+the links to the mods, and are not project assets or covered by the project's licences. The script records
+each picture's address and SHA-256 (read 2026-12-27); the originals stay in gitignored `local_data/`.
+Remove a card's picture if its author asks.
+
 ## Player's guide website
 
 `website/public` (`rnw.sirstarch.com`) carries original guide text and drawings (CC BY 4.0),
